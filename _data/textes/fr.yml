@@ -136,6 +136,11 @@ interviews:
   signaler: "Un problème à signaler ? Montage, droits d'image, erreur dans une vidéo… faites-le-nous savoir <a href=\"%lien%\">ici</a>."
 
 interview:
+  postuler_label: "Recrutement"
+  postuler_titre: "Envie de rejoindre %entreprise% ?"
+  postuler_texte: "Envoie-nous ton CV et quelques mots sur toi : on transmet ta candidature à %entreprise%."
+  postuler_btn: "Postuler chez %entreprise%"
+  postuler_offres: "Voir ses offres (%n%)"
   label: "Interview vidéo"
   partenaire: "<b>Collaboration commerciale.</b> Ce contenu a été réalisé dans le cadre d'un partenariat rémunéré avec %entreprise%."
   une_entreprise: "une entreprise"
@@ -333,6 +338,7 @@ formulaire:
     - { v: "Lancer Impact dans mon école", l: "Lancer Impact dans mon école" }
     - { v: "Partenariat entreprise", l: "Partenariat entreprise" }
     - { v: "Stage", l: "Stage" }
+    - { v: "Candidature spontanée", l: "Candidature spontanée" }
     - { v: "Proposer une offre de stage", l: "Proposer une offre de stage" }
     - { v: "Proposer un invité pour une interview", l: "Proposer un invité pour une interview" }
     - { v: "Être interviewé", l: "Être interviewé" }

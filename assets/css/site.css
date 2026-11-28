@@ -605,6 +605,13 @@ input[type="file"]::file-selector-button { font-family: var(--font-display); fon
 .facts > div { padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .facts > div:last-child { border-bottom: 0; }
 .facts .v { font-family: var(--font-display); font-weight: 700; margin-top: 2px; }
+/* Interview : encadré « Postuler » sous la vidéo */
+.postuler { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin: 22px 0 0; padding: 18px 20px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--sheet); }
+.postuler-txt { flex: 1 1 280px; min-width: 0; }
+.postuler-t { margin: 6px 0 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.25; color: var(--ink); }
+.postuler-s { margin: 6px 0 0; color: var(--ink-soft); line-height: 1.45; }
+.postuler-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.postuler-offres { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--brand); }
 .disclosure { margin: 0 0 20px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--brand); background: var(--brand-tint); font-size: 0.98rem; }
 .disclosure b { font-family: var(--font-display); }
 

@@ -136,6 +136,11 @@ interviews:
   signaler: "Something to report? Editing, image rights, a mistake in a video… let us know <a href=\"%lien%\">here</a>."
 
 interview:
+  postuler_label: "Careers"
+  postuler_titre: "Want to join %entreprise%?"
+  postuler_texte: "Send us your CV and a few words about yourself: we pass your application on to %entreprise%."
+  postuler_btn: "Apply to %entreprise%"
+  postuler_offres: "See their offers (%n%)"
   label: "Video interview"
   partenaire: "<b>Paid partnership.</b> This content was produced as part of a paid partnership with %entreprise%."
   une_entreprise: "a company"
@@ -333,6 +338,7 @@ formulaire:
     - { v: "Lancer Impact dans mon école", l: "Launch Impact at my school" }
     - { v: "Partenariat entreprise", l: "Company partnership" }
     - { v: "Stage", l: "Internship" }
+    - { v: "Candidature spontanée", l: "Speculative application" }
     - { v: "Proposer une offre de stage", l: "Submit an internship offer" }
     - { v: "Proposer un invité pour une interview", l: "Suggest a guest for an interview" }
     - { v: "Être interviewé", l: "Be interviewed" }

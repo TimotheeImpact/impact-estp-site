@@ -136,6 +136,11 @@ interviews:
   signaler: "Un problema da segnalare? Montaggio, diritti d'immagine, un errore in un video… fatecelo sapere <a href=\"%lien%\">qui</a>."
 
 interview:
+  postuler_label: "Candidature"
+  postuler_titre: "Ti piacerebbe lavorare in %entreprise%?"
+  postuler_texte: "Mandaci il tuo CV e due righe su di te: inoltriamo la tua candidatura a %entreprise%."
+  postuler_btn: "Candidati in %entreprise%"
+  postuler_offres: "Vedi le offerte (%n%)"
   label: "Intervista video"
   partenaire: "<b>Collaborazione commerciale.</b> Questo contenuto è stato realizzato nell'ambito di una partnership retribuita con %entreprise%."
   une_entreprise: "un'azienda"
@@ -333,6 +338,7 @@ formulaire:
     - { v: "Lancer Impact dans mon école", l: "Lanciare Impact nella mia scuola" }
     - { v: "Partenariat entreprise", l: "Partnership aziendale" }
     - { v: "Stage", l: "Stage" }
+    - { v: "Candidature spontanée", l: "Candidatura spontanea" }
     - { v: "Proposer une offre de stage", l: "Proporre un'offerta di stage" }
     - { v: "Proposer un invité pour une interview", l: "Proporre un ospite per un'intervista" }
     - { v: "Être interviewé", l: "Essere intervistato" }
