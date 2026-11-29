@@ -64,7 +64,7 @@
   </main>
   {% include footer.html %}
   {%- if page.compte and site.supabase_url != "" %}
-  <script src="{{ '/assets/js/vendor/supabase-2.119.0.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/lib/supabase-2.119.0.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/compte.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
