@@ -29,7 +29,12 @@ Sans ce réglage, le lien reçu par mail renvoie vers une page qui n'existe pas.
 
 Important : sans réglage d'envoi de mails (étape 4), Supabase n'envoie les liens **qu'aux membres de ton équipe Supabase** et seulement quelques-uns par heure. Pour le test, utilise l'adresse avec laquelle tu as créé le projet.
 
-## 4. Avant d'ouvrir à tous : envoyer les mails avec Brevo
+## 4. Avant d'ouvrir à tous : brancher une vraie boîte d'envoi
+
+Solution la plus simple (recommandée au départ) : la boîte OVH contact@impactestp.fr.
+**Authentication** > **Emails** > **SMTP Settings** > Enable custom SMTP : serveur `ssl0.ovh.net`, port `465`, identifiant `contact@impactestp.fr` + son mot de passe, expéditeur `contact@impactestp.fr`, nom `Impact ESTP`.
+
+Plus tard, si le volume grossit (newsletter…), on peut passer à Brevo :
 
 1. Crée un compte gratuit sur brevo.com avec contact@impactestp.fr, et ajoute le domaine impactestp.fr (Brevo donne des lignes DNS à copier chez OVH).
 2. Dans Brevo : **SMTP & API** > **SMTP** : note le serveur (`smtp-relay.brevo.com`), le port (`587`), l'identifiant et génère une clé SMTP.
