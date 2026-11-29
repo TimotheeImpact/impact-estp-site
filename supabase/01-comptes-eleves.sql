@@ -15,6 +15,7 @@ create table if not exists public.etudiants (
   specialite text not null default '' check (char_length(specialite) <= 60),
   recherche text[] not null default '{}' check (cardinality(recherche) <= 6),
   disponibilite text not null default '' check (char_length(disponibilite) <= 60),
+  duree text not null default '' check (char_length(duree) <= 60),
   zone text not null default '' check (char_length(zone) <= 120),
   linkedin text not null default '' check (linkedin = '' or linkedin ~* '^https://([a-z]+\.)?linkedin\.com/'),
   presentation text not null default '' check (char_length(presentation) <= 1200),
@@ -27,6 +28,9 @@ create table if not exists public.etudiants (
 );
 
 comment on table public.etudiants is 'Profil des élèves inscrits sur impactestp.fr. Chaque élève ne voit et ne modifie que sa ligne.';
+
+-- Ajouts après la première version (sans effet si la colonne existe déjà)
+alter table public.etudiants add column if not exists duree text not null default '' check (char_length(duree) <= 60);
 
 -- Date de modification tenue à jour automatiquement
 create or replace function public.maj_modifie_le() returns trigger

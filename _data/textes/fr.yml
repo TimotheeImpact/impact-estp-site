@@ -583,13 +583,13 @@ compte:
   profil_titre: Ton profil
   profil_texte: Seuls toi et l'équipe Impact voyez ces informations. Rien n'est publié sur le site sans ton accord écrit.
   prenom: Prénom
-  nom: Nom (facultatif)
+  nom: Nom
   zone: Où ? (ville, région, pays)
   zone_exemple: Lyon, Île-de-France, à l'étranger…
   linkedin: Profil LinkedIn (facultatif)
-  presentation: Un mot sur toi (facultatif)
+  presentation: Un mot sur toi
   presentation_exemple: Ce que tu cherches, ce qui te motive, tes expériences…
-  cv: CV (PDF, facultatif)
+  cv: CV (PDF)
   cv_actuel: 'CV enregistré :'
   cv_voir: Voir
   cv_retirer: Retirer
@@ -601,6 +601,22 @@ compte:
   supprimer_btn: Supprimer mon compte
   retour_accueil: Retour à l'accueil
   sans_js: 'Ton navigateur bloque JavaScript : active-le pour te connecter à ton compte.'
+  dispo_mois: Mois
+  dispo_annee: Année
+  duree: Pour quelle durée ?
+  durees:
+  - v: 1 à 2 mois
+    l: 1 à 2 mois
+  - v: 3 à 4 mois
+    l: 3 à 4 mois
+  - v: 5 à 6 mois
+    l: 5 à 6 mois
+  - v: Plus de 6 mois
+    l: Plus de 6 mois
+  - v: Alternance
+    l: Alternance (1 à 3 ans)
+  - v: Emploi
+    l: Emploi (CDI ou CDD)
   js:
     lien_expire: Ce lien de connexion a expiré. Demande-en un nouveau ci-dessous.
     lien_invalide: Ce lien de connexion ne fonctionne plus. Demande-en un nouveau ci-dessous.
@@ -630,6 +646,8 @@ compte:
     suppression_en_cours: Suppression…
     compte_supprime: Ton compte, ton profil et ton CV ont été supprimés. Tu peux recréer un compte quand tu veux.
     erreur_suppression: La suppression n'a pas marché. Réessaie, ou écris-nous et on s'en occupe.
+    champ_manquant: 'Il manque : %champ%. Tous les champs sont obligatoires, sauf LinkedIn.'
+    cv_requis: Ajoute ton CV en PDF.
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:

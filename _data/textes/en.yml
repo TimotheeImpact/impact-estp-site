@@ -593,13 +593,13 @@ compte:
   profil_titre: Your profile
   profil_texte: Only you and the Impact team can see this information. Nothing is published on the site without your written consent.
   prenom: First name
-  nom: Last name (optional)
+  nom: Last name
   zone: Where? (city, region, country)
   zone_exemple: Lyon, Paris area, abroad…
   linkedin: LinkedIn profile (optional)
-  presentation: A few words about you (optional)
+  presentation: A few words about you
   presentation_exemple: What you are looking for, what drives you, your experience…
-  cv: CV (PDF, optional)
+  cv: CV (PDF)
   cv_actuel: 'Saved CV:'
   cv_voir: View
   cv_retirer: Remove
@@ -611,6 +611,22 @@ compte:
   supprimer_btn: Delete my account
   retour_accueil: Back to home
   sans_js: 'Your browser is blocking JavaScript: turn it on to sign in to your account.'
+  dispo_mois: Month
+  dispo_annee: Year
+  duree: For how long?
+  durees:
+  - v: 1 à 2 mois
+    l: 1 to 2 months
+  - v: 3 à 4 mois
+    l: 3 to 4 months
+  - v: 5 à 6 mois
+    l: 5 to 6 months
+  - v: Plus de 6 mois
+    l: More than 6 months
+  - v: Alternance
+    l: Work-study (1 to 3 years)
+  - v: Emploi
+    l: Job (permanent or fixed-term)
   js:
     lien_expire: This sign-in link has expired. Ask for a new one below.
     lien_invalide: This sign-in link no longer works. Ask for a new one below.
@@ -640,6 +656,8 @@ compte:
     suppression_en_cours: Deleting…
     compte_supprime: Your account, profile and CV have been deleted. You can create a new account whenever you like.
     erreur_suppression: Deletion did not work. Try again, or write to us and we will take care of it.
+    champ_manquant: 'Missing: %champ%. All fields are required except LinkedIn.'
+    cv_requis: Add your CV as a PDF.
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:

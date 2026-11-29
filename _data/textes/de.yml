@@ -594,13 +594,13 @@ compte:
   profil_titre: Dein Profil
   profil_texte: Nur du und das Impact-Team sehen diese Angaben. Ohne deine schriftliche Zustimmung wird nichts auf der Website veröffentlicht.
   prenom: Vorname
-  nom: Nachname (optional)
+  nom: Nachname
   zone: Wo? (Stadt, Region, Land)
   zone_exemple: Lyon, Großraum Paris, im Ausland…
   linkedin: LinkedIn-Profil (optional)
-  presentation: Ein paar Worte über dich (optional)
+  presentation: Ein paar Worte über dich
   presentation_exemple: Was du suchst, was dich antreibt, deine Erfahrungen…
-  cv: Lebenslauf (PDF, optional)
+  cv: Lebenslauf (PDF)
   cv_actuel: 'Gespeicherter Lebenslauf:'
   cv_voir: Ansehen
   cv_retirer: Entfernen
@@ -612,6 +612,22 @@ compte:
   supprimer_btn: Mein Konto löschen
   retour_accueil: Zur Startseite
   sans_js: 'Dein Browser blockiert JavaScript: aktiviere es, um dich anzumelden.'
+  dispo_mois: Monat
+  dispo_annee: Jahr
+  duree: Für wie lange?
+  durees:
+  - v: 1 à 2 mois
+    l: 1 bis 2 Monate
+  - v: 3 à 4 mois
+    l: 3 bis 4 Monate
+  - v: 5 à 6 mois
+    l: 5 bis 6 Monate
+  - v: Plus de 6 mois
+    l: Mehr als 6 Monate
+  - v: Alternance
+    l: Duales Studium (1 bis 3 Jahre)
+  - v: Emploi
+    l: Stelle (unbefristet oder befristet)
   js:
     lien_expire: Dieser Anmeldelink ist abgelaufen. Fordere unten einen neuen an.
     lien_invalide: Dieser Anmeldelink funktioniert nicht mehr. Fordere unten einen neuen an.
@@ -641,6 +657,8 @@ compte:
     suppression_en_cours: Wird gelöscht…
     compte_supprime: Konto, Profil und Lebenslauf wurden gelöscht. Du kannst jederzeit ein neues Konto erstellen.
     erreur_suppression: Das Löschen hat nicht geklappt. Versuche es erneut oder schreib uns, dann kümmern wir uns darum.
+    champ_manquant: 'Es fehlt: %champ%. Alle Felder sind Pflicht, außer LinkedIn.'
+    cv_requis: Füge deinen Lebenslauf als PDF hinzu.
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:

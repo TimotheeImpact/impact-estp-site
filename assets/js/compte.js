@@ -15,6 +15,15 @@
   var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') ||
     hash.has('access_token') || hash.has('error');
+  // Déjà connecté sur cet appareil (par exemple après un test avec ?essai) : on montre directement le compte.
+  if (!ouvert) {
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var cle = window.localStorage.key(i) || '';
+        if (/^sb-.+-auth-token$/.test(cle)) { ouvert = true; break; }
+      }
+    } catch (e) { /* stockage bloqué : rien à faire */ }
+  }
   if (!ouvert) return;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -80,7 +89,7 @@
   /* ---------- 2. Profil ---------- */
   var form = $('c-form-profil');
   var msgProfil = $('c-msg-profil');
-  var champs = ['prenom', 'nom', 'annee', 'specialite', 'disponibilite', 'zone', 'linkedin', 'presentation'];
+  var champs = ['prenom', 'nom', 'annee', 'specialite', 'duree', 'zone', 'linkedin', 'presentation'];
   var selEcole = $('c-ecole');
   var ecoleAutre = $('c-ecole-autre');
   var champCv = $('c-cv');
@@ -96,6 +105,7 @@
     var nom = profil && profil.cv_nom;
     $('c-cv-actuel').hidden = !nom;
     $('c-cv-nom').textContent = nom || '';
+    champCv.required = !nom;
   };
 
   var remplir = function () {
@@ -105,6 +115,9 @@
       if (!el) return;
       if (el.tagName === 'SELECT') choisirValeur(el, d[k] || ''); else el.value = d[k] || '';
     });
+    var dispo = /^(\d{4})-(\d{2})$/.exec(d.disponibilite || '');
+    choisirValeur(form.elements.dispo_mois, dispo ? dispo[2] : '');
+    choisirValeur(form.elements.dispo_annee, dispo ? dispo[1] : '');
     choisirValeur(selEcole, d.ecole || '');
     if (ecoleAutre) ecoleAutre.value = d.ecole_autre || '';
     var cherche = d.recherche || [];
@@ -135,12 +148,29 @@
     e.preventDefault();
     if (!utilisateur) return;
     var prenom = form.elements.prenom.value.trim();
-    if (!prenom) { message(msgProfil, txt('prenom_requis'), 'erreur'); form.elements.prenom.focus(); return; }
-    if (!selEcole.value) { message(msgProfil, txt('ecole_requise'), 'erreur'); selEcole.focus(); return; }
-    if (!form.elements.annee.value) { message(msgProfil, txt('annee_requise'), 'erreur'); form.elements.annee.focus(); return; }
+    // Tous les champs sont obligatoires (sauf LinkedIn) : on signale le premier qui manque, avec son nom.
+    var nomDuChamp = function (el) {
+      var lab = el.id && form.querySelector('label[for="' + el.id + '"]');
+      var leg = el.closest('fieldset.chips, fieldset.compte-dispo');
+      var t = leg && leg.querySelector('legend') ? leg.querySelector('legend').textContent : '';
+      return ((lab ? lab.textContent : '') + (leg && lab ? ' (' + t + ')' : (lab ? '' : t))).trim();
+    };
+    var manque = null;
+    Array.prototype.some.call(form.querySelectorAll('input[required]:not([type="file"]), select[required], textarea[required]'), function (el) {
+      var champAutre = el.closest('[hidden]');
+      if (!champAutre && !String(el.value || '').trim()) { manque = el; return true; }
+      return false;
+    });
+    if (manque) { message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(manque)), 'erreur'); manque.focus(); return; }
+    if (ecoleAutre && !ecoleAutre.closest('[hidden]') && !ecoleAutre.value.trim()) { message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(ecoleAutre)), 'erreur'); ecoleAutre.focus(); return; }
+    if (!form.querySelector('input[name="recherche"]:checked')) {
+      var ch = form.querySelector('input[name="recherche"]');
+      message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(ch)), 'erreur'); ch.focus(); return;
+    }
     var lk = form.elements.linkedin.value.trim();
     if (lk && !/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(lk)) { message(msgProfil, txt('linkedin_invalide'), 'erreur'); form.elements.linkedin.focus(); return; }
     var fichier = champCv.files && champCv.files[0];
+    if (!fichier && !(profil && profil.cv_nom)) { message(msgProfil, txt('cv_requis'), 'erreur'); champCv.focus(); return; }
     if (fichier) {
       var pdf = fichier.type === 'application/pdf' || /\.pdf$/i.test(fichier.name);
       if (!pdf) { message(msgProfil, txt('cv_pas_pdf'), 'erreur'); return; }
@@ -157,7 +187,8 @@
       annee: form.elements.annee.value,
       specialite: form.elements.specialite.value,
       recherche: Array.prototype.map.call(form.querySelectorAll('input[name="recherche"]:checked'), function (c) { return c.value; }),
-      disponibilite: form.elements.disponibilite.value.trim(),
+      disponibilite: form.elements.dispo_annee.value + '-' + form.elements.dispo_mois.value,
+      duree: form.elements.duree.value,
       zone: form.elements.zone.value.trim(),
       linkedin: lk,
       presentation: form.elements.presentation.value.trim(),

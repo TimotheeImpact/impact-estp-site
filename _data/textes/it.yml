@@ -593,13 +593,13 @@ compte:
   profil_titre: Il tuo profilo
   profil_texte: Solo tu e il team Impact vedete queste informazioni. Nulla viene pubblicato sul sito senza il tuo consenso scritto.
   prenom: Nome
-  nom: Cognome (facoltativo)
+  nom: Cognome
   zone: Dove? (città, regione, paese)
   zone_exemple: Lione, Parigi e dintorni, all'estero…
   linkedin: Profilo LinkedIn (facoltativo)
-  presentation: Qualche parola su di te (facoltativo)
+  presentation: Qualche parola su di te
   presentation_exemple: Cosa cerchi, cosa ti motiva, le tue esperienze…
-  cv: CV (PDF, facoltativo)
+  cv: CV (PDF)
   cv_actuel: 'CV salvato:'
   cv_voir: Apri
   cv_retirer: Rimuovi
@@ -611,6 +611,22 @@ compte:
   supprimer_btn: Elimina il mio account
   retour_accueil: Torna alla home
   sans_js: 'Il tuo browser blocca JavaScript: attivalo per accedere al tuo account.'
+  dispo_mois: Mese
+  dispo_annee: Anno
+  duree: Per quanto tempo?
+  durees:
+  - v: 1 à 2 mois
+    l: Da 1 a 2 mesi
+  - v: 3 à 4 mois
+    l: Da 3 a 4 mesi
+  - v: 5 à 6 mois
+    l: Da 5 a 6 mesi
+  - v: Plus de 6 mois
+    l: Più di 6 mesi
+  - v: Alternance
+    l: Apprendistato (da 1 a 3 anni)
+  - v: Emploi
+    l: Lavoro (indeterminato o determinato)
   js:
     lien_expire: Questo link di accesso è scaduto. Richiedine uno nuovo qui sotto.
     lien_invalide: Questo link di accesso non funziona più. Richiedine uno nuovo qui sotto.
@@ -640,6 +656,8 @@ compte:
     suppression_en_cours: Eliminazione…
     compte_supprime: Account, profilo e CV sono stati eliminati. Puoi creare un nuovo account quando vuoi.
     erreur_suppression: L'eliminazione non è riuscita. Riprova, oppure scrivici e ce ne occupiamo noi.
+    champ_manquant: 'Manca: %champ%. Tutti i campi sono obbligatori, tranne LinkedIn.'
+    cv_requis: Aggiungi il tuo CV in PDF.
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:

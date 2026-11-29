@@ -112,7 +112,7 @@
         </div>
         <div class="field">
           <label for="c-nom">{{ c.nom }}</label>
-          <input type="text" id="c-nom" name="nom" maxlength="60" autocomplete="family-name">
+          <input type="text" id="c-nom" name="nom" maxlength="60" autocomplete="family-name" required>
         </div>
         <div class="full">{% include select-ecole.html id="c-ecole" %}</div>
         <div class="field">
@@ -126,8 +126,8 @@
         </div>
         <div class="field">
           <label for="c-spe">{{ f.specialite }}</label>
-          <select id="c-spe" name="specialite">
-            <option value="">{{ f.choisis }}</option>
+          <select id="c-spe" name="specialite" required>
+            <option value="" selected disabled>{{ f.choisis }}</option>
             {%- for o in f.specialites %}
             <option value="{{ o.v }}">{{ o.l }}</option>
             {%- endfor %}
@@ -139,13 +139,44 @@
           <label class="chip"><input type="checkbox" name="recherche" value="{{ o.v }}"><span>{{ o.l }}</span></label>
           {%- endfor %}
         </fieldset>
-        <div class="field">
-          <label for="c-dispo">{{ f.dispo }}</label>
-          <input type="text" id="c-dispo" name="disponibilite" maxlength="60" placeholder="{{ f.dispo_exemple }}">
-        </div>
-        <div class="field">
+        {%- assign noms_mois = t.commun.mois | split: "," %}
+        {%- assign an = site.time | date: "%Y" | plus: 0 %}
+        {%- assign an_fin = an | plus: 3 %}
+        <fieldset class="full compte-dispo">
+          <legend>{{ f.dispo }}</legend>
+          <div class="compte-dispo-champs">
+            <div class="field">
+              <label for="c-dispo-mois">{{ c.dispo_mois }}</label>
+              <select id="c-dispo-mois" name="dispo_mois" required>
+                <option value="" selected disabled>{{ f.choisis }}</option>
+                {%- for m in noms_mois %}
+                <option value="{{ forloop.index | prepend: '0' | slice: -2, 2 }}">{{ m | capitalize }}</option>
+                {%- endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-dispo-annee">{{ c.dispo_annee }}</label>
+              <select id="c-dispo-annee" name="dispo_annee" required>
+                <option value="" selected disabled>{{ f.choisis }}</option>
+                {%- for a in (an..an_fin) %}
+                <option value="{{ a }}">{{ a }}</option>
+                {%- endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-duree">{{ c.duree }}</label>
+              <select id="c-duree" name="duree" required>
+                <option value="" selected disabled>{{ f.choisis }}</option>
+                {%- for o in c.durees %}
+                <option value="{{ o.v }}">{{ o.l }}</option>
+                {%- endfor %}
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        <div class="field full">
           <label for="c-zone">{{ c.zone }}</label>
-          <input type="text" id="c-zone" name="zone" maxlength="120" placeholder="{{ c.zone_exemple }}">
+          <input type="text" id="c-zone" name="zone" maxlength="120" placeholder="{{ c.zone_exemple }}" required>
         </div>
         <div class="field full">
           <label for="c-linkedin">{{ c.linkedin }}</label>
@@ -153,7 +184,7 @@
         </div>
         <div class="field full">
           <label for="c-presentation">{{ c.presentation }}</label>
-          <textarea id="c-presentation" name="presentation" maxlength="1200" placeholder="{{ c.presentation_exemple }}"></textarea>
+          <textarea id="c-presentation" name="presentation" maxlength="1200" placeholder="{{ c.presentation_exemple }}" required></textarea>
         </div>
 
         <div class="field full compte-cv">
@@ -163,7 +194,7 @@
             <button type="button" class="btn small ghost" id="c-cv-voir">{{ c.cv_voir }}</button>
             <button type="button" class="btn small ghost" id="c-cv-retirer">{{ c.cv_retirer }}</button>
           </p>
-          <input type="file" id="c-cv" name="cv" accept="application/pdf,.pdf">
+          <input type="file" id="c-cv" name="cv" accept="application/pdf,.pdf" required>
           <span class="compte-petit">{{ c.cv_aide }}</span>
         </div>
 
