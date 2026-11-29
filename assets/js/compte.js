@@ -77,7 +77,7 @@
           bouton.disabled = false;
           if (r.error) {
             var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
-            message(msgConnexion, trop ? txt('trop_de_demandes') : txt('erreur_envoi'), 'erreur');
+            message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
             return;
           }
           message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
