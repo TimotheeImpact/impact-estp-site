@@ -21,7 +21,8 @@ Per qualsiasi domanda o richiesta: {% if site.email != "" %}[{{ site.email }}](m
 | Candidatura al team | Nome, e-mail, scuola, anno, interessi, messaggio, CV e lettera motivazionale se li alleghi | Rispondere alla tua candidatura e organizzare il team |
 | Contatto | Nome, e-mail, oggetto, scuola o azienda se la indichi, messaggio, allegati se ne aggiungi (massimo 2) | Rispondere al tuo messaggio |
 | Newsletter | E-mail, nome e profilo (studente, azienda, scuola) se li indichi | Inviarti la newsletter di Impact ESTP una volta al mese |
-| Profilo pubblico dello studente (pagina Aziende) | Nome e iniziale del cognome, scuola, percorso, tipo di stage cercato, durata, luogo, presentazione e punti di forza. Mai e-mail, telefono o foto | Presentare la tua ricerca di stage alle aziende, con il tuo consenso scritto |
+| Profilo pubblico dello studente (pagina Aziende) | Nome e iniziale del cognome, scuola, percorso, tipo di stage cercato, durata, luogo, presentazione e punti di forza. Mai e-mail, telefono o foto | Presentare la tua ricerca di stage alle aziende, con il tuo consenso scritto |{% if site.comptes_ouverts %}
+| Account studente (pagina Il mio profilo) | E-mail, nome, cognome se lo indichi, scuola, anno, specializzazione, cosa cerchi, disponibilità, luogo desiderato, LinkedIn e presentazione se li indichi, CV in PDF se lo carichi | Gestire il tuo account, proporti offerte e, solo se spunti l'apposita casella, presentare il tuo profilo alle aziende che assumono |{% endif %}
 
 Questi trattamenti si basano sul tuo **consenso**, che dai spuntando la casella del modulo. Puoi ritirarlo in qualsiasi momento.
 
@@ -30,6 +31,10 @@ Questi trattamenti si basano sul tuo **consenso**, che dai spuntando la casella 
 Solo i membri del consiglio direttivo dell'associazione. Per il bacino di talenti, un'azienda riceve il tuo profilo **solo se hai dato il tuo consenso per quella specifica offerta**. Non vendiamo né affittiamo mai i tuoi dati.
 
 I moduli passano attraverso il servizio FormSubmit (formsubmit.co), che ci trasmette le risposte via e-mail. Il sito è ospitato da GitHub, Inc. Alcuni di questi fornitori possono trattare dati negli Stati Uniti, nell'ambito del Data Privacy Framework UE-USA o di clausole contrattuali tipo della Commissione europea.
+{% if site.comptes_ouverts %}
+
+Gli account studente e i CV sono ospitati da **Supabase** (Supabase Inc.), su server situati nell'Unione europea. Il tuo CV è conservato in uno spazio privato: solo tu e il direttivo dell'associazione potete aprirlo.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Le iscrizioni al bacino di talenti vengono anche salvate automaticamente in un foglio **Google Sheets** privato, che solo il direttivo dell'associazione può aprire. Google (Google Ireland Limited, e Google LLC negli Stati Uniti nell'ambito del Data Privacy Framework UE-USA) ospita questo foglio per nostro conto, senza usare i tuoi dati per fini propri.
@@ -41,7 +46,8 @@ Le iscrizioni al bacino di talenti vengono anche salvate automaticamente in un f
 - Candidatura al team: fino alla fine dell'anno accademico in corso, se non va a buon fine.
 - Messaggio di contatto: 1 anno dopo il nostro ultimo contatto.
 - Newsletter: fino alla tua disiscrizione, che puoi chiedere in qualsiasi momento.
-- Profilo pubblico dello studente: fino alla fine della tua ricerca di stage, o prima se ne chiedi la rimozione.
+- Profilo pubblico dello studente: fino alla fine della tua ricerca di stage, o prima se ne chiedi la rimozione.{% if site.comptes_ouverts %}
+- Account studente: finché lo tieni. Puoi eliminarlo tu stesso in qualsiasi momento dalla pagina Il mio profilo, insieme al profilo e al CV. Un account senza accessi per 2 anni viene eliminato.{% endif %}
 
 ## I tuoi diritti
 
@@ -52,6 +58,9 @@ Se ritieni che i tuoi diritti non siano rispettati, puoi presentare un reclamo a
 ## Cookie e servizi esterni
 
 Questo sito non installa **alcun cookie**.
+{% if site.comptes_ouverts %}
+Se accedi al tuo account, il browser conserva la tua sessione (nella sua memoria locale, non in un cookie) per lasciarti connesso. Viene cancellata quando esci.
+{% endif %}
 {% if site.cloudflare_analytics != "" %}
 Per sapere quante persone leggono il sito e quali pagine le interessano, utilizziamo **Cloudflare Web Analytics**, uno strumento di misurazione dell'audience senza cookie. Non raccoglie alcun dato che permetta di identificarti e non ti segue da un sito all'altro: vediamo solo dati aggregati (numero di visite, pagine viste, paese, sito di provenienza). Cloudflare, Inc. può trattare questi dati negli Stati Uniti, nell'ambito del Data Privacy Framework UE-USA.
 {% else %}

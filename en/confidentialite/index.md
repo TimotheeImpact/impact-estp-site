@@ -21,7 +21,8 @@ For any question or request: {% if site.email != "" %}[{{ site.email }}](mailto:
 | Application to join the team | Name, email, school, year, interests, message, CV and cover letter if you attach them | Replying to your application and organising the team |
 | Contact | Name, email, subject, school or company if you provide it, message, attachments if you add any (2 at most) | Replying to your message |
 | Newsletter | Email, first name and profile (student, company, school) if you provide them | Sending you the Impact ESTP newsletter once a month |
-| Public student profile (Companies page) | First name and initial of the surname, school, programme, type of internship sought, duration, location, introduction and strengths. Never an email, phone number or photo | Presenting your internship search to companies, with your written consent |
+| Public student profile (Companies page) | First name and initial of the surname, school, programme, type of internship sought, duration, location, introduction and strengths. Never an email, phone number or photo | Presenting your internship search to companies, with your written consent |{% if site.comptes_ouverts %}
+| Student account (My profile page) | Email, first name, last name if you provide it, school, year, specialisation, what you are looking for, availability, preferred location, LinkedIn and a few words about you if you provide them, CV as a PDF if you upload it | Managing your account, offering you opportunities and, only if you tick the box provided, presenting your profile to companies that are hiring |{% endif %}
 
 This processing is based on your **consent**, which you give by ticking the box on the form. You can withdraw it at any time.
 
@@ -30,6 +31,10 @@ This processing is based on your **consent**, which you give by ticking the box 
 Only the members of the association's board. For the talent pool, a company receives your profile **only if you have given your agreement for that specific offer**. We never sell or rent out your data.
 
 The forms go through the FormSubmit service (formsubmit.co), which forwards the responses to us by email. The website is hosted by GitHub, Inc. Some of these providers may process data in the United States, under the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.
+{% if site.comptes_ouverts %}
+
+Student accounts and CVs are hosted by **Supabase** (Supabase Inc.), on servers located in the European Union. Your CV is stored in a private space: only you and the association's board can open it.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Talent pool sign-ups are also saved automatically in a private **Google Sheets** spreadsheet that only the association's board can open. Google (Google Ireland Limited, and Google LLC in the United States under the EU-US Data Privacy Framework) hosts this spreadsheet on our behalf and does not use your data for its own purposes.
@@ -41,7 +46,8 @@ Talent pool sign-ups are also saved automatically in a private **Google Sheets**
 - Application to join the team: until the end of the current academic year if it is not successful.
 - Contact message: 1 year after our last exchange.
 - Newsletter: until you unsubscribe, which you can do at any time.
-- Public student profile: until the end of your internship search, or earlier if you ask us to remove it.
+- Public student profile: until the end of your internship search, or earlier if you ask us to remove it.{% if site.comptes_ouverts %}
+- Student account: for as long as you keep it. You can delete it yourself at any time from the My profile page, together with your profile and CV. An account with no sign-in for 2 years is deleted.{% endif %}
 
 ## Your rights
 
@@ -52,6 +58,9 @@ If you believe your rights are not being respected, you can lodge a complaint wi
 ## Cookies and third-party services
 
 This website does not set **any cookies**.
+{% if site.comptes_ouverts %}
+If you sign in to your account, your browser keeps your session (in its local storage, not in a cookie) so that you stay signed in. It is erased when you sign out.
+{% endif %}
 {% if site.cloudflare_analytics != "" %}
 To find out how many people read the website and which pages interest them, we use **Cloudflare Web Analytics**, a cookie-free audience measurement tool. It does not collect any data that could identify you and does not track you from one website to another: we only see overall figures (number of visits, page views, country, referring website). Cloudflare, Inc. may process this data in the United States, under the EU-US Data Privacy Framework.
 {% else %}

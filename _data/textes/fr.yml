@@ -559,6 +559,78 @@ profil:
   creer: "Créer un compte"
   attente: "<b>En attendant</b>, laisse ton profil dans le vivier : il sera repris dans ton futur compte."
 
+
+# Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
+compte:
+  label: Espace membre
+  titre: Ton compte Impact
+  intro: 'Crée ton compte en dix secondes avec ton e-mail : ton profil et ton CV restent au même endroit, prêts pour les offres de stage et d''emploi.'
+  pourquoi_label: Étudiant
+  pourquoi_titre: Ce que ton compte t'apporte
+  pourquoi:
+  - 'Ton profil pour le vivier : école, année, spécialité, recherche.'
+  - 'Ton CV rangé en lieu sûr : seuls toi et l''équipe Impact peuvent l''ouvrir.'
+  - 'Bientôt : postuler en un clic aux offres et aux entreprises des interviews.'
+  entreprises_titre: Votre espace entreprise arrive
+  entreprises_texte: Les comptes entreprise ouvrent après ceux des étudiants. En attendant, écrivez-nous pour recevoir des profils.
+  entreprises_btn: Nous écrire
+  connexion_titre: Se connecter ou créer son compte
+  connexion_texte: 'Pas de mot de passe : indique ton e-mail, tu reçois un lien, tu cliques, tu es connecté. Si tu n''as pas encore de compte, il se crée tout seul.'
+  envoyer_lien: Recevoir mon lien de connexion
+  connexion_note: En créant un compte, tu acceptes que l'association Impact ESTP conserve ton e-mail et ton profil, comme expliqué dans la <a href="%lien%">politique de confidentialité</a>.
+  connecte_en_tant_que: Connecté
+  deconnexion: Se déconnecter
+  profil_titre: Ton profil
+  profil_texte: Seuls toi et l'équipe Impact voyez ces informations. Rien n'est publié sur le site sans ton accord écrit.
+  prenom: Prénom
+  nom: Nom (facultatif)
+  zone: Où ? (ville, région, pays)
+  zone_exemple: Lyon, Île-de-France, à l'étranger…
+  linkedin: Profil LinkedIn (facultatif)
+  presentation: Un mot sur toi (facultatif)
+  presentation_exemple: Ce que tu cherches, ce qui te motive, tes expériences…
+  cv: CV (PDF, facultatif)
+  cv_actuel: 'CV enregistré :'
+  cv_voir: Voir
+  cv_retirer: Retirer
+  cv_aide: PDF uniquement, 5 Mo maximum. Un nouveau fichier remplace l'ancien.
+  consent_visible: J'accepte qu'Impact ESTP présente mon profil et mon CV aux entreprises qui recrutent un profil comme le mien. Je peux décocher à tout moment (<a href="%lien%">confidentialité</a>).
+  enregistrer: Enregistrer mon profil
+  supprimer_titre: Supprimer mon compte
+  supprimer_texte: Ton compte, ton profil et ton CV sont effacés tout de suite et pour de bon.
+  supprimer_btn: Supprimer mon compte
+  retour_accueil: Retour à l'accueil
+  sans_js: 'Ton navigateur bloque JavaScript : active-le pour te connecter à ton compte.'
+  js:
+    lien_expire: Ce lien de connexion a expiré. Demande-en un nouveau ci-dessous.
+    lien_invalide: Ce lien de connexion ne fonctionne plus. Demande-en un nouveau ci-dessous.
+    mail_invalide: Indique une adresse e-mail valide.
+    envoi_en_cours: Envoi en cours…
+    trop_de_demandes: Trop de demandes d'un coup. Attends une minute et réessaie.
+    erreur_envoi: Le lien n'a pas pu être envoyé. Vérifie ton adresse et réessaie.
+    lien_envoye: 'C''est parti : regarde ta boîte mail (%mail%) et clique sur le lien. Pense à vérifier les spams.'
+    erreur_reseau: Connexion impossible pour l'instant. Vérifie ton réseau et réessaie.
+    erreur_chargement: Ton profil n'a pas pu être chargé. Recharge la page.
+    prenom_requis: Indique ton prénom.
+    ecole_requise: Choisis ton école.
+    annee_requise: Choisis ton année.
+    linkedin_invalide: Le lien LinkedIn doit commencer par https://www.linkedin.com/
+    cv_pas_pdf: Le CV doit être un fichier PDF.
+    cv_trop_gros: Ton CV dépasse 5 Mo. Enregistre-le en PDF plus léger et réessaie.
+    enregistrement: Enregistrement…
+    erreur_cv: Le CV n'a pas pu être enregistré. Réessaie dans un instant.
+    erreur_enregistrement: Ton profil n'a pas pu être enregistré. Réessaie dans un instant.
+    enregistre: C'est enregistré.
+    erreur_cv_ouvrir: Ton CV n'a pas pu être ouvert. Réessaie dans un instant.
+    cv_retire: Ton CV a été retiré.
+    deconnecte: Tu es déconnecté. À bientôt !
+    supprimer_confirmer: Oui, tout supprimer
+    supprimer_attention: Clique encore une fois pour confirmer. Ce n'est pas réversible.
+    supprimer_btn: Supprimer mon compte
+    suppression_en_cours: Suppression…
+    compte_supprime: Ton compte, ton profil et ton CV ont été supprimés. Tu peux recréer un compte quand tu veux.
+    erreur_suppression: La suppression n'a pas marché. Réessaie, ou écris-nous et on s'en occupe.
+
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
   label: "Bientôt"

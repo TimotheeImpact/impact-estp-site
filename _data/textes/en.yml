@@ -569,6 +569,78 @@ profil:
   creer: "Create an account"
   attente: "<b>In the meantime</b>, leave your profile in the talent pool: it will be carried over to your future account."
 
+
+# Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
+compte:
+  label: Member area
+  titre: Your Impact account
+  intro: 'Create your account in ten seconds with your email: your profile and CV stay in one place, ready for internship and job offers.'
+  pourquoi_label: Student
+  pourquoi_titre: What your account gives you
+  pourquoi:
+  - 'Your talent pool profile: school, year, specialisation, what you are looking for.'
+  - 'Your CV kept safe: only you and the Impact team can open it.'
+  - 'Coming soon: apply in one click to offers and to the companies in our interviews.'
+  entreprises_titre: Your company space is on its way
+  entreprises_texte: Company accounts open after student accounts. In the meantime, write to us to receive profiles.
+  entreprises_btn: Write to us
+  connexion_titre: Sign in or create your account
+  connexion_texte: 'No password: enter your email, you receive a link, you click it, you are signed in. If you don''t have an account yet, it is created automatically.'
+  envoyer_lien: Send me my sign-in link
+  connexion_note: By creating an account, you agree that the Impact ESTP association keeps your email and profile, as explained in the <a href="%lien%">privacy policy</a>.
+  connecte_en_tant_que: Signed in
+  deconnexion: Sign out
+  profil_titre: Your profile
+  profil_texte: Only you and the Impact team can see this information. Nothing is published on the site without your written consent.
+  prenom: First name
+  nom: Last name (optional)
+  zone: Where? (city, region, country)
+  zone_exemple: Lyon, Paris area, abroad…
+  linkedin: LinkedIn profile (optional)
+  presentation: A few words about you (optional)
+  presentation_exemple: What you are looking for, what drives you, your experience…
+  cv: CV (PDF, optional)
+  cv_actuel: 'Saved CV:'
+  cv_voir: View
+  cv_retirer: Remove
+  cv_aide: PDF only, 5 MB maximum. A new file replaces the old one.
+  consent_visible: I agree that Impact ESTP may show my profile and CV to companies hiring a profile like mine. I can untick this at any time (<a href="%lien%">privacy</a>).
+  enregistrer: Save my profile
+  supprimer_titre: Delete my account
+  supprimer_texte: Your account, profile and CV are erased immediately and for good.
+  supprimer_btn: Delete my account
+  retour_accueil: Back to home
+  sans_js: 'Your browser is blocking JavaScript: turn it on to sign in to your account.'
+  js:
+    lien_expire: This sign-in link has expired. Ask for a new one below.
+    lien_invalide: This sign-in link no longer works. Ask for a new one below.
+    mail_invalide: Enter a valid email address.
+    envoi_en_cours: Sending…
+    trop_de_demandes: Too many requests at once. Wait a minute and try again.
+    erreur_envoi: The link could not be sent. Check your address and try again.
+    lien_envoye: 'Done: check your inbox (%mail%) and click the link. Remember to look in your spam folder.'
+    erreur_reseau: Cannot connect right now. Check your network and try again.
+    erreur_chargement: Your profile could not be loaded. Reload the page.
+    prenom_requis: Enter your first name.
+    ecole_requise: Choose your school.
+    annee_requise: Choose your year.
+    linkedin_invalide: The LinkedIn link must start with https://www.linkedin.com/
+    cv_pas_pdf: Your CV must be a PDF file.
+    cv_trop_gros: Your CV is larger than 5 MB. Save a lighter PDF and try again.
+    enregistrement: Saving…
+    erreur_cv: Your CV could not be saved. Try again in a moment.
+    erreur_enregistrement: Your profile could not be saved. Try again in a moment.
+    enregistre: Saved.
+    erreur_cv_ouvrir: Your CV could not be opened. Try again in a moment.
+    cv_retire: Your CV has been removed.
+    deconnecte: You are signed out. See you soon!
+    supprimer_confirmer: Yes, delete everything
+    supprimer_attention: Click once more to confirm. This cannot be undone.
+    supprimer_btn: Delete my account
+    suppression_en_cours: Deleting…
+    compte_supprime: Your account, profile and CV have been deleted. You can create a new account whenever you like.
+    erreur_suppression: Deletion did not work. Try again, or write to us and we will take care of it.
+
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
   label: "Coming soon"

@@ -569,6 +569,78 @@ profil:
   creer: "Crea un account"
   attente: "<b>Nel frattempo</b>, lascia il tuo profilo nel bacino di talenti: verrà ripreso nel tuo futuro account."
 
+
+# Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
+compte:
+  label: Area membri
+  titre: Il tuo account Impact
+  intro: 'Crea il tuo account in dieci secondi con la tua e-mail: profilo e CV restano in un unico posto, pronti per le offerte di stage e di lavoro.'
+  pourquoi_label: Studente
+  pourquoi_titre: Cosa ti offre il tuo account
+  pourquoi:
+  - 'Il tuo profilo per il vivaio: scuola, anno, specializzazione, cosa cerchi.'
+  - 'Il tuo CV al sicuro: solo tu e il team Impact potete aprirlo.'
+  - 'Presto: candidarti con un clic alle offerte e alle aziende delle interviste.'
+  entreprises_titre: Lo spazio aziende sta arrivando
+  entreprises_texte: Gli account aziendali apriranno dopo quelli degli studenti. Nel frattempo, scriveteci per ricevere dei profili.
+  entreprises_btn: Scriveteci
+  connexion_titre: Accedi o crea il tuo account
+  connexion_texte: 'Nessuna password: inserisci la tua e-mail, ricevi un link, clicchi e sei dentro. Se non hai ancora un account, viene creato in automatico.'
+  envoyer_lien: Ricevi il link di accesso
+  connexion_note: Creando un account, accetti che l'associazione Impact ESTP conservi la tua e-mail e il tuo profilo, come spiegato nell'<a href="%lien%">informativa sulla privacy</a>.
+  connecte_en_tant_que: Connesso
+  deconnexion: Esci
+  profil_titre: Il tuo profilo
+  profil_texte: Solo tu e il team Impact vedete queste informazioni. Nulla viene pubblicato sul sito senza il tuo consenso scritto.
+  prenom: Nome
+  nom: Cognome (facoltativo)
+  zone: Dove? (città, regione, paese)
+  zone_exemple: Lione, Parigi e dintorni, all'estero…
+  linkedin: Profilo LinkedIn (facoltativo)
+  presentation: Qualche parola su di te (facoltativo)
+  presentation_exemple: Cosa cerchi, cosa ti motiva, le tue esperienze…
+  cv: CV (PDF, facoltativo)
+  cv_actuel: 'CV salvato:'
+  cv_voir: Apri
+  cv_retirer: Rimuovi
+  cv_aide: Solo PDF, massimo 5 MB. Un nuovo file sostituisce il precedente.
+  consent_visible: Accetto che Impact ESTP presenti il mio profilo e il mio CV alle aziende che cercano un profilo come il mio. Posso togliere la spunta in qualsiasi momento (<a href="%lien%">privacy</a>).
+  enregistrer: Salva il mio profilo
+  supprimer_titre: Elimina il mio account
+  supprimer_texte: Account, profilo e CV vengono cancellati subito e definitivamente.
+  supprimer_btn: Elimina il mio account
+  retour_accueil: Torna alla home
+  sans_js: 'Il tuo browser blocca JavaScript: attivalo per accedere al tuo account.'
+  js:
+    lien_expire: Questo link di accesso è scaduto. Richiedine uno nuovo qui sotto.
+    lien_invalide: Questo link di accesso non funziona più. Richiedine uno nuovo qui sotto.
+    mail_invalide: Inserisci un indirizzo e-mail valido.
+    envoi_en_cours: Invio in corso…
+    trop_de_demandes: Troppe richieste in una volta. Aspetta un minuto e riprova.
+    erreur_envoi: Non è stato possibile inviare il link. Controlla l'indirizzo e riprova.
+    lien_envoye: 'Fatto: controlla la tua casella (%mail%) e clicca sul link. Guarda anche nello spam.'
+    erreur_reseau: Connessione impossibile al momento. Controlla la rete e riprova.
+    erreur_chargement: Non è stato possibile caricare il profilo. Ricarica la pagina.
+    prenom_requis: Inserisci il tuo nome.
+    ecole_requise: Scegli la tua scuola.
+    annee_requise: Scegli il tuo anno.
+    linkedin_invalide: Il link LinkedIn deve iniziare con https://www.linkedin.com/
+    cv_pas_pdf: Il CV deve essere un file PDF.
+    cv_trop_gros: Il tuo CV supera 5 MB. Salvalo in un PDF più leggero e riprova.
+    enregistrement: Salvataggio…
+    erreur_cv: Non è stato possibile salvare il CV. Riprova tra un attimo.
+    erreur_enregistrement: Non è stato possibile salvare il profilo. Riprova tra un attimo.
+    enregistre: Salvato.
+    erreur_cv_ouvrir: Non è stato possibile aprire il CV. Riprova tra un attimo.
+    cv_retire: Il tuo CV è stato rimosso.
+    deconnecte: Sei uscito. A presto!
+    supprimer_confirmer: Sì, elimina tutto
+    supprimer_attention: Clicca ancora una volta per confermare. Non si può annullare.
+    supprimer_btn: Elimina il mio account
+    suppression_en_cours: Eliminazione…
+    compte_supprime: Account, profilo e CV sono stati eliminati. Puoi creare un nuovo account quando vuoi.
+    erreur_suppression: L'eliminazione non è riuscita. Riprova, oppure scrivici e ce ne occupiamo noi.
+
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
   label: "Presto"

@@ -1,0 +1,285 @@
+/* Comptes élèves Impact ESTP (lot 1) : connexion par lien magique, profil, CV privé.
+   Base Supabase (Europe). La clé utilisée est la clé publique : la sécurité est assurée côté base
+   (chaque élève ne peut lire et modifier que sa propre ligne et son propre CV, voir supabase/01-comptes-eleves.sql).
+   Aucune page n'est écrite en HTML depuis ce script (Trusted Types) : uniquement textContent, value, hidden. */
+(function () {
+  'use strict';
+  var racine = document.getElementById('compte');
+  if (!racine || !window.supabase || !window.supabase.createClient) return;
+
+  var T = {};
+  try { T = JSON.parse(document.getElementById('compte-textes').textContent) || {}; } catch (e) { T = {}; }
+  var txt = function (k) { return T[k] || k; };
+
+  var params = new URLSearchParams(window.location.search);
+  var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') ||
+    hash.has('access_token') || hash.has('error');
+  if (!ouvert) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var blocs = { ferme: $('c-ferme'), connexion: $('c-connexion'), espace: $('c-espace'), fin: $('c-fin') };
+  var montrer = function (nom) {
+    Object.keys(blocs).forEach(function (k) { if (blocs[k]) blocs[k].hidden = k !== nom; });
+  };
+  var message = function (el, texte, type) {
+    if (!el) return;
+    el.textContent = texte || '';
+    el.hidden = !texte;
+    el.classList.toggle('erreur', type === 'erreur');
+    el.classList.toggle('ok', type === 'ok');
+  };
+
+  var langue = racine.getAttribute('data-langue') || 'fr';
+  var retour = racine.getAttribute('data-retour');
+  if (params.has('essai')) retour += (retour.indexOf('?') === -1 ? '?' : '&') + 'essai';
+
+  var sb = window.supabase.createClient(racine.getAttribute('data-url'), racine.getAttribute('data-cle'), {
+    auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  var BUCKET = 'cv';
+  var MAX_CV = 5 * 1024 * 1024;
+  var utilisateur = null;
+  var profil = null;
+
+  /* ---------- 1. Connexion ---------- */
+  var formConnexion = $('c-form-connexion');
+  var msgConnexion = $('c-msg-connexion');
+  var champMail = $('c-mail');
+
+  // Erreur renvoyée par le lien magique (lien expiré, déjà utilisé…)
+  if (hash.has('error')) {
+    var code = hash.get('error_code') || '';
+    message(msgConnexion, code === 'otp_expired' ? txt('lien_expire') : txt('lien_invalide'), 'erreur');
+    if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
+  if (formConnexion) {
+    formConnexion.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mail = (champMail.value || '').trim();
+      if (!mail || !champMail.checkValidity()) { message(msgConnexion, txt('mail_invalide'), 'erreur'); champMail.focus(); return; }
+      var bouton = formConnexion.querySelector('button[type="submit"]');
+      bouton.disabled = true;
+      message(msgConnexion, txt('envoi_en_cours'));
+      sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: { langue: langue } } })
+        .then(function (r) {
+          bouton.disabled = false;
+          if (r.error) {
+            var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
+            message(msgConnexion, trop ? txt('trop_de_demandes') : txt('erreur_envoi'), 'erreur');
+            return;
+          }
+          message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
+        })
+        .catch(function () { bouton.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+    });
+  }
+
+  /* ---------- 2. Profil ---------- */
+  var form = $('c-form-profil');
+  var msgProfil = $('c-msg-profil');
+  var champs = ['prenom', 'nom', 'annee', 'specialite', 'disponibilite', 'zone', 'linkedin', 'presentation'];
+  var selEcole = $('c-ecole');
+  var ecoleAutre = $('c-ecole-autre');
+  var champCv = $('c-cv');
+
+  var choisirValeur = function (select, valeur) {
+    if (!select) return;
+    var ok = Array.prototype.some.call(select.options, function (o) { return o.value === valeur; });
+    select.value = ok ? valeur : (select.options[0] ? select.options[0].value : '');
+    select.dispatchEvent(new Event('change'));
+  };
+
+  var afficherCv = function () {
+    var nom = profil && profil.cv_nom;
+    $('c-cv-actuel').hidden = !nom;
+    $('c-cv-nom').textContent = nom || '';
+  };
+
+  var remplir = function () {
+    var d = profil || {};
+    champs.forEach(function (k) {
+      var el = form.elements[k];
+      if (!el) return;
+      if (el.tagName === 'SELECT') choisirValeur(el, d[k] || ''); else el.value = d[k] || '';
+    });
+    choisirValeur(selEcole, d.ecole || '');
+    if (ecoleAutre) ecoleAutre.value = d.ecole_autre || '';
+    var cherche = d.recherche || [];
+    form.querySelectorAll('input[name="recherche"]').forEach(function (c) { c.checked = cherche.indexOf(c.value) !== -1; });
+    $('c-visible').checked = !!d.visible_entreprises;
+    afficherCv();
+  };
+
+  var chargerProfil = function () {
+    return sb.from('etudiants').select('*').eq('id', utilisateur.id).maybeSingle().then(function (r) {
+      if (r.error) { message(msgProfil, txt('erreur_chargement'), 'erreur'); profil = null; }
+      else profil = r.data;
+      remplir();
+    });
+  };
+
+  var entrer = function (session) {
+    if (utilisateur && utilisateur.id === session.user.id && !blocs.espace.hidden) return;
+    utilisateur = session.user;
+    $('c-qui').textContent = utilisateur.email || '';
+    montrer('espace');
+    chargerProfil();
+  };
+
+  var cheminCv = function () { return utilisateur.id + '/cv.pdf'; };
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!utilisateur) return;
+    var prenom = form.elements.prenom.value.trim();
+    if (!prenom) { message(msgProfil, txt('prenom_requis'), 'erreur'); form.elements.prenom.focus(); return; }
+    if (!selEcole.value) { message(msgProfil, txt('ecole_requise'), 'erreur'); selEcole.focus(); return; }
+    if (!form.elements.annee.value) { message(msgProfil, txt('annee_requise'), 'erreur'); form.elements.annee.focus(); return; }
+    var lk = form.elements.linkedin.value.trim();
+    if (lk && !/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(lk)) { message(msgProfil, txt('linkedin_invalide'), 'erreur'); form.elements.linkedin.focus(); return; }
+    var fichier = champCv.files && champCv.files[0];
+    if (fichier) {
+      var pdf = fichier.type === 'application/pdf' || /\.pdf$/i.test(fichier.name);
+      if (!pdf) { message(msgProfil, txt('cv_pas_pdf'), 'erreur'); return; }
+      if (fichier.size > MAX_CV) { message(msgProfil, txt('cv_trop_gros'), 'erreur'); return; }
+    }
+
+    var visible = $('c-visible').checked;
+    var ligne = {
+      id: utilisateur.id,
+      prenom: prenom,
+      nom: form.elements.nom.value.trim(),
+      ecole: selEcole.value,
+      ecole_autre: ecoleAutre ? ecoleAutre.value.trim() : '',
+      annee: form.elements.annee.value,
+      specialite: form.elements.specialite.value,
+      recherche: Array.prototype.map.call(form.querySelectorAll('input[name="recherche"]:checked'), function (c) { return c.value; }),
+      disponibilite: form.elements.disponibilite.value.trim(),
+      zone: form.elements.zone.value.trim(),
+      linkedin: lk,
+      presentation: form.elements.presentation.value.trim(),
+      cv_nom: (profil && profil.cv_nom) || '',
+      visible_entreprises: visible,
+      consentement_le: visible ? ((profil && profil.visible_entreprises && profil.consentement_le) || new Date().toISOString()) : null,
+      langue: langue
+    };
+
+    var bouton = $('c-enregistrer');
+    bouton.disabled = true;
+    message(msgProfil, txt('enregistrement'));
+
+    var etape = Promise.resolve();
+    if (fichier) {
+      etape = sb.storage.from(BUCKET).upload(cheminCv(), fichier, { upsert: true, contentType: 'application/pdf', cacheControl: '0' })
+        .then(function (r) {
+          if (r.error) throw new Error('cv');
+          ligne.cv_nom = fichier.name.slice(0, 160);
+        });
+    }
+    etape
+      .then(function () { return sb.from('etudiants').upsert(ligne).select().maybeSingle(); })
+      .then(function (r) {
+        bouton.disabled = false;
+        if (r.error) { message(msgProfil, txt('erreur_enregistrement'), 'erreur'); return; }
+        profil = r.data || ligne;
+        champCv.value = '';
+        afficherCv();
+        message(msgProfil, txt('enregistre'), 'ok');
+      })
+      .catch(function (err) {
+        bouton.disabled = false;
+        message(msgProfil, err && err.message === 'cv' ? txt('erreur_cv') : txt('erreur_reseau'), 'erreur');
+      });
+  });
+
+  $('c-cv-voir').addEventListener('click', function () {
+    // Ouvre l'onglet tout de suite (sinon le navigateur le bloque), puis y charge un lien valable 1 minute.
+    var onglet = window.open('', '_blank');
+    sb.storage.from(BUCKET).createSignedUrl(cheminCv(), 60).then(function (r) {
+      if (r.error || !r.data) { if (onglet) onglet.close(); message(msgProfil, txt('erreur_cv_ouvrir'), 'erreur'); return; }
+      if (onglet) { onglet.opener = null; onglet.location.href = r.data.signedUrl; }
+      else window.location.href = r.data.signedUrl;
+    });
+  });
+
+  $('c-cv-retirer').addEventListener('click', function () {
+    sb.storage.from(BUCKET).remove([cheminCv()]).then(function (r) {
+      if (r.error) { message(msgProfil, txt('erreur_cv'), 'erreur'); return; }
+      return sb.from('etudiants').update({ cv_nom: '' }).eq('id', utilisateur.id).then(function (r2) {
+        if (r2.error) { message(msgProfil, txt('erreur_enregistrement'), 'erreur'); return; }
+        if (profil) profil.cv_nom = '';
+        afficherCv();
+        message(msgProfil, txt('cv_retire'), 'ok');
+      });
+    });
+  });
+
+  /* ---------- 3. Déconnexion et suppression ---------- */
+  $('c-deconnexion').addEventListener('click', function () {
+    sb.auth.signOut().then(function () {
+      utilisateur = null; profil = null;
+      message(msgConnexion, txt('deconnecte'), 'ok');
+      montrer('connexion');
+    });
+  });
+
+  var boutonSuppr = $('c-supprimer');
+  var msgSuppr = $('c-msg-supprimer');
+  var arme = false;
+  boutonSuppr.addEventListener('click', function () {
+    if (!arme) {
+      arme = true;
+      boutonSuppr.textContent = txt('supprimer_confirmer');
+      boutonSuppr.classList.add('danger');
+      message(msgSuppr, txt('supprimer_attention'), 'erreur');
+      window.setTimeout(function () {
+        if (!arme) return;
+        arme = false;
+        boutonSuppr.textContent = txt('supprimer_btn');
+        boutonSuppr.classList.remove('danger');
+        message(msgSuppr, '');
+      }, 10000);
+      return;
+    }
+    arme = false;
+    boutonSuppr.disabled = true;
+    message(msgSuppr, txt('suppression_en_cours'));
+    sb.storage.from(BUCKET).remove([cheminCv()])
+      .then(function () { return sb.rpc('supprimer_mon_compte'); })
+      .then(function (r) {
+        if (r.error) throw r.error;
+        return sb.auth.signOut({ scope: 'local' });
+      })
+      .then(function () {
+        utilisateur = null; profil = null;
+        $('c-fin-texte').textContent = txt('compte_supprime');
+        montrer('fin');
+      })
+      .catch(function () {
+        boutonSuppr.disabled = false;
+        boutonSuppr.textContent = txt('supprimer_btn');
+        boutonSuppr.classList.remove('danger');
+        message(msgSuppr, txt('erreur_suppression'), 'erreur');
+      });
+  });
+
+  /* ---------- 4. Démarrage ---------- */
+  var demarre = false;
+  sb.auth.onAuthStateChange(function (evenement, session) {
+    if (evenement === 'SIGNED_OUT') return;
+    if (session && session.user && (!utilisateur || utilisateur.id !== session.user.id)) {
+      demarre = true;
+      if (window.location.hash && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      // Supabase conseille de ne pas l'appeler directement dans ce rappel : on attend la fin de l'évènement.
+      window.setTimeout(function () { entrer(session); }, 0);
+    }
+  });
+  sb.auth.getSession().then(function (r) {
+    if (demarre) return;
+    var s = r.data && r.data.session;
+    if (s && s.user) entrer(s); else montrer('connexion');
+  }).catch(function () { montrer('connexion'); message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+})();

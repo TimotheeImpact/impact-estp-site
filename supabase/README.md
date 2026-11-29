@@ -1,0 +1,66 @@
+# Comptes élèves : réglages Supabase (à faire une seule fois)
+
+Projet Supabase : `unongkmijrgveiwumrmt` (https://unongkmijrgveiwumrmt.supabase.co).
+Le site utilise uniquement la clé **publique** (publishable), déjà dans `_config.yml`. Ne jamais mettre la clé secrète dans le site ni l'envoyer à qui que ce soit.
+
+## 1. Créer la base (5 minutes)
+
+1. Dans Supabase, ouvre le projet, puis **SQL Editor** (menu de gauche) > **New query**.
+2. Copie tout le contenu du fichier `supabase/01-comptes-eleves.sql` et colle-le.
+3. Clique sur **Run**. Le message « Success. No rows returned » veut dire que c'est bon.
+
+Cela crée la table `etudiants` (un profil par élève), le dossier privé `cv` (PDF, 5 Mo maximum) et les règles de sécurité : chaque élève ne voit et ne modifie que son profil et son CV.
+
+## 2. Dire à Supabase où renvoyer les élèves après le clic sur le lien
+
+**Authentication** > **URL Configuration** :
+
+- **Site URL** : `https://impactestp.fr`
+- **Redirect URLs** > Add URL : `https://impactestp.fr/**`
+
+Sans ce réglage, le lien reçu par mail renvoie vers une page qui n'existe pas.
+
+## 3. Tester (avant l'ouverture à tous)
+
+1. Va sur https://impactestp.fr/mon-profil/?essai (le `?essai` montre l'espace même si les comptes sont fermés).
+2. Mets ton e-mail, clique sur « Recevoir mon lien de connexion », puis clique sur le lien reçu.
+3. Remplis ton profil, ajoute un CV en PDF, enregistre. Recharge la page : tout doit être encore là.
+4. Dans Supabase, **Table Editor** > `etudiants` : ta ligne apparaît. **Storage** > `cv` : ton CV est dans un dossier à ton identifiant.
+
+Important : sans réglage d'envoi de mails (étape 4), Supabase n'envoie les liens **qu'aux membres de ton équipe Supabase** et seulement quelques-uns par heure. Pour le test, utilise l'adresse avec laquelle tu as créé le projet.
+
+## 4. Avant d'ouvrir à tous : envoyer les mails avec Brevo
+
+1. Crée un compte gratuit sur brevo.com avec contact@impactestp.fr, et ajoute le domaine impactestp.fr (Brevo donne des lignes DNS à copier chez OVH).
+2. Dans Brevo : **SMTP & API** > **SMTP** : note le serveur (`smtp-relay.brevo.com`), le port (`587`), l'identifiant et génère une clé SMTP.
+3. Dans Supabase : **Authentication** > **Emails** > **SMTP Settings** > Enable custom SMTP. Expéditeur : `contact@impactestp.fr`, nom : `Impact ESTP`, puis colle serveur, port, identifiant et clé SMTP.
+4. Toujours dans **Emails** > **Templates** > **Magic Link**, tu peux mettre le mail en français (exemple ci-dessous).
+
+```
+Sujet : Ton lien de connexion Impact ESTP
+
+<h2>Ton lien de connexion</h2>
+<p>Clique sur ce lien pour te connecter à ton compte Impact ESTP :</p>
+<p><a href="{{ .ConfirmationURL }}">Me connecter</a></p>
+<p>Ce lien est valable une heure. Si tu n'as rien demandé, ignore ce mail.</p>
+```
+
+Fais la même chose pour le modèle **Confirm signup** (premier mail d'un nouvel élève).
+
+## 5. Ouvrir les comptes à tous
+
+Dans `_config.yml`, passer `comptes_ouverts: false` à `comptes_ouverts: true` (ou demander à Claude). La page Mon profil affiche alors l'espace compte, et la page Confidentialité ajoute les paragraphes sur les comptes.
+
+## Voir les profils des élèves
+
+Supabase > **Table Editor** > `etudiants`. La colonne `visible_entreprises` dit si l'élève accepte qu'on montre son profil et son CV aux entreprises. Pour ouvrir un CV : **Storage** > `cv` > dossier de l'élève > `cv.pdf`.
+
+## Une fois par an : supprimer les comptes inactifs
+
+La page Confidentialité promet de supprimer les comptes sans connexion depuis 2 ans. Dans **SQL Editor** :
+
+```sql
+delete from auth.users where last_sign_in_at < now() - interval '2 years';
+```
+
+(Les CV de ces comptes restent dans Storage : les supprimer à la main dans le dossier `cv`.)

@@ -540,7 +540,7 @@ form.sheet > fieldset.all { border: 0; margin: 0; padding: 0; display: grid; gri
 form.sheet .full { grid-column: 1 / -1; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field label, .chips legend { font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-soft); }
-input[type="text"], input[type="email"], input[type="password"], input[type="search"], select, textarea {
+input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="url"], select, textarea {
   font: inherit; font-size: 1rem; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: var(--paper); color: var(--ink); width: 100%;
 }
@@ -1176,3 +1176,27 @@ footer { padding-block: 72px 40px; }
   nav a { font-size: 0.8rem; }
   .group-link { padding: 5px 9px; font-size: 0.78rem; }
 }
+
+/* ── Mon profil : comptes élèves (assets/js/compte.js) ───────── */
+.compte-aide { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+.compte-petit { margin: 0; color: var(--ink-soft); font-size: 0.85rem; }
+.compte-petit a { color: var(--brand); }
+.compte-msg { margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--brand-tint); font-size: 0.95rem; }
+.compte-msg.ok { border-left: 4px solid var(--leaf-ink); }
+.compte-msg.erreur { border-left: 4px solid #b3261e; background: #fbeceb; color: #7a1c16; }
+.compte-espace { display: flex; flex-direction: column; gap: 22px; max-width: 860px; }
+.compte-barre { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+.compte-barre p { margin: 0; overflow-wrap: anywhere; }
+.compte-barre .label { margin-right: 6px; }
+.compte-cv input[type="file"] { font: inherit; max-width: 100%; }
+.compte-cv-actuel { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 0.95rem; }
+.compte-cv-actuel b { overflow-wrap: anywhere; }
+.compte-danger { padding: 18px 20px; border: 1px dashed var(--line); border-radius: var(--radius); }
+.compte-danger h2 { font-size: 1.1rem; margin: 0 0 6px; }
+.compte-danger p { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
+.compte-danger .compte-msg { margin: 12px 0 0; }
+.btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+.compte-fin { max-width: 640px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.compte-fin p { margin: 0; }
+.compte-attente { align-self: start; }
+[data-theme="sombre"] .compte-msg.erreur { background: #3a1614; color: #ffc9c4; border-left-color: #ff8a80; }

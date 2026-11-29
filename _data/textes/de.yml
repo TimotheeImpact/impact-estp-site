@@ -570,6 +570,78 @@ profil:
   creer: "Konto erstellen"
   attente: "<b>Bis dahin</b> kannst du dein Profil schon in den Talentpool eintragen: Es wird in dein künftiges Konto übernommen."
 
+
+# Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
+compte:
+  label: Mitgliederbereich
+  titre: Dein Impact-Konto
+  intro: 'Erstelle dein Konto in zehn Sekunden mit deiner E-Mail: Profil und Lebenslauf an einem Ort, bereit für Praktikums- und Stellenangebote.'
+  pourquoi_label: Studierende
+  pourquoi_titre: Was dir dein Konto bringt
+  pourquoi:
+  - 'Dein Profil für den Talentpool: Hochschule, Studienjahr, Fachrichtung, Suche.'
+  - 'Dein Lebenslauf sicher abgelegt: nur du und das Impact-Team können ihn öffnen.'
+  - 'Bald: mit einem Klick auf Angebote und bei den Unternehmen aus unseren Interviews bewerben.'
+  entreprises_titre: Der Unternehmensbereich kommt
+  entreprises_texte: Unternehmenskonten öffnen nach den Konten für Studierende. Schreiben Sie uns bis dahin, um Profile zu erhalten.
+  entreprises_btn: Schreiben Sie uns
+  connexion_titre: Anmelden oder Konto erstellen
+  connexion_texte: 'Kein Passwort: E-Mail eingeben, Link erhalten, klicken, angemeldet. Wenn du noch kein Konto hast, wird es automatisch erstellt.'
+  envoyer_lien: Anmeldelink zusenden
+  connexion_note: Mit dem Erstellen eines Kontos bist du einverstanden, dass der Verein Impact ESTP deine E-Mail und dein Profil speichert, wie in der <a href="%lien%">Datenschutzerklärung</a> beschrieben.
+  connecte_en_tant_que: Angemeldet
+  deconnexion: Abmelden
+  profil_titre: Dein Profil
+  profil_texte: Nur du und das Impact-Team sehen diese Angaben. Ohne deine schriftliche Zustimmung wird nichts auf der Website veröffentlicht.
+  prenom: Vorname
+  nom: Nachname (optional)
+  zone: Wo? (Stadt, Region, Land)
+  zone_exemple: Lyon, Großraum Paris, im Ausland…
+  linkedin: LinkedIn-Profil (optional)
+  presentation: Ein paar Worte über dich (optional)
+  presentation_exemple: Was du suchst, was dich antreibt, deine Erfahrungen…
+  cv: Lebenslauf (PDF, optional)
+  cv_actuel: 'Gespeicherter Lebenslauf:'
+  cv_voir: Ansehen
+  cv_retirer: Entfernen
+  cv_aide: Nur PDF, höchstens 5 MB. Eine neue Datei ersetzt die alte.
+  consent_visible: Ich bin einverstanden, dass Impact ESTP mein Profil und meinen Lebenslauf Unternehmen zeigt, die ein Profil wie meines suchen. Ich kann den Haken jederzeit entfernen (<a href="%lien%">Datenschutz</a>).
+  enregistrer: Profil speichern
+  supprimer_titre: Mein Konto löschen
+  supprimer_texte: Konto, Profil und Lebenslauf werden sofort und endgültig gelöscht.
+  supprimer_btn: Mein Konto löschen
+  retour_accueil: Zur Startseite
+  sans_js: 'Dein Browser blockiert JavaScript: aktiviere es, um dich anzumelden.'
+  js:
+    lien_expire: Dieser Anmeldelink ist abgelaufen. Fordere unten einen neuen an.
+    lien_invalide: Dieser Anmeldelink funktioniert nicht mehr. Fordere unten einen neuen an.
+    mail_invalide: Gib eine gültige E-Mail-Adresse ein.
+    envoi_en_cours: Wird gesendet…
+    trop_de_demandes: Zu viele Anfragen auf einmal. Warte eine Minute und versuche es erneut.
+    erreur_envoi: Der Link konnte nicht gesendet werden. Prüfe deine Adresse und versuche es erneut.
+    lien_envoye: 'Erledigt: Schau in dein Postfach (%mail%) und klicke auf den Link. Prüfe auch den Spam-Ordner.'
+    erreur_reseau: Gerade keine Verbindung möglich. Prüfe dein Netzwerk und versuche es erneut.
+    erreur_chargement: Dein Profil konnte nicht geladen werden. Lade die Seite neu.
+    prenom_requis: Gib deinen Vornamen ein.
+    ecole_requise: Wähle deine Hochschule.
+    annee_requise: Wähle dein Studienjahr.
+    linkedin_invalide: Der LinkedIn-Link muss mit https://www.linkedin.com/ beginnen.
+    cv_pas_pdf: Der Lebenslauf muss eine PDF-Datei sein.
+    cv_trop_gros: Dein Lebenslauf ist größer als 5 MB. Speichere ein kleineres PDF und versuche es erneut.
+    enregistrement: Wird gespeichert…
+    erreur_cv: Der Lebenslauf konnte nicht gespeichert werden. Versuche es gleich noch einmal.
+    erreur_enregistrement: Dein Profil konnte nicht gespeichert werden. Versuche es gleich noch einmal.
+    enregistre: Gespeichert.
+    erreur_cv_ouvrir: Dein Lebenslauf konnte nicht geöffnet werden. Versuche es gleich noch einmal.
+    cv_retire: Dein Lebenslauf wurde entfernt.
+    deconnecte: Du bist abgemeldet. Bis bald!
+    supprimer_confirmer: Ja, alles löschen
+    supprimer_attention: Klicke zur Bestätigung noch einmal. Das lässt sich nicht rückgängig machen.
+    supprimer_btn: Mein Konto löschen
+    suppression_en_cours: Wird gelöscht…
+    compte_supprime: Konto, Profil und Lebenslauf wurden gelöscht. Du kannst jederzeit ein neues Konto erstellen.
+    erreur_suppression: Das Löschen hat nicht geklappt. Versuche es erneut oder schreib uns, dann kümmern wir uns darum.
+
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
   label: "Bald"

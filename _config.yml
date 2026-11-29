@@ -192,6 +192,16 @@ newsletter_ouverture: "2026-10-11"
 # Tant que c'est vide, rien n'est envoyé vers Google et la phrase sur Google Sheets n'apparaît pas dans la page Confidentialité.
 vivier_sheets: "https://script.google.com/macros/s/AKfycbz45vOcY6g0rkB1wZaoQwD6f1o99M_1SFPcMPl1ZhU6kj1bmBS6wtLb3d8sDF4jR028/exec"
 
+# ── Comptes élèves (Supabase, lot 1, 29 novembre 2026) ───────
+# Projet Supabase d'Impact ESTP (région Europe). La clé ci-dessous est la clé PUBLIQUE (« publishable ») : elle peut être dans le site.
+# Ne jamais mettre ici la clé secrète (« secret » ou « service_role »).
+# La base se prépare avec le fichier supabase/01-comptes-eleves.sql (mode d'emploi : supabase/README.md).
+supabase_url: "https://unongkmijrgveiwumrmt.supabase.co"
+supabase_cle: "sb_publishable_YXqgxkftSY5VIvjZRQNi-g_Gv4t_fkt"
+# false = la page Mon profil affiche « bientôt » ; on peut quand même tester avec /mon-profil/?essai
+# true = les comptes sont ouverts à tous.
+comptes_ouverts: false
+
 # ── Mentions légales (obligatoires en France) ────────────────
 association: "IMPACT ESTP"
 siren: "106 074 297"
@@ -308,6 +318,7 @@ include:
 exclude:
   - README.md
   - modeles/
+  - supabase/
   - Gemfile
   - Gemfile.lock
   - vendor/

@@ -20,7 +20,8 @@ Für Fragen und Anliegen: {% if site.email != "" %}[{{ site.email }}](mailto:{{ 
 | Bewerbung fürs Team | Name, E-Mail, Hochschule, Studienjahr, Interessen, Nachricht, Lebenslauf und Anschreiben, falls du sie anhängst | Auf deine Bewerbung antworten und das Team organisieren |
 | Kontakt | Name, E-Mail, Betreff, Hochschule oder Unternehmen, falls du sie angibst, Nachricht, Anhänge, falls du welche hinzufügst (höchstens 2) | Auf deine Nachricht antworten |
 | Newsletter | E-Mail, Vorname und Profil (Studium, Unternehmen, Hochschule), falls du sie angibst | Dir einmal im Monat den Newsletter von Impact ESTP schicken |
-| Öffentliches Profil von Studierenden (Seite Unternehmen) | Vorname und Initiale des Nachnamens, Hochschule, Studiengang, gesuchte Art des Praktikums, Dauer, Ort, Vorstellung und Stärken. Nie E-Mail, Telefonnummer oder Foto | Deine Praktikumssuche Unternehmen vorstellen, mit deiner schriftlichen Zustimmung |
+| Öffentliches Profil von Studierenden (Seite Unternehmen) | Vorname und Initiale des Nachnamens, Hochschule, Studiengang, gesuchte Art des Praktikums, Dauer, Ort, Vorstellung und Stärken. Nie E-Mail, Telefonnummer oder Foto | Deine Praktikumssuche Unternehmen vorstellen, mit deiner schriftlichen Zustimmung |{% if site.comptes_ouverts %}
+| Konto für Studierende (Seite Mein Profil) | E-Mail, Vorname, Nachname falls angegeben, Hochschule, Studienjahr, Fachrichtung, Suche, Verfügbarkeit, gewünschter Ort, LinkedIn und Vorstellung falls angegeben, Lebenslauf als PDF falls hochgeladen | Dein Konto verwalten, dir Angebote machen und, nur wenn du das entsprechende Kästchen ankreuzt, dein Profil Unternehmen vorstellen, die einstellen |{% endif %}
 
 Diese Verarbeitung beruht auf deiner **Einwilligung**, die du erteilst, indem du das Kästchen im Formular ankreuzt. Du kannst sie jederzeit widerrufen.
 
@@ -29,6 +30,10 @@ Diese Verarbeitung beruht auf deiner **Einwilligung**, die du erteilst, indem du
 Nur die Mitglieder des Vereinsvorstands. Beim Talentpool bekommt ein Unternehmen dein Profil **nur, wenn du für genau dieses Angebot zugestimmt hast**. Wir verkaufen oder vermieten deine Daten niemals.
 
 Die Formulare laufen über den Dienst FormSubmit (formsubmit.co), der uns die Antworten per E-Mail weiterleitet. Die Website wird von GitHub, Inc. gehostet. Einige dieser Auftragsverarbeiter können Daten in den USA verarbeiten, auf Grundlage des EU-US Data Privacy Framework oder der Standardvertragsklauseln der Europäischen Kommission.
+{% if site.comptes_ouverts %}
+
+Konten und Lebensläufe von Studierenden werden von **Supabase** (Supabase Inc.) auf Servern in der Europäischen Union gespeichert. Dein Lebenslauf liegt in einem privaten Bereich: nur du und der Vorstand des Vereins können ihn öffnen.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Anmeldungen für den Talentpool werden außerdem automatisch in einer privaten **Google-Sheets**-Tabelle gespeichert, die nur der Vorstand des Vereins öffnen kann. Google (Google Ireland Limited sowie Google LLC in den USA auf Grundlage des EU-US Data Privacy Framework) hostet diese Tabelle in unserem Auftrag und nutzt deine Daten nicht für eigene Zwecke.
@@ -40,7 +45,8 @@ Anmeldungen für den Talentpool werden außerdem automatisch in einer privaten *
 - Bewerbung fürs Team: bis zum Ende des laufenden Studienjahres, wenn die Bewerbung nicht erfolgreich ist.
 - Kontaktnachricht: 1 Jahr nach unserem letzten Austausch.
 - Newsletter: bis du dich abmeldest, was jederzeit möglich ist.
-- Öffentliches Profil von Studierenden: bis zum Ende deiner Praktikumssuche, oder früher, wenn du die Entfernung verlangst.
+- Öffentliches Profil von Studierenden: bis zum Ende deiner Praktikumssuche, oder früher, wenn du die Entfernung verlangst.{% if site.comptes_ouverts %}
+- Konto für Studierende: solange du es behältst. Du kannst es jederzeit selbst auf der Seite Mein Profil löschen, zusammen mit Profil und Lebenslauf. Ein Konto ohne Anmeldung seit 2 Jahren wird gelöscht.{% endif %}
 
 ## Deine Rechte
 
@@ -51,6 +57,9 @@ Wenn du der Meinung bist, dass deine Rechte nicht gewahrt werden, kannst du Besc
 ## Cookies und externe Dienste
 
 Diese Website setzt **keine Cookies**.
+{% if site.comptes_ouverts %}
+Wenn du dich in deinem Konto anmeldest, speichert dein Browser deine Sitzung (im lokalen Speicher, nicht in einem Cookie), damit du angemeldet bleibst. Sie wird gelöscht, wenn du dich abmeldest.
+{% endif %}
 {% if site.cloudflare_analytics != "" %}
 Um zu wissen, wie viele Menschen die Website lesen und welche Seiten sie interessieren, nutzen wir **Cloudflare Web Analytics**, einen Dienst zur Reichweitenmessung ohne Cookies. Er erhebt keine Daten, mit denen du identifiziert werden kannst, und verfolgt dich nicht von Website zu Website: Wir sehen nur Gesamtzahlen (Anzahl der Besuche, Seitenaufrufe, Land, verweisende Website). Cloudflare, Inc. kann diese Daten in den USA verarbeiten, auf Grundlage des EU-US Data Privacy Framework.
 {% else %}
