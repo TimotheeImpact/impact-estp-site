@@ -9,13 +9,13 @@
 {%- endcomment %}
 <div class="page-head">
   {%- if site.comptes_ouverts %}
-  <p class="label">{{ c.label }}</p>
-  <h1>{{ c.titre }}</h1>
-  <p class="intro">{{ c.intro }}</p>
+  <p class="label" id="c-tete-label">{{ c.label }}</p>
+  <h1 id="c-tete-titre">{{ c.titre }}</h1>
+  <p class="intro" id="c-tete-intro">{{ c.intro }}</p>
   {%- else %}
-  <p class="label">{{ t.profil.label }}</p>
-  <h1>{{ t.profil.titre }}</h1>
-  <p class="intro">{{ t.profil.intro }}</p>
+  <p class="label" id="c-tete-label">{{ t.profil.label }}</p>
+  <h1 id="c-tete-titre">{{ t.profil.titre }}</h1>
+  <p class="intro" id="c-tete-intro">{{ t.profil.intro }}</p>
   {%- endif %}
 </div>
 
@@ -101,11 +101,54 @@
       <button type="button" class="btn small ghost" id="c-deconnexion">{{ c.deconnexion }}</button>
     </div>
 
+    {%- comment -%} Tableau de bord : jauge du profil, ce qui manque, trois tuiles, raccourcis (rempli par compte.js) {%- endcomment %}
+    <section class="sheet compte-bord" aria-labelledby="t-bord">
+      <h2 class="visually-hidden" id="t-bord">{{ c.bord_titre }}</h2>
+      <div class="compte-jauge">
+        <p class="compte-jauge-t"><label for="c-jauge">{{ c.jauge_label }}</label> <b id="c-pct">0 %</b></p>
+        <progress id="c-jauge" max="100" value="0"></progress>
+        <p class="compte-complet" id="c-complet" hidden>{{ c.complet }}</p>
+        <div id="c-manque-bloc" hidden>
+          <p class="compte-manque-t">{{ c.manque_titre }}</p>
+          <ul class="compte-manque" id="c-manque"></ul>
+        </div>
+      </div>
+      <ul class="compte-tuiles">
+        <li><a class="compte-tuile" href="#c-candidatures"><span class="compte-tuile-l">{{ c.tuile_cand }}</span> <b id="c-t-cand">0</b></a></li>
+        <li><a class="compte-tuile" href="#c-g-presenter"><span class="compte-tuile-l">{{ c.tuile_cv }}</span> <b id="c-t-cv">–</b></a></li>
+        <li><a class="compte-tuile" href="#c-g-visibilite"><span class="compte-tuile-l">{{ c.tuile_visible }}</span> <b id="c-t-visible">–</b></a></li>
+      </ul>
+      <p class="compte-raccourcis">
+        <a class="btn small" href="{{ p | append: '/stages/' | relative_url }}">{{ c.voir_offres }}</a>
+        <a class="btn small ghost" href="{{ p | append: '/interviews/' | relative_url }}">{{ c.voir_interviews }}</a>
+      </p>
+    </section>
+
+    <nav class="compte-nav" aria-label="{{ c.nav_aria }}">
+      <a href="#c-candidatures">{{ c.cand_titre }} <span class="compte-nav-n" id="c-nav-n">0</span></a>
+      <a href="#c-form-profil">{{ c.nav_profil }}</a>
+      <a href="#c-compte">{{ c.nav_compte }}</a>
+    </nav>
+
+    <section class="sheet compte-candidatures" id="c-candidatures" aria-labelledby="t-cand">
+      <h2 id="t-cand" class="sheet-title">{{ c.cand_titre }}</h2>
+      <div id="c-cand-vide">
+        <p class="compte-aide">{{ c.cand_vide }}</p>
+        <p class="compte-raccourcis">
+          <a class="btn small" href="{{ p | append: '/stages/' | relative_url }}">{{ c.voir_offres }}</a>
+          <a class="btn small ghost" href="{{ p | append: '/interviews/' | relative_url }}">{{ c.voir_interviews }}</a>
+        </p>
+      </div>
+      <ol class="cand-liste" id="c-cand-liste" hidden></ol>
+      <p class="compte-msg" id="c-msg-cand" role="status" aria-live="polite" hidden></p>
+    </section>
+
     <form class="sheet" id="c-form-profil" novalidate>
       <fieldset class="all">
         <legend class="visually-hidden">{{ f.ton_profil }}</legend>
         <h2 class="full sheet-title">{{ c.profil_titre }}</h2>
         <p class="full compte-aide">{{ c.profil_texte }}</p>
+        <h3 class="full compte-groupe" id="c-g-qui"><span>1</span> {{ c.groupe_qui }}</h3>
         <div class="field">
           <label for="c-prenom">{{ c.prenom }}</label>
           <input type="text" id="c-prenom" name="prenom" maxlength="60" autocomplete="given-name" required>
@@ -133,6 +176,7 @@
             {%- endfor %}
           </select>
         </div>
+        <h3 class="full compte-groupe" id="c-g-recherche"><span>2</span> {{ c.groupe_recherche }}</h3>
         <fieldset class="chips full">
           <legend>{{ f.je_cherche }}</legend>
           {%- for o in f.recherches %}
@@ -178,6 +222,7 @@
           <label for="c-zone">{{ c.zone }}</label>
           <input type="text" id="c-zone" name="zone" maxlength="120" placeholder="{{ c.zone_exemple }}" required>
         </div>
+        <h3 class="full compte-groupe" id="c-g-presenter"><span>3</span> {{ c.groupe_presenter }}</h3>
         <div class="field full">
           <label for="c-linkedin">{{ c.linkedin }}</label>
           <input type="url" id="c-linkedin" name="linkedin" maxlength="200" placeholder="https://www.linkedin.com/in/…" autocomplete="url">
@@ -194,27 +239,26 @@
             <button type="button" class="btn small ghost" id="c-cv-voir">{{ c.cv_voir }}</button>
             <button type="button" class="btn small ghost" id="c-cv-retirer">{{ c.cv_retirer }}</button>
           </p>
-          <input type="file" id="c-cv" name="cv" accept="application/pdf,.pdf" required>
+          <span class="compte-fichier">
+            <input type="file" id="c-cv" name="cv" accept="application/pdf,.pdf" required>
+            <label for="c-cv" class="btn small" id="c-cv-bouton">{{ c.cv_choisir }}</label>
+            <span class="compte-fichier-nom" id="c-cv-choisi">{{ c.cv_aucun }}</span>
+          </span>
           <span class="compte-petit">{{ c.cv_aide }}</span>
         </div>
 
-        <label class="consent full"><input type="checkbox" id="c-visible" name="visible_entreprises" value="oui"> <span>{{ c.consent_visible | replace: "%lien%", lien_conf }}</span></label>
+        <h3 class="full compte-groupe" id="c-g-visibilite"><span>4</span> {{ c.groupe_visibilite }}</h3>
+        <label class="consent full compte-visible"><input type="checkbox" id="c-visible" name="visible_entreprises" value="oui"> <span>{{ c.consent_visible | replace: "%lien%", lien_conf }}</span></label>
 
-        <div class="full actions">
+        <div class="full compte-enregistrer">
           <button type="submit" class="btn primary" id="c-enregistrer">{{ c.enregistrer }}</button>
+          <span class="compte-modifie" id="c-modifie" hidden>{{ c.modifie }}</span>
+          <p class="compte-msg" id="c-msg-profil" role="status" aria-live="polite" hidden></p>
         </div>
-        <p class="full compte-msg" id="c-msg-profil" role="status" aria-live="polite" hidden></p>
       </fieldset>
     </form>
 
-    <section class="sheet compte-candidatures" id="c-candidatures" aria-labelledby="t-cand">
-      <h2 id="t-cand" class="sheet-title">{{ c.cand_titre }}</h2>
-      <p class="compte-aide" id="c-cand-vide">{{ c.cand_vide }}</p>
-      <ul class="cand-liste" id="c-cand-liste" hidden></ul>
-      <p class="compte-msg" id="c-msg-cand" role="status" aria-live="polite" hidden></p>
-    </section>
-
-    <div class="compte-danger">
+    <div class="compte-danger" id="c-compte">
       <h2>{{ c.supprimer_titre }}</h2>
       <p>{{ c.supprimer_texte }}</p>
       <button type="button" class="btn small ghost" id="c-supprimer">{{ c.supprimer_btn }}</button>

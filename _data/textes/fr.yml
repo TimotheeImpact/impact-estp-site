@@ -578,7 +578,7 @@ compte:
   pourquoi:
   - 'Ton profil pour le vivier : école, année, spécialité, recherche.'
   - 'Ton CV rangé en lieu sûr : seuls toi et l''équipe Impact peuvent l''ouvrir.'
-  - 'Bientôt : postuler en un clic aux offres et aux entreprises des interviews.'
+  - 'Postuler en un clic aux offres Impact et aux entreprises des interviews, puis suivre tes candidatures étape par étape.'
   entreprises_titre: Votre espace entreprise arrive
   entreprises_texte: Les comptes entreprise ouvrent après ceux des étudiants. En attendant, écrivez-nous pour recevoir des profils.
   entreprises_btn: Nous écrire
@@ -627,6 +627,25 @@ compte:
     l: Emploi (CDI ou CDD)
   cand_titre: "Mes candidatures"
   cand_vide: "Tu n'as pas encore postulé. Sous chaque interview et chaque offre Impact, le bouton « Postuler en un clic » envoie ton profil et ton CV."
+  bord_titre: "Ton tableau de bord"
+  jauge_label: "Ton profil est complet à"
+  complet: "Ton profil est complet : tu peux postuler en un clic sous les interviews et les offres Impact."
+  manque_titre: "Pour le compléter, il manque :"
+  tuile_cand: "Candidatures"
+  tuile_cv: "CV"
+  tuile_visible: "Visible par les entreprises"
+  voir_offres: "Voir les offres de stage"
+  voir_interviews: "Voir les interviews"
+  nav_aria: "Sections de ton espace"
+  nav_profil: "Mon profil"
+  nav_compte: "Mon compte"
+  groupe_qui: "Qui es-tu ?"
+  groupe_recherche: "Ce que tu cherches"
+  groupe_presenter: "Pour te présenter"
+  groupe_visibilite: "Visibilité"
+  cv_choisir: "Choisir un PDF"
+  cv_aucun: "Aucun fichier choisi"
+  modifie: "Modifications pas encore enregistrées"
   js:
     lien_expire: Ce lien de connexion a expiré. Demande-en un nouveau ci-dessous.
     lien_invalide: Ce lien de connexion ne fonctionne plus. Demande-en un nouveau ci-dessous.
@@ -663,6 +682,19 @@ compte:
     cand_erreur: "Tes candidatures n'ont pas pu être chargées. Recharge la page."
     cand_le: "le"
     cand_statuts: { envoyee: "Envoyée à Impact", transmise: "Transmise à l'entreprise", entretien: "Entretien prévu", retenue: "Retenue", non_retenue: "Non retenue" }
+    tete_label: "Espace membre"
+    tete_bonjour: "Bonjour %prenom%"
+    tete_titre: "Ton espace Impact"
+    tete_intro: "Ton profil, ton CV et tes candidatures, au même endroit."
+    cv_choisir: "Choisir un PDF"
+    cv_remplacer: "Remplacer par un autre PDF"
+    cv_aucun: "Aucun fichier choisi"
+    cv_ok: "Enregistré"
+    cv_manque: "À ajouter"
+    oui: "Oui"
+    non: "Non"
+    cand_suivi: "Suivi"
+    cand_etapes: ["Envoyée", "Transmise", "Entretien", "Réponse"]
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:

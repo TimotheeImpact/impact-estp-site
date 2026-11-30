@@ -588,7 +588,7 @@ compte:
   pourquoi:
   - 'Il tuo profilo per il vivaio: scuola, anno, specializzazione, cosa cerchi.'
   - 'Il tuo CV al sicuro: solo tu e il team Impact potete aprirlo.'
-  - 'Presto: candidarti con un clic alle offerte e alle aziende delle interviste.'
+  - 'Candidarti con un clic alle offerte Impact e alle aziende delle interviste, poi seguire ogni candidatura passo dopo passo.'
   entreprises_titre: Lo spazio aziende sta arrivando
   entreprises_texte: Gli account aziendali apriranno dopo quelli degli studenti. Nel frattempo, scriveteci per ricevere dei profili.
   entreprises_btn: Scriveteci
@@ -637,6 +637,25 @@ compte:
     l: Lavoro (indeterminato o determinato)
   cand_titre: "Le mie candidature"
   cand_vide: "Non hai ancora inviato candidature. Sotto ogni intervista e ogni offerta Impact, il pulsante «Candidati in un clic» invia il tuo profilo e il tuo CV."
+  bord_titre: "La tua bacheca"
+  jauge_label: "Il tuo profilo è completo al"
+  complet: "Il tuo profilo è completo: puoi candidarti con un clic sotto le interviste e le offerte Impact."
+  manque_titre: "Per completarlo, manca:"
+  tuile_cand: "Candidature"
+  tuile_cv: "CV"
+  tuile_visible: "Visibile alle aziende"
+  voir_offres: "Vedi le offerte di stage"
+  voir_interviews: "Vedi le interviste"
+  nav_aria: "Sezioni del tuo spazio"
+  nav_profil: "Il mio profilo"
+  nav_compte: "Il mio account"
+  groupe_qui: "Chi sei?"
+  groupe_recherche: "Cosa cerchi"
+  groupe_presenter: "Per presentarti"
+  groupe_visibilite: "Visibilità"
+  cv_choisir: "Scegli un PDF"
+  cv_aucun: "Nessun file scelto"
+  modifie: "Modifiche non ancora salvate"
   js:
     lien_expire: Questo link di accesso è scaduto. Richiedine uno nuovo qui sotto.
     lien_invalide: Questo link di accesso non funziona più. Richiedine uno nuovo qui sotto.
@@ -673,6 +692,19 @@ compte:
     cand_erreur: "Non è stato possibile caricare le tue candidature. Ricarica la pagina."
     cand_le: "il"
     cand_statuts: { envoyee: "Inviata a Impact", transmise: "Inoltrata all'azienda", entretien: "Colloquio previsto", retenue: "Accettata", non_retenue: "Non selezionata" }
+    tete_label: "Area membri"
+    tete_bonjour: "Ciao %prenom%"
+    tete_titre: "Il tuo spazio Impact"
+    tete_intro: "Il tuo profilo, il tuo CV e le tue candidature, in un unico posto."
+    cv_choisir: "Scegli un PDF"
+    cv_remplacer: "Sostituisci con un altro PDF"
+    cv_aucun: "Nessun file scelto"
+    cv_ok: "Salvato"
+    cv_manque: "Da aggiungere"
+    oui: "Sì"
+    non: "No"
+    cand_suivi: "Avanzamento"
+    cand_etapes: ["Inviata", "Inoltrata", "Colloquio", "Risposta"]
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:

@@ -106,9 +106,92 @@
     $('c-cv-actuel').hidden = !nom;
     $('c-cv-nom').textContent = nom || '';
     champCv.required = !nom;
+    $('c-cv-bouton').textContent = nom ? txt('cv_remplacer') : txt('cv_choisir');
+    var choisi = champCv.files && champCv.files[0];
+    $('c-cv-choisi').textContent = choisi ? choisi.name : txt('cv_aucun');
   };
 
+  /* ---------- Tableau de bord : bonjour, jauge du profil, ce qui manque, tuiles ---------- */
+  var TETE = ['c-tete-label', 'c-tete-titre', 'c-tete-intro'].map(function (id) { return $(id) ? $(id).textContent : ''; });
+  var teteOrigine = function () {
+    ['c-tete-label', 'c-tete-titre', 'c-tete-intro'].forEach(function (id, i) { if ($(id)) $(id).textContent = TETE[i]; });
+  };
+  var tete = function () {
+    var prenom = profil && profil.prenom;
+    $('c-tete-label').textContent = txt('tete_label');
+    $('c-tete-titre').textContent = prenom ? txt('tete_bonjour').replace('%prenom%', prenom) : txt('tete_titre');
+    $('c-tete-intro').textContent = txt('tete_intro');
+  };
+
+  // Les 11 informations attendues (LinkedIn est facultatif). Le nom affiché est celui du formulaire, dans la langue de la page.
+  var ATTENDUS = [
+    ['c-prenom', function (d) { return d.prenom; }],
+    ['c-nom', function (d) { return d.nom; }],
+    ['c-ecole', function (d) { return d.ecole; }],
+    ['c-annee', function (d) { return d.annee; }],
+    ['c-spe', function (d) { return d.specialite; }],
+    ['recherche', function (d) { return d.recherche && d.recherche.length; }],
+    ['c-dispo-mois', function (d) { return d.disponibilite; }],
+    ['c-duree', function (d) { return d.duree; }],
+    ['c-zone', function (d) { return d.zone; }],
+    ['c-presentation', function (d) { return d.presentation; }],
+    ['c-cv', function (d) { return d.cv_nom; }]
+  ];
+  var champDe = function (cle) {
+    return cle === 'recherche' ? form.querySelector('input[name="recherche"]') : $(cle);
+  };
+  var nomCourt = function (cle) {
+    if (cle === 'recherche') return form.querySelector('fieldset.chips legend').textContent.trim();
+    if (cle === 'c-dispo-mois') return form.querySelector('fieldset.compte-dispo legend').textContent.trim();
+    var lab = form.querySelector('label[for="' + cle + '"]');
+    return lab ? lab.textContent.trim() : cle;
+  };
+
+  var tableau = function () {
+    var d = profil || {};
+    var manque = ATTENDUS.filter(function (a) { return !a[1](d); });
+    var pct = Math.round(100 * (ATTENDUS.length - manque.length) / ATTENDUS.length);
+    $('c-jauge').value = pct;
+    $('c-pct').textContent = pct + ' %';
+    $('c-complet').hidden = manque.length > 0;
+    $('c-manque-bloc').hidden = manque.length === 0;
+    var ul = $('c-manque');
+    while (ul.firstChild) ul.removeChild(ul.firstChild);
+    manque.forEach(function (a) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = nomCourt(a[0]);
+      b.addEventListener('click', function () {
+        var el = champDe(a[0]);
+        if (!el) return;
+        el.scrollIntoView({ block: 'center' });
+        el.focus({ preventScroll: true });
+      });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    $('c-t-cv').textContent = d.cv_nom ? txt('cv_ok') : txt('cv_manque');
+    $('c-t-cv').classList.toggle('manque', !d.cv_nom);
+    $('c-t-visible').textContent = d.visible_entreprises ? txt('oui') : txt('non');
+    tete();
+  };
+
+  /* ---------- Modifications pas encore enregistrées ---------- */
+  var remplissage = false;
+  var modifie = false;
+  var marquerModifie = function (oui) {
+    modifie = oui;
+    $('c-modifie').hidden = !oui;
+  };
+  window.addEventListener('beforeunload', function (e) {
+    if (!modifie) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+
   var remplir = function () {
+    remplissage = true;
     var d = profil || {};
     champs.forEach(function (k) {
       var el = form.elements[k];
@@ -124,6 +207,9 @@
     form.querySelectorAll('input[name="recherche"]').forEach(function (c) { c.checked = cherche.indexOf(c.value) !== -1; });
     $('c-visible').checked = !!d.visible_entreprises;
     afficherCv();
+    remplissage = false;
+    marquerModifie(false);
+    tableau();
   };
 
   var chargerProfil = function () {
@@ -146,7 +232,11 @@
       while (liste.firstChild) liste.removeChild(liste.firstChild);
       liste.hidden = rows.length === 0;
       vide.hidden = rows.length > 0;
+      $('c-t-cand').textContent = rows.length;
+      $('c-nav-n').textContent = rows.length;
       var statuts = T.cand_statuts || {};
+      var etapes = T.cand_etapes || ['1', '2', '3', '4'];
+      var rang = { envoyee: 0, transmise: 1, entretien: 2, retenue: 3, non_retenue: 3 };
       var fmt;
       try { fmt = new Intl.DateTimeFormat(langue, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { fmt = null; }
       rows.forEach(function (c) {
@@ -160,12 +250,24 @@
         date.className = 'cand-date';
         var d = new Date(c.cree_le);
         date.textContent = txt('cand_le') + ' ' + (fmt ? fmt.format(d) : d.toLocaleDateString());
-        var st = document.createElement('span');
-        st.className = 'tag cand-statut cand-' + c.statut;
-        st.textContent = statuts[c.statut] || c.statut;
-        li.appendChild(titre);
-        li.appendChild(date);
-        li.appendChild(st);
+        var haut = document.createElement('div');
+        haut.className = 'cand-haut';
+        haut.appendChild(titre);
+        haut.appendChild(date);
+        li.appendChild(haut);
+        // Suivi en 4 étapes : envoyée, transmise, entretien, réponse (retenue ou non).
+        var ol = document.createElement('ol');
+        ol.className = 'cand-etapes cand-' + c.statut;
+        ol.setAttribute('aria-label', txt('cand_suivi') + ' : ' + (statuts[c.statut] || c.statut));
+        var ici = rang[c.statut] !== undefined ? rang[c.statut] : 0;
+        etapes.forEach(function (nomEtape, i) {
+          var e = document.createElement('li');
+          e.textContent = i === 3 && ici === 3 ? (statuts[c.statut] || nomEtape) : nomEtape;
+          if (i < ici) e.className = 'fait';
+          if (i === ici) { e.className = 'actuel'; e.setAttribute('aria-current', 'step'); }
+          ol.appendChild(e);
+        });
+        li.appendChild(ol);
         if (c.statut === 'envoyee') {
           var b = document.createElement('button');
           b.type = 'button';
@@ -179,7 +281,7 @@
               chargerCandidatures();
             });
           });
-          li.appendChild(b);
+          haut.appendChild(b);
         }
         liste.appendChild(li);
       });
@@ -272,6 +374,8 @@
         profil = r.data || ligne;
         champCv.value = '';
         afficherCv();
+        marquerModifie(false);
+        tableau();
         message(msgProfil, txt('enregistre'), 'ok');
       })
       .catch(function (err) {
@@ -279,6 +383,14 @@
         message(msgProfil, err && err.message === 'cv' ? txt('erreur_cv') : txt('erreur_reseau'), 'erreur');
       });
   });
+
+  var surModif = function (e) {
+    if (remplissage) return;
+    if (e.target === champCv) afficherCv();
+    marquerModifie(true);
+  };
+  form.addEventListener('input', surModif);
+  form.addEventListener('change', surModif);
 
   $('c-cv-voir').addEventListener('click', function () {
     // Ouvre l'onglet tout de suite (sinon le navigateur le bloque), puis y charge un lien valable 1 minute.
@@ -297,6 +409,7 @@
         if (r2.error) { message(msgProfil, txt('erreur_enregistrement'), 'erreur'); return; }
         if (profil) profil.cv_nom = '';
         afficherCv();
+        tableau();
         message(msgProfil, txt('cv_retire'), 'ok');
       });
     });
@@ -306,6 +419,8 @@
   $('c-deconnexion').addEventListener('click', function () {
     sb.auth.signOut().then(function () {
       utilisateur = null; profil = null;
+      marquerModifie(false);
+      teteOrigine();
       message(msgConnexion, txt('deconnecte'), 'ok');
       montrer('connexion');
     });
@@ -340,6 +455,8 @@
       })
       .then(function () {
         utilisateur = null; profil = null;
+        marquerModifie(false);
+        teteOrigine();
         $('c-fin-texte').textContent = txt('compte_supprime');
         montrer('fin');
       })

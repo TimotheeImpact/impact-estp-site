@@ -588,7 +588,7 @@ compte:
   pourquoi:
   - 'Your talent pool profile: school, year, specialisation, what you are looking for.'
   - 'Your CV kept safe: only you and the Impact team can open it.'
-  - 'Coming soon: apply in one click to offers and to the companies in our interviews.'
+  - 'Apply in one click to Impact offers and to the companies in our interviews, then follow each application step by step.'
   entreprises_titre: Your company space is on its way
   entreprises_texte: Company accounts open after student accounts. In the meantime, write to us to receive profiles.
   entreprises_btn: Write to us
@@ -637,6 +637,25 @@ compte:
     l: Job (permanent or fixed-term)
   cand_titre: "My applications"
   cand_vide: "You haven't applied yet. Under every interview and every Impact offer, the “Apply in one click” button sends your profile and CV."
+  bord_titre: "Your dashboard"
+  jauge_label: "Your profile is complete at"
+  complet: "Your profile is complete: you can apply in one click under interviews and Impact offers."
+  manque_titre: "To complete it, add:"
+  tuile_cand: "Applications"
+  tuile_cv: "CV"
+  tuile_visible: "Visible to companies"
+  voir_offres: "See internship offers"
+  voir_interviews: "See the interviews"
+  nav_aria: "Sections of your space"
+  nav_profil: "My profile"
+  nav_compte: "My account"
+  groupe_qui: "Who are you?"
+  groupe_recherche: "What you are looking for"
+  groupe_presenter: "Introduce yourself"
+  groupe_visibilite: "Visibility"
+  cv_choisir: "Choose a PDF"
+  cv_aucun: "No file chosen"
+  modifie: "Changes not saved yet"
   js:
     lien_expire: This sign-in link has expired. Ask for a new one below.
     lien_invalide: This sign-in link no longer works. Ask for a new one below.
@@ -673,6 +692,19 @@ compte:
     cand_erreur: "Your applications could not be loaded. Reload the page."
     cand_le: "on"
     cand_statuts: { envoyee: "Sent to Impact", transmise: "Forwarded to the company", entretien: "Interview scheduled", retenue: "Accepted", non_retenue: "Not selected" }
+    tete_label: "Member area"
+    tete_bonjour: "Hello %prenom%"
+    tete_titre: "Your Impact space"
+    tete_intro: "Your profile, your CV and your applications, all in one place."
+    cv_choisir: "Choose a PDF"
+    cv_remplacer: "Replace with another PDF"
+    cv_aucun: "No file chosen"
+    cv_ok: "Saved"
+    cv_manque: "Missing"
+    oui: "Yes"
+    non: "No"
+    cand_suivi: "Progress"
+    cand_etapes: ["Sent", "Forwarded", "Interview", "Answer"]
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:

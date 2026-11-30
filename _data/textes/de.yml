@@ -589,7 +589,7 @@ compte:
   pourquoi:
   - 'Dein Profil für den Talentpool: Hochschule, Studienjahr, Fachrichtung, Suche.'
   - 'Dein Lebenslauf sicher abgelegt: nur du und das Impact-Team können ihn öffnen.'
-  - 'Bald: mit einem Klick auf Angebote und bei den Unternehmen aus unseren Interviews bewerben.'
+  - 'Mit einem Klick auf Impact-Angebote und bei den Unternehmen aus unseren Interviews bewerben und jede Bewerbung Schritt für Schritt verfolgen.'
   entreprises_titre: Der Unternehmensbereich kommt
   entreprises_texte: Unternehmenskonten öffnen nach den Konten für Studierende. Schreiben Sie uns bis dahin, um Profile zu erhalten.
   entreprises_btn: Schreiben Sie uns
@@ -638,6 +638,25 @@ compte:
     l: Stelle (unbefristet oder befristet)
   cand_titre: "Meine Bewerbungen"
   cand_vide: "Du hast dich noch nicht beworben. Unter jedem Interview und jedem Impact-Angebot schickt der Button „Mit einem Klick bewerben“ dein Profil und deinen Lebenslauf."
+  bord_titre: "Dein Überblick"
+  jauge_label: "Dein Profil ist vollständig zu"
+  complet: "Dein Profil ist vollständig: Du kannst dich unter den Interviews und den Impact-Angeboten mit einem Klick bewerben."
+  manque_titre: "Damit es vollständig ist, fehlt noch:"
+  tuile_cand: "Bewerbungen"
+  tuile_cv: "Lebenslauf"
+  tuile_visible: "Für Unternehmen sichtbar"
+  voir_offres: "Praktikumsangebote ansehen"
+  voir_interviews: "Interviews ansehen"
+  nav_aria: "Bereiche deines Kontos"
+  nav_profil: "Mein Profil"
+  nav_compte: "Mein Konto"
+  groupe_qui: "Wer bist du?"
+  groupe_recherche: "Was du suchst"
+  groupe_presenter: "Stell dich vor"
+  groupe_visibilite: "Sichtbarkeit"
+  cv_choisir: "PDF auswählen"
+  cv_aucun: "Keine Datei ausgewählt"
+  modifie: "Änderungen noch nicht gespeichert"
   js:
     lien_expire: Dieser Anmeldelink ist abgelaufen. Fordere unten einen neuen an.
     lien_invalide: Dieser Anmeldelink funktioniert nicht mehr. Fordere unten einen neuen an.
@@ -674,6 +693,19 @@ compte:
     cand_erreur: "Deine Bewerbungen konnten nicht geladen werden. Lade die Seite neu."
     cand_le: "am"
     cand_statuts: { envoyee: "An Impact gesendet", transmise: "An das Unternehmen weitergeleitet", entretien: "Gespräch geplant", retenue: "Angenommen", non_retenue: "Nicht ausgewählt" }
+    tete_label: "Mitgliederbereich"
+    tete_bonjour: "Hallo %prenom%"
+    tete_titre: "Dein Impact-Bereich"
+    tete_intro: "Dein Profil, dein Lebenslauf und deine Bewerbungen an einem Ort."
+    cv_choisir: "PDF auswählen"
+    cv_remplacer: "Durch ein anderes PDF ersetzen"
+    cv_aucun: "Keine Datei ausgewählt"
+    cv_ok: "Gespeichert"
+    cv_manque: "Fehlt noch"
+    oui: "Ja"
+    non: "Nein"
+    cand_suivi: "Stand"
+    cand_etapes: ["Gesendet", "Weitergeleitet", "Gespräch", "Antwort"]
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
