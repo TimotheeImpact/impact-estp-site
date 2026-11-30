@@ -12,7 +12,9 @@ plateformes:
     lien: "https://open.spotify.com/show/54pEr0nkXxLYUNqw5nmnwK"
   - nom: "Deezer"
     lien: "https://deezer.com/show/1003810721"
-# Amazon Music : à ajouter après validation (même format). Apple Podcasts : en pause.
+  - nom: "Amazon Music"
+    lien: "https://music.amazon.fr/podcasts/ea884c6b-bd2b-44df-bdfa-9b7df48d9ec9/impact-estp"
+# Apple Podcasts : en pause (même format pour l'ajouter).
 
 # Lecteur Spotify intégré dans la page Podcast (chargé seulement au clic, à cause des cookies).
 lecteur: "https://open.spotify.com/embed/show/54pEr0nkXxLYUNqw5nmnwK"
