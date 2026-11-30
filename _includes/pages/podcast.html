@@ -22,6 +22,7 @@
       <p class="label" id="t-plateformes">{{ tp.carte_label }}</p>
       <p class="pod-nom">{{ tp.carte_titre }}</p>
       <p class="pod-desc">{{ tp.carte_texte }}</p>
+      {%- if pod.rythme %}<p class="pod-rythme">{{ tp.rythme }}</p>{% endif %}
       {%- assign dernier = episodes | first %}
       {%- if dernier %}
       {%- include trad.html doc=dernier %}
@@ -43,6 +44,12 @@
       {%- endif %}
     </div>
   </div>
+  {%- if pod.lecteur and pod.lecteur != "" %}
+  <div class="pod-lecteur" data-spotify="{{ pod.lecteur }}" data-titre="{{ tp.lecteur_titre }}">
+    <button type="button" class="pod-spotify">{% include logo-spotify.html taille=20 %}{{ tp.lecteur_btn }}</button>
+    <p class="pod-note">{{ tp.lecteur_note }}</p>
+  </div>
+  {%- endif %}
 </section>
 
 <div class="folds">

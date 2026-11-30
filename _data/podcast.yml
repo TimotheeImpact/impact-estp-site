@@ -10,6 +10,16 @@
 plateformes:
   - nom: "Spotify"
     lien: "https://open.spotify.com/show/54pEr0nkXxLYUNqw5nmnwK"
+  - nom: "Deezer"
+    lien: "https://deezer.com/show/1003810721"
+# Amazon Music : à ajouter après validation (même format). Apple Podcasts : en pause.
+
+# Lecteur Spotify intégré dans la page Podcast (chargé seulement au clic, à cause des cookies).
+lecteur: "https://open.spotify.com/embed/show/54pEr0nkXxLYUNqw5nmnwK"
+
+# Rythme de sortie affiché sous la carte (texte « rythme » dans _data/textes). Mettre false pour le cacher.
+# Demande de Timo : 2 épisodes par semaine (mardi et vendredi) jusqu'au 1er janvier 2027.
+rythme: true
 
 rss: "https://anchor.fm/s/11858edb4/podcast/rss"
 

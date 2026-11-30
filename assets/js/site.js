@@ -138,6 +138,23 @@
     }
   }
 
+  // Lecteur Spotify du podcast chargé seulement au clic (cookies)
+  document.querySelectorAll('.pod-lecteur[data-spotify]').forEach(function (z) {
+    var src = z.getAttribute('data-spotify') || '';
+    var b = z.querySelector('button');
+    if (!/^https:\/\/open\.spotify\.com\/embed\//.test(src) || !b) return;
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = src + (src.indexOf('?') === -1 ? '?' : '&') + 'utm_source=generator';
+      f.title = z.getAttribute('data-titre') || 'Spotify';
+      f.height = '352';
+      f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      f.loading = 'lazy';
+      z.replaceChildren(f);
+      z.classList.add('charge');
+    });
+  });
+
   // Lecteur YouTube chargé seulement au clic, ou au clic sur un chapitre (démarre au bon moment)
   var lancer = function (p, debut) {
     if (!/^[A-Za-z0-9_-]{6,20}$/.test(p.getAttribute('data-youtube') || '')) return;
