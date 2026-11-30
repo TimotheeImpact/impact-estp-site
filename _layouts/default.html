@@ -67,6 +67,10 @@
   <script src="{{ '/assets/js/lib/supabase-2.119.0.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/compte.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
+  {%- if page.entreprise and site.supabase_url != "" %}
+  <script src="{{ '/assets/js/lib/supabase-2.119.0.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/entreprise.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- endif %}
   {%- if site.supabase_url != "" %}
   {%- capture _alerte %}{% if site.formulaire_contact contains "formsubmit.co/" %}{{ site.formulaire_contact | replace: "formsubmit.co/", "formsubmit.co/ajax/" }}{% endif %}{% endcapture %}
   {%- assign _pp = page.prefixe | default: "" %}

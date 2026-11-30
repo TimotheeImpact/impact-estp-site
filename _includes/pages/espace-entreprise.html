@@ -1,0 +1,181 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign e = t.espace_entreprise -%}
+{%- assign f = t.formulaire -%}
+{%- capture lien_conf %}{{ p | append: '/confidentialite/' | relative_url }}{% endcapture %}
+{%- capture lien_offres %}{{ p | append: '/partenaires/' | relative_url }}{% endcapture %}
+{%- capture lien_rdv %}{{ p | append: '/contact/' | relative_url }}?objet={{ 'Partenariat entreprise' | uri_escape }}{% endcapture %}
+{%- capture _alerte %}{% if site.formulaire_contact contains "formsubmit.co/" %}{{ site.formulaire_contact | replace: "formsubmit.co/", "formsubmit.co/ajax/" }}{% endif %}{% endcapture %}
+{%- comment -%}
+  Espace entreprise (lot 3, Supabase). Une entreprise demande un accès ; Impact valide le compte et ouvre l'accès
+  au vivier pour les clients (décision de Timo du 30 novembre 2026). Tout le fonctionnement est dans assets/js/entreprise.js,
+  la sécurité dans supabase/04-comptes-entreprises.sql. Tant que comptes_entreprises_ouverts est false, la page n'est visible
+  qu'avec ?essai (ou si l'on est déjà connecté sur l'appareil).
+{%- endcomment %}
+<div class="page-head">
+  <p class="label" id="e-tete-label">{{ e.label }}</p>
+  <h1 id="e-tete-titre">{{ e.titre }}</h1>
+  <p class="intro">{{ e.intro }}</p>
+</div>
+
+<div id="espace-entreprise" class="compte entreprise" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-ouvert="{{ site.comptes_entreprises_ouverts }}" data-langue="{{ page.lang | default: 'fr' }}" data-retour="{{ page.url | absolute_url }}" data-alerte="{{ _alerte | strip }}">
+  <script type="application/json" id="entreprise-textes">{{ e.js | jsonify }}</script>
+  <script type="application/json" id="entreprise-listes">{"mois": {{ t.commun.mois | split: "," | jsonify }}, "specialites": {{ f.specialites | jsonify }}, "annees": {{ f.annees | jsonify }}, "recherches": {{ f.recherches | jsonify }}}</script>
+
+  {%- comment -%} 1. Pas encore ouvert {%- endcomment %}
+  <div class="pool" id="e-ferme"{% if site.comptes_entreprises_ouverts %} hidden{% endif %}>
+    <div class="why">
+      <div class="profile-cards">
+        <div class="profile-card">
+          <p class="label">{{ e.contenu_label }}</p>
+          <h2>{{ e.contenu_titre }}</h2>
+          <ul>
+            {%- for l in e.contenu %}
+            <li>{{ l }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sheet compte-attente">
+      <p class="form-closed">{{ e.bientot }}</p>
+      <div class="profile-wait">
+        <a class="btn primary" href="{{ lien_rdv }}">{{ e.rdv }}</a>
+        <a class="btn ghost" href="{{ lien_offres }}">{{ e.voir_offres }}</a>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} 2. Connexion par lien magique {%- endcomment %}
+  <div class="pool" id="e-connexion" hidden>
+    <div class="why">
+      <div class="profile-cards">
+        <div class="profile-card">
+          <p class="label">{{ e.contenu_label }}</p>
+          <h2>{{ e.contenu_titre }}</h2>
+          <ul>
+            {%- for l in e.contenu %}
+            <li>{{ l }}</li>
+            {%- endfor %}
+          </ul>
+          <p class="compte-petit">{{ e.reserve }} <a href="{{ lien_offres }}">{{ e.voir_offres }}</a></p>
+        </div>
+      </div>
+    </div>
+    <form class="sheet" id="e-form-connexion" novalidate>
+      <fieldset class="all">
+        <legend class="visually-hidden">{{ e.connexion_titre }}</legend>
+        <h2 class="full sheet-title">{{ e.connexion_titre }}</h2>
+        <p class="full compte-aide">{{ e.connexion_texte }}</p>
+        <div class="field full">
+          <label for="e-mail">{{ e.mail_pro }}</label>
+          <input type="email" id="e-mail" name="email" placeholder="{{ e.mail_exemple }}" autocomplete="email" required>
+        </div>
+        <div class="full actions">
+          <button type="submit" class="btn primary">{{ e.envoyer_lien }}</button>
+        </div>
+        <p class="full compte-msg" id="e-msg-connexion" role="status" aria-live="polite" hidden></p>
+        <p class="full compte-petit">{{ e.connexion_note | replace: "%lien%", lien_conf }}</p>
+      </fieldset>
+    </form>
+  </div>
+
+  {%- comment -%} Barre « connecté » commune aux états suivants {%- endcomment %}
+  <div class="compte-barre" id="e-barre" hidden>
+    <p><span class="label">{{ e.connecte }}</span> <b id="e-qui"></b></p>
+    <button type="button" class="btn small ghost" id="e-deconnexion">{{ e.deconnexion }}</button>
+  </div>
+
+  {%- comment -%} 3. Demande d'accès (première connexion) {%- endcomment %}
+  <form class="sheet entreprise-bloc" id="e-form-demande" novalidate hidden>
+    <fieldset class="all">
+      <legend class="visually-hidden">{{ e.demande_titre }}</legend>
+      <h2 class="full sheet-title">{{ e.demande_titre }}</h2>
+      <p class="full compte-aide">{{ e.demande_texte }}</p>
+      <div class="field">
+        <label for="e-nom-entreprise">{{ e.champ_entreprise }}</label>
+        <input type="text" id="e-nom-entreprise" name="nom_entreprise" maxlength="120" autocomplete="organization" required>
+      </div>
+      <div class="field">
+        <label for="e-site">{{ e.champ_site }}</label>
+        <input type="url" id="e-site" name="site" maxlength="200" placeholder="https://" autocomplete="url">
+      </div>
+      <div class="field">
+        <label for="e-contact">{{ e.champ_contact }}</label>
+        <input type="text" id="e-contact" name="contact_nom" maxlength="120" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="e-fonction">{{ e.champ_fonction }}</label>
+        <input type="text" id="e-fonction" name="fonction" maxlength="120" autocomplete="organization-title" placeholder="{{ e.champ_fonction_exemple }}" required>
+      </div>
+      <div class="field full">
+        <label for="e-besoin">{{ e.champ_besoin }}</label>
+        <textarea id="e-besoin" name="message" maxlength="1000" placeholder="{{ e.champ_besoin_exemple }}"></textarea>
+      </div>
+      <div class="full actions">
+        <button type="submit" class="btn primary" id="e-demander">{{ e.demander }}</button>
+      </div>
+      <p class="full compte-msg" id="e-msg-demande" role="status" aria-live="polite" hidden></p>
+    </fieldset>
+  </form>
+
+  {%- comment -%} 4. En attente, refusé, ou validé sans offre en cours {%- endcomment %}
+  <div class="sheet entreprise-bloc entreprise-etat" id="e-etat" hidden>
+    <p class="label" id="e-etat-label"></p>
+    <h2 class="sheet-title" id="e-etat-titre"></h2>
+    <p id="e-etat-texte"></p>
+    <p class="compte-raccourcis">
+      <a class="btn primary" href="{{ lien_rdv }}">{{ e.rdv }}</a>
+      <a class="btn ghost" href="{{ lien_offres }}">{{ e.voir_offres }}</a>
+    </p>
+  </div>
+
+  {%- comment -%} 5. L'espace d'un client : vivier, candidatures reçues, profils signalés {%- endcomment %}
+  <div class="compte-espace entreprise-espace" id="e-espace" hidden>
+    <p class="compte-petit" id="e-acces"></p>
+    <div class="entreprise-onglets" role="tablist" aria-label="{{ e.onglets_aria }}">
+      <button type="button" role="tab" id="e-tab-vivier" aria-controls="e-p-vivier" aria-selected="true">{{ e.onglet_vivier }} <span class="compte-nav-n" id="e-n-vivier">0</span></button>
+      <button type="button" role="tab" id="e-tab-cand" aria-controls="e-p-cand" aria-selected="false" tabindex="-1">{{ e.onglet_cand }} <span class="compte-nav-n" id="e-n-cand">0</span></button>
+      <button type="button" role="tab" id="e-tab-interets" aria-controls="e-p-interets" aria-selected="false" tabindex="-1">{{ e.onglet_interets }} <span class="compte-nav-n" id="e-n-interets">0</span></button>
+    </div>
+
+    <section class="entreprise-panneau" id="e-p-vivier" role="tabpanel" aria-labelledby="e-tab-vivier">
+      <form class="entreprise-filtres" id="e-filtres" role="search">
+        <div class="field">
+          <label for="e-f-texte">{{ e.f_texte }}</label>
+          <input type="search" id="e-f-texte" placeholder="{{ e.f_texte_exemple }}">
+        </div>
+        <div class="field">
+          <label for="e-f-spe">{{ f.specialite }}</label>
+          <select id="e-f-spe"><option value="">{{ e.f_toutes }}</option>{% for o in f.specialites %}<option value="{{ o.v }}">{{ o.l }}</option>{% endfor %}</select>
+        </div>
+        <div class="field">
+          <label for="e-f-annee">{{ f.annee }}</label>
+          <select id="e-f-annee"><option value="">{{ e.f_toutes }}</option>{% for o in f.annees %}<option value="{{ o.v }}">{{ o.l }}</option>{% endfor %}</select>
+        </div>
+        <div class="field">
+          <label for="e-f-type">{{ f.je_cherche }}</label>
+          <select id="e-f-type"><option value="">{{ e.f_tout }}</option>{% for o in f.recherches %}{% if o.v != "Être informé" %}<option value="{{ o.v }}">{{ o.l }}</option>{% endif %}{% endfor %}</select>
+        </div>
+      </form>
+      <p class="compte-petit" id="e-v-compte" role="status" aria-live="polite"></p>
+      <ul class="eleves" id="e-v-liste"></ul>
+      <p class="compte-aide" id="e-v-vide" hidden>{{ e.vivier_vide }}</p>
+    </section>
+
+    <section class="entreprise-panneau" id="e-p-cand" role="tabpanel" aria-labelledby="e-tab-cand" hidden>
+      <p class="compte-aide">{{ e.cand_texte }}</p>
+      <ul class="eleves" id="e-c-liste"></ul>
+      <p class="compte-aide" id="e-c-vide" hidden>{{ e.cand_vide }}</p>
+    </section>
+
+    <section class="entreprise-panneau" id="e-p-interets" role="tabpanel" aria-labelledby="e-tab-interets" hidden>
+      <p class="compte-aide">{{ e.interets_texte }}</p>
+      <ul class="eleves" id="e-i-liste"></ul>
+      <p class="compte-aide" id="e-i-vide" hidden>{{ e.interets_vide }}</p>
+    </section>
+    <p class="compte-msg" id="e-msg" role="status" aria-live="polite" hidden></p>
+  </div>
+
+  <noscript><p class="form-closed">{{ t.compte.sans_js }}</p></noscript>
+</div>

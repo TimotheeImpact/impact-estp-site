@@ -101,7 +101,7 @@ layout: default
     {%- if src.entreprise_id and src.entreprise_id != "" %}{% assign nb_offres = site.data.offres_stage | where: "entreprise_id", src.entreprise_id | size %}{% endif %}
     {%- capture lien_postuler %}{{ p | append: '/contact/' | relative_url }}?objet={{ 'Candidature spontanée' | uri_escape }}&amp;offre={{ src.entreprise | uri_escape }}{% endcapture %}
     {%- capture cible_id %}{% if src.entreprise_id and src.entreprise_id != "" %}{{ src.entreprise_id }}{% else %}{{ src.entreprise | slugify: "latin" }}{% endif %}{% endcapture %}
-    <div class="postuler" data-postuler data-cible-type="entreprise" data-cible-id="{{ cible_id | strip }}" data-cible-nom="{{ src.entreprise | escape }}">
+    <div class="postuler" data-postuler data-cible-type="entreprise" data-cible-id="{{ cible_id | strip }}" data-entreprise-id="{{ cible_id | strip }}" data-cible-nom="{{ src.entreprise | escape }}">
       <div class="postuler-txt">
         <p class="label">{{ t.interview.postuler_label }}</p>
         <p class="postuler-t">{{ t.interview.postuler_titre | replace: "%entreprise%", src.entreprise }}</p>

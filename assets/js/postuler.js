@@ -34,6 +34,8 @@
   };
 
   var session = lireSession();
+  // Un compte entreprise connecté sur cet appareil ne postule pas : on laisse les boutons habituels.
+  try { if (window.localStorage.getItem('impact-role') === 'entreprise') session = null; } catch (e) { /* rien */ }
 
   // Pas connecté : on garde le bouton habituel (formulaire de contact) et, si les comptes sont ouverts, on propose d'en créer un.
   if (!session) {
@@ -175,17 +177,27 @@
       }).then(function (rows) {
         eleve = rows && rows[0];
         if (!eleve || !eleve.nom || !eleve.cv_nom) throw new Error('profil');
-        return api('candidatures', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({
-            etudiant_id: uid,
-            cible_type: z.getAttribute('data-cible-type'),
-            cible_id: z.getAttribute('data-cible-id'),
-            cible_nom: nom.slice(0, 200),
-            page: window.location.pathname.slice(0, 300),
-            message: zoneTexte.value.trim().slice(0, 600)
-          })
+        var ligne = {
+          etudiant_id: uid,
+          cible_type: z.getAttribute('data-cible-type'),
+          cible_id: z.getAttribute('data-cible-id'),
+          entreprise_id: (z.getAttribute('data-entreprise-id') || '').slice(0, 120),
+          cible_nom: nom.slice(0, 200),
+          page: window.location.pathname.slice(0, 300),
+          message: zoneTexte.value.trim().slice(0, 600)
+        };
+        var poster = function () {
+          return api('candidatures', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify(ligne)
+          });
+        };
+        // Tant que la base n'a pas la colonne entreprise_id (supabase/04-comptes-entreprises.sql), on renvoie sans elle.
+        return poster().then(function (x) {
+          if (x.r.status !== 400 || !('entreprise_id' in ligne)) return x;
+          delete ligne.entreprise_id;
+          return poster();
         });
       }).then(function (x) {
         if (x.r.status === 409) return 'deja';

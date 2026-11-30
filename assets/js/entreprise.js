@@ -1,0 +1,445 @@
+/* Espace entreprise Impact ESTP (lot 3) : connexion par lien magique, demande d'accès, puis pour les clients
+   le vivier (profils visibles), les candidatures transmises par Impact et les profils signalés.
+   La sécurité est côté base (supabase/04-comptes-entreprises.sql) : sans validation ET sans accès ouvert par Impact,
+   la base ne renvoie aucun profil, aucun CV, aucune candidature, quoi que fasse ce script.
+   Aucun HTML écrit depuis ce script (Trusted Types) : uniquement createElement et textContent. */
+(function () {
+  'use strict';
+  var racine = document.getElementById('espace-entreprise');
+  if (!racine || !window.supabase || !window.supabase.createClient) return;
+
+  var lireJson = function (id) {
+    try { return JSON.parse(document.getElementById(id).textContent) || {}; } catch (e) { return {}; }
+  };
+  var T = lireJson('entreprise-textes');
+  var L = lireJson('entreprise-listes');
+  var txt = function (k) { return T[k] || k; };
+
+  var params = new URLSearchParams(window.location.search);
+  var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') || hash.has('access_token') || hash.has('error');
+  if (!ouvert) {
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        if (/^sb-.+-auth-token$/.test(window.localStorage.key(i) || '')) { ouvert = true; break; }
+      }
+    } catch (e) { /* stockage bloqué */ }
+  }
+  if (!ouvert) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, texte) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (texte !== undefined && texte !== null && texte !== '') n.textContent = texte;
+    return n;
+  };
+  var vider = function (n) { while (n.firstChild) n.removeChild(n.firstChild); };
+  var message = function (m, texte, type) {
+    if (!m) return;
+    m.textContent = texte || '';
+    m.hidden = !texte;
+    m.classList.toggle('erreur', type === 'erreur');
+    m.classList.toggle('ok', type === 'ok');
+  };
+
+  var langue = racine.getAttribute('data-langue') || 'fr';
+  var alerte = racine.getAttribute('data-alerte') || '';
+  var retour = racine.getAttribute('data-retour');
+  if (params.has('essai')) retour += (retour.indexOf('?') === -1 ? '?' : '&') + 'essai';
+  var fmtDate;
+  try { fmtDate = new Intl.DateTimeFormat(langue, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { fmtDate = null; }
+  var dateLisible = function (d) { var x = new Date(d); return fmtDate ? fmtDate.format(x) : x.toLocaleDateString(); };
+
+  var sb = window.supabase.createClient(racine.getAttribute('data-url'), racine.getAttribute('data-cle'), {
+    auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  var blocs = { ferme: $('e-ferme'), connexion: $('e-connexion'), demande: $('e-form-demande'), etat: $('e-etat'), espace: $('e-espace') };
+  var montrer = function (nom) {
+    Object.keys(blocs).forEach(function (k) { if (blocs[k]) blocs[k].hidden = k !== nom; });
+    $('e-barre').hidden = nom === 'connexion' || nom === 'ferme';
+  };
+  var titreOrigine = $('e-tete-titre').textContent;
+
+  var utilisateur = null;
+  var compte = null;
+
+  // Prévient d'une action à Impact par mail (au mieux, jamais bloquant).
+  var prevenir = function (sujet, champs) {
+    if (!alerte) return;
+    var corps = { _subject: sujet, _template: 'table', _replyto: (utilisateur && utilisateur.email) || '' };
+    Object.keys(champs).forEach(function (k) { corps[k] = champs[k]; });
+    fetch(alerte, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corps) })
+      .catch(function () { /* pas grave */ });
+  };
+
+  /* ---------- 1. Connexion ---------- */
+  var formConnexion = $('e-form-connexion');
+  var msgConnexion = $('e-msg-connexion');
+  if (hash.has('error')) {
+    message(msgConnexion, hash.get('error_code') === 'otp_expired' ? txt('lien_expire') : txt('lien_invalide'), 'erreur');
+    if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  formConnexion.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var champ = $('e-mail');
+    var mail = (champ.value || '').trim();
+    if (!mail || !champ.checkValidity()) { message(msgConnexion, txt('mail_invalide'), 'erreur'); champ.focus(); return; }
+    var bouton = formConnexion.querySelector('button[type="submit"]');
+    bouton.disabled = true;
+    message(msgConnexion, txt('envoi_en_cours'));
+    sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: { langue: langue, role: 'entreprise' } } })
+      .then(function (r) {
+        bouton.disabled = false;
+        if (r.error) {
+          var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
+          message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
+          return;
+        }
+        message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
+      })
+      .catch(function () { bouton.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+  });
+
+  /* ---------- 2. Demande d'accès ---------- */
+  var formDemande = $('e-form-demande');
+  var msgDemande = $('e-msg-demande');
+  formDemande.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!utilisateur) return;
+    var manque = Array.prototype.filter.call(formDemande.querySelectorAll('[required]'), function (c) { return !c.value.trim(); })[0];
+    if (manque) {
+      var lab = formDemande.querySelector('label[for="' + manque.id + '"]');
+      message(msgDemande, txt('champ_manquant').replace('%champ%', lab ? lab.textContent : ''), 'erreur');
+      manque.focus();
+      return;
+    }
+    var site = formDemande.elements.site.value.trim();
+    if (site && !/^https?:\/\/\S+\.\S+/i.test(site)) { message(msgDemande, txt('site_invalide'), 'erreur'); formDemande.elements.site.focus(); return; }
+    var ligne = {
+      id: utilisateur.id,
+      nom_entreprise: formDemande.elements.nom_entreprise.value.trim(),
+      contact_nom: formDemande.elements.contact_nom.value.trim(),
+      fonction: formDemande.elements.fonction.value.trim(),
+      site: site,
+      message: formDemande.elements.message.value.trim()
+    };
+    var bouton = $('e-demander');
+    bouton.disabled = true;
+    message(msgDemande, txt('envoi_en_cours'));
+    sb.from('entreprises_comptes').insert(ligne).then(function (r) {
+      bouton.disabled = false;
+      if (r.error) { message(msgDemande, txt('erreur_enregistrement'), 'erreur'); return; }
+      prevenir('Demande d\'accès entreprise : ' + ligne.nom_entreprise, {
+        'Entreprise': ligne.nom_entreprise, 'Contact': ligne.contact_nom, 'Fonction': ligne.fonction,
+        'E-mail': utilisateur.email || '', 'Site': ligne.site, 'Besoin': ligne.message,
+        'À faire': 'Supabase > Table Editor > entreprises_comptes : statut, acces_vivier, acces_jusqu_au, entreprise_id'
+      });
+      charger();
+    });
+  });
+
+  /* ---------- 3. États : en attente, refusé, sans offre en cours ---------- */
+  var etat = function (prefixe, date) {
+    $('e-etat-label').textContent = txt(prefixe + '_label');
+    $('e-etat-titre').textContent = txt(prefixe + '_titre');
+    $('e-etat-texte').textContent = txt(prefixe + '_texte').replace('%date%', date || '');
+    montrer('etat');
+  };
+
+  var aujourdhui = function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+  var charger = function () {
+    sb.from('entreprises_comptes').select('*').eq('id', utilisateur.id).maybeSingle().then(function (r) {
+      if (r.error) { etat('erreur'); return; }
+      compte = r.data;
+      if (!compte) { $('e-tete-titre').textContent = titreOrigine; montrer('demande'); return; }
+      $('e-tete-titre').textContent = txt('bonjour').replace('%entreprise%', compte.nom_entreprise || '');
+      if (compte.statut === 'refuse') { etat('refuse'); return; }
+      if (compte.statut !== 'valide') { etat('attente'); return; }
+      var fini = compte.acces_jusqu_au && compte.acces_jusqu_au < aujourdhui();
+      if (!compte.acces_vivier || fini) { etat(fini ? 'fin' : 'sans_acces', fini ? dateLisible(compte.acces_jusqu_au) : ''); return; }
+      $('e-acces').textContent = compte.acces_jusqu_au ? txt('acces_jusqu').replace('%date%', dateLisible(compte.acces_jusqu_au)) : txt('acces_ok');
+      montrer('espace');
+      chargerTout();
+    });
+  };
+
+  /* ---------- 4. L'espace client ---------- */
+  var libelle = function (liste, v) {
+    var o = (L[liste] || []).filter(function (x) { return x.v === v; })[0];
+    return o ? o.l : v;
+  };
+  var dispoLisible = function (d) {
+    var m = /^(\d{4})-(\d{2})$/.exec(d || '');
+    if (!m) return '';
+    var mois = (L.mois || [])[parseInt(m[2], 10) - 1] || m[2];
+    return mois.charAt(0).toUpperCase() + mois.slice(1) + ' ' + m[1];
+  };
+  var sansAccents = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+
+  var COLONNES = 'id, prenom, nom, ecole, ecole_autre, annee, specialite, recherche, disponibilite, duree, zone, linkedin, presentation, cv_nom, modifie_le';
+  var vivier = [];
+  var interets = {};
+  var msg = $('e-msg');
+
+  var ouvrirCv = function (eleve) {
+    var onglet = window.open('', '_blank');
+    sb.storage.from('cv').createSignedUrl(eleve.id + '/cv.pdf', 60).then(function (r) {
+      if (r.error || !r.data) { if (onglet) onglet.close(); message(msg, txt('erreur_cv'), 'erreur'); return; }
+      if (onglet) { onglet.opener = null; onglet.location.href = r.data.signedUrl; } else window.location.href = r.data.signedUrl;
+    });
+  };
+
+  var carte = function (eleve, extra) {
+    var li = el('li', 'eleve');
+    var haut = el('div', 'eleve-haut');
+    haut.appendChild(el('h3', 'eleve-nom', (eleve.prenom + ' ' + eleve.nom).trim()));
+    var ecole = eleve.ecole + (eleve.ecole_autre ? ' (' + eleve.ecole_autre + ')' : '');
+    haut.appendChild(el('p', 'eleve-meta', [ecole, libelle('annees', eleve.annee), libelle('specialites', eleve.specialite)].filter(Boolean).join(' · ')));
+    li.appendChild(haut);
+
+    var tags = el('p', 'eleve-tags');
+    (eleve.recherche || []).forEach(function (r) { tags.appendChild(el('span', 'tag', libelle('recherches', r))); });
+    var dispo = dispoLisible(eleve.disponibilite);
+    if (dispo) tags.appendChild(el('span', 'tag tag-dispo', txt('des').replace('%date%', dispo) + (eleve.duree ? ' · ' + eleve.duree : '')));
+    if (eleve.zone) tags.appendChild(el('span', 'tag tag-zone', eleve.zone));
+    li.appendChild(tags);
+
+    if (eleve.presentation) {
+      var pres = el('p', 'eleve-pres', eleve.presentation);
+      li.appendChild(pres);
+      if (eleve.presentation.length > 260) {
+        var plus = el('button', 'eleve-plus', txt('lire_plus'));
+        plus.type = 'button';
+        plus.addEventListener('click', function () {
+          var ouvertP = pres.classList.toggle('ouvert');
+          plus.textContent = ouvertP ? txt('lire_moins') : txt('lire_plus');
+        });
+        li.appendChild(plus);
+      }
+    }
+    if (extra) li.appendChild(extra);
+
+    var actions = el('div', 'eleve-actions');
+    if (eleve.cv_nom) {
+      var cv = el('button', 'btn small', txt('voir_cv'));
+      cv.type = 'button';
+      cv.addEventListener('click', function () { ouvrirCv(eleve); });
+      actions.appendChild(cv);
+    }
+    if (eleve.linkedin) {
+      var lk = el('a', 'btn small ghost', 'LinkedIn');
+      lk.href = eleve.linkedin;
+      lk.target = '_blank';
+      lk.rel = 'noopener noreferrer';
+      actions.appendChild(lk);
+    }
+    li.appendChild(actions);
+    li.__actions = actions;
+    return li;
+  };
+
+  var boutonInteret = function (eleve, actions) {
+    var b = el('button', 'btn small primary', txt('interesse'));
+    b.type = 'button';
+    var fait = function () {
+      b.textContent = txt('interesse_fait');
+      b.disabled = true;
+      b.classList.add('un-clic-fait');
+    };
+    if (interets[eleve.id]) fait();
+    b.addEventListener('click', function () {
+      b.disabled = true;
+      sb.from('interets').insert({ etudiant_id: eleve.id }).then(function (r) {
+        if (r.error && r.error.code !== '23505') { b.disabled = false; message(msg, txt('erreur_action'), 'erreur'); return; }
+        interets[eleve.id] = { cree_le: new Date().toISOString() };
+        fait();
+        $('e-n-interets').textContent = Object.keys(interets).length;
+        message(msg, txt('interesse_ok').replace('%prenom%', eleve.prenom), 'ok');
+        prevenir('Profil signalé : ' + (eleve.prenom + ' ' + eleve.nom).trim() + ' (' + (compte.nom_entreprise || '') + ')', {
+          'Entreprise': compte.nom_entreprise || '', 'Contact': compte.contact_nom || '', 'E-mail': utilisateur.email || '',
+          'Élève': (eleve.prenom + ' ' + eleve.nom).trim(), 'École': eleve.ecole, 'À faire': 'Mettre en relation (Supabase > interets)'
+        });
+        afficherInterets();
+      });
+    });
+    actions.insertBefore(b, actions.firstChild);
+  };
+
+  // Vivier avec filtres
+  var filtres = { texte: $('e-f-texte'), spe: $('e-f-spe'), annee: $('e-f-annee'), type: $('e-f-type') };
+  var afficherVivier = function () {
+    var liste = $('e-v-liste');
+    vider(liste);
+    var q = sansAccents(filtres.texte.value).trim();
+    var rows = vivier.filter(function (x) {
+      if (filtres.spe.value && x.specialite !== filtres.spe.value) return false;
+      if (filtres.annee.value && x.annee !== filtres.annee.value) return false;
+      if (filtres.type.value && (x.recherche || []).indexOf(filtres.type.value) === -1) return false;
+      if (q) {
+        var tout = sansAccents([x.prenom, x.nom, x.ecole, x.ecole_autre, x.zone, x.presentation, x.specialite].join(' '));
+        if (q.split(/\s+/).some(function (mot) { return tout.indexOf(mot) === -1; })) return false;
+      }
+      return true;
+    });
+    rows.forEach(function (x) {
+      var li = carte(x);
+      boutonInteret(x, li.__actions);
+      liste.appendChild(li);
+    });
+    $('e-v-vide').hidden = rows.length > 0;
+    $('e-v-compte').textContent = txt(rows.length > 1 ? 'n_profils' : 'n_profil').replace('%n%', rows.length);
+  };
+  Object.keys(filtres).forEach(function (k) {
+    filtres[k].addEventListener(k === 'texte' ? 'input' : 'change', afficherVivier);
+  });
+  $('e-filtres').addEventListener('submit', function (ev) { ev.preventDefault(); });
+
+  var afficherInterets = function () {
+    var liste = $('e-i-liste');
+    vider(liste);
+    var ids = Object.keys(interets);
+    var connus = {};
+    vivier.forEach(function (x) { connus[x.id] = x; });
+    ids.forEach(function (id) {
+      var x = connus[id];
+      if (!x) return;
+      liste.appendChild(carte(x, el('p', 'eleve-quand', txt('signale_le').replace('%date%', dateLisible(interets[id].cree_le)))));
+    });
+    $('e-i-vide').hidden = liste.children.length > 0;
+  };
+
+  // Candidatures transmises par Impact
+  var STATUTS = ['transmise', 'entretien', 'retenue', 'non_retenue'];
+  var afficherCandidatures = function (cands, eleves) {
+    var liste = $('e-c-liste');
+    vider(liste);
+    var parId = {};
+    eleves.forEach(function (x) { parId[x.id] = x; });
+    cands.forEach(function (c) {
+      var x = parId[c.etudiant_id];
+      if (!x) return;
+      var bloc = el('div', 'eleve-cand');
+      bloc.appendChild(el('p', 'eleve-quand', txt('cand_pour').replace('%cible%', c.cible_nom).replace('%date%', dateLisible(c.cree_le))));
+      if (c.message) bloc.appendChild(el('blockquote', 'eleve-message', c.message));
+      var ligne = el('div', 'eleve-statut');
+      var idSel = 'e-st-' + c.id;
+      var lab = el('label', '', txt('statut'));
+      lab.htmlFor = idSel;
+      var sel = el('select');
+      sel.id = idSel;
+      var noms = T.statuts || {};
+      STATUTS.forEach(function (s) {
+        var o = el('option', '', noms[s] || s);
+        o.value = s;
+        if (s === c.statut) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        sel.disabled = true;
+        sb.from('candidatures').update({ statut: sel.value }).eq('id', c.id).then(function (r) {
+          sel.disabled = false;
+          if (r.error) { message(msg, txt('erreur_action'), 'erreur'); sel.value = c.statut; return; }
+          c.statut = sel.value;
+          message(msg, txt('statut_ok').replace('%prenom%', x.prenom), 'ok');
+        });
+      });
+      ligne.appendChild(lab);
+      ligne.appendChild(sel);
+      bloc.appendChild(ligne);
+      var li = carte(x, bloc);
+      var mail = el('a', 'btn small primary', txt('ecrire'));
+      mail.hidden = true;
+      li.__actions.insertBefore(mail, li.__actions.firstChild);
+      sb.rpc('email_candidat', { candidature: c.id }).then(function (r) {
+        if (r.error || !r.data) return;
+        mail.href = 'mailto:' + r.data;
+        mail.title = r.data;
+        mail.hidden = false;
+      });
+      liste.appendChild(li);
+    });
+    $('e-c-vide').hidden = liste.children.length > 0;
+    $('e-n-cand').textContent = liste.children.length;
+  };
+
+  var chargerTout = function () {
+    Promise.all([
+      sb.from('etudiants').select(COLONNES).eq('visible_entreprises', true).order('modifie_le', { ascending: false }),
+      sb.from('interets').select('etudiant_id, cree_le'),
+      sb.from('candidatures').select('id, etudiant_id, cible_nom, message, statut, cree_le').order('cree_le', { ascending: false })
+    ]).then(function (res) {
+      if (res[0].error) { message(msg, txt('erreur_chargement'), 'erreur'); return; }
+      vivier = res[0].data || [];
+      $('e-n-vivier').textContent = vivier.length;
+      interets = {};
+      (res[1].data || []).forEach(function (x) { interets[x.etudiant_id] = x; });
+      $('e-n-interets').textContent = Object.keys(interets).length;
+      afficherVivier();
+      afficherInterets();
+      var cands = res[2].data || [];
+      var ids = cands.map(function (c) { return c.etudiant_id; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      if (!ids.length) { afficherCandidatures([], []); return; }
+      sb.from('etudiants').select(COLONNES).in('id', ids).then(function (r) {
+        afficherCandidatures(cands, r.data || []);
+      });
+    }).catch(function () { message(msg, txt('erreur_reseau'), 'erreur'); });
+  };
+
+  // Onglets (flèches gauche/droite au clavier)
+  var onglets = Array.prototype.slice.call(racine.querySelectorAll('[role="tab"]'));
+  var choisir = function (o) {
+    onglets.forEach(function (x) {
+      var actif = x === o;
+      x.setAttribute('aria-selected', actif ? 'true' : 'false');
+      x.tabIndex = actif ? 0 : -1;
+      $(x.getAttribute('aria-controls')).hidden = !actif;
+    });
+    message(msg, '');
+  };
+  onglets.forEach(function (o, i) {
+    o.addEventListener('click', function () { choisir(o); });
+    o.addEventListener('keydown', function (ev) {
+      var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = onglets[(i + d + onglets.length) % onglets.length];
+      choisir(n);
+      n.focus();
+    });
+  });
+
+  /* ---------- 5. Démarrage et déconnexion ---------- */
+  var entrer = function (session) {
+    if (utilisateur && utilisateur.id === session.user.id) return;
+    utilisateur = session.user;
+    try { window.localStorage.setItem('impact-role', 'entreprise'); } catch (e) { /* rien */ }
+    $('e-qui').textContent = utilisateur.email || '';
+    charger();
+  };
+  $('e-deconnexion').addEventListener('click', function () {
+    sb.auth.signOut().then(function () {
+      utilisateur = null; compte = null;
+      try { window.localStorage.removeItem('impact-role'); } catch (e) { /* rien */ }
+      $('e-tete-titre').textContent = titreOrigine;
+      message(msgConnexion, txt('deconnecte'), 'ok');
+      montrer('connexion');
+    });
+  });
+
+  var demarre = false;
+  sb.auth.onAuthStateChange(function (evenement, session) {
+    if (evenement === 'SIGNED_OUT') return;
+    if (session && session.user && (!utilisateur || utilisateur.id !== session.user.id)) {
+      demarre = true;
+      if (window.location.hash && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      window.setTimeout(function () { entrer(session); }, 0);
+    }
+  });
+  sb.auth.getSession().then(function (r) {
+    if (demarre) return;
+    var s = r.data && r.data.session;
+    if (s && s.user) entrer(s); else montrer('connexion');
+  }).catch(function () { montrer('connexion'); message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+})();

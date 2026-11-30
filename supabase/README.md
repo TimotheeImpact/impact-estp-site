@@ -73,6 +73,25 @@ Pour dire à l'élève où en est sa candidature, change la colonne `statut` (do
 
 La table se crée une seule fois avec `03-candidatures.sql` (fait le 30 novembre 2026).
 
+## Comptes entreprises (espace /espace-entreprise/)
+
+**À faire une seule fois** : dans SQL Editor > New query, colle tout `04-comptes-entreprises.sql` et clique sur Run (« Success. No rows returned » = c'est bon).
+
+Comment ça marche :
+
+1. Une entreprise va sur https://impactestp.fr/espace-entreprise/, reçoit son lien de connexion et remplit « Demander un accès ». Tu reçois un mail « Demande d'accès entreprise : … » sur contact@.
+2. Elle ne voit rien tant que tu n'as pas décidé. Dans **Table Editor** > `entreprises_comptes`, sur sa ligne :
+   - `statut` : `valide` (ou `refuse`) ;
+   - `acces_vivier` : `true` seulement si elle a une offre payante (décision du 30 novembre 2026) ;
+   - `acces_jusqu_au` : la date de fin de son contrat (après cette date, l'accès se ferme tout seul) ;
+   - `entreprise_id` : le nom de sa fiche sur le site, par exemple `kaufman-broad` (c'est la fin de l'adresse impactestp.fr/entreprises/kaufman-broad/). C'est ce qui lui donne ses candidatures.
+3. Avec l'accès, elle voit :
+   - les élèves qui ont coché « visible par les entreprises », avec leur CV ;
+   - les candidatures en un clic qui lui sont adressées, **seulement quand tu les passes de `envoyee` à `transmise`**. Tu gardes donc la main : rien n'arrive chez l'entreprise sans toi. Elle peut ensuite changer le statut (entretien, retenue, non retenue) et écrire au candidat ;
+   - un bouton « Je suis intéressé » : tu reçois un mail « Profil signalé : … » et tu fais la mise en relation (liste dans la table `interets`).
+
+Pour l'ouvrir à tous : passer `comptes_entreprises_ouverts: true` dans `_config.yml` (ou demander à Claude). En attendant, la page marche avec https://impactestp.fr/espace-entreprise/?essai .
+
 ## Une fois par an : supprimer les comptes inactifs
 
 La page Confidentialité promet de supprimer les comptes sans connexion depuis 2 ans. Dans **SQL Editor** :

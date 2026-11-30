@@ -226,6 +226,8 @@ supabase_cle: "sb_publishable_YXqgxkftSY5VIvjZRQNi-g_Gv4t_fkt"
 # false = la page Mon profil affiche « bientôt » ; on peut quand même tester avec /mon-profil/?essai
 # true = les comptes sont ouverts à tous.
 comptes_ouverts: false
+# Espace entreprise (/espace-entreprise/, lot 3, supabase/04-comptes-entreprises.sql). false = visible seulement avec ?essai.
+comptes_entreprises_ouverts: false
 
 # ── Mentions légales (obligatoires en France) ────────────────
 association: "IMPACT ESTP"
