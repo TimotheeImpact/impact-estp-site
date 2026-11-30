@@ -15,7 +15,7 @@ slogan_de: "Bau deinen Impact."
 accueil_clip: ""
 # Date de la dernière vérification de l'agenda des évènements (_data/evenements.yml)
 evenements_verifies: 2026-10-03
-description: "Le média étudiant de la construction et de l'énergie. Chaque semaine, une interview vidéo avec un dirigeant, un ingénieur ou un entrepreneur du BTP et de l'énergie."
+description: "Le média étudiant de la construction et de l'énergie : des interviews vidéo avec des dirigeants, des ingénieurs et des entrepreneurs du BTP et de l'énergie."
 lang: fr_FR
 
 # Adresse du site (le fichier CNAME à la racine du dépôt doit contenir la même adresse, sans https://).
@@ -42,10 +42,10 @@ chiffres:
     legende_en: "construction and energy companies to discover"
     legende_it: "aziende dell'edilizia e dell'energia da scoprire"
     legende_de: "Bau- und Energieunternehmen zum Entdecken"
-  - valeur: "21 600+"             # impressions LinkedIn du 17/11/2025 au 16/11/2026 (21 625, 438 réactions ; donné par Timo le 18 novembre 2026) : à mettre à jour à la main
-    valeur_en: "21,600+"
-    valeur_it: "21.600+"
-    valeur_de: "21.600+"
+  - valeur: "22 500+"             # impressions LinkedIn sur un an : 22 593 (donné par Timo le 30 novembre 2026) : à mettre à jour à la main
+    valeur_en: "22,500+"
+    valeur_it: "22.500+"
+    valeur_de: "22.500+"
     legende: "impressions sur LinkedIn en un an"
     legende_en: "LinkedIn impressions in one year"
     legende_it: "visualizzazioni su LinkedIn in un anno"
@@ -55,6 +55,36 @@ chiffres:
     legende_en: "fairs, forums and conferences in our calendar"
     legende_it: "fiere, forum e convegni nel nostro calendario"
     legende_de: "Messen, Foren und Konferenzen in unserem Kalender"
+
+# Chiffres de la page « Pour les entreprises » (/partenaires/). Mêmes règles que « chiffres » au-dessus.
+# Audience au 30 novembre 2026 (donnée par Timo) : YouTube 55 abonnés, LinkedIn 331 abonnés (191 le 1er octobre), Instagram 211, 22 593 impressions LinkedIn en un an.
+chiffres_partenaires:
+  - auto: filmees
+    legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
+    legende_en: "filmed interviews with leaders, engineers and entrepreneurs"
+    legende_it: "interviste filmate con dirigenti, ingegneri e imprenditori"
+    legende_de: "gefilmte Interviews mit Führungskräften, Ingenieuren und Gründern"
+  - auto: entreprises
+    legende: "entreprises du BTP et de l'énergie présentées sur le site"
+    legende_en: "construction and energy companies featured on the website"
+    legende_it: "aziende delle costruzioni e dell'energia presentate sul sito"
+    legende_de: "Bau- und Energieunternehmen auf der Website vorgestellt"
+  - valeur: "22 500+"
+    valeur_en: "22,500+"
+    valeur_it: "22.500+"
+    valeur_de: "22.500+"
+    legende: "impressions sur LinkedIn en un an"
+    legende_en: "LinkedIn impressions in one year"
+    legende_it: "visualizzazioni su LinkedIn in un anno"
+    legende_de: "Impressionen auf LinkedIn in einem Jahr"
+  - valeur: "+73 %"               # abonnés LinkedIn : 191 le 1er octobre 2026, 331 le 30 novembre 2026
+    valeur_en: "+73%"
+    valeur_it: "+73%"
+    valeur_de: "+73 %"
+    legende: "d'abonnés sur LinkedIn en deux mois"
+    legende_en: "more LinkedIn followers in two months"
+    legende_it: "di follower su LinkedIn in due mesi"
+    legende_de: "mehr LinkedIn-Follower in zwei Monaten"
 
 # Annonce en haut de l'accueil (bandeau cliquable au-dessus du titre). Pour la retirer : mettre actif: false.
 # fiche : nom du fichier dans _entreprises (sans .md), le bandeau mène à sa fiche dans la bonne langue.

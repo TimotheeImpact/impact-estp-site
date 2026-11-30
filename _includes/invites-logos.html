@@ -1,0 +1,28 @@
+{%- comment -%} Bandeau défilant des logos « Ils sont passés au micro » (site.invites_entreprises), sur l'accueil et la page Pour les entreprises. {%- endcomment -%}
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- if site.invites_entreprises.size > 0 %}
+{%- capture logos %}
+    {%- for e in site.invites_entreprises %}
+    {%- assign fiche = nil %}
+    {%- if e.fiche and e.fiche != "" %}{% assign fiche_fr = site.entreprises | where: "slug", e.fiche | first %}{% if fiche_fr %}{% include trad.html doc=fiche_fr %}{% assign fiche = tr %}{% endif %}{% endif %}
+    <li>
+      {%- if fiche %}<a href="{{ fiche.url | relative_url }}" title="{{ e.nom }}">{% endif -%}
+      {%- if e.logo and e.logo != "" -%}
+      <img src="{{ '/assets/img/logos/' | append: e.logo | relative_url }}" alt="{{ e.nom }}">
+      {%- else -%}
+      <span class="logo-name">{{ e.nom }}</span>
+      {%- endif -%}
+      {%- if fiche %}</a>{% endif -%}
+    </li>
+    {%- endfor %}
+{%- endcapture %}
+<div class="guests">
+  <p class="label">{{ include.label }}</p>
+  <div class="marquee">
+    <ul class="logo-strip" aria-label="{{ t.accueil.micro_aria }}">{{ logos }}
+    </ul>
+    <ul class="logo-strip logo-strip-copy" aria-hidden="true" inert>{{ logos }}
+    </ul>
+  </div>
+</div>
+{%- endif %}

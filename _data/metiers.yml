@@ -1,0 +1,174 @@
+# « Le métier en bref » sous la vidéo de chaque interview (une fiche par interview, dans les 4 langues).
+# La clé = nom du fichier de l'interview dans _interviews (sans .md). conseils peut rester vide : la ligne ne s'affiche pas.
+# Ne rien inventer : tout vient de l'interview (texte de présentation et chapitres). Pas de salaire tant que l'invité ne l'a pas donné.
+
+s3d-spad-directeur-general:
+  fr:
+    metier: "Directeur général d'une société d'aménagement : il choisit les projets d'un territoire, ses promoteurs et ses architectes, et fait naître des quartiers entiers."
+    parcours: "Géographe-urbaniste, passé par l'action publique puis dix ans de promotion immobilière au Groupe Duval, il dirige S3D-SPAD depuis 2023."
+    conseils: "Curiosité, adaptabilité et rigueur."
+  en:
+    metier: "Managing director of a development company: he picks a region's projects, developers and architects, and brings whole neighbourhoods to life."
+    parcours: "A geographer and urban planner, he worked in the public sector, then spent ten years in property development at Groupe Duval, and has run S3D-SPAD since 2023."
+    conseils: "Curiosity, adaptability and rigour."
+  it:
+    metier: "Direttore generale di una società di sviluppo territoriale: sceglie i progetti di un territorio, i suoi promotori e i suoi architetti, e fa nascere interi quartieri."
+    parcours: "Geografo-urbanista, è passato dall'amministrazione pubblica e poi da dieci anni di promozione immobiliare al Groupe Duval, prima di dirigere S3D-SPAD dal 2023."
+    conseils: "Curiosità, adattabilità e rigore."
+  de:
+    metier: "Geschäftsführer einer Stadtentwicklungsgesellschaft: Er wählt die Projekte einer Region, ihre Bauträger und Architekten aus und lässt ganze Stadtviertel entstehen."
+    parcours: "Als Geograf und Stadtplaner war er im öffentlichen Dienst und zehn Jahre in der Projektentwicklung bei Groupe Duval tätig; seit 2023 leitet er S3D-SPAD."
+    conseils: "Neugier, Anpassungsfähigkeit und Sorgfalt."
+pascale-commun-aecon:
+  fr:
+    metier: "Directrice technique d'un grand groupe de construction : elle garantit la solidité technique des grands projets, des PPP aux contrats de conception-construction."
+    parcours: "Ingénieure des Ponts et Chaussées, pionnière du BIM chez VINCI, transformation digitale chez Bouygues Bâtiment, aéroport de NEOM, REM de Montréal, puis Aecon."
+    conseils: ""
+  en:
+    metier: "Technical director at a major construction group: she ensures the technical soundness of large projects, from PPPs to design-build contracts."
+    parcours: "A Ponts et Chaussées engineer, BIM pioneer at VINCI, digital transformation at Bouygues Bâtiment, NEOM airport, Montreal's REM, then Aecon."
+    conseils: ""
+  it:
+    metier: "Direttrice tecnica di un grande gruppo di costruzioni: garantisce la solidità tecnica dei grandi progetti, dai PPP ai contratti di progettazione e costruzione."
+    parcours: "Ingegnera dei Ponts et Chaussées, pioniera del BIM in VINCI, trasformazione digitale in Bouygues Bâtiment, aeroporto di NEOM, REM di Montréal, poi Aecon."
+    conseils: ""
+  de:
+    metier: "Technische Direktorin eines großen Baukonzerns: Sie sichert die technische Qualität großer Projekte, von ÖPP bis zu Planungs- und Bauverträgen."
+    parcours: "Ingenieurin der Ponts et Chaussées, BIM-Pionierin bei VINCI, digitale Transformation bei Bouygues Bâtiment, Flughafen NEOM, REM in Montreal, dann Aecon."
+    conseils: ""
+autodesk-bim-aec:
+  fr:
+    metier: "Il accompagne les majors du BTP, les agences d'architecture et les écoles dans le passage au numérique : BIM, intelligence artificielle, données et collaboration."
+    parcours: "Architecte de formation, passé par le multimédia chez Flammarion et l'édition de logiciels chez Abvent, il rejoint Autodesk en 2002 pour lancer Revit en France."
+    conseils: "Maîtriser son métier et le numérique, pour ne pas se faire dépasser."
+  en:
+    metier: "He helps major construction firms, architecture practices and schools go digital: BIM, artificial intelligence, data and collaboration."
+    parcours: "Trained as an architect, he worked in multimedia at Flammarion and in software publishing at Abvent, then joined Autodesk in 2002 to launch Revit in France."
+    conseils: "Master both your trade and digital tools, so you don't get left behind."
+  it:
+    metier: "Accompagna le major delle costruzioni, gli studi di architettura e le scuole nella transizione digitale: BIM, intelligenza artificiale, dati e collaborazione."
+    parcours: "Architetto di formazione, è passato dal multimediale da Flammarion e dall'editoria software da Abvent, poi entra in Autodesk nel 2002 per lanciare Revit in Francia."
+    conseils: "Padroneggiare il proprio mestiere e il digitale, per non farsi superare."
+  de:
+    metier: "Er begleitet große Baukonzerne, Architekturbüros und Hochschulen bei der Digitalisierung: BIM, künstliche Intelligenz, Daten und Zusammenarbeit."
+    parcours: "Der gelernte Architekt arbeitete im Multimedia-Bereich bei Flammarion und in der Softwarebranche bei Abvent und kam 2002 zu Autodesk, um Revit in Frankreich einzuführen."
+    conseils: "Das eigene Fach und die digitalen Werkzeuge beherrschen, um nicht abgehängt zu werden."
+emmanuel-bordignon-costruire-group:
+  fr:
+    metier: "CEO d'une entreprise de construction historique du lac Majeur, qu'il transforme en acteur du développement immobilier."
+    parcours: "Diplômé de l'ESTP, il a passé 25 ans dans l'investissement immobilier entre Paris, Londres et Milan, notamment chez Cushman & Wakefield et Deutsche Bank."
+    conseils: "S'entourer de mentors, accepter l'échec et oser."
+  en:
+    metier: "CEO of a long-established construction company on Lake Maggiore, which he is turning into a property developer."
+    parcours: "An ESTP graduate, he spent 25 years in real estate investment between Paris, London and Milan, including at Cushman & Wakefield and Deutsche Bank."
+    conseils: "Find mentors, accept failure and be bold."
+  it:
+    metier: "CEO di un'impresa di costruzioni storica del Lago Maggiore, che sta trasformando in un operatore dello sviluppo immobiliare."
+    parcours: "Laureato all'ESTP, ha passato 25 anni negli investimenti immobiliari tra Parigi, Londra e Milano, in particolare da Cushman & Wakefield e Deutsche Bank."
+    conseils: "Circondarsi di mentori, accettare il fallimento e osare."
+  de:
+    metier: "CEO eines traditionsreichen Bauunternehmens am Lago Maggiore, das er zu einem Projektentwickler umbaut."
+    parcours: "Der ESTP-Absolvent war 25 Jahre in der Immobilieninvestition zwischen Paris, London und Mailand tätig, unter anderem bei Cushman & Wakefield und der Deutschen Bank."
+    conseils: "Sich Mentoren suchen, Scheitern akzeptieren und mutig sein."
+gregory-pons:
+  fr:
+    metier: "Dirigeant dans le photovoltaïque et le stockage : il construit des centrales solaires et développe l'autoconsommation collective, pour une énergie produite et consommée localement."
+    parcours: "Ses premiers panneaux solaires à 17 ans sur un refuge des Alpes, puis BP, LUXEL et ses propres entreprises : plus de 600 MWc de centrales solaires en France."
+    conseils: "Remettre l'humain au cœur des projets, une leçon tirée d'un échec."
+  en:
+    metier: "A business leader in solar power and storage: he builds solar plants and develops collective self-consumption, so energy is produced and used locally."
+    parcours: "His first solar panels at 17 on an Alpine refuge, then BP, LUXEL and his own companies: more than 600 MWp of solar plants in France."
+    conseils: "Put people back at the heart of projects, a lesson learned from failure."
+  it:
+    metier: "Dirigente nel fotovoltaico e nell'accumulo: costruisce centrali solari e sviluppa l'autoconsumo collettivo, per un'energia prodotta e consumata sul posto."
+    parcours: "I primi pannelli solari a 17 anni su un rifugio delle Alpi, poi BP, LUXEL e le sue aziende: oltre 600 MWp di centrali solari in Francia."
+    conseils: "Rimettere le persone al centro dei progetti, una lezione imparata da un fallimento."
+  de:
+    metier: "Unternehmer in Photovoltaik und Speicherung: Er baut Solarkraftwerke und entwickelt den gemeinschaftlichen Eigenverbrauch, damit Energie vor Ort erzeugt und genutzt wird."
+    parcours: "Seine ersten Solarmodule mit 17 auf einer Alpenhütte, dann BP, LUXEL und eigene Unternehmen: über 600 MWp Solarkraftwerke in Frankreich."
+    conseils: "Den Menschen wieder in den Mittelpunkt der Projekte stellen, eine Lehre aus einem Misserfolg."
+maxime-gueguin:
+  fr:
+    metier: "CTO et cofondateur d'une startup deeptech : il rend la simulation numérique open source accessible à tous les ingénieurs."
+    parcours: "Docteur en mécanique des structures de l'École des Ponts, agrégé de génie civil, ancien directeur scientifique chez Eurobios Mews Labs, puis cofondateur de Simvia."
+    conseils: ""
+  en:
+    metier: "CTO and co-founder of a deeptech start-up: he makes open-source numerical simulation accessible to every engineer."
+    parcours: "PhD in structural mechanics from École des Ponts, agrégé in civil engineering, former scientific director at Eurobios Mews Labs, then co-founder of Simvia."
+    conseils: ""
+  it:
+    metier: "CTO e cofondatore di una startup deeptech: rende la simulazione numerica open source accessibile a tutti gli ingegneri."
+    parcours: "Dottore in meccanica delle strutture all'École des Ponts, abilitato all'insegnamento dell'ingegneria civile, ex direttore scientifico di Eurobios Mews Labs, poi cofondatore di Simvia."
+    conseils: ""
+  de:
+    metier: "CTO und Mitgründer eines Deeptech-Start-ups: Er macht Open-Source-Simulation für alle Ingenieure zugänglich."
+    parcours: "Promoviert in Strukturmechanik an der École des Ponts, Agrégé im Bauingenieurwesen, ehemaliger wissenschaftlicher Direktor bei Eurobios Mews Labs, dann Mitgründer von Simvia."
+    conseils: ""
+stephanie-peigney-couderc-vnf:
+  fr:
+    metier: "Directrice territoriale adjointe chez Voies navigables de France : elle gère 1 500 km de voies d'eau, entre barrages, fret et tourisme."
+    parcours: "Ingénieure des ponts, des eaux et des forêts, passée par les ministères de l'Écologie et de l'Agriculture avant de rejoindre VNF."
+    conseils: "Curiosité, esprit critique et sens des solutions."
+  en:
+    metier: "Deputy regional director at Voies navigables de France: she manages 1,500 km of waterways, from dams to freight and tourism."
+    parcours: "An engineer from the Ponts, Eaux et Forêts corps, she worked at the Ministries of Ecology and Agriculture before joining VNF."
+    conseils: "Curiosity, critical thinking and a focus on solutions."
+  it:
+    metier: "Vicedirettrice territoriale di Voies navigables de France: gestisce 1.500 km di vie d'acqua, tra dighe, trasporto merci e turismo."
+    parcours: "Ingegnera dei Ponts, Eaux et Forêts, è passata dai ministeri dell'Ecologia e dell'Agricoltura prima di entrare in VNF."
+    conseils: "Curiosità, spirito critico e senso delle soluzioni."
+  de:
+    metier: "Stellvertretende Regionaldirektorin bei Voies navigables de France: Sie verwaltet 1.500 km Wasserstraßen, von Staudämmen über Güterverkehr bis Tourismus."
+    parcours: "Die Ingenieurin des Corps des Ponts, Eaux et Forêts arbeitete in den Ministerien für Umwelt und Landwirtschaft, bevor sie zu VNF kam."
+    conseils: "Neugier, kritisches Denken und Lösungsorientierung."
+aurelien-heilles:
+  fr:
+    metier: "Expert en bâtiment : il analyse les désordres et les pathologies des bâtiments pour défendre les assurés, entre terrain et droit."
+    parcours: "Handballeur de haut niveau, puis 13 ans à la tête d'une entreprise de 30 personnes, avant de fonder Aulea Expertise en Nouvelle-Aquitaine."
+    conseils: ""
+  en:
+    metier: "Building expert: he analyses building defects and damage to defend policyholders, combining fieldwork and law."
+    parcours: "A top-level handball player, then 13 years running a 30-person company, before founding Aulea Expertise in Nouvelle-Aquitaine."
+    conseils: ""
+  it:
+    metier: "Perito edile: analizza difetti e patologie degli edifici per difendere gli assicurati, tra cantiere e diritto."
+    parcours: "Giocatore di pallamano ad alto livello, poi 13 anni alla guida di un'azienda di 30 persone, prima di fondare Aulea Expertise in Nuova Aquitania."
+    conseils: ""
+  de:
+    metier: "Bausachverständiger: Er untersucht Bauschäden und Baumängel, um Versicherte zu vertreten, zwischen Baustelle und Recht."
+    parcours: "Handballer auf hohem Niveau, dann 13 Jahre an der Spitze eines Unternehmens mit 30 Mitarbeitenden, bevor er Aulea Expertise in Nouvelle-Aquitaine gründete."
+    conseils: ""
+fabio-vigitello:
+  fr:
+    metier: "General Manager d'un hôtel cinq étoiles : il dirige une demeure historique du lac Majeur, membre de The Leading Hotels of the World."
+    parcours: "Issu d'une famille d'hôteliers, il commence dans la restauration, puis ouvre et dirige des hôtels cinq étoiles en Italie et en Chine."
+    conseils: ""
+  en:
+    metier: "General Manager of a five-star hotel: he runs a historic residence on Lake Maggiore, a member of The Leading Hotels of the World."
+    parcours: "From a family of hoteliers, he started in food and beverage, then opened and ran five-star hotels in Italy and China."
+    conseils: ""
+  it:
+    metier: "General Manager di un hotel cinque stelle: dirige una dimora storica del Lago Maggiore, membro di The Leading Hotels of the World."
+    parcours: "Cresciuto in una famiglia di albergatori, comincia nel Food & Beverage, poi apre e dirige hotel cinque stelle in Italia e in Cina."
+    conseils: ""
+  de:
+    metier: "General Manager eines Fünf-Sterne-Hotels: Er leitet ein historisches Haus am Lago Maggiore, Mitglied von The Leading Hotels of the World."
+    parcours: "Aus einer Hoteliersfamilie stammend, begann er in der Gastronomie und eröffnete und leitete dann Fünf-Sterne-Hotels in Italien und China."
+    conseils: ""
+ivan-quaglia:
+  fr:
+    metier: "Expert en hôtellerie de luxe et en tourisme expérientiel : il repositionne des hôtels et des resorts haut de gamme."
+    parcours: "Plus de 20 ans entre les Maldives, Dubaï, les Bahamas et le lac Majeur, notamment pour One&Only Resorts et Valtur."
+    conseils: ""
+  en:
+    metier: "Expert in luxury hospitality and experiential tourism: he repositions high-end hotels and resorts."
+    parcours: "More than 20 years between the Maldives, Dubai, the Bahamas and Lake Maggiore, including for One&Only Resorts and Valtur."
+    conseils: ""
+  it:
+    metier: "Esperto di ospitalità di lusso e di turismo esperienziale: riposiziona hotel e resort di alta gamma."
+    parcours: "Oltre 20 anni tra Maldive, Dubai, Bahamas e Lago Maggiore, in particolare per One&Only Resorts e Valtur."
+    conseils: ""
+  de:
+    metier: "Experte für Luxushotellerie und Erlebnistourismus: Er positioniert gehobene Hotels und Resorts neu."
+    parcours: "Über 20 Jahre zwischen den Malediven, Dubai, den Bahamas und dem Lago Maggiore, unter anderem für One&Only Resorts und Valtur."
+    conseils: ""

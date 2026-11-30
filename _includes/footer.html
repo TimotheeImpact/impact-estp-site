@@ -16,6 +16,7 @@
         {% if site.youtube != "" %}<a href="{{ site.youtube }}" rel="me">YouTube</a>{% endif %}
         {% if site.linkedin != "" %}<a href="{{ site.linkedin }}" rel="me">LinkedIn</a>{% endif %}
         {% if site.instagram != "" %}<a href="{{ site.instagram }}" rel="me">Instagram</a>{% endif %}
+        <a href="{{ p | append: '/partenaires/' | relative_url }}">{{ t.pied.pour_entreprises }}</a>
         <a href="{{ p | append: '/contact/' | relative_url }}">{{ t.pied.contact }}</a>
         {%- unless site.rubriques_masquees contains "presse" %}
         <a href="{{ '/presse/flux.xml' | relative_url }}">{{ t.pied.flux }}</a>

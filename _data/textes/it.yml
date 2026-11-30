@@ -42,7 +42,7 @@ pied:
   ecole: "Scuola"
   ecole_v: "ESTP Paris"
   format: "Formato"
-  format_v: "1 intervista / settimana"
+  format_v: "Interviste video"
   indice: "Revisione"
   maj: "Aggiornato il"
   contact: "Contatti"
@@ -51,6 +51,7 @@ pied:
   confidentialite: "Privacy"
   qr_alt: "Codice QR dell'account Instagram impact.estp"
   qr_texte: "Voglia di un DM? Inquadra, rispondiamo anche alle 4 di notte."
+  pour_entreprises: "Per le aziende"
 
 carte:
   a_venir: "Riprese in arrivo"
@@ -65,7 +66,7 @@ carte:
 accueil:
   label: "Il media studentesco delle costruzioni e dell'energia"
   titre: "Il mestiere dell'ingegnere, raccontato da <em>chi lo fa.</em>"
-  lede: "Ogni settimana, un'intervista video con un dirigente, un ingegnere o un imprenditore delle costruzioni e dell'energia. Per scegliere il tuo stage e il tuo mestiere sapendo davvero come sono."
+  lede: "Interviste video con dirigenti, ingegneri e imprenditori delle costruzioni e dell'energia. Per scegliere il tuo stage e il tuo mestiere sapendo davvero come sono."
   btn_stage: "Trova uno stage"
   info_tag: "Ultim'ora"
   info_titre: "E se fossi tu a condurre il colloquio?"
@@ -97,7 +98,7 @@ accueil:
   presse_tous: "Tutti gli articoli"
   presse_decouvrir: "Scopri i nostri articoli"
   presse_bientot: "Il primo articolo esce %date%: approfondimenti, mestieri, dibattiti e seguiti delle nostre interviste."
-  presse_bientot_sans_date: "Il primo articolo arriva a breve: approfondimenti, mestieri, dibattiti e seguiti delle nostre interviste."
+  presse_bientot_sans_date: "La redazione sta preparando il suo primo articolo: approfondimenti, mestieri, dibattiti e seguiti delle nostre interviste."
   portes_label: "Con Impact"
   portes_titre: "Tre modi per unirsi a noi"
   porte1_label: "Studente o neolaureato"
@@ -107,7 +108,7 @@ accueil:
   porte2_label: "Azienda"
   porte2_titre: "Parlate ai futuri ingegneri"
   porte2_texte: "Interviste, serie girate nei vostri cantieri, stagisti preselezionati: lavoriamo insieme."
-  porte2_go: "Scoprite le nostre offerte"
+  porte2_go: "Lavorare con Impact"
   porte3_label: "Studente dell'ESTP"
   porte3_titre: "Entra nella squadra"
   porte3_texte: "Montaggio, riprese, scrittura, social, contatti con le aziende: cerchiamo studenti del primo anno motivati."
@@ -164,6 +165,11 @@ interview:
   voir_fiche: "Vedi la scheda"
   autres_label: "Da vedere anche"
   autres_titre: "Altre interviste"
+  bref_label: "In breve"
+  bref_titre: "Il mestiere in breve"
+  bref_metier: "Il mestiere"
+  bref_parcours: "Il percorso"
+  bref_conseils: "I consigli"
 
 entreprise:
   label: "Azienda"
@@ -382,7 +388,7 @@ presse:
   rubrique_aria: "Filtra per rubrica"
   toutes: "Tutte"
   vide: "Il primo articolo esce %date%. Poi, un nuovo articolo ogni mese. Nel frattempo, tutte le nostre interviste sono <a href=\"%lien%\">in video</a>."
-  vide_sans_date: "Il primo articolo arriva a breve. Poi, un nuovo articolo ogni mese. Nel frattempo, tutte le nostre interviste sono <a href=\"%lien%\">in video</a>."
+  vide_sans_date: "La redazione sta preparando il suo primo articolo, con un obiettivo: un nuovo articolo ogni mese. Nel frattempo, tutte le nostre interviste sono <a href=\"%lien%\">in video</a>."
   formats_label: "Quattro formati"
   formats_titre: "Un ciclo di quattro mesi"
   formats_intro: "Ogni articolo risponde a una domanda semplice: cosa impara uno studente di ingegneria leggendolo?"
@@ -409,9 +415,9 @@ article:
   video: "L'intervista video"
 
 entreprises:
-  label: "Per le aziende"
-  titre: "Parlate alla prossima generazione di ingegneri"
-  intro: "I nostri spettatori sono gli studenti che cercate di assumere. Tre modi per lavorare insieme."
+  label: "Aziende"
+  titre: "Le aziende delle costruzioni e dell'energia su Impact"
+  intro: "Quelle passate al nostro microfono, i nostri partner e quelle di cui rilanciamo le offerte, insieme agli studenti che cercano uno stage."
   annuaire_label: "Sono su Impact"
   annuaire_titre: "Le aziende su Impact"
   annuaire_intro: "Le aziende con cui abbiamo girato, i nostri partner e quelle di cui rilanciamo le offerte. Ognuna ha la sua scheda, con interviste e offerte."
@@ -431,6 +437,8 @@ entreprises:
   parlons: "<b>Parliamo del vostro progetto.</b> Diteci cosa cercate, vi ricontatteremo rapidamente."
   ecrire: "Scriveteci"
   proposer_offre: "Proponete un'offerta di stage"
+  bandeau: "<b>Siete un'azienda?</b> Scoprite come far conoscere i vostri mestieri agli studenti di ingegneria e reclutare con Impact."
+  bandeau_btn: "Lavorare con Impact"
 
 groupe:
   label: "Groupe Impact · Rete nazionale"
@@ -842,7 +850,7 @@ podcast:
   chroniques_label: "Rubrica audio"
   chroniques_titre: "La rubrica di Éric"
   chroniques_intro: "Impact ESTP ti offre una rubrica veloce come un pugno: pochi minuti, un tema dell'edilizia o dell'energia, zero gergo. Éric colpisce veloce, colpisce giusto, e se ne va prima che il tuo caffè si raffreddi."
-  chroniques_vide: "Éric si sta scaldando al microfono. Il primo round arriva prestissimo."
+  chroniques_vide: "Le rubriche audio sono in preparazione. Nel frattempo, tutte le nostre interviste sono in video."
   par: "di"
   chroniquer: "<b>Anche tu hai grinta?</b> Proponi il tuo tema: ti aiutiamo a scriverlo e a registrarlo. Guantoni non inclusi."
   chroniquer_btn: "Proponi una rubrica"
@@ -921,3 +929,31 @@ amis:
   decouvrir: "Scopri %nom%"
   pied: "Associazione amica:"
   pied_n: "Associazioni amiche:"
+
+partenaires:
+  label: "Per le aziende"
+  titre: "Fate conoscere i vostri mestieri ai futuri ingegneri, e assumeteli"
+  intro: "Impact ESTP è il media video degli studenti dell'ESTP, la grande école francese delle costruzioni e dell'energia. Raccontiamo i vostri mestieri in intervista e mettiamo le vostre offerte davanti agli studenti che le ricopriranno."
+  rdv: "Fissare un appuntamento"
+  voir_interview: "Guardare un'intervista"
+  pourquoi_label: "Perché Impact"
+  pourquoi_titre: "Cosa ci guadagnate"
+  pourquoi:
+    - { l: "Visibilità mirata", t: "Farsi vedere da chi volete assumere", p: "I nostri spettatori sono studenti di ingegneria e giovani laureati delle costruzioni e dell'energia: i vostri futuri stagisti e ingegneri, non un pubblico qualsiasi." }
+    - { l: "Contenuto duraturo", t: "Un video che lavora tutto l'anno", p: "Una fiera dura un giorno. Un'intervista resta online, si condivide su LinkedIn e si ritrova su Google. Potete anche riprenderla sui vostri canali." }
+    - { l: "Reclutamento", t: "Un accesso diretto ai talenti", p: "Le vostre offerte vengono inoltrate in via prioritaria al bacino di talenti Impact e vi presentiamo profili motivati, sempre con il consenso degli studenti." }
+  chiffres_label: "In cifre"
+  chiffres_titre: "Un pubblico che cresce in fretta"
+  chiffres_aria: "Impact ESTP in cifre"
+  formats_label: "I nostri formati"
+  formats_titre: "Quattro modi per lavorare insieme"
+  formats_texte: "Ogni proposta è su preventivo, in base a ciò che volete mostrare e ai profili che cercate."
+  confiance_label: "Referenze"
+  confiance_titre: "Lavorano con noi"
+  confiance: "<b>Ci danno fiducia.</b> Kaufman &amp; Broad ci affida una serie di video, Eiffage Route l'intervista in studio del suo direttore tecnico, e Contech France è partner di Impact ESTP."
+  micro: "Sono passati al nostro microfono"
+  exemples_label: "Esempi"
+  exemples_titre: "Le nostre ultime interviste"
+  exemples_tout: "Tutte le interviste"
+  fin: "<b>Parliamo del vostro progetto.</b> Bastano 15 minuti in videochiamata per capire cosa possiamo fare insieme."
+  annuaire: "Vedere l'elenco delle aziende"

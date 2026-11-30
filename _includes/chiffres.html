@@ -1,0 +1,15 @@
+{%- comment -%}
+  Bandeau de chiffres (accueil et page Pour les entreprises).
+  include chiffres.html liste=site.chiffres aria="…" ; « auto » = calculé à chaque mise en ligne, sinon « valeur » à la main.
+{%- endcomment -%}
+{%- assign _ch_iv = site.interviews -%}
+{%- assign _ch_pub = _ch_iv | where_exp: "i", "i.youtube != ''" -%}
+{%- assign _ch_mont = _ch_iv | where: "post_prod", true -%}
+{%- assign _ch_tour = _ch_iv | where: "a_venir", true -%}
+<div class="stats" aria-label="{{ include.aria }}">
+  {%- for c in include.liste %}
+  {%- assign n = nil %}
+  {%- if c.auto == "publiees" %}{% assign n = _ch_pub.size %}{% elsif c.auto == "montage" %}{% assign n = _ch_mont.size %}{% elsif c.auto == "tournages" %}{% assign n = _ch_tour.size %}{% elsif c.auto == "total" %}{% assign n = _ch_iv.size %}{% elsif c.auto == "filmees" %}{% assign n = _ch_pub.size | plus: _ch_mont.size %}{% elsif c.auto == "entreprises" %}{% assign n = site.entreprises.size %}{% elsif c.auto == "evenements" %}{% assign _auj_c = site.time | date: "%Y-%m-%d" %}{% assign n = site.data.evenements | where_exp: "e", "e.fin >= _auj_c" | size %}{% endif %}
+  <div><div class="num"{% if n %} data-count="{{ n }}"{% endif %}>{% if n %}{{ n }}{% else %}{% include tr.html o=c k="valeur" %}{% endif %}</div><div class="cap">{% include tr.html o=c k="legende" %}</div></div>
+  {%- endfor %}
+</div>

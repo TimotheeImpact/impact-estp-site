@@ -1,5 +1,5 @@
 # Les champs _en, _it et _de sont les traductions anglaise, italienne et allemande (facultatives : sans elles, le texte français s'affiche).
-# Offres présentées sur la page Entreprises
+# Offres présentées sur la page « Pour les entreprises » (/partenaires/). Pas de prix sur le site : tout est sur devis.
 - etiquette: Marque employeur
   etiquette_en: "Employer brand"
   etiquette_it: "Employer branding"
@@ -84,3 +84,31 @@
     - "Angebot über unsere Kanäle verbreitet"
     - "3 Profile vorgestellt, mit deren Einverständnis"
     - "Sie zahlen nur, wenn Sie einstellen"
+- etiquette: Sur l'année
+  etiquette_en: "All year round"
+  etiquette_it: "Tutto l'anno"
+  etiquette_de: "Das ganze Jahr"
+  titre: Partenariat annuel
+  titre_en: "Annual partnership"
+  titre_it: "Partnership annuale"
+  titre_de: "Jahrespartnerschaft"
+  texte: Une présence toute l'année auprès des étudiants, avec plusieurs contenus et une place dans le vivier.
+  texte_en: "A year-round presence among students, with several pieces of content and a place in the talent pool."
+  texte_it: "Una presenza tutto l'anno presso gli studenti, con più contenuti e un posto nel bacino di talenti."
+  texte_de: "Eine ganzjährige Präsenz bei den Studierenden, mit mehreren Inhalten und einem Platz im Talentpool."
+  points:
+    - Plusieurs interviews et vidéos dans l'année
+    - Votre logo sur le site et dans nos contenus
+    - Vos offres relayées en priorité au vivier
+  points_en:
+    - "Several interviews and videos over the year"
+    - "Your logo on the website and in our content"
+    - "Your offers shared first with the talent pool"
+  points_it:
+    - "Più interviste e video nel corso dell'anno"
+    - "Il vostro logo sul sito e nei nostri contenuti"
+    - "Le vostre offerte inoltrate in via prioritaria al bacino di talenti"
+  points_de:
+    - "Mehrere Interviews und Videos im Jahr"
+    - "Ihr Logo auf der Website und in unseren Inhalten"
+    - "Ihre Angebote vorrangig im Talentpool"

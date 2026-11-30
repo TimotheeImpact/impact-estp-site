@@ -42,7 +42,7 @@ pied:
   ecole: "École"
   ecole_v: "ESTP Paris"
   format: "Format"
-  format_v: "1 interview / semaine"
+  format_v: "Interviews vidéo"
   indice: "Indice"
   maj: "Mis à jour le"
   contact: "Contact"
@@ -51,6 +51,7 @@ pied:
   confidentialite: "Confidentialité"
   qr_alt: "QR code du compte Instagram impact.estp"
   qr_texte: "Un petit DM ? Scanne, on répond même à 4h du mat'."
+  pour_entreprises: "Pour les entreprises"
 
 carte:
   a_venir: "Tournage à venir"
@@ -65,7 +66,7 @@ carte:
 accueil:
   label: "Le média étudiant de la construction et de l'énergie"
   titre: "Le métier d'ingénieur, raconté par <em>ceux qui le font.</em>"
-  lede: "Chaque semaine, une interview vidéo avec un dirigeant, un ingénieur ou un entrepreneur du BTP et de l'énergie. Pour choisir ton stage et ton métier en sachant vraiment à quoi ils ressemblent."
+  lede: "Des interviews vidéo avec des dirigeants, des ingénieurs et des entrepreneurs du BTP et de l'énergie. Pour choisir ton stage et ton métier en sachant vraiment à quoi ils ressemblent."
   btn_stage: "Trouver un stage"
   info_tag: "Info spéciale"
   info_titre: "Et si c'était toi qui menais l'entretien ?"
@@ -97,7 +98,7 @@ accueil:
   presse_tous: "Tous les articles"
   presse_decouvrir: "Découvrir la presse écrite"
   presse_bientot: "Premier article le %date% : décryptages, métiers, débats et prolongements de nos interviews."
-  presse_bientot_sans_date: "Premier article très bientôt : décryptages, métiers, débats et prolongements de nos interviews."
+  presse_bientot_sans_date: "La rédaction prépare son premier article : décryptages, métiers, débats et prolongements de nos interviews."
   portes_label: "Avec Impact"
   portes_titre: "Trois façons de nous rejoindre"
   porte1_label: "Étudiant ou jeune diplômé"
@@ -107,7 +108,7 @@ accueil:
   porte2_label: "Entreprise"
   porte2_titre: "Parlez aux futurs ingénieurs"
   porte2_texte: "Interviews, séries tournées sur vos chantiers, stagiaires présélectionnés : travaillons ensemble."
-  porte2_go: "Voir nos offres"
+  porte2_go: "Travailler avec Impact"
   porte3_label: "Étudiant de l'ESTP"
   porte3_titre: "Entre dans l'équipe"
   porte3_texte: "Montage, tournage, écriture, réseaux, démarchage : on recrute des premières années motivés."
@@ -164,6 +165,11 @@ interview:
   voir_fiche: "Voir la fiche"
   autres_label: "À voir aussi"
   autres_titre: "Autres interviews"
+  bref_label: "En bref"
+  bref_titre: "Le métier en bref"
+  bref_metier: "Le métier"
+  bref_parcours: "Son parcours"
+  bref_conseils: "Ses conseils"
 
 entreprise:
   label: "Entreprise"
@@ -372,7 +378,7 @@ presse:
   rubrique_aria: "Filtrer par rubrique"
   toutes: "Toutes"
   vide: "Le premier article sort le %date%. Ensuite, un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
-  vide_sans_date: "Le premier article arrive très bientôt. Ensuite, un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
+  vide_sans_date: "La rédaction prépare son premier article, avec un objectif : un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
   formats_label: "Quatre formats"
   formats_titre: "Un cycle de quatre mois"
   formats_intro: "Chaque article répond à une question simple : qu'est-ce qu'un étudiant ingénieur apprend en le lisant ?"
@@ -399,9 +405,9 @@ article:
   video: "L'interview vidéo"
 
 entreprises:
-  label: "Pour les entreprises"
-  titre: "Parlez à la prochaine génération d'ingénieurs"
-  intro: "Nos spectateurs sont les étudiants que vous cherchez à recruter. Trois façons de travailler ensemble."
+  label: "Entreprises"
+  titre: "Les entreprises du BTP et de l'énergie sur Impact"
+  intro: "Celles qui sont passées au micro, nos partenaires et celles dont nous relayons les offres, avec les étudiants qui cherchent un stage."
   annuaire_label: "Elles sont sur Impact"
   annuaire_titre: "Les entreprises sur Impact"
   annuaire_intro: "Les entreprises avec qui nous avons tourné, nos partenaires et celles dont nous relayons les offres. Chacune a sa fiche, avec ses interviews et ses offres."
@@ -421,6 +427,8 @@ entreprises:
   parlons: "<b>Parlons de votre projet.</b> Dites-nous ce que vous cherchez, nous revenons vers vous rapidement."
   ecrire: "Nous écrire"
   proposer_offre: "Proposer une offre de stage"
+  bandeau: "<b>Vous êtes une entreprise ?</b> Découvrez comment faire connaître vos métiers aux étudiants ingénieurs et recruter avec Impact."
+  bandeau_btn: "Travailler avec Impact"
 
 groupe:
   label: "Groupe Impact · Réseau national"
@@ -832,7 +840,7 @@ podcast:
   chroniques_label: "Chronique audio"
   chroniques_titre: "La chronique d'Éric"
   chroniques_intro: "Impact ESTP t'offre une chronique rapide comme un coup de poing : quelques minutes chrono, un sujet du BTP ou de l'énergie, zéro jargon. Éric frappe vite, frappe juste, et repart avant que ton café refroidisse."
-  chroniques_vide: "Éric s'échauffe au micro. Premier round très bientôt."
+  chroniques_vide: "Les chroniques audio sont en préparation. En attendant, toutes nos interviews sont en vidéo."
   par: "par"
   chroniquer: "<b>Toi aussi, tu as du punch ?</b> Propose ton sujet : on t'aide à l'écrire et à l'enregistrer. Gants non fournis."
   chroniquer_btn: "Proposer une chronique"
@@ -911,3 +919,31 @@ amis:
   decouvrir: "Découvrir %nom%"
   pied: "Asso amie :"
   pied_n: "Assos amies :"
+
+partenaires:
+  label: "Pour les entreprises"
+  titre: "Faites connaître vos métiers aux futurs ingénieurs, et recrutez-les"
+  intro: "Impact ESTP est le média vidéo des étudiants de l'ESTP, la grande école du BTP et de l'énergie. Nous racontons vos métiers en interview et nous mettons vos offres devant les étudiants qui vont les occuper."
+  rdv: "Prendre rendez-vous"
+  voir_interview: "Voir une interview"
+  pourquoi_label: "Pourquoi Impact"
+  pourquoi_titre: "Ce que vous y gagnez"
+  pourquoi:
+    - { l: "Visibilité ciblée", t: "Être vu par ceux que vous voulez recruter", p: "Nos spectateurs sont des étudiants ingénieurs et de jeunes diplômés du BTP et de l'énergie : vos futurs stagiaires et vos futurs ingénieurs, pas une audience au hasard." }
+    - { l: "Contenu durable", t: "Une vidéo qui travaille toute l'année", p: "Un forum dure une journée. Une interview reste en ligne, se partage sur LinkedIn et se retrouve sur Google. Vous pouvez aussi la reprendre sur vos propres canaux." }
+    - { l: "Recrutement", t: "Un accès direct aux talents", p: "Vos offres sont relayées en priorité au vivier Impact, et nous vous présentons des profils motivés, toujours avec l'accord des étudiants." }
+  chiffres_label: "En chiffres"
+  chiffres_titre: "Une audience qui grandit vite"
+  chiffres_aria: "Impact ESTP en chiffres"
+  formats_label: "Nos formats"
+  formats_titre: "Quatre façons de travailler ensemble"
+  formats_texte: "Chaque proposition est faite sur devis, selon ce que vous voulez montrer et les profils que vous cherchez."
+  confiance_label: "Références"
+  confiance_titre: "Ils travaillent avec nous"
+  confiance: "<b>Ils nous font confiance.</b> Kaufman &amp; Broad nous confie une série de vidéos, Eiffage Route l'interview en studio de son directeur technique, et Contech France est partenaire d'Impact ESTP."
+  micro: "Ils sont passés au micro"
+  exemples_label: "Exemples"
+  exemples_titre: "Nos dernières interviews"
+  exemples_tout: "Toutes les interviews"
+  fin: "<b>Parlons de votre projet.</b> 15 minutes en visio suffisent pour voir ce que nous pouvons faire ensemble."
+  annuaire: "Voir l'annuaire des entreprises"

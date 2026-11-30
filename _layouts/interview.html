@@ -80,6 +80,21 @@ layout: default
     </div>
     {%- endif %}
 
+    {%- comment -%} « Le métier en bref » : _data/metiers.yml (une fiche par interview, dans la langue de la page, sinon en français). {%- endcomment %}
+    {%- assign bref_all = site.data.metiers[src.slug] %}
+    {%- if bref_all %}
+    {%- assign bref = bref_all[page.lang] | default: bref_all.fr %}
+    <section class="bref" aria-labelledby="t-bref">
+      <p class="label">{{ t.interview.bref_label }}</p>
+      <h2 id="t-bref" class="bref-t">{{ t.interview.bref_titre }}</h2>
+      <dl class="bref-l">
+        {%- if bref.metier != "" %}<div><dt>{{ t.interview.bref_metier }}</dt><dd>{{ bref.metier }}</dd></div>{% endif %}
+        {%- if bref.parcours != "" %}<div><dt>{{ t.interview.bref_parcours }}</dt><dd>{{ bref.parcours }}</dd></div>{% endif %}
+        {%- if bref.conseils and bref.conseils != "" %}<div><dt>{{ t.interview.bref_conseils }}</dt><dd>{{ bref.conseils }}</dd></div>{% endif %}
+      </dl>
+    </section>
+    {%- endif %}
+
     {%- comment -%} Bouton « Postuler » sous la vidéo : candidature spontanée envoyée à Impact par le formulaire de contact (objet « Candidature spontanée », entreprise dans le champ caché « offre »), plus un lien vers les offres de l'entreprise s'il y en a. {%- endcomment %}
     {%- if src.entreprise and src.entreprise != "" %}
     {%- assign nb_offres = 0 %}

@@ -102,40 +102,9 @@
   </div>
 </aside>
 
-<div class="stats" aria-label="{{ t.accueil.chiffres_aria }}">
-  {%- for c in site.chiffres %}
-  {%- assign n = nil %}
-  {%- if c.auto == "publiees" %}{% assign n = publiees.size %}{% elsif c.auto == "montage" %}{% assign n = montage.size %}{% elsif c.auto == "tournages" %}{% assign n = tournages.size %}{% elsif c.auto == "total" %}{% assign n = interviews.size %}{% elsif c.auto == "filmees" %}{% assign n = publiees.size | plus: montage.size %}{% elsif c.auto == "entreprises" %}{% assign n = site.entreprises.size %}{% elsif c.auto == "evenements" %}{% assign _auj_c = site.time | date: "%Y-%m-%d" %}{% assign n = site.data.evenements | where_exp: "e", "e.fin >= _auj_c" | size %}{% endif %}
-  <div><div class="num"{% if n %} data-count="{{ n }}"{% endif %}>{% if n %}{{ n }}{% else %}{% include tr.html o=c k="valeur" %}{% endif %}</div><div class="cap">{% include tr.html o=c k="legende" %}</div></div>
-  {%- endfor %}
-</div>
+{% include chiffres.html liste=site.chiffres aria=t.accueil.chiffres_aria %}
 
-{%- if site.invites_entreprises.size > 0 %}
-{%- capture logos %}
-    {%- for e in site.invites_entreprises %}
-    {%- assign fiche = nil %}
-    {%- if e.fiche and e.fiche != "" %}{% assign fiche_fr = site.entreprises | where: "slug", e.fiche | first %}{% if fiche_fr %}{% include trad.html doc=fiche_fr %}{% assign fiche = tr %}{% endif %}{% endif %}
-    <li>
-      {%- if fiche %}<a href="{{ fiche.url | relative_url }}" title="{{ e.nom }}">{% endif -%}
-      {%- if e.logo and e.logo != "" -%}
-      <img src="{{ '/assets/img/logos/' | append: e.logo | relative_url }}" alt="{{ e.nom }}">
-      {%- else -%}
-      <span class="logo-name">{{ e.nom }}</span>
-      {%- endif -%}
-      {%- if fiche %}</a>{% endif -%}
-    </li>
-    {%- endfor %}
-{%- endcapture %}
-<div class="guests">
-  <p class="label">{{ t.accueil.micro }}</p>
-  <div class="marquee">
-    <ul class="logo-strip" aria-label="{{ t.accueil.micro_aria }}">{{ logos }}
-    </ul>
-    <ul class="logo-strip logo-strip-copy" aria-hidden="true" inert>{{ logos }}
-    </ul>
-  </div>
-</div>
-{%- endif %}
+{% include invites-logos.html label=t.accueil.micro %}
 
 <section class="block reveal" aria-labelledby="t-interviews">
   <div class="head">
@@ -252,7 +221,7 @@
       <p>{{ t.accueil.porte1_texte }}</p>
       <span class="go">{{ t.accueil.porte1_go }}</span>
     </a>
-    <a class="door" href="{{ p | append: '/entreprises/' | relative_url }}">
+    <a class="door" href="{{ p | append: '/partenaires/' | relative_url }}">
       <p class="label">{{ t.accueil.porte2_label }}</p>
       <h3>{{ t.accueil.porte2_titre }}</h3>
       <p>{{ t.accueil.porte2_texte }}</p>

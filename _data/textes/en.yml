@@ -42,7 +42,7 @@ pied:
   ecole: "School"
   ecole_v: "ESTP Paris"
   format: "Format"
-  format_v: "1 interview / week"
+  format_v: "Video interviews"
   indice: "Revision"
   maj: "Updated on"
   contact: "Contact"
@@ -51,6 +51,7 @@ pied:
   confidentialite: "Privacy"
   qr_alt: "QR code for the impact.estp Instagram account"
   qr_texte: "Fancy a DM? Scan it, we reply even at 4 a.m."
+  pour_entreprises: "For companies"
 
 carte:
   a_venir: "Filming soon"
@@ -65,7 +66,7 @@ carte:
 accueil:
   label: "The student media for construction and energy"
   titre: "Engineering, told by <em>the people who do it.</em>"
-  lede: "Every week, a video interview with a leader, engineer or entrepreneur from construction and energy. So you can choose your internship and your career knowing what they're really like."
+  lede: "Video interviews with leaders, engineers and entrepreneurs from construction and energy. So you can choose your internship and your career knowing what they're really like."
   btn_stage: "Find an internship"
   info_tag: "Breaking news"
   info_titre: "What if you were the one running the interview?"
@@ -97,7 +98,7 @@ accueil:
   presse_tous: "All articles"
   presse_decouvrir: "Discover our articles"
   presse_bientot: "First article on %date%: explainers, careers, debates and follow-ups to our interviews."
-  presse_bientot_sans_date: "First article coming very soon: explainers, careers, debates and follow-ups to our interviews."
+  presse_bientot_sans_date: "The newsroom is preparing its first article: explainers, careers, debates and follow-ups to our interviews."
   portes_label: "With Impact"
   portes_titre: "Three ways to join us"
   porte1_label: "Student or recent graduate"
@@ -107,7 +108,7 @@ accueil:
   porte2_label: "Company"
   porte2_titre: "Talk to future engineers"
   porte2_texte: "Interviews, series filmed on your sites, pre-selected interns: let's work together."
-  porte2_go: "See what we offer"
+  porte2_go: "Work with Impact"
   porte3_label: "ESTP student"
   porte3_titre: "Join the team"
   porte3_texte: "Editing, filming, writing, social media, outreach: we're recruiting motivated first-years."
@@ -164,6 +165,11 @@ interview:
   voir_fiche: "View the profile"
   autres_label: "Watch next"
   autres_titre: "More interviews"
+  bref_label: "In brief"
+  bref_titre: "The job in brief"
+  bref_metier: "The job"
+  bref_parcours: "Career path"
+  bref_conseils: "Advice"
 
 entreprise:
   label: "Company"
@@ -382,7 +388,7 @@ presse:
   rubrique_aria: "Filter by section"
   toutes: "All"
   vide: "The first article comes out on %date%. After that, a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
-  vide_sans_date: "The first article is coming very soon. After that, a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
+  vide_sans_date: "The newsroom is preparing its first article, with one goal: a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
   formats_label: "Four formats"
   formats_titre: "A four-month cycle"
   formats_intro: "Each article answers one simple question: what does an engineering student learn from reading it?"
@@ -409,9 +415,9 @@ article:
   video: "The video interview"
 
 entreprises:
-  label: "For companies"
-  titre: "Talk to the next generation of engineers"
-  intro: "Our viewers are the students you're looking to recruit. Three ways to work together."
+  label: "Companies"
+  titre: "Construction and energy companies on Impact"
+  intro: "The companies that have been on our mic, our partners and those whose offers we share, along with the students looking for an internship."
   annuaire_label: "They're on Impact"
   annuaire_titre: "Companies on Impact"
   annuaire_intro: "The companies we have filmed with, our partners and those whose offers we share. Each one has its own profile, with its interviews and offers."
@@ -431,6 +437,8 @@ entreprises:
   parlons: "<b>Let's talk about your project.</b> Tell us what you're looking for and we'll get back to you quickly."
   ecrire: "Write to us"
   proposer_offre: "Submit an internship offer"
+  bandeau: "<b>Are you a company?</b> Find out how to showcase your careers to engineering students and recruit with Impact."
+  bandeau_btn: "Work with Impact"
 
 groupe:
   label: "Groupe Impact · National network"
@@ -842,7 +850,7 @@ podcast:
   chroniques_label: "Audio column"
   chroniques_titre: "Éric's column"
   chroniques_intro: "Impact ESTP brings you a column as quick as a knockout punch: a few minutes flat, one topic from construction or energy, zero jargon. Éric hits fast, hits hard, and is gone before your coffee gets cold."
-  chroniques_vide: "Éric is warming up at the mic. Round one is coming very soon."
+  chroniques_vide: "The audio columns are in the works. In the meantime, all our interviews are on video."
   par: "by"
   chroniquer: "<b>Got some punch too?</b> Pitch your topic: we'll help you write and record it. Gloves not included."
   chroniquer_btn: "Pitch a column"
@@ -921,3 +929,31 @@ amis:
   decouvrir: "Discover %nom%"
   pied: "Friends:"
   pied_n: "Friends:"
+
+partenaires:
+  label: "For companies"
+  titre: "Showcase your careers to future engineers, and hire them"
+  intro: "Impact ESTP is the video media of ESTP students, the leading French engineering school for construction and energy. We tell the story of your careers in interviews and put your offers in front of the students who will fill them."
+  rdv: "Book a call"
+  voir_interview: "Watch an interview"
+  pourquoi_label: "Why Impact"
+  pourquoi_titre: "What you get"
+  pourquoi:
+    - { l: "Targeted visibility", t: "Be seen by the people you want to hire", p: "Our viewers are engineering students and young graduates in construction and energy: your future interns and engineers, not a random audience." }
+    - { l: "Lasting content", t: "A video that works all year round", p: "A career fair lasts a day. An interview stays online, gets shared on LinkedIn and shows up on Google. You can also reuse it on your own channels." }
+    - { l: "Recruitment", t: "Direct access to talent", p: "Your offers are shared first with the Impact talent pool, and we introduce you to motivated candidates, always with the students' consent." }
+  chiffres_label: "In numbers"
+  chiffres_titre: "An audience that is growing fast"
+  chiffres_aria: "Impact ESTP in numbers"
+  formats_label: "Our formats"
+  formats_titre: "Four ways to work together"
+  formats_texte: "Every proposal is quoted individually, based on what you want to show and the profiles you are looking for."
+  confiance_label: "References"
+  confiance_titre: "They work with us"
+  confiance: "<b>They trust us.</b> Kaufman &amp; Broad has commissioned a series of videos, Eiffage Route a studio interview with its technical director, and Contech France is a partner of Impact ESTP."
+  micro: "They have been on our mic"
+  exemples_label: "Examples"
+  exemples_titre: "Our latest interviews"
+  exemples_tout: "All interviews"
+  fin: "<b>Let's talk about your project.</b> A 15-minute video call is enough to see what we can do together."
+  annuaire: "See the company directory"

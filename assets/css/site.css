@@ -1204,3 +1204,17 @@ footer { padding-block: 72px 40px; }
 .compte-dispo legend { padding: 0; margin-bottom: 8px; font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-soft); }
 .compte-dispo-champs { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 14px 16px; }
 @media (max-width: 640px) { .compte-dispo-champs { grid-template-columns: 1fr 1fr; } .compte-dispo-champs .field:last-child { grid-column: 1 / -1; } }
+
+/* Page « Pour les entreprises » et « Le métier en bref » (30 novembre 2026) */
+.offers.offers-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1180px) { .offers.offers-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .offers.offers-4 { grid-template-columns: minmax(0, 1fr); } }
+.entreprises-bandeau { margin: 0 0 28px; border-color: var(--ink); }
+.block .guests { margin-top: 24px; }
+.bref { margin: 22px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: var(--radius); background: var(--sheet); }
+.bref-t { margin: 6px 0 12px; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.25; }
+.bref-l { margin: 0; display: grid; gap: 10px; }
+.bref-l > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 16px; }
+.bref-l dt { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+.bref-l dd { margin: 0; color: var(--ink-soft); line-height: 1.5; }
+@media (max-width: 560px) { .bref-l > div { grid-template-columns: minmax(0, 1fr); } }
