@@ -636,6 +636,8 @@ compte:
     l: Duales Studium (1 bis 3 Jahre)
   - v: Emploi
     l: Stelle (unbefristet oder befristet)
+  cand_titre: "Meine Bewerbungen"
+  cand_vide: "Du hast dich noch nicht beworben. Unter jedem Interview und jedem Impact-Angebot schickt der Button „Mit einem Klick bewerben“ dein Profil und deinen Lebenslauf."
   js:
     lien_expire: Dieser Anmeldelink ist abgelaufen. Fordere unten einen neuen an.
     lien_invalide: Dieser Anmeldelink funktioniert nicht mehr. Fordere unten einen neuen an.
@@ -667,6 +669,11 @@ compte:
     erreur_suppression: Das Löschen hat nicht geklappt. Versuche es erneut oder schreib uns, dann kümmern wir uns darum.
     champ_manquant: 'Es fehlt: %champ%. Alle Felder sind Pflicht, außer LinkedIn.'
     cv_requis: Füge deinen Lebenslauf als PDF hinzu.
+    cand_retirer: "Zurückziehen"
+    cand_retirer_ok: "Bewerbung zurückgezogen."
+    cand_erreur: "Deine Bewerbungen konnten nicht geladen werden. Lade die Seite neu."
+    cand_le: "am"
+    cand_statuts: { envoyee: "An Impact gesendet", transmise: "An das Unternehmen weitergeleitet", entretien: "Gespräch geplant", retenue: "Angenommen", non_retenue: "Nicht ausgewählt" }
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
@@ -958,3 +965,23 @@ partenaires:
   exemples_tout: "Alle Interviews"
   fin: "<b>Sprechen wir über Ihr Projekt.</b> 15 Minuten per Videocall reichen, um zu sehen, was wir gemeinsam machen können."
   annuaire: "Zum Unternehmensverzeichnis"
+
+postuler:
+  un_clic: "Mit einem Klick bewerben"
+  panneau_titre: "Deine Bewerbung bei %cible%"
+  panneau_texte: "Wir senden dein Impact-Profil und deinen Lebenslauf. Impact leitet sie an das Unternehmen weiter und hält dich unter Mein Profil auf dem Laufenden."
+  message: "Ein Wort an das Unternehmen (optional)"
+  message_exemple: "Was dich reizt, die Stelle, die du anstrebst…"
+  envoyer: "Bewerbung senden"
+  annuler: "Abbrechen"
+  envoi: "Wird gesendet…"
+  ok: "Gesendet! Verfolge deine Bewerbung unter Mein Profil."
+  deja: "Bewerbung gesendet"
+  profil_incomplet: "Vervollständige zuerst dein Profil (Name, Hochschule, Lebenslauf): Es wird mit deiner Bewerbung verschickt."
+  completer: "Profil vervollständigen"
+  voir_mes: "Meine Bewerbungen ansehen"
+  erreur: "Die Bewerbung konnte nicht gesendet werden. Versuche es gleich noch einmal."
+  session: "Deine Sitzung ist abgelaufen. Melde dich unter Mein Profil erneut an und komm dann zurück."
+  creer_compte: "Mit einem Impact-Konto bewirbst du dich mit einem Klick."
+  creer_compte_lien: "Konto erstellen"
+  se_reconnecter: "Erneut anmelden"

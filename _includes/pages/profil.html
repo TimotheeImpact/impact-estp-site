@@ -207,6 +207,13 @@
       </fieldset>
     </form>
 
+    <section class="sheet compte-candidatures" id="c-candidatures" aria-labelledby="t-cand">
+      <h2 id="t-cand" class="sheet-title">{{ c.cand_titre }}</h2>
+      <p class="compte-aide" id="c-cand-vide">{{ c.cand_vide }}</p>
+      <ul class="cand-liste" id="c-cand-liste" hidden></ul>
+      <p class="compte-msg" id="c-msg-cand" role="status" aria-live="polite" hidden></p>
+    </section>
+
     <div class="compte-danger">
       <h2>{{ c.supprimer_titre }}</h2>
       <p>{{ c.supprimer_texte }}</p>

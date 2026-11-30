@@ -1218,3 +1218,24 @@ footer { padding-block: 72px 40px; }
 .bref-l dt { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
 .bref-l dd { margin: 0; color: var(--ink-soft); line-height: 1.5; }
 @media (max-width: 560px) { .bref-l > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* Postuler en un clic (lot 2, 30 novembre 2026) */
+.un-clic { flex: 1 1 100%; grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding: 16px 18px; border: 1px solid var(--leaf); border-radius: var(--radius); background: var(--leaf-tint); }
+.un-clic-t { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.un-clic-s { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.45; }
+.un-clic-lab { font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; margin-top: 4px; }
+.un-clic textarea { width: 100%; min-height: 4.5em; resize: vertical; }
+.un-clic-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.un-clic-info { margin: 0; font-size: 0.95rem; }
+.un-clic-info.erreur { color: var(--danger, #b42318); }
+.un-clic-info.ok { color: var(--leaf-ink); font-weight: 600; }
+.un-clic-info a { color: var(--brand); margin-left: 4px; }
+.btn.un-clic-fait { background: var(--leaf-tint); color: var(--leaf-ink); border-color: var(--leaf); }
+.un-clic-invite { margin: 0; font-size: 0.86rem; color: var(--ink-soft); max-width: 26ch; }
+.un-clic-invite a { color: var(--brand); font-weight: 600; }
+.compte-candidatures { margin-top: 28px; }
+.cand-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+.cand-nom { font-family: var(--font-display); font-weight: 700; color: var(--ink); flex: 1 1 220px; min-width: 0; }
+.cand-date { color: var(--ink-soft); font-size: 0.9rem; }
+.cand-retirer { margin-left: auto; }

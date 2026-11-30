@@ -625,6 +625,8 @@ compte:
     l: Alternance (1 à 3 ans)
   - v: Emploi
     l: Emploi (CDI ou CDD)
+  cand_titre: "Mes candidatures"
+  cand_vide: "Tu n'as pas encore postulé. Sous chaque interview et chaque offre Impact, le bouton « Postuler en un clic » envoie ton profil et ton CV."
   js:
     lien_expire: Ce lien de connexion a expiré. Demande-en un nouveau ci-dessous.
     lien_invalide: Ce lien de connexion ne fonctionne plus. Demande-en un nouveau ci-dessous.
@@ -656,6 +658,11 @@ compte:
     erreur_suppression: La suppression n'a pas marché. Réessaie, ou écris-nous et on s'en occupe.
     champ_manquant: 'Il manque : %champ%. Tous les champs sont obligatoires, sauf LinkedIn.'
     cv_requis: Ajoute ton CV en PDF.
+    cand_retirer: "Retirer"
+    cand_retirer_ok: "Candidature retirée."
+    cand_erreur: "Tes candidatures n'ont pas pu être chargées. Recharge la page."
+    cand_le: "le"
+    cand_statuts: { envoyee: "Envoyée à Impact", transmise: "Transmise à l'entreprise", entretien: "Entretien prévu", retenue: "Retenue", non_retenue: "Non retenue" }
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
@@ -947,3 +954,23 @@ partenaires:
   exemples_tout: "Toutes les interviews"
   fin: "<b>Parlons de votre projet.</b> 15 minutes en visio suffisent pour voir ce que nous pouvons faire ensemble."
   annuaire: "Voir l'annuaire des entreprises"
+
+postuler:
+  un_clic: "Postuler en un clic"
+  panneau_titre: "Ta candidature pour %cible%"
+  panneau_texte: "On envoie ton profil Impact et ton CV. Impact les transmet à l'entreprise et te tient au courant dans Mon profil."
+  message: "Un mot pour l'entreprise (facultatif)"
+  message_exemple: "Ce qui t'attire chez eux, le poste que tu vises…"
+  envoyer: "Envoyer ma candidature"
+  annuler: "Annuler"
+  envoi: "Envoi…"
+  ok: "C'est envoyé ! Tu suis ta candidature dans Mon profil."
+  deja: "Candidature envoyée"
+  profil_incomplet: "Complète d'abord ton profil (nom, école, CV) : c'est lui qui part avec ta candidature."
+  completer: "Compléter mon profil"
+  voir_mes: "Voir mes candidatures"
+  erreur: "La candidature n'a pas pu être envoyée. Réessaie dans un instant."
+  session: "Ta session a expiré. Reconnecte-toi dans Mon profil, puis reviens ici."
+  creer_compte: "Avec un compte Impact, tu postules en un clic."
+  creer_compte_lien: "Créer mon compte"
+  se_reconnecter: "Me reconnecter"

@@ -635,6 +635,8 @@ compte:
     l: Work-study (1 to 3 years)
   - v: Emploi
     l: Job (permanent or fixed-term)
+  cand_titre: "My applications"
+  cand_vide: "You haven't applied yet. Under every interview and every Impact offer, the “Apply in one click” button sends your profile and CV."
   js:
     lien_expire: This sign-in link has expired. Ask for a new one below.
     lien_invalide: This sign-in link no longer works. Ask for a new one below.
@@ -666,6 +668,11 @@ compte:
     erreur_suppression: Deletion did not work. Try again, or write to us and we will take care of it.
     champ_manquant: 'Missing: %champ%. All fields are required except LinkedIn.'
     cv_requis: Add your CV as a PDF.
+    cand_retirer: "Withdraw"
+    cand_retirer_ok: "Application withdrawn."
+    cand_erreur: "Your applications could not be loaded. Reload the page."
+    cand_le: "on"
+    cand_statuts: { envoyee: "Sent to Impact", transmise: "Forwarded to the company", entretien: "Interview scheduled", retenue: "Accepted", non_retenue: "Not selected" }
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
@@ -957,3 +964,23 @@ partenaires:
   exemples_tout: "All interviews"
   fin: "<b>Let's talk about your project.</b> A 15-minute video call is enough to see what we can do together."
   annuaire: "See the company directory"
+
+postuler:
+  un_clic: "Apply in one click"
+  panneau_titre: "Your application for %cible%"
+  panneau_texte: "We send your Impact profile and your CV. Impact forwards them to the company and keeps you posted in My profile."
+  message: "A word for the company (optional)"
+  message_exemple: "What draws you to them, the role you're aiming for…"
+  envoyer: "Send my application"
+  annuler: "Cancel"
+  envoi: "Sending…"
+  ok: "Sent! Follow your application in My profile."
+  deja: "Application sent"
+  profil_incomplet: "Complete your profile first (name, school, CV): it is what goes out with your application."
+  completer: "Complete my profile"
+  voir_mes: "See my applications"
+  erreur: "The application could not be sent. Try again in a moment."
+  session: "Your session has expired. Log in again in My profile, then come back here."
+  creer_compte: "With an Impact account, you apply in one click."
+  creer_compte_lien: "Create my account"
+  se_reconnecter: "Log in again"

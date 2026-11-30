@@ -635,6 +635,8 @@ compte:
     l: Apprendistato (da 1 a 3 anni)
   - v: Emploi
     l: Lavoro (indeterminato o determinato)
+  cand_titre: "Le mie candidature"
+  cand_vide: "Non hai ancora inviato candidature. Sotto ogni intervista e ogni offerta Impact, il pulsante «Candidati in un clic» invia il tuo profilo e il tuo CV."
   js:
     lien_expire: Questo link di accesso è scaduto. Richiedine uno nuovo qui sotto.
     lien_invalide: Questo link di accesso non funziona più. Richiedine uno nuovo qui sotto.
@@ -666,6 +668,11 @@ compte:
     erreur_suppression: L'eliminazione non è riuscita. Riprova, oppure scrivici e ce ne occupiamo noi.
     champ_manquant: 'Manca: %champ%. Tutti i campi sono obbligatori, tranne LinkedIn.'
     cv_requis: Aggiungi il tuo CV in PDF.
+    cand_retirer: "Ritira"
+    cand_retirer_ok: "Candidatura ritirata."
+    cand_erreur: "Non è stato possibile caricare le tue candidature. Ricarica la pagina."
+    cand_le: "il"
+    cand_statuts: { envoyee: "Inviata a Impact", transmise: "Inoltrata all'azienda", entretien: "Colloquio previsto", retenue: "Accettata", non_retenue: "Non selezionata" }
 
 # Page Presse ou Podcast quand la rubrique est masquée (rubriques_masquees dans _config.yml)
 masquee:
@@ -957,3 +964,23 @@ partenaires:
   exemples_tout: "Tutte le interviste"
   fin: "<b>Parliamo del vostro progetto.</b> Bastano 15 minuti in videochiamata per capire cosa possiamo fare insieme."
   annuaire: "Vedere l'elenco delle aziende"
+
+postuler:
+  un_clic: "Candidati in un clic"
+  panneau_titre: "La tua candidatura per %cible%"
+  panneau_texte: "Inviamo il tuo profilo Impact e il tuo CV. Impact li inoltra all'azienda e ti aggiorna in Il mio profilo."
+  message: "Due parole per l'azienda (facoltativo)"
+  message_exemple: "Cosa ti attira, il ruolo che cerchi…"
+  envoyer: "Invia la mia candidatura"
+  annuler: "Annulla"
+  envoi: "Invio…"
+  ok: "Inviata! Segui la tua candidatura in Il mio profilo."
+  deja: "Candidatura inviata"
+  profil_incomplet: "Completa prima il tuo profilo (nome, scuola, CV): è quello che parte con la tua candidatura."
+  completer: "Completa il mio profilo"
+  voir_mes: "Vedi le mie candidature"
+  erreur: "Non è stato possibile inviare la candidatura. Riprova tra un attimo."
+  session: "La tua sessione è scaduta. Accedi di nuovo in Il mio profilo, poi torna qui."
+  creer_compte: "Con un account Impact, ti candidi in un clic."
+  creer_compte_lien: "Crea il mio account"
+  se_reconnecter: "Accedi di nuovo"

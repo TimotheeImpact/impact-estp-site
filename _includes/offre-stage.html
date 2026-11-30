@@ -40,7 +40,9 @@
       {%- if o.source == "jobteaser" and o.categorie and o.categorie != "" %}<span class="tag tag-jt">JobTeaser · {{ t.stages.jt_badges[o.categorie] }}</span>{% endif -%}
     </p>
   </div>
-  <div class="job-go">
+  {%- assign un_clic = false -%}
+  {%- if o.source != "jobteaser" -%}{%- if o.lien == nil or o.lien == "" -%}{%- assign un_clic = true -%}{%- else -%}{%- assign _premier = o.lien | slice: 0 -%}{%- if _premier == "/" -%}{%- assign un_clic = true -%}{%- endif -%}{%- endif -%}{%- endif %}
+  <div class="job-go"{% if un_clic %} data-postuler data-postuler-actions data-cible-type="offre" data-cible-id="{{ o_id | strip }}" data-cible-nom="{{ o_titre | strip | append: ' · ' | append: o.entreprise | escape }}"{% endif %}>
     {%- if o.lien and o.lien != "" %}
     {%- assign premier = o.lien | slice: 0 %}
     {%- if premier == "/" %}

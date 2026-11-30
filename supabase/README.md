@@ -60,6 +60,19 @@ Dans `_config.yml`, passer `comptes_ouverts: false` à `comptes_ouverts: true` (
 
 Supabase > **Table Editor** > `etudiants`. La colonne `visible_entreprises` dit si l'élève accepte qu'on montre son profil et son CV aux entreprises. Pour ouvrir un CV : **Storage** > `cv` > dossier de l'élève > `cv.pdf`.
 
+## Candidatures « en un clic »
+
+Quand un élève connecté clique sur « Postuler en un clic » (sous une interview ou sur une offre Impact), deux choses se passent :
+
+1. Tu reçois un mail sur contact@impactestp.fr (objet « Candidature en un clic : … ») avec le nom de l'élève, son école, son année, son message et la page d'où il postule.
+2. La candidature est rangée dans Supabase > **Table Editor** > `candidatures`.
+
+Le CV est dans **Storage** > `cv` > dossier dont le nom est l'`etudiant_id` de la candidature > `cv.pdf`.
+
+Pour dire à l'élève où en est sa candidature, change la colonne `statut` (double clic sur la case) : `envoyee` (reçue par Impact), `transmise` (envoyée à l'entreprise), `entretien`, `retenue`, `non_retenue`. L'élève voit le changement dans Mon profil > Mes candidatures. Tant que le statut est `envoyee`, il peut retirer sa candidature.
+
+La table se crée une seule fois avec `03-candidatures.sql` (fait le 30 novembre 2026).
+
 ## Une fois par an : supprimer les comptes inactifs
 
 La page Confidentialité promet de supprimer les comptes sans connexion depuis 2 ans. Dans **SQL Editor** :

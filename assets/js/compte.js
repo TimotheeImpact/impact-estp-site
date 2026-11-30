@@ -134,12 +134,66 @@
     });
   };
 
+  /* ---------- Mes candidatures (lot 2, « Postuler en un clic ») ---------- */
+  var chargerCandidatures = function () {
+    var liste = $('c-cand-liste');
+    var vide = $('c-cand-vide');
+    var msg = $('c-msg-cand');
+    if (!liste) return;
+    sb.from('candidatures').select('id, cible_nom, page, statut, cree_le').order('cree_le', { ascending: false }).then(function (r) {
+      if (r.error) { message(msg, txt('cand_erreur'), 'erreur'); return; }
+      var rows = r.data || [];
+      while (liste.firstChild) liste.removeChild(liste.firstChild);
+      liste.hidden = rows.length === 0;
+      vide.hidden = rows.length > 0;
+      var statuts = T.cand_statuts || {};
+      var fmt;
+      try { fmt = new Intl.DateTimeFormat(langue, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { fmt = null; }
+      rows.forEach(function (c) {
+        var li = document.createElement('li');
+        li.className = 'cand';
+        var titre = document.createElement(c.page ? 'a' : 'span');
+        titre.className = 'cand-nom';
+        titre.textContent = c.cible_nom;
+        if (c.page) titre.href = c.page;
+        var date = document.createElement('span');
+        date.className = 'cand-date';
+        var d = new Date(c.cree_le);
+        date.textContent = txt('cand_le') + ' ' + (fmt ? fmt.format(d) : d.toLocaleDateString());
+        var st = document.createElement('span');
+        st.className = 'tag cand-statut cand-' + c.statut;
+        st.textContent = statuts[c.statut] || c.statut;
+        li.appendChild(titre);
+        li.appendChild(date);
+        li.appendChild(st);
+        if (c.statut === 'envoyee') {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn small ghost cand-retirer';
+          b.textContent = txt('cand_retirer');
+          b.addEventListener('click', function () {
+            b.disabled = true;
+            sb.from('candidatures').delete().eq('id', c.id).then(function (x) {
+              if (x.error) { b.disabled = false; message(msg, txt('cand_erreur'), 'erreur'); return; }
+              message(msg, txt('cand_retirer_ok'), 'ok');
+              chargerCandidatures();
+            });
+          });
+          li.appendChild(b);
+        }
+        liste.appendChild(li);
+      });
+      if (window.location.hash === '#c-candidatures') $('c-candidatures').scrollIntoView();
+    });
+  };
+
   var entrer = function (session) {
     if (utilisateur && utilisateur.id === session.user.id && !blocs.espace.hidden) return;
     utilisateur = session.user;
     $('c-qui').textContent = utilisateur.email || '';
     montrer('espace');
     chargerProfil();
+    chargerCandidatures();
   };
 
   var cheminCv = function () { return utilisateur.id + '/cv.pdf'; };

@@ -100,13 +100,14 @@ layout: default
     {%- assign nb_offres = 0 %}
     {%- if src.entreprise_id and src.entreprise_id != "" %}{% assign nb_offres = site.data.offres_stage | where: "entreprise_id", src.entreprise_id | size %}{% endif %}
     {%- capture lien_postuler %}{{ p | append: '/contact/' | relative_url }}?objet={{ 'Candidature spontanée' | uri_escape }}&amp;offre={{ src.entreprise | uri_escape }}{% endcapture %}
-    <div class="postuler">
+    {%- capture cible_id %}{% if src.entreprise_id and src.entreprise_id != "" %}{{ src.entreprise_id }}{% else %}{{ src.entreprise | slugify: "latin" }}{% endif %}{% endcapture %}
+    <div class="postuler" data-postuler data-cible-type="entreprise" data-cible-id="{{ cible_id | strip }}" data-cible-nom="{{ src.entreprise | escape }}">
       <div class="postuler-txt">
         <p class="label">{{ t.interview.postuler_label }}</p>
         <p class="postuler-t">{{ t.interview.postuler_titre | replace: "%entreprise%", src.entreprise }}</p>
         <p class="postuler-s">{{ t.interview.postuler_texte | replace: "%entreprise%", src.entreprise }}</p>
       </div>
-      <div class="postuler-actions">
+      <div class="postuler-actions" data-postuler-actions>
         <a class="btn primary" href="{{ lien_postuler }}">{{ t.interview.postuler_btn | replace: "%entreprise%", src.entreprise }}</a>
         {%- if nb_offres > 0 and fiche %}<a class="postuler-offres" href="{{ fiche.url | relative_url }}#t-co-offres">{{ t.interview.postuler_offres | replace: "%n%", nb_offres }}</a>{% endif %}
       </div>
