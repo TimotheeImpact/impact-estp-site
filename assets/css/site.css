@@ -833,6 +833,10 @@ footer { padding-block: 72px 40px; }
 .tag-jt { border-color: transparent; background: var(--brand-tint); color: var(--brand); }
 .job-go { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
 .job-go .btn { white-space: nowrap; justify-content: center; }
+/* Offres d'un autre site (JobTeaser…) : bouton discret avec une flèche de sortie, le bouton plein reste pour les offres Impact */
+.btn-ext { gap: 6px; }
+.btn-ext svg { flex: none; transition: transform .15s; }
+.btn-ext:hover svg, .btn-ext:focus-visible svg { transform: translate(2px, -2px); }
 .job-pdf { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: var(--ink); white-space: nowrap; }
 .job-pdf svg { flex: none; color: var(--leaf-ink); }
 /* Page Stages : recherche et filtres au-dessus des offres */
@@ -1014,6 +1018,7 @@ footer { padding-block: 72px 40px; }
   .hero { padding-block: 36px 32px; }
   .teaser { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); max-width: none; }
   .teaser .thumb { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .teaser .side-flag { grid-column: 1 / -1; }
   .teaser-flag { top: 8px; left: 8px; font-size: 0.62rem; padding: 3px 7px; }
   .teaser-body { padding: 12px 14px; gap: 6px; }
   .teaser-t { font-size: 1rem; }
@@ -1037,6 +1042,8 @@ footer { padding-block: 72px 40px; }
   .evt-selects select { padding-inline: 10px; font-size: 0.95rem; }
   /* Filtres en une ligne qu'on fait glisser du doigt */
   .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px; }
+  /* Fondu à droite tant qu'il reste des filtres cachés (site.js ajoute « au-bout » quand on a tout vu) */
+  .filters:not(.au-bout) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
   .evt-filters .filters { margin-inline: -14px; padding-inline: 14px; }
   .filters::-webkit-scrollbar { display: none; }
   .filters button { flex: none; white-space: nowrap; }
@@ -1082,10 +1089,8 @@ footer { padding-block: 72px 40px; }
 
 /* Page Podcast : la carte de l'émission (pochette, titre, dernier épisode, bouton Spotify) */
 .pod-carte { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px 32px; padding: 22px 28px 22px 22px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); }
-.pod-pochette { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 136px; aspect-ratio: 1; padding: 14px; border-radius: 16px; overflow: hidden; color: #fff; background: radial-gradient(120% 90% at 100% 100%, rgba(92, 157, 61, 0.85), transparent 60%), linear-gradient(150deg, #0b3e4a 0%, #0f5162 100%); }
-.pod-pochette svg { opacity: 0.92; }
-.pod-pochette-t { font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; }
-.pod-pochette-s { position: absolute; top: 16px; right: 14px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.pod-pochette { display: block; width: 144px; height: auto; aspect-ratio: 1; border-radius: 14px; object-fit: cover; background: #eef4ef; box-shadow: 0 1px 2px rgba(11, 46, 58, 0.08), 0 8px 24px -10px rgba(11, 46, 58, 0.35); }
+[data-theme="sombre"] .pod-pochette { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 28px -12px rgba(0, 0, 0, 0.7); }
 .pod-infos { min-width: 0; }
 .pod-infos .label { margin: 0 0 4px; }
 .pod-nom { margin: 0; font-family: var(--font-text); font-weight: 500; font-size: var(--step-2); line-height: 1.1; }
@@ -1093,7 +1098,8 @@ footer { padding-block: 72px 40px; }
 .pod-dernier { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--step--1); }
 .pod-dernier span { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--leaf-ink); }
 .pod-dernier a { color: var(--ink); font-family: var(--font-display); font-weight: 600; }
-.pod-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pod-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 228px; }
+.pod-actions .btn { justify-content: center; text-align: center; }
 .pod-note { margin: 0; color: var(--ink-soft); font-size: var(--step--1); text-align: center; }
 /* Bouton vert Spotify (couleurs de la marque) */
 .pod-spotify { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 18px 10px 12px; border-radius: 999px; background: #1ed760; color: #000; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: transform .15s, background-color .15s; }
@@ -1120,15 +1126,13 @@ footer { padding-block: 72px 40px; }
 .signaler a { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) {
   /* Téléphone : pochette à côté du titre, le reste en pleine largeur */
-  .pod-carte { grid-template-columns: 88px minmax(0, 1fr); column-gap: 16px; row-gap: 0; padding: 18px; }
-  .pod-pochette { grid-row: 1 / span 2; width: 88px; padding: 10px; border-radius: 13px; }
-  .pod-pochette svg { width: 20px; height: 20px; }
-  .pod-pochette-t { font-size: 0.8rem; }
-  .pod-pochette-s { top: 12px; right: 9px; font-size: 0.5rem; }
+  .pod-carte { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; row-gap: 0; padding: 18px; }
+  .pod-pochette { grid-row: 1 / span 2; width: 96px; border-radius: 11px; }
   .pod-infos { display: contents; }
   .pod-infos .label { grid-column: 2; align-self: end; margin: 0 0 4px; }
   .pod-nom { grid-column: 2; align-self: start; font-size: var(--step-1); }
-  .pod-desc, .pod-dernier { grid-column: 1 / -1; }
+  .pod-desc, .pod-rythme, .pod-dernier { grid-column: 1 / -1; }
+  .pod-actions { min-width: 0; }
   .pod-desc { margin-top: 16px; }
   .pod-actions { grid-column: 1 / -1; align-items: stretch; margin-top: 18px; }
   .pod-spotify-grand { width: 100%; }
@@ -1339,7 +1343,7 @@ footer { padding-block: 72px 40px; }
 .profile-card .compte-petit { margin-top: 12px; }
 .pod-rythme { margin: 6px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; color: var(--leaf-ink); }
 .pod-lecteur { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.pod-lecteur button.pod-spotify { border: 0; cursor: pointer; font: inherit; }
+.pod-lecteur button.pod-spotify { border: 0; cursor: pointer; }
 .pod-lecteur .pod-note { margin: 0; }
 .pod-lecteur.charge { display: block; }
 .pod-lecteur iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: var(--radius-lg); }

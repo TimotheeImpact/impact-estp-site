@@ -292,10 +292,10 @@
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Chiffres de l'accueil qui défilent jusqu'à leur valeur
+  // (ils démarrent quand ils arrivent à l'écran, sinon on ne verrait jamais l'effet plus bas dans la page)
   if (!calme) {
-    document.querySelectorAll('[data-count]').forEach(function (el) {
+    var compter = function (el) {
       var fin = parseInt(el.getAttribute('data-count'), 10);
-      if (!fin || fin < 2) return;
       var texte = el.textContent;
       var debut = null;
       var duree = 1200;
@@ -308,8 +308,30 @@
         if (k < 1) window.requestAnimationFrame(pas);
       };
       window.setTimeout(function () { window.requestAnimationFrame(pas); }, 450);
+    };
+    var aCompter = [].filter.call(document.querySelectorAll('[data-count]'), function (el) {
+      var n = parseInt(el.getAttribute('data-count'), 10);
+      return n && n >= 2;
     });
+    if ('IntersectionObserver' in window) {
+      var obsChiffres = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) {
+          if (e.isIntersecting) { obsChiffres.unobserve(e.target); compter(e.target); }
+        });
+      }, { threshold: 0.6 });
+      aCompter.forEach(function (el) { obsChiffres.observe(el); });
+    } else {
+      aCompter.forEach(compter);
+    }
   }
+
+  // Rangées de filtres qu'on fait glisser sur téléphone : le fondu à droite disparaît quand on est au bout
+  document.querySelectorAll('.filters').forEach(function (rangee) {
+    var maj = function () { rangee.classList.toggle('au-bout', rangee.scrollLeft + rangee.clientWidth >= rangee.scrollWidth - 4); };
+    rangee.addEventListener('scroll', maj, { passive: true });
+    window.addEventListener('resize', maj);
+    maj();
+  });
 
   // Sections de l'accueil qui apparaissent quand on fait défiler la page
   var aReveler = document.querySelectorAll('.reveal');

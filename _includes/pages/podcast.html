@@ -13,15 +13,11 @@
 
 <section class="block pt-32" aria-labelledby="t-plateformes">
   <div class="pod-carte">
-    <div class="pod-pochette" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="30" height="30"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13" width="4.5" height="7" rx="2" fill="currentColor"/></svg>
-      <span class="pod-pochette-t">Impact<br>ESTP</span>
-      <span class="pod-pochette-s">Podcast</span>
-    </div>
+    <img class="pod-pochette" src="{{ '/assets/img/podcast-288.webp' | relative_url }}" srcset="{{ '/assets/img/podcast-288.webp' | relative_url }} 288w, {{ '/assets/img/podcast-600.webp' | relative_url }} 600w" sizes="(max-width: 760px) 96px, 144px" width="288" height="288" alt="{{ tp.pochette_alt }}">
     <div class="pod-infos">
       <p class="label" id="t-plateformes">{{ tp.carte_label }}</p>
       <p class="pod-nom">{{ tp.carte_titre }}</p>
-      <p class="pod-desc">{{ tp.carte_texte }}</p>
+      <p class="pod-desc">{% if pod.rythme %}{{ tp.carte_texte | split: ". " | first | append: "." }}{% else %}{{ tp.carte_texte }}{% endif %}</p>
       {%- if pod.rythme %}<p class="pod-rythme">{{ tp.rythme }}</p>{% endif %}
       {%- assign dernier = episodes | first %}
       {%- if dernier %}
