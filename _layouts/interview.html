@@ -122,7 +122,15 @@ layout: default
 
     {%- assign texte = content | strip %}
     {%- if texte != "" %}
-    <div class="prose mt-28">
+    {%- comment -%} Article écrit à partir de la transcription (front matter « article: true ») : bandeau « L'article · x min de lecture » au-dessus du texte. {%- endcomment %}
+    {%- if src.article %}
+    {%- assign mots = texte | strip_html | number_of_words %}
+    {%- assign minutes = mots | divided_by: 220 | plus: 1 %}
+    <div class="article-tete mt-28">
+      <p class="label">{{ t.interview.article_label }} · {{ t.interview.article_lecture | replace: "%n%", minutes }}</p>
+    </div>
+    {%- endif %}
+    <div class="prose {% if src.article %}prose-article{% else %}mt-28{% endif %}">
       {{ content }}
     </div>
     {%- endif %}

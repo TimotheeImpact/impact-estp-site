@@ -165,6 +165,8 @@ interview:
   voir_fiche: "Vedi la scheda"
   autres_label: "Da vedere anche"
   autres_titre: "Altre interviste"
+  article_label: "L'articolo"
+  article_lecture: "%n% min di lettura"
   bref_label: "In breve"
   bref_titre: "Il mestiere in breve"
   bref_metier: "Il mestiere"

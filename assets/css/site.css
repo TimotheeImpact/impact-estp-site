@@ -624,6 +624,11 @@ input[type="file"]::file-selector-button { font-family: var(--font-display); fon
 .prose a { color: var(--brand); text-underline-offset: 3px; }
 .prose blockquote { margin-inline: 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--leaf); font-size: 1.3rem; line-height: 1.4; font-style: italic; }
 .prose blockquote p { margin: 0; }
+/* Article écrit à partir d'une interview : bandeau de lecture, chapô et citations mises en avant */
+.article-tete { padding-top: 22px; border-top: 1px solid var(--line); }
+.article-tete .label { margin: 0 0 6px; }
+.prose-article > p:first-child { font-size: 1.28rem; line-height: 1.5; color: var(--ink); }
+.prose-article blockquote { margin-block: 1.6em; padding: 6px 0 6px 22px; border-left-width: 4px; font-family: var(--font-text); font-size: 1.45rem; line-height: 1.35; color: var(--ink); }
 .prose li + li { margin-top: 0.4em; }
 .prose ul li::marker { color: var(--leaf-ink); }
 .prose details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); padding: 12px 18px; }

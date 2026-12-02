@@ -165,6 +165,8 @@ interview:
   voir_fiche: "Voir la fiche"
   autres_label: "À voir aussi"
   autres_titre: "Autres interviews"
+  article_label: "L'article"
+  article_lecture: "%n% min de lecture"
   bref_label: "En bref"
   bref_titre: "Le métier en bref"
   bref_metier: "Le métier"

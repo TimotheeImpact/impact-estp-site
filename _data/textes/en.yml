@@ -165,6 +165,8 @@ interview:
   voir_fiche: "View the profile"
   autres_label: "Watch next"
   autres_titre: "More interviews"
+  article_label: "The article"
+  article_lecture: "%n% min read"
   bref_label: "In brief"
   bref_titre: "The job in brief"
   bref_metier: "The job"

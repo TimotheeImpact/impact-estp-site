@@ -166,6 +166,8 @@ interview:
   voir_fiche: "Zum Steckbrief"
   autres_label: "Auch sehenswert"
   autres_titre: "Weitere Interviews"
+  article_label: "Der Artikel"
+  article_lecture: "%n% Min. Lesezeit"
   bref_label: "Kurz gesagt"
   bref_titre: "Der Beruf in Kürze"
   bref_metier: "Der Beruf"
