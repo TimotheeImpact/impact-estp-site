@@ -683,6 +683,13 @@ compte:
   groupe_recherche: "Cosa cerchi"
   groupe_presenter: "Per presentarti"
   groupe_visibilite: "Visibilità"
+  groupe_plus: "Per distinguerti"
+  plus_texte: "Facoltativo, ma spesso è ciò che le aziende leggono subito dopo il CV. Bastano poche frasi."
+  facultatif: "(facoltativo)"
+  questions:
+    - { k: q_pourquoi, l: "Perché un'azienda dovrebbe sceglierti?", ex: "Cosa ti rende diverso: un'esperienza, un progetto, una qualità…" }
+    - { k: q_specialite, l: "In cosa vorresti specializzarti?", ex: "Es.: geotecnica, riqualificazione energetica, direzione lavori…" }
+    - { k: q_apprendre, l: "Come pensi di imparare e crescere?", ex: "Es.: in cantiere con le squadre, una certificazione, un doppio titolo…" }
   pli_suite: "Avanti:"
   fav_titre: "I miei preferiti"
   fav_vide: "Tocca il cuore ♡ di un'offerta o di un'intervista per ritrovarla qui."
@@ -776,6 +783,8 @@ compte:
     pli_reste_un: "1 da compilare"
     pli_visible: "Visibile alle aziende"
     pli_invisible: "Non ancora visibile"
+    pli_facultatif: "Facoltativo"
+    pli_reponses: "%n/3 compilate"
     google_erreur: "L'accesso con Google non è partito. Riprova, oppure usa la tua e-mail."
     fav_retirer: "Rimuovi"
     q_ok: "Grazie! La tua domanda è arrivata."
@@ -1109,8 +1118,10 @@ postuler:
   fav_enleve: "Rimuovi dai preferiti"
   panneau_titre: "La tua candidatura per %cible%"
   panneau_texte: "Inviamo il tuo profilo Impact e il tuo CV. Impact li inoltra all'azienda e ti aggiorna in Il mio profilo."
-  message: "Due parole per l'azienda (facoltativo)"
+  message: "Perché questa azienda? (facoltativo)"
   message_exemple: "Cosa ti attira, il ruolo che cerchi…"
+  idee: "La tua idea per migliorare l'azienda (facoltativo)"
+  idee_exemple: "Un processo, uno strumento, un servizio… anche una piccola idea conta."
   envoyer: "Invia la mia candidatura"
   annuler: "Annulla"
   envoi: "Invio…"
@@ -1217,6 +1228,11 @@ espace_entreprise:
     n_profils: "%n% profili"
     des: "Da %date%"
     lire_plus: "Leggi tutto"
+    q_pourquoi: "Punti di forza"
+    q_specialite: "Specializzazione desiderata"
+    q_apprendre: "Come vuole crescere"
+    cand_message: "Perché voi"
+    cand_idee: "La sua idea per la vostra azienda"
     lire_moins: "Riduci"
     voir_cv: "Vedere il CV"
     interesse: "Mi interessa"
@@ -1390,4 +1406,4 @@ verrou:
   btn: "Crea il mio account gratuito"
   connexion: "Già iscritto? Accedi"
 outils: {"compte_titre": "Riservato agli studenti iscritti", "compte_texte": "Crea il tuo account gratuito (un minuto, con la tua email o Google) per partecipare: potrai scegliere tra tutte le aziende registrate in Francia.", "compte_btn": "Crea il mio account gratuito", "connexion": "Già iscritto? Accedi", "erreur": "Non ha funzionato. Riprova tra un attimo.", "erreur_eleve": "Completa prima il tuo profilo studente (nome, scuola) in Il mio profilo.", "envoye": "Salvato, grazie!", "pilote": "Pilota", "c_label": "Classifica Impact", "c_titre": "I datori di lavoro preferiti dagli studenti", "c_intro": "Ogni studente sceglie le 3 aziende in cui sogna di fare lo stage o di iniziare la carriera, tra tutte le aziende registrate in Francia. La classifica è anonima e riparte da zero ogni anno.", "c_vote": "La tua top 3", "c_rangs": ["1ª scelta", "2ª scelta", "3ª scelta"], "c_choisir": "Scrivi il nome di un'azienda", "c_btn": "Salva la mia top 3", "c_deja": "La tua top 3 è salvata. Puoi cambiarla fino al 31 dicembre.", "c_doublon": "Scegli tre aziende diverse.", "c_votants": "%n% studenti hanno già votato", "c_seuil": "La classifica appare da 20 votanti, perché abbia davvero senso. Mancano %n% voti!", "c_pts": "pt", "c_methode": "3 punti per la 1ª scelta, 2 per la 2ª, 1 per la 3ª. Un voto per studente all'anno.", "c_resultats": "La classifica", "g_label": "Barometro di stage e lavoro", "g_titre": "Quanto sono pagati gli stage e i primi lavori nell'edilizia e nell'energia?", "g_intro": "Un barometro affidabile: solo retribuzioni dichiarate in forma anonima da studenti iscritti. Una media viene pubblicata solo a partire da 3 dichiarazioni, perché nessuno sia riconoscibile.", "g_types": {"ouvrier": "Stage operaio", "assistant": "Stage assistente (cantiere o ufficio tecnico)", "ingenieur": "Stage ingegnere / di fine studi", "cesure": "Anno sabbatico", "alternance": "Apprendistato", "emploi": "Primo lavoro (indeterminato / determinato)", "vie": "VIE (volontariato internazionale)"}, "g_par_type": "Per tipo di stage o di lavoro", "g_par_ent": "Per azienda", "g_col_type": "Tipo", "g_col_ent": "Azienda", "g_col_n": "Dichiarazioni", "g_col_moy": "Media", "g_col_med": "Mediana", "g_total": "%n% dichiarazioni in totale", "g_vide": "Non ci sono ancora abbastanza dichiarazioni per pubblicare una media. Condividi la tua, è anonima.", "g_mois_unite": "€ lordi / mese", "g_f_titre": "Dichiara la mia retribuzione", "g_f_entreprise": "Azienda", "g_f_type": "Stage o lavoro", "g_f_metier": "Ruolo", "g_f_ville": "Città", "g_f_annee": "Anno", "g_f_mois": "Durata (mesi, 24 per un indeterminato)", "g_f_montant": "Retribuzione mensile lorda (€)", "g_f_avantages": "Benefit (facoltativo): alloggio, buoni pasto, premio…", "g_f_btn": "Invia in modo anonimo", "g_mes": "Le mie dichiarazioni", "g_retirer": "Rimuovi", "g_note": "Il tuo nome non appare mai: vengono pubblicate solo medie di 3 o più dichiarazioni. Puoi rimuovere una dichiarazione in qualsiasi momento.", "m_label": "Mentoring", "m_titre": "Parla con un professionista delle costruzioni", "m_intro": "Durante questo pilota, Impact ti mette in contatto con un professionista della sua rete per una videochiamata di 20 minuti: orientamento, scelta dello stage, scoperta di un mestiere. Ogni richiesta viene letta dal team.", "m_etapes": ["Invii la tua richiesta", "Impact cerca il professionista giusto", "Parlate 20 minuti in video"], "m_domaines": ["Cantiere e lavori", "Ufficio tecnico e strutture", "Energia e ambiente", "Immobiliare e sviluppo", "Innovazione e digitale", "Imprenditoria", "Altro"], "m_f_titre": "Fai una richiesta", "m_f_domaine": "Ambito", "m_f_btn": "Invia la mia richiesta", "m_mes": "Le mie richieste", "m_statuts": {"nouvelle": "Ricevuta", "transmise": "Contatto in corso", "faite": "Colloquio fatto", "refusee": "Non possibile per ora"}, "m_note": "È un pilota: i posti sono limitati e non possiamo promettere un colloquio per ogni richiesta. Massimo 3 richieste in attesa.", "m_trop": "Hai già 3 richieste in attesa: aspetta la nostra risposta prima di inviarne un'altra.", "liens_titre": "Strumenti per studenti", "recherche": "Scrivi il nome di un'azienda", "recherche_aide": "Tutte le aziende registrate in Francia sono nell'elenco.", "recherche_aucune": "Nessuna azienda trovata: controlla l'ortografia.", "recherche_choisir": "Scegli un'azienda dall'elenco.", "m_f_autre": "Specifica l'ambito", "m_questions": ["A che punto sei dei tuoi studi (scuola, anno, specializzazione)?", "Quale mestiere o settore vorresti conoscere meglio?", "Cosa ti aspetti da questo colloquio di 20 minuti?"], "m_f_libre": "Qualcos'altro da aggiungere? (facoltativo)", "m_ent_titre": "Siete un'azienda?", "m_ent_texte": "I vostri ingegneri e manager possono diventare mentor: 20 minuti in video con uno studente motivato, quando vogliono. È anche un ottimo modo per far conoscere i vostri mestieri.", "m_ent_btn": "Proporre un mentor"}
-ecole: {"titre": "Conferma la tua email della scuola", "texte": "Il forum e il barometro sono riservati agli studenti che hanno confermato la loro email della scuola: così siamo sicuri che nessuna azienda si infili.", "btn": "Conferma la mia email della scuola", "p_titre": "🎓 La tua email della scuola", "p_texte": "Per accedere al forum e al barometro, e per votare nella classifica, conferma la tua email della scuola (per esempio nome.cognome@estp.fr). Non viene mai mostrata.", "p_label": "Email della tua scuola", "p_btn": "Ricevi il link di conferma", "envoye": "Inviato! Apri la mail ricevuta sul tuo indirizzo della scuola e clicca sul link (valido 3 giorni).", "domaine": "Questo indirizzo non è riconosciuto come indirizzo di una scuola. Usa quello della tua scuola, o scrivici se la tua scuola non è ancora nell'elenco.", "format": "Questo indirizzo non sembra valido.", "attends": "Una mail è appena partita: aspetta 2 minuti prima di chiederne un'altra.", "deja": "Questo indirizzo è già confermato.", "confirme": "✅ Email della scuola confermata", "en_attente": "⏳ In attesa: clicca sul link inviato a %email%.", "ok_lien": "✅ La tua email della scuola è confermata. Benvenuto nel forum e nel barometro!", "ko_lien": "Questo link non funziona più (già usato o scaduto). Chiedi un nuovo link qui sotto.", "connecte_toi": "Accedi con lo stesso account, poi riapri il link ricevuto per email.", "erreur": "Non ha funzionato. Riprova tra un attimo."}
+ecole: {"titre": "Conferma la tua email della scuola", "texte": "Il forum e il barometro sono riservati agli studenti che hanno confermato la loro email della scuola: così siamo sicuri che nessuna azienda si infili.", "btn": "Conferma la mia email della scuola", "p_titre": "🎓 La tua email della scuola", "p_texte": "Per accedere al forum e al barometro, e per votare nella classifica, conferma la tua email della scuola (per esempio nome.cognome@estp.fr). Non viene mai mostrata.", "p_label": "Email della tua scuola", "p_btn": "Ricevi il link di conferma", "envoye": "Inviato! Apri la mail ricevuta sul tuo indirizzo della scuola e clicca sul link (valido 3 giorni).", "domaine": "Questo indirizzo non è riconosciuto come indirizzo di una scuola. Usa quello della tua scuola, o scrivici se la tua scuola non è ancora nell'elenco.", "format": "Questo indirizzo non sembra valido.", "attends": "Una mail è appena partita: aspetta 2 minuti prima di chiederne un'altra.", "deja": "Questo indirizzo è già confermato.", "confirme": "✅ Email della scuola confermata", "en_attente": "⏳ In attesa: clicca sul link inviato a %email%.", "ok_lien": "✅ La tua email della scuola è confermata. Benvenuto nel forum e nel barometro!", "ko_lien": "Questo link non funziona più (già usato o scaduto). Chiedi un nuovo link qui sotto.", "connecte_toi": "Accedi con lo stesso account, poi riapri il link ricevuto per email.", "erreur": "Non ha funzionato. Riprova tra un attimo.", "pastille_non": "Da confermare", "pastille_attente": "In attesa del clic", "pastille_ok": "Confermata"}

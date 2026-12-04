@@ -65,6 +65,8 @@
     return rpc('mon_ecole').then(function (d) {
       d = d || {};
       bloc.classList.toggle('ecole-ok', !!d.confirme);
+      var pastille = document.getElementById('ecole-pastille');
+      if (pastille) { pastille.textContent = d.confirme ? txt('pastille_ok') : (d.envoye ? txt('pastille_attente') : txt('pastille_non')); pastille.classList.toggle('ok', !!d.confirme); }
       if (d.confirme) dire(etat, txt('confirme') + (d.email ? ' · ' + d.email : ''), 'ok');
       else if (d.envoye) dire(etat, txt('en_attente').replace('%email%', d.email || ''), '');
       else dire(etat, '', '');
@@ -81,6 +83,7 @@
         dire(msg, ok ? txt('ok_lien') : txt('ko_lien'), ok ? 'ok' : 'erreur');
         nettoyer();
         try { window.localStorage.removeItem('impact-ecole-lien'); } catch (e) { /* rien */ }
+        bloc.open = true;
         if (ok) bloc.scrollIntoView({ block: 'center' });
       }).catch(function () { dire(msg, txt('erreur'), 'erreur'); });
     }

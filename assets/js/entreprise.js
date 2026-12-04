@@ -180,6 +180,13 @@
   var sansAccents = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
 
   var COLONNES = 'id, prenom, nom, ecole, ecole_autre, annee, specialite, recherche, disponibilite, duree, zone, linkedin, presentation, cv_nom, verifie, modifie_le';
+  // Réponses facultatives du profil et idée jointe à la candidature (supabase/12-questions-profil.sql).
+  // Si la base n'a pas encore ces colonnes (erreur 42703), on relit sans elles.
+  var QUESTIONS = ['q_pourquoi', 'q_specialite', 'q_apprendre'];
+  var avecRepli = function (fabrique, plus, base) {
+    return fabrique(plus).then(function (r) { return r.error && r.error.code === '42703' ? fabrique(base) : r; });
+  };
+  var lireEleves = function (fabrique) { return avecRepli(fabrique, COLONNES + ', ' + QUESTIONS.join(', '), COLONNES); };
   var vivier = [];
   var interets = {};
   var msg = $('e-msg');
@@ -221,6 +228,15 @@
         });
         li.appendChild(plus);
       }
+    }
+    var reponses = QUESTIONS.filter(function (k) { return eleve[k]; });
+    if (reponses.length) {
+      var dl = el('dl', 'eleve-reponses');
+      reponses.forEach(function (k) {
+        dl.appendChild(el('dt', '', txt(k)));
+        dl.appendChild(el('dd', '', eleve[k]));
+      });
+      li.appendChild(dl);
     }
     if (extra) li.appendChild(extra);
 
@@ -325,7 +341,14 @@
       if (!x) return;
       var bloc = el('div', 'eleve-cand');
       bloc.appendChild(el('p', 'eleve-quand', txt('cand_pour').replace('%cible%', c.cible_nom).replace('%date%', dateLisible(c.cree_le))));
-      if (c.message) bloc.appendChild(el('blockquote', 'eleve-message', c.message));
+      if (c.message) {
+        bloc.appendChild(el('p', 'eleve-message-t', txt('cand_message')));
+        bloc.appendChild(el('blockquote', 'eleve-message', c.message));
+      }
+      if (c.idee) {
+        bloc.appendChild(el('p', 'eleve-message-t', txt('cand_idee')));
+        bloc.appendChild(el('blockquote', 'eleve-message', c.idee));
+      }
       var ligne = el('div', 'eleve-statut');
       var idSel = 'e-st-' + c.id;
       var lab = el('label', '', txt('statut'));
@@ -369,9 +392,10 @@
 
   var chargerTout = function () {
     Promise.all([
-      sb.from('etudiants').select(COLONNES).eq('visible_entreprises', true).order('modifie_le', { ascending: false }),
+      lireEleves(function (cols) { return sb.from('etudiants').select(cols).eq('visible_entreprises', true).order('modifie_le', { ascending: false }); }),
       sb.from('interets').select('etudiant_id, cree_le'),
-      sb.from('candidatures').select('id, etudiant_id, cible_nom, message, statut, cree_le').order('cree_le', { ascending: false })
+      avecRepli(function (cols) { return sb.from('candidatures').select(cols).order('cree_le', { ascending: false }); },
+        'id, etudiant_id, cible_nom, message, idee, statut, cree_le', 'id, etudiant_id, cible_nom, message, statut, cree_le')
     ]).then(function (res) {
       if (res[0].error) { message(msg, txt('erreur_chargement'), 'erreur'); return; }
       vivier = res[0].data || [];
@@ -384,7 +408,7 @@
       var cands = res[2].data || [];
       var ids = cands.map(function (c) { return c.etudiant_id; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
       if (!ids.length) { afficherCandidatures([], []); return; }
-      sb.from('etudiants').select(COLONNES).in('id', ids).then(function (r) {
+      lireEleves(function (cols) { return sb.from('etudiants').select(cols).in('id', ids); }).then(function (r) {
         afficherCandidatures(cands, r.data || []);
       });
     }).catch(function () { message(msg, txt('erreur_reseau'), 'erreur'); });

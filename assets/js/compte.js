@@ -105,7 +105,8 @@
   /* ---------- 2. Profil ---------- */
   var form = $('c-form-profil');
   var msgProfil = $('c-msg-profil');
-  var champs = ['prenom', 'nom', 'annee', 'specialite', 'duree', 'zone', 'linkedin', 'presentation'];
+  var champs = ['prenom', 'nom', 'annee', 'specialite', 'duree', 'zone', 'linkedin', 'presentation', 'q_pourquoi', 'q_specialite', 'q_apprendre'];
+  var QUESTIONS = ['q_pourquoi', 'q_specialite', 'q_apprendre'];
   var selEcole = $('c-ecole');
   var ecoleAutre = $('c-ecole-autre');
   var champCv = $('c-cv');
@@ -230,7 +231,13 @@
       if (!etat) return;
       var vis = d.querySelector('#c-visible');
       var ok, t;
-      if (vis) { ok = vis.checked; t = ok ? txt('pli_visible') : txt('pli_invisible'); }
+      etat.classList.remove('neutre');
+      if (d.hasAttribute('data-facultatif')) {
+        var rempli = QUESTIONS.filter(function (k) { return form.elements[k] && form.elements[k].value.trim(); }).length;
+        ok = rempli > 0;
+        t = ok ? txt('pli_reponses').replace('%n', rempli) : txt('pli_facultatif');
+        if (!ok) etat.classList.add('neutre');
+      } else if (vis) { ok = vis.checked; t = ok ? txt('pli_visible') : txt('pli_invisible'); }
       else {
         var n = manquantsDans(d);
         ok = n === 0;
@@ -304,6 +311,7 @@
       vide.hidden = rows.length > 0;
       $('c-t-cand').textContent = rows.length;
       $('c-nav-n').textContent = rows.length;
+      if ($('c-cand-n')) $('c-cand-n').textContent = rows.length;
       var statuts = T.cand_statuts || {};
       var etapes = T.cand_etapes || ['1', '2', '3', '4'];
       var rang = { envoyee: 0, transmise: 1, entretien: 2, retenue: 3, non_retenue: 3 };
@@ -355,7 +363,7 @@
         }
         liste.appendChild(li);
       });
-      if (window.location.hash === '#c-candidatures') $('c-candidatures').scrollIntoView();
+      if (window.location.hash === '#c-candidatures') { $('c-candidatures').open = true; $('c-candidatures').scrollIntoView(); }
     });
   };
 
@@ -368,6 +376,7 @@
       while (liste.firstChild) liste.removeChild(liste.firstChild);
       liste.hidden = rows.length === 0;
       $('c-fav-vide').hidden = rows.length > 0;
+      if ($('c-fav-n')) $('c-fav-n').textContent = rows.length;
       rows.forEach(function (f) {
         var li = document.createElement('li');
         var a = document.createElement('a');
@@ -656,6 +665,9 @@
       zone: form.elements.zone.value.trim(),
       linkedin: lk,
       presentation: form.elements.presentation.value.trim(),
+      q_pourquoi: form.elements.q_pourquoi.value.trim().slice(0, 600),
+      q_specialite: form.elements.q_specialite.value.trim().slice(0, 600),
+      q_apprendre: form.elements.q_apprendre.value.trim().slice(0, 600),
       cv_nom: (profil && profil.cv_nom) || '',
       visible_entreprises: visible,
       consentement_le: visible ? ((profil && profil.visible_entreprises && profil.consentement_le) || new Date().toISOString()) : null,
@@ -685,6 +697,7 @@
           if (r.error && r.error.code === 'PGRST204') {
             delete ligne.alerte_offres;
             delete ligne.parraine_par;
+            QUESTIONS.forEach(function (k) { delete ligne[k]; });
             return sb.from('etudiants').upsert(ligne).select().maybeSingle();
           }
           return r;

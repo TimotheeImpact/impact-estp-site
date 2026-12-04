@@ -166,9 +166,10 @@
       <a href="#c-compte">{{ c.nav_compte }}</a>
     </nav>
 
-    <section class="sheet compte-ecole" id="ecole" aria-labelledby="t-ecole" hidden>
+    <details class="compte-pli compte-bloc compte-ecole" id="ecole" hidden>
       <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>
-      <h2 class="sheet-title" id="t-ecole">{{ t.ecole.p_titre }}</h2>
+      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-ecole">{{ t.ecole.p_titre }}</h2></span><span class="compte-pli-etat" id="ecole-pastille"></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+      <div class="compte-bloc-corps">
       <p class="ecole-etat" id="ecole-etat" role="status"></p>
       <p class="ecole-texte">{{ t.ecole.p_texte }}</p>
       <form class="ecole-form" id="ecole-form">
@@ -179,9 +180,11 @@
         </div>
       </form>
       <p class="ecole-msg" id="ecole-msg" role="status"></p>
-    </section>
-    <section class="sheet compte-candidatures" id="c-candidatures" aria-labelledby="t-cand">
-      <h2 id="t-cand" class="sheet-title">{{ c.cand_titre }}</h2>
+      </div>
+    </details>
+    <details class="compte-pli compte-bloc compte-candidatures" id="c-candidatures">
+      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-cand">{{ c.cand_titre }}</h2></span><span class="compte-bloc-n" id="c-cand-n">0</span><span class="fold-arrow" aria-hidden="true"></span></summary>
+      <div class="compte-bloc-corps">
       <div id="c-cand-vide">
         <p class="compte-aide">{{ c.cand_vide }}</p>
         <p class="compte-raccourcis">
@@ -191,13 +194,16 @@
       </div>
       <ol class="cand-liste" id="c-cand-liste" hidden></ol>
       <p class="compte-msg" id="c-msg-cand" role="status" aria-live="polite" hidden></p>
-    </section>
+      </div>
+    </details>
 
-    <section class="sheet compte-favoris" id="c-favoris" aria-labelledby="t-fav">
-      <h2 id="t-fav" class="sheet-title">{{ c.fav_titre }}</h2>
+    <details class="compte-pli compte-bloc compte-favoris" id="c-favoris">
+      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-fav">{{ c.fav_titre }}</h2></span><span class="compte-bloc-n" id="c-fav-n">0</span><span class="fold-arrow" aria-hidden="true"></span></summary>
+      <div class="compte-bloc-corps">
       <p class="compte-aide" id="c-fav-vide">{{ c.fav_vide }}</p>
       <ul class="fav-liste" id="c-fav-liste" hidden></ul>
-    </section>
+      </div>
+    </details>
 
     <form class="sheet" id="c-form-profil" novalidate>
       <fieldset class="all">
@@ -314,11 +320,24 @@
           </span>
           <span class="compte-petit">{{ c.cv_aide }}</span>
         </div>
+            <p class="full compte-pli-suite"><button type="button" class="btn small ghost" data-suite="c-g-plus">{{ c.pli_suite }} {{ c.groupe_plus }}</button></p>
+          </div>
+        </details>
+        <details class="full compte-pli" id="c-g-plus" data-facultatif>
+          <summary><span class="compte-pli-n" aria-hidden="true">4</span><span class="compte-pli-t">{{ c.groupe_plus }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+          <div class="compte-pli-corps">
+        <p class="full compte-aide">{{ c.plus_texte }}</p>
+        {%- for q in c.questions %}
+        <div class="field full">
+          <label for="c-{{ q.k }}">{{ q.l }} <span class="compte-petit">{{ c.facultatif }}</span></label>
+          <textarea id="c-{{ q.k }}" name="{{ q.k }}" maxlength="600" rows="3" placeholder="{{ q.ex }}"></textarea>
+        </div>
+        {%- endfor %}
             <p class="full compte-pli-suite"><button type="button" class="btn small ghost" data-suite="c-g-visibilite">{{ c.pli_suite }} {{ c.groupe_visibilite }}</button></p>
           </div>
         </details>
         <details class="full compte-pli" id="c-g-visibilite">
-          <summary><span class="compte-pli-n" aria-hidden="true">4</span><span class="compte-pli-t">{{ c.groupe_visibilite }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+          <summary><span class="compte-pli-n" aria-hidden="true">5</span><span class="compte-pli-t">{{ c.groupe_visibilite }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
           <div class="compte-pli-corps">
         <label class="consent full compte-visible"><input type="checkbox" id="c-visible" name="visible_entreprises" value="oui"> <span>{{ c.consent_visible | replace: "%lien%", lien_conf }}</span></label>
         <label class="consent full compte-alerte"><input type="checkbox" id="c-alerte" name="alerte_offres" value="oui" checked> <span>{{ c.alerte_offres }}</span></label>
@@ -333,12 +352,15 @@
       </fieldset>
     </form>
 
-    <div class="compte-danger" id="c-compte">
-      <h2>{{ c.supprimer_titre }}</h2>
+    <details class="compte-pli compte-bloc compte-danger" id="c-compte">
+      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-compte">{{ c.nav_compte }}</h2></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+      <div class="compte-bloc-corps">
+      <h3>{{ c.supprimer_titre }}</h3>
       <p>{{ c.supprimer_texte }}</p>
       <button type="button" class="btn small ghost" id="c-supprimer">{{ c.supprimer_btn }}</button>
       <p class="compte-msg" id="c-msg-supprimer" role="status" aria-live="polite" hidden></p>
-    </div>
+      </div>
+    </details>
     </div>
 
     {%- comment -%} Colonne de droite : prochains évènements, dernière interview, question aux invités, parrainage {%- endcomment %}

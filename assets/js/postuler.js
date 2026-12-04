@@ -137,6 +137,16 @@
     zoneTexte.placeholder = txt('message_exemple');
     panneau.appendChild(lab);
     panneau.appendChild(zoneTexte);
+    var idIdee = idMsg + '-idee';
+    var labIdee = el('label', 'un-clic-lab', txt('idee'));
+    labIdee.htmlFor = idIdee;
+    var zoneIdee = el('textarea');
+    zoneIdee.id = idIdee;
+    zoneIdee.maxLength = 600;
+    zoneIdee.rows = 3;
+    zoneIdee.placeholder = txt('idee_exemple');
+    panneau.appendChild(labIdee);
+    panneau.appendChild(zoneIdee);
     var actions = el('div', 'un-clic-actions');
     var envoyer = el('button', 'btn primary', txt('envoyer'));
     envoyer.type = 'button';
@@ -189,6 +199,8 @@
           page: window.location.pathname.slice(0, 300),
           message: zoneTexte.value.trim().slice(0, 600)
         };
+        var idee = zoneIdee.value.trim().slice(0, 600);
+        if (idee) ligne.idee = idee;
         var poster = function () {
           return api('candidatures', {
             method: 'POST',
@@ -197,7 +209,13 @@
           });
         };
         // Tant que la base n'a pas la colonne entreprise_id (supabase/04-comptes-entreprises.sql), on renvoie sans elle.
+        // Idem pour la colonne idee (supabase/12-questions-profil.sql).
         return poster().then(function (x) {
+          if (x.r.status !== 400 || !('idee' in ligne)) return x;
+          ligne.message = (ligne.message + (ligne.message ? '\n\n' : '') + txt('idee').replace(/\s*\(.*\)\s*$/, '') + ' : ' + ligne.idee).slice(0, 600);
+          delete ligne.idee;
+          return poster();
+        }).then(function (x) {
           if (x.r.status !== 400 || !('entreprise_id' in ligne)) return x;
           delete ligne.entreprise_id;
           return poster();

@@ -683,6 +683,13 @@ compte:
   groupe_recherche: "What you are looking for"
   groupe_presenter: "Introduce yourself"
   groupe_visibilite: "Visibility"
+  groupe_plus: "Stand out"
+  plus_texte: "Optional, but it's often what companies read right after your CV. A few sentences are enough."
+  facultatif: "(optional)"
+  questions:
+    - { k: q_pourquoi, l: "Why should a company choose you?", ex: "What makes you different: an experience, a project, a quality…" }
+    - { k: q_specialite, l: "What would you like to specialise in?", ex: "E.g. geotechnics, energy retrofit, site management…" }
+    - { k: q_apprendre, l: "How do you plan to learn and grow?", ex: "E.g. on site with the teams, a certification, a double degree…" }
   pli_suite: "Next:"
   fav_titre: "My favourites"
   fav_vide: "Tap the heart ♡ on an offer or an interview to find it here."
@@ -776,6 +783,8 @@ compte:
     pli_reste_un: "1 to fill in"
     pli_visible: "Visible to companies"
     pli_invisible: "Not visible yet"
+    pli_facultatif: "Optional"
+    pli_reponses: "%n/3 answered"
     google_erreur: "Google sign-in could not start. Try again, or use your email."
     fav_retirer: "Remove"
     q_ok: "Thanks! Your question has been received."
@@ -1109,8 +1118,10 @@ postuler:
   fav_enleve: "Remove from favourites"
   panneau_titre: "Your application for %cible%"
   panneau_texte: "We send your Impact profile and your CV. Impact forwards them to the company and keeps you posted in My profile."
-  message: "A word for the company (optional)"
+  message: "Why this company? (optional)"
   message_exemple: "What draws you to them, the role you're aiming for…"
+  idee: "Your idea to improve the company (optional)"
+  idee_exemple: "A process, a tool, a service… even a small idea counts."
   envoyer: "Send my application"
   annuler: "Cancel"
   envoi: "Sending…"
@@ -1217,6 +1228,11 @@ espace_entreprise:
     n_profils: "%n% profiles"
     des: "From %date%"
     lire_plus: "Read more"
+    q_pourquoi: "Strengths"
+    q_specialite: "Desired specialisation"
+    q_apprendre: "How they want to grow"
+    cand_message: "Why you"
+    cand_idee: "Their idea for your company"
     lire_moins: "Show less"
     voir_cv: "View CV"
     interesse: "I'm interested"
@@ -1390,4 +1406,4 @@ verrou:
   btn: "Create my free account"
   connexion: "Already registered? Log in"
 outils: {"compte_titre": "For registered students only", "compte_texte": "Create your free account (one minute, with your email or Google) to take part: you will be able to choose among all companies registered in France.", "compte_btn": "Create my free account", "connexion": "Already registered? Log in", "erreur": "That didn't work. Try again in a moment.", "erreur_eleve": "First complete your student profile (first name, school) in My profile.", "envoye": "Saved, thank you!", "pilote": "Pilot", "c_label": "Impact ranking", "c_titre": "Students' favourite employers", "c_intro": "Each student picks the 3 companies where they dream of doing an internship or starting their career, among all companies registered in France. The ranking is anonymous and starts again from zero every year.", "c_vote": "Your top 3", "c_rangs": ["1st choice", "2nd choice", "3rd choice"], "c_choisir": "Type a company name", "c_btn": "Save my top 3", "c_deja": "Your top 3 is saved. You can change it until 31 December.", "c_doublon": "Choose three different companies.", "c_votants": "%n% student(s) have voted so far", "c_seuil": "The ranking appears from 20 voters, so that it really means something. %n% vote(s) to go!", "c_pts": "pts", "c_methode": "3 points for a 1st choice, 2 for a 2nd, 1 for a 3rd. One vote per student per year.", "c_resultats": "The ranking", "g_label": "Internship and job pay barometer", "g_titre": "How much do internships and first jobs pay in construction and energy?", "g_intro": "A reliable barometer: only pay reported anonymously by registered students. An average is only published from 3 reports, so that nobody can be identified.", "g_types": {"ouvrier": "Site worker internship", "assistant": "Assistant internship (site or design office)", "ingenieur": "Engineering / final-year internship", "cesure": "Gap year", "alternance": "Work-study", "emploi": "First job (permanent / fixed-term)", "vie": "VIE (international volunteer)"}, "g_par_type": "By type of internship or job", "g_par_ent": "By company", "g_col_type": "Type", "g_col_ent": "Company", "g_col_n": "Reports", "g_col_moy": "Average", "g_col_med": "Median", "g_total": "%n% report(s) in total", "g_vide": "Not enough reports yet to publish an average. Share yours, it's anonymous.", "g_mois_unite": "€ gross / month", "g_f_titre": "Report my pay", "g_f_entreprise": "Company", "g_f_type": "Internship or job", "g_f_metier": "Position", "g_f_ville": "City", "g_f_annee": "Year", "g_f_mois": "Length (months, 24 for a permanent job)", "g_f_montant": "Gross monthly pay (€)", "g_f_avantages": "Benefits (optional): housing, meal vouchers, bonus…", "g_f_btn": "Send anonymously", "g_mes": "My reports", "g_retirer": "Remove", "g_note": "Your name never appears: only averages of 3 or more reports are published. You can remove a report at any time.", "m_label": "Mentoring", "m_titre": "Talk with a construction professional", "m_intro": "During this pilot, Impact puts you in touch with a professional from its network for a 20-minute video call: career guidance, choosing an internship, discovering a job. Every request is read by the team.", "m_etapes": ["You send your request", "Impact finds the right professional", "You talk for 20 minutes by video"], "m_domaines": ["Site work and construction", "Design office and structures", "Energy and environment", "Real estate and development", "Innovation and digital", "Entrepreneurship", "Other"], "m_f_titre": "Make a request", "m_f_domaine": "Field", "m_f_btn": "Send my request", "m_mes": "My requests", "m_statuts": {"nouvelle": "Received", "transmise": "Being matched", "faite": "Call done", "refusee": "Not possible for now"}, "m_note": "This is a pilot: places are limited and we cannot promise a call for every request. 3 pending requests at most.", "m_trop": "You already have 3 pending requests: wait for our answer before sending another one.", "liens_titre": "Student tools", "recherche": "Type a company name", "recherche_aide": "Every company registered in France is in the list.", "recherche_aucune": "No company found: check the spelling.", "recherche_choisir": "Choose a company from the list.", "m_f_autre": "Specify the field", "m_questions": ["Where are you in your studies (school, year, specialisation)?", "Which job or sector would you like to know better?", "What do you expect from this 20-minute talk?"], "m_f_libre": "Anything else to add? (optional)", "m_ent_titre": "Are you a company?", "m_ent_texte": "Your engineers and managers can become mentors: 20 minutes by video with a motivated student, whenever it suits them. It's also a great way to showcase your jobs.", "m_ent_btn": "Offer a mentor"}
-ecole: {"titre": "Confirm your school email", "texte": "The forum and the barometer are reserved for students who have confirmed their school email address: that's how we make sure no company slips in.", "btn": "Confirm my school email", "p_titre": "🎓 Your school email", "p_texte": "To access the forum and the barometer, and to vote in the ranking, confirm your school email address (for example firstname.lastname@estp.fr). It is never displayed.", "p_label": "Your school email address", "p_btn": "Get the confirmation link", "envoye": "Sent! Open the email received at your school address and click the link (valid for 3 days).", "domaine": "This address isn't recognised as a school address. Use your school's, or write to us if your school isn't on the list yet.", "format": "This address doesn't look valid.", "attends": "An email has just been sent: wait 2 minutes before asking for another one.", "deja": "This address is already confirmed.", "confirme": "✅ School email confirmed", "en_attente": "⏳ Waiting: click the link sent to %email%.", "ok_lien": "✅ Your school email is confirmed. Welcome to the forum and the barometer!", "ko_lien": "This link no longer works (already used or expired). Ask for a new link below.", "connecte_toi": "Log in with the same account, then open the link from the email again.", "erreur": "That didn't work. Try again in a moment."}
+ecole: {"titre": "Confirm your school email", "texte": "The forum and the barometer are reserved for students who have confirmed their school email address: that's how we make sure no company slips in.", "btn": "Confirm my school email", "p_titre": "🎓 Your school email", "p_texte": "To access the forum and the barometer, and to vote in the ranking, confirm your school email address (for example firstname.lastname@estp.fr). It is never displayed.", "p_label": "Your school email address", "p_btn": "Get the confirmation link", "envoye": "Sent! Open the email received at your school address and click the link (valid for 3 days).", "domaine": "This address isn't recognised as a school address. Use your school's, or write to us if your school isn't on the list yet.", "format": "This address doesn't look valid.", "attends": "An email has just been sent: wait 2 minutes before asking for another one.", "deja": "This address is already confirmed.", "confirme": "✅ School email confirmed", "en_attente": "⏳ Waiting: click the link sent to %email%.", "ok_lien": "✅ Your school email is confirmed. Welcome to the forum and the barometer!", "ko_lien": "This link no longer works (already used or expired). Ask for a new link below.", "connecte_toi": "Log in with the same account, then open the link from the email again.", "erreur": "That didn't work. Try again in a moment.", "pastille_non": "To confirm", "pastille_attente": "Waiting for your click", "pastille_ok": "Confirmed"}
