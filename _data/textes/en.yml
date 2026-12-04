@@ -416,10 +416,10 @@ presse:
   toutes: "All"
   vide: "The first article comes out on %date%. After that, a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
   vide_sans_date: "The newsroom is preparing its first article, with one goal: a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
-  formats_label: "Four formats"
-  formats_titre: "A four-month cycle"
-  formats_intro: "Each article answers one simple question: what does an engineering student learn from reading it?"
-  semaine: "Month"
+  formats_label: "Our articles"
+  formats_titre: "Four types of articles"
+  formats_intro: "The editorial team writes four types of articles, published in turn: one a month, so each type comes back every four months. Whatever the type, the article answers one simple question: what does an engineering student learn from reading it?"
+  semaine: "Type"
   rubriques_label: "Our topics"
   rubriques_titre: "Five sections"
   redaction_label: "The editorial team"
@@ -635,13 +635,13 @@ compte:
   zone: Where? (city, region, country)
   zone_exemple: Lyon, Paris area, abroad…
   linkedin: LinkedIn profile (optional)
-  presentation: A few words about you
+  presentation: "A few words about you (optional)"
   presentation_exemple: What you are looking for, what drives you, your experience…
-  cv: CV (PDF)
+  cv: "CV (PDF, optional)"
   cv_actuel: 'Saved CV:'
   cv_voir: View
   cv_retirer: Remove
-  cv_aide: PDF only, 5 MB maximum. A new file replaces the old one.
+  cv_aide: "PDF only, 5 MB maximum. You can add it later: it is only needed to apply."
   consent_visible: I agree that Impact ESTP may show my profile and CV to companies hiring a profile like mine. I can untick this at any time (<a href="%lien%">privacy</a>).
   enregistrer: Save my profile
   supprimer_titre: Delete my account

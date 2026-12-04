@@ -406,10 +406,10 @@ presse:
   toutes: "Toutes"
   vide: "Le premier article sort le %date%. Ensuite, un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
   vide_sans_date: "La rédaction prépare son premier article, avec un objectif : un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
-  formats_label: "Quatre formats"
-  formats_titre: "Un cycle de quatre mois"
-  formats_intro: "Chaque article répond à une question simple : qu'est-ce qu'un étudiant ingénieur apprend en le lisant ?"
-  semaine: "Mois"
+  formats_label: "Nos articles"
+  formats_titre: "Quatre types d'articles"
+  formats_intro: "La rédaction écrit quatre types d'articles, publiés à tour de rôle : un par mois, donc chaque type revient tous les quatre mois. Dans tous les cas, l'article répond à une question simple : qu'est-ce qu'un étudiant ingénieur apprend en le lisant ?"
+  semaine: "Type"
   rubriques_label: "Nos sujets"
   rubriques_titre: "Cinq rubriques"
   redaction_label: "La rédaction"
@@ -625,13 +625,13 @@ compte:
   zone: Où ? (ville, région, pays)
   zone_exemple: Lyon, Île-de-France, à l'étranger…
   linkedin: Profil LinkedIn (facultatif)
-  presentation: Un mot sur toi
+  presentation: "Un mot sur toi (facultatif)"
   presentation_exemple: Ce que tu cherches, ce qui te motive, tes expériences…
-  cv: CV (PDF)
+  cv: "CV (PDF, facultatif)"
   cv_actuel: 'CV enregistré :'
   cv_voir: Voir
   cv_retirer: Retirer
-  cv_aide: PDF uniquement, 5 Mo maximum. Un nouveau fichier remplace l'ancien.
+  cv_aide: "PDF uniquement, 5 Mo maximum. Tu peux l'ajouter plus tard : il ne sera demandé que pour postuler."
   consent_visible: J'accepte qu'Impact ESTP présente mon profil et mon CV aux entreprises qui recrutent un profil comme le mien. Je peux décocher à tout moment (<a href="%lien%">confidentialité</a>).
   enregistrer: Enregistrer mon profil
   supprimer_titre: Supprimer mon compte

@@ -416,10 +416,10 @@ presse:
   toutes: "Tutte"
   vide: "Il primo articolo esce %date%. Poi, un nuovo articolo ogni mese. Nel frattempo, tutte le nostre interviste sono <a href=\"%lien%\">in video</a>."
   vide_sans_date: "La redazione sta preparando il suo primo articolo, con un obiettivo: un nuovo articolo ogni mese. Nel frattempo, tutte le nostre interviste sono <a href=\"%lien%\">in video</a>."
-  formats_label: "Quattro formati"
-  formats_titre: "Un ciclo di quattro mesi"
-  formats_intro: "Ogni articolo risponde a una domanda semplice: cosa impara uno studente di ingegneria leggendolo?"
-  semaine: "Mese"
+  formats_label: "I nostri articoli"
+  formats_titre: "Quattro tipi di articoli"
+  formats_intro: "La redazione scrive quattro tipi di articoli, pubblicati a turno: uno al mese, quindi ogni tipo torna ogni quattro mesi. In ogni caso, l'articolo risponde a una domanda semplice: cosa impara uno studente di ingegneria leggendolo?"
+  semaine: "Tipo"
   rubriques_label: "I nostri temi"
   rubriques_titre: "Cinque rubriche"
   redaction_label: "La redazione"
@@ -635,13 +635,13 @@ compte:
   zone: Dove? (città, regione, paese)
   zone_exemple: Lione, Parigi e dintorni, all'estero…
   linkedin: Profilo LinkedIn (facoltativo)
-  presentation: Qualche parola su di te
+  presentation: "Qualche parola su di te (facoltativo)"
   presentation_exemple: Cosa cerchi, cosa ti motiva, le tue esperienze…
-  cv: CV (PDF)
+  cv: "CV (PDF, facoltativo)"
   cv_actuel: 'CV salvato:'
   cv_voir: Apri
   cv_retirer: Rimuovi
-  cv_aide: Solo PDF, massimo 5 MB. Un nuovo file sostituisce il precedente.
+  cv_aide: "Solo PDF, massimo 5 MB. Puoi aggiungerlo più tardi: serve solo per candidarti."
   consent_visible: Accetto che Impact ESTP presenti il mio profilo e il mio CV alle aziende che cercano un profilo come il mio. Posso togliere la spunta in qualsiasi momento (<a href="%lien%">privacy</a>).
   enregistrer: Salva il mio profilo
   supprimer_titre: Elimina il mio account

@@ -122,7 +122,6 @@
     var nom = profil && profil.cv_nom;
     $('c-cv-actuel').hidden = !nom;
     $('c-cv-nom').textContent = nom || '';
-    champCv.required = !nom;
     $('c-cv-bouton').textContent = nom ? txt('cv_remplacer') : txt('cv_choisir');
     var choisi = champCv.files && champCv.files[0];
     $('c-cv-choisi').textContent = choisi ? choisi.name : txt('cv_aucun');
@@ -222,7 +221,6 @@
     });
     if (ecoleAutre && d.contains(ecoleAutre) && !ecoleAutre.closest('[hidden]') && !ecoleAutre.value.trim()) n++;
     if (d.querySelector('input[name="recherche"]') && !d.querySelector('input[name="recherche"]:checked')) n++;
-    if (d.contains(champCv) && !(champCv.files && champCv.files[0]) && !(profil && profil.cv_nom)) n++;
     return n;
   };
   var etatPlis = function () {
@@ -621,7 +619,7 @@
     e.preventDefault();
     if (!utilisateur) return;
     var prenom = form.elements.prenom.value.trim();
-    // Tous les champs sont obligatoires (sauf LinkedIn) : on signale le premier qui manque, avec son nom.
+    // Les champs marqués required sont obligatoires (LinkedIn, « Un mot sur toi », CV et les 3 questions sont facultatifs) : on signale le premier qui manque, avec son nom.
     var nomDuChamp = function (el) {
       var lab = el.id && form.querySelector('label[for="' + el.id + '"]');
       var leg = el.closest('fieldset.chips, fieldset.compte-dispo');
@@ -643,7 +641,6 @@
     var lk = form.elements.linkedin.value.trim();
     if (lk && !/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(lk)) { message(msgProfil, txt('linkedin_invalide'), 'erreur'); ouvrirPli(form.elements.linkedin); form.elements.linkedin.focus(); return; }
     var fichier = champCv.files && champCv.files[0];
-    if (!fichier && !(profil && profil.cv_nom)) { message(msgProfil, txt('cv_requis'), 'erreur'); ouvrirPli(champCv); champCv.focus(); return; }
     if (fichier) {
       var pdf = fichier.type === 'application/pdf' || /\.pdf$/i.test(fichier.name);
       if (!pdf) { message(msgProfil, txt('cv_pas_pdf'), 'erreur'); return; }

@@ -303,7 +303,7 @@
         </div>
         <div class="field full">
           <label for="c-presentation">{{ c.presentation }}</label>
-          <textarea id="c-presentation" name="presentation" maxlength="1200" placeholder="{{ c.presentation_exemple }}" required></textarea>
+          <textarea id="c-presentation" name="presentation" maxlength="1200" placeholder="{{ c.presentation_exemple }}"></textarea>
         </div>
 
         <div class="field full compte-cv">
@@ -314,7 +314,7 @@
             <button type="button" class="btn small ghost" id="c-cv-retirer">{{ c.cv_retirer }}</button>
           </p>
           <span class="compte-fichier">
-            <input type="file" id="c-cv" name="cv" accept="application/pdf,.pdf" required>
+            <input type="file" id="c-cv" name="cv" accept="application/pdf,.pdf">
             <label for="c-cv" class="btn small" id="c-cv-bouton">{{ c.cv_choisir }}</label>
             <span class="compte-fichier-nom" id="c-cv-choisi">{{ c.cv_aucun }}</span>
           </span>
