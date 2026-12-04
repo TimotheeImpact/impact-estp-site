@@ -15,6 +15,8 @@ numero: 14
 reel: reel-quignon
 logo: /assets/img/logos/nge.png
 vignette: "NGE"
+audio: "https://podcasters.spotify.com/pod/show/impact-estp1/episodes/4--Josselin-Quignon-NGE---Sinon--ce-nest-pas-de-linnovation-e3tikdg"
+episode: 4
 ---
 Ingénieur en génie électrique, Josselin Quignon a commencé chez SPIE sur le marché naissant de la fibre optique, puis a créé sa propre startup, Simple Check, avant de passer par Fayat. Il dirige aujourd'hui l'innovation du groupe NGE.
 
