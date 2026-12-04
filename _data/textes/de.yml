@@ -1088,7 +1088,7 @@ partenaires:
   formats_texte: "Jedes Angebot wird individuell erstellt, je nachdem, was Sie zeigen möchten und welche Profile Sie suchen."
   confiance_label: "Referenzen"
   confiance_titre: "Sie arbeiten mit uns"
-  confiance: "<b>Sie vertrauen uns.</b> Kaufman &amp; Broad hat eine Videoserie bei uns in Auftrag gegeben, Eiffage Route ein Studiointerview mit seinem technischen Direktor, und Contech France ist Partner von Impact ESTP."
+  confiance: "<b>Sie vertrauen uns.</b> Die MAF (Mutuelle des Architectes Français) ist unser Jahrespartner. Kaufman &amp; Broad hat eine Videoserie bei uns in Auftrag gegeben, Eiffage Route ein Studiointerview mit seinem technischen Direktor, und Contech France ist Partner von Impact ESTP."
   micro: "Sie waren bei uns am Mikro"
   exemples_label: "Beispiele"
   exemples_titre: "Unsere neuesten Interviews"
@@ -1241,11 +1241,11 @@ forum:
   nouveau: Neues Thema
   tout: Alle
   rubriques:
-    bons-plans: Praktikumstipps
-    entretiens: Gespräche und Ratschläge
-    vie-ecole: Hochschulleben
-    questions-pros: Fragen an Profis
-    entreprises: Unternehmen
+    bons-plans: 💡 Praktikumstipps
+    entretiens: 🎤 Gespräche und Ratschläge
+    vie-ecole: 🎓 Hochschulleben
+    questions-pros: 👷 Fragen an Profis
+    entreprises: 🏢 Unternehmen
   f_rubrique: Rubrik
   f_entreprise: Betroffenes Unternehmen
   f_entreprise_aucune: Keines im Besonderen
@@ -1324,10 +1324,10 @@ jeu:
   partage_perdu: "nicht gefunden"
   demain: "Nächster Beruf in"
   stats_titre: Deine Statistik
-  st_joues: Gespielt
-  st_gagnes: Erfolgsquote
-  st_serie: Aktuelle Serie
-  st_record: Beste Serie
+  st_joues: 🎮 Gespielt
+  st_gagnes: 🎯 Erfolgsquote
+  st_serie: 🔥 Aktuelle Serie
+  st_record: 🏆 Beste Serie
   stats_note: "Deine Ergebnisse bleiben auf diesem Gerät. Komm jeden Tag wieder, um deine Serie zu verlängern."
   sans_js: "Das Spiel benötigt JavaScript."
   cote_titre: Der geheime Beruf des Tages

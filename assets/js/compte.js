@@ -472,7 +472,8 @@
       liste.forEach(function (b) {
         var li = document.createElement('li');
         li.className = 'cote-badge' + (b[1] ? ' eu' : '');
-        li.textContent = txt('b_' + b[0]);
+        var EMO = { verifie: '✅', premier: '💬', parrain: '🤝', utile: '🏅', ambassadeur: '🎓', equipe: '⭐' };
+        li.textContent = (EMO[b[0]] ? EMO[b[0]] + ' ' : '') + txt('b_' + b[0]);
         if (!b[1]) li.title = txt('b_a_gagner');
         ul2.appendChild(li);
       });

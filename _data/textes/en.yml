@@ -1087,7 +1087,7 @@ partenaires:
   formats_texte: "Every proposal is quoted individually, based on what you want to show and the profiles you are looking for."
   confiance_label: "References"
   confiance_titre: "They work with us"
-  confiance: "<b>They trust us.</b> Kaufman &amp; Broad has commissioned a series of videos, Eiffage Route a studio interview with its technical director, and Contech France is a partner of Impact ESTP."
+  confiance: "<b>They trust us.</b> MAF (Mutuelle des Architectes Français) is our annual partner. Kaufman &amp; Broad has commissioned a series of videos, Eiffage Route a studio interview with its technical director, and Contech France is a partner of Impact ESTP."
   micro: "They have been on our mic"
   exemples_label: "Examples"
   exemples_titre: "Our latest interviews"
@@ -1240,11 +1240,11 @@ forum:
   nouveau: New topic
   tout: All
   rubriques:
-    bons-plans: Internship tips
-    entretiens: Interviews and advice
-    vie-ecole: School life
-    questions-pros: Questions for pros
-    entreprises: Companies
+    bons-plans: 💡 Internship tips
+    entretiens: 🎤 Interviews and advice
+    vie-ecole: 🎓 School life
+    questions-pros: 👷 Questions for pros
+    entreprises: 🏢 Companies
   f_rubrique: Category
   f_entreprise: Company concerned
   f_entreprise_aucune: None in particular
@@ -1323,10 +1323,10 @@ jeu:
   partage_perdu: "not found"
   demain: "Next job in"
   stats_titre: Your stats
-  st_joues: Played
-  st_gagnes: Win rate
-  st_serie: Current streak
-  st_record: Best streak
+  st_joues: 🎮 Played
+  st_gagnes: 🎯 Win rate
+  st_serie: 🔥 Current streak
+  st_record: 🏆 Best streak
   stats_note: "Your results stay on this device. Come back every day to grow your streak."
   sans_js: "The game needs JavaScript to work."
   cote_titre: Today's mystery job

@@ -1087,7 +1087,7 @@ partenaires:
   formats_texte: "Ogni proposta è su preventivo, in base a ciò che volete mostrare e ai profili che cercate."
   confiance_label: "Referenze"
   confiance_titre: "Lavorano con noi"
-  confiance: "<b>Ci danno fiducia.</b> Kaufman &amp; Broad ci affida una serie di video, Eiffage Route l'intervista in studio del suo direttore tecnico, e Contech France è partner di Impact ESTP."
+  confiance: "<b>Ci danno fiducia.</b> La MAF (Mutuelle des Architectes Français) è il nostro partner annuale. Kaufman &amp; Broad ci affida una serie di video, Eiffage Route l'intervista in studio del suo direttore tecnico, e Contech France è partner di Impact ESTP."
   micro: "Sono passati al nostro microfono"
   exemples_label: "Esempi"
   exemples_titre: "Le nostre ultime interviste"
@@ -1240,11 +1240,11 @@ forum:
   nouveau: Nuovo argomento
   tout: Tutto
   rubriques:
-    bons-plans: Dritte sugli stage
-    entretiens: Colloqui e consigli
-    vie-ecole: Vita universitaria
-    questions-pros: Domande ai professionisti
-    entreprises: Le aziende
+    bons-plans: 💡 Dritte sugli stage
+    entretiens: 🎤 Colloqui e consigli
+    vie-ecole: 🎓 Vita universitaria
+    questions-pros: 👷 Domande ai professionisti
+    entreprises: 🏢 Le aziende
   f_rubrique: Rubrica
   f_entreprise: Azienda interessata
   f_entreprise_aucune: Nessuna in particolare
@@ -1323,10 +1323,10 @@ jeu:
   partage_perdu: "non trovato"
   demain: "Prossimo mestiere tra"
   stats_titre: Le tue statistiche
-  st_joues: Partite
-  st_gagnes: Successo
-  st_serie: Serie attuale
-  st_record: Serie migliore
+  st_joues: 🎮 Partite
+  st_gagnes: 🎯 Successo
+  st_serie: 🔥 Serie attuale
+  st_record: 🏆 Serie migliore
   stats_note: "I risultati restano su questo dispositivo. Torna ogni giorno per allungare la serie."
   sans_js: "Il gioco ha bisogno di JavaScript."
   cote_titre: Il mestiere misterioso di oggi

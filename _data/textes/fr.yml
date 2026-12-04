@@ -1077,7 +1077,7 @@ partenaires:
   formats_texte: "Chaque proposition est faite sur devis, selon ce que vous voulez montrer et les profils que vous cherchez."
   confiance_label: "Références"
   confiance_titre: "Ils travaillent avec nous"
-  confiance: "<b>Ils nous font confiance.</b> Kaufman &amp; Broad nous confie une série de vidéos, Eiffage Route l'interview en studio de son directeur technique, et Contech France est partenaire d'Impact ESTP."
+  confiance: "<b>Ils nous font confiance.</b> La MAF (Mutuelle des Architectes Français) est notre partenaire annuel. Kaufman &amp; Broad nous confie une série de vidéos, Eiffage Route l'interview en studio de son directeur technique, et Contech France est partenaire d'Impact ESTP."
   micro: "Ils sont passés au micro"
   exemples_label: "Exemples"
   exemples_titre: "Nos dernières interviews"
@@ -1230,11 +1230,11 @@ forum:
   nouveau: Nouveau sujet
   tout: Tout
   rubriques:
-    bons-plans: Bons plans stage
-    entretiens: Entretiens et conseils
-    vie-ecole: Vie d'école
-    questions-pros: Questions aux pros
-    entreprises: Les entreprises
+    bons-plans: 💡 Bons plans stage
+    entretiens: 🎤 Entretiens et conseils
+    vie-ecole: 🎓 Vie d'école
+    questions-pros: 👷 Questions aux pros
+    entreprises: 🏢 Les entreprises
   f_rubrique: Rubrique
   f_entreprise: Entreprise concernée
   f_entreprise_aucune: Aucune en particulier
@@ -1313,10 +1313,10 @@ jeu:
   partage_perdu: "pas trouvé"
   demain: "Prochain métier dans"
   stats_titre: Tes statistiques
-  st_joues: Parties
-  st_gagnes: Réussite
-  st_serie: Série en cours
-  st_record: Meilleure série
+  st_joues: 🎮 Parties
+  st_gagnes: 🎯 Réussite
+  st_serie: 🔥 Série en cours
+  st_record: 🏆 Meilleure série
   stats_note: "Tes résultats restent sur cet appareil. Reviens chaque jour pour allonger ta série."
   sans_js: "Le jeu a besoin de JavaScript pour fonctionner."
   cote_titre: Le métier mystère du jour

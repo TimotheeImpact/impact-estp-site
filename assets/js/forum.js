@@ -49,7 +49,7 @@
     s.appendChild(el('span', 'forum-qui', bits.join(' · ')));
     if (estMoi) s.appendChild(el('span', 'forum-badge moi', txt('toi')));
     if (extra) s.appendChild(el('span', 'forum-badge auteur', extra));
-    ((a && a.badges) || []).forEach(function (b) { s.appendChild(el('span', 'forum-badge b-' + b, txt('badge_' + b))); });
+    ((a && a.badges) || []).forEach(function (b) { s.appendChild(el('span', 'forum-badge b-' + b, ({ equipe: '⭐ ', ambassadeur: '🎓 ', parrain: '🤝 ', utile: '🏅 ' }[b] || '') + txt('badge_' + b))); });
     return s;
   };
   var paragraphes = function (texte) {

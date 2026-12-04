@@ -1793,3 +1793,8 @@ html:not(.a-compte) .offres-reservees .off-barre, html:not(.a-compte) .offres-re
 .outil-aide { margin: -4px 0 0; font-size: var(--step--1); color: var(--ink-soft); }
 .outil-ent { margin-top: 4px; }
 .outil-resultats[hidden] { display: none; }
+/* Emojis (forum, badges) : un peu de couleur (Timo, 2026-12-04) */
+.forum-emojis { display: flex; gap: 8px; margin: 4px 0 6px; font-size: 1.6rem; line-height: 1; }
+.forum-emojis span { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--sheet); border: 1px solid var(--line); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: no-preference) { .forum-emojis span { animation: emoji-saut 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; } .forum-emojis span:nth-child(2) { animation-delay: 0.08s; } .forum-emojis span:nth-child(3) { animation-delay: 0.16s; } .forum-emojis span:nth-child(4) { animation-delay: 0.24s; } .forum-emojis span:nth-child(5) { animation-delay: 0.32s; } }
+@keyframes emoji-saut { from { transform: translateY(10px) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
