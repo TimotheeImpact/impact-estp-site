@@ -2,6 +2,7 @@
 // Appelée seulement par la base (déclencheur et tâches programmées du script 05), avec un jeton secret.
 //   mode "statut"  : le statut d'une candidature a changé (transmise, entretien, retenue, non retenue)
 //   mode "hebdo"   : lundi matin, les nouvelles offres qui correspondent à la recherche de l'élève
+//   mode "ecole"   : lien de confirmation de l'adresse d'école
 //   mode "mentorat" : nouvelle demande de mentorat (pilote), alerte à contact@
 //   mode "relance" : une seule fois, 3 jours après l'inscription, si le profil n'est pas complet
 // Réglage : Edge Functions > Secrets > SMTP_PASS = mot de passe de la boîte contact@impactestp.fr (OVH).
@@ -278,6 +279,24 @@ async function mentorat(id: number) {
   return 'envoye';
 }
 
+// Adresse d'école : lien de confirmation envoyé à l'adresse d'école de l'élève (pas à son adresse de connexion).
+const ECOLE = {
+  fr: { s: 'Confirme ton adresse d\'école', c: 'Clique sur le bouton pour confirmer que cette adresse est bien celle de ton école. Tu auras alors accès au forum et au baromètre d\'Impact ESTP. Le lien est valable 3 jours.', b: 'Confirmer mon adresse' },
+  en: { s: 'Confirm your school email', c: 'Click the button to confirm that this is your school address. You will then get access to the Impact ESTP forum and barometer. The link is valid for 3 days.', b: 'Confirm my address' },
+  it: { s: 'Conferma la tua email della scuola', c: 'Clicca sul pulsante per confermare che questo è il tuo indirizzo della scuola. Avrai così accesso al forum e al barometro di Impact ESTP. Il link è valido 3 giorni.', b: 'Conferma il mio indirizzo' },
+  de: { s: 'Bestätige deine Hochschul-E-Mail', c: 'Klicke auf den Button, um zu bestätigen, dass dies deine Hochschuladresse ist. Danach hast du Zugang zum Forum und zum Barometer von Impact ESTP. Der Link ist 3 Tage gültig.', b: 'Adresse bestätigen' },
+};
+async function ecole(id: number) {
+  const { data: v } = await sb.from('ecole_verifications').select('id, etudiant_id, email_ecole, jeton').eq('id', id).maybeSingle();
+  if (!v || !v.jeton) return 'rien';
+  const { data: e } = await sb.from('etudiants').select('prenom, langue').eq('id', v.etudiant_id).maybeSingle();
+  const l = langueDe(e?.langue);
+  const t = ECOLE[l];
+  await envoyer(v.email_ecole, t.s, gabarit(l, e?.prenom ?? '', `<p style="margin:0 0 16px">${t.c}</p>`,
+    { url: `${SITE}${prefixe(l)}/mon-profil/?ecole=${encodeURIComponent(v.jeton)}#ecole`, texte: t.b }));
+  return 'envoye';
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
   const { data: bon } = await sb.rpc('jeton_mails');
@@ -292,6 +311,7 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'reponse' && corps.id) r = await reponse(Number(corps.id));
     else if (corps.mode === 'moderation') r = await moderation();
     else if (corps.mode === 'mentorat' && corps.id) r = await mentorat(Number(corps.id));
+    else if (corps.mode === 'ecole' && corps.id) r = await ecole(Number(corps.id));
     return new Response(JSON.stringify({ ok: true, r }), { headers: { 'Content-Type': 'application/json' } });
   } catch (err) {
     console.error(err);

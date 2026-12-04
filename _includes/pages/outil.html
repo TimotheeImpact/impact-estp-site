@@ -18,6 +18,7 @@
 
 <div class="outil" id="outil" data-outil="{{ k }}" data-annee="{{ site.time | date: '%Y' }}">
   <script type="application/json" id="outil-textes">{{ o | jsonify }}</script>
+  <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>
   {%- if k != "mentorat" %}
   <script type="application/json" id="outil-entreprises">[
   {%- assign ents = site.entreprises | sort: "nom" -%}

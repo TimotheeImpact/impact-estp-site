@@ -409,7 +409,31 @@
     });
   };
 
-  if (K === 'classement') classement();
-  else if (K === 'gratifications') gratifications();
-  else if (K === 'mentorat') mentorat();
+  // Adresse d'école confirmée obligatoire pour le classement (vote) et le baromètre (lecture et déclaration).
+  var E = {};
+  try { E = JSON.parse((document.getElementById('ecole-textes') || {}).textContent || '{}'); } catch (e) { E = {}; }
+  var verrouEcole = function () {
+    vider(verrou);
+    verrou.appendChild(el('p', 'outil-verrou-t', E.titre || ''));
+    verrou.appendChild(el('p', '', E.texte || ''));
+    var pa = el('p', 'outil-verrou-actions');
+    var a = el('a', 'btn primary', E.btn || '');
+    a.href = cfg.profil + '#ecole';
+    pa.appendChild(a); verrou.appendChild(pa);
+    verrou.hidden = false; form.hidden = true;
+  };
+  var lancer = function () {
+    if (K === 'classement') classement();
+    else if (K === 'gratifications') gratifications();
+    else if (K === 'mentorat') mentorat();
+  };
+  if (K === 'gratifications' && !session) { res.closest('.outil-resultats').hidden = true; }
+  else if (session && K !== 'mentorat') {
+    rpc('est_eleve', {}, true).then(function (ok) {
+      if (ok) { lancer(); return; }
+      session = null;
+      verrouEcole();
+      if (K === 'classement') classement(); else res.closest('.outil-resultats').hidden = true;
+    }).catch(function () { lancer(); });
+  } else lancer();
 })();

@@ -75,7 +75,15 @@
     var s = r.data && r.data.session;
     if (!s) return;
     return sb.rpc('est_eleve').then(function (x) {
-      if (x.error || !x.data) return;
+      if (x.error) return;
+      if (!x.data) {
+        // Connecté mais adresse d'école pas encore confirmée : on l'envoie la confirmer.
+        var f = $('f-ferme');
+        f.querySelector('h2').textContent = f.getAttribute('data-ecole-titre');
+        f.querySelector('p').textContent = f.getAttribute('data-ecole-texte');
+        var a = f.querySelector('a.btn'); a.textContent = f.getAttribute('data-ecole-btn'); a.href = a.getAttribute('href').split('#')[0] + '#ecole';
+        return;
+      }
       $('f-ferme').hidden = true;
       $('f-app').hidden = false;
       demarrer();

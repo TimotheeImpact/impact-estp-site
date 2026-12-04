@@ -15,7 +15,7 @@
 <div id="forum" class="forum" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-profil="{{ p | append: '/mon-profil/' | relative_url }}" data-langue="{{ page.lang | default: 'fr' }}">
   <script type="application/json" id="forum-textes">{{ fo | jsonify }}</script>
 
-  <section class="sheet forum-ferme" id="f-ferme">
+  <section class="sheet forum-ferme" id="f-ferme" data-ecole-titre="{{ t.ecole.titre | escape }}" data-ecole-texte="{{ t.ecole.texte | escape }}" data-ecole-btn="{{ t.ecole.btn | escape }}">
     <h2 class="sheet-title">{{ fo.ferme_titre }}</h2>
     <p>{{ fo.ferme_texte }}</p>
     <a class="btn primary" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ fo.ferme_btn }}</a>

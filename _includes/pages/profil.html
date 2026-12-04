@@ -166,6 +166,20 @@
       <a href="#c-compte">{{ c.nav_compte }}</a>
     </nav>
 
+    <section class="sheet compte-ecole" id="ecole" aria-labelledby="t-ecole" hidden>
+      <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>
+      <h2 class="sheet-title" id="t-ecole">{{ t.ecole.p_titre }}</h2>
+      <p class="ecole-etat" id="ecole-etat" role="status"></p>
+      <p class="ecole-texte">{{ t.ecole.p_texte }}</p>
+      <form class="ecole-form" id="ecole-form">
+        <label for="ecole-email">{{ t.ecole.p_label }}</label>
+        <div class="ecole-ligne">
+          <input type="email" id="ecole-email" autocomplete="email" required maxlength="160" placeholder="prenom.nom@estp.fr">
+          <button type="submit" class="btn primary">{{ t.ecole.p_btn }}</button>
+        </div>
+      </form>
+      <p class="ecole-msg" id="ecole-msg" role="status"></p>
+    </section>
     <section class="sheet compte-candidatures" id="c-candidatures" aria-labelledby="t-cand">
       <h2 id="t-cand" class="sheet-title">{{ c.cand_titre }}</h2>
       <div id="c-cand-vide">
