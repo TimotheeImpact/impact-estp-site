@@ -1,4 +1,4 @@
-/* Le métier mystère : un métier par jour, 5 indices, 6 réponses possibles.
+/* Le métier mystère : un métier par jour, 5 indices, 6 réponses possibles, chrono.
    Les résultats et la série restent sur l'appareil du joueur (localStorage), aucun compte n'est nécessaire. */
 (function () {
   'use strict';
@@ -16,6 +16,7 @@
     Object.keys(v || {}).forEach(function (c) { s = s.split('{' + c + '}').join(String(v[c])); });
     return s;
   };
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Numéro du jour, à partir de la date locale du joueur (le jeu change à minuit). */
   var d0 = (racine.getAttribute('data-debut') || '2026-12-04').split('-').map(Number);
@@ -41,19 +42,12 @@
 
   /* Mémoire du joueur */
   var CLE = 'impact-jeu';
-  var lireEtat = function () {
-    try { var e = JSON.parse(window.localStorage.getItem(CLE) || 'null'); if (e && typeof e === 'object') return e; } catch (e2) { /* rien */ }
-    return {};
-  };
-  var etat = lireEtat();
+  var etat = {};
+  try { etat = JSON.parse(window.localStorage.getItem(CLE) || '{}') || {}; } catch (e) { etat = {}; }
   etat.jours = etat.jours || {};
-  etat.joues = etat.joues || 0;
-  etat.gagnes = etat.gagnes || 0;
-  etat.serie = etat.serie || 0;
-  etat.record = etat.record || 0;
-  etat.indices = etat.indices || 0;
+  ['joues', 'gagnes', 'serie', 'record', 'indices'].forEach(function (k) { etat[k] = etat[k] || 0; });
   if ((etat.dernierGagne || 0) < n - 1 && !(etat.jours[n] && etat.jours[n].fini)) etat.serie = 0;
-  var jour = etat.jours[n] || { essais: [], fini: false, gagne: false };
+  var jour = etat.jours[n] || { essais: [], fini: false, gagne: false, debut: 0, duree: 0 };
   var sauver = function () {
     etat.jours[n] = jour;
     Object.keys(etat.jours).forEach(function (k) { if (Number(k) < n - 30) delete etat.jours[k]; });
@@ -61,41 +55,56 @@
   };
 
   var vider = function (el) { while (el.firstChild) el.removeChild(el.firstChild); };
-
-  var afficherStats = function () {
-    $('st-joues').textContent = etat.joues;
-    $('st-gagnes').textContent = (etat.joues ? Math.round(etat.gagnes * 100 / etat.joues) : 0) + ' %';
-    $('st-serie').textContent = etat.serie;
-    $('st-record').textContent = etat.record;
-    var s = $('jeu-serie');
-    s.hidden = etat.serie < 1;
-    s.textContent = txt('serie', { n: etat.serie });
+  var mmss = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); };
+  var faux = function () { return jour.essais.filter(function (id) { return id !== metier.id; }).length; };
+  var ecran = function (nom) {
+    ['jeu-depart', 'jeu-partie', 'jeu-fin'].forEach(function (id) { $(id).hidden = id !== nom; });
   };
 
-  var grille = function () {
-    var cases = jour.essais.map(function (id) { return id === metier.id ? '🟩' : '🟥'; });
-    while (cases.length < 5) cases.push('⬜');
-    return cases.slice(0, 5).join('');
-  };
+  /* Écran de départ */
+  $('jeu-num-depart').textContent = '#' + n;
+  if (etat.serie > 0) {
+    $('jeu-serie-depart').hidden = false;
+    $('jeu-serie-depart').textContent = txt('serie', { n: etat.serie });
+  }
 
-  var afficher = function () {
+  /* Chrono */
+  var tic = null;
+  var chrono = function () { $('jeu-chrono').textContent = mmss((Date.now() - jour.debut) / 1000 + (jour.duree || 0)); };
+  var lancerChrono = function () {
+    if (!jour.debut) jour.debut = Date.now();
+    chrono();
+    tic = window.setInterval(chrono, 500);
+  };
+  var arreterChrono = function () {
+    if (tic) window.clearInterval(tic);
+    tic = null;
+    if (jour.debut) { jour.duree = (jour.duree || 0) + (Date.now() - jour.debut) / 1000; jour.debut = 0; }
+  };
+  /* Si on quitte la page en pleine partie, le chrono s'arrête et reprendra au retour. */
+  window.addEventListener('pagehide', function () { if (!jour.fini && jour.debut) { arreterChrono(); sauver(); } });
+
+  var dessinerPartie = function () {
     $('jeu-num').textContent = txt('titre') + ' #' + n;
-    var faux = jour.essais.filter(function (id) { return id !== metier.id; }).length;
-    var visibles = jour.fini ? 5 : Math.min(faux + 1, 5);
+    var visibles = Math.min(faux() + 1, 5);
+    var pts = $('jeu-points').children;
+    for (var p = 0; p < pts.length; p++) pts[p].className = p < visibles ? (p === visibles - 1 ? 'actif' : 'vu') : '';
     var ol = $('jeu-indices');
-    vider(ol);
-    for (var i = 0; i < visibles; i++) {
+    var deja = ol.children.length;
+    for (var i = deja; i < visibles; i++) {
       var li = document.createElement('li');
       var lab = document.createElement('span');
       lab.className = 'jeu-i-num';
-      lab.textContent = txt('indice') + ' ' + (i + 1);
-      var p = document.createElement('span');
-      p.textContent = metier.indices[i] || '';
+      lab.textContent = txt('indice') + ' ' + (i + 1) + '/5';
+      var tx = document.createElement('span');
+      tx.className = 'jeu-i-txt';
+      tx.textContent = metier.indices[i] || '';
       li.appendChild(lab);
-      li.appendChild(p);
-      if (i === visibles - 1 && !jour.fini) li.className = 'nouveau';
+      li.appendChild(tx);
+      if (deja) li.className = 'nouveau';
       ol.appendChild(li);
     }
+    Array.prototype.forEach.call(ol.children, function (li, k) { li.classList.toggle('dernier', k === visibles - 1); });
     var zone = $('jeu-choix');
     vider(zone);
     options.forEach(function (m) {
@@ -103,36 +112,61 @@
       b.type = 'button';
       b.className = 'jeu-option';
       b.textContent = m.nom;
-      var essaye = jour.essais.indexOf(m.id) !== -1;
-      if (essaye) b.classList.add(m.id === metier.id ? 'juste' : 'faux');
-      if (jour.fini && m.id === metier.id) b.classList.add('juste');
-      b.disabled = jour.fini || essaye;
-      b.addEventListener('click', function () { deviner(m.id); });
+      if (jour.essais.indexOf(m.id) !== -1) { b.classList.add('faux'); b.disabled = true; }
+      b.addEventListener('click', function () { deviner(m.id, b); });
       zone.appendChild(b);
     });
-    $('jeu-consigne').hidden = jour.fini;
-    var fin = $('jeu-fin');
-    fin.hidden = !jour.fini;
-    if (jour.fini) {
-      var k = jour.essais.length;
-      $('jeu-verdict').textContent = jour.gagne ? (k === 1 ? txt('gagne_1') : txt('gagne', { k: k })) : txt('perdu');
-      $('jeu-verdict').className = 'jeu-verdict ' + (jour.gagne ? 'ok' : 'rate');
-      $('jeu-nom').textContent = metier.nom;
-      $('jeu-bref').textContent = metier.bref;
-      $('jeu-grille').textContent = grille();
-      var itw = $('jeu-itw');
-      if (metier.lien) { itw.href = metier.lien; itw.hidden = false; }
-    }
-    afficherStats();
   };
 
-  var deviner = function (id) {
+  var confettis = function () {
+    if (calme) return;
+    var z = $('jeu-confettis');
+    vider(z);
+    var couleurs = ['#5c9d3d', '#0b3e4a', '#f2b33d', '#a8d98a', '#e86f51'];
+    for (var i = 0; i < 46; i++) {
+      var c = document.createElement('span');
+      c.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
+      c.style.setProperty('--d', (Math.random() * 0.5).toFixed(2) + 's');
+      c.style.setProperty('--r', Math.round(Math.random() * 720 - 360) + 'deg');
+      c.style.setProperty('--c', couleurs[i % couleurs.length]);
+      z.appendChild(c);
+    }
+    window.setTimeout(function () { vider(z); }, 2600);
+  };
+
+  var dessinerFin = function (anime) {
+    ecran('jeu-fin');
+    var k = jour.essais.length;
+    var v = $('jeu-verdict');
+    v.textContent = jour.gagne ? (k === 1 ? txt('gagne_1') : txt('gagne', { k: k })) : txt('perdu');
+    v.className = 'jeu-verdict ' + (jour.gagne ? 'ok' : 'rate');
+    var cases = $('jeu-cases');
+    vider(cases);
+    for (var i = 0; i < 5; i++) {
+      var c = document.createElement('span');
+      var id = jour.essais[i];
+      c.className = id ? (id === metier.id ? 'juste' : 'faux') : 'vide';
+      if (anime && !calme) c.style.setProperty('--d', (i * 0.08) + 's');
+      cases.appendChild(c);
+    }
+    $('jeu-temps').textContent = jour.duree ? txt('temps', { t: mmss(jour.duree) }) : '';
+    $('jeu-nom').textContent = metier.nom;
+    $('jeu-bref').textContent = metier.bref;
+    if (metier.lien) { $('jeu-itw').href = metier.lien; $('jeu-itw').hidden = false; }
+    $('st-joues').textContent = etat.joues;
+    $('st-gagnes').textContent = (etat.joues ? Math.round(etat.gagnes * 100 / etat.joues) : 0) + ' %';
+    $('st-serie').textContent = etat.serie;
+    $('st-record').textContent = etat.record;
+    if (anime) { if (jour.gagne) confettis(); v.focus({ preventScroll: true }); }
+  };
+
+  var deviner = function (id, bouton) {
     if (jour.fini || jour.essais.indexOf(id) !== -1) return;
     jour.essais.push(id);
-    var faux = jour.essais.filter(function (x) { return x !== metier.id; }).length;
-    if (id === metier.id || faux >= 5) {
+    if (id === metier.id || faux() >= 5) {
       jour.fini = true;
       jour.gagne = id === metier.id;
+      arreterChrono();
       etat.joues += 1;
       if (jour.gagne) {
         etat.gagnes += 1;
@@ -143,25 +177,37 @@
       } else {
         etat.serie = 0;
       }
+      sauver();
+      if (bouton) bouton.classList.add(jour.gagne ? 'juste' : 'faux');
+      window.setTimeout(function () { dessinerFin(true); }, calme ? 0 : 550);
+      return;
     }
     sauver();
-    afficher();
-    if (jour.fini) $('jeu-verdict').focus && $('jeu-verdict').setAttribute('tabindex', '-1');
+    if (bouton && !calme) {
+      bouton.classList.add('secoue');
+      window.setTimeout(dessinerPartie, 380);
+    } else {
+      dessinerPartie();
+    }
   };
+
+  $('jeu-commencer').addEventListener('click', function () {
+    ecran('jeu-partie');
+    dessinerPartie();
+    lancerChrono();
+    sauver();
+  });
 
   /* Partage du résultat, sans dévoiler la réponse */
   $('jeu-partager').addEventListener('click', function () {
+    var cases = jour.essais.map(function (id) { return id === metier.id ? '🟩' : '🟥'; });
+    while (cases.length < 5) cases.push('⬜');
     var res = jour.gagne ? txt('partage_gagne', { k: jour.essais.length }) : txt('partage_perdu');
-    var lignes = [txt('titre') + ' #' + n + ' · Impact ESTP', grille() + '  ' + res];
+    var lignes = [txt('titre') + ' #' + n + ' · Impact ESTP', cases.join('') + '  ' + res + (jour.duree ? ' · ' + mmss(jour.duree) : '')];
     if (etat.serie > 1) lignes.push(txt('serie', { n: etat.serie }));
-    var url = window.location.origin + window.location.pathname;
-    var texte = lignes.join('\n');
+    var copie = lignes.join('\n') + '\n' + window.location.origin + window.location.pathname;
     var msg = $('jeu-msg');
-    if (navigator.share) {
-      navigator.share({ text: texte + '\n' + url }).catch(function () { /* partage annulé */ });
-      return;
-    }
-    var copie = texte + '\n' + url;
+    if (navigator.share) { navigator.share({ text: copie }).catch(function () { /* annulé */ }); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(copie) : Promise.reject()).then(function () {
       msg.textContent = txt('copie');
     }).catch(function () { msg.textContent = copie; });
@@ -172,12 +218,13 @@
     var now = new Date();
     var minuit = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
     var s = Math.max(0, Math.floor((minuit - now) / 1000));
-    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
-    $('jeu-compte').textContent = h + ' h ' + (m < 10 ? '0' : '') + m;
+    $('jeu-compte').textContent = Math.floor(s / 3600) + ' h ' + (Math.floor((s % 3600) / 60) < 10 ? '0' : '') + Math.floor((s % 3600) / 60);
     if (s === 0) window.location.reload();
   };
   compte();
   window.setInterval(compte, 30000);
 
-  afficher();
+  /* Reprise : partie finie → résultat ; partie commencée → on continue */
+  if (jour.fini) dessinerFin(false);
+  else if (jour.essais.length || jour.duree) { ecran('jeu-partie'); dessinerPartie(); lancerChrono(); }
 })();

@@ -84,6 +84,7 @@
   {%- if site.comptes_ouverts %}<script src="{{ '/assets/js/favoris.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if site.comptes_ouverts %}{% assign _u = page.url %}{% if _u == "/" or _u == "/en/" or _u == "/it/" or _u == "/de/" %}<script src="{{ '/assets/js/sondage.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
   {%- endif %}
+  {%- assign _u2 = page.url %}{% if _u2 == "/" or _u2 == "/en/" or _u2 == "/it/" or _u2 == "/de/" %}<script src="{{ '/assets/js/reels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.jeu %}<script src="{{ '/assets/js/jeu.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.annee %}<script src="{{ '/assets/js/annee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

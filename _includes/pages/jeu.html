@@ -6,12 +6,6 @@
   Le métier mystère : un métier par jour (liste dans _data/jeu_metiers.yml), 5 indices, 6 réponses possibles.
   Tout se passe dans le navigateur (assets/js/jeu.js) : aucun compte nécessaire, la série est gardée sur l'appareil.
 {%- endcomment %}
-<div class="page-head">
-  <p class="label">{{ j.label }}</p>
-  <h1>{{ j.titre }}</h1>
-  <p class="intro">{{ j.intro }}</p>
-</div>
-
 <div class="jeu" id="jeu" data-debut="2026-12-04">
   <script type="application/json" id="jeu-textes">{{ j | jsonify }}</script>
   <script type="application/json" id="jeu-metiers">[
@@ -26,38 +20,59 @@
   {%- endfor -%}
   ]</script>
 
-  <section class="sheet jeu-carte" aria-labelledby="jeu-num">
-    <div class="jeu-tete">
-      <h2 class="jeu-num" id="jeu-num">{{ j.titre }}</h2>
-      <span class="jeu-serie" id="jeu-serie" hidden></span>
+  {%- comment -%} Écran d'accueil du jeu {%- endcomment %}
+  <section class="jeu-ecran jeu-depart" id="jeu-depart">
+    <div class="jeu-logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="64" height="64"><rect x="4" y="4" width="56" height="56" rx="16" fill="currentColor"/><path d="M16 38c0-9 7-16 16-16s16 7 16 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M12 40h40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 22v-6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="18" r="6" fill="#f2b33d"/><text x="46" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="#0b3e4a" font-family="Archivo, Arial, sans-serif">?</text></svg>
     </div>
+    <p class="jeu-sur">{{ j.label }} · <span id="jeu-num-depart"></span></p>
+    <h1 class="jeu-h1">{{ j.titre }}</h1>
+    <p class="jeu-pitch">{{ j.pitch }}</p>
+    <ul class="jeu-regles">
+      <li><b>5</b> {{ j.regle_indices }}</li>
+      <li><b>6</b> {{ j.regle_choix }}</li>
+      <li><b>2</b> {{ j.regle_minutes }}</li>
+    </ul>
+    <button type="button" class="jeu-go" id="jeu-commencer">{{ j.commencer }}</button>
+    <p class="jeu-serie-depart" id="jeu-serie-depart" hidden></p>
+  </section>
+
+  {%- comment -%} Partie en cours {%- endcomment %}
+  <section class="jeu-ecran jeu-partie" id="jeu-partie" hidden aria-labelledby="jeu-num">
+    <div class="jeu-barre">
+      <h2 class="jeu-num" id="jeu-num">{{ j.titre }}</h2>
+      <span class="jeu-chrono" id="jeu-chrono" aria-label="{{ j.chrono }}">0:00</span>
+    </div>
+    <div class="jeu-points" id="jeu-points" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <ol class="jeu-indices" id="jeu-indices" aria-live="polite"></ol>
     <p class="jeu-consigne" id="jeu-consigne">{{ j.consigne }}</p>
     <div class="jeu-choix" id="jeu-choix" role="group" aria-label="{{ j.choix_aria }}"></div>
-
-    <div class="jeu-fin" id="jeu-fin" hidden>
-      <p class="jeu-verdict" id="jeu-verdict"></p>
-      <p class="jeu-reponse"><b id="jeu-nom"></b></p>
-      <p class="jeu-bref" id="jeu-bref"></p>
-      <p class="jeu-grille" id="jeu-grille" aria-hidden="true"></p>
-      <div class="jeu-actions">
-        <button type="button" class="btn primary" id="jeu-partager">{{ j.partager }}</button>
-        <a class="btn" id="jeu-itw" href="#" hidden>{{ j.voir_itw }}</a>
-      </div>
-      <p class="jeu-msg" id="jeu-msg" role="status"></p>
-      <p class="jeu-demain">{{ j.demain }} <span id="jeu-compte"></span></p>
-    </div>
   </section>
 
-  <section class="sheet jeu-stats" aria-labelledby="jeu-st">
-    <h2 class="sheet-title" id="jeu-st">{{ j.stats_titre }}</h2>
+  {%- comment -%} Résultat {%- endcomment %}
+  <section class="jeu-ecran jeu-fin" id="jeu-fin" hidden>
+    <div class="jeu-confettis" id="jeu-confettis" aria-hidden="true"></div>
+    <p class="jeu-verdict" id="jeu-verdict" tabindex="-1"></p>
+    <div class="jeu-cases" id="jeu-cases" aria-hidden="true"></div>
+    <p class="jeu-temps" id="jeu-temps"></p>
+    <div class="jeu-reponse">
+      <p class="jeu-sur">{{ j.c_etait }}</p>
+      <p class="jeu-nom" id="jeu-nom"></p>
+      <p class="jeu-bref" id="jeu-bref"></p>
+    </div>
+    <div class="jeu-actions">
+      <button type="button" class="jeu-go" id="jeu-partager">{{ j.partager }}</button>
+      <a class="btn" id="jeu-itw" href="#" hidden>{{ j.voir_itw }}</a>
+    </div>
+    <p class="jeu-msg" id="jeu-msg" role="status"></p>
     <dl class="jeu-chiffres">
       <div><dt>{{ j.st_joues }}</dt><dd id="st-joues">0</dd></div>
       <div><dt>{{ j.st_gagnes }}</dt><dd id="st-gagnes">0 %</dd></div>
       <div><dt>{{ j.st_serie }}</dt><dd id="st-serie">0</dd></div>
       <div><dt>{{ j.st_record }}</dt><dd id="st-record">0</dd></div>
     </dl>
-    <p class="cote-petit">{{ j.stats_note }}</p>
+    <p class="jeu-demain">{{ j.demain }} <b id="jeu-compte"></b></p>
+    <p class="cote-petit jeu-note">{{ j.stats_note }}</p>
   </section>
 
   <noscript><p>{{ j.sans_js }}</p></noscript>

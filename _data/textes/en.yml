@@ -64,6 +64,21 @@ carte:
   italien: "Italian"
 
 accueil:
+  reels:
+    label: "On video"
+    titre: "Impact in a few seconds"
+    son_on: "Turn sound on"
+    son_off: "Mute"
+    liste:
+      - fichier: reel-pascale-commun
+        lien: /interviews/pascale-commun-aecon/
+        titre: "Pascale Commun, 35 years of major projects"
+      - fichier: reel-dunkerque
+        lien: /interviews/s3d-spad-directeur-general/
+        titre: "Dunkirk's bold bet"
+      - fichier: reel-podcast
+        lien: /podcast/
+        titre: "The podcast is live"
   sondage:
     label: "Question of the week"
     connexion: "Vote with your student account →"
@@ -591,6 +606,7 @@ profil:
 
 # Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
 compte:
+  bv_fermer: "Close"
   label: Member area
   titre: Your Impact account
   intro: 'Create your account in ten seconds with your email: your profile and CV stay in one place, ready for internship and job offers.'
@@ -690,6 +706,26 @@ compte:
   cv_aucun: "No file chosen"
   modifie: "Changes not saved yet"
   js:
+    bv_retour: "Welcome back, %prenom%"
+    bv_retour_sans: "Welcome back"
+    bv_premiere: "Welcome to your space, %prenom%"
+    bv_depuis: "Since your last visit"
+    bv_nouveautes: "What's new at Impact"
+    bv_k_interview: "Interview"
+    bv_k_nouveau: "New"
+    bv_k_article: "Article"
+    bv_k_evt: "Event"
+    bv_k_commu: "Community"
+    bv_k_jeu: "Daily game"
+    bv_k_forum: "Forum"
+    bv_k_vote: "Question of the week"
+    bv_k_annee: "2026 recap"
+    bv_commu: "%n students already have an Impact account, %s of them this week."
+    bv_forum: "%n new discussions on the forum this week."
+    bv_jeu: "Today's mystery job is waiting: 2 minutes, 5 clues."
+    bv_vote: "Your vote on the question of the week has been counted. Thanks!"
+    bv_annee: "Your Impact year is ready: share it in a story."
+    bv_avec: "with"
     lien_expire: This sign-in link has expired. Ask for a new one below.
     lien_invalide: This sign-in link no longer works. Ask for a new one below.
     mail_invalide: Enter a valid email address.
@@ -1260,6 +1296,16 @@ forum:
     maintenant: just now
     avec_entreprise: About
 jeu:
+  pitch: "A construction or energy job hides behind 5 clues. Find it as fast as you can."
+  regle_indices: "clues max"
+  regle_choix: "answers"
+  regle_minutes: "minutes"
+  commencer: "Play"
+  chrono: "Timer"
+  c_etait: "Today's job"
+  temps: "Time: {t}"
+  serie: "Streak: {n} day(s) 🔥"
+  cote_texte: "Guess the job in 5 clues. 2 minutes, every day."
   label: Daily game
   titre: Mystery job
   intro: "One construction or energy job every day. One clue at a time: find it with as few clues as possible."
@@ -1274,7 +1320,6 @@ jeu:
   copie: "Result copied: paste it in a story, on LinkedIn or to your friends."
   partage_gagne: "found in {k}/5"
   partage_perdu: "not found"
-  serie: "Streak: {n} 🔥"
   demain: "Next job in"
   stats_titre: Your stats
   st_joues: Played
@@ -1284,7 +1329,6 @@ jeu:
   stats_note: "Your results stay on this device. Come back every day to grow your streak."
   sans_js: "The game needs JavaScript to work."
   cote_titre: Today's mystery job
-  cote_texte: "Guess the job in 5 clues or fewer. A new one every day."
   cote_btn: Play
 annee:
   cote_texte: "Your 2026 recap in one image to share, plus the #MyImpactYear challenge."

@@ -469,8 +469,8 @@ insert into public.sondages (question, choix, actif)
 select '{"fr": "Qu''est-ce qui compte le plus pour choisir ton stage ?", "en": "What matters most when choosing your internship?", "it": "Cosa conta di più nella scelta del tuo stage?", "de": "Was zählt für dich bei der Wahl deines Praktikums am meisten?"}'::jsonb,
        '[{"fr": "Les missions", "en": "The tasks", "it": "Le mansioni", "de": "Die Aufgaben"},
          {"fr": "L''entreprise", "en": "The company", "it": "L''azienda", "de": "Das Unternehmen"},
-         {"fr": "La gratification", "en": "The pay", "it": "Il rimborso", "de": "Die Vergütung"},
-         {"fr": "Le lieu", "en": "The location", "it": "Il luogo", "de": "Der Ort"}]'::jsonb,
+         {"fr": "La gratification", "en": "The pay", "it": "Il rimborso", "de": "Die Vergütung"}
+]'::jsonb,
        true
 where not exists (select 1 from public.sondages);
 

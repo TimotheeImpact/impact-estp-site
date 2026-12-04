@@ -40,7 +40,7 @@
     var votes = d.votes || [];
     var n = votes.reduce(function (a, b) { return a + b; }, 0);
     var aVote = d.mon_choix !== null && d.mon_choix !== undefined;
-    var montrer = aVote || !session; // les visiteurs voient les résultats ; un élève vote d'abord
+    var montrer = aVote; // résultats visibles une fois qu'on a voté
     while (boite.firstChild) boite.removeChild(boite.firstChild);
     (d.choix || []).forEach(function (c, i) {
       var pct = n ? Math.round(100 * (votes[i] || 0) / n) : 0;
@@ -62,9 +62,13 @@
         v.textContent = pct + ' %';
         b.appendChild(v);
       }
-      if (!session) b.disabled = true;
       b.addEventListener('click', function () {
-        if (!session) return;
+        if (!session) {
+          /* Pas connecté : on garde le choix et on l'emmène vers son compte élève, où le vote sera compté. */
+          try { window.localStorage.setItem('impact-vote', JSON.stringify({ choix: i, sondage: d.id, t: Date.now() })); } catch (e) { /* rien */ }
+          window.location.href = cfg.profil || '/mon-profil/';
+          return;
+        }
         b.disabled = true;
         rpc('sondage_voter', { p_choix: i }).then(function (nd) { vote = true; dessiner(nd); }).catch(function () {
           b.disabled = false;
@@ -74,7 +78,8 @@
       boite.appendChild(b);
     });
     zone.classList.toggle('resultats', montrer);
-    total.textContent = vote ? txt('merci') : (n >= 10 ? txt('reponses').replace('%n', n) : (n === 1 && montrer ? txt('une') : (montrer && n ? txt('reponses').replace('%n', n) : txt('premiers'))));
+    total.textContent = vote ? txt('merci') : (montrer && n ? (n === 1 ? txt('une') : txt('reponses').replace('%n', n)) : '');
+    cta.hidden = !session;
     if (session) { cta.textContent = txt('forum'); cta.href = zone.getAttribute('data-forum'); }
     zone.hidden = false;
   };

@@ -64,6 +64,21 @@ carte:
   italien: "Italiano"
 
 accueil:
+  reels:
+    label: "In video"
+    titre: "Impact in pochi secondi"
+    son_on: "Attiva l'audio"
+    son_off: "Disattiva l'audio"
+    liste:
+      - fichier: reel-pascale-commun
+        lien: /interviews/pascale-commun-aecon/
+        titre: "Pascale Commun, 35 anni di grandi progetti"
+      - fichier: reel-dunkerque
+        lien: /interviews/s3d-spad-directeur-general/
+        titre: "La scommessa di Dunkerque"
+      - fichier: reel-podcast
+        lien: /podcast/
+        titre: "Il podcast è online"
   sondage:
     label: "La domanda della settimana"
     connexion: "Vota con il tuo account studente →"
@@ -591,6 +606,7 @@ profil:
 
 # Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
 compte:
+  bv_fermer: "Chiudi"
   label: Area membri
   titre: Il tuo account Impact
   intro: 'Crea il tuo account in dieci secondi con la tua e-mail: profilo e CV restano in un unico posto, pronti per le offerte di stage e di lavoro.'
@@ -690,6 +706,26 @@ compte:
   cv_aucun: "Nessun file scelto"
   modifie: "Modifiche non ancora salvate"
   js:
+    bv_retour: "Bentornato, %prenom%"
+    bv_retour_sans: "Bentornato"
+    bv_premiere: "Benvenuto nel tuo spazio, %prenom%"
+    bv_depuis: "Dalla tua ultima visita"
+    bv_nouveautes: "Le novità di Impact"
+    bv_k_interview: "Intervista"
+    bv_k_nouveau: "Nuovo"
+    bv_k_article: "Articolo"
+    bv_k_evt: "Evento"
+    bv_k_commu: "Community"
+    bv_k_jeu: "Gioco del giorno"
+    bv_k_forum: "Forum"
+    bv_k_vote: "Domanda della settimana"
+    bv_k_annee: "Bilancio 2026"
+    bv_commu: "%n studenti hanno già un account Impact, %s questa settimana."
+    bv_forum: "%n nuove discussioni sul forum questa settimana."
+    bv_jeu: "Il mestiere misterioso di oggi ti aspetta: 2 minuti, 5 indizi."
+    bv_vote: "Il tuo voto alla domanda della settimana è stato contato. Grazie!"
+    bv_annee: "Il tuo anno Impact è pronto: condividilo in una storia."
+    bv_avec: "con"
     lien_expire: Questo link di accesso è scaduto. Richiedine uno nuovo qui sotto.
     lien_invalide: Questo link di accesso non funziona più. Richiedine uno nuovo qui sotto.
     mail_invalide: Inserisci un indirizzo e-mail valido.
@@ -1260,6 +1296,16 @@ forum:
     maintenant: adesso
     avec_entreprise: Su
 jeu:
+  pitch: "Un mestiere dell'edilizia o dell'energia si nasconde dietro 5 indizi. Trovalo il più in fretta possibile."
+  regle_indices: "indizi max"
+  regle_choix: "risposte"
+  regle_minutes: "minuti"
+  commencer: "Gioca"
+  chrono: "Cronometro"
+  c_etait: "Il mestiere di oggi"
+  temps: "Tempo: {t}"
+  serie: "Serie: {n} giorno/i 🔥"
+  cote_texte: "Un mestiere da indovinare in 5 indizi. 2 minuti, ogni giorno."
   label: Gioco del giorno
   titre: Il mestiere misterioso
   intro: "Un mestiere dell'edilizia o dell'energia ogni giorno. Un indizio alla volta: trovalo con meno indizi possibile."
@@ -1274,7 +1320,6 @@ jeu:
   copie: "Risultato copiato: incollalo in una storia, su LinkedIn o agli amici."
   partage_gagne: "trovato in {k}/5"
   partage_perdu: "non trovato"
-  serie: "Serie: {n} 🔥"
   demain: "Prossimo mestiere tra"
   stats_titre: Le tue statistiche
   st_joues: Partite
@@ -1284,7 +1329,6 @@ jeu:
   stats_note: "I risultati restano su questo dispositivo. Torna ogni giorno per allungare la serie."
   sans_js: "Il gioco ha bisogno di JavaScript."
   cote_titre: Il mestiere misterioso di oggi
-  cote_texte: "Indovina il mestiere in al massimo 5 indizi. Uno nuovo ogni giorno."
   cote_btn: Gioca
 annee:
   cote_texte: "Il tuo 2026 in un'immagine da condividere, e la sfida #IlMioAnnoImpact."

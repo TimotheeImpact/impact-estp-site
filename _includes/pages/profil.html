@@ -108,6 +108,33 @@
     <div class="compte-grille">
     <div class="compte-principal">
 
+    {%- comment -%} Message de bienvenue au retour : nouveautés depuis la dernière visite (rempli par compte.js) {%- endcomment %}
+    {%- assign _bv_itws = site.interviews | where_exp: "i", "i.youtube != ''" | sort: "numero" | reverse %}
+    {%- assign _bv_auj = site.time | date: "%Y-%m-%d" %}
+    {%- assign _bv_evts = site.data.evenements | where_exp: "e", "e.fin >= _bv_auj" | sort: "debut" %}
+    <script type="application/json" id="c-nouveautes">{"interviews": [
+      {%- for i in _bv_itws limit: 3 -%}
+        {%- include trad.html doc=i -%}
+        {%- capture _yt -%}{%- include youtube-id.html lien=i.youtube -%}{%- endcapture -%}
+        {"invite": {{ i.invite | jsonify }}, "titre": {{ tr.title | jsonify }}, "entreprise": {{ i.entreprise | jsonify }}, "url": {{ tr.url | relative_url | jsonify }}, "yt": {{ _yt | strip | jsonify }}, "date": {{ i.date_publication | date: "%Y-%m-%d" | jsonify }}, "article": {{ i.article | default: false | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ], "evenements": [
+      {%- for e in _bv_evts limit: 2 -%}
+        {%- capture _et %}{% include tr.html o=e k="titre" %}{% endcapture -%}
+        {"titre": {{ _et | strip | jsonify }}, "ville": {{ e.ville | jsonify }}, "debut": {{ e.debut | date: "%Y-%m-%d" | jsonify }}, "fin": {{ e.fin | date: "%Y-%m-%d" | jsonify }}, "url": {{ p | append: '/evenements/' | relative_url | append: '#evt-' | append: e.id | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ], "jeu": {{ p | append: '/jeu/' | relative_url | jsonify }}, "forum": {{ p | append: '/forum/' | relative_url | jsonify }}, "annee": {{ p | append: '/mon-annee/' | relative_url | jsonify }}}</script>
+    <section class="bienvenue" id="c-bienvenue" aria-labelledby="t-bienvenue" hidden>
+      <div class="bienvenue-tete">
+        <div>
+          <p class="label" id="c-bv-depuis"></p>
+          <h2 class="bienvenue-t" id="t-bienvenue"></h2>
+        </div>
+        <button type="button" class="bienvenue-x" id="c-bv-fermer" aria-label="{{ c.bv_fermer }}">×</button>
+      </div>
+      <ul class="bienvenue-liste" id="c-bv-liste"></ul>
+    </section>
+
     {%- comment -%} Tableau de bord : jauge du profil, ce qui manque, trois tuiles, raccourcis (rempli par compte.js) {%- endcomment %}
     <section class="sheet compte-bord" aria-labelledby="t-bord">
       <h2 class="visually-hidden" id="t-bord">{{ c.bord_titre }}</h2>

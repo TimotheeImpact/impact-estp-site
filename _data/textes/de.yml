@@ -65,6 +65,21 @@ carte:
   italien: "Italienisch"
 
 accueil:
+  reels:
+    label: "Im Video"
+    titre: "Impact in wenigen Sekunden"
+    son_on: "Ton an"
+    son_off: "Ton aus"
+    liste:
+      - fichier: reel-pascale-commun
+        lien: /interviews/pascale-commun-aecon/
+        titre: "Pascale Commun, 35 Jahre Großprojekte"
+      - fichier: reel-dunkerque
+        lien: /interviews/s3d-spad-directeur-general/
+        titre: "Dünkirchens kühne Wette"
+      - fichier: reel-podcast
+        lien: /podcast/
+        titre: "Der Podcast ist online"
   sondage:
     label: "Die Frage der Woche"
     connexion: "Mit deinem Studierendenkonto abstimmen →"
@@ -592,6 +607,7 @@ profil:
 
 # Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
 compte:
+  bv_fermer: "Schließen"
   label: Mitgliederbereich
   titre: Dein Impact-Konto
   intro: 'Erstelle dein Konto in zehn Sekunden mit deiner E-Mail: Profil und Lebenslauf an einem Ort, bereit für Praktikums- und Stellenangebote.'
@@ -691,6 +707,26 @@ compte:
   cv_aucun: "Keine Datei ausgewählt"
   modifie: "Änderungen noch nicht gespeichert"
   js:
+    bv_retour: "Schön, dass du wieder da bist, %prenom%"
+    bv_retour_sans: "Schön, dass du wieder da bist"
+    bv_premiere: "Willkommen in deinem Bereich, %prenom%"
+    bv_depuis: "Seit deinem letzten Besuch"
+    bv_nouveautes: "Neu bei Impact"
+    bv_k_interview: "Interview"
+    bv_k_nouveau: "Neu"
+    bv_k_article: "Artikel"
+    bv_k_evt: "Event"
+    bv_k_commu: "Community"
+    bv_k_jeu: "Tagesspiel"
+    bv_k_forum: "Forum"
+    bv_k_vote: "Frage der Woche"
+    bv_k_annee: "Rückblick 2026"
+    bv_commu: "%n Studierende haben schon ein Impact-Konto, davon %s diese Woche."
+    bv_forum: "%n neue Diskussionen im Forum diese Woche."
+    bv_jeu: "Der geheime Beruf des Tages wartet: 2 Minuten, 5 Hinweise."
+    bv_vote: "Deine Stimme zur Frage der Woche wurde gezählt. Danke!"
+    bv_annee: "Dein Impact-Jahr ist fertig: Teile es in deiner Story."
+    bv_avec: "mit"
     lien_expire: Dieser Anmeldelink ist abgelaufen. Fordere unten einen neuen an.
     lien_invalide: Dieser Anmeldelink funktioniert nicht mehr. Fordere unten einen neuen an.
     mail_invalide: Gib eine gültige E-Mail-Adresse ein.
@@ -1261,6 +1297,16 @@ forum:
     maintenant: gerade eben
     avec_entreprise: Zu
 jeu:
+  pitch: "Hinter 5 Hinweisen versteckt sich ein Beruf aus Bau oder Energie. Finde ihn so schnell wie möglich."
+  regle_indices: "Hinweise max."
+  regle_choix: "Antworten"
+  regle_minutes: "Minuten"
+  commencer: "Spielen"
+  chrono: "Zeit"
+  c_etait: "Der Beruf des Tages"
+  temps: "Zeit: {t}"
+  serie: "Serie: {n} Tag(e) 🔥"
+  cote_texte: "Errate den Beruf in 5 Hinweisen. 2 Minuten, jeden Tag."
   label: Tagesspiel
   titre: Der geheime Beruf
   intro: "Jeden Tag ein Beruf aus Bau oder Energie. Ein Hinweis nach dem anderen: Finde ihn mit möglichst wenigen Hinweisen."
@@ -1275,7 +1321,6 @@ jeu:
   copie: "Ergebnis kopiert: Füge es in eine Story, auf LinkedIn oder bei Freunden ein."
   partage_gagne: "gefunden in {k}/5"
   partage_perdu: "nicht gefunden"
-  serie: "Serie: {n} 🔥"
   demain: "Nächster Beruf in"
   stats_titre: Deine Statistik
   st_joues: Gespielt
@@ -1285,7 +1330,6 @@ jeu:
   stats_note: "Deine Ergebnisse bleiben auf diesem Gerät. Komm jeden Tag wieder, um deine Serie zu verlängern."
   sans_js: "Das Spiel benötigt JavaScript."
   cote_titre: Der geheime Beruf des Tages
-  cote_texte: "Errate den Beruf in höchstens 5 Hinweisen. Jeden Tag ein neuer."
   cote_btn: Spielen
 annee:
   cote_texte: "Dein Jahr 2026 in einem Bild zum Teilen, dazu die Challenge #MeinImpactJahr."

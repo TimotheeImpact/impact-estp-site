@@ -64,6 +64,21 @@ carte:
   italien: "Italien"
 
 accueil:
+  reels:
+    label: "En vidéo"
+    titre: "Impact en quelques secondes"
+    son_on: "Activer le son"
+    son_off: "Couper le son"
+    liste:
+      - fichier: reel-pascale-commun
+        lien: /interviews/pascale-commun-aecon/
+        titre: "Pascale Commun, 35 ans de grands projets"
+      - fichier: reel-dunkerque
+        lien: /interviews/s3d-spad-directeur-general/
+        titre: "Le pari fou de Dunkerque"
+      - fichier: reel-podcast
+        lien: /podcast/
+        titre: "Le podcast est lancé"
   sondage:
     label: "La question de la semaine"
     connexion: "Vote avec ton compte élève →"
@@ -581,6 +596,7 @@ profil:
 
 # Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
 compte:
+  bv_fermer: "Fermer"
   label: Espace membre
   titre: Ton compte Impact
   intro: 'Crée ton compte en dix secondes avec ton e-mail : ton profil et ton CV restent au même endroit, prêts pour les offres de stage et d''emploi.'
@@ -680,6 +696,26 @@ compte:
   cv_aucun: "Aucun fichier choisi"
   modifie: "Modifications pas encore enregistrées"
   js:
+    bv_retour: "Content de te revoir, %prenom%"
+    bv_retour_sans: "Content de te revoir"
+    bv_premiere: "Bienvenue sur ton espace, %prenom%"
+    bv_depuis: "Depuis ta dernière visite"
+    bv_nouveautes: "Les nouveautés d'Impact"
+    bv_k_interview: "Interview"
+    bv_k_nouveau: "Nouveau"
+    bv_k_article: "Article"
+    bv_k_evt: "Évènement"
+    bv_k_commu: "Communauté"
+    bv_k_jeu: "Jeu du jour"
+    bv_k_forum: "Forum"
+    bv_k_vote: "Question de la semaine"
+    bv_k_annee: "Bilan 2026"
+    bv_commu: "%n élèves ont déjà un compte Impact, dont %s cette semaine."
+    bv_forum: "%n nouvelles discussions cette semaine sur le forum."
+    bv_jeu: "Le métier mystère du jour t'attend : 2 minutes, 5 indices."
+    bv_vote: "Ton vote à la question de la semaine est compté. Merci !"
+    bv_annee: "Ton année Impact est prête : partage-la en story."
+    bv_avec: "avec"
     lien_expire: Ce lien de connexion a expiré. Demande-en un nouveau ci-dessous.
     lien_invalide: Ce lien de connexion ne fonctionne plus. Demande-en un nouveau ci-dessous.
     mail_invalide: Indique une adresse e-mail valide.
@@ -1250,6 +1286,16 @@ forum:
     maintenant: à l'instant
     avec_entreprise: Sur
 jeu:
+  pitch: "Un métier du BTP ou de l'énergie se cache derrière 5 indices. Trouve-le le plus vite possible."
+  regle_indices: "indices max"
+  regle_choix: "réponses"
+  regle_minutes: "minutes"
+  commencer: "Jouer"
+  chrono: "Chrono"
+  c_etait: "Le métier du jour"
+  temps: "Temps : {t}"
+  serie: "Série : {n} jour(s) 🔥"
+  cote_texte: "Un métier à deviner en 5 indices. 2 minutes, chaque jour."
   label: Jeu du jour
   titre: Le métier mystère
   intro: "Un métier du BTP ou de l'énergie chaque jour. Un indice à la fois : trouve-le avec le moins d'indices possible."
@@ -1264,7 +1310,6 @@ jeu:
   copie: "Résultat copié : colle-le dans une story, sur LinkedIn ou à tes amis."
   partage_gagne: "trouvé en {k}/5"
   partage_perdu: "pas trouvé"
-  serie: "Série : {n} 🔥"
   demain: "Prochain métier dans"
   stats_titre: Tes statistiques
   st_joues: Parties
@@ -1274,7 +1319,6 @@ jeu:
   stats_note: "Tes résultats restent sur cet appareil. Reviens chaque jour pour allonger ta série."
   sans_js: "Le jeu a besoin de JavaScript pour fonctionner."
   cote_titre: Le métier mystère du jour
-  cote_texte: "Devine le métier en 5 indices maximum. Un nouveau chaque jour."
   cote_btn: Jouer
 annee:
   cote_texte: "Ton bilan 2026 en une image à partager, et le challenge #MonAnnéeImpact."

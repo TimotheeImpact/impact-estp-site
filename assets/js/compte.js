@@ -507,12 +507,98 @@
   var auj = new Date().toISOString().slice(0, 10);
   document.querySelectorAll('.cote-evts li[data-fin]').forEach(function (li) { if (li.getAttribute('data-fin') < auj) li.remove(); });
 
+  /* ---------- Bienvenue au retour : les nouveautés depuis la dernière visite ---------- */
+  var voteEnAttente = function () {
+    var v = null;
+    try { v = JSON.parse(window.localStorage.getItem('impact-vote') || 'null'); } catch (e) { v = null; }
+    if (!v || typeof v.choix !== 'number' || Date.now() - (v.t || 0) > 864e5) return Promise.resolve(false);
+    return sb.rpc('sondage_voter', { p_choix: v.choix }).then(function (r) {
+      try { window.localStorage.removeItem('impact-vote'); } catch (e) { /* rien */ }
+      return !r.error;
+    });
+  };
+  var bienvenue = function () {
+    var zone = $('c-bienvenue');
+    var src = $('c-nouveautes');
+    if (!zone || !src) return;
+    var N = {};
+    try { N = JSON.parse(src.textContent) || {}; } catch (e) { return; }
+    var derniere = 0;
+    try { derniere = Number(window.localStorage.getItem('impact-visite')) || 0; } catch (e) { /* rien */ }
+    var maintenant = Date.now();
+    try { window.localStorage.setItem('impact-visite', String(maintenant)); } catch (e) { /* rien */ }
+    var depuis = derniere ? new Date(derniere).toISOString().slice(0, 10) : '';
+    Promise.all([
+      voteEnAttente(),
+      sb.rpc('communaute_chiffres').then(function (r) { return r.error ? {} : (r.data || {}); }, function () { return {}; })
+    ]).then(function (res) {
+      var vote = res[0], C = res[1];
+      if (derniere && maintenant - derniere < 6 * 3600e3 && !vote) return;
+      var items = [];
+      var ajout = function (o) { items.push(o); };
+      var itws = (N.interviews || []);
+      var neuves = itws.filter(function (i) { return depuis && i.date && i.date > depuis; });
+      (neuves.length ? neuves : itws.slice(0, 1)).slice(0, 2).forEach(function (i) {
+        ajout({ k: neuves.length ? txt('bv_k_nouveau') + ' · ' + txt(i.article ? 'bv_k_article' : 'bv_k_interview') : txt('bv_k_interview'), t: i.titre, s: i.invite + (i.entreprise ? ' · ' + i.entreprise : ''), url: i.url, yt: i.yt });
+      });
+      if (vote) ajout({ k: txt('bv_k_vote'), t: txt('bv_vote'), url: '' });
+      var auj = new Date().toISOString().slice(0, 10);
+      var evt = (N.evenements || []).filter(function (e) { return e.fin >= auj; })[0];
+      if (evt) {
+        var d = new Date(evt.debut + 'T12:00:00');
+        ajout({ k: txt('bv_k_evt'), t: evt.titre, s: d.toLocaleDateString(document.documentElement.lang || 'fr', { day: 'numeric', month: 'long' }) + (evt.ville ? ' · ' + evt.ville : ''), url: evt.url });
+      }
+      var n = function (x) { return Number(x) || 0; };
+      if (n(C.eleves) >= 20) ajout({ k: txt('bv_k_commu'), t: txt('bv_commu').replace('%n', n(C.eleves)).replace('%s', n(C.semaine)), url: '' });
+      if (n(C.sujets_semaine) > 0) ajout({ k: txt('bv_k_forum'), t: txt('bv_forum').replace('%n', n(C.sujets_semaine)), url: N.forum });
+      var jeu = {};
+      try { jeu = JSON.parse(window.localStorage.getItem('impact-jeu') || '{}') || {}; } catch (e) { jeu = {}; }
+      var a = new Date();
+      var num = Math.floor((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(2026, 11, 4)) / 864e5) + 1;
+      if (!(jeu.jours && jeu.jours[num] && jeu.jours[num].fini)) ajout({ k: txt('bv_k_jeu'), t: txt('bv_jeu'), url: N.jeu });
+      if (a.getMonth() === 11) ajout({ k: txt('bv_k_annee'), t: txt('bv_annee'), url: N.annee });
+      if (!items.length) return;
+      var prenom = profil && profil.prenom;
+      $('t-bienvenue').textContent = derniere ? (prenom ? txt('bv_retour').replace('%prenom%', prenom) : txt('bv_retour_sans')) : txt('bv_premiere').replace('%prenom%', prenom || '').replace(/,\s*$/, '');
+      $('c-bv-depuis').textContent = derniere ? txt('bv_depuis') : txt('bv_nouveautes');
+      var ul = $('c-bv-liste');
+      while (ul.firstChild) ul.removeChild(ul.firstChild);
+      items.slice(0, 5).forEach(function (it) {
+        var li = document.createElement('li');
+        var box = document.createElement(it.url ? 'a' : 'div');
+        box.className = 'bienvenue-item';
+        if (it.url) box.href = it.url;
+        if (it.yt) {
+          var im = document.createElement('img');
+          im.src = 'https://i.ytimg.com/vi/' + it.yt + '/mqdefault.jpg';
+          im.alt = '';
+          im.width = 320; im.height = 180;
+          im.loading = 'lazy';
+          im.className = 'bienvenue-vignette';
+          im.addEventListener('error', function () { im.remove(); });
+          box.appendChild(im);
+        }
+        var c = document.createElement('span');
+        c.className = 'bienvenue-txt';
+        var k = document.createElement('span'); k.className = 'bienvenue-k'; k.textContent = it.k;
+        var t = document.createElement('b'); t.textContent = it.t;
+        c.appendChild(k); c.appendChild(t);
+        if (it.s) { var sm = document.createElement('span'); sm.className = 'cote-petit'; sm.textContent = it.s; c.appendChild(sm); }
+        box.appendChild(c);
+        li.appendChild(box);
+        ul.appendChild(li);
+      });
+      zone.hidden = false;
+    });
+  };
+  if ($('c-bv-fermer')) $('c-bv-fermer').addEventListener('click', function () { $('c-bienvenue').hidden = true; });
+
   var entrer = function (session) {
     if (utilisateur && utilisateur.id === session.user.id && !blocs.espace.hidden) return;
     utilisateur = session.user;
     $('c-qui').textContent = utilisateur.email || '';
     montrer('espace');
-    chargerProfil().then(parrainage);
+    chargerProfil().then(function () { parrainage(); bienvenue(); });
     chargerCandidatures();
     chargerFavoris();
     chargerQuestions();
