@@ -133,7 +133,9 @@
 
     <nav class="compte-nav" aria-label="{{ c.nav_aria }}">
       <a href="#c-candidatures">{{ c.cand_titre }} <span class="compte-nav-n" id="c-nav-n">0</span></a>
+      <a href="#c-favoris">{{ c.fav_titre }}</a>
       <a href="#c-form-profil">{{ c.nav_profil }}</a>
+      <a href="{{ p | append: '/forum/' | relative_url }}">{{ c.cote_forum }}</a>
       <a href="#c-compte">{{ c.nav_compte }}</a>
     </nav>
 
@@ -320,6 +322,16 @@
         <a class="cote-itw" href="{{ tr.url | relative_url }}"><b>{{ _itw.invite }}</b><span>{{ tr.title }}</span><span class="cote-petit">{{ _itw.entreprise }}</span></a>
       </section>
       {%- endif %}
+      <section class="cote-carte cote-forum" id="c-forum">
+        <h2 class="cote-t">{{ c.cote_forum }}</h2>
+        <ul class="cote-forum-liste" id="c-forum-liste"></ul>
+        <p class="cote-petit" id="c-forum-vide">{{ c.cote_forum_vide }}</p>
+        <a class="cote-lien" href="{{ p | append: '/forum/' | relative_url }}">{{ c.cote_forum_lien }} →</a>
+      </section>
+      <section class="cote-carte cote-badges" id="c-badges" hidden>
+        <h2 class="cote-t">{{ c.badges_titre }}</h2>
+        <ul class="cote-badges-liste" id="c-badges-liste"></ul>
+      </section>
       <section class="cote-carte cote-question" id="c-questions" aria-labelledby="t-q">
         <h2 class="cote-t" id="t-q">{{ c.q_titre }}</h2>
         <p class="cote-petit">{{ c.q_texte }}</p>

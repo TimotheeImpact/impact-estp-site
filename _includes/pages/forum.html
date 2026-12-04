@@ -1,0 +1,97 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign fo = t.forum -%}
+{%- comment -%}
+  Forum des élèves (lot 5, supabase/06-forum-sondage.sql). Réservé aux élèves connectés : la base refuse tout le reste.
+  Tout l'affichage est fait par assets/js/forum.js (sans HTML écrit en JavaScript).
+{%- endcomment %}
+<div class="page-head">
+  <p class="label">{{ fo.label }}</p>
+  <h1>{{ fo.titre }}</h1>
+  <p class="intro">{{ fo.intro }}</p>
+</div>
+
+<div id="forum" class="forum" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-profil="{{ p | append: '/mon-profil/' | relative_url }}" data-langue="{{ page.lang | default: 'fr' }}">
+  <script type="application/json" id="forum-textes">{{ fo | jsonify }}</script>
+
+  <section class="sheet forum-ferme" id="f-ferme">
+    <h2 class="sheet-title">{{ fo.ferme_titre }}</h2>
+    <p>{{ fo.ferme_texte }}</p>
+    <a class="btn primary" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ fo.ferme_btn }}</a>
+  </section>
+
+  <div class="forum-app" id="f-app" hidden>
+    <div class="forum-principal">
+    <div class="forum-barre">
+      <nav class="filters forum-rubriques" aria-label="{{ fo.f_rubrique }}">
+        <button type="button" class="chip-filtre" data-rubrique="" aria-pressed="true">{{ fo.tout }}</button>
+        {%- for r in fo.rubriques %}
+        <button type="button" class="chip-filtre" data-rubrique="{{ r[0] }}" aria-pressed="false">{{ r[1] }}</button>
+        {%- endfor %}
+      </nav>
+      <button type="button" class="btn primary" id="f-nouveau-btn">{{ fo.nouveau }}</button>
+    </div>
+
+    <form class="sheet forum-form" id="f-nouveau" hidden novalidate>
+      <div class="forum-form-l">
+        <div class="field">
+          <label for="f-rubrique">{{ fo.f_rubrique }}</label>
+          <select id="f-rubrique" required>
+            {%- for r in fo.rubriques %}
+            <option value="{{ r[0] }}">{{ r[1] }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-entreprise">{{ fo.f_entreprise }}</label>
+          <select id="f-entreprise">
+            <option value="">{{ fo.f_entreprise_aucune }}</option>
+            {%- assign _ents = site.entreprises | sort: "nom" %}
+            {%- for e in _ents %}
+            <option value="{{ e.slug }}">{{ e.nom }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-titre">{{ fo.f_titre }}</label>
+        <input type="text" id="f-titre" maxlength="140" placeholder="{{ fo.f_titre_ex }}" required>
+      </div>
+      <div class="field">
+        <label for="f-texte">{{ fo.f_texte }}</label>
+        <textarea id="f-texte" maxlength="4000" rows="6" placeholder="{{ fo.f_texte_ex }}" required></textarea>
+      </div>
+      <p class="compte-petit" id="f-attente-note" hidden>{{ fo.f_attente_note }}</p>
+      <div class="actions">
+        <button type="submit" class="btn primary">{{ fo.f_publier }}</button>
+        <button type="button" class="btn ghost" id="f-annuler">{{ fo.f_annuler }}</button>
+      </div>
+      <p class="compte-msg" id="f-msg-nouveau" role="status" aria-live="polite" hidden></p>
+    </form>
+
+    <p class="compte-msg" id="f-msg" role="status" aria-live="polite" hidden></p>
+    <ol class="forum-liste" id="f-liste" aria-live="polite"></ol>
+    <p class="forum-vide" id="f-vide" hidden>{{ fo.js.vide }}</p>
+    <p class="forum-plus"><button type="button" class="btn ghost" id="f-plus" hidden>{{ fo.js.plus }}</button></p>
+
+    <article class="forum-sujet" id="f-sujet" hidden></article>
+    </div>
+
+    <aside class="forum-cote">
+      <section class="cote-carte forum-charte">
+        <h2 class="cote-t">{{ fo.charte_titre }}</h2>
+        <ul>
+          {%- for c in fo.charte %}
+          <li>{{ c }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      <section class="cote-carte">
+        <h2 class="cote-t">{{ t.compte.q_titre }}</h2>
+        <p class="cote-petit">{{ t.compte.q_texte }}</p>
+        <a class="cote-lien" href="{{ p | append: '/mon-profil/' | relative_url }}#c-questions">{{ t.compte.q_envoyer }} →</a>
+      </section>
+    </aside>
+  </div>
+  <noscript><p class="form-closed">{{ t.compte.sans_js }}</p></noscript>
+</div>

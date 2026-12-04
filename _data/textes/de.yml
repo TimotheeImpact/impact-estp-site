@@ -674,6 +674,10 @@ compte:
   parrain_texte: "Teile deinen Link: Jede Person, die sich dank dir anmeldet, wird hier gezählt."
   parrain_compteur: "Anmeldung(en) dank dir"
   parrain_copier: "Link kopieren"
+  cote_forum: "Das Studierendenforum"
+  cote_forum_vide: "Noch keine Diskussion: Starte die erste!"
+  cote_forum_lien: "Zum Forum"
+  badges_titre: "Meine Abzeichen"
   cv_choisir: "PDF auswählen"
   cv_aucun: "Keine Datei ausgewählt"
   modifie: "Änderungen noch nicht gespeichert"
@@ -737,6 +741,13 @@ compte:
     q_posee: "Im Interview gestellt"
     q_retirer: "Entfernen"
     parrain_copie: "Link kopiert!"
+    b_premier: "Erste Nachricht"
+    b_parrain: "Werber:in"
+    b_utile: "10 hilfreiche Antworten"
+    b_ambassadeur: "Botschafter:in"
+    b_equipe: "Impact-Team"
+    b_a_gagner: "Abzeichen zu gewinnen"
+    reponses_forum: "Antwort(en)"
     oui: "Ja"
     non: "Nein"
     cand_suivi: "Stand"
@@ -1040,6 +1051,11 @@ partenaires:
 
 postuler:
   un_clic: "Mit einem Klick bewerben"
+  forum_titre: "Was Studierende sagen"
+  forum_texte: "Nur für angemeldete Studierende sichtbar, nie für das Unternehmen. Anonyme Nachrichten, von Impact geprüft."
+  forum_vide: "Noch niemand hat über %nom% geschrieben. Hattest du dort ein Praktikum? Teile deine Erfahrung."
+  forum_partager: "Meine Erfahrung teilen"
+  forum_reponses: "Antwort(en)"
   fav_ajouter: "Zu Favoriten hinzufügen"
   fav_enleve: "Aus Favoriten entfernen"
   panneau_titre: "Deine Bewerbung bei %cible%"
@@ -1162,3 +1178,71 @@ espace_entreprise:
     statut_ok: "Status aktualisiert: %prenom% sieht ihn im eigenen Bereich."
     ecrire: "Schreiben"
     statuts: { transmise: "Erhalten", entretien: "Gespräch geplant", retenue: "Angenommen", non_retenue: "Nicht ausgewählt" }
+
+# Forum des élèves (/forum/, assets/js/forum.js)
+forum:
+  label: Studierendenforum
+  titre: Das Forum der Studierenden
+  intro: 'Praktikumstipps, Ratschläge fürs Vorstellungsgespräch, Hochschulleben: Studierende helfen sich gegenseitig. Anonym und für Unternehmen unsichtbar.'
+  ferme_titre: Nur für Studierende
+  ferme_texte: 'Das Forum steht Studierenden mit einem Impact-Konto offen. Dein Name erscheint nie: Andere sehen nur dein Studienjahr und deine Fachrichtung. Unternehmen haben keinen Zugang.'
+  ferme_btn: Konto erstellen oder anmelden
+  nouveau: Neues Thema
+  tout: Alle
+  rubriques:
+    bons-plans: Praktikumstipps
+    entretiens: Gespräche und Ratschläge
+    vie-ecole: Hochschulleben
+    questions-pros: Fragen an Profis
+    entreprises: Unternehmen
+  f_rubrique: Rubrik
+  f_entreprise: Betroffenes Unternehmen
+  f_entreprise_aucune: Keines im Besonderen
+  f_titre: Titel
+  f_titre_ex: 'Z. B.: Praktikum im 2. Jahr bei einem Bauunternehmen, Tipps?'
+  f_texte: Deine Nachricht
+  f_texte_ex: Erzähl, stell deine Frage, teile deinen Tipp…
+  f_publier: Veröffentlichen
+  f_annuler: Abbrechen
+  f_attente_note: Nachrichten über ein Unternehmen werden vor der Veröffentlichung von Impact geprüft (meist innerhalb von 48 Std.).
+  charte_titre: Die Forumsregeln
+  charte:
+  - 'Bleib freundlich: Kritisiert werden Situationen, nie Personen.'
+  - Keine Namen von Kolleg:innen, Betreuer:innen oder Studierenden und keine vertraulichen Unternehmensinformationen.
+  - Keine Werbung, kein Spam, keine illegalen Inhalte.
+  - Eine Nachricht, die 3 Studierende melden, wird ausgeblendet und dann von Impact geprüft.
+  - 'Deine Anonymität ist geschützt: Nur Studienjahr und Fachrichtung aus deinem Profil werden angezeigt.'
+  js:
+    eleve: Student:in
+    toi: Du
+    auteur_sujet: Themenersteller:in
+    badge_equipe: Impact-Team
+    badge_ambassadeur: Botschafter:in
+    badge_parrain: Werber:in
+    badge_utile: 10 hilfreiche Antworten
+    reponses: Antwort(en)
+    repondre: Antworten
+    reponse_ex: Deine Antwort…
+    envoyer: Senden
+    signaler: Melden
+    signale: Gemeldet, danke
+    utile: Hilfreich
+    retour: ← Alle Themen
+    en_attente: Wartet auf Prüfung durch Impact
+    masque: Nach Meldungen ausgeblendet
+    vide: Hier gibt es noch keine Themen. Starte die Diskussion!
+    plus: Weitere Themen
+    erreur: Etwas ist schiefgelaufen. Versuch es gleich noch einmal.
+    trop: 'Du hast in letzter Zeit viel geschrieben: Versuch es in einer Stunde wieder.'
+    titre_court: Dein Titel ist zu kurz (mindestens 5 Zeichen).
+    texte_court: Deine Nachricht ist zu kurz (mindestens 10 Zeichen).
+    publie: Veröffentlicht!
+    publie_attente: Danke! Deine Nachricht erscheint, sobald Impact sie geprüft hat.
+    reponse_pro: Die Antwort eines Profis
+    introuvable: Dieses Thema gibt es nicht oder es ist nicht mehr sichtbar.
+    il_y_a: vor
+    min: Min.
+    h: Std.
+    j: Tg.
+    maintenant: gerade eben
+    avec_entreprise: Zu

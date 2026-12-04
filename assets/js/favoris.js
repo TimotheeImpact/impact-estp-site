@@ -4,8 +4,9 @@
 (function () {
   'use strict';
   var marques = document.querySelectorAll('[data-favori]');
+  var encart = document.querySelector('[data-forum-entreprise]');
   var cfgEl = document.getElementById('postuler-config');
-  if (!marques.length || !cfgEl) return;
+  if ((!marques.length && !encart) || !cfgEl) return;
   var cfg = {};
   try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
   if (!cfg.url || !cfg.cle) return;
@@ -94,7 +95,45 @@
     boutons.push({ b: b, cle: type + ':' + id });
   });
 
-  api('favoris?select=cible_type,cible_id').then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+  // Fiche entreprise : ce que les élèves en disent (forum), pour un élève connecté seulement.
+  if (encart) {
+    var rpc = function (nom, corps) {
+      return api('rpc/' + nom, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps || {}) })
+        .then(function (r) { return r.ok ? r.json() : null; });
+    };
+    rpc('est_eleve').then(function (oui) {
+      if (!oui) return null;
+      return rpc('forum_liste', { p_entreprise: encart.getAttribute('data-forum-entreprise'), p_limite: 5 });
+    }).then(function (rows) {
+      if (!rows) return;
+      var ol = encart.querySelector('ol');
+      rows.filter(function (x) { return x.statut === 'publie'; }).forEach(function (x) {
+        var li = document.createElement('li');
+        li.className = 'forum-carte';
+        var a = document.createElement('a');
+        a.className = 'forum-carte-lien';
+        a.href = encart.getAttribute('data-forum-lien') + '?s=' + x.id;
+        var h = document.createElement('h3');
+        h.className = 'forum-carte-t';
+        h.textContent = x.titre;
+        var ex = document.createElement('p');
+        ex.className = 'forum-extrait';
+        ex.textContent = x.extrait;
+        var meta = document.createElement('p');
+        meta.className = 'forum-meta';
+        meta.textContent = [x.auteur && x.auteur.annee, x.auteur && x.auteur.specialite, x.nb_reponses + ' ' + txt('forum_reponses')].filter(Boolean).join(' · ');
+        a.appendChild(h);
+        a.appendChild(ex);
+        a.appendChild(meta);
+        li.appendChild(a);
+        ol.appendChild(li);
+      });
+      encart.querySelector('.forum-encart-vide').hidden = ol.children.length > 0;
+      encart.hidden = false;
+    }).catch(function () { /* rien */ });
+  }
+
+  if (marques.length) api('favoris?select=cible_type,cible_id').then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
     var faits = {};
     (rows || []).forEach(function (f) { faits[f.cible_type + ':' + f.cible_id] = true; });
     boutons.forEach(function (x) { if (faits[x.cle]) etat(x.b, true); });

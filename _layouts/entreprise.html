@@ -112,6 +112,17 @@ layout: default
       </div>
       {%- endif %}
     </section>
+
+    {%- if site.comptes_ouverts %}
+    {%- comment -%} Forum : ce que les élèves disent de l'entreprise. Rempli par favoris.js, seulement pour un élève connecté (la base refuse tout le reste). {%- endcomment %}
+    <section class="co-section forum-encart" data-forum-entreprise="{{ src.slug }}" data-forum-lien="{{ p | append: '/forum/' | relative_url }}" aria-labelledby="t-co-forum" hidden>
+      <h2 id="t-co-forum">{{ t.postuler.forum_titre }}</h2>
+      <p class="forum-encart-note">{{ t.postuler.forum_texte }}</p>
+      <ol class="forum-liste forum-encart-liste"></ol>
+      <p class="forum-encart-vide" hidden>{{ t.postuler.forum_vide | replace: "%nom%", src.nom }}</p>
+      <p class="forum-encart-actions"><a class="btn" href="{{ p | append: '/forum/' | relative_url }}?nouveau&amp;entreprise={{ src.slug }}">{{ t.postuler.forum_partager }}</a></p>
+    </section>
+    {%- endif %}
   </div>
 
   <aside class="facts" aria-label="{{ t.entreprise.fiche_aria }}">

@@ -24,6 +24,8 @@ const echap = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': 
 
 const T: Record<Langue, Record<string, string>> = {
   fr: {
+    s_reponse: 'Nouvelle réponse à ton sujet « %t »', c_reponse: 'Un élève a répondu à ton sujet <b>« %t »</b> sur le forum Impact :', voir_sujet: 'Lire la réponse',
+    forum_titre: 'Ça discute sur le forum', voir_forum: 'Aller sur le forum',
     bonjour: 'Bonjour %p,', bonjour_seul: 'Bonjour,',
     pied: 'Tu reçois ce mail parce que tu as un compte élève sur impactestp.fr.', gerer: 'Gérer mes mails',
     voir_cand: 'Voir mes candidatures', voir_offres: 'Voir les offres', completer: 'Compléter mon profil',
@@ -35,6 +37,8 @@ const T: Record<Langue, Record<string, string>> = {
     s_relance: 'Ton profil Impact est presque prêt', c_relance: "Tu as créé ton compte Impact il y a quelques jours, mais ton profil n'est pas encore complet. Il ne manque que quelques minutes : un profil complet te permet de postuler en un clic aux offres et aux entreprises des interviews.",
   },
   en: {
+    s_reponse: 'New reply to your topic "%t"', c_reponse: 'A student replied to your topic <b>"%t"</b> on the Impact forum:', voir_sujet: 'Read the reply',
+    forum_titre: 'Hot on the forum', voir_forum: 'Go to the forum',
     bonjour: 'Hi %p,', bonjour_seul: 'Hi,',
     pied: 'You are receiving this email because you have a student account on impactestp.fr.', gerer: 'Manage my emails',
     voir_cand: 'See my applications', voir_offres: 'See the offers', completer: 'Complete my profile',
@@ -46,6 +50,8 @@ const T: Record<Langue, Record<string, string>> = {
     s_relance: 'Your Impact profile is almost ready', c_relance: 'You created your Impact account a few days ago, but your profile is not complete yet. It only takes a few minutes: a complete profile lets you apply in one click to offers and to the companies in our interviews.',
   },
   it: {
+    s_reponse: 'Nuova risposta al tuo argomento « %t »', c_reponse: 'Uno studente ha risposto al tuo argomento <b>« %t »</b> sul forum Impact:', voir_sujet: 'Leggi la risposta',
+    forum_titre: 'Se ne parla sul forum', voir_forum: 'Vai al forum',
     bonjour: 'Ciao %p,', bonjour_seul: 'Ciao,',
     pied: 'Ricevi questa e-mail perché hai un account studente su impactestp.fr.', gerer: 'Gestisci le mie e-mail',
     voir_cand: 'Vedi le mie candidature', voir_offres: 'Vedi le offerte', completer: 'Completa il mio profilo',
@@ -57,6 +63,8 @@ const T: Record<Langue, Record<string, string>> = {
     s_relance: 'Il tuo profilo Impact è quasi pronto', c_relance: 'Hai creato il tuo account Impact qualche giorno fa, ma il tuo profilo non è ancora completo. Bastano pochi minuti: con un profilo completo puoi candidarti in un clic alle offerte e alle aziende delle interviste.',
   },
   de: {
+    s_reponse: 'Neue Antwort auf dein Thema „%t“', c_reponse: 'Jemand hat auf dein Thema <b>„%t“</b> im Impact-Forum geantwortet:', voir_sujet: 'Antwort lesen',
+    forum_titre: 'Gerade im Forum', voir_forum: 'Zum Forum',
     bonjour: 'Hallo %p,', bonjour_seul: 'Hallo,',
     pied: 'Du erhältst diese E-Mail, weil du ein Studierendenkonto auf impactestp.fr hast.', gerer: 'Meine E-Mails verwalten',
     voir_cand: 'Meine Bewerbungen ansehen', voir_offres: 'Angebote ansehen', completer: 'Profil vervollständigen',
@@ -130,23 +138,32 @@ async function hebdo() {
   const nouvelles = offres.filter((o) => !deja.has(o.id));
   if (nouvelles.length) await sb.from('offres_connues').upsert(nouvelles.map((o) => ({ id: o.id })));
   // Premier passage : on enregistre les offres existantes sans rien envoyer.
-  if (deja.size === 0 || nouvelles.length === 0) return `rien (${nouvelles.length} enregistrées)`;
+  const premier = deja.size === 0;
+  // Les fils du forum les plus actifs de la semaine.
+  const { data: fils } = await sb.from('forum_sujets').select('id, titre, nb_reponses').eq('statut', 'publie')
+    .gte('derniere_activite', new Date(Date.now() - 7 * 86400000).toISOString()).order('nb_reponses', { ascending: false }).limit(3);
+  const top = (fils ?? []).filter((f) => f.nb_reponses > 0);
+  if (premier && !top.length) return `rien (${nouvelles.length} enregistrées)`;
+  const offresDuJour = premier ? [] : nouvelles;
+  if (!offresDuJour.length && !top.length) return 'rien';
   const semaine = new Date().toISOString().slice(0, 10);
   const { data: eleves } = await sb.from('etudiants').select('id, prenom, langue, recherche').eq('alerte_offres', true);
   let n = 0;
   for (const e of eleves ?? []) {
     const veut = (e.recherche ?? []).map((x: string) => CLES[x]).filter(Boolean);
-    const pour = veut.length ? nouvelles.filter((o) => veut.includes(o.cle)) : nouvelles;
-    if (!pour.length) continue;
+    const pour = veut.length ? offresDuJour.filter((o) => veut.includes(o.cle)) : offresDuJour;
+    if (!pour.length && !top.length) continue;
     if (!(await reserver(`hebdo:${semaine}:${e.id}`, e.id))) continue;
     const mail = await mailDe(e.id);
     if (!mail) continue;
     const l = langueDe(e.langue);
     const t = T[l];
     const liste = pour.slice(0, 8).map((o) => `<li style="margin:0 0 10px"><a href="${SITE}${prefixe(l)}/stages/#${encodeURIComponent(o.id)}" style="color:#0e3b4a;font-weight:600">${echap(o.titre[l] || o.titre.fr)}</a><br><span style="color:#5b6b73;font-size:14px">${echap(o.entreprise)}${o.lieu ? ' · ' + echap(o.lieu) : ''}</span></li>`).join('');
-    const corps = `<p style="margin:0 0 12px">${t.c_hebdo}</p><ul style="padding-left:18px;margin:0 0 16px">${liste}</ul>`;
+    const forum = top.length ? `<p style="margin:16px 0 8px;font-weight:600">${t.forum_titre}</p><ul style="padding-left:18px;margin:0 0 16px">${top.map((f) => `<li style="margin:0 0 8px"><a href="${SITE}${prefixe(l)}/forum/?s=${f.id}" style="color:#0e3b4a">${echap(f.titre)}</a> <span style="color:#5b6b73;font-size:14px">(${f.nb_reponses})</span></li>`).join('')}</ul>` : '';
+    const corps = (pour.length ? `<p style="margin:0 0 12px">${t.c_hebdo}</p><ul style="padding-left:18px;margin:0 0 16px">${liste}</ul>` : '') + forum;
     try {
-      await envoyer(mail, t.s_hebdo.replace('%n', String(pour.length)), gabarit(l, e.prenom ?? '', corps, { url: `${SITE}${prefixe(l)}/stages/`, texte: t.voir_offres }));
+      const sujet = pour.length ? t.s_hebdo.replace('%n', String(pour.length)) : t.forum_titre;
+      await envoyer(mail, sujet, gabarit(l, e.prenom ?? '', corps, pour.length ? { url: `${SITE}${prefixe(l)}/stages/`, texte: t.voir_offres } : { url: `${SITE}${prefixe(l)}/forum/`, texte: t.voir_forum }));
       n++;
     } catch (_) { /* on passe au suivant */ }
   }
@@ -183,6 +200,39 @@ async function relance() {
   return `${n} mails`;
 }
 
+async function reponse(id: number) {
+  const { data: r } = await sb.from('forum_reponses').select('id, sujet_id, auteur, texte, statut').eq('id', id).maybeSingle();
+  if (!r || r.statut !== 'publie') return 'rien';
+  const { data: s } = await sb.from('forum_sujets').select('id, auteur, titre').eq('id', r.sujet_id).maybeSingle();
+  if (!s || s.auteur === r.auteur) return 'rien';
+  // Au plus un mail par sujet et par heure, pour ne pas noyer l'auteur.
+  const heure = new Date().toISOString().slice(0, 13);
+  if (!(await reserver(`reponse:${s.id}:${heure}`, s.auteur))) return 'deja';
+  const { data: e } = await sb.from('etudiants').select('prenom, langue').eq('id', s.auteur).maybeSingle();
+  const mail = await mailDe(s.auteur);
+  if (!mail) return 'sans mail';
+  const l = langueDe(e?.langue);
+  const t = T[l];
+  const extrait = echap(r.texte.length > 280 ? r.texte.slice(0, 280) + '…' : r.texte);
+  const corps = `<p style="margin:0 0 12px">${t.c_reponse.replace('%t', echap(s.titre))}</p><blockquote style="margin:0 0 16px;padding:10px 14px;border-left:3px solid #5c9d3d;background:#f3f7f1;color:#14202b">${extrait}</blockquote>`;
+  await envoyer(mail, t.s_reponse.replace('%t', s.titre), gabarit(l, e?.prenom ?? '', corps, { url: `${SITE}${prefixe(l)}/forum/?s=${s.id}`, texte: t.voir_sujet }));
+  return 'envoye';
+}
+
+// Alerte à Impact : un message attend la validation (ou vient d'être masqué). Au plus une alerte par heure.
+async function moderation() {
+  const heure = new Date().toISOString().slice(0, 13);
+  if (!(await reserver(`moderation:${heure}`, null as unknown as string))) return 'deja';
+  const { count: a } = await sb.from('forum_sujets').select('id', { count: 'exact', head: true }).neq('statut', 'publie');
+  const { count: b } = await sb.from('forum_reponses').select('id', { count: 'exact', head: true }).neq('statut', 'publie');
+  const n = (a ?? 0) + (b ?? 0);
+  if (!n) return 'rien';
+  await envoyer('contact@impactestp.fr', `Forum : ${n} message(s) à regarder`,
+    gabarit('fr', '', `<p style="margin:0 0 16px">${n} message(s) du forum attendent ta décision (à valider, ou masqués après 3 signalements).</p><p style="margin:0 0 16px">Dans Supabase : <b>SQL Editor</b> > <code>select * from forum_a_valider;</code>, puis Table Editor > <b>forum_sujets</b> ou <b>forum_reponses</b> : mets <b>statut</b> sur <b>publie</b> pour valider, ou laisse <b>masque</b>.</p>`,
+      { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
+  return 'envoye';
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
   const { data: bon } = await sb.rpc('jeton_mails');
@@ -194,6 +244,8 @@ Deno.serve(async (req) => {
     if (corps.mode === 'statut' && corps.id) r = await statut(Number(corps.id));
     else if (corps.mode === 'hebdo') r = await hebdo();
     else if (corps.mode === 'relance') r = await relance();
+    else if (corps.mode === 'reponse' && corps.id) r = await reponse(Number(corps.id));
+    else if (corps.mode === 'moderation') r = await moderation();
     return new Response(JSON.stringify({ ok: true, r }), { headers: { 'Content-Type': 'application/json' } });
   } catch (err) {
     console.error(err);

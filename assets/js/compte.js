@@ -437,6 +437,48 @@
     });
   }
 
+  /* ---------- Colonne : derniers sujets du forum et badges ---------- */
+  var chargerForum = function () {
+    var ul = $('c-forum-liste');
+    if (!ul) return;
+    var lien = document.querySelector('#c-forum .cote-lien');
+    sb.rpc('forum_liste', { p_limite: 3 }).then(function (r) {
+      var rows = (!r.error && r.data) || [];
+      while (ul.firstChild) ul.removeChild(ul.firstChild);
+      $('c-forum-vide').hidden = rows.length > 0;
+      rows.forEach(function (x) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = lien.getAttribute('href') + '?s=' + x.id;
+        a.textContent = x.titre;
+        var n = document.createElement('span');
+        n.className = 'cote-petit';
+        n.textContent = x.nb_reponses + ' ' + txt('reponses_forum');
+        li.appendChild(a);
+        li.appendChild(n);
+        ul.appendChild(li);
+      });
+    });
+    sb.rpc('mes_badges').then(function (r) {
+      if (r.error || !r.data) return;
+      var d = r.data;
+      var eus = (d.signature && d.signature.badges) || [];
+      var liste = [['premier', d.premier], ['parrain', eus.indexOf('parrain') !== -1], ['utile', eus.indexOf('utile') !== -1]];
+      if (eus.indexOf('ambassadeur') !== -1) liste.push(['ambassadeur', true]);
+      if (eus.indexOf('equipe') !== -1) liste.push(['equipe', true]);
+      var ul2 = $('c-badges-liste');
+      while (ul2.firstChild) ul2.removeChild(ul2.firstChild);
+      liste.forEach(function (b) {
+        var li = document.createElement('li');
+        li.className = 'cote-badge' + (b[1] ? ' eu' : '');
+        li.textContent = txt('b_' + b[0]);
+        if (!b[1]) li.title = txt('b_a_gagner');
+        ul2.appendChild(li);
+      });
+      $('c-badges').hidden = false;
+    });
+  };
+
   /* ---------- Parrainage ---------- */
   var parrainage = function () {
     var bloc = $('c-parrain');
@@ -473,6 +515,7 @@
     chargerCandidatures();
     chargerFavoris();
     chargerQuestions();
+    chargerForum();
   };
 
   var cheminCv = function () { return utilisateur.id + '/cv.pdf'; };

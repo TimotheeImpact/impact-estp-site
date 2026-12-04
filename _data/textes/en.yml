@@ -673,6 +673,10 @@ compte:
   parrain_texte: "Share your link: every classmate who signs up thanks to you is counted here."
   parrain_compteur: "classmate(s) signed up thanks to you"
   parrain_copier: "Copy link"
+  cote_forum: "Student forum"
+  cote_forum_vide: "No discussions yet: start the first one!"
+  cote_forum_lien: "Go to the forum"
+  badges_titre: "My badges"
   cv_choisir: "Choose a PDF"
   cv_aucun: "No file chosen"
   modifie: "Changes not saved yet"
@@ -736,6 +740,13 @@ compte:
     q_posee: "Asked in an interview"
     q_retirer: "Remove"
     parrain_copie: "Link copied!"
+    b_premier: "First message"
+    b_parrain: "Referrer"
+    b_utile: "10 helpful replies"
+    b_ambassadeur: "Ambassador"
+    b_equipe: "Impact team"
+    b_a_gagner: "Badge to earn"
+    reponses_forum: "reply(ies)"
     oui: "Yes"
     non: "No"
     cand_suivi: "Progress"
@@ -1039,6 +1050,11 @@ partenaires:
 
 postuler:
   un_clic: "Apply in one click"
+  forum_titre: "What students say"
+  forum_texte: "Visible only to signed-in students, never to the company. Anonymous messages, reviewed by Impact."
+  forum_vide: "No student has talked about %nom% yet. Did an internship there? Share your experience."
+  forum_partager: "Share my experience"
+  forum_reponses: "reply(ies)"
   fav_ajouter: "Add to favourites"
   fav_enleve: "Remove from favourites"
   panneau_titre: "Your application for %cible%"
@@ -1161,3 +1177,71 @@ espace_entreprise:
     statut_ok: "Status updated: %prenom% sees it in their area."
     ecrire: "Write"
     statuts: { transmise: "Received", entretien: "Interview scheduled", retenue: "Accepted", non_retenue: "Not selected" }
+
+# Forum des élèves (/forum/, assets/js/forum.js)
+forum:
+  label: Student forum
+  titre: The student forum
+  intro: 'Internship tips, interview advice, school life: students helping students. Anonymous, and invisible to companies.'
+  ferme_titre: Students only
+  ferme_texte: 'The forum is open to students with an Impact account. Your name never appears: others only see your year and your field. Companies have no access.'
+  ferme_btn: Create my account or sign in
+  nouveau: New topic
+  tout: All
+  rubriques:
+    bons-plans: Internship tips
+    entretiens: Interviews and advice
+    vie-ecole: School life
+    questions-pros: Questions for pros
+    entreprises: Companies
+  f_rubrique: Category
+  f_entreprise: Company concerned
+  f_entreprise_aucune: None in particular
+  f_titre: Title
+  f_titre_ex: 'E.g.: 2nd-year internship at a contractor, any advice?'
+  f_texte: Your message
+  f_texte_ex: Tell your story, ask your question, share your tip…
+  f_publier: Post
+  f_annuler: Cancel
+  f_attente_note: Messages about a company are reviewed by Impact before they appear (usually within 48 h).
+  charte_titre: Forum rules
+  charte:
+  - 'Be kind: criticise situations, never people.'
+  - No names of colleagues, tutors or students, and no confidential company information.
+  - No ads, no spam, no illegal content.
+  - A message reported by 3 students is hidden, then reviewed by Impact.
+  - 'Your anonymity is protected: only the year and field from your profile are shown.'
+  js:
+    eleve: Student
+    toi: You
+    auteur_sujet: Topic author
+    badge_equipe: Impact team
+    badge_ambassadeur: Ambassador
+    badge_parrain: Referrer
+    badge_utile: 10 helpful replies
+    reponses: reply(ies)
+    repondre: Reply
+    reponse_ex: Your reply…
+    envoyer: Send
+    signaler: Report
+    signale: Reported, thanks
+    utile: Helpful
+    retour: ← All topics
+    en_attente: Waiting for Impact's review
+    masque: Hidden after reports
+    vide: No topics here yet. Start the conversation!
+    plus: See more topics
+    erreur: Something went wrong. Try again in a moment.
+    trop: 'You have posted a lot recently: try again in an hour.'
+    titre_court: Your title is too short (5 characters minimum).
+    texte_court: Your message is too short (10 characters minimum).
+    publie: Posted!
+    publie_attente: Thanks! Your message will appear once Impact has reviewed it.
+    reponse_pro: A pro's answer
+    introuvable: This topic does not exist or is no longer visible.
+    il_y_a: ''
+    min: min ago
+    h: h ago
+    j: d ago
+    maintenant: just now
+    avec_entreprise: About

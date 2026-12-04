@@ -663,6 +663,10 @@ compte:
   parrain_texte: "Partage ton lien : chaque camarade qui crée son compte grâce à toi est compté ici."
   parrain_compteur: "camarade(s) inscrit(s) grâce à toi"
   parrain_copier: "Copier le lien"
+  cote_forum: "Le forum des élèves"
+  cote_forum_vide: "Pas encore de discussion : lance la première !"
+  cote_forum_lien: "Aller sur le forum"
+  badges_titre: "Mes badges"
   cv_choisir: "Choisir un PDF"
   cv_aucun: "Aucun fichier choisi"
   modifie: "Modifications pas encore enregistrées"
@@ -726,6 +730,13 @@ compte:
     q_posee: "Posée en interview"
     q_retirer: "Retirer"
     parrain_copie: "Lien copié !"
+    b_premier: "Premier message"
+    b_parrain: "Parrain"
+    b_utile: "10 réponses utiles"
+    b_ambassadeur: "Ambassadeur"
+    b_equipe: "Équipe Impact"
+    b_a_gagner: "Badge à gagner"
+    reponses_forum: "réponse(s)"
     oui: "Oui"
     non: "Non"
     cand_suivi: "Suivi"
@@ -1029,6 +1040,11 @@ partenaires:
 
 postuler:
   un_clic: "Postuler en un clic"
+  forum_titre: "Ce que les élèves en disent"
+  forum_texte: "Visible seulement par les élèves connectés, jamais par l'entreprise. Messages anonymes, relus par Impact."
+  forum_vide: "Aucun élève n'a encore parlé de %nom%. Tu y as fait un stage ? Partage ton expérience."
+  forum_partager: "Partager mon expérience"
+  forum_reponses: "réponse(s)"
   fav_ajouter: "Ajouter aux favoris"
   fav_enleve: "Retirer des favoris"
   panneau_titre: "Ta candidature pour %cible%"
@@ -1151,3 +1167,71 @@ espace_entreprise:
     statut_ok: "Statut mis à jour : %prenom% le voit dans son espace."
     ecrire: "Écrire"
     statuts: { transmise: "Reçue", entretien: "Entretien prévu", retenue: "Retenue", non_retenue: "Non retenue" }
+
+# Forum des élèves (/forum/, assets/js/forum.js)
+forum:
+  label: Forum élèves
+  titre: Le forum des élèves
+  intro: 'Bons plans de stage, conseils d''entretien, vie d''école : on s''entraide entre élèves. Anonyme, et invisible pour les entreprises.'
+  ferme_titre: Réservé aux élèves
+  ferme_texte: 'Le forum est ouvert aux élèves qui ont un compte Impact. Ton nom n''apparaît jamais : les autres voient seulement ton année et ta spécialité. Les entreprises n''y ont pas accès.'
+  ferme_btn: Créer mon compte ou me connecter
+  nouveau: Nouveau sujet
+  tout: Tout
+  rubriques:
+    bons-plans: Bons plans stage
+    entretiens: Entretiens et conseils
+    vie-ecole: Vie d'école
+    questions-pros: Questions aux pros
+    entreprises: Les entreprises
+  f_rubrique: Rubrique
+  f_entreprise: Entreprise concernée
+  f_entreprise_aucune: Aucune en particulier
+  f_titre: Titre
+  f_titre_ex: 'Ex. : Stage de 2e année chez un constructeur, des conseils ?'
+  f_texte: Ton message
+  f_texte_ex: Raconte, pose ta question, partage ton bon plan…
+  f_publier: Publier
+  f_annuler: Annuler
+  f_attente_note: Les messages sur une entreprise sont relus par Impact avant de paraître (en général sous 48 h).
+  charte_titre: La charte du forum
+  charte:
+  - 'Reste bienveillant : on critique des situations, jamais des personnes.'
+  - Pas de nom de collègue, de tuteur ou d'élève, ni d'information confidentielle sur une entreprise.
+  - Pas de pub, pas de spam, pas de contenu illégal.
+  - Un message signalé par 3 élèves est masqué, puis relu par Impact.
+  - 'Ton anonymat est protégé : seuls l''année et la spécialité de ton profil s''affichent.'
+  js:
+    eleve: Élève
+    toi: Toi
+    auteur_sujet: Auteur du sujet
+    badge_equipe: Équipe Impact
+    badge_ambassadeur: Ambassadeur
+    badge_parrain: Parrain
+    badge_utile: 10 réponses utiles
+    reponses: réponse(s)
+    repondre: Répondre
+    reponse_ex: Ta réponse…
+    envoyer: Envoyer
+    signaler: Signaler
+    signale: Signalé, merci
+    utile: Utile
+    retour: ← Tous les sujets
+    en_attente: En attente de validation par Impact
+    masque: Masqué après signalements
+    vide: Aucun sujet ici pour l'instant. Lance la discussion !
+    plus: Voir plus de sujets
+    erreur: Une erreur est survenue. Réessaie dans un instant.
+    trop: 'Tu as beaucoup écrit ces derniers temps : réessaie dans une heure.'
+    titre_court: Ton titre est trop court (5 caractères minimum).
+    texte_court: Ton message est trop court (10 caractères minimum).
+    publie: Publié !
+    publie_attente: Merci ! Ton message sera visible dès qu'Impact l'aura relu.
+    reponse_pro: Réponse d'un pro
+    introuvable: Ce sujet n'existe pas ou n'est plus visible.
+    il_y_a: il y a
+    min: min
+    h: h
+    j: j
+    maintenant: à l'instant
+    avec_entreprise: Sur
