@@ -597,6 +597,8 @@ compte:
   connexion_titre: Accedi o crea il tuo account
   connexion_texte: 'Nessuna password: inserisci la tua e-mail, ricevi un link, clicchi e sei dentro. Se non hai ancora un account, viene creato in automatico.'
   envoyer_lien: Ricevi il link di accesso
+  google: "Continua con Google"
+  ou_mail: "oppure con la tua e-mail"
   connexion_note: Creando un account, accetti che l'associazione Impact ESTP conservi la tua e-mail e il tuo profilo, come spiegato nell'<a href="%lien%">informativa sulla privacy</a>.
   connecte_en_tant_que: Connesso
   deconnexion: Esci
@@ -709,6 +711,7 @@ compte:
     pli_reste_un: "1 da compilare"
     pli_visible: "Visibile alle aziende"
     pli_invisible: "Non ancora visibile"
+    google_erreur: "L'accesso con Google non è partito. Riprova, oppure usa la tua e-mail."
     oui: "Sì"
     non: "No"
     cand_suivi: "Avanzamento"

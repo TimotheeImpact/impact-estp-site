@@ -86,6 +86,18 @@
     });
   }
 
+  // Connexion avec Google (visible quand connexion_google: true dans _config.yml, ou en test avec ?essai)
+  var btnGoogle = $('c-google');
+  if (btnGoogle) {
+    if (params.has('essai')) $('c-google-bloc').hidden = false;
+    btnGoogle.addEventListener('click', function () {
+      btnGoogle.disabled = true;
+      sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: retour } }).then(function (r) {
+        if (r && r.error) { btnGoogle.disabled = false; message(msgConnexion, txt('google_erreur'), 'erreur'); }
+      }).catch(function () { btnGoogle.disabled = false; message(msgConnexion, txt('google_erreur'), 'erreur'); });
+    });
+  }
+
   /* ---------- 2. Profil ---------- */
   var form = $('c-form-profil');
   var msgProfil = $('c-msg-profil');

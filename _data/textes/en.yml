@@ -597,6 +597,8 @@ compte:
   connexion_titre: Sign in or create your account
   connexion_texte: 'No password: enter your email, you receive a link, you click it, you are signed in. If you don''t have an account yet, it is created automatically.'
   envoyer_lien: Send me my sign-in link
+  google: "Continue with Google"
+  ou_mail: "or with your email"
   connexion_note: By creating an account, you agree that the Impact ESTP association keeps your email and profile, as explained in the <a href="%lien%">privacy policy</a>.
   connecte_en_tant_que: Signed in
   deconnexion: Sign out
@@ -709,6 +711,7 @@ compte:
     pli_reste_un: "1 to fill in"
     pli_visible: "Visible to companies"
     pli_invisible: "Not visible yet"
+    google_erreur: "Google sign-in could not start. Try again, or use your email."
     oui: "Yes"
     non: "No"
     cand_suivi: "Progress"

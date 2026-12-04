@@ -587,6 +587,8 @@ compte:
   connexion_titre: Se connecter ou créer son compte
   connexion_texte: 'Pas de mot de passe : indique ton e-mail, tu reçois un lien, tu cliques, tu es connecté. Si tu n''as pas encore de compte, il se crée tout seul.'
   envoyer_lien: Recevoir mon lien de connexion
+  google: "Continuer avec Google"
+  ou_mail: "ou avec ton e-mail"
   connexion_note: En créant un compte, tu acceptes que l'association Impact ESTP conserve ton e-mail et ton profil, comme expliqué dans la <a href="%lien%">politique de confidentialité</a>.
   connecte_en_tant_que: Connecté
   deconnexion: Se déconnecter
@@ -699,6 +701,7 @@ compte:
     pli_reste_un: "1 à remplir"
     pli_visible: "Visible par les entreprises"
     pli_invisible: "Pas encore visible"
+    google_erreur: "La connexion avec Google n'a pas pu démarrer. Réessaie, ou utilise ton e-mail."
     oui: "Oui"
     non: "Non"
     cand_suivi: "Suivi"

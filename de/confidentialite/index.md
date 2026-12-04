@@ -33,6 +33,10 @@ Die Formulare laufen über den Dienst FormSubmit (formsubmit.co), der uns die An
 {% if site.comptes_ouverts %}
 
 Konten und Lebensläufe von Studierenden werden von **Supabase** (Supabase Inc.) auf Servern in der Europäischen Union gespeichert. Dein Lebenslauf liegt in einem privaten Bereich: nur du und der Vorstand des Vereins können ihn öffnen.
+{% if site.connexion_google %}
+
+Wenn du „Weiter mit Google“ wählst, übermittelt uns Google (Google Ireland Ltd) nur deinen Namen, deine E-Mail-Adresse und dein Google-Profilbild, um dein Konto zu erstellen oder zu öffnen. Auf dein Google-Passwort haben wir nie Zugriff.
+{% endif %}
 {% endif %}
 {% if site.vivier_sheets != "" %}
 

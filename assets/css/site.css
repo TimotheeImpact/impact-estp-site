@@ -1393,3 +1393,11 @@ footer { padding-block: 72px 40px; }
 .un-clic-etapes { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: 0.95rem; }
 .un-clic-etapes li::marker { font-weight: 700; color: var(--leaf-ink); }
 .un-clic-termine .un-clic-actions { flex-wrap: wrap; margin-top: 4px; }
+
+/* Mon profil : connexion avec Google */
+.compte-google { display: grid; gap: 14px; }
+.compte-google-btn { width: 100%; justify-content: center; gap: 10px; background: #fff; color: #1f1f1f; border: 1px solid #c8ccd0; font-weight: 600; }
+.compte-google-btn:hover { border-color: var(--brand); background: #f6f8f9; }
+.compte-google-btn svg { flex: none; }
+.compte-ou { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--ink-soft); font-size: 0.85rem; }
+.compte-ou::before, .compte-ou::after { content: ""; flex: 1; height: 1px; background: var(--line); }

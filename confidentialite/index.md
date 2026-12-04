@@ -33,6 +33,10 @@ Les formulaires passent par le service FormSubmit (formsubmit.co), qui nous tran
 {% if site.comptes_ouverts %}
 
 Les comptes élèves et les CV sont hébergés par **Supabase** (Supabase Inc.), sur des serveurs situés dans l'Union européenne. Ton CV est rangé dans un espace privé : seuls toi et le bureau de l'association pouvez l'ouvrir.
+{% if site.connexion_google %}
+
+Si tu choisis « Continuer avec Google », Google (Google Ireland Ltd) nous transmet seulement ton nom, ton e-mail et ta photo de profil Google, pour créer ou ouvrir ton compte. Nous n'avons jamais accès à ton mot de passe Google.
+{% endif %}
 {% endif %}
 {% if site.vivier_sheets != "" %}
 

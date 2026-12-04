@@ -598,6 +598,8 @@ compte:
   connexion_titre: Anmelden oder Konto erstellen
   connexion_texte: 'Kein Passwort: E-Mail eingeben, Link erhalten, klicken, angemeldet. Wenn du noch kein Konto hast, wird es automatisch erstellt.'
   envoyer_lien: Anmeldelink zusenden
+  google: "Weiter mit Google"
+  ou_mail: "oder mit deiner E-Mail"
   connexion_note: Mit dem Erstellen eines Kontos bist du einverstanden, dass der Verein Impact ESTP deine E-Mail und dein Profil speichert, wie in der <a href="%lien%">Datenschutzerklärung</a> beschrieben.
   connecte_en_tant_que: Angemeldet
   deconnexion: Abmelden
@@ -710,6 +712,7 @@ compte:
     pli_reste_un: "1 offen"
     pli_visible: "Für Unternehmen sichtbar"
     pli_invisible: "Noch nicht sichtbar"
+    google_erreur: "Die Anmeldung mit Google konnte nicht starten. Versuch es noch einmal oder nutze deine E-Mail."
     oui: "Ja"
     non: "Nein"
     cand_suivi: "Stand"

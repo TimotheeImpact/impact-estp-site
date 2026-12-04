@@ -34,6 +34,10 @@ The forms go through the FormSubmit service (formsubmit.co), which forwards the 
 {% if site.comptes_ouverts %}
 
 Student accounts and CVs are hosted by **Supabase** (Supabase Inc.), on servers located in the European Union. Your CV is stored in a private space: only you and the association's board can open it.
+{% if site.connexion_google %}
+
+If you choose “Continue with Google”, Google (Google Ireland Ltd) only shares your name, email and Google profile picture with us, to create or open your account. We never have access to your Google password.
+{% endif %}
 {% endif %}
 {% if site.vivier_sheets != "" %}
 

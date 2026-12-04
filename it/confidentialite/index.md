@@ -34,6 +34,10 @@ I moduli passano attraverso il servizio FormSubmit (formsubmit.co), che ci trasm
 {% if site.comptes_ouverts %}
 
 Gli account studente e i CV sono ospitati da **Supabase** (Supabase Inc.), su server situati nell'Unione europea. Il tuo CV è conservato in uno spazio privato: solo tu e il direttivo dell'associazione potete aprirlo.
+{% if site.connexion_google %}
+
+Se scegli « Continua con Google », Google (Google Ireland Ltd) ci trasmette solo il tuo nome, la tua e-mail e la tua foto del profilo Google, per creare o aprire il tuo account. Non abbiamo mai accesso alla tua password Google.
+{% endif %}
 {% endif %}
 {% if site.vivier_sheets != "" %}
 
