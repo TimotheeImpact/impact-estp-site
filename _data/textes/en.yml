@@ -699,7 +699,7 @@ compte:
   parrain_compteur: "classmate(s) signed up thanks to you"
   parrain_copier: "Copy link"
   cote_forum: "Student forum"
-  cote_forum_vide: "No discussions yet: start the first one!"
+  cote_forum_vide: "Quiet as a building site on a Sunday. Start the first discussion!"
   cote_forum_lien: "Go to the forum"
   badges_titre: "My badges"
   cv_choisir: "Choose a PDF"
@@ -815,8 +815,8 @@ merci:
 
 erreur:
   label: "Error 404"
-  titre: "This page doesn't exist (or no longer does)"
-  intro: "The link may be out of date. You're sure to find something you like among our interviews."
+  titre: "This page has moved to another construction site"
+  intro: "We looked everywhere, even under the slab. The link is probably out of date: you're sure to find something you like among our interviews."
 
 evenements:
   label: "Calendar"
@@ -1279,7 +1279,7 @@ forum:
     retour: ← All topics
     en_attente: Waiting for Impact's review
     masque: Hidden after reports
-    vide: No topics here yet. Start the conversation!
+    vide: "No topics here yet. The site is quiet… too quiet. Start the conversation!"
     plus: See more topics
     erreur: Something went wrong. Try again in a moment.
     trop: 'You have posted a lot recently: try again in an hour.'
@@ -1312,9 +1312,9 @@ jeu:
   consigne: "Pick a job. Each wrong answer reveals a new clue."
   choix_aria: Possible answers
   indice: Clue
-  gagne_1: "First try, well done!"
+  gagne_1: "First try! You missed your calling as a recruiter."
   gagne: "Well done, found in {k} tries."
-  perdu: "Not today. It was:"
+  perdu: "Not today. Even the best sometimes botch a concrete pour. It was:"
   partager: Share my result
   voir_itw: Watch the interview about this job
   copie: "Result copied: paste it in a story, on LinkedIn or to your friends."

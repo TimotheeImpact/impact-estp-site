@@ -699,7 +699,7 @@ compte:
   parrain_compteur: "compagno/i iscritto/i grazie a te"
   parrain_copier: "Copia il link"
   cote_forum: "Il forum degli studenti"
-  cote_forum_vide: "Ancora nessuna discussione: inizia tu la prima!"
+  cote_forum_vide: "Calma piatta, come un cantiere la domenica. Inizia tu la prima discussione!"
   cote_forum_lien: "Vai al forum"
   badges_titre: "I miei badge"
   cv_choisir: "Scegli un PDF"
@@ -815,8 +815,8 @@ merci:
 
 erreur:
   label: "Errore 404"
-  titre: "Questa pagina non esiste (o non esiste più)"
-  intro: "Forse il link è vecchio. Troverai sicuramente qualcosa di interessante tra le nostre interviste."
+  titre: "Questa pagina è partita per un altro cantiere"
+  intro: "Abbiamo cercato ovunque, anche sotto la soletta. Forse il link è vecchio: troverai sicuramente qualcosa di interessante tra le nostre interviste."
 
 evenements:
   label: "Agenda"
@@ -1279,7 +1279,7 @@ forum:
     retour: ← Tutti gli argomenti
     en_attente: In attesa della verifica di Impact
     masque: Nascosto dopo le segnalazioni
-    vide: Ancora nessun argomento qui. Inizia tu la discussione!
+    vide: "Ancora nessun argomento qui. Il cantiere è tranquillo… troppo tranquillo. Inizia tu la discussione!"
     plus: Vedi altri argomenti
     erreur: Si è verificato un errore. Riprova tra poco.
     trop: 'Hai scritto molto ultimamente: riprova tra un''ora.'
@@ -1312,9 +1312,9 @@ jeu:
   consigne: "Scegli un mestiere. Ogni errore svela un nuovo indizio."
   choix_aria: Risposte possibili
   indice: Indizio
-  gagne_1: "Al primo colpo, bravo!"
+  gagne_1: "Al primo colpo! Hai sbagliato mestiere: dovevi fare il recruiter."
   gagne: "Bravo, trovato in {k} tentativi."
-  perdu: "Niente da fare oggi. Era:"
+  perdu: "Niente da fare oggi. Anche i migliori sbagliano un getto. Era:"
   partager: Condividi il risultato
   voir_itw: Guarda l'intervista su questo mestiere
   copie: "Risultato copiato: incollalo in una storia, su LinkedIn o agli amici."

@@ -700,7 +700,7 @@ compte:
   parrain_compteur: "Anmeldung(en) dank dir"
   parrain_copier: "Link kopieren"
   cote_forum: "Das Studierendenforum"
-  cote_forum_vide: "Noch keine Diskussion: Starte die erste!"
+  cote_forum_vide: "Ruhig wie eine Baustelle am Sonntag. Starte die erste Diskussion!"
   cote_forum_lien: "Zum Forum"
   badges_titre: "Meine Abzeichen"
   cv_choisir: "PDF auswählen"
@@ -816,8 +816,8 @@ merci:
 
 erreur:
   label: "Fehler 404"
-  titre: "Diese Seite gibt es nicht (mehr)"
-  intro: "Vielleicht ist der Link veraltet. Bei unseren Interviews findest du bestimmt, was du suchst."
+  titre: "Diese Seite ist auf eine andere Baustelle umgezogen"
+  intro: "Wir haben überall gesucht, sogar unter der Bodenplatte. Der Link ist wohl veraltet: Bei unseren Interviews findest du bestimmt, was du suchst."
 
 evenements:
   label: "Termine"
@@ -1280,7 +1280,7 @@ forum:
     retour: ← Alle Themen
     en_attente: Wartet auf Prüfung durch Impact
     masque: Nach Meldungen ausgeblendet
-    vide: Hier gibt es noch keine Themen. Starte die Diskussion!
+    vide: "Hier gibt es noch keine Themen. Auf der Baustelle ist es ruhig… zu ruhig. Starte die Diskussion!"
     plus: Weitere Themen
     erreur: Etwas ist schiefgelaufen. Versuch es gleich noch einmal.
     trop: 'Du hast in letzter Zeit viel geschrieben: Versuch es in einer Stunde wieder.'
@@ -1313,9 +1313,9 @@ jeu:
   consigne: "Wähle einen Beruf. Jeder Fehler deckt einen neuen Hinweis auf."
   choix_aria: Mögliche Antworten
   indice: Hinweis
-  gagne_1: "Auf Anhieb, super!"
+  gagne_1: "Auf Anhieb! Du hast deinen Beruf als Recruiter verpasst."
   gagne: "Super, gefunden in {k} Versuchen."
-  perdu: "Heute nicht. Es war:"
+  perdu: "Heute nicht. Auch den Besten misslingt mal eine Betonage. Es war:"
   partager: Ergebnis teilen
   voir_itw: Interview zu diesem Beruf ansehen
   copie: "Ergebnis kopiert: Füge es in eine Story, auf LinkedIn oder bei Freunden ein."

@@ -689,7 +689,7 @@ compte:
   parrain_compteur: "camarade(s) inscrit(s) grâce à toi"
   parrain_copier: "Copier le lien"
   cote_forum: "Le forum des élèves"
-  cote_forum_vide: "Pas encore de discussion : lance la première !"
+  cote_forum_vide: "Calme plat, comme un chantier un dimanche. Lance la première discussion !"
   cote_forum_lien: "Aller sur le forum"
   badges_titre: "Mes badges"
   cv_choisir: "Choisir un PDF"
@@ -805,8 +805,8 @@ merci:
 
 erreur:
   label: "Erreur 404"
-  titre: "Cette page n'existe pas (ou plus)"
-  intro: "Le lien est peut-être ancien. Tu trouveras sûrement ton bonheur parmi nos interviews."
+  titre: "Cette page est partie sur un autre chantier"
+  intro: "On a cherché partout, même sous la dalle. Le lien est sûrement ancien : tu trouveras ton bonheur parmi nos interviews."
 
 evenements:
   label: "Agenda"
@@ -1269,7 +1269,7 @@ forum:
     retour: ← Tous les sujets
     en_attente: En attente de validation par Impact
     masque: Masqué après signalements
-    vide: Aucun sujet ici pour l'instant. Lance la discussion !
+    vide: "Aucun sujet ici pour l'instant. Le chantier est calme… trop calme. Lance la discussion !"
     plus: Voir plus de sujets
     erreur: Une erreur est survenue. Réessaie dans un instant.
     trop: 'Tu as beaucoup écrit ces derniers temps : réessaie dans une heure.'
@@ -1302,9 +1302,9 @@ jeu:
   consigne: "Choisis un métier. Chaque erreur dévoile un nouvel indice."
   choix_aria: Réponses possibles
   indice: Indice
-  gagne_1: "Du premier coup, bravo !"
+  gagne_1: "Du premier coup ! Tu as raté ta vocation de recruteur."
   gagne: "Bravo, trouvé en {k} essais."
-  perdu: "Raté pour aujourd'hui. C'était :"
+  perdu: "Raté pour aujourd'hui. Même les meilleurs ratent un coulage. C'était :"
   partager: Partager mon résultat
   voir_itw: Voir l'interview sur ce métier
   copie: "Résultat copié : colle-le dans une story, sur LinkedIn ou à tes amis."
