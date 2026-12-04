@@ -105,6 +105,9 @@
       <button type="button" class="btn small ghost" id="c-deconnexion">{{ c.deconnexion }}</button>
     </div>
 
+    <div class="compte-grille">
+    <div class="compte-principal">
+
     {%- comment -%} Tableau de bord : jauge du profil, ce qui manque, trois tuiles, raccourcis (rempli par compte.js) {%- endcomment %}
     <section class="sheet compte-bord" aria-labelledby="t-bord">
       <h2 class="visually-hidden" id="t-bord">{{ c.bord_titre }}</h2>
@@ -145,6 +148,12 @@
       </div>
       <ol class="cand-liste" id="c-cand-liste" hidden></ol>
       <p class="compte-msg" id="c-msg-cand" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="sheet compte-favoris" id="c-favoris" aria-labelledby="t-fav">
+      <h2 id="t-fav" class="sheet-title">{{ c.fav_titre }}</h2>
+      <p class="compte-aide" id="c-fav-vide">{{ c.fav_vide }}</p>
+      <ul class="fav-liste" id="c-fav-liste" hidden></ul>
     </section>
 
     <form class="sheet" id="c-form-profil" novalidate>
@@ -269,6 +278,7 @@
           <summary><span class="compte-pli-n" aria-hidden="true">4</span><span class="compte-pli-t">{{ c.groupe_visibilite }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
           <div class="compte-pli-corps">
         <label class="consent full compte-visible"><input type="checkbox" id="c-visible" name="visible_entreprises" value="oui"> <span>{{ c.consent_visible | replace: "%lien%", lien_conf }}</span></label>
+        <label class="consent full compte-alerte"><input type="checkbox" id="c-alerte" name="alerte_offres" value="oui" checked> <span>{{ c.alerte_offres }}</span></label>
           </div>
         </details>
 
@@ -285,6 +295,51 @@
       <p>{{ c.supprimer_texte }}</p>
       <button type="button" class="btn small ghost" id="c-supprimer">{{ c.supprimer_btn }}</button>
       <p class="compte-msg" id="c-msg-supprimer" role="status" aria-live="polite" hidden></p>
+    </div>
+    </div>
+
+    {%- comment -%} Colonne de droite : prochains évènements, dernière interview, question aux invités, parrainage {%- endcomment %}
+    <aside class="compte-cote" aria-label="{{ c.cote_aria }}">
+      {%- assign _auj = site.time | date: "%Y-%m-%d" %}
+      {%- assign _evts = site.data.evenements | where_exp: "e", "e.fin >= _auj" | sort: "debut" %}
+      {%- if _evts.size > 0 %}
+      <section class="cote-carte">
+        <h2 class="cote-t">{{ c.cote_evts }}</h2>
+        <ul class="cote-evts">
+          {%- for e in _evts limit: 3 %}
+          <li data-fin="{{ e.fin | date: '%Y-%m-%d' }}"><a href="{{ p | append: '/evenements/' | relative_url }}#evt-{{ e.id }}"><span class="cote-date">{{ e.debut | date: "%d/%m" }}</span><span class="cote-evt-t">{% include tr.html o=e k="titre" %}<span class="cote-petit">{{ e.ville }}</span></span></a></li>
+          {%- endfor %}
+        </ul>
+        <a class="cote-lien" href="{{ p | append: '/evenements/' | relative_url }}">{{ c.cote_tous_evts }}</a>
+      </section>
+      {%- endif %}
+      {%- assign _itw = site.interviews | where_exp: "i", "i.youtube != ''" | sort: "numero" | last %}
+      {%- if _itw %}{% include trad.html doc=_itw %}
+      <section class="cote-carte">
+        <h2 class="cote-t">{{ c.cote_interview }}</h2>
+        <a class="cote-itw" href="{{ tr.url | relative_url }}"><b>{{ _itw.invite }}</b><span>{{ tr.title }}</span><span class="cote-petit">{{ _itw.entreprise }}</span></a>
+      </section>
+      {%- endif %}
+      <section class="cote-carte cote-question" id="c-questions" aria-labelledby="t-q">
+        <h2 class="cote-t" id="t-q">{{ c.q_titre }}</h2>
+        <p class="cote-petit">{{ c.q_texte }}</p>
+        <form id="c-form-question" class="cote-form" novalidate>
+          <label class="visually-hidden" for="c-question">{{ c.q_titre }}</label>
+          <textarea id="c-question" maxlength="400" rows="3" placeholder="{{ c.q_exemple }}"></textarea>
+          <button type="submit" class="btn small primary">{{ c.q_envoyer }}</button>
+          <p class="compte-msg" id="c-msg-question" role="status" aria-live="polite" hidden></p>
+        </form>
+        <ul class="cote-questions" id="c-q-liste" hidden></ul>
+      </section>
+      <section class="cote-carte cote-parrain" id="c-parrain" aria-labelledby="t-parrain" hidden>
+        <h2 class="cote-t" id="t-parrain">{{ c.parrain_titre }}</h2>
+        <p class="cote-petit">{{ c.parrain_texte }}</p>
+        <p class="cote-compteur"><b id="c-filleuls">0</b> <span id="c-filleuls-l">{{ c.parrain_compteur }}</span></p>
+        <label class="visually-hidden" for="c-parrain-lien">{{ c.parrain_titre }}</label>
+        <input type="text" id="c-parrain-lien" readonly>
+        <button type="button" class="btn small" id="c-parrain-copier">{{ c.parrain_copier }}</button>
+      </section>
+    </aside>
     </div>
   </div>
 

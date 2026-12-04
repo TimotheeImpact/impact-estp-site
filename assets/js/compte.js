@@ -13,6 +13,10 @@
 
   var params = new URLSearchParams(window.location.search);
   var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  // Arrivée par le lien d'un camarade (?parrain=CODE) : on garde le code jusqu'à la création du profil.
+  if (/^[a-f0-9]{8}$/.test(params.get('parrain') || '')) {
+    try { window.localStorage.setItem('impact-parrain', params.get('parrain')); } catch (e) { /* rien */ }
+  }
   var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') ||
     hash.has('access_token') || hash.has('error');
   // Déjà connecté sur cet appareil (par exemple après un test avec ?essai) : on montre directement le compte.
@@ -271,6 +275,7 @@
     var cherche = d.recherche || [];
     form.querySelectorAll('input[name="recherche"]').forEach(function (c) { c.checked = cherche.indexOf(c.value) !== -1; });
     $('c-visible').checked = !!d.visible_entreprises;
+    if ($('c-alerte')) $('c-alerte').checked = d.alerte_offres !== false;
     afficherCv();
     remplissage = false;
     marquerModifie(false);
@@ -354,13 +359,120 @@
     });
   };
 
+  /* ---------- Mes favoris ---------- */
+  var chargerFavoris = function () {
+    var liste = $('c-fav-liste');
+    if (!liste) return;
+    sb.from('favoris').select('id, cible_type, cible_nom, page, cree_le').order('cree_le', { ascending: false }).then(function (r) {
+      var rows = (!r.error && r.data) || [];
+      while (liste.firstChild) liste.removeChild(liste.firstChild);
+      liste.hidden = rows.length === 0;
+      $('c-fav-vide').hidden = rows.length > 0;
+      rows.forEach(function (f) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = f.page || '#';
+        a.textContent = f.cible_nom || f.page;
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'btn small ghost';
+        x.textContent = txt('fav_retirer');
+        x.addEventListener('click', function () {
+          x.disabled = true;
+          sb.from('favoris').delete().eq('id', f.id).then(function () { chargerFavoris(); });
+        });
+        li.appendChild(a);
+        li.appendChild(x);
+        liste.appendChild(li);
+      });
+    });
+  };
+
+  /* ---------- Questions aux prochains invités ---------- */
+  var chargerQuestions = function () {
+    var liste = $('c-q-liste');
+    if (!liste) return;
+    sb.from('questions_invites').select('id, question, statut, cree_le').order('cree_le', { ascending: false }).limit(10).then(function (r) {
+      var rows = (!r.error && r.data) || [];
+      while (liste.firstChild) liste.removeChild(liste.firstChild);
+      liste.hidden = rows.length === 0;
+      rows.forEach(function (q) {
+        var li = document.createElement('li');
+        var t = document.createElement('p');
+        t.textContent = q.question;
+        var etat = document.createElement('span');
+        etat.className = 'cote-etat ' + q.statut;
+        etat.textContent = txt('q_' + q.statut);
+        li.appendChild(t);
+        li.appendChild(etat);
+        if (q.statut === 'nouvelle') {
+          var x = document.createElement('button');
+          x.type = 'button';
+          x.className = 'lien-btn';
+          x.textContent = txt('q_retirer');
+          x.addEventListener('click', function () { sb.from('questions_invites').delete().eq('id', q.id).then(chargerQuestions); });
+          li.appendChild(x);
+        }
+        liste.appendChild(li);
+      });
+    });
+  };
+  var formQ = $('c-form-question');
+  if (formQ) {
+    formQ.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var champ = $('c-question');
+      var msg = $('c-msg-question');
+      var texte = champ.value.trim();
+      if (texte.length < 5) { message(msg, txt('q_court'), 'erreur'); champ.focus(); return; }
+      var b = formQ.querySelector('button');
+      b.disabled = true;
+      sb.from('questions_invites').insert({ etudiant_id: utilisateur.id, question: texte.slice(0, 400) }).then(function (r) {
+        b.disabled = false;
+        if (r.error) { message(msg, txt('q_erreur'), 'erreur'); return; }
+        champ.value = '';
+        message(msg, txt('q_ok'), 'ok');
+        chargerQuestions();
+      });
+    });
+  }
+
+  /* ---------- Parrainage ---------- */
+  var parrainage = function () {
+    var bloc = $('c-parrain');
+    if (!bloc || !profil || !profil.code_parrain) return;
+    var lien = racine.getAttribute('data-retour').split('?')[0] + '?parrain=' + profil.code_parrain;
+    $('c-parrain-lien').value = lien;
+    bloc.hidden = false;
+    sb.rpc('mes_filleuls').then(function (r) { if (!r.error) $('c-filleuls').textContent = r.data || 0; });
+  };
+  var copier = $('c-parrain-copier');
+  if (copier) {
+    copier.addEventListener('click', function () {
+      var champ = $('c-parrain-lien');
+      var fait = function () { copier.textContent = txt('parrain_copie'); };
+      if (navigator.share && window.matchMedia('(max-width: 700px)').matches) {
+        navigator.share({ url: champ.value }).catch(function () { /* annulé */ });
+        return;
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(champ.value).then(fait, function () { champ.select(); });
+      else { champ.select(); }
+    });
+  }
+
+  // Évènements passés depuis la dernière mise à jour du site : on les retire de la colonne.
+  var auj = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll('.cote-evts li[data-fin]').forEach(function (li) { if (li.getAttribute('data-fin') < auj) li.remove(); });
+
   var entrer = function (session) {
     if (utilisateur && utilisateur.id === session.user.id && !blocs.espace.hidden) return;
     utilisateur = session.user;
     $('c-qui').textContent = utilisateur.email || '';
     montrer('espace');
-    chargerProfil();
+    chargerProfil().then(parrainage);
     chargerCandidatures();
+    chargerFavoris();
+    chargerQuestions();
   };
 
   var cheminCv = function () { return utilisateur.id + '/cv.pdf'; };
@@ -418,6 +530,10 @@
       consentement_le: visible ? ((profil && profil.visible_entreprises && profil.consentement_le) || new Date().toISOString()) : null,
       langue: langue
     };
+    if ($('c-alerte')) ligne.alerte_offres = $('c-alerte').checked;
+    if (!profil) {
+      try { var code = window.localStorage.getItem('impact-parrain'); if (code) ligne.parraine_par = code; } catch (e) { /* rien */ }
+    }
 
     var bouton = $('c-enregistrer');
     bouton.disabled = true;
@@ -432,7 +548,17 @@
         });
     }
     etape
-      .then(function () { return sb.from('etudiants').upsert(ligne).select().maybeSingle(); })
+      .then(function () {
+        return sb.from('etudiants').upsert(ligne).select().maybeSingle().then(function (r) {
+          // Base pas encore à jour (script 05 pas lancé) : on enregistre sans les nouvelles colonnes.
+          if (r.error && r.error.code === 'PGRST204') {
+            delete ligne.alerte_offres;
+            delete ligne.parraine_par;
+            return sb.from('etudiants').upsert(ligne).select().maybeSingle();
+          }
+          return r;
+        });
+      })
       .then(function (r) {
         bouton.disabled = false;
         if (r.error) { message(msgProfil, txt('erreur_enregistrement'), 'erreur'); return; }
@@ -441,6 +567,8 @@
         afficherCv();
         marquerModifie(false);
         tableau();
+        parrainage();
+        try { if (ligne.parraine_par) window.localStorage.removeItem('impact-parrain'); } catch (e) { /* rien */ }
         message(msgProfil, txt('enregistre'), 'ok');
       })
       .catch(function (err) {

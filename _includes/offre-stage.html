@@ -57,5 +57,6 @@
     {%- if o.pdf and o.pdf != "" %}
     <a class="job-pdf" href="{{ o.pdf | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 3.5h6.5L18 8v11a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t.offre.pdf }}</a>
     {%- endif %}
+    <span class="fav-place" data-favori data-fav-type="offre" data-fav-id="{{ o_id | strip }}" data-fav-nom="{{ o_titre | strip | append: ' · ' | append: o.entreprise | escape }}" data-fav-page="{{ p | append: '/stages/' | relative_url }}#{{ o_id | strip }}"></span>
   </div>
 </article>

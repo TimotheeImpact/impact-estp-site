@@ -1193,7 +1193,7 @@ footer { padding-block: 72px 40px; }
 .compte-msg { margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--brand-tint); font-size: 0.95rem; }
 .compte-msg.ok { border-left: 4px solid var(--leaf-ink); }
 .compte-msg.erreur { border-left: 4px solid #b3261e; background: #fbeceb; color: #7a1c16; }
-.compte-espace { display: flex; flex-direction: column; gap: 22px; max-width: 860px; }
+.compte-espace { display: flex; flex-direction: column; gap: 22px; }
 .compte-barre { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
 .compte-barre p { margin: 0; overflow-wrap: anywhere; }
 .compte-barre .label { margin-right: 6px; }
@@ -1251,7 +1251,7 @@ footer { padding-block: 72px 40px; }
 
 /* ── Mon profil : tableau de bord, parties du formulaire, suivi des candidatures ── */
 .compte-espace [id] { scroll-margin-top: 96px; }
-.compte-bord, .compte-candidatures { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 26px; }
+.compte-bord, .compte-candidatures, .compte-favoris { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 26px; }
 .compte-bord { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 28px; align-items: start; }
 .compte-jauge-t { margin: 0 0 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-family: var(--font-display); font-weight: 600; }
 .compte-jauge-t b { font-size: var(--step-2); font-weight: 800; color: var(--leaf-ink); line-height: 1; }
@@ -1276,7 +1276,7 @@ footer { padding-block: 72px 40px; }
 .compte-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; background: var(--sheet); }
 .compte-nav a:hover { border-color: var(--brand); }
 .compte-nav-n { min-width: 1.6em; padding: 0 6px; border-radius: 99px; background: var(--brand-tint); text-align: center; font-size: 0.8rem; }
-.compte-candidatures .sheet-title { margin: 0 0 12px; }
+.compte-candidatures .sheet-title, .compte-favoris .sheet-title { margin: 0 0 12px; }
 .compte-candidatures #c-cand-vide { display: flex; flex-direction: column; gap: 12px; }
 .compte-groupe { margin: 14px 0 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 700; }
 .compte-groupe span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: var(--cta-fg); font-size: 0.8rem; }
@@ -1401,3 +1401,54 @@ footer { padding-block: 72px 40px; }
 .compte-google-btn svg { flex: none; }
 .compte-ou { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--ink-soft); font-size: 0.85rem; }
 .compte-ou::before, .compte-ou::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* Mon profil : contenu + colonne de droite */
+.compte-grille { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+.compte-principal { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.compte-cote { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 1000px) {
+  .compte-grille { grid-template-columns: minmax(0, 1fr); }
+}
+.cote-carte { border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.cote-t { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.cote-petit { display: block; margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.45; }
+.cote-evts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cote-evts a { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); text-decoration: none; }
+.cote-evts a:hover .cote-evt-t { color: var(--brand); text-decoration: underline; }
+.cote-date { flex: none; min-width: 46px; padding: 4px 0; text-align: center; border-radius: 10px; background: var(--brand-tint); color: var(--brand); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; }
+.cote-evt-t { font-weight: 600; font-size: 0.92rem; line-height: 1.35; }
+.cote-lien { font-size: 0.88rem; font-weight: 600; color: var(--brand); }
+.cote-itw { display: flex; flex-direction: column; gap: 3px; color: var(--ink); text-decoration: none; }
+.cote-itw b { font-family: var(--font-display); font-size: 1.05rem; }
+.cote-itw span:not(.cote-petit) { font-size: 0.92rem; line-height: 1.4; }
+.cote-itw:hover b { color: var(--brand); }
+.cote-form { display: flex; flex-direction: column; gap: 8px; }
+.cote-form textarea { width: 100%; resize: vertical; min-height: 4.5em; font-size: 0.92rem; }
+.cote-form .btn { align-self: flex-start; }
+.cote-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cote-questions li { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.cote-questions p { margin: 0; flex: 1 1 100%; font-size: 0.9rem; }
+.cote-etat { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); }
+.cote-etat.retenue, .cote-etat.posee { background: var(--leaf-tint); color: var(--leaf-ink); }
+.lien-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 0.8rem; color: var(--ink-soft); text-decoration: underline; cursor: pointer; }
+.cote-compteur { margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: 0.88rem; color: var(--ink-soft); }
+.cote-compteur b { font-family: var(--font-display); font-size: 1.8rem; color: var(--leaf-ink); }
+.cote-parrain input { width: 100%; font-size: 0.82rem; font-family: var(--font-mono); }
+.cote-parrain .btn { align-self: flex-start; }
+/* Mes favoris */
+.fav-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.compte-favoris .compte-aide { margin: 0; }
+.fav-liste li:first-child { border-top: 0; }
+.fav-liste li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.fav-liste a { font-weight: 600; color: var(--ink); }
+.fav-liste a:hover { color: var(--brand); }
+/* Cœur des favoris (offres et interviews, élève connecté) */
+.fav-coeur { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--sheet); color: var(--ink-soft); cursor: pointer; transition: color 0.15s, border-color 0.15s, transform 0.15s; }
+.fav-coeur:hover { border-color: #d14b6a; color: #d14b6a; }
+.fav-coeur[aria-pressed="true"] { color: #d14b6a; border-color: #d14b6a; background: rgba(209, 75, 106, 0.08); }
+.fav-coeur[aria-pressed="true"] svg path { fill: currentColor; }
+.fav-coeur:active { transform: scale(0.92); }
+.fav-place:empty { display: none; }
+.job-go .fav-place { display: inline-flex; align-self: center; }
+.itw-titre { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.itw-titre .fav-place { margin-top: 6px; }

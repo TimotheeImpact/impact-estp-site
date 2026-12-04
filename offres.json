@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /offres.json
+sitemap: false
+---
+{%- comment -%} Flux des offres pour les mails du lundi (fonction « mails » de Supabase). {%- endcomment -%}
+[{%- for o in site.data.offres_stage -%}
+{%- capture o_id %}{% include offre-id.html offre=o %}{% endcapture -%}
+{%- assign o_type_fr = o.type | default: "" | downcase -%}
+{%- if o_type_fr contains "altern" -%}{%- assign o_cle = "alternance" -%}{%- elsif o_type_fr contains "stage" or o_type_fr == "" -%}{%- assign o_cle = "stage" -%}{%- else -%}{%- assign o_cle = "emploi" -%}{%- endif -%}
+{"id":{{ o_id | strip | jsonify }},"cle":{{ o_cle | jsonify }},"entreprise":{{ o.entreprise | jsonify }},"titre":{"fr":{{ o.titre | jsonify }},"en":{{ o.titre_en | default: o.titre | jsonify }},"it":{{ o.titre_it | default: o.titre | jsonify }},"de":{{ o.titre_de | default: o.titre | jsonify }}},"lieu":{{ o.lieu | default: "" | jsonify }},"type":{{ o.type | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]

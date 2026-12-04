@@ -77,6 +77,7 @@
   {%- capture _profil %}{{ _pp | append: '/mon-profil/' | relative_url }}{% endcapture %}
   <script type="application/json" id="postuler-config">{"url": {{ site.supabase_url | jsonify }}, "cle": {{ site.supabase_cle | jsonify }}, "ouverts": {{ site.comptes_ouverts | jsonify }}, "alerte": {{ _alerte | strip | jsonify }}, "profil": {{ _profil | strip | jsonify }}, "textes": {{ t.postuler | jsonify }}}</script>
   <script src="{{ '/assets/js/postuler.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- if site.comptes_ouverts %}<script src="{{ '/assets/js/favoris.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>

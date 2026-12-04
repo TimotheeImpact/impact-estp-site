@@ -33,7 +33,10 @@ layout: default
 
 <div class="page-head">
   <p class="label">{{ t.interview.label }}{% if theme %} · {{ theme_nom }}{% endif %}</p>
+  <div class="itw-titre">
   <h1{% if langue == "it" and page.lang != "it" %} lang="it"{% endif %}>{{ page.title }}</h1>
+  <span class="fav-place" data-favori data-fav-type="interview" data-fav-id="{{ page.slug }}" data-fav-nom="{{ src.invite | append: ' · ' | append: src.entreprise | escape }}" data-fav-page="{{ page.url | relative_url }}"></span>
+  </div>
   {%- if src.invite != "" %}
   <p class="intro">{{ src.invite }}{% if poste != "" %} · {{ poste }}{% endif %}{% if src.entreprise != "" %}{% if poste != "" %}, {% else %} · {% endif %}{% if fiche %}<a href="{{ fiche.url | relative_url }}">{{ src.entreprise }}</a>{% else %}{{ src.entreprise }}{% endif %}{% endif %}</p>
   {%- endif %}
