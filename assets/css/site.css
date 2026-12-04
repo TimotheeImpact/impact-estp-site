@@ -1545,3 +1545,7 @@ footer { padding-block: 72px 40px; }
 .sondage-pied { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; font-size: 0.9rem; color: var(--ink-soft); }
 .sondage-cta { font-weight: 600; color: var(--brand); }
 @media (max-width: 600px) { .sondage-carte { padding: 20px 18px; } }
+.eleve-verifie { display: inline-block; margin-left: 8px; vertical-align: 0.15em; font-family: var(--font-body, inherit); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-ink); }
+.eleve-verifie::before { content: "✓ "; }
+.evt-jy-vais:empty { display: none; }
+.evt-jy-vais-btn[aria-pressed="true"] { background: var(--leaf-tint); border-color: var(--leaf); color: var(--leaf-ink); }

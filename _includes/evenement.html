@@ -44,6 +44,7 @@
     {%- if e_toi != "" %}<p class="evt-toi"><b>{{ te.pour_toi }}</b> {{ e_toi }}</p>{% endif %}
     {%- if e.organisateur and e.organisateur != "" %}<p class="evt-orga">{{ te.organise_par }} {{ e.organisateur }}</p>{% endif %}
     <div class="evt-actions">
+      {%- if site.comptes_ouverts %}<span class="evt-jy-vais" data-evenement="{{ e.id }}"></span>{% endif %}
       {%- if e.lien and e.lien != "" %}<a class="btn small" href="{{ e.lien }}">{{ te.site_officiel }}</a>{% endif %}
       {%- capture g_details %}{{ e_desc }} {{ e.lien }}{% endcapture %}
       {%- assign g_fin = e_fin | date: "%s" | plus: 86400 | date: "%Y%m%d" %}

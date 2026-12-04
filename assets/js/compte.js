@@ -464,6 +464,7 @@
       var d = r.data;
       var eus = (d.signature && d.signature.badges) || [];
       var liste = [['premier', d.premier], ['parrain', eus.indexOf('parrain') !== -1], ['utile', eus.indexOf('utile') !== -1]];
+      if (profil && profil.verifie) liste.unshift(['verifie', true]);
       if (eus.indexOf('ambassadeur') !== -1) liste.push(['ambassadeur', true]);
       if (eus.indexOf('equipe') !== -1) liste.push(['equipe', true]);
       var ul2 = $('c-badges-liste');

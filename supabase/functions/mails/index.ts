@@ -24,6 +24,7 @@ const echap = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': 
 
 const T: Record<Langue, Record<string, string>> = {
   fr: {
+    s_rappel: 'Demain : %e', c_rappel: "Petit rappel : tu as prévu d'aller à <b>%e</b> demain%l. Pense à préparer quelques questions et ton CV, et passe nous dire bonjour si Impact est sur place !", voir_evt: "Voir l'évènement",
     s_reponse: 'Nouvelle réponse à ton sujet « %t »', c_reponse: 'Un élève a répondu à ton sujet <b>« %t »</b> sur le forum Impact :', voir_sujet: 'Lire la réponse',
     forum_titre: 'Ça discute sur le forum', voir_forum: 'Aller sur le forum',
     bonjour: 'Bonjour %p,', bonjour_seul: 'Bonjour,',
@@ -37,6 +38,7 @@ const T: Record<Langue, Record<string, string>> = {
     s_relance: 'Ton profil Impact est presque prêt', c_relance: "Tu as créé ton compte Impact il y a quelques jours, mais ton profil n'est pas encore complet. Il ne manque que quelques minutes : un profil complet te permet de postuler en un clic aux offres et aux entreprises des interviews.",
   },
   en: {
+    s_rappel: 'Tomorrow: %e', c_rappel: 'Quick reminder: you planned to go to <b>%e</b> tomorrow%l. Prepare a few questions and your CV, and come say hi if Impact is there!', voir_evt: 'See the event',
     s_reponse: 'New reply to your topic "%t"', c_reponse: 'A student replied to your topic <b>"%t"</b> on the Impact forum:', voir_sujet: 'Read the reply',
     forum_titre: 'Hot on the forum', voir_forum: 'Go to the forum',
     bonjour: 'Hi %p,', bonjour_seul: 'Hi,',
@@ -50,6 +52,7 @@ const T: Record<Langue, Record<string, string>> = {
     s_relance: 'Your Impact profile is almost ready', c_relance: 'You created your Impact account a few days ago, but your profile is not complete yet. It only takes a few minutes: a complete profile lets you apply in one click to offers and to the companies in our interviews.',
   },
   it: {
+    s_rappel: 'Domani: %e', c_rappel: 'Piccolo promemoria: hai previsto di andare a <b>%e</b> domani%l. Prepara qualche domanda e il tuo CV, e passa a salutarci se Impact è presente!', voir_evt: "Vedi l'evento",
     s_reponse: 'Nuova risposta al tuo argomento « %t »', c_reponse: 'Uno studente ha risposto al tuo argomento <b>« %t »</b> sul forum Impact:', voir_sujet: 'Leggi la risposta',
     forum_titre: 'Se ne parla sul forum', voir_forum: 'Vai al forum',
     bonjour: 'Ciao %p,', bonjour_seul: 'Ciao,',
@@ -63,6 +66,7 @@ const T: Record<Langue, Record<string, string>> = {
     s_relance: 'Il tuo profilo Impact è quasi pronto', c_relance: 'Hai creato il tuo account Impact qualche giorno fa, ma il tuo profilo non è ancora completo. Bastano pochi minuti: con un profilo completo puoi candidarti in un clic alle offerte e alle aziende delle interviste.',
   },
   de: {
+    s_rappel: 'Morgen: %e', c_rappel: 'Kleine Erinnerung: Du wolltest morgen zu <b>%e</b>%l. Bereite ein paar Fragen und deinen Lebenslauf vor und sag Hallo, wenn Impact vor Ort ist!', voir_evt: 'Zur Veranstaltung',
     s_reponse: 'Neue Antwort auf dein Thema „%t“', c_reponse: 'Jemand hat auf dein Thema <b>„%t“</b> im Impact-Forum geantwortet:', voir_sujet: 'Antwort lesen',
     forum_titre: 'Gerade im Forum', voir_forum: 'Zum Forum',
     bonjour: 'Hallo %p,', bonjour_seul: 'Hallo,',
@@ -170,6 +174,33 @@ async function hebdo() {
   return `${n} mails`;
 }
 
+// Rappel la veille d'un évènement où l'élève a cliqué « J'y vais » (lancé avec la relance quotidienne).
+async function rappels() {
+  const r = await fetch(`${SITE}/evenements.json`, { headers: { 'Cache-Control': 'no-cache' } });
+  if (!r.ok) return 0;
+  const evts: { id: string; debut: string; titre: Record<Langue, string>; ville: string; lien: string }[] = await r.json();
+  const demain = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  let n = 0;
+  for (const e of evts.filter((x) => x.debut === demain)) {
+    const { data: inscrits } = await sb.from('evenements_participants').select('etudiant_id').eq('evenement_id', e.id);
+    for (const i of inscrits ?? []) {
+      if (!(await reserver(`rappel:${e.id}:${i.etudiant_id}`, i.etudiant_id))) continue;
+      const { data: el } = await sb.from('etudiants').select('prenom, langue').eq('id', i.etudiant_id).maybeSingle();
+      const mail = await mailDe(i.etudiant_id);
+      if (!mail) continue;
+      const l = langueDe(el?.langue);
+      const t = T[l];
+      const titre = e.titre[l] || e.titre.fr;
+      const corps = `<p style="margin:0 0 16px">${t.c_rappel.replace('%e', echap(titre)).replace('%l', e.ville ? ' (' + echap(e.ville) + ')' : '')}</p>`;
+      try {
+        await envoyer(mail, t.s_rappel.replace('%e', titre), gabarit(l, el?.prenom ?? '', corps, { url: `${SITE}${prefixe(l)}/evenements/#evt-${e.id}`, texte: t.voir_evt }));
+        n++;
+      } catch (_) { /* suivant */ }
+    }
+  }
+  return n;
+}
+
 async function relance() {
   const maintenant = Date.now();
   let page = 1;
@@ -243,7 +274,7 @@ Deno.serve(async (req) => {
     let r = 'mode inconnu';
     if (corps.mode === 'statut' && corps.id) r = await statut(Number(corps.id));
     else if (corps.mode === 'hebdo') r = await hebdo();
-    else if (corps.mode === 'relance') r = await relance();
+    else if (corps.mode === 'relance') r = (await relance()) + ' + ' + (await rappels()) + ' rappels';
     else if (corps.mode === 'reponse' && corps.id) r = await reponse(Number(corps.id));
     else if (corps.mode === 'moderation') r = await moderation();
     return new Response(JSON.stringify({ ok: true, r }), { headers: { 'Content-Type': 'application/json' } });

@@ -755,6 +755,7 @@ compte:
     b_ambassadeur: "Ambasciatore"
     b_equipe: "Team Impact"
     b_a_gagner: "Badge da guadagnare"
+    b_verifie: "Profilo verificato"
     reponses_forum: "risposta/e"
     oui: "Sì"
     non: "No"
@@ -1059,6 +1060,9 @@ partenaires:
 
 postuler:
   un_clic: "Candidati in un clic"
+  evt_y_aller: "Ci vado"
+  evt_y_vais: "✓ Ci vado"
+  evt_rappel: "Riceverai un promemoria via e-mail il giorno prima."
   forum_titre: "Cosa ne dicono gli studenti"
   forum_texte: "Visibile solo agli studenti connessi, mai all'azienda. Messaggi anonimi, riletti da Impact."
   forum_vide: "Nessuno studente ha ancora parlato di %nom%. Hai fatto uno stage lì? Condividi la tua esperienza."
@@ -1138,6 +1142,7 @@ espace_entreprise:
   interets_texte: "I profili per cui avete cliccato «Mi interessa». Il team Impact vi mette in contatto."
   interets_vide: "Non avete ancora segnalato nessun profilo."
   js:
+    verifie: "Verificato da Impact"
     lien_expire: "Questo link di accesso è scaduto. Richiedetene uno nuovo qui sotto."
     lien_invalide: "Questo link di accesso non funziona più. Richiedetene uno nuovo qui sotto."
     mail_invalide: "Indicate un indirizzo e-mail valido."

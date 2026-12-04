@@ -756,6 +756,7 @@ compte:
     b_ambassadeur: "Botschafter:in"
     b_equipe: "Impact-Team"
     b_a_gagner: "Abzeichen zu gewinnen"
+    b_verifie: "Geprüftes Profil"
     reponses_forum: "Antwort(en)"
     oui: "Ja"
     non: "Nein"
@@ -1060,6 +1061,9 @@ partenaires:
 
 postuler:
   un_clic: "Mit einem Klick bewerben"
+  evt_y_aller: "Ich bin dabei"
+  evt_y_vais: "✓ Ich bin dabei"
+  evt_rappel: "Du bekommst am Vortag eine Erinnerung per E-Mail."
   forum_titre: "Was Studierende sagen"
   forum_texte: "Nur für angemeldete Studierende sichtbar, nie für das Unternehmen. Anonyme Nachrichten, von Impact geprüft."
   forum_vide: "Noch niemand hat über %nom% geschrieben. Hattest du dort ein Praktikum? Teile deine Erfahrung."
@@ -1139,6 +1143,7 @@ espace_entreprise:
   interets_texte: "Die Profile, bei denen Sie „Ich bin interessiert“ geklickt haben. Das Impact-Team stellt den Kontakt her."
   interets_vide: "Sie haben noch kein Profil markiert."
   js:
+    verifie: "Von Impact geprüft"
     lien_expire: "Dieser Anmeldelink ist abgelaufen. Fordern Sie unten einen neuen an."
     lien_invalide: "Dieser Anmeldelink funktioniert nicht mehr. Fordern Sie unten einen neuen an."
     mail_invalide: "Geben Sie eine gültige E-Mail-Adresse an."

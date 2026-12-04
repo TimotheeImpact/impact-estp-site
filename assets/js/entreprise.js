@@ -179,7 +179,7 @@
   };
   var sansAccents = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
 
-  var COLONNES = 'id, prenom, nom, ecole, ecole_autre, annee, specialite, recherche, disponibilite, duree, zone, linkedin, presentation, cv_nom, modifie_le';
+  var COLONNES = 'id, prenom, nom, ecole, ecole_autre, annee, specialite, recherche, disponibilite, duree, zone, linkedin, presentation, cv_nom, verifie, modifie_le';
   var vivier = [];
   var interets = {};
   var msg = $('e-msg');
@@ -195,7 +195,9 @@
   var carte = function (eleve, extra) {
     var li = el('li', 'eleve');
     var haut = el('div', 'eleve-haut');
-    haut.appendChild(el('h3', 'eleve-nom', (eleve.prenom + ' ' + eleve.nom).trim()));
+    var nomEl = el('h3', 'eleve-nom', (eleve.prenom + ' ' + eleve.nom).trim());
+    if (eleve.verifie) nomEl.appendChild(el('span', 'eleve-verifie', txt('verifie')));
+    haut.appendChild(nomEl);
     var ecole = eleve.ecole + (eleve.ecole_autre ? ' (' + eleve.ecole_autre + ')' : '');
     haut.appendChild(el('p', 'eleve-meta', [ecole, libelle('annees', eleve.annee), libelle('specialites', eleve.specialite)].filter(Boolean).join(' · ')));
     li.appendChild(haut);

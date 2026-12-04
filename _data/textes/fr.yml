@@ -745,6 +745,7 @@ compte:
     b_ambassadeur: "Ambassadeur"
     b_equipe: "Équipe Impact"
     b_a_gagner: "Badge à gagner"
+    b_verifie: "Profil vérifié"
     reponses_forum: "réponse(s)"
     oui: "Oui"
     non: "Non"
@@ -1049,6 +1050,9 @@ partenaires:
 
 postuler:
   un_clic: "Postuler en un clic"
+  evt_y_aller: "J'y vais"
+  evt_y_vais: "✓ J'y vais"
+  evt_rappel: "Tu recevras un rappel par mail la veille."
   forum_titre: "Ce que les élèves en disent"
   forum_texte: "Visible seulement par les élèves connectés, jamais par l'entreprise. Messages anonymes, relus par Impact."
   forum_vide: "Aucun élève n'a encore parlé de %nom%. Tu y as fait un stage ? Partage ton expérience."
@@ -1128,6 +1132,7 @@ espace_entreprise:
   interets_texte: "Les profils pour lesquels vous avez cliqué « Je suis intéressé ». L'équipe Impact vous met en relation."
   interets_vide: "Vous n'avez encore signalé aucun profil."
   js:
+    verifie: "Vérifié par Impact"
     lien_expire: "Ce lien de connexion a expiré. Demandez-en un nouveau ci-dessous."
     lien_invalide: "Ce lien de connexion ne fonctionne plus. Demandez-en un nouveau ci-dessous."
     mail_invalide: "Indiquez une adresse e-mail valide."

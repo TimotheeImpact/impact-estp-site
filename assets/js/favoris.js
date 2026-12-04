@@ -5,8 +5,9 @@
   'use strict';
   var marques = document.querySelectorAll('[data-favori]');
   var encart = document.querySelector('[data-forum-entreprise]');
+  var evts = document.querySelectorAll('[data-evenement]');
   var cfgEl = document.getElementById('postuler-config');
-  if ((!marques.length && !encart) || !cfgEl) return;
+  if ((!marques.length && !encart && !evts.length) || !cfgEl) return;
   var cfg = {};
   try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
   if (!cfg.url || !cfg.cle) return;
@@ -130,6 +131,36 @@
       });
       encart.querySelector('.forum-encart-vide').hidden = ol.children.length > 0;
       encart.hidden = false;
+    }).catch(function () { /* rien */ });
+  }
+
+  // Agenda : « J'y vais » (rappel par mail la veille)
+  if (evts.length) {
+    var mesEvts = {};
+    var bEvt = function (b, oui) {
+      b.setAttribute('aria-pressed', oui ? 'true' : 'false');
+      b.textContent = oui ? txt('evt_y_vais') : txt('evt_y_aller');
+    };
+    api('evenements_participants?select=evenement_id').then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+      if (!rows) return;
+      rows.forEach(function (x) { mesEvts[x.evenement_id] = true; });
+      evts.forEach(function (m) {
+        var id = m.getAttribute('data-evenement');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn small evt-jy-vais-btn';
+        bEvt(b, !!mesEvts[id]);
+        b.title = txt('evt_rappel');
+        b.addEventListener('click', function () {
+          var oui = b.getAttribute('aria-pressed') !== 'true';
+          bEvt(b, oui);
+          var req = oui
+            ? api('evenements_participants', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ evenement_id: id, etudiant_id: lire().user.id }) })
+            : api('evenements_participants?evenement_id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
+          req.then(function (r) { if (!r.ok && r.status !== 409) bEvt(b, !oui); }).catch(function () { bEvt(b, !oui); });
+        });
+        m.appendChild(b);
+      });
     }).catch(function () { /* rien */ });
   }
 

@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /evenements.json
+sitemap: false
+---
+{%- comment -%} Flux des évènements pour le rappel « J'y vais » de la veille (fonction « mails » de Supabase). {%- endcomment -%}
+[{%- for e in site.data.evenements -%}
+{"id":{{ e.id | jsonify }},"debut":{{ e.debut | date: "%Y-%m-%d" | jsonify }},"titre":{"fr":{{ e.titre | jsonify }},"en":{{ e.titre_en | default: e.titre | jsonify }},"it":{{ e.titre_it | default: e.titre | jsonify }},"de":{{ e.titre_de | default: e.titre | jsonify }}},"ville":{{ e.ville | default: "" | jsonify }},"lieu":{{ e.lieu | default: "" | jsonify }},"lien":{{ e.lien | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]
