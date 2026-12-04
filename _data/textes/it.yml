@@ -1259,3 +1259,82 @@ forum:
     j: g fa
     maintenant: adesso
     avec_entreprise: Su
+jeu:
+  label: Gioco del giorno
+  titre: Il mestiere misterioso
+  intro: "Un mestiere dell'edilizia o dell'energia ogni giorno. Un indizio alla volta: trovalo con meno indizi possibile."
+  consigne: "Scegli un mestiere. Ogni errore svela un nuovo indizio."
+  choix_aria: Risposte possibili
+  indice: Indizio
+  gagne_1: "Al primo colpo, bravo!"
+  gagne: "Bravo, trovato in {k} tentativi."
+  perdu: "Niente da fare oggi. Era:"
+  partager: Condividi il risultato
+  voir_itw: Guarda l'intervista su questo mestiere
+  copie: "Risultato copiato: incollalo in una storia, su LinkedIn o agli amici."
+  partage_gagne: "trovato in {k}/5"
+  partage_perdu: "non trovato"
+  serie: "Serie: {n} 🔥"
+  demain: "Prossimo mestiere tra"
+  stats_titre: Le tue statistiche
+  st_joues: Partite
+  st_gagnes: Successo
+  st_serie: Serie attuale
+  st_record: Serie migliore
+  stats_note: "I risultati restano su questo dispositivo. Torna ogni giorno per allungare la serie."
+  sans_js: "Il gioco ha bisogno di JavaScript."
+  cote_titre: Il mestiere misterioso di oggi
+  cote_texte: "Indovina il mestiere in al massimo 5 indizi. Uno nuovo ogni giorno."
+  cote_btn: Gioca
+annee:
+  cote_texte: "Il tuo 2026 in un'immagine da condividere, e la sfida #IlMioAnnoImpact."
+  cote_btn: "Vedi il mio anno"
+  label: Bilancio 2026
+  titre: Il tuo anno Impact
+  intro: "Le tue candidature, i tuoi messaggi, gli amici invitati: il tuo anno in un'immagine, pronta da condividere in una storia o su LinkedIn."
+  ferme_titre: Accedi per vedere il tuo anno
+  ferme_texte: "Il bilancio si calcola dal tuo account studente. Niente viene pubblicato senza di te: l'immagine resta sul tuo telefono finché non la condividi."
+  ferme_btn: Accedi
+  image_aria: Il tuo anno Impact in immagine
+  partager_titre: La tua immagine è pronta
+  partager_texte: "Condividila in una storia Instagram o su LinkedIn. Da computer, scaricala e poi pubblicala."
+  partager: Condividi l'immagine
+  telecharger: Scarica
+  telecharge: "Immagine scaricata: è nei tuoi download."
+  partage_texte: "Il mio anno con Impact ESTP #IlMioAnnoImpact"
+  challenge_label: Sfida
+  challenge_titre: "#IlMioAnnoImpact"
+  challenge_etapes:
+    - "Condividi l'immagine in una storia o su LinkedIn entro il 31 dicembre."
+    - "Tagga @impact.estp e aggiungi #IlMioAnnoImpact."
+    - "Invita i compagni con il tuo link di invito (in Il mio profilo)."
+  challenge_note: "Ricondivideremo le immagini più belle e i tre migliori padrini saranno messi in evidenza a gennaio."
+  jeu_texte: "Ogni mestiere misterioso trovato conta nel tuo bilancio."
+  img_titre: Il mio anno Impact
+  img_titre_prenom: "L'anno di {prenom}"
+  img_mot: Il mio anno in una parola
+  mot_audace: Audacia
+  mot_entraide: Aiuto
+  mot_reseau: Rete
+  mot_terrain: Campo
+  mot_curiosite: Curiosità
+  mot_ambition: Ambizione
+  phrase_audace: "Candidature inviate, porte che si aprono: quest'anno ci ho provato."
+  phrase_entraide: "Ho condiviso consigli e aiutato altri studenti sul forum."
+  phrase_reseau: "Ho portato i miei compagni nell'avventura Impact."
+  phrase_terrain: "Fiere, forum, incontri: quest'anno sono andato sul campo."
+  phrase_curiosite: "Ho esplorato i mestieri dell'edilizia e dell'energia da ogni lato."
+  phrase_ambition: "La mia avventura Impact comincia. Il 2027 sarà il mio anno."
+  t_candidatures: candidature inviate
+  t_messages: messaggi sul forum
+  t_utiles: risposte utili
+  t_filleuls: compagni invitati
+  t_evenements: eventi in programma
+  t_favoris: preferiti salvati
+  t_questions: domande agli ospiti
+  t_trouves: mestieri misteriosi trovati
+  t_record: giorni di serie al gioco
+  t_interviews: interviste pubblicate da Impact
+  t_entreprises: aziende sul sito
+  t_evts_impact: eventi in agenda
+  hashtag: IlMioAnnoImpact

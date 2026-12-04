@@ -1249,3 +1249,82 @@ forum:
     j: j
     maintenant: à l'instant
     avec_entreprise: Sur
+jeu:
+  label: Jeu du jour
+  titre: Le métier mystère
+  intro: "Un métier du BTP ou de l'énergie chaque jour. Un indice à la fois : trouve-le avec le moins d'indices possible."
+  consigne: "Choisis un métier. Chaque erreur dévoile un nouvel indice."
+  choix_aria: Réponses possibles
+  indice: Indice
+  gagne_1: "Du premier coup, bravo !"
+  gagne: "Bravo, trouvé en {k} essais."
+  perdu: "Raté pour aujourd'hui. C'était :"
+  partager: Partager mon résultat
+  voir_itw: Voir l'interview sur ce métier
+  copie: "Résultat copié : colle-le dans une story, sur LinkedIn ou à tes amis."
+  partage_gagne: "trouvé en {k}/5"
+  partage_perdu: "pas trouvé"
+  serie: "Série : {n} 🔥"
+  demain: "Prochain métier dans"
+  stats_titre: Tes statistiques
+  st_joues: Parties
+  st_gagnes: Réussite
+  st_serie: Série en cours
+  st_record: Meilleure série
+  stats_note: "Tes résultats restent sur cet appareil. Reviens chaque jour pour allonger ta série."
+  sans_js: "Le jeu a besoin de JavaScript pour fonctionner."
+  cote_titre: Le métier mystère du jour
+  cote_texte: "Devine le métier en 5 indices maximum. Un nouveau chaque jour."
+  cote_btn: Jouer
+annee:
+  cote_texte: "Ton bilan 2026 en une image à partager, et le challenge #MonAnnéeImpact."
+  cote_btn: "Voir mon année"
+  label: Bilan 2026
+  titre: Ton année Impact
+  intro: "Tes candidatures, tes messages, tes camarades invités : ton année résumée en une image, prête à partager en story ou sur LinkedIn."
+  ferme_titre: Connecte-toi pour voir ton année
+  ferme_texte: "Ton bilan se calcule à partir de ton compte élève. Rien n'est publié sans toi : l'image reste sur ton téléphone tant que tu ne la partages pas."
+  ferme_btn: Me connecter
+  image_aria: Ton année Impact en image
+  partager_titre: Ton image est prête
+  partager_texte: "Partage-la en story Instagram ou sur LinkedIn. Sur ordinateur, télécharge-la puis publie-la."
+  partager: Partager l'image
+  telecharger: Télécharger
+  telecharge: "Image téléchargée : elle est dans tes téléchargements."
+  partage_texte: "Mon année avec Impact ESTP #MonAnnéeImpact"
+  challenge_label: Challenge
+  challenge_titre: "#MonAnnéeImpact"
+  challenge_etapes:
+    - "Partage ton image en story ou sur LinkedIn avant le 31 décembre."
+    - "Identifie @impact.estp et ajoute #MonAnnéeImpact."
+    - "Invite tes camarades avec ton lien de parrainage (dans Mon profil)."
+  challenge_note: "On repartage les plus belles images, et les trois meilleurs parrains seront mis à l'honneur en janvier."
+  jeu_texte: "Chaque métier mystère trouvé compte dans ton bilan."
+  img_titre: Mon année Impact
+  img_titre_prenom: "L'année de {prenom}"
+  img_mot: Mon année en un mot
+  mot_audace: Audace
+  mot_entraide: Entraide
+  mot_reseau: Réseau
+  mot_terrain: Terrain
+  mot_curiosite: Curiosité
+  mot_ambition: Ambition
+  phrase_audace: "Des candidatures envoyées, des portes qui s'ouvrent : cette année, j'ai foncé."
+  phrase_entraide: "J'ai partagé mes bons plans et aidé d'autres élèves sur le forum."
+  phrase_reseau: "J'ai embarqué mes camarades dans l'aventure Impact."
+  phrase_terrain: "Salons, forums, rencontres : cette année, je suis allé·e sur le terrain."
+  phrase_curiosite: "J'ai exploré les métiers du BTP et de l'énergie sous tous les angles."
+  phrase_ambition: "Mon aventure Impact commence. 2027 sera mon année."
+  t_candidatures: candidatures envoyées
+  t_messages: messages sur le forum
+  t_utiles: réponses jugées utiles
+  t_filleuls: camarades invités
+  t_evenements: évènements au programme
+  t_favoris: favoris enregistrés
+  t_questions: questions aux invités
+  t_trouves: métiers mystère trouvés
+  t_record: jours de série au jeu
+  t_interviews: interviews publiées par Impact
+  t_entreprises: entreprises sur le site
+  t_evts_impact: évènements à l'agenda
+  hashtag: MonAnnéeImpact

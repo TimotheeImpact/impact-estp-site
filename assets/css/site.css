@@ -1552,3 +1552,63 @@ footer { padding-block: 72px 40px; }
 .eleve-verifie::before { content: "✓ "; }
 .evt-jy-vais:empty { display: none; }
 .evt-jy-vais-btn[aria-pressed="true"] { background: var(--leaf-tint); border-color: var(--leaf); color: var(--leaf-ink); }
+
+/* ---------- Le métier mystère (jeu du jour) ---------- */
+.jeu { display: grid; gap: 20px; max-width: 760px; margin-bottom: 48px; }
+.jeu-carte, .jeu-stats, .annee-boite { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 26px; }
+.jeu-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.jeu-num { font-size: 1.35rem; font-weight: 800; margin: 0; }
+.jeu-serie { font-family: var(--font-mono); font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-ink); }
+.jeu-indices { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.jeu-indices li { display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--brand-tint); font-size: 1.05rem; line-height: 1.45; }
+.jeu-indices li.nouveau { animation: jeu-entree .35s ease both; }
+.jeu-i-num { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+@keyframes jeu-entree { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .jeu-indices li.nouveau { animation: none; } }
+.jeu-consigne { color: var(--ink-soft); margin: 0 0 12px; }
+.jeu-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.jeu-option { font: 600 0.98rem/1.3 var(--font-display); text-align: left; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+.jeu-option:hover:not(:disabled) { border-color: var(--brand); }
+.jeu-option:disabled { cursor: default; }
+.jeu-option.faux { opacity: .5; text-decoration: line-through; }
+.jeu-option.juste { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); opacity: 1; }
+.jeu-fin { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.jeu-fin p { margin: 0; }
+.jeu-verdict { font-weight: 700; font-family: var(--font-display); font-size: 1.1rem; }
+.jeu-verdict.ok { color: var(--leaf-ink); }
+.jeu-reponse b { font-family: var(--font-display); font-size: 1.5rem; }
+.jeu-bref { color: var(--ink-soft); }
+.jeu-grille { font-size: 1.4rem; letter-spacing: 2px; }
+.jeu-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.jeu-msg:empty { display: none; }
+.jeu-msg { white-space: pre-line; color: var(--leaf-ink); }
+.jeu-demain { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); }
+.jeu-chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.jeu-chiffres div { background: var(--brand-tint); border-radius: var(--radius-sm); padding: 12px; text-align: center; }
+.jeu-chiffres dt { font-size: 0.8rem; color: var(--ink-soft); }
+.jeu-chiffres dd { margin: 4px 0 0; font: 800 1.5rem/1 var(--font-display); }
+@media (max-width: 560px) {
+  .jeu-carte, .jeu-stats, .annee-boite { padding: 18px 16px; }
+  .jeu-choix { grid-template-columns: 1fr; }
+  .jeu-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Ton année Impact ---------- */
+.annee { margin-bottom: 48px; }
+.annee-ferme { max-width: 760px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.annee-ferme p, .annee-boite p { margin: 0; color: var(--ink-soft); }
+.annee-app { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.annee-app[hidden] { display: none; }
+.annee-apercu canvas { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; box-shadow: var(--shadow); display: block; background: #0b2530; }
+.annee-cote { display: grid; gap: 20px; }
+.annee-boite { display: grid; gap: 10px; justify-items: start; }
+.annee-challenge ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+@media (max-width: 760px) {
+  .annee-app { grid-template-columns: 1fr; }
+  .annee-apercu { max-width: 340px; margin: 0 auto; width: 100%; }
+}
+.jeu-accueil-carte { display: grid; gap: 6px; justify-items: start; padding: 22px 26px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; max-width: 760px; transition: border-color .15s; }
+.jeu-accueil-carte:hover { border-color: var(--brand); }
+.jeu-accueil-t { font: 800 1.35rem/1.2 var(--font-display); }
+.jeu-accueil-x { color: var(--ink-soft); }
+.jeu-accueil-carte .btn { margin-top: 6px; }

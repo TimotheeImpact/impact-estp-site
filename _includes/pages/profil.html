@@ -323,6 +323,16 @@
         <a class="cote-itw" href="{{ tr.url | relative_url }}">{% if _ytid != "" %}<span class="cote-itw-vignette"><img src="https://i.ytimg.com/vi/{{ _ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" loading="lazy" width="480" height="360"></span>{% endif %}<b>{{ _itw.invite }}</b><span>{{ tr.title }}</span><span class="cote-petit">{{ _itw.entreprise }}</span></a>
       </section>
       {%- endif %}
+      <section class="cote-carte cote-annee">
+        <h2 class="cote-t">{{ t.annee.titre }}</h2>
+        <p class="cote-petit">{{ t.annee.cote_texte }}</p>
+        <a class="btn small primary" href="{{ p | append: '/mon-annee/' | relative_url }}">{{ t.annee.cote_btn }}</a>
+      </section>
+      <section class="cote-carte">
+        <h2 class="cote-t">{{ t.jeu.cote_titre }}</h2>
+        <p class="cote-petit">{{ t.jeu.cote_texte }}</p>
+        <a class="cote-lien" href="{{ p | append: '/jeu/' | relative_url }}">{{ t.jeu.cote_btn }} →</a>
+      </section>
       <section class="cote-carte cote-forum" id="c-forum">
         <h2 class="cote-t">{{ c.cote_forum }}</h2>
         <ul class="cote-forum-liste" id="c-forum-liste"></ul>

@@ -1259,3 +1259,82 @@ forum:
     j: d ago
     maintenant: just now
     avec_entreprise: About
+jeu:
+  label: Daily game
+  titre: Mystery job
+  intro: "One construction or energy job every day. One clue at a time: find it with as few clues as possible."
+  consigne: "Pick a job. Each wrong answer reveals a new clue."
+  choix_aria: Possible answers
+  indice: Clue
+  gagne_1: "First try, well done!"
+  gagne: "Well done, found in {k} tries."
+  perdu: "Not today. It was:"
+  partager: Share my result
+  voir_itw: Watch the interview about this job
+  copie: "Result copied: paste it in a story, on LinkedIn or to your friends."
+  partage_gagne: "found in {k}/5"
+  partage_perdu: "not found"
+  serie: "Streak: {n} 🔥"
+  demain: "Next job in"
+  stats_titre: Your stats
+  st_joues: Played
+  st_gagnes: Win rate
+  st_serie: Current streak
+  st_record: Best streak
+  stats_note: "Your results stay on this device. Come back every day to grow your streak."
+  sans_js: "The game needs JavaScript to work."
+  cote_titre: Today's mystery job
+  cote_texte: "Guess the job in 5 clues or fewer. A new one every day."
+  cote_btn: Play
+annee:
+  cote_texte: "Your 2026 recap in one image to share, plus the #MyImpactYear challenge."
+  cote_btn: "See my year"
+  label: 2026 recap
+  titre: Your Impact year
+  intro: "Your applications, your posts, the friends you invited: your year in one image, ready to share in a story or on LinkedIn."
+  ferme_titre: Sign in to see your year
+  ferme_texte: "Your recap is built from your student account. Nothing is published without you: the image stays on your phone until you share it."
+  ferme_btn: Sign in
+  image_aria: Your Impact year as an image
+  partager_titre: Your image is ready
+  partager_texte: "Share it as an Instagram story or on LinkedIn. On a computer, download it and then post it."
+  partager: Share the image
+  telecharger: Download
+  telecharge: "Image downloaded: it's in your downloads."
+  partage_texte: "My year with Impact ESTP #MyImpactYear"
+  challenge_label: Challenge
+  challenge_titre: "#MyImpactYear"
+  challenge_etapes:
+    - "Share your image in a story or on LinkedIn before 31 December."
+    - "Tag @impact.estp and add #MyImpactYear."
+    - "Invite your classmates with your referral link (in My profile)."
+  challenge_note: "We'll reshare the best images, and the top three referrers will be featured in January."
+  jeu_texte: "Every mystery job you find counts in your recap."
+  img_titre: My Impact year
+  img_titre_prenom: "{prenom}'s year"
+  img_mot: My year in one word
+  mot_audace: Boldness
+  mot_entraide: Teamwork
+  mot_reseau: Network
+  mot_terrain: Field
+  mot_curiosite: Curiosity
+  mot_ambition: Ambition
+  phrase_audace: "Applications sent, doors opening: this year, I went for it."
+  phrase_entraide: "I shared tips and helped other students on the forum."
+  phrase_reseau: "I brought my classmates along on the Impact journey."
+  phrase_terrain: "Fairs, forums, meetups: this year, I got out into the field."
+  phrase_curiosite: "I explored construction and energy jobs from every angle."
+  phrase_ambition: "My Impact journey is starting. 2027 will be my year."
+  t_candidatures: applications sent
+  t_messages: forum posts
+  t_utiles: replies marked useful
+  t_filleuls: classmates invited
+  t_evenements: events planned
+  t_favoris: saved favourites
+  t_questions: questions for guests
+  t_trouves: mystery jobs found
+  t_record: day game streak
+  t_interviews: interviews published by Impact
+  t_entreprises: companies on the site
+  t_evts_impact: events in the calendar
+  hashtag: MyImpactYear

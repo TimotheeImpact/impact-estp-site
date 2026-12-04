@@ -155,6 +155,15 @@
 </section>
 {%- endif %}
 
+<section class="block jeu-accueil" aria-labelledby="t-jeu-acc">
+  <a class="jeu-accueil-carte" href="{{ p | append: '/jeu/' | relative_url }}">
+    <span class="label">{{ t.jeu.label }}</span>
+    <span class="jeu-accueil-t" id="t-jeu-acc">{{ t.jeu.cote_titre }}</span>
+    <span class="jeu-accueil-x">{{ t.jeu.cote_texte }}</span>
+    <span class="btn small primary">{{ t.jeu.cote_btn }}</span>
+  </a>
+</section>
+
 {%- assign _auj = site.time | date: "%Y-%m-%d" %}
 {%- assign evts_a_venir = site.data.evenements | where_exp: "e", "e.fin >= _auj" | sort: "debut" %}
 {%- if evts_a_venir.size > 0 %}

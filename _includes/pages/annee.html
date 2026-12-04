@@ -1,0 +1,57 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign a = t.annee -%}
+{%- assign _itws = site.interviews | where_exp: "i", "i.youtube != ''" -%}
+{%- assign _evts = site.data.evenements | size -%}
+{%- comment -%}
+  Ton année Impact (façon « Wrapped ») : une image 1080 × 1920 à partager en story ou sur LinkedIn.
+  assets/js/annee.js lit les chiffres de l'élève connecté (ses propres données seulement) et dessine l'image dans le navigateur.
+  Rien n'est envoyé ailleurs : l'image n'existe que sur l'appareil de l'élève jusqu'à ce qu'il la partage.
+{%- endcomment %}
+<div class="page-head">
+  <p class="label">{{ a.label }}</p>
+  <h1>{{ a.titre }}</h1>
+  <p class="intro">{{ a.intro }}</p>
+</div>
+
+<div class="annee" id="annee" data-interviews="{{ _itws | size }}" data-entreprises="{{ site.entreprises | size }}" data-evenements="{{ _evts }}" data-site="{{ site.url | replace: 'https://', '' | replace: 'http://', '' }}">
+  <script type="application/json" id="annee-textes">{{ a | jsonify }}</script>
+
+  <section class="annee-boite annee-ferme" id="a-ferme">
+    <h2 class="sheet-title">{{ a.ferme_titre }}</h2>
+    <p>{{ a.ferme_texte }}</p>
+    <a class="btn primary" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ a.ferme_btn }}</a>
+  </section>
+
+  <div class="annee-app" id="a-app" hidden>
+    <div class="annee-apercu">
+      <canvas id="a-canvas" width="1080" height="1920" role="img" aria-label="{{ a.image_aria }}"></canvas>
+    </div>
+    <div class="annee-cote">
+      <section class="annee-boite">
+        <h2 class="sheet-title">{{ a.partager_titre }}</h2>
+        <p>{{ a.partager_texte }}</p>
+        <div class="jeu-actions">
+          <button type="button" class="btn primary" id="a-partager">{{ a.partager }}</button>
+          <button type="button" class="btn" id="a-telecharger">{{ a.telecharger }}</button>
+        </div>
+        <p class="jeu-msg" id="a-msg" role="status"></p>
+      </section>
+      <section class="annee-boite annee-challenge">
+        <p class="label">{{ a.challenge_label }}</p>
+        <h2 class="sheet-title">{{ a.challenge_titre }}</h2>
+        <ol>
+          {%- for e in a.challenge_etapes %}
+          <li>{{ e }}</li>
+          {%- endfor %}
+        </ol>
+        <p class="cote-petit">{{ a.challenge_note }}</p>
+      </section>
+      <section class="annee-boite">
+        <h2 class="sheet-title">{{ t.jeu.cote_titre }}</h2>
+        <p>{{ a.jeu_texte }}</p>
+        <a class="btn" href="{{ p | append: '/jeu/' | relative_url }}">{{ t.jeu.cote_btn }}</a>
+      </section>
+    </div>
+  </div>
+</div>

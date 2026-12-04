@@ -1,0 +1,765 @@
+# Le métier mystère : un métier par jour, dans cet ordre (jour 1 = 5 décembre 2026, puis on boucle).
+# Chaque métier : 5 indices du plus vague au plus précis, et une phrase « en bref » montrée à la fin.
+# Pour ajouter un métier : copier un bloc, le placer en fin de liste, remplir les 4 langues.
+# interview (facultatif) : slug d'une interview publiée qui parle de ce métier.
+
+- id: conducteur-travaux
+  fr:
+    nom: Conducteur de travaux
+    indices:
+      - Je passe plus de temps au téléphone qu'au bureau.
+      - Je tiens le budget, le planning et la sécurité d'une opération.
+      - Je pilote plusieurs chefs de chantier et des sous-traitants.
+      - Je suis l'interlocuteur du client et du maître d'œuvre en réunion de chantier.
+      - Après quelques années comme ingénieur travaux, c'est souvent mon titre.
+    bref: Il est responsable d'un ou plusieurs chantiers de A à Z, de la préparation à la livraison.
+  en:
+    nom: Site manager
+    indices:
+      - I spend more time on the phone than at a desk.
+      - I own the budget, schedule and safety of a project.
+      - I manage several foremen and subcontractors.
+      - I represent the contractor in site meetings with the client.
+      - After a few years as a works engineer, this is often my title.
+    bref: Responsible for one or more construction projects from preparation to handover.
+  it:
+    nom: Direttore di cantiere
+    indices:
+      - Passo più tempo al telefono che in ufficio.
+      - Gestisco budget, tempi e sicurezza di un'opera.
+      - Coordino diversi capicantiere e subappaltatori.
+      - Rappresento l'impresa nelle riunioni di cantiere con il committente.
+      - Dopo qualche anno da ingegnere di cantiere, spesso è il mio titolo.
+    bref: Responsabile di uno o più cantieri dalla preparazione alla consegna.
+  de:
+    nom: Bauleiter
+    indices:
+      - Ich telefoniere mehr, als ich am Schreibtisch sitze.
+      - Ich verantworte Budget, Zeitplan und Sicherheit eines Bauvorhabens.
+      - Ich steuere mehrere Poliere und Nachunternehmer.
+      - In der Baubesprechung vertrete ich die Baufirma gegenüber dem Bauherrn.
+      - Nach ein paar Jahren als Bauingenieur ist das oft mein Titel.
+    bref: Verantwortet eine oder mehrere Baustellen von der Vorbereitung bis zur Übergabe.
+
+- id: bim-manager
+  interview: autodesk-bim-aec
+  fr:
+    nom: BIM manager
+    indices:
+      - Mon métier n'existait presque pas il y a quinze ans.
+      - Je travaille surtout sur ordinateur, mais pour le chantier.
+      - Je fixe les règles pour que tous les intervenants partagent les mêmes données.
+      - Je détecte les conflits entre une gaine et une poutre avant qu'ils arrivent sur le chantier.
+      - Ma maquette numérique en 3D est le cœur du projet.
+    bref: Il organise la maquette numérique du bâtiment et la façon dont toute l'équipe la partage.
+  en:
+    nom: BIM manager
+    indices:
+      - My job barely existed fifteen years ago.
+      - I mostly work on a computer, but for the job site.
+      - I set the rules so every party shares the same data.
+      - I spot clashes between a duct and a beam before they reach the site.
+      - My 3D digital model is the heart of the project.
+    bref: Organises the building's digital model and how the whole team shares it.
+  it:
+    nom: BIM manager
+    indices:
+      - Il mio mestiere quasi non esisteva quindici anni fa.
+      - Lavoro soprattutto al computer, ma per il cantiere.
+      - Stabilisco le regole perché tutti condividano gli stessi dati.
+      - Individuo i conflitti tra un condotto e una trave prima che arrivino in cantiere.
+      - Il mio modello digitale 3D è il cuore del progetto.
+    bref: Organizza il modello digitale dell'edificio e il modo in cui tutto il team lo condivide.
+  de:
+    nom: BIM-Manager
+    indices:
+      - Meinen Beruf gab es vor fünfzehn Jahren kaum.
+      - Ich arbeite meist am Computer, aber für die Baustelle.
+      - Ich lege fest, wie alle Beteiligten dieselben Daten teilen.
+      - Kollisionen zwischen Lüftungskanal und Träger finde ich, bevor sie auf die Baustelle kommen.
+      - Mein digitales 3D-Modell ist das Herz des Projekts.
+    bref: Organisiert das digitale Gebäudemodell und wie das ganze Team damit arbeitet.
+
+- id: ingenieur-structure
+  fr:
+    nom: Ingénieur structure
+    indices:
+      - Si je me trompe, cela peut se voir… des années plus tard.
+      - Je passe mes journées avec des logiciels de calcul.
+      - Je parle de charges, de flèches et de descentes de charges.
+      - Je dimensionne poutres, poteaux et fondations.
+      - Je garantis que le bâtiment tient debout.
+    bref: Il calcule et dimensionne l'ossature d'un ouvrage pour qu'il résiste à tout ce qu'il subira.
+  en:
+    nom: Structural engineer
+    indices:
+      - If I get it wrong, it might show… years later.
+      - I spend my days with calculation software.
+      - I talk about loads, deflection and load paths.
+      - I size beams, columns and foundations.
+      - I make sure the building stays standing.
+    bref: Calculates and sizes a structure so it withstands everything it will face.
+  it:
+    nom: Ingegnere strutturista
+    indices:
+      - Se sbaglio, si potrebbe vedere… anni dopo.
+      - Passo le giornate con software di calcolo.
+      - Parlo di carichi, frecce e percorsi dei carichi.
+      - Dimensiono travi, pilastri e fondazioni.
+      - Garantisco che l'edificio stia in piedi.
+    bref: Calcola e dimensiona la struttura di un'opera perché resista a tutto ciò che subirà.
+  de:
+    nom: Tragwerksplaner
+    indices:
+      - Wenn ich mich irre, merkt man es vielleicht… Jahre später.
+      - Ich verbringe meine Tage mit Berechnungssoftware.
+      - Ich rede von Lasten, Durchbiegung und Lastabtragung.
+      - Ich bemesse Träger, Stützen und Fundamente.
+      - Ich sorge dafür, dass das Gebäude stehen bleibt.
+    bref: Berechnet und bemisst das Tragwerk, damit es allen Belastungen standhält.
+
+- id: geometre
+  fr:
+    nom: Géomètre-topographe
+    indices:
+      - Je suis souvent le premier arrivé sur un terrain.
+      - Je travaille dehors par tous les temps, avec un trépied.
+      - Mon outil préféré s'appelle une station totale.
+      - Je fixe les limites des propriétés et les points de repère du chantier.
+      - Je mesure et je dessine le terrain au centimètre près.
+    bref: Il mesure le terrain et implante l'ouvrage pour que tout soit construit au bon endroit.
+  en:
+    nom: Land surveyor
+    indices:
+      - I am often the first person on a site.
+      - I work outdoors in all weather, with a tripod.
+      - My favourite tool is called a total station.
+      - I set property boundaries and the site's reference points.
+      - I measure and map the land to the centimetre.
+    bref: Measures the land and sets out the works so everything is built in the right place.
+  it:
+    nom: Geometra topografo
+    indices:
+      - Sono spesso il primo ad arrivare su un terreno.
+      - Lavoro all'aperto con ogni tempo, con un treppiede.
+      - Il mio strumento preferito si chiama stazione totale.
+      - Fisso i confini delle proprietà e i capisaldi del cantiere.
+      - Misuro e disegno il terreno al centimetro.
+    bref: Misura il terreno e traccia l'opera perché tutto sia costruito nel posto giusto.
+  de:
+    nom: Vermessungsingenieur
+    indices:
+      - Ich bin oft der Erste auf einem Grundstück.
+      - Ich arbeite bei jedem Wetter draußen, mit einem Stativ.
+      - Mein Lieblingswerkzeug heißt Totalstation.
+      - Ich lege Grundstücksgrenzen und Festpunkte der Baustelle fest.
+      - Ich vermesse das Gelände auf den Zentimeter genau.
+    bref: Vermisst das Gelände und steckt das Bauwerk ab, damit alles am richtigen Ort entsteht.
+
+- id: economiste
+  fr:
+    nom: Économiste de la construction
+    indices:
+      - Les chiffres me parlent plus que les plans… mais j'ai besoin des deux.
+      - J'interviens avant même que le premier coup de pelle soit donné.
+      - Je rédige des descriptifs et des bordereaux de prix.
+      - Je compare les offres des entreprises lors des appels d'offres.
+      - Je dis combien va coûter un bâtiment, poste par poste.
+    bref: Il estime et suit le coût d'un projet de construction, de l'esquisse au décompte final.
+  en:
+    nom: Quantity surveyor
+    indices:
+      - Numbers speak to me more than drawings… but I need both.
+      - I step in before the first shovel hits the ground.
+      - I write specifications and bills of quantities.
+      - I compare contractors' bids during tenders.
+      - I say how much a building will cost, item by item.
+    bref: Estimates and tracks the cost of a construction project, from sketch to final account.
+  it:
+    nom: Computista
+    indices:
+      - I numeri mi parlano più dei disegni… ma mi servono entrambi.
+      - Intervengo prima ancora del primo colpo di pala.
+      - Redigo capitolati ed elenchi prezzi.
+      - Confronto le offerte delle imprese nelle gare d'appalto.
+      - Dico quanto costerà un edificio, voce per voce.
+    bref: Stima e segue il costo di un progetto edilizio, dallo schizzo al consuntivo finale.
+  de:
+    nom: Baukostenplaner
+    indices:
+      - Zahlen sagen mir mehr als Pläne… aber ich brauche beides.
+      - Ich bin dabei, bevor der erste Spatenstich erfolgt.
+      - Ich schreibe Leistungsbeschreibungen und Leistungsverzeichnisse.
+      - Ich vergleiche die Angebote der Firmen bei Ausschreibungen.
+      - Ich sage, was ein Gebäude kostet, Position für Position.
+    bref: Schätzt und verfolgt die Kosten eines Bauprojekts, vom Entwurf bis zur Schlussrechnung.
+
+- id: chef-projet-pv
+  fr:
+    nom: Chef de projet photovoltaïque
+    indices:
+      - Mon secteur a beaucoup grandi en France ces dernières années.
+      - Je jongle entre raccordement au réseau, permis et chantier.
+      - Je surveille la météo… mais pas pour savoir s'il fera beau ce week-end.
+      - Je parle en mégawatts-crête.
+      - Je construis des centrales solaires.
+    bref: Il mène la construction d'une centrale solaire, des études jusqu'à la mise en service.
+  en:
+    nom: Solar project manager
+    indices:
+      - My sector has grown a lot in recent years.
+      - I juggle grid connection, permits and construction.
+      - I watch the weather… but not to plan my weekend.
+      - I talk in megawatts-peak.
+      - I build solar power plants.
+    bref: Leads the construction of a solar plant, from studies to commissioning.
+  it:
+    nom: Project manager fotovoltaico
+    indices:
+      - Il mio settore è cresciuto molto negli ultimi anni.
+      - Mi destreggio tra allaccio alla rete, permessi e cantiere.
+      - Guardo il meteo… ma non per il fine settimana.
+      - Parlo in megawatt di picco.
+      - Costruisco centrali solari.
+    bref: Guida la costruzione di una centrale solare, dagli studi alla messa in servizio.
+  de:
+    nom: Projektleiter Photovoltaik
+    indices:
+      - Meine Branche ist in den letzten Jahren stark gewachsen.
+      - Ich jongliere mit Netzanschluss, Genehmigungen und Baustelle.
+      - Ich schaue aufs Wetter… aber nicht fürs Wochenende.
+      - Ich rechne in Megawatt-Peak.
+      - Ich baue Solarparks.
+    bref: Leitet den Bau eines Solarparks, von der Planung bis zur Inbetriebnahme.
+
+- id: geotechnicien
+  fr:
+    nom: Ingénieur géotechnicien
+    indices:
+      - Ce que j'étudie, personne ne le voit une fois le projet fini.
+      - Je fais réaliser des forages et des essais.
+      - Je parle d'argiles, de nappes phréatiques et de tassements.
+      - Je dis au concepteur quel type de fondations choisir.
+      - Je connais le sol mieux que personne.
+    bref: Il étudie le sol et le sous-sol pour choisir des fondations sûres.
+  en:
+    nom: Geotechnical engineer
+    indices:
+      - Nobody sees what I study once the project is finished.
+      - I order boreholes and tests.
+      - I talk about clays, groundwater and settlement.
+      - I tell designers which foundations to choose.
+      - I know the ground better than anyone.
+    bref: Studies the soil and subsoil to choose safe foundations.
+  it:
+    nom: Ingegnere geotecnico
+    indices:
+      - Ciò che studio, nessuno lo vede a progetto finito.
+      - Faccio eseguire sondaggi e prove.
+      - Parlo di argille, falde e cedimenti.
+      - Dico al progettista che fondazioni scegliere.
+      - Conosco il terreno meglio di chiunque.
+    bref: Studia il suolo e il sottosuolo per scegliere fondazioni sicure.
+  de:
+    nom: Geotechniker
+    indices:
+      - Was ich untersuche, sieht nach Projektende niemand mehr.
+      - Ich lasse Bohrungen und Versuche durchführen.
+      - Ich rede von Tonen, Grundwasser und Setzungen.
+      - Ich sage den Planern, welche Gründung sie wählen sollen.
+      - Ich kenne den Baugrund besser als jeder andere.
+    bref: Untersucht Boden und Untergrund, um sichere Gründungen zu wählen.
+
+- id: ingenieur-methodes
+  fr:
+    nom: Ingénieur méthodes
+    indices:
+      - Je prépare le terrain… sans jamais tenir une pelle.
+      - Je cherche la façon la plus sûre et la moins chère de construire.
+      - Je choisis les grues, les coffrages et les phasages.
+      - Je dessine les plans d'installation de chantier.
+      - Je décide « comment » on construit, avant que le chantier démarre.
+    bref: Il conçoit les modes opératoires et l'organisation d'un chantier avant son démarrage.
+  en:
+    nom: Methods engineer
+    indices:
+      - I prepare the ground… without ever holding a shovel.
+      - I look for the safest and cheapest way to build.
+      - I choose cranes, formwork and phasing.
+      - I draw the site layout plans.
+      - I decide "how" it gets built, before works start.
+    bref: Designs construction methods and site organisation before works begin.
+  it:
+    nom: Ingegnere metodi
+    indices:
+      - Preparo il terreno… senza mai tenere una pala.
+      - Cerco il modo più sicuro ed economico di costruire.
+      - Scelgo gru, casseforme e fasi di lavoro.
+      - Disegno i layout del cantiere.
+      - Decido "come" si costruisce, prima che il cantiere parta.
+    bref: Progetta i metodi costruttivi e l'organizzazione del cantiere prima dell'avvio.
+  de:
+    nom: Arbeitsvorbereiter
+    indices:
+      - Ich bereite den Boden vor… ohne je eine Schaufel zu halten.
+      - Ich suche den sichersten und günstigsten Weg zu bauen.
+      - Ich wähle Kräne, Schalungen und Bauphasen.
+      - Ich zeichne die Baustelleneinrichtungspläne.
+      - Ich entscheide, „wie" gebaut wird, bevor die Baustelle startet.
+    bref: Plant Bauverfahren und Baustellenorganisation vor Baubeginn.
+
+- id: responsable-qse
+  fr:
+    nom: Responsable QSE
+    indices:
+      - Mon meilleur jour, c'est quand il ne se passe rien.
+      - Je fais des audits et des visites surprises.
+      - Je parle de normes ISO, de déchets et d'accidents du travail.
+      - Je forme les équipes au port des équipements de protection.
+      - "Qualité, sécurité, environnement : c'est mon nom."
+    bref: Il fait progresser la qualité, la sécurité et le respect de l'environnement dans l'entreprise.
+  en:
+    nom: HSE manager
+    indices:
+      - My best day is when nothing happens.
+      - I run audits and surprise visits.
+      - I talk about ISO standards, waste and workplace accidents.
+      - I train teams to wear protective equipment.
+      - "Health, safety, environment: that's my name."
+    bref: Improves quality, safety and environmental performance across the company.
+  it:
+    nom: Responsabile QHSE
+    indices:
+      - Il mio giorno migliore è quando non succede niente.
+      - Faccio audit e visite a sorpresa.
+      - Parlo di norme ISO, rifiuti e infortuni.
+      - Formo le squadre all'uso dei dispositivi di protezione.
+      - "Qualità, sicurezza, ambiente: è il mio nome."
+    bref: Migliora qualità, sicurezza e rispetto dell'ambiente nell'impresa.
+  de:
+    nom: QHSE-Manager
+    indices:
+      - Mein bester Tag ist, wenn nichts passiert.
+      - Ich mache Audits und Überraschungsbesuche.
+      - Ich rede von ISO-Normen, Abfall und Arbeitsunfällen.
+      - Ich schule die Teams im Tragen von Schutzausrüstung.
+      - "Qualität, Sicherheit, Umwelt: das ist mein Name."
+    bref: Verbessert Qualität, Arbeitssicherheit und Umweltschutz im Unternehmen.
+
+- id: promoteur
+  fr:
+    nom: Responsable de programmes immobiliers
+    indices:
+      - Je ne construis pas moi-même, mais tout part de moi.
+      - Je cherche des terrains et je négocie avec les mairies.
+      - Je monte le bilan financier d'une opération.
+      - Je vends des logements avant qu'ils existent.
+      - Je travaille chez un promoteur.
+    bref: Il conduit une opération immobilière, du terrain acheté jusqu'aux clés remises.
+  en:
+    nom: Property development manager
+    indices:
+      - I don't build anything myself, but it all starts with me.
+      - I look for land and negotiate with local councils.
+      - I put together a project's financial plan.
+      - I sell homes before they exist.
+      - I work for a property developer.
+    bref: Runs a real estate development, from buying the land to handing over the keys.
+  it:
+    nom: Responsabile sviluppo immobiliare
+    indices:
+      - Non costruisco io, ma tutto parte da me.
+      - Cerco terreni e tratto con i comuni.
+      - Imposto il piano finanziario di un'operazione.
+      - Vendo case prima che esistano.
+      - Lavoro per un promotore immobiliare.
+    bref: Guida un'operazione immobiliare, dal terreno acquistato alla consegna delle chiavi.
+  de:
+    nom: Projektentwickler Immobilien
+    indices:
+      - Ich baue nicht selbst, aber alles beginnt bei mir.
+      - Ich suche Grundstücke und verhandle mit Gemeinden.
+      - Ich erstelle die Wirtschaftlichkeitsrechnung eines Projekts.
+      - Ich verkaufe Wohnungen, bevor es sie gibt.
+      - Ich arbeite bei einem Bauträger.
+    bref: Führt ein Immobilienprojekt vom Grundstückskauf bis zur Schlüsselübergabe.
+
+- id: thermicien
+  fr:
+    nom: Ingénieur thermicien
+    indices:
+      - On me consulte quand on a trop chaud… ou trop froid.
+      - Je calcule des besoins de chauffage et de climatisation.
+      - Les réglementations environnementales m'occupent beaucoup.
+      - Je choisis entre pompe à chaleur, chaudière ou réseau de chaleur.
+      - Je fais la chasse aux kilowattheures perdus dans le bâtiment.
+    bref: Il conçoit le chauffage, la ventilation et la performance énergétique des bâtiments.
+  en:
+    nom: Building energy engineer
+    indices:
+      - People call me when it's too hot… or too cold.
+      - I calculate heating and cooling needs.
+      - Environmental regulations keep me busy.
+      - I choose between heat pump, boiler or district heating.
+      - I hunt down wasted kilowatt-hours in buildings.
+    bref: Designs heating, ventilation and the energy performance of buildings.
+  it:
+    nom: Ingegnere termotecnico
+    indices:
+      - Mi chiamano quando fa troppo caldo… o troppo freddo.
+      - Calcolo i fabbisogni di riscaldamento e raffrescamento.
+      - Le normative ambientali mi tengono occupato.
+      - Scelgo tra pompa di calore, caldaia o teleriscaldamento.
+      - Do la caccia ai kilowattora sprecati negli edifici.
+    bref: Progetta riscaldamento, ventilazione e prestazione energetica degli edifici.
+  de:
+    nom: TGA-Ingenieur
+    indices:
+      - Man ruft mich, wenn es zu warm… oder zu kalt ist.
+      - Ich berechne Heiz- und Kühlbedarf.
+      - Umweltvorschriften halten mich auf Trab.
+      - Ich wähle zwischen Wärmepumpe, Kessel oder Fernwärme.
+      - Ich jage verschwendete Kilowattstunden in Gebäuden.
+    bref: Plant Heizung, Lüftung und die Energieeffizienz von Gebäuden.
+
+- id: chef-chantier
+  fr:
+    nom: Chef de chantier
+    indices:
+      - Je commence souvent ma journée avant 7 h.
+      - Je connais chaque compagnon de mon équipe.
+      - Je fais le lien entre les plans et la réalité du terrain.
+      - Je réceptionne les livraisons et je répartis le travail du jour.
+      - Je dirige les équipes sur place, au quotidien.
+    bref: Il encadre les ouvriers sur le terrain et fait avancer le chantier chaque jour.
+  en:
+    nom: Site foreman
+    indices:
+      - I often start my day before 7 am.
+      - I know every worker on my team.
+      - I bridge the drawings and reality on the ground.
+      - I receive deliveries and assign the day's work.
+      - I lead the crews on site, every day.
+    bref: Leads the workers on the ground and keeps the site moving every day.
+  it:
+    nom: Capocantiere
+    indices:
+      - Spesso comincio la giornata prima delle 7.
+      - Conosco ogni operaio della mia squadra.
+      - Faccio da ponte tra i disegni e la realtà del cantiere.
+      - Ricevo le forniture e distribuisco il lavoro del giorno.
+      - Dirigo le squadre sul posto, ogni giorno.
+    bref: Guida gli operai sul campo e fa avanzare il cantiere ogni giorno.
+  de:
+    nom: Polier
+    indices:
+      - Mein Tag beginnt oft vor 7 Uhr.
+      - Ich kenne jeden Arbeiter in meinem Team.
+      - Ich verbinde die Pläne mit der Wirklichkeit vor Ort.
+      - Ich nehme Lieferungen an und verteile die Arbeit des Tages.
+      - Ich führe die Kolonnen vor Ort, jeden Tag.
+    bref: Führt die Arbeiter vor Ort und bringt die Baustelle täglich voran.
+
+- id: ingenieur-eolien
+  fr:
+    nom: Ingénieur éolien
+    indices:
+      - Je travaille parfois à plus de 100 mètres de haut.
+      - Les oiseaux et les paysages font partie de mes études d'impact.
+      - Je parle de mâts de mesure et de facteur de charge.
+      - Mes projets peuvent être en mer ou sur terre.
+      - Le vent est ma matière première.
+    bref: Il développe, construit ou exploite des parcs éoliens, à terre ou en mer.
+  en:
+    nom: Wind energy engineer
+    indices:
+      - I sometimes work more than 100 metres up.
+      - Birds and landscapes are part of my impact studies.
+      - I talk about met masts and capacity factor.
+      - My projects can be offshore or onshore.
+      - Wind is my raw material.
+    bref: Develops, builds or operates wind farms, onshore or offshore.
+  it:
+    nom: Ingegnere eolico
+    indices:
+      - A volte lavoro a più di 100 metri d'altezza.
+      - Uccelli e paesaggi fanno parte dei miei studi d'impatto.
+      - Parlo di torri anemometriche e fattore di capacità.
+      - I miei progetti possono essere in mare o a terra.
+      - Il vento è la mia materia prima.
+    bref: Sviluppa, costruisce o gestisce parchi eolici, a terra o in mare.
+  de:
+    nom: Windenergie-Ingenieur
+    indices:
+      - Ich arbeite manchmal in über 100 Metern Höhe.
+      - Vögel und Landschaft gehören zu meinen Umweltgutachten.
+      - Ich rede von Messmasten und Kapazitätsfaktor.
+      - Meine Projekte liegen an Land oder auf See.
+      - Wind ist mein Rohstoff.
+    bref: Entwickelt, baut oder betreibt Windparks an Land oder auf See.
+
+- id: ouvrages-art
+  fr:
+    nom: Ingénieur ouvrages d'art
+    indices:
+      - Mes réalisations peuvent durer plus de cent ans.
+      - Je travaille souvent pour les routes et les voies ferrées.
+      - Je parle de précontrainte, de piles et de tabliers.
+      - J'inspecte aussi des ouvrages anciens pour vérifier leur état.
+      - Je conçois des ponts.
+    bref: Il conçoit, construit ou entretient les ponts, viaducs et autres grands ouvrages.
+  en:
+    nom: Bridge engineer
+    indices:
+      - My work can last more than a hundred years.
+      - I often work for roads and railways.
+      - I talk about prestressing, piers and decks.
+      - I also inspect old structures to check their condition.
+      - I design bridges.
+    bref: Designs, builds or maintains bridges, viaducts and other major structures.
+  it:
+    nom: Ingegnere di ponti
+    indices:
+      - Le mie opere possono durare più di cento anni.
+      - Lavoro spesso per strade e ferrovie.
+      - Parlo di precompressione, pile e impalcati.
+      - Ispeziono anche opere vecchie per verificarne lo stato.
+      - Progetto ponti.
+    bref: Progetta, costruisce o mantiene ponti, viadotti e altre grandi opere.
+  de:
+    nom: Brückenbauingenieur
+    indices:
+      - Meine Bauwerke können über hundert Jahre halten.
+      - Ich arbeite oft für Straßen und Bahnstrecken.
+      - Ich rede von Vorspannung, Pfeilern und Überbauten.
+      - Ich prüfe auch alte Bauwerke auf ihren Zustand.
+      - Ich plane Brücken.
+    bref: Plant, baut oder unterhält Brücken, Viadukte und andere Ingenieurbauwerke.
+
+- id: reseaux-electriques
+  fr:
+    nom: Ingénieur réseaux électriques
+    indices:
+      - Quand je fais bien mon travail, personne ne s'en rend compte.
+      - Je pense en kilovolts.
+      - Je travaille sur des postes de transformation et des lignes.
+      - Je raccorde les nouvelles centrales solaires et éoliennes.
+      - J'amène l'électricité jusqu'à vous.
+    bref: Il conçoit et renforce les réseaux qui transportent et distribuent l'électricité.
+  en:
+    nom: Power grid engineer
+    indices:
+      - When I do my job well, nobody notices.
+      - I think in kilovolts.
+      - I work on substations and power lines.
+      - I connect new solar and wind farms.
+      - I bring electricity all the way to you.
+    bref: Designs and reinforces the networks that carry and distribute electricity.
+  it:
+    nom: Ingegnere di reti elettriche
+    indices:
+      - Quando lavoro bene, nessuno se ne accorge.
+      - Penso in kilovolt.
+      - Lavoro su cabine di trasformazione e linee.
+      - Allaccio i nuovi impianti solari ed eolici.
+      - Porto l'elettricità fino a casa vostra.
+    bref: Progetta e potenzia le reti che trasportano e distribuiscono l'elettricità.
+  de:
+    nom: Netzingenieur
+    indices:
+      - Wenn ich gut arbeite, merkt es niemand.
+      - Ich denke in Kilovolt.
+      - Ich arbeite an Umspannwerken und Leitungen.
+      - Ich schließe neue Solar- und Windparks an.
+      - Ich bringe den Strom bis zu Ihnen.
+    bref: Plant und verstärkt die Netze, die Strom übertragen und verteilen.
+
+- id: chef-projet-hydrogene
+  fr:
+    nom: Chef de projet hydrogène
+    indices:
+      - Mon secteur est encore jeune et change très vite.
+      - Je travaille avec des industriels, des collectivités et des transporteurs.
+      - Je parle d'électrolyseurs et de stations de recharge.
+      - On dit que mon énergie peut être verte, grise ou bleue.
+      - Mon élément est le plus léger du tableau périodique.
+    bref: Il monte des projets de production ou d'usage d'hydrogène bas carbone.
+  en:
+    nom: Hydrogen project manager
+    indices:
+      - My sector is still young and changes fast.
+      - I work with manufacturers, local authorities and transport operators.
+      - I talk about electrolysers and refuelling stations.
+      - People say my energy can be green, grey or blue.
+      - My element is the lightest in the periodic table.
+    bref: Sets up projects that produce or use low-carbon hydrogen.
+  it:
+    nom: Project manager idrogeno
+    indices:
+      - Il mio settore è ancora giovane e cambia in fretta.
+      - Lavoro con industrie, enti locali e aziende di trasporto.
+      - Parlo di elettrolizzatori e stazioni di rifornimento.
+      - Si dice che la mia energia può essere verde, grigia o blu.
+      - Il mio elemento è il più leggero della tavola periodica.
+    bref: Sviluppa progetti di produzione o uso di idrogeno a basse emissioni.
+  de:
+    nom: Projektleiter Wasserstoff
+    indices:
+      - Meine Branche ist noch jung und verändert sich schnell.
+      - Ich arbeite mit Industrie, Kommunen und Verkehrsbetrieben.
+      - Ich rede von Elektrolyseuren und Tankstellen.
+      - Man sagt, meine Energie sei grün, grau oder blau.
+      - Mein Element ist das leichteste im Periodensystem.
+    bref: Entwickelt Projekte zur Erzeugung oder Nutzung von klimafreundlichem Wasserstoff.
+
+- id: ingenieur-hydraulique
+  fr:
+    nom: Ingénieur hydraulique
+    indices:
+      - Mon élément peut être un allié ou un danger.
+      - Je modélise des crues et des écoulements.
+      - Je travaille sur des digues, des barrages ou des canaux.
+      - Je dimensionne aussi les réseaux d'assainissement.
+      - L'eau, c'est mon métier.
+    bref: Il conçoit les ouvrages qui maîtrisent, transportent ou protègent de l'eau.
+  en:
+    nom: Hydraulic engineer
+    indices:
+      - My element can be an ally or a danger.
+      - I model floods and flows.
+      - I work on levees, dams or canals.
+      - I also size sewer networks.
+      - Water is my job.
+    bref: Designs works that control, carry or protect against water.
+  it:
+    nom: Ingegnere idraulico
+    indices:
+      - Il mio elemento può essere un alleato o un pericolo.
+      - Modello piene e deflussi.
+      - Lavoro su argini, dighe o canali.
+      - Dimensiono anche le reti fognarie.
+      - L'acqua è il mio mestiere.
+    bref: Progetta le opere che governano, trasportano o proteggono dall'acqua.
+  de:
+    nom: Wasserbauingenieur
+    indices:
+      - Mein Element kann Verbündeter oder Gefahr sein.
+      - Ich modelliere Hochwasser und Strömungen.
+      - Ich arbeite an Deichen, Talsperren oder Kanälen.
+      - Ich bemesse auch Abwassernetze.
+      - Wasser ist mein Beruf.
+    bref: Plant Bauwerke, die Wasser lenken, transportieren oder davor schützen.
+
+- id: urbaniste
+  fr:
+    nom: Urbaniste
+    indices:
+      - Je pense à l'échelle d'un quartier, voire d'une ville.
+      - Je travaille souvent avec des élus.
+      - Je parle de mobilités, d'îlots de chaleur et de mixité.
+      - Je rédige ou j'applique les plans locaux d'urbanisme.
+      - Je dessine la ville de demain.
+    bref: "Il organise l'aménagement des territoires : logements, transports, espaces verts."
+  en:
+    nom: Urban planner
+    indices:
+      - I think at the scale of a neighbourhood, even a city.
+      - I often work with elected officials.
+      - I talk about mobility, heat islands and social mix.
+      - I write or apply local zoning plans.
+      - I design tomorrow's city.
+    bref: "Plans how land is used: housing, transport, green spaces."
+  it:
+    nom: Urbanista
+    indices:
+      - Penso alla scala di un quartiere, o di una città.
+      - Lavoro spesso con amministratori locali.
+      - Parlo di mobilità, isole di calore e mix sociale.
+      - Redigo o applico i piani regolatori.
+      - Disegno la città di domani.
+    bref: Organizza l'assetto del territorio, tra case, trasporti e spazi verdi.
+  de:
+    nom: Stadtplaner
+    indices:
+      - Ich denke im Maßstab eines Viertels, ja einer Stadt.
+      - Ich arbeite oft mit Gemeinderäten.
+      - Ich rede von Mobilität, Hitzeinseln und sozialer Mischung.
+      - Ich erstelle oder wende Bebauungspläne an.
+      - Ich entwerfe die Stadt von morgen.
+    bref: Plant die Nutzung von Flächen, für Wohnen, Verkehr und Grünflächen.
+
+- id: demantelement-nucleaire
+  fr:
+    nom: Ingénieur démantèlement nucléaire
+    indices:
+      - Mon chantier peut durer plusieurs dizaines d'années.
+      - Je travaille avec des robots et des combinaisons spéciales.
+      - Je parle de radioprotection et de déchets classés.
+      - Je déconstruis plutôt que je ne construis.
+      - Je mets à l'arrêt définitif des installations nucléaires.
+    bref: Il organise la déconstruction sûre d'installations nucléaires en fin de vie.
+  en:
+    nom: Nuclear decommissioning engineer
+    indices:
+      - My project can last several decades.
+      - I work with robots and special suits.
+      - I talk about radiation protection and classified waste.
+      - I take things apart rather than build them.
+      - I shut down nuclear facilities for good.
+    bref: Organises the safe dismantling of nuclear facilities at the end of their life.
+  it:
+    nom: Ingegnere di smantellamento nucleare
+    indices:
+      - Il mio cantiere può durare decenni.
+      - Lavoro con robot e tute speciali.
+      - Parlo di radioprotezione e rifiuti classificati.
+      - Smonto più che costruire.
+      - Chiudo definitivamente impianti nucleari.
+    bref: Organizza lo smantellamento sicuro degli impianti nucleari a fine vita.
+  de:
+    nom: Ingenieur Kernkraftwerksrückbau
+    indices:
+      - Meine Baustelle kann Jahrzehnte dauern.
+      - Ich arbeite mit Robotern und Schutzanzügen.
+      - Ich rede von Strahlenschutz und klassifizierten Abfällen.
+      - Ich baue eher ab als auf.
+      - Ich lege kerntechnische Anlagen endgültig still.
+    bref: Organisiert den sicheren Rückbau kerntechnischer Anlagen am Ende ihrer Laufzeit.
+
+- id: ingenieur-ferroviaire
+  fr:
+    nom: Ingénieur ferroviaire
+    indices:
+      - Beaucoup de mes chantiers se font la nuit ou l'été.
+      - Je dois travailler sans arrêter le trafic, ou presque.
+      - Je parle de caténaires, de ballast et de signalisation.
+      - Je travaille pour des lignes à grande vitesse ou des tramways.
+      - Mon domaine, ce sont les rails.
+    bref: Il conçoit, construit ou modernise les voies ferrées et leurs équipements.
+  en:
+    nom: Railway engineer
+    indices:
+      - Many of my works happen at night or in summer.
+      - I have to work without stopping traffic, or almost.
+      - I talk about overhead lines, ballast and signalling.
+      - I work on high-speed lines or tramways.
+      - My field is the rails.
+    bref: Designs, builds or upgrades railway tracks and their equipment.
+  it:
+    nom: Ingegnere ferroviario
+    indices:
+      - Molti miei cantieri si fanno di notte o d'estate.
+      - Devo lavorare senza fermare il traffico, o quasi.
+      - Parlo di catenarie, ballast e segnalamento.
+      - Lavoro su linee ad alta velocità o tranvie.
+      - Il mio campo sono i binari.
+    bref: Progetta, costruisce o ammoderna le linee ferroviarie e i loro impianti.
+  de:
+    nom: Eisenbahningenieur
+    indices:
+      - Viele meiner Baustellen laufen nachts oder im Sommer.
+      - Ich muss arbeiten, ohne den Verkehr zu stoppen, oder fast.
+      - Ich rede von Oberleitung, Schotter und Signaltechnik.
+      - Ich arbeite an Schnellfahrstrecken oder Straßenbahnen.
+      - Mein Gebiet sind die Schienen.
+    bref: Plant, baut oder modernisiert Gleisanlagen und ihre Ausrüstung.

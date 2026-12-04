@@ -1260,3 +1260,82 @@ forum:
     j: Tg.
     maintenant: gerade eben
     avec_entreprise: Zu
+jeu:
+  label: Tagesspiel
+  titre: Der geheime Beruf
+  intro: "Jeden Tag ein Beruf aus Bau oder Energie. Ein Hinweis nach dem anderen: Finde ihn mit möglichst wenigen Hinweisen."
+  consigne: "Wähle einen Beruf. Jeder Fehler deckt einen neuen Hinweis auf."
+  choix_aria: Mögliche Antworten
+  indice: Hinweis
+  gagne_1: "Auf Anhieb, super!"
+  gagne: "Super, gefunden in {k} Versuchen."
+  perdu: "Heute nicht. Es war:"
+  partager: Ergebnis teilen
+  voir_itw: Interview zu diesem Beruf ansehen
+  copie: "Ergebnis kopiert: Füge es in eine Story, auf LinkedIn oder bei Freunden ein."
+  partage_gagne: "gefunden in {k}/5"
+  partage_perdu: "nicht gefunden"
+  serie: "Serie: {n} 🔥"
+  demain: "Nächster Beruf in"
+  stats_titre: Deine Statistik
+  st_joues: Gespielt
+  st_gagnes: Erfolgsquote
+  st_serie: Aktuelle Serie
+  st_record: Beste Serie
+  stats_note: "Deine Ergebnisse bleiben auf diesem Gerät. Komm jeden Tag wieder, um deine Serie zu verlängern."
+  sans_js: "Das Spiel benötigt JavaScript."
+  cote_titre: Der geheime Beruf des Tages
+  cote_texte: "Errate den Beruf in höchstens 5 Hinweisen. Jeden Tag ein neuer."
+  cote_btn: Spielen
+annee:
+  cote_texte: "Dein Jahr 2026 in einem Bild zum Teilen, dazu die Challenge #MeinImpactJahr."
+  cote_btn: "Mein Jahr ansehen"
+  label: Rückblick 2026
+  titre: Dein Impact-Jahr
+  intro: "Deine Bewerbungen, deine Beiträge, deine eingeladenen Freunde: dein Jahr in einem Bild, bereit für deine Story oder LinkedIn."
+  ferme_titre: Melde dich an, um dein Jahr zu sehen
+  ferme_texte: "Dein Rückblick entsteht aus deinem Studierendenkonto. Nichts wird ohne dich veröffentlicht: Das Bild bleibt auf deinem Handy, bis du es teilst."
+  ferme_btn: Anmelden
+  image_aria: Dein Impact-Jahr als Bild
+  partager_titre: Dein Bild ist fertig
+  partager_texte: "Teile es als Instagram-Story oder auf LinkedIn. Am Computer: herunterladen und dann posten."
+  partager: Bild teilen
+  telecharger: Herunterladen
+  telecharge: "Bild heruntergeladen: Es liegt in deinen Downloads."
+  partage_texte: "Mein Jahr mit Impact ESTP #MeinImpactJahr"
+  challenge_label: Challenge
+  challenge_titre: "#MeinImpactJahr"
+  challenge_etapes:
+    - "Teile dein Bild bis zum 31. Dezember in einer Story oder auf LinkedIn."
+    - "Markiere @impact.estp und füge #MeinImpactJahr hinzu."
+    - "Lade deine Kommilitonen mit deinem Einladungslink ein (unter Mein Profil)."
+  challenge_note: "Wir teilen die schönsten Bilder, und die drei besten Werber werden im Januar vorgestellt."
+  jeu_texte: "Jeder gefundene geheime Beruf zählt in deinem Rückblick."
+  img_titre: Mein Impact-Jahr
+  img_titre_prenom: "Das Jahr von {prenom}"
+  img_mot: Mein Jahr in einem Wort
+  mot_audace: Mut
+  mot_entraide: Teamgeist
+  mot_reseau: Netzwerk
+  mot_terrain: Praxis
+  mot_curiosite: Neugier
+  mot_ambition: Ehrgeiz
+  phrase_audace: "Bewerbungen verschickt, Türen geöffnet: Dieses Jahr habe ich Gas gegeben."
+  phrase_entraide: "Ich habe Tipps geteilt und anderen im Forum geholfen."
+  phrase_reseau: "Ich habe meine Kommilitonen ins Impact-Abenteuer geholt."
+  phrase_terrain: "Messen, Foren, Treffen: Dieses Jahr war ich vor Ort."
+  phrase_curiosite: "Ich habe die Berufe in Bau und Energie von allen Seiten entdeckt."
+  phrase_ambition: "Mein Impact-Abenteuer beginnt. 2027 wird mein Jahr."
+  t_candidatures: Bewerbungen verschickt
+  t_messages: Forumsbeiträge
+  t_utiles: hilfreiche Antworten
+  t_filleuls: eingeladene Kommilitonen
+  t_evenements: geplante Events
+  t_favoris: gespeicherte Favoriten
+  t_questions: Fragen an Gäste
+  t_trouves: geheime Berufe gefunden
+  t_record: Tage Spielserie
+  t_interviews: Interviews von Impact
+  t_entreprises: Unternehmen auf der Seite
+  t_evts_impact: Events im Kalender
+  hashtag: MeinImpactJahr
