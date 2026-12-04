@@ -1702,3 +1702,11 @@ a.bienvenue-item:hover { border-color: var(--brand); transform: translateX(2px);
   .reels-rang { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; justify-content: start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: -16px; padding-inline: 16px; }
   .reel { scroll-snap-align: center; }
 }
+
+/* Accueil : la dernière interview avec son reel vertical qui tourne en boucle */
+.teaser.teaser-avec-reel { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+.teaser-avec-reel .side-flag { grid-column: 1 / -1; }
+.teaser-avec-reel .thumb { position: relative; aspect-ratio: 9 / 16; min-height: 0; border-bottom: 0; border-right: 1px solid var(--line); background: #0b2530; }
+.teaser-avec-reel .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.teaser-avec-reel .teaser-body { justify-content: center; }
+@media (max-width: 900px) { .teaser.teaser-avec-reel { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }

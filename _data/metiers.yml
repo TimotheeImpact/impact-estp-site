@@ -172,3 +172,20 @@ ivan-quaglia:
     metier: "Experte für Luxushotellerie und Erlebnistourismus: Er positioniert gehobene Hotels und Resorts neu."
     parcours: "Über 20 Jahre zwischen den Malediven, Dubai, den Bahamas und dem Lago Maggiore, unter anderem für One&Only Resorts und Valtur."
     conseils: ""
+nge-directeur-innovation:
+  fr:
+    metier: "Il fait le pont entre les équipes d'un grand groupe de BTP et les startups de la construction, et ne garde que les innovations rentables sur le terrain."
+    parcours: "Ingénieur en génie électrique, passé par SPIE puis Fayat, il a aussi créé sa propre startup, Simple Check, avant de rejoindre NGE."
+    conseils: "Être soi-même, et découper les grands projets en étapes, comme une course d'ultra-trail."
+  en:
+    metier: "He bridges a major construction group's teams and construction startups, keeping only the innovations that pay off on site."
+    parcours: "An electrical engineer who worked at SPIE and Fayat, he also founded his own startup, Simple Check, before joining NGE."
+    conseils: "Be yourself, and break big projects into stages, like an ultra-trail race."
+  it:
+    metier: "Fa da ponte tra i team di un grande gruppo delle costruzioni e le startup del settore, tenendo solo le innovazioni che rendono in cantiere."
+    parcours: "Ingegnere elettrico, passato da SPIE e Fayat, ha anche fondato la sua startup, Simple Check, prima di entrare in NGE."
+    conseils: "Essere sé stessi e dividere i grandi progetti in tappe, come una gara di ultra-trail."
+  de:
+    metier: "Er schlägt die Brücke zwischen den Teams eines großen Baukonzerns und Bau-Start-ups und behält nur Innovationen, die sich auf der Baustelle auszahlen."
+    parcours: "Der Elektroingenieur war bei SPIE und Fayat und gründete sein eigenes Start-up Simple Check, bevor er zu NGE kam."
+    conseils: "Man selbst sein und große Projekte in Etappen aufteilen, wie bei einem Ultratrail."
