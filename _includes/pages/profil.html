@@ -148,7 +148,9 @@
         <legend class="visually-hidden">{{ f.ton_profil }}</legend>
         <h2 class="full sheet-title">{{ c.profil_titre }}</h2>
         <p class="full compte-aide">{{ c.profil_texte }}</p>
-        <h3 class="full compte-groupe" id="c-g-qui"><span>1</span> {{ c.groupe_qui }}</h3>
+        <details class="full compte-pli" id="c-g-qui">
+          <summary><span class="compte-pli-n" aria-hidden="true">1</span><span class="compte-pli-t">{{ c.groupe_qui }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+          <div class="compte-pli-corps">
         <div class="field">
           <label for="c-prenom">{{ c.prenom }}</label>
           <input type="text" id="c-prenom" name="prenom" maxlength="60" autocomplete="given-name" required>
@@ -176,7 +178,12 @@
             {%- endfor %}
           </select>
         </div>
-        <h3 class="full compte-groupe" id="c-g-recherche"><span>2</span> {{ c.groupe_recherche }}</h3>
+            <p class="full compte-pli-suite"><button type="button" class="btn small ghost" data-suite="c-g-recherche">{{ c.pli_suite }} {{ c.groupe_recherche }}</button></p>
+          </div>
+        </details>
+        <details class="full compte-pli" id="c-g-recherche">
+          <summary><span class="compte-pli-n" aria-hidden="true">2</span><span class="compte-pli-t">{{ c.groupe_recherche }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+          <div class="compte-pli-corps">
         <fieldset class="chips full">
           <legend>{{ f.je_cherche }}</legend>
           {%- for o in f.recherches %}
@@ -222,7 +229,12 @@
           <label for="c-zone">{{ c.zone }}</label>
           <input type="text" id="c-zone" name="zone" maxlength="120" placeholder="{{ c.zone_exemple }}" required>
         </div>
-        <h3 class="full compte-groupe" id="c-g-presenter"><span>3</span> {{ c.groupe_presenter }}</h3>
+            <p class="full compte-pli-suite"><button type="button" class="btn small ghost" data-suite="c-g-presenter">{{ c.pli_suite }} {{ c.groupe_presenter }}</button></p>
+          </div>
+        </details>
+        <details class="full compte-pli" id="c-g-presenter">
+          <summary><span class="compte-pli-n" aria-hidden="true">3</span><span class="compte-pli-t">{{ c.groupe_presenter }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+          <div class="compte-pli-corps">
         <div class="field full">
           <label for="c-linkedin">{{ c.linkedin }}</label>
           <input type="url" id="c-linkedin" name="linkedin" maxlength="200" placeholder="https://www.linkedin.com/in/…" autocomplete="url">
@@ -246,9 +258,15 @@
           </span>
           <span class="compte-petit">{{ c.cv_aide }}</span>
         </div>
-
-        <h3 class="full compte-groupe" id="c-g-visibilite"><span>4</span> {{ c.groupe_visibilite }}</h3>
+            <p class="full compte-pli-suite"><button type="button" class="btn small ghost" data-suite="c-g-visibilite">{{ c.pli_suite }} {{ c.groupe_visibilite }}</button></p>
+          </div>
+        </details>
+        <details class="full compte-pli" id="c-g-visibilite">
+          <summary><span class="compte-pli-n" aria-hidden="true">4</span><span class="compte-pli-t">{{ c.groupe_visibilite }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+          <div class="compte-pli-corps">
         <label class="consent full compte-visible"><input type="checkbox" id="c-visible" name="visible_entreprises" value="oui"> <span>{{ c.consent_visible | replace: "%lien%", lien_conf }}</span></label>
+          </div>
+        </details>
 
         <div class="full compte-enregistrer">
           <button type="submit" class="btn primary" id="c-enregistrer">{{ c.enregistrer }}</button>

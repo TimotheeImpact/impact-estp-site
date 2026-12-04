@@ -165,6 +165,7 @@
       b.addEventListener('click', function () {
         var el = champDe(a[0]);
         if (!el) return;
+        ouvrirPli(el);
         el.scrollIntoView({ block: 'center' });
         el.focus({ preventScroll: true });
       });
@@ -175,6 +176,7 @@
     $('c-t-cv').classList.toggle('manque', !d.cv_nom);
     $('c-t-visible').textContent = d.visible_entreprises ? txt('oui') : txt('non');
     tete();
+    if (etatPlis) etatPlis();
   };
 
   /* ---------- Modifications pas encore enregistrées ---------- */
@@ -188,6 +190,57 @@
     if (!modifie) return;
     e.preventDefault();
     e.returnValue = '';
+  });
+
+  /* ---------- Les 4 parties du profil en menus déroulants ---------- */
+  var plis = Array.prototype.slice.call(form.querySelectorAll('details.compte-pli'));
+  var ouvrirPli = function (el) {
+    var d = el && el.closest ? el.closest('details.compte-pli') : null;
+    if (d && !d.open) d.open = true;
+  };
+  var manquantsDans = function (d) {
+    var n = 0;
+    d.querySelectorAll('input[required]:not([type="file"]), select[required], textarea[required]').forEach(function (el) {
+      if (!el.closest('[hidden]') && !String(el.value || '').trim()) n++;
+    });
+    if (ecoleAutre && d.contains(ecoleAutre) && !ecoleAutre.closest('[hidden]') && !ecoleAutre.value.trim()) n++;
+    if (d.querySelector('input[name="recherche"]') && !d.querySelector('input[name="recherche"]:checked')) n++;
+    if (d.contains(champCv) && !(champCv.files && champCv.files[0]) && !(profil && profil.cv_nom)) n++;
+    return n;
+  };
+  var etatPlis = function () {
+    plis.forEach(function (d) {
+      var etat = d.querySelector('[data-etat]');
+      if (!etat) return;
+      var vis = d.querySelector('#c-visible');
+      var ok, t;
+      if (vis) { ok = vis.checked; t = ok ? txt('pli_visible') : txt('pli_invisible'); }
+      else {
+        var n = manquantsDans(d);
+        ok = n === 0;
+        t = ok ? txt('pli_complet') : (n === 1 ? txt('pli_reste_un') : txt('pli_reste').replace('%n', n));
+      }
+      etat.textContent = t;
+      etat.classList.toggle('ok', ok);
+    });
+  };
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-suite]') : null;
+    if (!b) return;
+    var cur = b.closest('details.compte-pli');
+    var next = $(b.getAttribute('data-suite'));
+    if (cur) cur.open = false;
+    if (next) {
+      next.open = true;
+      next.querySelector('summary').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      var premier = next.querySelector('input:not([type="hidden"]), select, textarea');
+      if (premier) premier.focus({ preventScroll: true });
+    }
+  });
+  // Liens du tableau de bord (CV, visibilité…) : ouvrir la bonne partie.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#c-g-"]') : null;
+    if (a) ouvrirPli($(a.getAttribute('href').slice(1)).querySelector('summary'));
   });
 
   var remplir = function () {
@@ -317,16 +370,16 @@
       if (!champAutre && !String(el.value || '').trim()) { manque = el; return true; }
       return false;
     });
-    if (manque) { message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(manque)), 'erreur'); manque.focus(); return; }
-    if (ecoleAutre && !ecoleAutre.closest('[hidden]') && !ecoleAutre.value.trim()) { message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(ecoleAutre)), 'erreur'); ecoleAutre.focus(); return; }
+    if (manque) { message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(manque)), 'erreur'); ouvrirPli(manque); manque.focus(); return; }
+    if (ecoleAutre && !ecoleAutre.closest('[hidden]') && !ecoleAutre.value.trim()) { message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(ecoleAutre)), 'erreur'); ouvrirPli(ecoleAutre); ecoleAutre.focus(); return; }
     if (!form.querySelector('input[name="recherche"]:checked')) {
       var ch = form.querySelector('input[name="recherche"]');
-      message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(ch)), 'erreur'); ch.focus(); return;
+      message(msgProfil, txt('champ_manquant').replace('%champ%', nomDuChamp(ch)), 'erreur'); ouvrirPli(ch); ch.focus(); return;
     }
     var lk = form.elements.linkedin.value.trim();
-    if (lk && !/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(lk)) { message(msgProfil, txt('linkedin_invalide'), 'erreur'); form.elements.linkedin.focus(); return; }
+    if (lk && !/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(lk)) { message(msgProfil, txt('linkedin_invalide'), 'erreur'); ouvrirPli(form.elements.linkedin); form.elements.linkedin.focus(); return; }
     var fichier = champCv.files && champCv.files[0];
-    if (!fichier && !(profil && profil.cv_nom)) { message(msgProfil, txt('cv_requis'), 'erreur'); champCv.focus(); return; }
+    if (!fichier && !(profil && profil.cv_nom)) { message(msgProfil, txt('cv_requis'), 'erreur'); ouvrirPli(champCv); champCv.focus(); return; }
     if (fichier) {
       var pdf = fichier.type === 'application/pdf' || /\.pdf$/i.test(fichier.name);
       if (!pdf) { message(msgProfil, txt('cv_pas_pdf'), 'erreur'); return; }
@@ -390,6 +443,8 @@
     marquerModifie(true);
   };
   form.addEventListener('input', surModif);
+  form.addEventListener('input', etatPlis);
+  form.addEventListener('change', etatPlis);
   form.addEventListener('change', surModif);
 
   $('c-cv-voir').addEventListener('click', function () {
