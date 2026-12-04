@@ -2,6 +2,7 @@
 // Appelée seulement par la base (déclencheur et tâches programmées du script 05), avec un jeton secret.
 //   mode "statut"  : le statut d'une candidature a changé (transmise, entretien, retenue, non retenue)
 //   mode "hebdo"   : lundi matin, les nouvelles offres qui correspondent à la recherche de l'élève
+//   mode "mentorat" : nouvelle demande de mentorat (pilote), alerte à contact@
 //   mode "relance" : une seule fois, 3 jours après l'inscription, si le profil n'est pas complet
 // Réglage : Edge Functions > Secrets > SMTP_PASS = mot de passe de la boîte contact@impactestp.fr (OVH).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
@@ -264,6 +265,19 @@ async function moderation() {
   return 'envoye';
 }
 
+// Mentorat (pilote) : alerte à Impact pour chaque nouvelle demande d'un élève.
+async function mentorat(id: number) {
+  if (!(await reserver(`mentorat:${id}`, null as unknown as string))) return 'deja';
+  const { data: d } = await sb.from('mentorat_demandes').select('id, domaine, message, etudiant_id').eq('id', id).maybeSingle();
+  if (!d) return 'introuvable';
+  const { data: e } = await sb.from('etudiants').select('prenom, nom').eq('id', d.etudiant_id).maybeSingle();
+  const qui = e ? `${echap(e.prenom ?? '')} ${echap(e.nom ?? '')}` : 'un élève';
+  await envoyer('contact@impactestp.fr', `Mentorat : nouvelle demande (${d.domaine || 'sans domaine'})`,
+    gabarit('fr', '', `<p style="margin:0 0 16px">Nouvelle demande de mentorat de ${qui}.</p><p style="margin:0 0 8px"><b>Domaine :</b> ${echap(d.domaine || '-')}</p><p style="margin:0 0 16px;white-space:pre-wrap">${echap(d.message)}</p><p style="margin:0 0 16px">Trouve un professionnel d'accord pour l'échange, mets-les en contact, puis change le <b>statut</b> dans Table Editor > <b>mentorat_demandes</b> (transmise, faite ou refusee).</p>`,
+      { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
+  return 'envoye';
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
   const { data: bon } = await sb.rpc('jeton_mails');
@@ -277,6 +291,7 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'relance') r = (await relance()) + ' + ' + (await rappels()) + ' rappels';
     else if (corps.mode === 'reponse' && corps.id) r = await reponse(Number(corps.id));
     else if (corps.mode === 'moderation') r = await moderation();
+    else if (corps.mode === 'mentorat' && corps.id) r = await mentorat(Number(corps.id));
     return new Response(JSON.stringify({ ok: true, r }), { headers: { 'Content-Type': 'application/json' } });
   } catch (err) {
     console.error(err);

@@ -18,7 +18,7 @@ plateformes:
 # Apple Podcasts : en pause (même format pour l'ajouter).
 
 # Lecteur Spotify intégré dans la page Podcast (chargé seulement au clic, à cause des cookies).
-lecteur: "https://open.spotify.com/embed/show/54pEr0nkXxLYUNqw5nmnwK"
+lecteur: ""   # retiré le 2026-12-04 (doublon du bouton Spotify, Timo). Remettre "https://open.spotify.com/embed/show/54pEr0nkXxLYUNqw5nmnwK" pour le lecteur intégré.
 
 # Rythme de sortie affiché sous la carte (texte « rythme » dans _data/textes). Mettre false pour le cacher.
 # Demande de Timo : 2 épisodes par semaine (mardi et vendredi) jusqu'au 1er janvier 2027.
