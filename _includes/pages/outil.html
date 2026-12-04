@@ -1,0 +1,49 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign o = t.outils -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign k = page.outil -%}
+{%- comment -%}
+  Outils élèves (2026-12-04) : classement des employeurs préférés, baromètre des gratifications, mentorat (pilote).
+  Données dans Supabase (supabase/09-…sql), affichage par assets/js/outils.js. La page reste lisible sans compte :
+  les résultats publics s'affichent pour tout le monde, le formulaire seulement pour les élèves connectés.
+{%- endcomment -%}
+{%- capture titre %}{% if k == "classement" %}{{ o.c_titre }}{% elsif k == "gratifications" %}{{ o.g_titre }}{% else %}{{ o.m_titre }}{% endif %}{% endcapture -%}
+{%- capture label %}{% if k == "classement" %}{{ o.c_label }} {{ site.time | date: "%Y" }}{% elsif k == "gratifications" %}{{ o.g_label }}{% else %}{{ o.m_label }}{% endif %}{% endcapture -%}
+{%- capture intro %}{% if k == "classement" %}{{ o.c_intro }}{% elsif k == "gratifications" %}{{ o.g_intro }}{% else %}{{ o.m_intro }}{% endif %}{% endcapture -%}
+<div class="page-head">
+  <p class="label">{{ label }}{% if k == "mentorat" %} <span class="tag outil-pilote">{{ o.pilote }}</span>{% endif %}</p>
+  <h1>{{ titre }}</h1>
+  <p class="intro">{{ intro }}</p>
+</div>
+
+<div class="outil" id="outil" data-outil="{{ k }}" data-annee="{{ site.time | date: '%Y' }}">
+  <script type="application/json" id="outil-textes">{{ o | jsonify }}</script>
+  {%- if k != "mentorat" %}
+  <script type="application/json" id="outil-entreprises">[
+  {%- assign ents = site.entreprises | sort: "nom" -%}
+  {%- for e in ents -%}{"id": {{ e.slug | jsonify }}, "nom": {{ e.nom | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+  ]</script>
+  {%- endif %}
+
+  {%- if k == "mentorat" %}
+  <ol class="outil-etapes">
+    {%- for e in o.m_etapes %}<li><span class="outil-etape-n">{{ forloop.index }}</span>{{ e }}</li>{% endfor %}
+  </ol>
+  {%- else %}
+  <section class="outil-resultats" aria-labelledby="outil-res-t">
+    <h2 id="outil-res-t" class="visually-hidden">{% if k == "classement" %}{{ o.c_resultats }}{% else %}{{ o.g_par_type }}{% endif %}</h2>
+    <div id="outil-res" aria-live="polite"><p class="outil-charge">…</p></div>
+  </section>
+  {%- endif %}
+
+  <section class="outil-perso" aria-label="{% if k == 'classement' %}{{ o.c_vote }}{% elsif k == 'gratifications' %}{{ o.g_f_titre }}{% else %}{{ o.m_f_titre }}{% endif %}">
+    <div class="outil-verrou" id="outil-verrou">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p class="outil-verrou-t">{{ o.compte_titre }}</p>
+      <p>{{ o.compte_texte }}</p>
+      <p class="outil-verrou-actions"><a class="btn primary" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ o.compte_btn }}</a> <a href="{{ p | append: '/mon-profil/' | relative_url }}">{{ o.connexion }}</a></p>
+    </div>
+    <div id="outil-form" hidden></div>
+  </section>
+  <p class="outil-note">{% if k == "classement" %}{{ o.c_methode }}{% elsif k == "gratifications" %}{{ o.g_note }}{% else %}{{ o.m_note }}{% endif %}</p>
+</div>

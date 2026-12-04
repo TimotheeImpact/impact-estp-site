@@ -66,6 +66,7 @@
     <p>{{ ts.offres_vide }}.</p>
   </div>
   {%- endif %}
+  <p class="outils-liens"><span class="label">{{ t.outils.liens_titre }}</span> <a href="{{ p | append: '/gratifications/' | relative_url }}">{{ t.outils.g_label }}</a> <a href="{{ p | append: '/classement/' | relative_url }}">{{ t.outils.c_titre }}</a> <a href="{{ p | append: '/mentorat/' | relative_url }}">{{ t.outils.m_label }} ({{ t.outils.pilote }})</a></p>
   <div class="contact-box">
     <p>{{ ts.recrutez }}</p>
     <a class="btn" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Proposer une offre de stage' | uri_escape }}">{{ ts.proposer_offre }}</a>

@@ -1728,3 +1728,52 @@ html:not(.a-compte) .offres-verrou > svg { color: var(--leaf-ink); }
 .offres-verrou-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
 .offres-verrou-co { font-family: var(--font-display); font-weight: 700; color: var(--leaf-ink); }
 html:not(.a-compte) .offres-reservees .off-barre, html:not(.a-compte) .offres-reservees .off-compte, html:not(.a-compte) .offres-reservees #offres-liste, html:not(.a-compte) .offres-reservees .off-jt, html:not(.a-compte) .jobs.offres-reservees { display: none; }
+/* Outils élèves : classement, baromètre, mentorat (2026-12-04) */
+.outil { display: grid; gap: 22px; padding-top: 28px; padding-bottom: 40px; }
+.outil-pilote { margin-left: 6px; background: #f2b33d; color: #3a2500; border-color: transparent; vertical-align: middle; }
+.outil-resultats, .outil-carte, .outil-verrou { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--shadow); padding: 22px; }
+.outil-compteur { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
+.outil-vide, .outil-charge { margin: 8px 0 0; color: var(--ink-soft); }
+.outil-jauge { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.outil-jauge span { display: block; height: 100%; background: var(--leaf-ink); border-radius: 99px; }
+.outil-podium { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.outil-podium li { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; }
+.outil-podium .outil-top { border-color: var(--leaf-ink); }
+.outil-rang { font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; text-align: center; }
+.outil-nom { font-family: var(--font-display); font-weight: 700; }
+.outil-pts { font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-soft); }
+.outil-h2 { margin: 0 0 14px; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+.outil-h3 { margin: 18px 0 10px; font-family: var(--font-display); font-size: 1.05rem; }
+.outil-tableau table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.outil-tableau th, .outil-tableau td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.outil-tableau thead th { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 400; color: var(--ink-soft); }
+.outil-tableau td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.outil-unite { margin: 10px 0 0; font-size: var(--step--1); color: var(--ink-soft); }
+.outil-carte { display: grid; gap: 12px; }
+.outil-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.outil-champ { display: grid; gap: 5px; }
+.outil-champ-l { font-size: 0.92rem; font-weight: 600; }
+.outil-champ select, .outil-champ input, .outil-champ textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper, #fff); color: var(--ink); }
+.outil-carte .btn { justify-self: start; }
+.outil-msg { margin: 0; font-weight: 600; }
+.outil-msg.ok { color: var(--leaf-ink); }
+.outil-msg.erreur { color: #b3261e; }
+.outil-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.outil-liste li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.outil-retirer { font: inherit; font-size: var(--step--1); background: none; border: 0; color: var(--ink-soft); text-decoration: underline; cursor: pointer; }
+.outil-verrou { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.outil-verrou > svg { color: var(--leaf-ink); }
+.outil-verrou p { margin: 0; color: var(--ink-soft); }
+.outil-verrou .outil-verrou-t { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--ink); }
+.outil-verrou-actions { margin-top: 10px !important; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; }
+.outil-verrou[hidden], .outil-carte[hidden] { display: none; }
+.outil-note { margin: 0; font-size: var(--step--1); color: var(--ink-soft); max-width: 70ch; }
+.outil-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.outil-etapes li { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); font-family: var(--font-display); font-weight: 700; }
+.outil-etape-n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--leaf-ink); color: #fff; font-weight: 900; }
+.outil-statut.outil-faite { border-color: var(--leaf-ink); color: var(--leaf-ink); }
+@media (max-width: 700px) { .outil-grille, .outil-etapes { grid-template-columns: minmax(0, 1fr); } .outil-tableau { overflow-x: auto; } }
+.cote-outils { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cote-outils a { font-family: var(--font-display); font-weight: 700; }
+.outils-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 18px; }
+.outils-liens a { font-family: var(--font-display); font-weight: 700; color: var(--leaf-ink); }
