@@ -11,6 +11,8 @@ langue: fr
 youtube: "https://youtu.be/Ct5tnkT-XfQ"
 duree: "34 min"
 numero: 3
+audio: "https://podcasters.spotify.com/pod/show/impact-estp1/episodes/3--Maxime-Gueguin-Simvia--du-labo--la-startup--il-rvolutionne-la-simulation-numrique-e3t9ejh"
+episode: 3
 ---
 Maxime Gueguin est docteur en mécanique des structures de l'École des Ponts et agrégé de génie civil. Ancien directeur scientifique chez Eurobios Mews Labs, il est aujourd'hui CTO et cofondateur de Simvia, une startup deeptech basée à Palaiseau qui démocratise la simulation numérique open source pour les ingénieurs.
 

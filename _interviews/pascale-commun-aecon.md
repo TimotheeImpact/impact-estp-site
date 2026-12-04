@@ -11,6 +11,8 @@ langue: fr
 youtube: "https://youtu.be/Jf0WQWdaufA"
 duree: "48 min"
 numero: 1
+audio: "https://podcasters.spotify.com/pod/show/impact-estp1/episodes/2--Pascale-Commun-Aecon--piloter-des-projets--plusieurs-milliards--du-mtro-de-Montral-aux-usines-de-batteries-e3t9dt5"
+episode: 2
 ---
 Ingénieure des Ponts et Chaussées, Pascale Commun dirige de grands projets depuis plus de 35 ans, en France, au Moyen-Orient et au Canada. Elle est aujourd'hui directrice technique chez Aecon, à Montréal.
 

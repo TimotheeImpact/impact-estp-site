@@ -2,7 +2,7 @@
 {%- assign tp = t.podcast -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign pod = site.data.podcast -%}
-{%- assign episodes = site.interviews | where_exp: "i", "i.audio" | where_exp: "i", "i.audio != ''" | sort: "numero" | reverse -%}
+{%- assign episodes = site.interviews | where_exp: "i", "i.audio" | where_exp: "i", "i.audio != ''" | sort: "episode" | reverse -%}
 {%- assign chroniques = pod.chroniques -%}
 {%- unless chroniques %}{% assign chroniques = "" | split: "," %}{% endunless -%}
 <div class="page-head">
@@ -56,7 +56,7 @@
     {%- for i in episodes %}
     {%- include trad.html doc=i %}
     <li>
-      <span class="pod-num">#{{ i.numero }}</span>
+      <span class="pod-num">#{{ i.episode | default: i.numero }}</span>
       <span class="pod-txt"><span><b>{% if i.invite and i.invite != "" %}{{ i.invite }}{% else %}{{ tr.poste | default: i.poste }}{% endif %}</b>{% if i.entreprise and i.entreprise != "" %}, {{ i.entreprise }}{% endif %}</span><a href="{{ tr.url | relative_url }}">{{ tr.title }}</a></span>
       <a class="btn primary" href="{{ i.audio }}">{{ tp.ecouter_btn }}</a>
     </li>

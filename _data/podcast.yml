@@ -5,6 +5,7 @@
 #    « rss » : le flux RSS du podcast, pour les autres applis de podcast.
 # 2. Les interviews en audio : dans la fiche de l'interview (dossier _interviews), ajoute la ligne
 #    audio: "https://..." (lien vers l'épisode). L'interview apparaît alors automatiquement dans la page Podcast.
+#    et episode: N (numéro de l'épisode sur Spotify, « #N » du titre). Le plus grand numéro devient « Dernier épisode ».
 # 3. Chroniques audio : enlève les # devant le bloc d'exemple, remplis-le, et garde les espaces.
 
 plateformes:
