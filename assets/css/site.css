@@ -1386,3 +1386,10 @@ footer { padding-block: 72px 40px; }
   .compte-pli-etat { grid-column: 2; grid-row: 2; justify-self: start; }
   .compte-pli-n { grid-row: 1 / span 2; align-self: center; }
 }
+
+/* Postuler en un clic : confirmation */
+.un-clic-termine { gap: 10px; }
+.un-clic-ok { font-family: var(--font-display); font-size: 1.15rem; color: var(--leaf-ink); outline: none; }
+.un-clic-etapes { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: 0.95rem; }
+.un-clic-etapes li::marker { font-weight: 700; color: var(--leaf-ink); }
+.un-clic-termine .un-clic-actions { flex-wrap: wrap; margin-top: 4px; }

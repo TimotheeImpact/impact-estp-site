@@ -229,9 +229,32 @@
         return 'ok';
       }).then(function (etat) {
         marquerEnvoyee(z);
-        actions.remove();
-        zoneTexte.disabled = true;
-        dire(etat === 'deja' ? txt('deja') + '.' : txt('ok'), 'ok', cfg.profil + '#c-candidatures', txt('voir_mes'));
+        if (etat === 'deja') {
+          actions.remove();
+          zoneTexte.disabled = true;
+          dire(txt('deja') + '.', 'ok', cfg.profil + '#c-candidatures', txt('voir_mes'));
+          return;
+        }
+        // Confirmation claire : ce qui vient de se passer, puis la suite en 3 étapes.
+        while (panneau.firstChild) panneau.removeChild(panneau.firstChild);
+        panneau.classList.add('un-clic-termine');
+        var tete = el('p', 'un-clic-t un-clic-ok', txt('fait_titre'));
+        tete.setAttribute('role', 'status');
+        tete.tabIndex = -1;
+        panneau.appendChild(tete);
+        panneau.appendChild(el('p', 'un-clic-s', txt('fait_texte').replace('%cible%', nom)));
+        var etapes = el('ol', 'un-clic-etapes');
+        ['fait_e1', 'fait_e2', 'fait_e3'].forEach(function (k) { etapes.appendChild(el('li', '', txt(k).replace('%cible%', nom))); });
+        panneau.appendChild(etapes);
+        var suite = el('div', 'un-clic-actions');
+        var voir = el('a', 'btn primary small', txt('voir_mes'));
+        voir.href = cfg.profil + '#c-candidatures';
+        var autres = el('a', 'btn ghost small', txt('autres_offres'));
+        autres.href = cfg.profil.replace(/mon-profil\/?$/, 'stages/');
+        suite.appendChild(voir);
+        suite.appendChild(autres);
+        panneau.appendChild(suite);
+        tete.focus();
       }).catch(function (err) {
         envoyer.disabled = false;
         var m = err && err.message;
