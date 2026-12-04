@@ -160,7 +160,7 @@ layout: default
     {%- if theme %}<div><p class="label">{{ t.interview.theme }}</p><div class="v">{{ theme_nom }}</div></div>{% endif %}
     {%- if src.studio %}<div><p class="label">{{ t.interview.format }}</p><div class="v">{{ t.carte.en_studio }}</div></div>{% endif %}
     <div><p class="label">{{ t.interview.langue }}</p><div class="v">{% if langue == "it" %}{{ t.carte.italien }}{% else %}{{ t.carte.francais }}{% endif %}</div></div>
-    {%- if src.duree and src.duree != "" %}<div><p class="label">{{ t.interview.duree }}</p><div class="v">{{ src.duree }}</div></div>{% endif %}
+    {%- if false %}<div><p class="label">{{ t.interview.duree }}</p><div class="v">{{ src.duree }}</div></div>{% endif %}
     {%- if src.date_publication %}<div><p class="label">{{ t.interview.publiee_le }}</p><div class="v">{% include date-fr.html date=src.date_publication %}</div></div>{% endif %}
     {%- if fiche %}<div><p class="label">{{ t.interview.l_entreprise }}</p><div class="v"><a href="{{ fiche.url | relative_url }}">{{ t.interview.voir_fiche }} {{ fiche_fr.nom }}</a></div></div>{% endif %}
     <div><p class="label">{{ t.commun.tu_cherches_stage }}</p><div class="v"><a href="{{ p | append: '/stages/' | relative_url }}">{{ t.commun.rejoins_vivier }}</a></div></div>

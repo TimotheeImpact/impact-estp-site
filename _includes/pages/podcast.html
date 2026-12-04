@@ -70,6 +70,7 @@
   {%- endif %}
 </div></details>
 
+{%- if pod.chroniques_visibles %}
 {% include fold-ouvre.html id="chroniques" label=tp.chroniques_label titre=tp.chroniques_titre compte=chroniques.size %}
   <p class="fold-intro">{{ tp.chroniques_intro }}</p>
   {%- if chroniques.size > 0 %}
@@ -94,4 +95,5 @@
     <a class="btn" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Chronique audio' | uri_escape }}">{{ tp.chroniquer_btn }}</a>
   </div>
 </div></details>
+{%- endif %}
 </div>

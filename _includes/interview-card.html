@@ -43,7 +43,7 @@
       {%- if a_poste or a_entreprise %}<span class="who-role">{{ tr.poste }}{% if a_poste and a_entreprise %}, {% endif %}{{ i.entreprise }}</span>{% endif -%}
     </p>
     {%- endif %}
-    {%- if statut == "publiee" and i.duree and i.duree != "" %}
+    {%- if false %}{% comment %}Durées masquées partout (Timo, 2026-12-04){% endcomment %}
     <p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="visually-hidden">{{ t.carte.duree }} </span>{{ i.duree }}</p>
     {%- elsif statut != "publiee" %}
     <p class="when soon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3" width="12.5" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.75 6.5h12.5M5 1.5v3M11 1.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{{ tr.quand | default: i.quand | default: t.commun.bientot }}</p>

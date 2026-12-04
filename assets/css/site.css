@@ -1777,3 +1777,19 @@ html:not(.a-compte) .offres-reservees .off-barre, html:not(.a-compte) .offres-re
 .cote-outils a { font-family: var(--font-display); font-weight: 700; }
 .outils-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 18px; }
 .outils-liens a { font-family: var(--font-display); font-weight: 700; color: var(--leaf-ink); }
+/* Carte du reel : la vidéo remplit toujours toute la hauteur (plus de vide en bas à gauche) */
+.teaser-avec-reel .thumb { aspect-ratio: auto; align-self: stretch; height: auto; }
+.teaser-avec-reel .thumb::before { content: ""; display: block; padding-top: 177.78%; }
+.teaser-avec-reel .teaser-body { justify-content: center; gap: 14px; }
+.outil-cherche { position: relative; }
+.outil-cherche input { width: 100%; }
+.outil-sugg { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 6px; list-style: none; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); max-height: 320px; overflow-y: auto; }
+.outil-sugg[hidden] { display: none; }
+.outil-sugg-b { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 10px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.outil-sugg-b:hover, .outil-sugg-b:focus-visible { background: var(--paper); }
+.outil-sugg-nom { font-weight: 700; }
+.outil-sugg-detail { font-size: var(--step--1); color: var(--ink-soft); }
+.outil-sugg-vide { padding: 9px 10px; color: var(--ink-soft); }
+.outil-aide { margin: -4px 0 0; font-size: var(--step--1); color: var(--ink-soft); }
+.outil-ent { margin-top: 4px; }
+.outil-resultats[hidden] { display: none; }

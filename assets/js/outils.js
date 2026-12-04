@@ -89,7 +89,79 @@
     return txt('erreur');
   };
   var optsEnts = ENTS.map(function (e) { return [e.id, e.nom]; });
-  var nomEnt = function (id) { for (var i = 0; i < ENTS.length; i++) if (ENTS[i].id === id) return ENTS[i].nom; return id; };
+  var nomEnt = function (id) { for (var i = 0; i < ENTS.length; i++) if (ENTS[i].id === id) return ENTS[i].nom; return ''; };
+
+
+  /* Recherche d'entreprise : d'abord les fiches du site, puis toutes les entreprises de France
+     (annuaire public de l'État, recherche-entreprises.api.gouv.fr : gratuit, sans clé, données publiques). */
+  var sansAccents = function (t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  var MINUS = ['de', 'des', 'du', 'la', 'le', 'les', 'et', 'en', 'sur', 'au', 'aux'];
+  var joli = function (t) {
+    return String(t || '').toLowerCase().split(' ').map(function (m, i) {
+      if (/^\(.*\)$/.test(m)) return m.toUpperCase();
+      if (i > 0 && MINUS.indexOf(m) >= 0) return m;
+      return m.replace(/(^|[-'’])(\S)/g, function (x, a, b) { return a + b.toUpperCase(); });
+    }).join(' ');
+  };
+  var chercheur = function () {
+    var box = el('div', 'outil-cherche');
+    var input = el('input');
+    input.type = 'search'; input.autocomplete = 'off'; input.spellcheck = false;
+    input.placeholder = txt('recherche');
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-autocomplete', 'list');
+    var liste = el('ul', 'outil-sugg'); liste.setAttribute('role', 'listbox'); liste.hidden = true;
+    box.appendChild(input); box.appendChild(liste);
+    var choix = null, minuteur = null, numero = 0;
+    var fermer = function () { liste.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+    var montrer = function (items, q) {
+      vider(liste);
+      if (!items.length) { liste.appendChild(el('li', 'outil-sugg-vide', txt('recherche_aucune'))); }
+      items.slice(0, 10).forEach(function (it) {
+        var li = el('li'); li.setAttribute('role', 'option');
+        var b = el('button', 'outil-sugg-b'); b.type = 'button';
+        b.appendChild(el('span', 'outil-sugg-nom', it.nom));
+        if (it.detail) b.appendChild(el('span', 'outil-sugg-detail', it.detail));
+        b.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+        b.addEventListener('click', function () { choix = { id: it.id, nom: it.nom }; input.value = it.nom; fermer(); });
+        li.appendChild(b); liste.appendChild(li);
+      });
+      liste.hidden = false; input.setAttribute('aria-expanded', 'true');
+    };
+    var chercher = function () {
+      var q = input.value.trim();
+      if (q.length < 2) { fermer(); return; }
+      var n = ++numero, qs = sansAccents(q);
+      var locaux = ENTS.filter(function (e) { return sansAccents(e.nom + ' ' + (e.complet || '')).indexOf(qs) >= 0; }).map(function (e) { return { id: e.id, nom: e.nom, detail: e.complet || '' }; });
+      montrer(locaux.length ? locaux : [], q);
+      fetch('https://recherche-entreprises.api.gouv.fr/search?per_page=8&page=1&q=' + encodeURIComponent(q))
+        .then(function (r) { return r.ok ? r.json() : { results: [] }; })
+        .then(function (d) {
+          if (n !== numero) return;
+          var vus = locaux.map(function (e) { return sansAccents(e.nom); }).concat(locaux.map(function (e) { return sansAccents(e.detail); }));
+          var deja = function (nom) { var n = sansAccents(nom); return vus.some(function (v) { return v && (n === v || n.indexOf(v + ' (') === 0 || n.indexOf('(' + v + ')') >= 0); }); };
+          var ext = ((d && d.results) || []).map(function (r) {
+            return { id: 'siren:' + r.siren, nom: joli(r.nom_complet || r.nom_raison_sociale || ''), detail: (r.siege && r.siege.libelle_commune) ? joli(r.siege.libelle_commune) : '' };
+          }).map(function (e) {
+            // Même entreprise qu'une fiche du site (ex. « Mutuelle des Architectes Français (MAF) ») : on garde la fiche du site.
+            var n = sansAccents(e.nom), sp = n.replace(/\s*\(.*\)\s*$/, '');
+            for (var i = 0; i < ENTS.length; i++) {
+              var c = sansAccents(ENTS[i].complet), m = sansAccents(ENTS[i].nom);
+              if ((c && c === sp) || n.indexOf('(' + m + ')') >= 0 || n === m) return { id: ENTS[i].id, nom: ENTS[i].nom, detail: ENTS[i].complet || e.detail, local: true };
+            }
+            return e;
+          }).filter(function (e) { return e.nom && (e.local ? !locaux.some(function (l) { return l.id === e.id; }) : !deja(e.nom)); });
+          montrer(locaux.concat(ext), q);
+        }).catch(function () { if (n === numero && !locaux.length) montrer([], q); });
+    };
+    input.addEventListener('input', function () { choix = null; clearTimeout(minuteur); minuteur = setTimeout(chercher, 280); });
+    input.addEventListener('blur', function () { setTimeout(fermer, 150); });
+    input.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermer(); });
+    return {
+      node: box, input: input,
+      get: function () { return choix; },
+      set: function (id, nom) { choix = { id: id, nom: nom }; input.value = nom; }
+    };
+  };
 
   var res = document.getElementById('outil-res');
   var form = document.getElementById('outil-form');
@@ -104,8 +176,11 @@
       rpc('classement_resultats', { p_annee: ANNEE }).then(function (d) {
         vider(res);
         var n = (d && d.votants) || 0;
-        res.appendChild(el('p', 'outil-compteur', txt('c_votants', n)));
         var liste = (d && d.classement) || [];
+        // Sans compte et sans classement publié : on n'affiche rien (Timo, 2026-12-04).
+        if (!liste.length && !session) { res.closest('.outil-resultats').hidden = true; return; }
+        res.closest('.outil-resultats').hidden = false;
+        res.appendChild(el('p', 'outil-compteur', txt('c_votants', n)));
         if (!liste.length) {
           var j = el('div', 'outil-jauge');
           var b = el('span'); b.style.setProperty('width', Math.min(100, n * 5) + '%');
@@ -117,7 +192,7 @@
         liste.forEach(function (r, i) {
           var li = el('li', i < 3 ? 'outil-top' : '');
           li.appendChild(el('span', 'outil-rang', String(i + 1)));
-          li.appendChild(el('span', 'outil-nom', nomEnt(r.id) || r.nom));
+          li.appendChild(el('span', 'outil-nom', nomEnt(r.id) || r.nom || r.id));
           li.appendChild(el('span', 'outil-pts', nf(r.points) + ' ' + txt('c_pts')));
           ol.appendChild(li);
         });
@@ -129,33 +204,36 @@
     var f = el('form', 'outil-carte');
     f.appendChild(el('h2', 'outil-h2', txt('c_vote')));
     var choix = [0, 1, 2].map(function (i) {
-      var s = select(optsEnts, txt('c_choisir'));
-      f.appendChild(champ(T.c_rangs[i], s));
-      return s;
+      var c = chercheur();
+      f.appendChild(champ(T.c_rangs[i], c.node));
+      return c;
     });
+    f.appendChild(el('p', 'outil-aide', txt('recherche_aide')));
     var btn = el('button', 'btn primary', txt('c_btn'));
     btn.type = 'submit';
     f.appendChild(btn);
     form.appendChild(f);
     rpc('mon_classement', { p_annee: ANNEE }, true).then(function (l) {
-      (l || []).forEach(function (c, i) { if (choix[i]) choix[i].value = c.id; });
+      (l || []).forEach(function (c, i) { if (choix[i]) choix[i].set(c.id, nomEnt(c.id) || c.nom); });
       if (l && l.length) message(f, txt('c_deja'), 'ok');
     }).catch(function () { /* rien */ });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var vals = choix.map(function (s) { return s.value; }).filter(Boolean);
-      if (!vals.length) return;
-      for (var i = 0; i < vals.length; i++) if (vals.indexOf(vals[i]) !== i) { message(f, txt('c_doublon'), 'erreur'); return; }
+      for (var k = 0; k < 3; k++) if (choix[k].input.value.trim() && !choix[k].get()) { message(f, txt('recherche_choisir'), 'erreur'); choix[k].input.focus(); return; }
+      var vals = choix.map(function (c) { return c.get(); }).filter(Boolean);
+      if (!vals.length) { message(f, txt('recherche_choisir'), 'erreur'); return; }
+      var ids = vals.map(function (v) { return v.id; });
+      for (var i = 0; i < ids.length; i++) if (ids.indexOf(ids[i]) !== i) { message(f, txt('c_doublon'), 'erreur'); return; }
       btn.disabled = true;
-      rpc('classement_voter', { p_annee: ANNEE, p_choix: vals.map(function (id) { return { id: id, nom: nomEnt(id) }; }) }, true)
+      rpc('classement_voter', { p_annee: ANNEE, p_choix: vals }, true)
         .then(function () { message(f, txt('c_deja'), 'ok'); afficher(); })
         .catch(function (e) { message(f, raison(e), 'erreur'); })
         .then(function () { btn.disabled = false; });
     });
   };
 
-  /* ---------- 2. Baromètre des gratifications ---------- */
-  var TYPES = ['ouvrier', 'assistant', 'ingenieur', 'cesure', 'alternance'];
+  /* ---------- 2. Baromètre des stages et emplois ---------- */
+  var TYPES = ['ouvrier', 'assistant', 'ingenieur', 'cesure', 'alternance', 'emploi', 'vie'];
   var euros = function (n) { return nf(n) + ' €'; };
   var tableau = function (titre, entetes, lignes) {
     var bloc = el('div', 'outil-tableau');
@@ -189,7 +267,7 @@
         }
         if (pe.length) {
           res.appendChild(tableau(txt('g_par_ent'), [txt('g_col_ent'), txt('g_col_moy'), txt('g_col_n')],
-            pe.map(function (x) { return [x.id ? nomEnt(x.id) : x.nom, euros(x.moyenne), nf(x.n)]; })));
+            pe.map(function (x) { return [nomEnt(x.id) || x.nom, euros(x.moyenne), nf(x.n)]; })));
         }
         res.appendChild(el('p', 'outil-unite', txt('g_mois_unite')));
       }).catch(function () { vider(res); res.appendChild(el('p', 'outil-vide', txt('erreur'))); });
@@ -198,21 +276,20 @@
     if (!session) return;
     var f = el('form', 'outil-carte');
     f.appendChild(el('h2', 'outil-h2', txt('g_f_titre')));
-    var ent = select(optsEnts.concat([['_autre', txt('g_f_autre')]]), txt('c_choisir'));
-    ent.required = true;
-    var autre = el('input'); autre.type = 'text'; autre.maxLength = 120;
-    var lAutre = champ(txt('g_f_autre_nom'), autre); lAutre.hidden = true;
-    ent.addEventListener('change', function () { lAutre.hidden = ent.value !== '_autre'; autre.required = ent.value === '_autre'; });
+    var ent = chercheur();
+    ent.input.required = true;
     var type = select(TYPES.map(function (k) { return [k, (T.g_types || {})[k] || k]; }));
-    var metier = el('input'); metier.type = 'text'; metier.maxLength = 120;
-    var ville = el('input'); ville.type = 'text'; ville.maxLength = 80;
+    var metier = el('input'); metier.type = 'text'; metier.maxLength = 120; metier.required = true;
+    var ville = el('input'); ville.type = 'text'; ville.maxLength = 80; ville.required = true;
     var annee = el('input'); annee.type = 'number'; annee.min = '2015'; annee.max = String(ANNEE + 1); annee.value = String(ANNEE); annee.required = true;
     var mois = el('input'); mois.type = 'number'; mois.min = '1'; mois.max = '24'; mois.value = '2'; mois.required = true;
-    var montant = el('input'); montant.type = 'number'; montant.min = '0'; montant.max = '6000'; montant.step = '1'; montant.required = true; montant.inputMode = 'numeric';
+    var montant = el('input'); montant.type = 'number'; montant.min = '0'; montant.max = '15000'; montant.step = '1'; montant.required = true; montant.inputMode = 'numeric';
     var avantages = el('input'); avantages.type = 'text'; avantages.maxLength = 200;
+    var lEnt = champ(txt('g_f_entreprise'), ent.node); lEnt.className += ' outil-large';
+    f.appendChild(lEnt);
     var g1 = el('div', 'outil-grille');
-    [champ(txt('g_f_entreprise'), ent), lAutre, champ(txt('g_f_type'), type), champ(txt('g_f_montant'), montant),
-      champ(txt('g_f_mois'), mois), champ(txt('g_f_annee'), annee), champ(txt('g_f_metier'), metier), champ(txt('g_f_ville'), ville)]
+    [champ(txt('g_f_type'), type), champ(txt('g_f_montant'), montant), champ(txt('g_f_metier'), metier), champ(txt('g_f_ville'), ville),
+      champ(txt('g_f_mois'), mois), champ(txt('g_f_annee'), annee)]
       .forEach(function (c) { g1.appendChild(c); });
     f.appendChild(g1);
     var lav = champ(txt('g_f_avantages'), avantages); lav.className += ' outil-large';
@@ -231,7 +308,7 @@
         var ul = el('ul', 'outil-liste');
         l.forEach(function (x) {
           var li = el('li');
-          li.appendChild(el('span', '', (x.entreprise_id ? nomEnt(x.entreprise_id) : x.entreprise_nom) + ' · ' + ((T.g_types || {})[x.type_stage] || x.type_stage) + ' · ' + x.annee_stage + ' · ' + euros(x.montant)));
+          li.appendChild(el('span', '', (nomEnt(x.entreprise_id) || x.entreprise_nom) + ' · ' + ((T.g_types || {})[x.type_stage] || x.type_stage) + ' · ' + x.annee_stage + ' · ' + euros(x.montant)));
           var b = el('button', 'outil-retirer', txt('g_retirer')); b.type = 'button';
           b.addEventListener('click', function () {
             b.disabled = true;
@@ -246,14 +323,13 @@
     chargerMes();
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var estAutre = ent.value === '_autre';
-      var nom = estAutre ? autre.value.trim() : nomEnt(ent.value);
-      if (!nom) return;
+      var c = ent.get();
+      if (!c) { message(f, txt('recherche_choisir'), 'erreur'); ent.input.focus(); return; }
       btn.disabled = true;
       api('gratifications', {
         method: 'POST', connecte: true, headers: { Prefer: 'return=minimal' },
         body: {
-          entreprise_id: estAutre ? '' : ent.value, entreprise_nom: nom.slice(0, 120), type_stage: type.value,
+          entreprise_id: String(c.id).slice(0, 80), entreprise_nom: c.nom.slice(0, 120), type_stage: type.value,
           metier: metier.value.trim().slice(0, 120), ville: ville.value.trim().slice(0, 80),
           annee_stage: Number(annee.value), mois: Number(mois.value), montant: Math.round(Number(montant.value)),
           avantages: avantages.value.trim().slice(0, 200)
@@ -271,11 +347,24 @@
     if (!session) return;
     var f = el('form', 'outil-carte');
     f.appendChild(el('h2', 'outil-h2', txt('m_f_titre')));
-    var dom = select((T.m_domaines || []).map(function (d) { return [d, d]; }));
-    var msg = el('textarea'); msg.rows = 5; msg.minLength = 10; msg.maxLength = 800; msg.required = true;
-    f.appendChild(champ(txt('m_f_domaine'), dom));
-    var lm = champ(txt('m_f_message'), msg); lm.className += ' outil-large';
-    f.appendChild(lm);
+    var doms = T.m_domaines || [];
+    var dom = select(doms.map(function (d) { return [d, d]; }));
+    var autre = el('input'); autre.type = 'text'; autre.maxLength = 100;
+    var lAutre = champ(txt('m_f_autre'), autre); lAutre.hidden = true;
+    var majAutre = function () { var a = dom.value === doms[doms.length - 1]; lAutre.hidden = !a; autre.required = a; };
+    dom.addEventListener('change', majAutre);
+    var g = el('div', 'outil-grille');
+    g.appendChild(champ(txt('m_f_domaine'), dom)); g.appendChild(lAutre);
+    f.appendChild(g);
+    var qs = (T.m_questions || []).map(function (q) {
+      var a = el('textarea'); a.rows = 2; a.maxLength = 600; a.required = true; a.minLength = 3;
+      var l = champ(q, a); l.className += ' outil-large';
+      f.appendChild(l);
+      return { q: q, a: a };
+    });
+    var libre = el('textarea'); libre.rows = 3; libre.maxLength = 1000;
+    var lLibre = champ(txt('m_f_libre'), libre); lLibre.className += ' outil-large';
+    f.appendChild(lLibre);
     var btn = el('button', 'btn primary', txt('m_f_btn')); btn.type = 'submit';
     f.appendChild(btn);
     form.appendChild(f);
@@ -301,11 +390,13 @@
     chargerMes();
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var m = msg.value.trim();
-      if (m.length < 10) return;
+      var domaine = dom.value === doms[doms.length - 1] ? (dom.value + ' : ' + autre.value.trim()) : dom.value;
+      var corps = qs.map(function (x) { return x.q + '\n' + x.a.value.trim(); });
+      if (libre.value.trim()) corps.push(txt('m_f_libre') + '\n' + libre.value.trim());
+      var m = corps.join('\n\n');
       btn.disabled = true;
-      api('mentorat_demandes', { method: 'POST', connecte: true, headers: { Prefer: 'return=minimal' }, body: { domaine: dom.value, message: m.slice(0, 800) } })
-        .then(function () { message(f, txt('envoye'), 'ok'); msg.value = ''; chargerMes(); })
+      api('mentorat_demandes', { method: 'POST', connecte: true, headers: { Prefer: 'return=minimal' }, body: { domaine: domaine.slice(0, 160), message: m.slice(0, 3000) } })
+        .then(function () { message(f, txt('envoye'), 'ok'); qs.forEach(function (x) { x.a.value = ''; }); libre.value = ''; chargerMes(); })
         .catch(function (e) {
           var t = String((e && e.message) || '');
           if (t.indexOf('row-level security') >= 0) {

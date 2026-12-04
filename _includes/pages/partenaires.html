@@ -147,6 +147,11 @@
 </section>
 
 <div class="contact-box">
+  <p><b>{{ t.outils.m_label }} ({{ t.outils.pilote }})</b> {{ t.outils.m_ent_texte }} <a href="{{ p | append: '/mentorat/' | relative_url }}">{{ t.outils.m_label }}</a></p>
+  <a class="btn" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Mentorat' | uri_escape }}">{{ t.outils.m_ent_btn }}</a>
+</div>
+
+<div class="contact-box">
   <p>{{ c.fin }}</p>
   <a class="btn primary" href="{{ lien_rdv }}">{{ c.rdv }}</a>
   <a class="btn" href="{{ p | append: '/entreprises/' | relative_url }}">{{ c.annuaire }}</a>

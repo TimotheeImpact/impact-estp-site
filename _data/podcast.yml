@@ -26,6 +26,9 @@ rythme: false
 
 rss: "https://anchor.fm/s/11858edb4/podcast/rss"
 
+# Rubrique « Chroniques audio » (Éric) : masquée le 2026-12-04 à la demande de Timo. Mettre true pour la réafficher.
+chroniques_visibles: false
+
 chroniques:
 # - titre: "Pourquoi le béton bas-carbone coûte encore plus cher"
 #   titre_en: "Why low-carbon concrete still costs more"
