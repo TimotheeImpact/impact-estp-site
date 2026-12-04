@@ -21,7 +21,7 @@ lecteur: "https://open.spotify.com/embed/show/54pEr0nkXxLYUNqw5nmnwK"
 
 # Rythme de sortie affiché sous la carte (texte « rythme » dans _data/textes). Mettre false pour le cacher.
 # Demande de Timo : 2 épisodes par semaine (mardi et vendredi) jusqu'au 1er janvier 2027.
-rythme: true
+rythme: false
 
 rss: "https://anchor.fm/s/11858edb4/podcast/rss"
 
