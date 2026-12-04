@@ -319,7 +319,8 @@
       {%- if _itw %}{% include trad.html doc=_itw %}
       <section class="cote-carte">
         <h2 class="cote-t">{{ c.cote_interview }}</h2>
-        <a class="cote-itw" href="{{ tr.url | relative_url }}"><b>{{ _itw.invite }}</b><span>{{ tr.title }}</span><span class="cote-petit">{{ _itw.entreprise }}</span></a>
+        {%- capture _ytid -%}{%- include youtube-id.html lien=_itw.youtube -%}{%- endcapture %}
+        <a class="cote-itw" href="{{ tr.url | relative_url }}">{% if _ytid != "" %}<span class="cote-itw-vignette"><img src="https://i.ytimg.com/vi/{{ _ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" loading="lazy" width="480" height="360"></span>{% endif %}<b>{{ _itw.invite }}</b><span>{{ tr.title }}</span><span class="cote-petit">{{ _itw.entreprise }}</span></a>
       </section>
       {%- endif %}
       <section class="cote-carte cote-forum" id="c-forum">
