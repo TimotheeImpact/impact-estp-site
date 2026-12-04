@@ -64,6 +64,15 @@ carte:
   italien: "Italien"
 
 accueil:
+  sondage:
+    label: "La question de la semaine"
+    connexion: "Vote avec ton compte élève →"
+    forum: "En parler sur le forum →"
+    reponses: "%n réponses"
+    une: "1 réponse"
+    premiers: "Sois parmi les premiers à répondre."
+    merci: "Merci, ton vote est compté ! Tu peux le changer."
+    erreur: "Le vote n'a pas marché. Réessaie dans un instant."
   label: "Le média étudiant de la construction et de l'énergie"
   titre: "Le métier d'ingénieur, raconté par <em>ceux qui le font.</em>"
   lede: "Des interviews vidéo avec des dirigeants, des ingénieurs et des entrepreneurs du BTP et de l'énergie. Pour choisir ton stage et ton métier en sachant vraiment à quoi ils ressemblent."

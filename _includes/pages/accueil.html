@@ -142,6 +142,19 @@
 </div>
 {%- endif %}
 
+{%- if site.comptes_ouverts %}
+{%- comment -%} Question de la semaine (supabase/06-forum-sondage.sql, assets/js/sondage.js) : cachée tant qu'aucune question n'est active. {%- endcomment %}
+<section class="block sondage" id="sondage" aria-labelledby="t-sondage" data-langue="{{ page.lang | default: 'fr' }}" data-forum="{{ p | append: '/forum/' | relative_url }}" hidden>
+  <script type="application/json" id="sondage-textes">{{ t.accueil.sondage | jsonify }}</script>
+  <div class="sondage-carte">
+    <p class="label">{{ t.accueil.sondage.label }}</p>
+    <h2 id="t-sondage" class="sondage-q"></h2>
+    <div class="sondage-choix" role="group" aria-labelledby="t-sondage"></div>
+    <p class="sondage-pied"><span class="sondage-total"></span> <a class="sondage-cta" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ t.accueil.sondage.connexion }}</a></p>
+  </div>
+</section>
+{%- endif %}
+
 {%- assign _auj = site.time | date: "%Y-%m-%d" %}
 {%- assign evts_a_venir = site.data.evenements | where_exp: "e", "e.fin >= _auj" | sort: "debut" %}
 {%- if evts_a_venir.size > 0 %}

@@ -82,6 +82,7 @@
   <script type="application/json" id="postuler-config">{"url": {{ site.supabase_url | jsonify }}, "cle": {{ site.supabase_cle | jsonify }}, "ouverts": {{ site.comptes_ouverts | jsonify }}, "alerte": {{ _alerte | strip | jsonify }}, "profil": {{ _profil | strip | jsonify }}, "textes": {{ t.postuler | jsonify }}}</script>
   <script src="{{ '/assets/js/postuler.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- if site.comptes_ouverts %}<script src="{{ '/assets/js/favoris.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {%- if site.comptes_ouverts %}{% assign _u = page.url %}{% if _u == "/" or _u == "/en/" or _u == "/it/" or _u == "/de/" %}<script src="{{ '/assets/js/sondage.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
   {%- endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>

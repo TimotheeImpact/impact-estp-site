@@ -64,6 +64,15 @@ carte:
   italien: "Italiano"
 
 accueil:
+  sondage:
+    label: "La domanda della settimana"
+    connexion: "Vota con il tuo account studente →"
+    forum: "Parlane sul forum →"
+    reponses: "%n risposte"
+    une: "1 risposta"
+    premiers: "Sii tra i primi a rispondere."
+    merci: "Grazie, il tuo voto è stato contato! Puoi cambiarlo."
+    erreur: "Il voto non è andato a buon fine. Riprova tra poco."
   label: "Il media studentesco delle costruzioni e dell'energia"
   titre: "Il mestiere dell'ingegnere, raccontato da <em>chi lo fa.</em>"
   lede: "Interviste video con dirigenti, ingegneri e imprenditori delle costruzioni e dell'energia. Per scegliere il tuo stage e il tuo mestiere sapendo davvero come sono."

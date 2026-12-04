@@ -64,6 +64,15 @@ carte:
   italien: "Italian"
 
 accueil:
+  sondage:
+    label: "Question of the week"
+    connexion: "Vote with your student account →"
+    forum: "Discuss it on the forum →"
+    reponses: "%n answers"
+    une: "1 answer"
+    premiers: "Be among the first to answer."
+    merci: "Thanks, your vote counts! You can change it."
+    erreur: "Your vote did not go through. Try again in a moment."
   label: "The student media for construction and energy"
   titre: "Engineering, told by <em>the people who do it.</em>"
   lede: "Video interviews with leaders, engineers and entrepreneurs from construction and energy. So you can choose your internship and your career knowing what they're really like."

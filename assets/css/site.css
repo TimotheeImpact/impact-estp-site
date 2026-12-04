@@ -1529,3 +1529,19 @@ footer { padding-block: 72px 40px; }
 .cote-badge { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--line); color: var(--ink-soft); opacity: 0.75; }
 .cote-badge.eu { border: 1px solid var(--leaf); background: var(--leaf-tint); color: var(--leaf-ink); opacity: 1; }
 .cote-badge.eu::before { content: "★ "; }
+
+/* Question de la semaine (accueil) */
+.sondage-carte { max-width: 760px; margin-inline: auto; padding: 28px 30px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); display: flex; flex-direction: column; gap: 14px; }
+.sondage-q { margin: 0; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; }
+.sondage-choix { display: grid; gap: 10px; }
+.sondage-opt { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; transition: border-color 0.15s; }
+.sondage-opt:hover:not(:disabled) { border-color: var(--brand); }
+.sondage-opt:disabled { cursor: default; }
+.sondage-barre { position: absolute; inset: 0 auto 0 0; width: var(--pct, 0%); background: var(--brand-tint); transition: width 0.6s ease; }
+.sondage-opt.choisi { border-color: var(--leaf); }
+.sondage-opt.choisi .sondage-barre { background: var(--leaf-tint); }
+.sondage-l, .sondage-pct { position: relative; }
+.sondage-pct { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); }
+.sondage-pied { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; font-size: 0.9rem; color: var(--ink-soft); }
+.sondage-cta { font-weight: 600; color: var(--brand); }
+@media (max-width: 600px) { .sondage-carte { padding: 20px 18px; } }

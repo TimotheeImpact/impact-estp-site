@@ -65,6 +65,15 @@ carte:
   italien: "Italienisch"
 
 accueil:
+  sondage:
+    label: "Die Frage der Woche"
+    connexion: "Mit deinem Studierendenkonto abstimmen →"
+    forum: "Im Forum diskutieren →"
+    reponses: "%n Antworten"
+    une: "1 Antwort"
+    premiers: "Sei unter den Ersten, die antworten."
+    merci: "Danke, deine Stimme zählt! Du kannst sie ändern."
+    erreur: "Die Abstimmung hat nicht geklappt. Versuch es gleich noch einmal."
   label: "Das studentische Medium für Bau und Energie"
   titre: "Der Ingenieurberuf, erzählt von <em>denen, die ihn leben.</em>"
   lede: "Videointerviews mit Führungskräften, Ingenieuren und Unternehmern aus der Bau- und Energiebranche. So wählst du dein Praktikum und deinen Beruf und weißt wirklich, was dich erwartet."
