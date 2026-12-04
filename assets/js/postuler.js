@@ -41,6 +41,9 @@
   if (!session) {
     if (cfg.ouverts) {
       zones.forEach(function (z) {
+        // Postuler demande un compte (Timo, 2026-12-04) : le bouton mène à la création du compte.
+        var btn = z.querySelector('a.btn.primary');
+        if (btn) btn.href = cfg.profil;
         var p = el('p', 'un-clic-invite', txt('creer_compte') + ' ');
         var a = el('a', '', txt('creer_compte_lien'));
         a.href = cfg.profil;

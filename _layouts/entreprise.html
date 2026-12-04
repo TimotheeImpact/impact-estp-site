@@ -95,7 +95,8 @@ layout: default
     <section class="co-section" aria-labelledby="t-co-offres">
       <h2 id="t-co-offres">{{ t.entreprise.stages }}</h2>
       {%- if offres.size > 0 %}
-      <div class="jobs">
+      {% include offres-verrou.html n=offres.size %}
+      <div class="jobs offres-reservees">
         {%- for o in offres %}
         {% include offre-stage.html offre=o sans_logo=true %}
         {%- endfor %}

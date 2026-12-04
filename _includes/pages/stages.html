@@ -19,8 +19,9 @@
 {%- assign offres_impact = offres | where_exp: "o", "o.source != 'jobteaser'" %}
 {%- assign jt = site.data.jobteaser %}
 {%- assign ts = t.stages %}
-<section class="block pt-32 offres" id="offres" aria-label="{{ ts.offres_aria }}">
+<section class="block pt-32 offres offres-reservees" id="offres" aria-label="{{ ts.offres_aria }}">
   {%- if offres.size > 0 %}
+  {% include offres-verrou.html n=offres.size %}
   <div class="off-barre" id="off-barre">
     <label class="off-q">
       <span class="visually-hidden">{{ ts.recherche_offres_aria }}</span>

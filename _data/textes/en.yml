@@ -1126,7 +1126,7 @@ postuler:
   autres_offres: "See more offers"
   erreur: "The application could not be sent. Try again in a moment."
   session: "Your session has expired. Log in again in My profile, then come back here."
-  creer_compte: "With an Impact account, you apply in one click."
+  creer_compte: "To apply, create your student account: it's free and takes one minute."
   creer_compte_lien: "Create my account"
   se_reconnecter: "Log in again"
 
@@ -1382,3 +1382,9 @@ annee:
   t_entreprises: companies on the site
   t_evts_impact: events in the calendar
   hashtag: MyImpactYear
+verrou:
+  label: "Members only"
+  titre: "%n% offers are waiting for you"
+  texte: "Internship and job offers are reserved for registered students. The account is free and takes one minute to create, with your email or Google."
+  btn: "Create my free account"
+  connexion: "Already registered? Log in"

@@ -5,6 +5,12 @@
   var racine = document.documentElement;
   racine.className += ' js';
 
+  // Compte Impact ouvert sur cet appareil : les offres de stage s'affichent (sinon un encart propose de créer un compte).
+  try {
+    var _s = JSON.parse(window.localStorage.getItem('sb-unongkmijrgveiwumrmt-auth-token') || 'null');
+    if (_s && _s.access_token) racine.className += ' a-compte';
+  } catch (e) {}
+
   // Thème : clair par défaut. Le bouton lune / soleil en haut à droite passe en sombre,
   // et ce choix est retenu dans le navigateur du visiteur (rien n'est envoyé ailleurs).
   var choix = null;

@@ -1116,7 +1116,7 @@ postuler:
   autres_offres: "Voir d'autres offres"
   erreur: "La candidature n'a pas pu être envoyée. Réessaie dans un instant."
   session: "Ta session a expiré. Reconnecte-toi dans Mon profil, puis reviens ici."
-  creer_compte: "Avec un compte Impact, tu postules en un clic."
+  creer_compte: "Pour postuler, crée ton compte élève : c'est gratuit et ça prend une minute."
   creer_compte_lien: "Créer mon compte"
   se_reconnecter: "Me reconnecter"
 
@@ -1372,3 +1372,9 @@ annee:
   t_entreprises: entreprises sur le site
   t_evts_impact: évènements à l'agenda
   hashtag: MonAnnéeImpact
+verrou:
+  label: "Réservé aux membres"
+  titre: "%n% offres t'attendent"
+  texte: "Les offres de stage et d'emploi sont réservées aux élèves inscrits. Le compte est gratuit et se crée en une minute, avec ton adresse mail ou Google."
+  btn: "Créer mon compte gratuit"
+  connexion: "Déjà inscrit ? Me connecter"

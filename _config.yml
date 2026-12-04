@@ -42,22 +42,25 @@ chiffres:
     legende_en: "construction and energy companies to discover"
     legende_it: "aziende dell'edilizia e dell'energia da scoprire"
     legende_de: "Bau- und Energieunternehmen zum Entdecken"
-  - valeur: "22 500+"             # impressions LinkedIn sur un an : 22 593 (donné par Timo le 30 novembre 2026) : à mettre à jour à la main
-    valeur_en: "22,500+"
-    valeur_it: "22.500+"
-    valeur_de: "22.500+"
-    legende: "impressions sur LinkedIn en un an"
-    legende_en: "LinkedIn impressions in one year"
-    legende_it: "visualizzazioni su LinkedIn in un anno"
-    legende_de: "Impressionen auf LinkedIn in einem Jahr"
-  - auto: evenements
-    legende: "salons, forums et conférences dans notre agenda"
-    legende_en: "fairs, forums and conferences in our calendar"
-    legende_it: "fiere, forum e convegni nel nostro calendario"
-    legende_de: "Messen, Foren und Konferenzen in unserem Kalender"
+  - valeur: "+30 000"             # chiffre des présentations aux entreprises (Timo, 2026-12-04)
+    valeur_en: "+30,000"
+    valeur_it: "+30.000"
+    valeur_de: "+30.000"
+    legende: "impressions sur LinkedIn en trois mois"
+    legende_en: "LinkedIn impressions in three months"
+    legende_it: "visualizzazioni su LinkedIn in tre mesi"
+    legende_de: "Impressionen auf LinkedIn in drei Monaten"
+  - valeur: "+85 %"               # chiffre des présentations aux entreprises (Timo, 2026-12-04)
+    valeur_en: "+85%"
+    valeur_it: "+85%"
+    valeur_de: "+85 %"
+    legende: "d'abonnés sur Instagram"
+    legende_en: "more Instagram followers"
+    legende_it: "di follower su Instagram"
+    legende_de: "mehr Instagram-Follower"
 
 # Chiffres de la page « Pour les entreprises » (/partenaires/). Mêmes règles que « chiffres » au-dessus.
-# Audience au 30 novembre 2026 (donnée par Timo) : YouTube 55 abonnés, LinkedIn 331 abonnés (191 le 1er octobre), Instagram 211, 22 593 impressions LinkedIn en un an.
+# Chiffres repris des présentations aux entreprises (Timo, 2026-12-04) : pas de chiffres d'abonnés bruts.
 chiffres_partenaires:
   - auto: filmees
     legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
@@ -69,22 +72,22 @@ chiffres_partenaires:
     legende_en: "construction and energy companies featured on the website"
     legende_it: "aziende delle costruzioni e dell'energia presentate sul sito"
     legende_de: "Bau- und Energieunternehmen auf der Website vorgestellt"
-  - valeur: "22 500+"
-    valeur_en: "22,500+"
-    valeur_it: "22.500+"
-    valeur_de: "22.500+"
-    legende: "impressions sur LinkedIn en un an"
-    legende_en: "LinkedIn impressions in one year"
-    legende_it: "visualizzazioni su LinkedIn in un anno"
-    legende_de: "Impressionen auf LinkedIn in einem Jahr"
-  - valeur: "+73 %"               # abonnés LinkedIn : 191 le 1er octobre 2026, 331 le 30 novembre 2026
-    valeur_en: "+73%"
-    valeur_it: "+73%"
-    valeur_de: "+73 %"
-    legende: "d'abonnés sur LinkedIn en deux mois"
-    legende_en: "more LinkedIn followers in two months"
-    legende_it: "di follower su LinkedIn in due mesi"
-    legende_de: "mehr LinkedIn-Follower in zwei Monaten"
+  - valeur: "+30 000"             # chiffre des présentations aux entreprises (Timo, 2026-12-04)
+    valeur_en: "+30,000"
+    valeur_it: "+30.000"
+    valeur_de: "+30.000"
+    legende: "impressions sur LinkedIn en trois mois"
+    legende_en: "LinkedIn impressions in three months"
+    legende_it: "visualizzazioni su LinkedIn in tre mesi"
+    legende_de: "Impressionen auf LinkedIn in drei Monaten"
+  - valeur: "+85 %"               # chiffre des présentations aux entreprises (Timo, 2026-12-04)
+    valeur_en: "+85%"
+    valeur_it: "+85%"
+    valeur_de: "+85 %"
+    legende: "d'abonnés sur Instagram"
+    legende_en: "more Instagram followers"
+    legende_it: "di follower su Instagram"
+    legende_de: "mehr Instagram-Follower"
 
 # Annonce en haut de l'accueil (bandeau cliquable au-dessus du titre). Pour la retirer : mettre actif: false.
 # fiche : nom du fichier dans _entreprises (sans .md), le bandeau mène à sa fiche dans la bonne langue.

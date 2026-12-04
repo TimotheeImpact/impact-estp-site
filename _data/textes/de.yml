@@ -1127,7 +1127,7 @@ postuler:
   autres_offres: "Weitere Angebote ansehen"
   erreur: "Die Bewerbung konnte nicht gesendet werden. Versuche es gleich noch einmal."
   session: "Deine Sitzung ist abgelaufen. Melde dich unter Mein Profil erneut an und komm dann zurück."
-  creer_compte: "Mit einem Impact-Konto bewirbst du dich mit einem Klick."
+  creer_compte: "Um dich zu bewerben, erstelle dein Studierendenkonto: kostenlos und in einer Minute erledigt."
   creer_compte_lien: "Konto erstellen"
   se_reconnecter: "Erneut anmelden"
 
@@ -1383,3 +1383,9 @@ annee:
   t_entreprises: Unternehmen auf der Seite
   t_evts_impact: Events im Kalender
   hashtag: MeinImpactJahr
+verrou:
+  label: "Nur für Mitglieder"
+  titre: "%n% Angebote warten auf dich"
+  texte: "Praktikums- und Stellenangebote sind registrierten Studierenden vorbehalten. Das Konto ist kostenlos und in einer Minute erstellt, mit deiner E-Mail oder Google."
+  btn: "Kostenloses Konto erstellen"
+  connexion: "Schon registriert? Anmelden"

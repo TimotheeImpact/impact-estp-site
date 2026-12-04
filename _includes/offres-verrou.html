@@ -1,0 +1,17 @@
+{%- comment -%}
+  Encart affiché à la place des offres pour les visiteurs sans compte (demande de Timo, 2026-12-04).
+  Les offres restent dans la page mais sont masquées tant que debut.js n'a pas trouvé de session (classe « a-compte »).
+  Usage : {% include offres-verrou.html n=offres.size %}
+{%- endcomment -%}
+{%- assign _tv = site.data.textes[page.lang].verrou | default: site.data.textes.fr.verrou -%}
+{%- assign _pv = page.prefixe | default: "" -%}
+<div class="offres-verrou">
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <p class="label">{{ _tv.label }}</p>
+  <p class="offres-verrou-t">{{ _tv.titre | replace: "%n%", include.n }}</p>
+  <p class="offres-verrou-s">{{ _tv.texte }}</p>
+  <div class="offres-verrou-actions">
+    <a class="btn primary" href="{{ _pv | append: '/mon-profil/' | relative_url }}">{{ _tv.btn }}</a>
+    <a class="offres-verrou-co" href="{{ _pv | append: '/mon-profil/' | relative_url }}">{{ _tv.connexion }}</a>
+  </div>
+</div>

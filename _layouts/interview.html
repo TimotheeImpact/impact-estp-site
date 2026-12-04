@@ -102,7 +102,7 @@ layout: default
     {%- if src.entreprise and src.entreprise != "" %}
     {%- assign nb_offres = 0 %}
     {%- if src.entreprise_id and src.entreprise_id != "" %}{% assign nb_offres = site.data.offres_stage | where: "entreprise_id", src.entreprise_id | size %}{% endif %}
-    {%- capture lien_postuler %}{{ p | append: '/contact/' | relative_url }}?objet={{ 'Candidature spontanée' | uri_escape }}&amp;offre={{ src.entreprise | uri_escape }}{% endcapture %}
+    {%- capture lien_postuler %}{% if site.comptes_ouverts %}{{ p | append: '/mon-profil/' | relative_url }}{% else %}{{ p | append: '/contact/' | relative_url }}?objet={{ 'Candidature spontanée' | uri_escape }}&amp;offre={{ src.entreprise | uri_escape }}{% endif %}{% endcapture %}
     {%- capture cible_id %}{% if src.entreprise_id and src.entreprise_id != "" %}{{ src.entreprise_id }}{% else %}{{ src.entreprise | slugify: "latin" }}{% endif %}{% endcapture %}
     <div class="postuler" data-postuler data-cible-type="entreprise" data-cible-id="{{ cible_id | strip }}" data-entreprise-id="{{ cible_id | strip }}" data-cible-nom="{{ src.entreprise | escape }}">
       <div class="postuler-txt">

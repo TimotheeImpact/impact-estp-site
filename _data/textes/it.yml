@@ -1126,7 +1126,7 @@ postuler:
   autres_offres: "Vedi altre offerte"
   erreur: "Non è stato possibile inviare la candidatura. Riprova tra un attimo."
   session: "La tua sessione è scaduta. Accedi di nuovo in Il mio profilo, poi torna qui."
-  creer_compte: "Con un account Impact, ti candidi in un clic."
+  creer_compte: "Per candidarti, crea il tuo account studente: è gratuito e ci vuole un minuto."
   creer_compte_lien: "Crea il mio account"
   se_reconnecter: "Accedi di nuovo"
 
@@ -1382,3 +1382,9 @@ annee:
   t_entreprises: aziende sul sito
   t_evts_impact: eventi in agenda
   hashtag: IlMioAnnoImpact
+verrou:
+  label: "Riservato ai membri"
+  titre: "%n% offerte ti aspettano"
+  texte: "Le offerte di stage e di lavoro sono riservate agli studenti iscritti. L'account è gratuito e si crea in un minuto, con la tua email o Google."
+  btn: "Crea il mio account gratuito"
+  connexion: "Già iscritto? Accedi"
