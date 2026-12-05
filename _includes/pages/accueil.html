@@ -40,18 +40,20 @@
   {%- include trad.html doc=derniere %}
   {%- capture ytid %}{% include youtube-id.html lien=derniere.youtube %}{% endcapture %}
   {%- assign d_poste = tr.poste | default: derniere.poste %}
-  {%- comment -%} Si la dernière interview a un reel (champ « reel: nom-du-fichier » dans sa fiche, vidéo dans assets/video/), il tourne ici en boucle, sans le son. {%- endcomment %}
-  <a class="teaser{% if derniere.reel %} teaser-avec-reel{% endif %}" href="{{ tr.url | relative_url }}">
+  {%- comment -%} « apercu: nom » dans la fiche = extrait 16:9 de l'interview qui démarre sans le son (prioritaire) ; sinon le reel. Si la dernière interview a un reel (champ « reel: nom-du-fichier » dans sa fiche, vidéo dans assets/video/), il tourne ici en boucle, sans le son. {%- endcomment %}
+  <a class="teaser{% if derniere.reel and derniere.apercu == nil %} teaser-avec-reel{% endif %}" href="{{ tr.url | relative_url }}">
     <span class="side-flag">{{ t.accueil.nouvelle }}</span>
     <span class="thumb">
-      {%- if derniere.reel %}
+      {%- if derniere.apercu %}
+      <video src="{{ '/assets/video/' | append: derniere.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: derniere.apercu | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
+      {%- elsif derniere.reel %}
       <video src="{{ '/assets/video/' | append: derniere.reel | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: derniere.reel | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="540" height="960" aria-hidden="true"></video>
       {%- elsif site.accueil_clip and site.accueil_clip != "" %}
       <video src="{{ site.accueil_clip | relative_url }}" poster="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       {%- else %}
       <img src="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" width="480" height="360">
       {%- endif %}
-      {%- unless derniere.reel %}<span class="play" aria-hidden="true"></span>{% endunless %}
+      {%- unless derniere.reel or derniere.apercu %}<span class="play" aria-hidden="true"></span>{% endunless %}
     </span>
     <span class="teaser-body">
       <span class="teaser-t"{% if derniere.langue == "it" and page.lang != "it" %} lang="it"{% endif %}>{{ tr.title }}</span>
@@ -131,18 +133,6 @@
   </div>
 </section>
 
-{%- if montage.size > 0 or tournages.size > 0 %}
-<div class="soon-strip reveal">
-  <div>
-    <p class="label">{{ t.accueil.bientot_label }}</p>
-    <p class="soon-strip-t">{% if montage.size > 0 %}{{ montage.size }} {% if montage.size > 1 %}{{ t.accueil.bientot_prod_n }}{% else %}{{ t.accueil.bientot_prod_1 }}{% endif %}{% endif %}{% if montage.size > 0 and tournages.size > 0 %} {{ t.commun.et }} {% endif %}{% if tournages.size > 0 %}{{ tournages.size }} {% if tournages.size > 1 %}{{ t.accueil.bientot_venir_n }}{% else %}{{ t.accueil.bientot_venir_1 }}{% endif %}{% endif %}</p>
-  </div>
-  <div class="actions mt-0">
-    {%- if montage.size > 0 %}<a class="btn" href="{{ p | append: '/interviews/' | relative_url }}?statut=post-prod">{{ t.accueil.voir_montage }}</a>{% endif %}
-    {%- if tournages.size > 0 %}<a class="btn" href="{{ p | append: '/interviews/' | relative_url }}?statut=a-venir">{{ t.accueil.voir_venir }}</a>{% endif %}
-  </div>
-</div>
-{%- endif %}
 
 {%- if site.comptes_ouverts %}
 {%- comment -%} Question de la semaine (supabase/06-forum-sondage.sql, assets/js/sondage.js) : cachée tant qu'aucune question n'est active. {%- endcomment %}

@@ -155,6 +155,23 @@
     });
   });
 
+  // Cartes d'interview : l'extrait vidéo s'anime au survol de la souris (ou au clavier), sans le son.
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.querySelectorAll('.card .thumb-apercu').forEach(function (v) {
+      var carte = v.closest('.card');
+      var jouer = function () {
+        if (!v.src) v.src = v.getAttribute('data-src');
+        var pr = v.play();
+        if (pr && pr.then) pr.then(function () { v.classList.add('joue'); }).catch(function () { /* l'image reste */ });
+      };
+      var stop = function () { v.pause(); v.classList.remove('joue'); };
+      carte.addEventListener('mouseenter', jouer);
+      carte.addEventListener('focus', jouer);
+      carte.addEventListener('mouseleave', stop);
+      carte.addEventListener('blur', stop);
+    });
+  }
+
   // Lecteur YouTube chargé seulement au clic, ou au clic sur un chapitre (démarre au bon moment)
   var lancer = function (p, debut) {
     if (!/^[A-Za-z0-9_-]{6,20}$/.test(p.getAttribute('data-youtube') || '')) return;

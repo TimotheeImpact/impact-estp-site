@@ -392,7 +392,7 @@ formulaire:
     - { v: "Organiser un évènement avec Impact", l: "Veranstaltung mit Impact organisieren" }
     - { v: "Signaler un problème", l: "Ein Problem melden (Video, Schnitt, Rechte)" }
     - { v: "Autre demande", l: "Sonstiges Anliegen" }
-  structure: "Hochschule oder Unternehmen (optional)"
+  structure: "Hochschule oder Unternehmen"
   consent_contact: "Ich bin einverstanden, dass Impact ESTP diese Daten nutzt, um auf meine Nachricht zu antworten (<a href=\"%lien%\">Datenschutz</a>)."
   envoyer: "Senden"
   contact_ferme: "Das Formular ist bald verfügbar. Bis dahin schreib uns einfach eine E-Mail."
@@ -692,6 +692,7 @@ compte:
   nav_aria: "Bereiche deines Kontos"
   nav_profil: "Mein Profil"
   nav_compte: "Mein Konto"
+  reglages: "Einstellungen"
   groupe_qui: "Wer bist du?"
   groupe_recherche: "Was du suchst"
   groupe_presenter: "Stell dich vor"
@@ -1082,12 +1083,12 @@ recherche:
     profil: "Studierendenprofil"
 
 amis:
-  label: "Befreundete Vereine"
-  titre: "Vereine, die wir unterstützen"
+  label: "Partnervereine"
+  titre: "Unsere Partnervereine"
   intro: "Sie bringen das Bauwesen an der ESTP in Bewegung. Schaut von uns aus vorbei."
   decouvrir: "%nom% entdecken"
-  pied: "Befreundeter Verein:"
-  pied_n: "Befreundete Vereine:"
+  pied: "Partnerverein:"
+  pied_n: "Partnervereine:"
 
 partenaires:
   label: "Für Unternehmen"

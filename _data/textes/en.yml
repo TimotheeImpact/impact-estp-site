@@ -391,7 +391,7 @@ formulaire:
     - { v: "Organiser un évènement avec Impact", l: "Organise an event with Impact" }
     - { v: "Signaler un problème", l: "Report a problem (video, editing, rights)" }
     - { v: "Autre demande", l: "Other request" }
-  structure: "School or company (optional)"
+  structure: "School or company"
   consent_contact: "I agree that Impact ESTP may use this information to reply to my message (<a href=\"%lien%\">privacy</a>)."
   envoyer: "Send"
   contact_ferme: "The form opens very soon. In the meantime, email us."
@@ -691,6 +691,7 @@ compte:
   nav_aria: "Sections of your space"
   nav_profil: "My profile"
   nav_compte: "My account"
+  reglages: "Settings"
   groupe_qui: "Who are you?"
   groupe_recherche: "What you are looking for"
   groupe_presenter: "Introduce yourself"
@@ -1081,12 +1082,12 @@ recherche:
     profil: "Student profile"
 
 amis:
-  label: "Friends"
-  titre: "Student associations we support"
+  label: "Partner associations"
+  titre: "Our partner associations"
   intro: "They get things moving in construction at ESTP. Go and say hi from us."
   decouvrir: "Discover %nom%"
-  pied: "Friends:"
-  pied_n: "Friends:"
+  pied: "Partner association:"
+  pied_n: "Partner associations:"
 
 partenaires:
   label: "For companies"

@@ -100,9 +100,20 @@
 
   {%- comment -%} 3. Le profil de l'élève connecté {%- endcomment %}
   <div class="compte-espace" id="c-espace" hidden>
+    {%- comment -%} Paramètres : petit bouton en haut à droite (compte, déconnexion, suppression) {%- endcomment %}
     <div class="compte-barre">
-      <p><span class="label">{{ c.connecte_en_tant_que }}</span> <b id="c-qui"></b></p>
-      <button type="button" class="btn small ghost" id="c-deconnexion">{{ c.deconnexion }}</button>
+      <details class="reglages" id="c-compte">
+        <summary class="reglages-btn" aria-label="{{ c.reglages }}"><span class="reglages-ico" aria-hidden="true"></span></summary>
+        <div class="reglages-panneau">
+          <p class="reglages-qui"><span class="label">{{ c.connecte_en_tant_que }}</span> <b id="c-qui"></b></p>
+          <button type="button" class="btn small" id="c-deconnexion">{{ c.deconnexion }}</button>
+          <hr>
+          <p class="reglages-t">{{ c.supprimer_titre }}</p>
+          <p class="cote-petit">{{ c.supprimer_texte }}</p>
+          <button type="button" class="lien-btn reglages-danger" id="c-supprimer">{{ c.supprimer_btn }}</button>
+          <p class="compte-msg" id="c-msg-supprimer" role="status" aria-live="polite" hidden></p>
+        </div>
+      </details>
     </div>
 
     <div class="compte-grille">
@@ -152,19 +163,8 @@
         <li><a class="compte-tuile" href="#c-g-presenter"><span class="compte-tuile-l">{{ c.tuile_cv }}</span> <b id="c-t-cv">–</b></a></li>
         <li><a class="compte-tuile" href="#c-g-visibilite"><span class="compte-tuile-l">{{ c.tuile_visible }}</span> <b id="c-t-visible">–</b></a></li>
       </ul>
-      <p class="compte-raccourcis">
-        <a class="btn small" href="{{ p | append: '/stages/' | relative_url }}">{{ c.voir_offres }}</a>
-        <a class="btn small ghost" href="{{ p | append: '/interviews/' | relative_url }}">{{ c.voir_interviews }}</a>
-      </p>
     </section>
 
-    <nav class="compte-nav" aria-label="{{ c.nav_aria }}">
-      <a href="#c-candidatures">{{ c.cand_titre }} <span class="compte-nav-n" id="c-nav-n">0</span></a>
-      <a href="#c-favoris">{{ c.fav_titre }}</a>
-      <a href="#c-form-profil">{{ c.nav_profil }}</a>
-      <a href="{{ p | append: '/forum/' | relative_url }}">{{ c.cote_forum }}</a>
-      <a href="#c-compte">{{ c.nav_compte }}</a>
-    </nav>
 
     <details class="compte-pli compte-bloc compte-ecole" id="ecole" hidden>
       <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>
@@ -352,19 +352,10 @@
       </fieldset>
     </form>
 
-    <details class="compte-pli compte-bloc compte-danger" id="c-compte">
-      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-compte">{{ c.nav_compte }}</h2></span><span class="fold-arrow" aria-hidden="true"></span></summary>
-      <div class="compte-bloc-corps">
-      <h3>{{ c.supprimer_titre }}</h3>
-      <p>{{ c.supprimer_texte }}</p>
-      <button type="button" class="btn small ghost" id="c-supprimer">{{ c.supprimer_btn }}</button>
-      <p class="compte-msg" id="c-msg-supprimer" role="status" aria-live="polite" hidden></p>
-      </div>
-    </details>
-    </div>
-
     {%- comment -%} Colonne de droite : prochains évènements, dernière interview, question aux invités, parrainage {%- endcomment %}
-    <aside class="compte-cote" aria-label="{{ c.cote_aria }}">
+    <details class="compte-pli compte-bloc compte-cote-pli" id="c-pour-toi">
+    <summary><span class="compte-pli-t"><h2 class="compte-bloc-t">{{ c.cote_aria }}</h2></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+    <aside class="compte-cote compte-bloc-corps" aria-label="{{ c.cote_aria }}">
       {%- assign _auj = site.time | date: "%Y-%m-%d" %}
       {%- assign _evts = site.data.evenements | where_exp: "e", "e.fin >= _auj" | sort: "debut" %}
       {%- if _evts.size > 0 %}
@@ -434,6 +425,8 @@
         <button type="button" class="btn small" id="c-parrain-copier">{{ c.parrain_copier }}</button>
       </section>
     </aside>
+    </details>
+    </div>
     </div>
   </div>
 

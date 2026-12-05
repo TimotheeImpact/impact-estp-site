@@ -1867,3 +1867,26 @@ body.plein-ecran > footer, body.plein-ecran footer { display: none; }
 .fil-glisse { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); top: 46%; margin: 0; padding: 8px 14px; font-family: var(--font-display); font-weight: 600; border-radius: 999px; background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 0.85rem; pointer-events: none; transition: opacity 0.4s; }
 .fil-glisse.cache { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .fil-glisse { transition: none; } }
+
+/* Mon profil épuré (2026-12-05) : une colonne étroite, paramètres dans un petit bouton en haut à droite */
+.compte-espace { max-width: 760px; margin-inline: auto; width: 100%; }
+.compte-grille { grid-template-columns: minmax(0, 1fr); }
+.compte-barre { position: relative; justify-content: flex-end; padding: 0; border: 0; background: none; margin-bottom: -12px; z-index: 3; }
+.reglages > summary { list-style: none; }
+.reglages > summary::-webkit-details-marker { display: none; }
+.reglages-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--sheet); display: grid; place-items: center; cursor: pointer; }
+.reglages-btn:hover, .reglages[open] .reglages-btn { border-color: var(--brand); }
+.reglages-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.reglages-ico { width: 20px; height: 20px; background: var(--ink); -webkit-mask: url("../img/ico/reglages.svg") center / contain no-repeat; mask: url("../img/ico/reglages.svg") center / contain no-repeat; }
+.reglages-panneau { position: absolute; right: 0; top: 48px; width: min(300px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); box-shadow: var(--shadow); font-size: 0.92rem; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.reglages-panneau p { margin: 0; overflow-wrap: anywhere; }
+.reglages-panneau hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+.reglages-t { font-family: var(--font-display); font-weight: 700; }
+.reglages-danger { color: #b3261e; }
+.compte-cote-pli .compte-cote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .compte-cote-pli .compte-cote { grid-template-columns: minmax(0, 1fr); } }
+
+/* Cartes d'interview : extrait vidéo au survol */
+.thumb .thumb-apercu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.thumb .thumb-apercu.joue { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .thumb .thumb-apercu { transition: none; } }

@@ -391,7 +391,7 @@ formulaire:
     - { v: "Organiser un évènement avec Impact", l: "Organizzare un evento con Impact" }
     - { v: "Signaler un problème", l: "Segnalare un problema (video, montaggio, diritti)" }
     - { v: "Autre demande", l: "Altra richiesta" }
-  structure: "Scuola o azienda (facoltativo)"
+  structure: "Scuola o azienda"
   consent_contact: "Accetto che Impact ESTP utilizzi questi dati per rispondere al mio messaggio (<a href=\"%lien%\">privacy</a>)."
   envoyer: "Invia"
   contact_ferme: "Il modulo apre molto presto. Nel frattempo, scrivici via e-mail."
@@ -691,6 +691,7 @@ compte:
   nav_aria: "Sezioni del tuo spazio"
   nav_profil: "Il mio profilo"
   nav_compte: "Il mio account"
+  reglages: "Impostazioni"
   groupe_qui: "Chi sei?"
   groupe_recherche: "Cosa cerchi"
   groupe_presenter: "Per presentarti"
@@ -1081,12 +1082,12 @@ recherche:
     profil: "Profilo studente"
 
 amis:
-  label: "Associazioni amiche"
-  titre: "Le associazioni che sosteniamo"
+  label: "Associazioni partner"
+  titre: "Le nostre associazioni partner"
   intro: "Fanno muovere l'edilizia all'ESTP. Andate a trovarle da parte nostra."
   decouvrir: "Scopri %nom%"
-  pied: "Associazione amica:"
-  pied_n: "Associazioni amiche:"
+  pied: "Associazione partner:"
+  pied_n: "Associazioni partner:"
 
 partenaires:
   label: "Per le aziende"

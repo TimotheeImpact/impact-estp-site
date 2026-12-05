@@ -391,7 +391,7 @@ formulaire:
     - { v: "Organiser un évènement avec Impact", l: "Organiser un évènement avec Impact" }
     - { v: "Signaler un problème", l: "Signaler un problème (vidéo, montage, droits)" }
     - { v: "Autre demande", l: "Autre demande" }
-  structure: "École ou entreprise (facultatif)"
+  structure: "École ou entreprise"
   consent_contact: "J'accepte qu'Impact ESTP utilise ces informations pour répondre à mon message (<a href=\"%lien%\">confidentialité</a>)."
   envoyer: "Envoyer"
   contact_ferme: "Le formulaire ouvre très bientôt. En attendant, écris-nous par e-mail."
@@ -681,6 +681,7 @@ compte:
   nav_aria: "Sections de ton espace"
   nav_profil: "Mon profil"
   nav_compte: "Mon compte"
+  reglages: "Paramètres"
   groupe_qui: "Qui es-tu ?"
   groupe_recherche: "Ce que tu cherches"
   groupe_presenter: "Pour te présenter"
@@ -1071,12 +1072,12 @@ recherche:
     profil: "Profil étudiant"
 
 amis:
-  label: "Assos amies"
-  titre: "Les assos qu'on soutient"
+  label: "Assos partenaires"
+  titre: "Nos assos partenaires"
   intro: "Elles font bouger le BTP à l'ESTP. Allez les voir de notre part."
   decouvrir: "Découvrir %nom%"
-  pied: "Asso amie :"
-  pied_n: "Assos amies :"
+  pied: "Asso partenaire :"
+  pied_n: "Assos partenaires :"
 
 partenaires:
   label: "Pour les entreprises"

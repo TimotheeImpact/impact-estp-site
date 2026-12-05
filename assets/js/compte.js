@@ -308,7 +308,7 @@
       liste.hidden = rows.length === 0;
       vide.hidden = rows.length > 0;
       $('c-t-cand').textContent = rows.length;
-      $('c-nav-n').textContent = rows.length;
+      if ($('c-nav-n')) $('c-nav-n').textContent = rows.length;
       if ($('c-cand-n')) $('c-cand-n').textContent = rows.length;
       var statuts = T.cand_statuts || {};
       var etapes = T.cand_etapes || ['1', '2', '3', '4'];

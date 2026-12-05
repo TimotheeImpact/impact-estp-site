@@ -32,7 +32,7 @@ instagram: "https://www.instagram.com/impact.estp/"
 chiffres:
   # auto : calculé tout seul (filmees = publiées + en montage, total = toutes les interviews, publiees, montage, tournages,
   # entreprises = fiches entreprises, evenements = évènements à venir de l'agenda) ; sinon valeur à la main.
-  - auto: filmees
+  - auto: total   # toutes les interviews (publiées, en montage, tournages à venir) : 24 au 2026-12-05, demande de Timo
     legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
     legende_en: "filmed interviews with leaders, engineers and entrepreneurs"
     legende_it: "interviste filmate con dirigenti, ingegneri e imprenditori"
@@ -62,7 +62,7 @@ chiffres:
 # Chiffres de la page « Pour les entreprises » (/partenaires/). Mêmes règles que « chiffres » au-dessus.
 # Chiffres repris des présentations aux entreprises (Timo, 2026-12-04) : pas de chiffres d'abonnés bruts.
 chiffres_partenaires:
-  - auto: filmees
+  - auto: total   # toutes les interviews (publiées, en montage, tournages à venir) : 24 au 2026-12-05, demande de Timo
     legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
     legende_en: "filmed interviews with leaders, engineers and entrepreneurs"
     legende_it: "interviste filmate con dirigenti, ingegneri e imprenditori"
