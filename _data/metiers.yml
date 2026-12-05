@@ -189,3 +189,21 @@ nge-directeur-innovation:
     metier: "Er schlägt die Brücke zwischen den Teams eines großen Baukonzerns und Bau-Start-ups und behält nur Innovationen, die sich auf der Baustelle auszahlen."
     parcours: "Der Elektroingenieur war bei SPIE und Fayat und gründete sein eigenes Start-up Simple Check, bevor er zu NGE kam."
     conseils: "Man selbst sein und große Projekte in Etappen aufteilen, wie bei einem Ultratrail."
+
+bellivo-vat-immo-fondateur:
+  fr:
+    metier: "Promoteur immobilier : il trouve le terrain, obtient le permis de construire avec la mairie, monte le financement, fait construire et vend les logements. Il coordonne le technique, l'administratif, le commercial, le juridique et le financier."
+    parcours: "Prépa, ESTP (promotion 2010), stages sur chantier puis chez Vinci Immobilier, quinze ans chez de grands promoteurs d'Île-de-France, puis fondateur de Bellivo Immo (2022) et de VAT Immo. Formateur à l'ESTP et à l'EFAB."
+    conseils: "Ne pas avoir peur de ne pas savoir, aller sur le terrain, s'assouplir commercialement et, surtout, se connaître soi-même, qualités et défauts compris."
+  en:
+    metier: "Property developer: he finds the land, obtains the building permit with the town hall, arranges the financing, has the homes built and sells them. He coordinates technical, administrative, sales, legal and financial matters."
+    parcours: "Preparatory classes, ESTP (class of 2010), internships on site then at Vinci Immobilier, fifteen years with major developers in the Paris region, then founder of Bellivo Immo (2022) and VAT Immo. Trainer at ESTP and EFAB."
+    conseils: "Don't be afraid of not knowing, get out in the field, be more flexible commercially and, above all, know yourself, strengths and weaknesses alike."
+  it:
+    metier: "Promotore immobiliare: trova il terreno, ottiene il permesso di costruire con il comune, organizza il finanziamento, fa costruire e vende gli alloggi. Coordina aspetti tecnici, amministrativi, commerciali, giuridici e finanziari."
+    parcours: "Classi preparatorie, ESTP (promozione 2010), stage in cantiere poi da Vinci Immobilier, quindici anni presso grandi promotori dell'Île-de-France, poi fondatore di Bellivo Immo (2022) e di VAT Immo. Formatore all'ESTP e all'EFAB."
+    conseils: "Non avere paura di non sapere, andare sul campo, essere più flessibili commercialmente e soprattutto conoscere sé stessi, pregi e difetti compresi."
+  de:
+    metier: "Bauträger: Er findet das Grundstück, holt mit der Gemeinde die Baugenehmigung ein, stellt die Finanzierung auf, lässt die Wohnungen bauen und verkauft sie. Er koordiniert Technik, Verwaltung, Vertrieb, Recht und Finanzen."
+    parcours: "Vorbereitungsklasse, ESTP (Jahrgang 2010), Praktika auf der Baustelle und bei Vinci Immobilier, fünfzehn Jahre bei großen Bauträgern im Großraum Paris, dann Gründer von Bellivo Immo (2022) und VAT Immo. Dozent an der ESTP und der EFAB."
+    conseils: "Keine Angst vor Nichtwissen haben, ins Feld gehen, im Vertrieb flexibler werden und vor allem sich selbst kennen, Stärken wie Schwächen."
