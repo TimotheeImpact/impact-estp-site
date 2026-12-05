@@ -251,6 +251,8 @@ stages:
   intro: "Internships, work-study and first jobs in construction and energy. Filter, click, apply."
   filtre_type: "Type"
   filtre_lieu: "Location"
+  filtre_region: "Region"
+  toutes_regions: "All French regions"
   f_types: { tous: "All", stage: "Internship", alternance: "Work-study", emploi: "Job" }
   f_zones: { tous: "Anywhere", idf: "Paris region", regions: "Rest of France", etranger: "Abroad" }
   recherche_offres: "A job, a company, a city…"

@@ -86,7 +86,8 @@
     var textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
     var compteOffres = document.getElementById('off-compte');
     var champOffres = document.getElementById('off-q');
-    var etatOffres = { type: 'all', zone: 'all' };
+    var etatOffres = { type: 'all', zone: 'all', region: 'all' };
+    var choixRegion = document.getElementById('off-region');
     var choisirOffres = function (g, v) {
       var groupe = barreOffres.querySelector('[data-off="' + g + '"]');
       if (!groupe) return;
@@ -101,6 +102,7 @@
       offresJobs.forEach(function (j, i) {
         var ok = (etatOffres.type === 'all' || j.getAttribute('data-type') === etatOffres.type) &&
           (etatOffres.zone === 'all' || j.getAttribute('data-zone') === etatOffres.zone) &&
+          (etatOffres.region === 'all' || j.getAttribute('data-region') === etatOffres.region) &&
           mots.every(function (m) { return textesOffres[i].indexOf(m) !== -1; });
         j.hidden = !ok;
         if (ok) n++;
@@ -118,6 +120,7 @@
       r.addEventListener('click', function () {
         choisirOffres('type', 'all');
         choisirOffres('zone', 'all');
+        etatOffres.region = 'all'; if (choixRegion) choixRegion.value = 'all';
         if (champOffres) champOffres.value = '';
         appliquerOffres();
       });
@@ -130,8 +133,20 @@
       });
     });
     if (champOffres) champOffres.addEventListener('input', appliquerOffres);
+    // Menu « Région » : choisir une région remet le lieu sur « Partout » (et inversement)
+    if (choixRegion) {
+      choixRegion.addEventListener('change', function () {
+        etatOffres.region = choixRegion.value;
+        if (choixRegion.value !== 'all') choisirOffres('zone', 'all');
+        appliquerOffres();
+      });
+      barreOffres.querySelectorAll('[data-off="zone"] button').forEach(function (b) {
+        b.addEventListener('click', function () { if (b.getAttribute('data-filter') !== 'all' && etatOffres.region !== 'all') { etatOffres.region = 'all'; choixRegion.value = 'all'; appliquerOffres(); } });
+      });
+    }
     var paOffres = new URLSearchParams(window.location.search);
-    if (paOffres.get('type') || paOffres.get('lieu')) {
+    if (paOffres.get('type') || paOffres.get('lieu') || paOffres.get('region')) {
+      if (paOffres.get('region') && choixRegion) { choixRegion.value = paOffres.get('region').replace(/[^a-z-]/g, ''); etatOffres.region = choixRegion.value || 'all'; }
       if (paOffres.get('type')) choisirOffres('type', paOffres.get('type').replace(/[^a-z]/g, ''));
       if (paOffres.get('lieu')) choisirOffres('zone', paOffres.get('lieu').replace(/[^a-z]/g, ''));
       appliquerOffres();

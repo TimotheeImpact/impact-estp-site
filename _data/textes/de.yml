@@ -252,6 +252,8 @@ stages:
   intro: "Praktika, duale Stellen und erste Jobs in Bau und Energie. Filtern, klicken, bewerben."
   filtre_type: "Art"
   filtre_lieu: "Ort"
+  filtre_region: "Region"
+  toutes_regions: "Alle Regionen Frankreichs"
   f_types: { tous: "Alle", stage: "Praktikum", alternance: "Dual", emploi: "Job" }
   f_zones: { tous: "Überall", idf: "Großraum Paris", regions: "Übriges Frankreich", etranger: "Im Ausland" }
   recherche_offres: "Ein Beruf, ein Unternehmen, eine Stadt…"

@@ -251,6 +251,8 @@ stages:
   intro: "Stage, alternanza e primi impieghi nelle costruzioni e nell'energia. Filtra, clicca, candidati."
   filtre_type: "Tipo"
   filtre_lieu: "Luogo"
+  filtre_region: "Regione"
+  toutes_regions: "Tutte le regioni francesi"
   f_types: { tous: "Tutti", stage: "Stage", alternance: "Alternanza", emploi: "Lavoro" }
   f_zones: { tous: "Ovunque", idf: "Île-de-France", regions: "Resto della Francia", etranger: "All'estero" }
   recherche_offres: "Un mestiere, un'azienda, una città…"

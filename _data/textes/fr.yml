@@ -251,6 +251,8 @@ stages:
   intro: "Stages, alternances et premiers emplois de la construction et de l'énergie. Filtre, clique, postule."
   filtre_type: "Type"
   filtre_lieu: "Lieu"
+  filtre_region: "Région"
+  toutes_regions: "Toutes les régions"
   f_types: { tous: "Tout", stage: "Stage", alternance: "Alternance", emploi: "Emploi" }
   f_zones: { tous: "Partout", idf: "Île-de-France", regions: "Régions", etranger: "À l'étranger" }
   recherche_offres: "Un métier, une entreprise, une ville…"

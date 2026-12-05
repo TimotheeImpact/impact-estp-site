@@ -43,6 +43,15 @@
       {%- if f[0] == "tous" %}{% assign n = offres.size %}{% assign v = "all" %}{% else %}{% assign v = f[0] %}{% assign n = offres | where: "zone", v | size %}{% endif %}
       <button type="button" aria-pressed="{% if v == 'all' %}true{% else %}false{% endif %}" data-filter="{{ v }}">{% if v == "etranger" %}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{% endif %}{{ f[1] }} <span class="off-n">{{ n }}</span></button>
       {%- endfor %}
+      {%- assign _regs = offres | map: "region" | compact | uniq | sort %}
+      {%- if _regs.size > 1 %}
+      <label class="off-region"><span class="visually-hidden">{{ ts.filtre_region }}</span>
+        <select id="off-region">
+          <option value="all">{{ ts.toutes_regions }}</option>
+          {%- for r in _regs %}{% if r != "" %}<option value="{{ r | slugify: 'latin' }}">{{ r }} ({{ offres | where: "region", r | size }})</option>{% endif %}{% endfor %}
+        </select>
+      </label>
+      {%- endif %}
     </div>
   </div>
   <p class="off-compte" id="off-compte" aria-live="polite" data-un="{{ ts.n_1 }}" data-plusieurs="{{ ts.n_n }}" data-aucune="{{ ts.aucune }}" data-reinit="{{ ts.reinit }}">{{ offres.size }} {% if offres.size > 1 %}{{ ts.n_n }}{% else %}{{ ts.n_1 }}{% endif %}</p>

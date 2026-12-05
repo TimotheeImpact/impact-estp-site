@@ -20,7 +20,7 @@
 {%- capture o_id %}{% include offre-id.html offre=o %}{% endcapture -%}
 {%- assign o_type_fr = o.type | default: "" | downcase -%}
 {%- if o_type_fr contains "altern" -%}{%- assign o_cle = "alternance" -%}{%- elsif o_type_fr contains "stage" or o_type_fr == "" -%}{%- assign o_cle = "stage" -%}{%- else -%}{%- assign o_cle = "emploi" -%}{%- endif -%}
-<article class="job{% if include.sans_logo %} job-sans-logo{% endif %}{% if o.source != "jobteaser" %} job-impact{% endif %}" id="{{ o_id | strip }}" data-type="{{ o_cle }}" data-zone="{{ o.zone }}">
+<article class="job{% if include.sans_logo %} job-sans-logo{% endif %}{% if o.source != "jobteaser" %} job-impact{% endif %}" id="{{ o_id | strip }}" data-type="{{ o_cle }}" data-zone="{{ o.zone }}" data-region="{{ o.region | slugify: 'latin' }}">
   {%- unless include.sans_logo %}
   <span class="plate job-plate{% unless fiche and fiche_fr.logo != "" %} plate-text{% endunless %}">
     {%- if fiche and fiche_fr.logo != "" %}<img src="{{ '/assets/img/logos/' | append: fiche_fr.logo | relative_url }}" alt="{{ o.entreprise }}" loading="lazy">{% else %}{{ o.entreprise }}{% endif -%}
