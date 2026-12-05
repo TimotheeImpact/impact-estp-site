@@ -10,6 +10,7 @@ theme: energie
 langue: fr
 youtube: "https://youtu.be/AxTO4wSasCE"
 duree: "25 min"
+apercu: apercu-gregory-pons
 numero: 6
 ---
 Grégory Pons est expert du photovoltaïque et du stockage depuis plus de 25 ans, CEO d'AVEIL et de LIMELO.

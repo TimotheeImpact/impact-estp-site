@@ -10,6 +10,7 @@ theme: grands-projets
 langue: fr
 youtube: "https://youtu.be/t15wDsE-njU"
 duree: "42 min"
+apercu: apercu-stephanie-peigney-couderc-vnf
 numero: 8
 ---
 Ingénieure des ponts, des eaux et des forêts, Stéphanie Peigney-Couderc a toujours suivi le même fil : la transition écologique et la préservation de l'environnement. Après les ministères de l'Écologie et de l'Agriculture, elle est aujourd'hui directrice territoriale adjointe pour le bassin de la Seine et la Loire-Aval chez Voies navigables de France (VNF).

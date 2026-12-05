@@ -10,6 +10,7 @@ theme: innovation
 langue: fr
 youtube: "https://youtu.be/x_PwWHX4qvk"
 date_publication: 2026-10-23
+apercu: apercu-autodesk-bim-aec
 numero: 11
 logo: /assets/img/logos/autodesk.png
 vignette: "Autodesk"

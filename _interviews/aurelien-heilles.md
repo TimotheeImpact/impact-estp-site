@@ -10,6 +10,7 @@ theme: carrieres
 langue: fr
 youtube: "https://youtu.be/VAD3QDADkAw"
 duree: "31 min"
+apercu: apercu-aurelien-heilles
 numero: 2
 audio: "https://podcasters.spotify.com/pod/show/impact-estp1/episodes/Pathologies-du-btiment--expertise-indpendante-et-entrepreneuriat-e3q9tb4"
 episode: 1

@@ -10,6 +10,7 @@ theme: international
 langue: it
 youtube: "https://youtu.be/V_WF02RzGW0"
 duree: "42 min"
+apercu: apercu-fabio-vigitello
 numero: 7
 ---
 *Interview en italien.*

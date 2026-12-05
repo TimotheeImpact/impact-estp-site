@@ -9,6 +9,7 @@ theme: international
 langue: it
 youtube: "https://youtu.be/A2mJZ7qctfI"
 duree: "41 min"
+apercu: apercu-ivan-quaglia
 numero: 5
 ---
 *Interview en italien.*

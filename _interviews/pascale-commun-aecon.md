@@ -10,6 +10,7 @@ theme: international
 langue: fr
 youtube: "https://youtu.be/Jf0WQWdaufA"
 duree: "48 min"
+apercu: apercu-pascale-commun-aecon
 numero: 1
 audio: "https://podcasters.spotify.com/pod/show/impact-estp1/episodes/2--Pascale-Commun-Aecon--piloter-des-projets--plusieurs-milliards--du-mtro-de-Montral-aux-usines-de-batteries-e3t9dt5"
 episode: 2

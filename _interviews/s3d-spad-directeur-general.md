@@ -10,6 +10,7 @@ theme: grands-projets
 langue: fr
 youtube: "https://youtu.be/O7yFq4RUseg"
 date_publication: 2026-10-16
+apercu: apercu-s3d-spad-directeur-general
 numero: 10
 logo: /assets/img/logos/s3d-spad.png
 vignette: "S3D-SPAD"
