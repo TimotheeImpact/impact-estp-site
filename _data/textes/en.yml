@@ -63,6 +63,18 @@ carte:
   francais: "French"
   italien: "Italian"
 
+fil_reels:
+  aria: "Reels feed"
+  voir_interview: "Watch the interview"
+  voir: "Watch"
+  postuler: "Apply to %e"
+  son_on: "Turn sound on"
+  son_off: "Mute"
+  partager: "Share"
+  copie: "Link copied"
+  glisse: "Swipe up for more"
+  tout_voir: "Watch all reels"
+
 accueil:
   reels:
     label: "On video"

@@ -63,6 +63,18 @@ carte:
   francais: "Français"
   italien: "Italien"
 
+fil_reels:
+  aria: "Fil de réels"
+  voir_interview: "Voir l'interview"
+  voir: "Voir"
+  postuler: "Postuler chez %e"
+  son_on: "Activer le son"
+  son_off: "Couper le son"
+  partager: "Partager"
+  copie: "Lien copié"
+  glisse: "Glisse vers le haut pour la suite"
+  tout_voir: "Voir tous les réels"
+
 accueil:
   reels:
     label: "En vidéo"

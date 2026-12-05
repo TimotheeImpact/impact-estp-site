@@ -21,6 +21,7 @@ layout: null
     { "src": "{{ '/assets/img/icon-maskable-512.png' | relative_url }}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "Réels", "url": "{{ '/reels/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
     { "name": "Interviews", "url": "{{ '/interviews/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
     { "name": "Offres de stage", "short_name": "Stages", "url": "{{ '/stages/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
     { "name": "Métier mystère", "short_name": "Jeu", "url": "{{ '/jeu/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },

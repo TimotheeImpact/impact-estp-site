@@ -1,0 +1,27 @@
+# Banque de réels du fil infini (/reels/) : vidéo dans assets/video/<fichier>.mp4 + affiche <fichier>.jpg (720x1280, 3 Mo max).
+# interview = nom du fichier dans _interviews (sans .md) : le réel ne s'affiche que si l'interview est publiée (lien YouTube présent).
+# lien = page ouverte par « Voir » quand ce n'est pas une interview (ex. /podcast/). Titres traduits facultatifs (_en, _it, _de).
+- fichier: reel-quignon
+  interview: nge-directeur-innovation
+  titre: "« Sinon, ce n'est pas de l'innovation »"
+  titre_en: "\"Otherwise, it's not innovation\""
+  titre_it: "« Altrimenti non è innovazione »"
+  titre_de: "„Sonst ist es keine Innovation“"
+- fichier: reel-pascale-commun
+  interview: pascale-commun-aecon
+  titre: "35 ans de grands projets"
+  titre_en: "35 years of major projects"
+  titre_it: "35 anni di grandi progetti"
+  titre_de: "35 Jahre Großprojekte"
+- fichier: reel-dunkerque
+  interview: s3d-spad-directeur-general
+  titre: "Le pari fou de Dunkerque"
+  titre_en: "Dunkirk's crazy bet"
+  titre_it: "La scommessa folle di Dunkerque"
+  titre_de: "Die verrückte Wette von Dünkirchen"
+- fichier: reel-podcast
+  lien: /podcast/
+  titre: "Le podcast est lancé"
+  titre_en: "The podcast is live"
+  titre_it: "Il podcast è online"
+  titre_de: "Der Podcast ist da"

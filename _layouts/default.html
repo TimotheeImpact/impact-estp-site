@@ -56,7 +56,7 @@
   {%- endif %}
 </head>
 {%- capture _slogan %}{% include tr.html o=site k="slogan" %}{% endcapture %}
-<body data-slogan="{{ _slogan | strip | escape }}">
+<body{% if page.plein_ecran %} class="plein-ecran"{% endif %} data-slogan="{{ _slogan | strip | escape }}">
   <a class="skip" href="#contenu">{{ t.commun.aller_contenu }}</a>
   {% include header.html %}
   <main id="contenu" class="wrap">
@@ -86,6 +86,7 @@
   {%- if site.comptes_ouverts %}{% assign _u = page.url %}{% if _u == "/" or _u == "/en/" or _u == "/it/" or _u == "/de/" %}<script src="{{ '/assets/js/sondage.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
   {%- endif %}
   {%- assign _u2 = page.url %}{% if _u2 == "/" or _u2 == "/en/" or _u2 == "/it/" or _u2 == "/de/" %}<script src="{{ '/assets/js/reels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {%- if page.reels %}<script src="{{ '/assets/js/fil-reels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.jeu %}<script src="{{ '/assets/js/jeu.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.outil %}<script src="{{ '/assets/js/outils.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.annee %}<script src="{{ '/assets/js/annee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}

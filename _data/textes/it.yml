@@ -63,6 +63,18 @@ carte:
   francais: "Francese"
   italien: "Italiano"
 
+fil_reels:
+  aria: "Feed dei reel"
+  voir_interview: "Guarda l'intervista"
+  voir: "Guarda"
+  postuler: "Candidati da %e"
+  son_on: "Attiva l'audio"
+  son_off: "Disattiva l'audio"
+  partager: "Condividi"
+  copie: "Link copiato"
+  glisse: "Scorri verso l'alto per continuare"
+  tout_voir: "Guarda tutti i reel"
+
 accueil:
   reels:
     label: "In video"

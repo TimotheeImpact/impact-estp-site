@@ -1831,3 +1831,39 @@ html:not(.a-compte) .offres-reservees .off-barre, html:not(.a-compte) .offres-re
 .eleve-reponses dt { font-weight: 700; color: var(--ink-soft); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 6px; }
 .eleve-reponses dd { margin: 0; white-space: pre-line; }
 .eleve-message-t { margin: 8px 0 4px; font-weight: 700; font-size: 0.8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Accueil : lien vers le fil de réels */
+.reels-tout { text-align: center; margin: 18px 0 0; }
+
+/* Fiche interview : le réel tourne sans le son à la place de l'image fixe */
+.player .player-reel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.player-avec-reel .big-play { position: absolute; right: 16px; bottom: 16px; width: 58px; height: 58px; }
+.player-avec-reel .big-play::after { border-left-width: 17px; border-top-width: 11px; border-bottom-width: 11px; margin-left: 5px; }
+
+/* Fil de réels plein écran (/reels/) */
+body.plein-ecran { overflow: hidden; }
+body.plein-ecran > footer, body.plein-ecran footer { display: none; }
+.fil-reels { position: fixed; left: 0; right: 0; bottom: 0; top: 0; z-index: 4; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; background: #000; scrollbar-width: none; }
+.fil-reels::-webkit-scrollbar { display: none; }
+.fil-reels:focus { outline: none; }
+.fil-reel { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; overflow: hidden; }
+.fil-video { height: 100%; width: 100%; max-width: calc((100svh) * 9 / 16); object-fit: cover; background: #000; cursor: pointer; }
+.fil-reel::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent); pointer-events: none; }
+.fil-infos { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); bottom: 0; width: min(100%, calc(100svh * 9 / 16)); padding: 0 76px 22px 18px; color: #fff; }
+.fil-qui { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.02em; opacity: 0.85; }
+.fil-titre { margin: 6px 0 12px; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; line-height: 1.3; }
+.fil-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fil-actions .btn { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.fil-actions .fil-postuler { background: var(--leaf); color: var(--on-leaf); border-color: var(--leaf); }
+.fil-cote { position: absolute; z-index: 1; bottom: 26px; right: max(12px, calc(50% - 100svh * 9 / 32 + 12px)); display: flex; flex-direction: column; gap: 14px; }
+.fil-rond { all: unset; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.fil-rond:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.fil-ico { width: 22px; height: 22px; background: #fff; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.fil-son .fil-ico { --ico: url("../img/ico/son-coupe.svg"); }
+.fil-son.actif .fil-ico { --ico: url("../img/ico/son.svg"); }
+.fil-partage .fil-ico { --ico: url("../img/ico/partager.svg"); }
+.fil-partage.ok { background: var(--leaf); }
+.fil-reel.en-pause::before { content: ""; position: absolute; z-index: 1; width: 72px; height: 72px; border-radius: 50%; background: rgba(0, 0, 0, 0.45) url("../img/ico/lecture.svg") center / 34px no-repeat; pointer-events: none; }
+.fil-glisse { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); top: 46%; margin: 0; padding: 8px 14px; font-family: var(--font-display); font-weight: 600; border-radius: 999px; background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 0.85rem; pointer-events: none; transition: opacity 0.4s; }
+.fil-glisse.cache { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .fil-glisse { transition: none; } }

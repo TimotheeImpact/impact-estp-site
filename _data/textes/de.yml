@@ -64,6 +64,18 @@ carte:
   francais: "Französisch"
   italien: "Italienisch"
 
+fil_reels:
+  aria: "Reels-Feed"
+  voir_interview: "Interview ansehen"
+  voir: "Ansehen"
+  postuler: "Bei %e bewerben"
+  son_on: "Ton an"
+  son_off: "Ton aus"
+  partager: "Teilen"
+  copie: "Link kopiert"
+  glisse: "Nach oben wischen für mehr"
+  tout_voir: "Alle Reels ansehen"
+
 accueil:
   reels:
     label: "Im Video"
