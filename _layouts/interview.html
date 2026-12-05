@@ -50,18 +50,23 @@ layout: default
     {%- endif %}
 
     {%- if ytid != "" %}
-    {%- comment -%} Si l'interview a un réel (champ « reel » de la fiche ou _data/reels.yml), il tourne sans le son à la place de l'image fixe ; le lecteur YouTube se charge au clic. {%- endcomment %}
-    {%- assign reel_f = src.reel -%}
-    {%- unless reel_f %}{% assign reel_x = site.data.reels | where: "interview", src.slug | first %}{% if reel_x %}{% assign reel_f = reel_x.fichier %}{% endif %}{% endunless %}
-    <div class="player{% if reel_f %} player-avec-reel{% endif %}" data-youtube="{{ ytid }}" data-titre="{{ page.title | escape }}">
+    {%- comment -%} Extrait 16:9 de l'interview (champ « apercu ») qui démarre sans le son, avec un bouton son ; à défaut le réel, sinon la miniature. Un clic lance la vraie vidéo YouTube. {%- endcomment %}
+    {%- assign reel_f = nil -%}
+    {%- unless src.apercu %}{% assign reel_f = src.reel %}{% unless reel_f %}{% assign reel_x = site.data.reels | where: "interview", src.slug | first %}{% if reel_x %}{% assign reel_f = reel_x.fichier %}{% endif %}{% endunless %}{% endunless -%}
+    <div class="player{% if src.apercu %} player-avec-apercu{% elsif reel_f %} player-avec-reel{% endif %}" data-youtube="{{ ytid }}" data-titre="{{ page.title | escape }}">
       <button type="button" aria-label="{{ t.interview.lire }} {{ page.title | escape }}">
-        {%- if reel_f %}
+        {%- if src.apercu %}
+        <video class="player-apercu" id="player-apercu" src="{{ '/assets/video/' | append: src.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: src.apercu | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
+        {%- elsif reel_f %}
         <video class="player-reel" src="{{ '/assets/video/' | append: reel_f | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: reel_f | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="540" height="960" aria-hidden="true"></video>
         {%- else %}
         <img src="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" width="480" height="360">
         {%- endif %}
         <span class="big-play" aria-hidden="true"></span>
       </button>
+      {%- if src.apercu %}
+      <button type="button" class="son-video" data-cible="player-apercu" aria-pressed="false" data-on="{{ t.fil_reels.son_on }}" data-off="{{ t.fil_reels.son_off }}" aria-label="{{ t.fil_reels.son_on }}" hidden><span class="fil-ico" aria-hidden="true"></span></button>
+      {%- endif %}
     </div>
     <p class="player-note">{{ t.interview.note_lecteur }} <a href="https://www.youtube.com/watch?v={{ ytid }}">{{ t.interview.voir_youtube }}</a></p>
     {%- if chapitres and chapitres.size > 0 %}

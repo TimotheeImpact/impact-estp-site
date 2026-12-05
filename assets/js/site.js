@@ -172,6 +172,25 @@
     });
   }
 
+  // Bouton son des extraits vidéo (accueil, fiche interview) : n'apparaît que si la vidéo a une piste audio.
+  document.querySelectorAll('.son-video[data-cible]').forEach(function (b) {
+    var v = document.getElementById(b.getAttribute('data-cible'));
+    if (!v) return;
+    var aDuSon = function () { return v.mozHasAudio || (v.audioTracks && v.audioTracks.length > 0) || v.webkitAudioDecodedByteCount > 0; };
+    var verifier = function () { if (aDuSon()) b.hidden = false; };
+    v.addEventListener('playing', function () { window.setTimeout(verifier, 800); });
+    v.addEventListener('loadedmetadata', verifier);
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      v.muted = !v.muted;
+      if (!v.muted) { v.currentTime = 0; v.play().catch(function () { v.muted = true; }); }
+      b.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+      b.setAttribute('aria-label', b.getAttribute(v.muted ? 'data-on' : 'data-off'));
+      b.classList.toggle('actif', !v.muted);
+    });
+  });
+
   // Lecteur YouTube chargé seulement au clic, ou au clic sur un chapitre (démarre au bon moment)
   var lancer = function (p, debut) {
     if (!/^[A-Za-z0-9_-]{6,20}$/.test(p.getAttribute('data-youtube') || '')) return;

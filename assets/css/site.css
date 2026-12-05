@@ -1890,3 +1890,15 @@ body.plein-ecran > footer, body.plein-ecran footer { display: none; }
 .thumb .thumb-apercu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
 .thumb .thumb-apercu.joue { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .thumb .thumb-apercu { transition: none; } }
+
+/* Extrait 16:9 sur l'accueil et la fiche interview, avec bouton son */
+.teaser-cadre { position: relative; width: 100%; display: flex; }
+.player .player-apercu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.player-avec-apercu .big-play { position: absolute; right: 16px; bottom: 16px; width: 58px; height: 58px; }
+.player-avec-apercu .big-play::after { border-left-width: 17px; border-top-width: 11px; border-bottom-width: 11px; margin-left: 5px; }
+.son-video, .player .son-video { all: unset; position: absolute; z-index: 2; inset: auto auto 14px 14px; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.son-video[hidden] { display: none; }
+.son-video:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.son-video .fil-ico { --ico: url("../img/ico/son-coupe.svg"); }
+.son-video.actif .fil-ico { --ico: url("../img/ico/son.svg"); }
+.son-teaser { inset: 48px auto auto 10px; width: 38px; height: 38px; }

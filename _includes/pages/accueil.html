@@ -41,11 +41,12 @@
   {%- capture ytid %}{% include youtube-id.html lien=derniere.youtube %}{% endcapture %}
   {%- assign d_poste = tr.poste | default: derniere.poste %}
   {%- comment -%} « apercu: nom » dans la fiche = extrait 16:9 de l'interview qui démarre sans le son (prioritaire) ; sinon le reel. Si la dernière interview a un reel (champ « reel: nom-du-fichier » dans sa fiche, vidéo dans assets/video/), il tourne ici en boucle, sans le son. {%- endcomment %}
+  <div class="teaser-cadre">
   <a class="teaser{% if derniere.reel and derniere.apercu == nil %} teaser-avec-reel{% endif %}" href="{{ tr.url | relative_url }}">
     <span class="side-flag">{{ t.accueil.nouvelle }}</span>
     <span class="thumb">
       {%- if derniere.apercu %}
-      <video src="{{ '/assets/video/' | append: derniere.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: derniere.apercu | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
+      <video id="teaser-apercu" src="{{ '/assets/video/' | append: derniere.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: derniere.apercu | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
       {%- elsif derniere.reel %}
       <video src="{{ '/assets/video/' | append: derniere.reel | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: derniere.reel | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="540" height="960" aria-hidden="true"></video>
       {%- elsif site.accueil_clip and site.accueil_clip != "" %}
@@ -62,6 +63,10 @@
       {%- endif %}
     </span>
   </a>
+  {%- if derniere.apercu %}
+  <button type="button" class="son-video son-teaser" data-cible="teaser-apercu" aria-pressed="false" data-on="{{ t.fil_reels.son_on }}" data-off="{{ t.fil_reels.son_off }}" aria-label="{{ t.fil_reels.son_on }}" hidden><span class="fil-ico" aria-hidden="true"></span></button>
+  {%- endif %}
+  </div>
   {%- endif %}
   {%- if prochains.size > 0 %}
   {%- comment -%} Prochain évènement de l'agenda : plusieurs sont préparés, le navigateur garde le premier qui n'est pas passé. {%- endcomment -%}
