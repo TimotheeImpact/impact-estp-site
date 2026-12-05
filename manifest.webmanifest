@@ -2,6 +2,7 @@
 layout: null
 ---
 {
+  "id": "/",
   "name": "Impact ESTP",
   "short_name": "Impact",
   "description": {{ site.description | jsonify }},
@@ -9,6 +10,9 @@ layout: null
   "start_url": "{{ '/' | relative_url }}?source=app",
   "scope": "{{ '/' | relative_url }}",
   "display": "standalone",
+  "orientation": "portrait",
+  "dir": "ltr",
+  "categories": ["education", "news", "business"],
   "background_color": "#eff5f1",
   "theme_color": "#0b3e4a",
   "icons": [
@@ -17,8 +21,14 @@ layout: null
     { "src": "{{ '/assets/img/icon-maskable-512.png' | relative_url }}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Interviews", "url": "{{ '/interviews/' | relative_url }}" },
-    { "name": "Stages", "url": "{{ '/stages/' | relative_url }}" },
-    { "name": "Évènements", "url": "{{ '/evenements/' | relative_url }}" }
+    { "name": "Interviews", "url": "{{ '/interviews/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
+    { "name": "Offres de stage", "short_name": "Stages", "url": "{{ '/stages/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
+    { "name": "Métier mystère", "short_name": "Jeu", "url": "{{ '/jeu/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
+    { "name": "Mon profil", "short_name": "Profil", "url": "{{ '/mon-profil/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "{{ '/assets/img/app/accueil.png' | relative_url }}", "sizes": "1082x1922", "type": "image/png", "form_factor": "narrow", "label": "Accueil" },
+    { "src": "{{ '/assets/img/app/interview.png' | relative_url }}", "sizes": "1082x1922", "type": "image/png", "form_factor": "narrow", "label": "Une interview" },
+    { "src": "{{ '/assets/img/app/stages.png' | relative_url }}", "sizes": "1082x1922", "type": "image/png", "form_factor": "narrow", "label": "Offres de stage" }
   ]
 }
