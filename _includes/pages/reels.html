@@ -8,6 +8,7 @@
 <script type="application/json" id="reels-donnees">[
 {%- assign premier = true -%}
 {%- for x in site.data.reels -%}
+  {%- if x.langue and x.langue != page.lang %}{% continue %}{% endif -%}
   {%- assign itv = nil -%}
   {%- assign url = "" -%}
   {%- assign ent = "" -%}

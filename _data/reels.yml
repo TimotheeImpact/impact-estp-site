@@ -1,5 +1,6 @@
 # Banque de réels du fil infini (/reels/) : vidéo dans assets/video/<fichier>.mp4 + affiche <fichier>.jpg (720x1280, 3 Mo max).
 # interview = nom du fichier dans _interviews (sans .md) : le réel ne s'affiche que si l'interview est publiée (lien YouTube présent).
+# langue: it = réel en italien, montré seulement dans le fil italien.
 # lien = page ouverte par « Voir » quand ce n'est pas une interview (ex. /podcast/). Titres traduits facultatifs (_en, _it, _de).
 - fichier: reel-quignon
   interview: nge-directeur-innovation
@@ -25,3 +26,189 @@
   titre_en: "The podcast is live"
   titre_it: "Il podcast è online"
   titre_de: "Der Podcast ist da"
+# Banque livrée le 2026-12-05 (57 réels).
+- fichier: reel-autodesk-bim-aec-1
+  interview: autodesk-bim-aec
+  titre: "Un ordinateur avec de la 3D ? Impensable"
+- fichier: reel-autodesk-bim-aec-2
+  interview: autodesk-bim-aec
+  titre: "Déjà de la CAO il y a 35 ans"
+- fichier: reel-autodesk-bim-aec-3
+  interview: autodesk-bim-aec
+  titre: "Avoir un maître visionnaire"
+- fichier: reel-autodesk-bim-aec-4
+  interview: autodesk-bim-aec
+  titre: "Robinson Crusoé et la 3D"
+- fichier: reel-autodesk-bim-aec-5
+  interview: autodesk-bim-aec
+  titre: "Les CD-Rom, comme de l'architecture"
+- fichier: reel-autodesk-bim-aec-6
+  interview: autodesk-bim-aec
+  titre: "La vraie naissance de Revit"
+- fichier: reel-autodesk-bim-aec-7
+  interview: autodesk-bim-aec
+  titre: "Pourquoi le nom Revit ?"
+- fichier: reel-autodesk-bim-aec-8
+  interview: autodesk-bim-aec
+  titre: "La vraie vision derrière Revit"
+- fichier: reel-autodesk-bim-aec-9
+  interview: autodesk-bim-aec
+  titre: "Pas de plan 2D de Notre-Dame"
+- fichier: reel-autodesk-bim-aec-10
+  interview: autodesk-bim-aec
+  titre: "L'IA chez Autodesk depuis 10 ans"
+- fichier: reel-autodesk-bim-aec-11
+  interview: autodesk-bim-aec
+  titre: "Le serveur MCP qui attaque les API"
+- fichier: reel-autodesk-bim-aec-12
+  interview: autodesk-bim-aec
+  titre: "L'outil numérique, considéré comme « sale » ?"
+- fichier: reel-gregory-pons-1
+  interview: gregory-pons
+  titre: "Investir dans la centrale solaire près de chez soi, grâce à la blockchain"
+- fichier: reel-gregory-pons-2
+  interview: gregory-pons
+  titre: "Le vrai frein des renouvelables en France"
+- fichier: reel-gregory-pons-3
+  interview: gregory-pons
+  titre: "Nucléaire inclus : l'obligation qui change tout"
+- fichier: reel-gregory-pons-4
+  interview: gregory-pons
+  titre: "L'autoconsommation collective, futur de l'énergie ?"
+- fichier: reel-gregory-pons-5
+  interview: gregory-pons
+  titre: "À 17 ans, il installait des panneaux solaires à 2 000 m"
+- fichier: reel-nge-directeur-innovation-1
+  interview: nge-directeur-innovation
+  titre: "On ne fait pas de POC pour des POC"
+- fichier: reel-nge-directeur-innovation-2
+  interview: nge-directeur-innovation
+  titre: "1 € investi = 4,5 € de gain en 14 mois"
+- fichier: reel-nge-directeur-innovation-3
+  interview: nge-directeur-innovation
+  titre: "Le filtre de NGE pour choisir ses startups"
+- fichier: reel-nge-directeur-innovation-4
+  interview: nge-directeur-innovation
+  titre: "Je ne suis pas banquier, je fais du BTP"
+- fichier: reel-nge-directeur-innovation-5
+  interview: nge-directeur-innovation
+  titre: "Quand tout le monde l'a, ce n'est plus de l'innovation"
+- fichier: reel-nge-directeur-innovation-6
+  interview: nge-directeur-innovation
+  titre: "Engin électrique : le conducteur devient ambassadeur"
+- fichier: reel-nge-directeur-innovation-7
+  interview: nge-directeur-innovation
+  titre: "Ce que la montagne apprend aux leaders"
+- fichier: reel-nge-directeur-innovation-8
+  interview: nge-directeur-innovation
+  titre: "Ce que NGE attend des jeunes ingénieurs"
+- fichier: reel-nge-directeur-innovation-9
+  interview: nge-directeur-innovation
+  titre: "Vendre en Suisse ou en France"
+- fichier: reel-nge-directeur-innovation-10
+  interview: nge-directeur-innovation
+  titre: "Créer sa boîte : le bon moment, c'est maintenant"
+- fichier: reel-stephanie-peigney-couderc-vnf-1
+  interview: stephanie-peigney-couderc-vnf
+  titre: "Eau : pas d'incompatibilité entre les usages"
+- fichier: reel-stephanie-peigney-couderc-vnf-2
+  interview: stephanie-peigney-couderc-vnf
+  titre: "IKEA livre Paris par bateau, et ça a pris 10 ans"
+- fichier: reel-stephanie-peigney-couderc-vnf-3
+  interview: stephanie-peigney-couderc-vnf
+  titre: "La Seine, tapis roulant de céréales"
+- fichier: reel-stephanie-peigney-couderc-vnf-4
+  interview: stephanie-peigney-couderc-vnf
+  titre: "La rupture de charge, le détail qui fait exploser les coûts"
+- fichier: reel-stephanie-peigney-couderc-vnf-5
+  interview: stephanie-peigney-couderc-vnf
+  titre: "Le fluvial : 4 à 5 fois moins de CO₂"
+- fichier: reel-stephanie-peigney-couderc-vnf-6
+  interview: stephanie-peigney-couderc-vnf
+  titre: "Une infrastructure fragile, trop peu entretenue"
+- fichier: reel-stephanie-peigney-couderc-vnf-7
+  interview: stephanie-peigney-couderc-vnf
+  titre: "En crue, nos barrages… n'existent plus"
+- fichier: reel-s3d-spad-directeur-general-1
+  interview: s3d-spad-directeur-general
+  titre: "2 500 salariés, 50 places : l'usine sans parking"
+- fichier: reel-s3d-spad-directeur-general-2
+  interview: s3d-spad-directeur-general
+  titre: "Dunkerque, la recette d'une réindustrialisation décarbonée"
+- fichier: reel-s3d-spad-directeur-general-3
+  interview: s3d-spad-directeur-general
+  titre: "La méthode Dunkerque pour réindustrialiser"
+- fichier: reel-s3d-spad-directeur-general-4
+  interview: s3d-spad-directeur-general
+  titre: "La ville de demain sera mixte, inclusive et variée"
+- fichier: reel-s3d-spad-directeur-general-5
+  interview: s3d-spad-directeur-general
+  titre: "Tout peut s'apprendre, mais pas sans curiosité"
+- fichier: reel-s3d-spad-directeur-general-6
+  interview: s3d-spad-directeur-general
+  titre: "Un musée des Beaux-Arts avec des logements au-dessus"
+- fichier: reel-s3d-spad-directeur-general-7
+  interview: s3d-spad-directeur-general
+  titre: "« Vous vous rendez compte de l'ampleur ? » : Dunkerque bascule"
+- fichier: reel-s3d-spad-directeur-general-8
+  interview: s3d-spad-directeur-general
+  titre: "À Dunkerque, des usines sans parking et des bus gratuits"
+- fichier: reel-ivan-quaglia-1
+  interview: ivan-quaglia
+  titre: "Le vrai luxe : le temps qu'on ne peut pas acheter"
+  langue: it
+- fichier: reel-ivan-quaglia-2
+  interview: ivan-quaglia
+  titre: "La vérité qui dérange sur le « 100 % vert » à l'hôtel"
+  langue: it
+- fichier: reel-ivan-quaglia-3
+  interview: ivan-quaglia
+  titre: "Pourquoi de plus en plus de gens évitent la haute saison"
+  langue: it
+- fichier: reel-ivan-quaglia-4
+  interview: ivan-quaglia
+  titre: "Le marketing de recommandation, 18 ans avant l'Italie"
+  langue: it
+- fichier: reel-ivan-quaglia-5
+  interview: ivan-quaglia
+  titre: "Un hôtel sans personnel est une boîte vide"
+  langue: it
+- fichier: reel-fabio-vigitello-1
+  interview: fabio-vigitello
+  titre: "Ouvrir un hôtel en Chine avant qu'elle soit prête"
+  langue: it
+- fichier: reel-fabio-vigitello-2
+  interview: fabio-vigitello
+  titre: "Assez de préjugés : ce métier a d'immenses avantages"
+  langue: it
+- fichier: reel-fabio-vigitello-3
+  interview: fabio-vigitello
+  titre: "Ce que veulent vraiment les clients du lac Majeur"
+  langue: it
+- fichier: reel-fabio-vigitello-4
+  interview: fabio-vigitello
+  titre: "Le monde vient à toi"
+  langue: it
+- fichier: reel-fabio-vigitello-5
+  interview: fabio-vigitello
+  titre: "Le secret de l'hospitalité : la perception"
+  langue: it
+- fichier: reel-fabio-vigitello-6
+  interview: fabio-vigitello
+  titre: "Le conseil : résoudre des problèmes que tu n'as pas encore"
+  langue: it
+- fichier: reel-fabio-vigitello-7
+  interview: fabio-vigitello
+  titre: "La formation, base de la passion"
+  langue: it
+- fichier: reel-fabio-vigitello-8
+  interview: fabio-vigitello
+  titre: "Pourquoi créer un hôtel de zéro"
+  langue: it
+- fichier: reel-fabio-vigitello-9
+  interview: fabio-vigitello
+  titre: "Quand la valeur ajoutée disparaît : le tournant"
+  langue: it
+- fichier: reel-pascale-commun-aecon-1
+  interview: pascale-commun-aecon
+  titre: "« La construction, c'est un métier de passion et de patience »"
