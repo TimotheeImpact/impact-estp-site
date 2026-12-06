@@ -56,6 +56,8 @@ layout: default
 
 <div class="split">
   <div>
+    {% include entreprise-page-perso.html slug=src.slug nom=src.nom partie="encarts" %}
+
     {%- assign texte = content | strip %}
     {%- if texte != "" %}
     <div class="prose">{{ content }}</div>
@@ -113,6 +115,8 @@ layout: default
       </div>
       {%- endif %}
     </section>
+
+    {% include entreprise-page-perso.html slug=src.slug nom=src.nom partie="communaute" %}
 
     {%- if site.comptes_ouverts %}
     {%- comment -%} Forum : ce que les élèves disent de l'entreprise. Rempli par favoris.js, seulement pour un élève connecté (la base refuse tout le reste). {%- endcomment %}

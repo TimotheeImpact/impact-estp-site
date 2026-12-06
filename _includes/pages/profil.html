@@ -166,6 +166,65 @@
     </section>
 
 
+    {%- comment -%} Mon agenda : emploi du temps MyESTP (lien privé collé par l'élève, fonction Supabase « agenda », supabase/15-agenda-eleves.sql)
+      + évènements Impact, et raccourcis vers les applis de l'école (_data/applis_ecole.yml). Rempli par assets/js/agenda.js. {%- endcomment %}
+    {%- assign ag = t.agenda %}
+    <details class="compte-pli compte-bloc compte-agenda" id="agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}">
+      <script type="application/json" id="agenda-textes">{{ ag.js | jsonify }}</script>
+      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-agenda">{{ ag.titre }}</h2></span><span class="compte-pli-etat" id="agenda-prochain"></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+      <div class="compte-bloc-corps">
+        <div id="agenda-relier" hidden>
+          <p class="compte-aide">{{ ag.relier_texte }}</p>
+          <ol class="agenda-etapes">
+            {%- for e in ag.etapes %}
+            <li>{{ e }}</li>
+            {%- endfor %}
+          </ol>
+          <form class="agenda-form" id="agenda-form" novalidate>
+            <label for="agenda-url">{{ ag.champ }}</label>
+            <div class="ecole-ligne">
+              <input type="url" id="agenda-url" maxlength="400" placeholder="https://connecteur.alcuin.com/…" autocomplete="off" spellcheck="false">
+              <button type="submit" class="btn primary">{{ ag.relier }}</button>
+            </div>
+            <p class="compte-petit">{{ ag.prive }}</p>
+          </form>
+        </div>
+        <div id="agenda-vue" hidden>
+          <ol class="agenda-jours" id="agenda-jours"></ol>
+          <p class="compte-aide" id="agenda-vide" hidden>{{ ag.vide }}</p>
+          <p class="agenda-actions"><button type="button" class="lien-btn" id="agenda-changer">{{ ag.changer }}</button><span id="agenda-sep"> · </span><button type="button" class="lien-btn" id="agenda-retirer">{{ ag.retirer }}</button></p>
+        </div>
+        <p class="compte-msg" id="agenda-msg" role="status" aria-live="polite" hidden></p>
+
+        <div class="agenda-plus">
+          <p class="agenda-plus-t">{{ ag.abonner_titre }}</p>
+          <p class="compte-petit">{{ ag.abonner_texte }}</p>
+          <p class="compte-raccourcis">
+            <a class="btn small" href="webcal://{{ site.url | remove: 'https://' | remove: 'http://' }}{{ '/evenements.ics' | relative_url }}">{{ ag.abonner_btn }}</a>
+            <a class="btn small ghost" href="https://calendar.google.com/calendar/r?cid={{ 'webcal://' | append: site.url | remove: 'https://' | remove: 'http://' | append: '/evenements.ics' | url_encode }}">{{ ag.abonner_google }}</a>
+          </p>
+        </div>
+
+        <div class="agenda-applis">
+          <p class="agenda-plus-t">{{ ag.applis_titre }}</p>
+          <ul class="applis-ecole">
+            {%- for a in site.data.applis_ecole %}
+            {%- assign _tk = "texte_" | append: page.lang %}
+            <li class="appli-ecole">
+              <b>{{ a.nom }}</b>
+              <span>{{ a[_tk] | default: a.texte }}</span>
+              <span class="appli-liens">
+                {%- if a.web != "" %}<a href="{{ a.web }}" rel="noopener">{{ ag.ouvrir }}</a>{% endif %}
+                {%- if a.ios != "" %}<a href="{{ a.ios }}" rel="noopener">iPhone</a>{% endif %}
+                {%- if a.android != "" %}<a href="{{ a.android }}" rel="noopener">Android</a>{% endif %}
+              </span>
+            </li>
+            {%- endfor %}
+          </ul>
+          <p class="compte-petit">{{ ag.applis_note }}</p>
+        </div>
+      </div>
+    </details>
     <details class="compte-pli compte-bloc compte-ecole" id="ecole" hidden>
       <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>
       <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-ecole">{{ t.ecole.p_titre }}</h2></span><span class="compte-pli-etat" id="ecole-pastille"></span><span class="fold-arrow" aria-hidden="true"></span></summary>

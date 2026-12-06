@@ -1903,3 +1903,75 @@ body.plein-ecran > footer, body.plein-ecran footer { display: none; }
 .son-video.actif .fil-ico { --ico: url("../img/ico/son.svg"); }
 .son-teaser { inset: 48px auto auto 10px; width: 38px; height: 38px; }
 .off-region select { font: inherit; font-size: 0.92rem; padding: 6px 30px 6px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--sheet); color: var(--ink); }
+
+/* ---------- Fiches entreprise personnalisables (assets/js/fiche-entreprise.js) ---------- */
+.co-encarts-note { margin: -8px 0 16px; }
+.co-encarts-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.co-encart { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.co-encart h3 { font-size: var(--step-1); font-weight: 800; line-height: 1.15; }
+.co-encart p, .co-encart li { color: var(--ink); }
+.co-encart ul { padding-left: 1.1em; display: grid; gap: 4px; }
+.co-encart .btn { align-self: flex-start; margin-top: auto; }
+.co-encart-actu { grid-column: 1 / -1; border-color: var(--leaf); background: linear-gradient(0deg, var(--leaf-tint), var(--leaf-tint)), var(--sheet); }
+.co-encart-date { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft); }
+.co-chiffres { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: baseline; }
+.co-chiffres dt { font-family: var(--font-display); font-size: var(--step-2); font-weight: 800; color: var(--brand); line-height: 1; }
+.co-chiffres dd { color: var(--ink-soft); }
+.co-perso-pro { margin: 14px 0 0; font-size: 0.9rem; }
+.co-perso-pro a { color: var(--ink-soft); }
+.co-suivre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 22px; }
+.co-suivre-txt { flex: 1 1 260px; margin: 0; }
+.co-suivre-n { font-weight: 700; }
+.co-suivre-btn[aria-pressed="true"] { border-color: var(--leaf); color: var(--leaf-ink); }
+.co-q-titre { font-size: var(--step-1); font-weight: 800; margin: 26px 0 12px; }
+.co-q-liste { list-style: none; padding: 0; display: grid; gap: 12px; }
+.co-q { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: var(--sheet); }
+.co-q-question { font-weight: 600; }
+.co-q-meta, .co-q-attente { font-size: 0.85rem; color: var(--ink-soft); margin-top: 4px; }
+.co-q-reponse { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--leaf); background: var(--leaf-tint); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.co-q-qui { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--leaf-ink); margin-bottom: 4px; }
+.co-q-vide { color: var(--ink-soft); }
+.co-q-form { display: grid; gap: 8px; margin-top: 16px; }
+.co-q-form textarea { min-height: 90px; }
+.co-q-form .btn { justify-self: start; }
+.co-q-connexion { margin-top: 12px; }
+
+/* Espace entreprise > Ma page */
+.e-page-haut { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 6px 0 16px; }
+.e-encarts { display: grid; gap: 10px; }
+.e-encart > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); font-weight: 700; }
+.e-encart[open] > summary { border-radius: var(--radius) var(--radius) 0 0; }
+.e-encart-etat.e-rempli { border-color: var(--leaf); color: var(--leaf-ink); }
+.e-encart-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 16px 18px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: var(--sheet); }
+.e-encart-form .full { grid-column: 1 / -1; }
+.e-encart-form .field { display: grid; gap: 6px; }
+.e-encart-form .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.e-q-titre { font-size: var(--step-1); font-weight: 800; margin: 28px 0 8px; }
+.e-q-liste { list-style: none; padding: 0; display: grid; gap: 12px; }
+.e-q { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: var(--sheet); }
+.e-q-question { font-weight: 600; }
+.e-q .btn { justify-self: start; }
+@media (max-width: 640px) { .e-encart-form { grid-template-columns: 1fr; } }
+
+/* ---------- Mon agenda (assets/js/agenda.js) ---------- */
+.agenda-etapes { padding-left: 1.3em; display: grid; gap: 4px; margin: 6px 0 14px; }
+.agenda-form { display: grid; gap: 6px; }
+.agenda-jours { list-style: none; padding: 0; display: grid; gap: 16px; }
+.agenda-jour-t { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+.agenda-items { list-style: none; padding: 0; display: grid; gap: 6px; }
+.agenda-item { display: grid; grid-template-columns: 7.5em 1fr auto; gap: 4px 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--sheet); }
+.agenda-impact { border-color: var(--leaf); }
+.agenda-heure { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+.agenda-corps { display: grid; gap: 2px; min-width: 0; }
+.agenda-titre { font-weight: 600; overflow-wrap: anywhere; }
+.agenda-lieu { font-size: 0.88rem; color: var(--ink-soft); }
+.tag-vais { border-color: var(--leaf); color: var(--leaf-ink); }
+.agenda-actions { margin-top: 12px; font-size: 0.9rem; }
+.agenda-plus, .agenda-applis { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.agenda-plus-t { font-weight: 800; margin-bottom: 4px; }
+.applis-ecole { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.appli-ecole { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+.appli-ecole span { font-size: 0.9rem; color: var(--ink-soft); }
+.appli-liens { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.appli-liens a { font-weight: 600; }
+@media (max-width: 560px) { .agenda-item { grid-template-columns: 1fr auto; } .agenda-heure { grid-column: 1 / -1; } }
