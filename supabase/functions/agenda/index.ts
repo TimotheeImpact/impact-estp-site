@@ -77,7 +77,7 @@ const analyser = (ics: string, de: number, a: number): Evt[] => {
       cur[cle] = l.slice(i + 1);
       if (params.length) cur[cle + '_P'] = params.join(';');
     }
-    if (sortie.length > 500) break;
+    if (sortie.length > 1500) break;
   }
   return sortie.sort((x, y) => x.debut.localeCompare(y.debut));
 };
