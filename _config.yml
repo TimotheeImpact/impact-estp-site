@@ -264,6 +264,11 @@ collections:
   entreprises:
     output: true
     permalink: /entreprises/:name/
+  # Pages d'aperçu pour les entreprises en discussion : même gabarit qu'une fiche, mais hors annuaire,
+  # hors plan du site et non indexées. Quand l'entreprise signe, on déplace le fichier dans _entreprises.
+  apercus:
+    output: true
+    permalink: /apercu/:name/
   interviews_en:
     output: true
     permalink: /en/interviews/:name/
@@ -314,6 +319,8 @@ defaults:
     values: { layout: interview }
   - scope: { path: "", type: entreprises }
     values: { layout: entreprise }
+  - scope: { path: "", type: apercus }
+    values: { layout: entreprise, sitemap: false, noindex: true }
   - scope: { path: "", type: interviews_en }
     values: { layout: interview, lang: en, prefixe: "/en", locale: en_GB }
   - scope: { path: "", type: interviews_it }

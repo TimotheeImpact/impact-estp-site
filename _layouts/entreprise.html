@@ -4,7 +4,7 @@ layout: default
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- comment -%} « src » = la fiche française (nom, logo, liens). « page » = la version affichée (secteur, présentation traduits). {%- endcomment -%}
-{%- if page.collection == "entreprises" -%}{%- assign src = page -%}{%- else -%}{%- assign src = site.entreprises | where: "slug", page.slug | first -%}{%- endif -%}
+{%- if page.collection == "entreprises" or page.collection == "apercus" -%}{%- assign src = page -%}{%- else -%}{%- assign src = site.entreprises | where: "slug", page.slug | first -%}{%- endif -%}
 {%- assign secteur = page.secteur | default: src.secteur -%}
 {%- assign pays = page.pays | default: src.pays -%}
 {%- assign presentation = page.presentation | default: src.presentation -%}
@@ -24,10 +24,12 @@ layout: default
 {%- include trad.html doc=f_suiv -%}{%- assign u_suiv = tr.url -%}
 {%- capture site_court -%}{{ src.site_web | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first }}{%- endcapture -%}
 
+{%- unless page.collection == "apercus" %}
 <nav class="co-nav" aria-label="{{ t.entreprise.nav_aria }}">
   <a class="co-nav-prec" href="{{ u_prec | relative_url }}" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="co-nav-txt"><span class="co-nav-lab">{{ t.entreprise.precedente }}</span> <span class="co-nav-nom">{{ f_prec.nom }}</span></span></a>
   <a class="co-nav-suiv" href="{{ u_suiv | relative_url }}" rel="next"><span class="co-nav-txt"><span class="co-nav-lab">{{ t.entreprise.suivante }}</span> <span class="co-nav-nom">{{ f_suiv.nom }}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </nav>
+{%- endunless %}
 
 {%- assign fun_fact = page.fun_fact | default: src.fun_fact -%}
 {%- if fun_fact and fun_fact != "" %}
@@ -67,6 +69,28 @@ layout: default
       <div class="grid two">
         {%- for i in interviews %}
         {% include interview-card.html item=i %}
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if page.episodes and interviews.size == 0 %}
+    {%- comment -%} Page d'aperçu : les épisodes envisagés avec l'entreprise, affichés comme des cartes « à venir ». {%- endcomment %}
+    <section class="co-section" aria-labelledby="t-co-episodes">
+      <h2 id="t-co-episodes">{{ t.entreprise.les_interviews }}</h2>
+      <div class="grid two">
+        {%- for e in page.episodes %}
+        <div class="card" data-statut="a-venir">
+          <div class="thumb upcoming">
+            <span class="plate"><img src="{{ '/assets/img/logos/' | append: src.logo | relative_url }}" alt="{{ src.nom }}" loading="lazy"></span>
+            <span class="stamp">{{ t.carte.a_venir }}</span>
+          </div>
+          <div class="body">
+            <h3>{{ e.titre }}</h3>
+            <p class="who"><span class="who-role">{{ e.invite }}, {{ src.nom }}</span></p>
+            {%- if e.theme %}<div class="tags"><span class="tag">{{ e.theme }}</span></div>{% endif %}
+          </div>
+        </div>
         {%- endfor %}
       </div>
     </section>
@@ -134,7 +158,7 @@ layout: default
     {%- assign wiki = src[_kw] | default: src.wikipedia %}
     {%- if wiki and wiki != "" %}<div><p class="label">{{ t.entreprise.wikipedia }}</p><div class="v"><a href="{{ wiki }}">{{ t.entreprise.lire_wikipedia }}</a></div></div>{% endif %}
     {%- if avec_linkedin.size > 0 %}<div><p class="label">{{ t.entreprise.invites_linkedin }}</p><div class="v">{% for i in avec_linkedin %}<a href="{{ i.linkedin }}">{{ i.invite }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</div></div>{% endif %}
-    <div><p class="label">{{ t.entreprise.sur_impact }}</p><div class="v">{{ interviews.size }} {% if interviews.size > 1 %}{{ t.entreprise.interview_n }}{% else %}{{ t.entreprise.interview_1 }}{% endif %}{% if articles.size > 0 %}, {{ articles.size }} {% if articles.size > 1 %}{{ t.entreprise.article_n }}{% else %}{{ t.entreprise.article_1 }}{% endif %}{% endif %}{% if offres.size > 0 %}, {{ offres.size }} {% if offres.size > 1 %}{{ t.entreprise.offre_n }}{% else %}{{ t.entreprise.offre_1 }}{% endif %}{% endif %}</div></div>
+    <div><p class="label">{{ t.entreprise.sur_impact }}</p><div class="v">{% if page.episodes and interviews.size == 0 %}{{ page.episodes.size }} {{ t.entreprise.interview_n }} · {{ t.carte.a_venir | downcase }}{% else %}{{ interviews.size }} {% if interviews.size > 1 %}{{ t.entreprise.interview_n }}{% else %}{{ t.entreprise.interview_1 }}{% endif %}{% if articles.size > 0 %}, {{ articles.size }} {% if articles.size > 1 %}{{ t.entreprise.article_n }}{% else %}{{ t.entreprise.article_1 }}{% endif %}{% endif %}{% if offres.size > 0 %}, {{ offres.size }} {% if offres.size > 1 %}{{ t.entreprise.offre_n }}{% else %}{{ t.entreprise.offre_1 }}{% endif %}{% endif %}{% endif %}</div></div>
     <div><p class="label">{{ t.commun.tu_cherches_stage }}</p><div class="v"><a href="{{ p | append: '/stages/' | relative_url }}">{{ t.commun.rejoins_vivier }}</a></div></div>
   </aside>
 </div>
