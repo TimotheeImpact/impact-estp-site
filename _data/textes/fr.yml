@@ -282,7 +282,7 @@ stages:
   offres_impact_titre: "Les offres Impact"
   offres_impact_intro: "Des offres que nous dénichons nous-mêmes, souvent auprès des entreprises passées au micro."
   jt_titre: "Les offres de l'ESTP sur JobTeaser"
-  jt_intro: "L'école publie ses offres sur JobTeaser, en trois catégories. Les voici, relevées le 10 octobre 2026 ; pour postuler, connecte-toi à JobTeaser avec ton compte ESTP."
+  jt_intro: "L'école publie ses offres sur JobTeaser, en trois catégories."
   jt_nombre: "offres"
   jt_btn: "Voir les offres sur JobTeaser"
   jt_acces: "Connexion avec ton compte ESTP."
@@ -418,11 +418,11 @@ presse:
   rubrique: "Rubrique"
   rubrique_aria: "Filtrer par rubrique"
   toutes: "Toutes"
-  vide: "Le premier article sort le %date%. Ensuite, un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
-  vide_sans_date: "La rédaction prépare son premier article, avec un objectif : un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
+  vide: "Le premier article sort le %date%."
+  vide_sans_date: "La rédaction prépare son premier article, avec un objectif : un nouvel article chaque mois."
   formats_label: "Nos articles"
   formats_titre: "Quatre types d'articles"
-  formats_intro: "La rédaction écrit quatre types d'articles, publiés à tour de rôle : un par mois, donc chaque type revient tous les quatre mois. Dans tous les cas, l'article répond à une question simple : qu'est-ce qu'un étudiant ingénieur apprend en le lisant ?"
+  formats_intro: "La rédaction écrit quatre types d'articles, publiés à tour de rôle : un par mois, donc chaque type revient tous les quatre mois."
   semaine: "Type"
   rubriques_label: "Nos sujets"
   rubriques_titre: "Cinq rubriques"
@@ -515,7 +515,7 @@ apropos:
   estp_titre: "L'ESTP en bref"
   estp:
     - "L'ESTP est la grande école d'ingénieurs de la construction. Fondée en 1891 par Léon Eyrolles et reconnue par l'État depuis 1921, elle forme les ingénieurs et les cadres du bâtiment, des travaux publics et de l'énergie sur six campus : Cachan, Paris, Dijon, Troyes, Orléans et Aix-en-Provence."
-    - "Plus de 50 000 diplômés travaillent aujourd'hui dans le secteur, réunis dans l'association ESTP Alumni. Impact ESTP est une association d'étudiants de l'école, créée avec son accord."
+    - "Plus de 50 000 diplômés travaillent aujourd'hui dans le secteur, réunis dans l'association ESTP Alumni."
   estp_site: "https://www.estp.fr/"
   estp_site_btn: "Le site de l'ESTP"
   estp_alumni_btn: "ESTP Alumni, le réseau des diplômés"
@@ -841,7 +841,7 @@ evenements:
   agenda_titre: "Les prochains rendez-vous"
   impact_label: "Organisés par Impact"
   impact_titre: "Nos évènements"
-  impact_vide: "Nos premiers évènements arrivent : conférences métiers, projections d'interviews et rencontres avec nos invités. Tu as une idée, ou une salle à nous prêter ?"
+  impact_vide: "Nos premiers évènements arrivent : conférences métiers, projections d'interviews et rencontres avec nos invités."
   impact_proposer: "Organiser un évènement avec nous"
   impact_cta: "Tu veux co-organiser une conférence, une projection ou une visite de chantier avec nous ?"
   ajouter_label: "Il manque un évènement ?"
@@ -909,7 +909,7 @@ evenements:
   passe: "Passé"
   en_cours: "En ce moment"
   impact_badge: "Impact"
-  avertissement: "Agenda vérifié le %date%. Les dates peuvent changer : vérifie toujours sur le site officiel avant de te déplacer."
+  avertissement: "Agenda vérifié le %date%."
   du_au: "du %debut% au %fin%"
   le: "le %date%"
   accueil_label: "Agenda"
@@ -1000,7 +1000,7 @@ podcast:
   ecouter_btn: "Écouter"
   chroniques_label: "Chronique audio"
   chroniques_titre: "La chronique d'Éric"
-  chroniques_intro: "Impact ESTP t'offre une chronique rapide comme un coup de poing : quelques minutes chrono, un sujet du BTP ou de l'énergie, zéro jargon. Éric frappe vite, frappe juste, et repart avant que ton café refroidisse."
+  chroniques_intro: "Impact ESTP t'offre une chronique rapide comme un coup de poing : quelques minutes chrono, un sujet du BTP ou de l'énergie, zéro jargon."
   chroniques_vide: "Les chroniques audio sont en préparation. En attendant, toutes nos interviews sont en vidéo."
   par: "par"
   chroniquer: "<b>Toi aussi, tu as du punch ?</b> Propose ton sujet : on t'aide à l'écrire et à l'enregistrer. Gants non fournis."
@@ -1015,7 +1015,7 @@ appli:
   direct: "Installer maintenant"
   deja: "L'appli est installée sur cet appareil. Bonne lecture !"
   comment: "Comment l'installer"
-  note: "L'appli affiche le même contenu que le site, toujours à jour. Pour la retirer, supprime-la comme n'importe quelle appli."
+  note: "L'appli affiche le même contenu que le site, toujours à jour."
   appareils:
     - t: "iPhone et iPad"
       etapes:
@@ -1326,7 +1326,7 @@ forum:
   titre: Le forum des élèves
   intro: 'Bons plans de stage, conseils d''entretien, vie d''école : on s''entraide entre élèves. Anonyme, et invisible pour les entreprises.'
   ferme_titre: Réservé aux élèves
-  ferme_texte: 'Le forum est ouvert aux élèves qui ont un compte Impact. Ton nom n''apparaît jamais : les autres voient seulement ton année et ta spécialité. Les entreprises n''y ont pas accès.'
+  ferme_texte: 'Le forum est ouvert aux élèves qui ont un compte Impact.'
   ferme_btn: Créer mon compte ou me connecter
   nouveau: Nouveau sujet
   tout: Tout
@@ -1429,7 +1429,7 @@ annee:
   titre: Ton année Impact
   intro: "Tes candidatures, tes messages, tes camarades invités : ton année résumée en une image, prête à partager en story ou sur LinkedIn."
   ferme_titre: Connecte-toi pour voir ton année
-  ferme_texte: "Ton bilan se calcule à partir de ton compte élève. Rien n'est publié sans toi : l'image reste sur ton téléphone tant que tu ne la partages pas."
+  ferme_texte: "Ton bilan se calcule à partir de ton compte élève."
   ferme_btn: Me connecter
   image_aria: Ton année Impact en image
   partager_titre: Ton image est prête

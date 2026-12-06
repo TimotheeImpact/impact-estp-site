@@ -282,7 +282,7 @@ stages:
   offres_impact_titre: "Impact offers"
   offres_impact_intro: "Offers we find ourselves, often with companies that have been on our mic."
   jt_titre: "ESTP offers on JobTeaser"
-  jt_intro: "The school posts its offers on JobTeaser, in three categories. Here they are, as of 10 October 2026; to apply, log in to JobTeaser with your ESTP account."
+  jt_intro: "The school posts its offers on JobTeaser, in three categories."
   jt_nombre: "offers"
   jt_btn: "See the offers on JobTeaser"
   jt_acces: "Log in with your ESTP account."
@@ -428,11 +428,11 @@ presse:
   rubrique: "Section"
   rubrique_aria: "Filter by section"
   toutes: "All"
-  vide: "The first article comes out on %date%. After that, a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
-  vide_sans_date: "The newsroom is preparing its first article, with one goal: a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
+  vide: "The first article comes out on %date%."
+  vide_sans_date: "The newsroom is preparing its first article, with one goal: a new article every month."
   formats_label: "Our articles"
   formats_titre: "Four types of articles"
-  formats_intro: "The editorial team writes four types of articles, published in turn: one a month, so each type comes back every four months. Whatever the type, the article answers one simple question: what does an engineering student learn from reading it?"
+  formats_intro: "The editorial team writes four types of articles, published in turn: one a month, so each type comes back every four months."
   semaine: "Type"
   rubriques_label: "Our topics"
   rubriques_titre: "Five sections"
@@ -525,7 +525,7 @@ apropos:
   estp_titre: "ESTP in brief"
   estp:
     - "ESTP is the leading French engineering school for construction. Founded in 1891 by Léon Eyrolles and recognised by the State since 1921, it trains engineers and managers for building, civil works and energy on six campuses: Cachan, Paris, Dijon, Troyes, Orléans and Aix-en-Provence."
-    - "More than 50,000 graduates now work in the sector, brought together in the ESTP Alumni association. Impact ESTP is an association of the school's students, created with its approval."
+    - "More than 50,000 graduates now work in the sector, brought together in the ESTP Alumni association."
   estp_site: "https://www.estp.fr/en/home-page/"
   estp_site_btn: "ESTP website"
   estp_alumni_btn: "ESTP Alumni, the graduate network"
@@ -851,7 +851,7 @@ evenements:
   agenda_titre: "Upcoming events"
   impact_label: "Organised by Impact"
   impact_titre: "Our events"
-  impact_vide: "Our first events are on their way: career talks, interview screenings and meetups with our guests. Got an idea, or a room you could lend us?"
+  impact_vide: "Our first events are on their way: career talks, interview screenings and meetups with our guests."
   impact_proposer: "Organise an event with us"
   impact_cta: "Want to co-organise a talk, a screening or a site visit with us?"
   ajouter_label: "Missing an event?"
@@ -919,7 +919,7 @@ evenements:
   passe: "Past"
   en_cours: "On now"
   impact_badge: "Impact"
-  avertissement: "Calendar checked on %date%. Dates can change: always check the official website before you go."
+  avertissement: "Calendar checked on %date%."
   du_au: "from %debut% to %fin%"
   le: "on %date%"
   accueil_label: "Calendar"
@@ -1010,7 +1010,7 @@ podcast:
   ecouter_btn: "Listen"
   chroniques_label: "Audio column"
   chroniques_titre: "Éric's column"
-  chroniques_intro: "Impact ESTP brings you a column as quick as a knockout punch: a few minutes flat, one topic from construction or energy, zero jargon. Éric hits fast, hits hard, and is gone before your coffee gets cold."
+  chroniques_intro: "Impact ESTP brings you a column as quick as a knockout punch: a few minutes flat, one topic from construction or energy, zero jargon."
   chroniques_vide: "The audio columns are in the works. In the meantime, all our interviews are on video."
   par: "by"
   chroniquer: "<b>Got some punch too?</b> Pitch your topic: we'll help you write and record it. Gloves not included."
@@ -1025,7 +1025,7 @@ appli:
   direct: "Install now"
   deja: "The app is installed on this device. Enjoy!"
   comment: "How to install it"
-  note: "The app shows the same content as the website, always up to date. To remove it, delete it like any other app."
+  note: "The app shows the same content as the website, always up to date."
   appareils:
     - t: "iPhone and iPad"
       etapes:
@@ -1336,7 +1336,7 @@ forum:
   titre: The student forum
   intro: 'Internship tips, interview advice, school life: students helping students. Anonymous, and invisible to companies.'
   ferme_titre: Students only
-  ferme_texte: 'The forum is open to students with an Impact account. Your name never appears: others only see your year and your field. Companies have no access.'
+  ferme_texte: 'The forum is open to students with an Impact account.'
   ferme_btn: Create my account or sign in
   nouveau: New topic
   tout: All
@@ -1439,7 +1439,7 @@ annee:
   titre: Your Impact year
   intro: "Your applications, your posts, the friends you invited: your year in one image, ready to share in a story or on LinkedIn."
   ferme_titre: Sign in to see your year
-  ferme_texte: "Your recap is built from your student account. Nothing is published without you: the image stays on your phone until you share it."
+  ferme_texte: "Your recap is built from your student account."
   ferme_btn: Sign in
   image_aria: Your Impact year as an image
   partager_titre: Your image is ready

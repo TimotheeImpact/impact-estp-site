@@ -28,7 +28,7 @@
     <div class="rech-champ">
       <svg class="rech-loupe" width="22" height="22" aria-hidden="true"><use href="#ri-loupe"/></svg>
       <input id="rech-q" type="search" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rech-res" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="{{ tr_.placeholder }}">
-      <button class="rech-esc" type="button" aria-label="{{ tr_.fermer }}">esc</button>
+      <button class="rech-esc" type="button" aria-label="{{ tr_.fermer }}">×</button>
     </div>
     <button class="rech-annuler" type="button">{{ tr_.annuler }}</button>
   </form>
@@ -46,5 +46,4 @@
     <p class="rech-statut" id="rech-statut" role="status"></p>
     <div class="rech-res" id="rech-res" role="listbox" aria-label="{{ tr_.titre }}"></div>
   </div>
-  <p class="rech-touches" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> {{ tr_.touches.naviguer }}</span><span><kbd>↵</kbd> {{ tr_.touches.ouvrir }}</span><span><kbd>esc</kbd> {{ tr_.touches.fermer }}</span></p>
 </dialog>

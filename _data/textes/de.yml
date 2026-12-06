@@ -283,7 +283,7 @@ stages:
   offres_impact_titre: "Angebote von Impact"
   offres_impact_intro: "Angebote, die wir selbst finden, oft bei Unternehmen, die schon bei uns am Mikrofon waren."
   jt_titre: "Angebote der ESTP auf JobTeaser"
-  jt_intro: "Die Hochschule veröffentlicht ihre Angebote auf JobTeaser, in drei Kategorien. Hier sind sie, Stand 10. Oktober 2026; für die Bewerbung meldest du dich mit deinem ESTP-Konto bei JobTeaser an."
+  jt_intro: "Die Hochschule veröffentlicht ihre Angebote auf JobTeaser, in drei Kategorien."
   jt_nombre: "Angebote"
   jt_btn: "Angebote auf JobTeaser ansehen"
   jt_acces: "Anmeldung mit deinem ESTP-Konto."
@@ -429,11 +429,11 @@ presse:
   rubrique: "Rubrik"
   rubrique_aria: "Nach Rubrik filtern"
   toutes: "Alle"
-  vide: "Der erste Artikel erscheint am %date%. Danach gibt es jeden Monat einen neuen. Bis dahin findest du alle unsere Interviews <a href=\"%lien%\">als Video</a>."
-  vide_sans_date: "Die Redaktion bereitet ihren ersten Artikel vor, mit einem Ziel: jeden Monat ein neuer Artikel. Bis dahin findest du alle unsere Interviews <a href=\"%lien%\">als Video</a>."
+  vide: "Der erste Artikel erscheint am %date%."
+  vide_sans_date: "Die Redaktion bereitet ihren ersten Artikel vor, mit einem Ziel: jeden Monat ein neuer Artikel."
   formats_label: "Unsere Artikel"
   formats_titre: "Vier Arten von Artikeln"
-  formats_intro: "Die Redaktion schreibt vier Arten von Artikeln, die sich abwechseln: einer pro Monat, jede Art kommt also alle vier Monate wieder. In jedem Fall beantwortet der Artikel eine einfache Frage: Was lernen Ingenieurstudierende, wenn sie ihn lesen?"
+  formats_intro: "Die Redaktion schreibt vier Arten von Artikeln, die sich abwechseln: einer pro Monat, jede Art kommt also alle vier Monate wieder."
   semaine: "Art"
   rubriques_label: "Unsere Themen"
   rubriques_titre: "Fünf Rubriken"
@@ -526,7 +526,7 @@ apropos:
   estp_titre: "Die ESTP in Kürze"
   estp:
     - "Die ESTP ist die führende französische Ingenieurhochschule für das Bauwesen. 1891 von Léon Eyrolles gegründet und seit 1921 staatlich anerkannt, bildet sie Ingenieurinnen, Ingenieure und Führungskräfte für Hochbau, Tiefbau und Energie an sechs Standorten aus: Cachan, Paris, Dijon, Troyes, Orléans und Aix-en-Provence."
-    - "Über 50.000 Absolventinnen und Absolventen arbeiten heute in der Branche, vereint im Verband ESTP Alumni. Impact ESTP ist ein Verein von Studierenden der Hochschule, gegründet mit ihrer Zustimmung."
+    - "Über 50.000 Absolventinnen und Absolventen arbeiten heute in der Branche, vereint im Verband ESTP Alumni."
   estp_site: "https://www.estp.fr/en/home-page/"
   estp_site_btn: "Website der ESTP"
   estp_alumni_btn: "ESTP Alumni, das Absolventennetzwerk"
@@ -852,7 +852,7 @@ evenements:
   agenda_titre: "Die nächsten Termine"
   impact_label: "Von Impact organisiert"
   impact_titre: "Unsere Veranstaltungen"
-  impact_vide: "Unsere ersten Veranstaltungen kommen bald: Vorträge über Berufe, Interview-Vorführungen und Treffen mit unseren Gästen. Du hast eine Idee oder einen Raum, den du uns leihen kannst?"
+  impact_vide: "Unsere ersten Veranstaltungen kommen bald: Vorträge über Berufe, Interview-Vorführungen und Treffen mit unseren Gästen."
   impact_proposer: "Mit uns eine Veranstaltung organisieren"
   impact_cta: "Du willst mit uns einen Vortrag, eine Vorführung oder eine Baustellenbesichtigung organisieren?"
   ajouter_label: "Fehlt eine Veranstaltung?"
@@ -920,7 +920,7 @@ evenements:
   passe: "Vorbei"
   en_cours: "Läuft gerade"
   impact_badge: "Impact"
-  avertissement: "Kalender geprüft am %date%. Termine können sich ändern: Schau vor dem Hingehen immer auf der offiziellen Website nach."
+  avertissement: "Kalender geprüft am %date%."
   du_au: "vom %debut% bis %fin%"
   le: "am %date%"
   accueil_label: "Termine"
@@ -1011,7 +1011,7 @@ podcast:
   ecouter_btn: "Anhören"
   chroniques_label: "Audio-Kolumne"
   chroniques_titre: "Érics Kolumne"
-  chroniques_intro: "Impact ESTP schenkt dir eine Kolumne, schnell wie ein Faustschlag: ein paar Minuten, ein Thema aus Bau oder Energie, null Fachchinesisch. Éric schlägt schnell zu, trifft genau und ist weg, bevor dein Kaffee kalt wird."
+  chroniques_intro: "Impact ESTP schenkt dir eine Kolumne, schnell wie ein Faustschlag: ein paar Minuten, ein Thema aus Bau oder Energie, null Fachchinesisch."
   chroniques_vide: "Die Audio-Kolumnen sind in Vorbereitung. Bis dahin gibt es alle unsere Interviews als Video."
   par: "von"
   chroniquer: "<b>Du hast auch Schlagkraft?</b> Schlag dein Thema vor: Wir helfen dir beim Schreiben und Aufnehmen. Boxhandschuhe nicht inklusive."
@@ -1026,7 +1026,7 @@ appli:
   direct: "Jetzt installieren"
   deja: "Die App ist auf diesem Gerät installiert. Viel Spaß beim Lesen!"
   comment: "So wird sie installiert"
-  note: "Die App zeigt dieselben Inhalte wie die Website, immer aktuell. Zum Entfernen löschst du sie wie jede andere App."
+  note: "Die App zeigt dieselben Inhalte wie die Website, immer aktuell."
   appareils:
     - t: "iPhone und iPad"
       etapes:
@@ -1337,7 +1337,7 @@ forum:
   titre: Das Forum der Studierenden
   intro: 'Praktikumstipps, Ratschläge fürs Vorstellungsgespräch, Hochschulleben: Studierende helfen sich gegenseitig. Anonym und für Unternehmen unsichtbar.'
   ferme_titre: Nur für Studierende
-  ferme_texte: 'Das Forum steht Studierenden mit einem Impact-Konto offen. Dein Name erscheint nie: Andere sehen nur dein Studienjahr und deine Fachrichtung. Unternehmen haben keinen Zugang.'
+  ferme_texte: 'Das Forum steht Studierenden mit einem Impact-Konto offen.'
   ferme_btn: Konto erstellen oder anmelden
   nouveau: Neues Thema
   tout: Alle
@@ -1440,7 +1440,7 @@ annee:
   titre: Dein Impact-Jahr
   intro: "Deine Bewerbungen, deine Beiträge, deine eingeladenen Freunde: dein Jahr in einem Bild, bereit für deine Story oder LinkedIn."
   ferme_titre: Melde dich an, um dein Jahr zu sehen
-  ferme_texte: "Dein Rückblick entsteht aus deinem Studierendenkonto. Nichts wird ohne dich veröffentlicht: Das Bild bleibt auf deinem Handy, bis du es teilst."
+  ferme_texte: "Dein Rückblick entsteht aus deinem Studierendenkonto."
   ferme_btn: Anmelden
   image_aria: Dein Impact-Jahr als Bild
   partager_titre: Dein Bild ist fertig
