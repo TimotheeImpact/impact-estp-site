@@ -1525,6 +1525,8 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  reglages: "Réglages de l'agenda"
+  lien_titre: "Lien MyESTP"
   titre: "Mon agenda"
   relier_texte: "Retrouve tes cours et les évènements Impact au même endroit, sur deux semaines. Ça prend 30 secondes :"
   etapes:
@@ -1545,6 +1547,15 @@ agenda:
   applis_note: "Impact ne remplace pas ces applis : il te renvoie vers elles."
   ouvrir: "Ouvrir"
   js:
+    semaine_prec: "Semaine précédente"
+    semaine_suiv: "Semaine suivante"
+    jours_aria: "Jours de la semaine"
+    rien_jour: "Rien de prévu ce jour-là."
+    rien_sans_lien: "Relie MyESTP pour voir tes cours ici."
+    en_cours: "En cours, jusqu'à %h"
+    dans_min: "Dans %n min"
+    aujourdhui_a: "Aujourd'hui à %h"
+    maintenant: "Maintenant"
     aujourdhui: "aujourd'hui"
     demain: "demain"
     journee: "Journée"
