@@ -1,0 +1,70 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign j = t.jeux -%}
+{%- assign lg = page.lang | default: "fr" -%}
+{%- assign type = page.jeux | default: "hub" -%}
+{%- comment -%}
+  Les jeux du jour (assets/js/jeux.js) : sudoku 6 × 6, mot du chantier, question mystère, plus le métier mystère (/jeu/).
+  Un jeu par jour, le même pour tout le monde ; les résultats restent sur l'appareil.
+  Mots : _data/jeux_mots.yml ; questions : _data/jeux_quiz.yml.
+{%- endcomment %}
+<div class="jeux jeux-{{ type }}" id="jeux" data-jeu="{{ type }}" data-debut="2026-12-04">
+  <script type="application/json" id="jeux-textes">{{ j | jsonify }}</script>
+{%- if type == "hub" %}
+  <header class="jeux-tete">
+    {% include bati-jeu.html %}
+    <h1 class="jeux-h1">{{ j.titre }}</h1>
+    <p class="jeu-sur">{{ j.label }} · <span class="jeux-num"></span></p>
+  </header>
+  <ul class="jeux-tuiles">
+    {%- assign liste = "sudoku,mot,quiz,metier" | split: "," -%}
+    {%- for k in liste %}
+    {%- if k == "metier" %}{% capture lien %}{{ p | append: '/jeu/' | relative_url }}{% endcapture %}{% else %}{% capture lien %}{{ p | append: '/jeux/' | append: k | append: '/' | relative_url }}{% endcapture %}{% endif %}
+    {%- assign sous = k | append: "_s" %}
+    <li><a class="jeux-tuile" href="{{ lien | strip }}" data-tuile="{{ k }}">
+      <img class="jeux-ico" src="{{ '/assets/img/ico/jeu-' | append: k | append: '.svg' | relative_url }}" alt="" width="48" height="48">
+      <span class="jeux-nom">{{ j[k] }}</span>
+      <span class="jeux-sous">{{ j[sous] }}</span>
+      <span class="jeux-etat" data-etat-libre="{{ j.jouer }}" data-etat-fait="✓ {{ j.fait }}">{{ j.jouer }}</span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+{%- else %}
+  <div class="jeux-barre">
+    <a class="jeux-retour" href="{{ p | append: '/jeux/' | relative_url }}" aria-label="{{ j.autres }}">‹</a>
+    <h1 class="jeux-titre">{{ j[type] }} <span class="jeux-num"></span></h1>
+    <span class="jeu-chrono" id="jeux-chrono" aria-label="{{ j.chrono }}">0:00</span>
+  </div>
+  {%- if type == "sudoku" %}
+  <div class="sdk-grille" id="sdk-grille" role="grid" aria-label="{{ j.grille }}"></div>
+  <div class="sdk-pave" id="sdk-pave" role="group">
+    {%- for c in (1..6) %}<button type="button" data-chiffre="{{ c }}">{{ c }}</button>{% endfor %}
+    <button type="button" data-chiffre="0" class="sdk-effacer">{{ j.effacer }}</button>
+  </div>
+  {%- elsif type == "mot" %}
+  <script type="application/json" id="mot-liste">{{ site.data.jeux_mots[lg] | default: site.data.jeux_mots.fr | jsonify }}</script>
+  <div class="mot-grille" id="mot-grille" aria-live="polite"></div>
+  <p class="mot-msg" id="mot-msg" role="status"></p>
+  <div class="mot-clavier" id="mot-clavier" role="group" aria-label="{{ j.clavier }}" data-dispo="{% if lg == 'fr' %}AZERTYUIOP QSDFGHJKLM WXCVBN{% elsif lg == 'de' %}QWERTZUIOP ASDFGHJKL YXCVBNM{% else %}QWERTYUIOP ASDFGHJKL ZXCVBNM{% endif %}"></div>
+  {%- elsif type == "quiz" %}
+  <script type="application/json" id="quiz-liste">[
+  {%- for x in site.data.jeux_quiz -%}{%- assign l = x[lg] | default: x.fr -%}{"q": {{ l.q | jsonify }}, "r": {{ l.r | jsonify }}, "bref": {{ l.bref | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+  ]</script>
+  <div class="quiz-points" id="quiz-points" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="quiz-q" id="quiz-q"></p>
+  <div class="quiz-choix" id="quiz-choix" role="group"></div>
+  <p class="quiz-bref" id="quiz-bref" hidden></p>
+  <button type="button" class="jeu-go quiz-suivant" id="quiz-suivant" hidden data-suivant="{{ j.suivant }}" data-fin="{{ j.resultat }}">{{ j.suivant }}</button>
+  {%- endif %}
+  <section class="jeux-fin" id="jeux-fin" hidden>
+    <p class="jeux-verdict" id="jeux-verdict" tabindex="-1"></p>
+    <p class="jeux-detail" id="jeux-detail"></p>
+    <div class="jeu-actions">
+      <button type="button" class="jeu-go" id="jeux-partager">{{ j.partager }}</button>
+      <a class="btn" href="{{ p | append: '/jeux/' | relative_url }}">{{ j.autres }}</a>
+    </div>
+    <p class="jeu-msg" id="jeux-msg" role="status"></p>
+    <p class="jeu-demain">{{ j.demain }} <b id="jeux-compte"></b></p>
+  </section>
+{%- endif %}
+</div>

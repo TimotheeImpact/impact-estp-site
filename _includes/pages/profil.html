@@ -446,9 +446,9 @@
         <h2 class="cote-t">{{ t.annee.titre }}</h2>
         <a class="btn small primary" href="{{ p | append: '/mon-annee/' | relative_url }}">{{ t.annee.cote_btn }}</a>
       </section>
-      <a class="cote-carte cote-jeu" href="{{ p | append: '/jeu/' | relative_url }}">
+      <a class="cote-carte cote-jeu" href="{{ p | append: '/jeux/' | relative_url }}">
         {% include bati-jeu.html %}
-        <h2 class="cote-t">{{ t.jeu.cote_titre }}</h2>
+        <h2 class="cote-t">{{ t.jeux.label }}</h2>
         <span class="btn small primary">{{ t.jeu.cote_btn }}</span>
       </a>
       <section class="cote-carte cote-forum" id="c-forum">
