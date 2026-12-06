@@ -116,6 +116,10 @@
     </div>
 
     <div class="compte-grille">
+    {%- comment -%} Bandeau de gauche : l'agenda, visible dès la connexion (demande de Timo, 6 déc. 2026) {%- endcomment %}
+    <aside class="agenda-bandeau">
+    {% include agenda-eleve.html %}
+    </aside>
     <div class="compte-principal">
 
     {%- comment -%} Message de bienvenue au retour : nouveautés depuis la dernière visite (rempli par compte.js) {%- endcomment %}
@@ -164,8 +168,6 @@
       </ul>
     </section>
 
-
-    {% include agenda-eleve.html %}
 
     <details class="compte-pli compte-bloc compte-ecole" id="ecole" hidden>
       <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>

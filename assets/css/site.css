@@ -2165,3 +2165,12 @@ a.agenda-t:hover { text-decoration: underline; }
 .quiz-bref { margin: 0; color: var(--ink-soft); }
 .quiz-suivant { justify-self: center; }
 @media (prefers-reduced-motion: reduce) { .mot-case, .sdk-grille.gagne .sdk-case, .mot-ligne.secoue { animation: none !important; } }
+
+/* Mon profil : agenda en bandeau à gauche dès la connexion (grand écran), en tête de page sur téléphone */
+.agenda-bandeau { min-width: 0; }
+.agenda-bandeau:not(:has(.agenda:not([hidden]))) { display: none; }
+@media (min-width: 1100px) {
+  .compte-espace:has(.agenda-bandeau .agenda:not([hidden])) { max-width: 1160px; }
+  .compte-grille:has(.agenda-bandeau .agenda:not([hidden])) { grid-template-columns: 340px minmax(0, 1fr); }
+  .agenda-bandeau { position: sticky; top: 92px; max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }
+}
