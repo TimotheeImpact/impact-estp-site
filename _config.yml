@@ -199,7 +199,7 @@ presse_redaction:
 # ── Mesure d'audience (sans cookie) ──────────────────────────
 # Jeton Cloudflare Web Analytics (une suite de lettres et chiffres, voir le guide).
 # Tant que c'est vide, aucune mesure n'est faite.
-cloudflare_analytics: ""
+cloudflare_analytics: "686dc7b8762946b7ac66960f6b68e483"
 
 # ── Formulaires ──────────────────────────────────────────────
 # Adresse d'envoi des formulaires (vivier de stages, candidatures à l'équipe, contact).
