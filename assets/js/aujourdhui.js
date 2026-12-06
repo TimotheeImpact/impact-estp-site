@@ -114,6 +114,7 @@
       var norm = function (x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
       var z = '';
       try { z = window.localStorage.getItem('impact-zone') || ''; } catch (e2) { /* rien */ }
+      if (!z) { try { z = window.localStorage.getItem('impact-zone-auto') || ''; } catch (e2) { /* rien */ } }
       if (!z) {
         var lieux = norm(((d && d.evenements) || []).map(function (x) { return x.lieu; }).join(' '));
         var trouvee = Z.zones.filter(function (x) { return x.id !== 'idf' && x.id !== 'france' && x.villes.some(function (m) { return lieux.indexOf(m) !== -1; }); })[0];

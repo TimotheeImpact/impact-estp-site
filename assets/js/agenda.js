@@ -107,6 +107,7 @@
     });
     var best = Object.keys(compte).sort(function (a, b) { return compte[b] - compte[a]; })[0];
     zoneDeduite = best || 'idf';
+    try { window.localStorage.setItem('impact-zone-auto', zoneDeduite); } catch (e) { /* rien */ }
   };
 
   var aLien = false;

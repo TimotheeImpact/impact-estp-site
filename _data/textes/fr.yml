@@ -834,6 +834,7 @@ merci:
   newsletter: "C'est noté : la prochaine newsletter arrivera directement dans ta boîte mail."
   equipe: "Ta candidature est bien arrivée. On te recontacte très vite pour en discuter."
   contact: "Ton message est bien arrivé. On te répond très vite à l'adresse que tu as indiquée."
+  question: "Ta question est bien arrivée. On te répond très vite, par mail si tu as laissé ton adresse."
 
 erreur:
   label: "Erreur 404"
@@ -1624,6 +1625,7 @@ aujourdhui:
   relier: "Relie ton emploi du temps"
   relier_bas: "30 secondes, depuis MyESTP"
   evenement: "Prochain évènement"
+question: {"bouton": "Une question ?", "ouvrir": "Poser une question à l'équipe", "titre": "Une question ?", "intro": "Écris-la ici, l'équipe te répond vite. Laisse ton adresse si tu veux une réponse.", "message": "Ta question", "email": "Ton adresse mail (pour te répondre)", "envoyer": "Envoyer", "ok": "C'est envoyé, merci ! On te répond très vite.", "ko": "Ça n'a pas marché. Réessaie, ou écris à contact@impactestp.fr.", "envoi": "Envoi…"}
 
 blocs_perso:
   organiser: "Organiser"

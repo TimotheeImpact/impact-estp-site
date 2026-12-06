@@ -845,6 +845,7 @@ merci:
   newsletter: "Erledigt: Der nächste Newsletter landet direkt in deinem Postfach."
   equipe: "Deine Bewerbung ist angekommen. Wir melden uns ganz bald, um darüber zu sprechen."
   contact: "Deine Nachricht ist angekommen. Wir antworten dir ganz bald an die Adresse, die du angegeben hast."
+  question: "Deine Frage ist angekommen. Wir antworten dir bald, per Mail, wenn du deine Adresse angegeben hast."
 
 erreur:
   label: "Fehler 404"
@@ -1635,6 +1636,7 @@ aujourdhui:
   relier: "Stundenplan verbinden"
   relier_bas: "30 Sekunden, aus MyESTP"
   evenement: "Nächstes Event"
+question: {"bouton": "Eine Frage?", "ouvrir": "Dem Team eine Frage stellen", "titre": "Eine Frage?", "intro": "Schreib sie hier, das Team antwortet schnell. Gib deine Adresse an, wenn du eine Antwort möchtest.", "message": "Deine Frage", "email": "Deine E-Mail-Adresse (für die Antwort)", "envoyer": "Senden", "ok": "Gesendet, danke! Wir antworten dir bald.", "ko": "Das hat nicht geklappt. Versuch es noch einmal oder schreib an contact@impactestp.fr.", "envoi": "Wird gesendet…"}
 
 blocs_perso:
   organiser: "Anordnen"

@@ -844,6 +844,7 @@ merci:
   newsletter: "Done: the next newsletter will land straight in your inbox."
   equipe: "Your application has arrived. We'll be in touch very soon to talk about it."
   contact: "Your message has arrived. We'll reply very soon at the address you gave."
+  question: "Your question has arrived. We'll get back to you soon, by email if you left your address."
 
 erreur:
   label: "Error 404"
@@ -1634,6 +1635,7 @@ aujourdhui:
   relier: "Link your timetable"
   relier_bas: "30 seconds, from MyESTP"
   evenement: "Next event"
+question: {"bouton": "A question?", "ouvrir": "Ask the team a question", "titre": "A question?", "intro": "Write it here and the team will answer quickly. Leave your email if you'd like a reply.", "message": "Your question", "email": "Your email (so we can reply)", "envoyer": "Send", "ok": "Sent, thank you! We'll get back to you soon.", "ko": "That didn't work. Try again, or write to contact@impactestp.fr.", "envoi": "Sending…"}
 
 blocs_perso:
   organiser: "Arrange"

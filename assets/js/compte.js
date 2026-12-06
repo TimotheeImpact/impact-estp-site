@@ -551,7 +551,20 @@
       });
       if (vote) ajout({ k: txt('bv_k_vote'), t: txt('bv_vote'), url: '' });
       var auj = new Date().toISOString().slice(0, 10);
-      var evt = (N.evenements || []).filter(function (e) { return e.fin >= auj; })[0];
+      // Évènements de la zone de l'élève seulement (choisie dans Mon agenda, _data/zones.yml), plus les nationaux et en ligne.
+      var ZN = { partout: [], zones: [] };
+      try { ZN = JSON.parse(document.getElementById('agenda-zones').textContent) || ZN; } catch (e) { /* rien */ }
+      var zn = 'idf';
+      try { zn = window.localStorage.getItem('impact-zone') || window.localStorage.getItem('impact-zone-auto') || 'idf'; } catch (e) { /* rien */ }
+      var normZ = function (x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+      var defZN = ZN.zones.filter(function (x) { return x.id === zn; })[0];
+      var dansZone = function (ville) {
+        if (zn === 'france' || !ZN.zones.length) return true;
+        var v = normZ(ville);
+        if (!v || ZN.partout.some(function (m) { return v.indexOf(m) !== -1; })) return true;
+        return !!defZN && defZN.villes.some(function (m) { return v.indexOf(m) !== -1; });
+      };
+      var evt = (N.evenements || []).filter(function (e) { return e.fin >= auj && dansZone(e.ville); })[0];
       if (evt) {
         var d = new Date(evt.debut + 'T12:00:00');
         ajout({ k: txt('bv_k_evt'), t: evt.titre, s: d.toLocaleDateString(document.documentElement.lang || 'fr', { day: 'numeric', month: 'long' }) + (evt.ville ? ' · ' + evt.ville : ''), url: evt.url });
