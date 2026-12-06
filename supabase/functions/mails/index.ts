@@ -37,7 +37,7 @@ const T: Record<Langue, Record<string, string>> = {
     voir_cand: 'Voir mes candidatures', voir_offres: 'Voir les offres', completer: 'Compléter mon profil',
     s_transmise: 'Ta candidature pour %c a été transmise', c_transmise: "Bonne nouvelle : Impact a relu ta candidature pour <b>%c</b> et l'a transmise à l'entreprise. Tu seras prévenu dès qu'elle répond.",
     s_entretien: '%c veut te rencontrer', c_entretien: "<b>%c</b> souhaite te rencontrer pour un entretien. L'entreprise ou Impact te contacte très vite pour fixer la date. Pense à revoir l'interview de l'entreprise sur le site avant le rendez-vous.",
-    s_retenue: 'Félicitations, %c a retenu ta candidature', c_retenue: '<b>%c</b> a retenu ta candidature. Bravo ! Tiens-nous au courant de la suite, on adore raconter ce genre d\'histoires.',
+    s_retenue: 'Félicitations, %c a retenu ta candidature', c_retenue: '<b>%c</b> a retenu ta candidature. Bravo ! Tiens-nous au courant de la suite, on adore raconter ce genre d’histoires.',
     s_non_retenue: 'Ta candidature pour %c', c_non_retenue: "<b>%c</b> n'a pas retenu ta candidature cette fois. Ne lâche rien : de nouvelles offres arrivent chaque semaine, et ton profil reste visible pour les autres entreprises si tu l'as choisi.",
     s_hebdo: '%n nouvelle(s) offre(s) pour toi', c_hebdo: 'Voici les nouvelles offres publiées sur Impact ESTP cette semaine qui correspondent à ta recherche :',
     s_relance: 'Ton profil Impact est presque prêt', c_relance: "Tu as créé ton compte Impact il y a quelques jours, mais ton profil n'est pas encore complet. Il ne manque que quelques minutes : un profil complet te permet de postuler en un clic aux offres et aux entreprises des interviews.",
@@ -50,7 +50,7 @@ const T: Record<Langue, Record<string, string>> = {
     pied: 'You are receiving this email because you have a student account on impactestp.fr.', gerer: 'Manage my emails',
     voir_cand: 'See my applications', voir_offres: 'See the offers', completer: 'Complete my profile',
     s_transmise: 'Your application to %c has been passed on', c_transmise: 'Good news: Impact reviewed your application to <b>%c</b> and passed it on to the company. We will let you know as soon as they reply.',
-    s_entretien: '%c wants to meet you', c_entretien: '<b>%c</b> would like to meet you for an interview. The company or Impact will contact you very soon to set a date. Watch the company\'s interview on our site before the meeting.',
+    s_entretien: '%c wants to meet you', c_entretien: '<b>%c</b> would like to meet you for an interview. The company or Impact will contact you very soon to set a date. Watch the company’s interview on our site before the meeting.',
     s_retenue: 'Congratulations, %c selected you', c_retenue: '<b>%c</b> selected your application. Well done! Keep us posted, we love telling these stories.',
     s_non_retenue: 'Your application to %c', c_non_retenue: '<b>%c</b> did not select your application this time. Keep going: new offers arrive every week, and your profile stays visible to other companies if you chose so.',
     s_hebdo: '%n new offer(s) for you', c_hebdo: 'Here are the new offers published on Impact ESTP this week that match your search:',
@@ -66,7 +66,7 @@ const T: Record<Langue, Record<string, string>> = {
     s_transmise: 'La tua candidatura per %c è stata trasmessa', c_transmise: "Buone notizie: Impact ha riletto la tua candidatura per <b>%c</b> e l'ha trasmessa all'azienda. Ti avviseremo appena risponde.",
     s_entretien: '%c vuole incontrarti', c_entretien: "<b>%c</b> vorrebbe incontrarti per un colloquio. L'azienda o Impact ti contatterà a breve per fissare la data. Riguarda l'intervista dell'azienda sul sito prima dell'incontro.",
     s_retenue: 'Complimenti, %c ha scelto la tua candidatura', c_retenue: '<b>%c</b> ha scelto la tua candidatura. Bravo! Tienici aggiornati, adoriamo raccontare queste storie.',
-    s_non_retenue: 'La tua candidatura per %c', c_non_retenue: '<b>%c</b> non ha scelto la tua candidatura questa volta. Non mollare: ogni settimana arrivano nuove offerte, e il tuo profilo resta visibile alle altre aziende se l\'hai scelto.',
+    s_non_retenue: 'La tua candidatura per %c', c_non_retenue: '<b>%c</b> non ha scelto la tua candidatura questa volta. Non mollare: ogni settimana arrivano nuove offerte, e il tuo profilo resta visibile alle altre aziende se l’hai scelto.',
     s_hebdo: '%n nuova/e offerta/e per te', c_hebdo: 'Ecco le nuove offerte pubblicate su Impact ESTP questa settimana in linea con la tua ricerca:',
     s_relance: 'Il tuo profilo Impact è quasi pronto', c_relance: 'Hai creato il tuo account Impact qualche giorno fa, ma il tuo profilo non è ancora completo. Bastano pochi minuti: con un profilo completo puoi candidarti in un clic alle offerte e alle aziende delle interviste.',
   },
@@ -284,7 +284,7 @@ async function mentorat(id: number) {
 
 // Adresse d'école : lien de confirmation envoyé à l'adresse d'école de l'élève (pas à son adresse de connexion).
 const ECOLE = {
-  fr: { s: 'Confirme ton adresse d\'école', c: 'Clique sur le bouton pour confirmer que cette adresse est bien celle de ton école. Tu auras alors accès au forum et au baromètre d\'Impact ESTP. Le lien est valable 3 jours.', b: 'Confirmer mon adresse' },
+  fr: { s: 'Confirme ton adresse d’école', c: 'Clique sur le bouton pour confirmer que cette adresse est bien celle de ton école. Tu auras alors accès au forum et au baromètre d’Impact ESTP. Le lien est valable 3 jours.', b: 'Confirmer mon adresse' },
   en: { s: 'Confirm your school email', c: 'Click the button to confirm that this is your school address. You will then get access to the Impact ESTP forum and barometer. The link is valid for 3 days.', b: 'Confirm my address' },
   it: { s: 'Conferma la tua email della scuola', c: 'Clicca sul pulsante per confermare che questo è il tuo indirizzo della scuola. Avrai così accesso al forum e al barometro di Impact ESTP. Il link è valido 3 giorni.', b: 'Conferma il mio indirizzo' },
   de: { s: 'Bestätige deine Hochschul-E-Mail', c: 'Klicke auf den Button, um zu bestätigen, dass dies deine Hochschuladresse ist. Danach hast du Zugang zum Forum und zum Barometer von Impact ESTP. Der Link ist 3 Tage gültig.', b: 'Adresse bestätigen' },
@@ -298,7 +298,7 @@ const nomEntreprise = async (slug: string) => {
       nomsEntreprises = r.ok ? await r.json() : {};
     } catch (_) { nomsEntreprises = {}; }
   }
-  return nomsEntreprises?.[slug] || slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  return nomsEntreprises?.[slug] || slug.split('-').map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join(' ');
 };
 const ficheUrl = (l: Langue, slug: string, ancre = '') => `${SITE}${prefixe(l)}/entreprises/${encodeURIComponent(slug)}/${ancre}`;
 const citation = (txt: string, max = 400) =>
@@ -307,7 +307,7 @@ const citation = (txt: string, max = 400) =>
 const PE = {
   fr: {
     s_rep: '%c a répondu à ta question', c_rep: '<b>%c</b> a répondu à la question que tu as posée sur sa page Impact :', q: 'Ta question', r: 'Sa réponse', b_rep: 'Voir la page',
-    s_abo: 'Du nouveau chez %c', c_actu: '<b>%c</b>, que tu suis sur Impact, a publié une actualité :', c_recrut: '<b>%c</b>, que tu suis sur Impact, a mis à jour ce qu\'elle recherche :', b_abo: 'Voir la page', stop: 'Tu reçois ce mail parce que tu suis %c. Pour ne plus le recevoir, clique sur « Ne plus suivre » sur sa page.',
+    s_abo: 'Du nouveau chez %c', c_actu: '<b>%c</b>, que tu suis sur Impact, a publié une actualité :', c_recrut: "<b>%c</b>, que tu suis sur Impact, a mis à jour ce qu'elle recherche :", b_abo: 'Voir la page', stop: 'Tu reçois ce mail parce que tu suis %c. Pour ne plus le recevoir, clique sur « Ne plus suivre » sur sa page.',
   },
   en: {
     s_rep: '%c answered your question', c_rep: '<b>%c</b> answered the question you asked on its Impact page:', q: 'Your question', r: 'Their answer', b_rep: 'See the page',
