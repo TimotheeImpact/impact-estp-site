@@ -175,10 +175,10 @@
 </section>
 
 <section class="block jeu-accueil" aria-labelledby="t-jeu-acc">
-  <a class="jeu-accueil-carte" href="{{ p | append: '/jeu/' | relative_url }}">
+  <a class="jeu-accueil-carte" href="{{ p | append: '/jeux/' | relative_url }}">
     {% include bati-jeu.html %}
     <span class="jeu-accueil-mots">
-      <span class="jeu-accueil-t" id="t-jeu-acc">{{ t.jeu.cote_titre }}</span>
+      <span class="jeu-accueil-t" id="t-jeu-acc">{{ t.jeux.label }}</span>
     </span>
     <span class="jeu-go">{{ t.jeu.cote_btn }}</span>
   </a>
