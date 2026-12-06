@@ -1542,6 +1542,8 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  reglages: "Impostazioni dell'agenda"
+  lien_titre: "Link MyESTP"
   titre: "La mia agenda"
   relier_texte: "Ritrova le tue lezioni e gli eventi Impact nello stesso posto, su due settimane. Ci vogliono 30 secondi:"
   etapes:
@@ -1562,6 +1564,15 @@ agenda:
   applis_note: "Impact non sostituisce queste app: ti rimanda a loro."
   ouvrir: "Apri"
   js:
+    semaine_prec: "Settimana precedente"
+    semaine_suiv: "Settimana successiva"
+    jours_aria: "Giorni della settimana"
+    rien_jour: "Niente in programma quel giorno."
+    rien_sans_lien: "Collega MyESTP per vedere qui le tue lezioni."
+    en_cours: "In corso, fino alle %h"
+    dans_min: "Tra %n min"
+    aujourdhui_a: "Oggi alle %h"
+    maintenant: "Adesso"
     aujourdhui: "oggi"
     demain: "domani"
     journee: "Tutto il giorno"

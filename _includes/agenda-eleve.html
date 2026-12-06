@@ -1,0 +1,72 @@
+{%- comment -%}
+  Mon agenda (composant autonome) : emploi du temps MyESTP + évènements Impact, façon appli calendrier.
+  Fonctionne dans n'importe quelle colonne : pleine largeur dans Mon profil, compact dans un bandeau étroit
+  (la mise en page s'adapte toute seule à la largeur disponible). Rempli par assets/js/agenda.js.
+  Base : supabase/15-agenda-eleves.sql, fonction Supabase « agenda ». Applis de l'école : _data/applis_ecole.yml.
+  Visible seulement pour un élève connecté (le script retire l'attribut hidden).
+{%- endcomment -%}
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign ag = t.agenda -%}
+<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
+  <script type="application/json" id="agenda-textes">{{ ag.js | jsonify }}</script>
+  <header class="agenda-tete">
+    <h2 class="agenda-titre" id="t-agenda">{{ ag.titre }}</h2>
+    <div class="agenda-nav">
+      <button type="button" class="agenda-fleche" id="agenda-prec" aria-label="{{ ag.js.semaine_prec }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="agenda-mois" id="agenda-mois" aria-live="polite"></span>
+      <button type="button" class="agenda-fleche" id="agenda-suiv" aria-label="{{ ag.js.semaine_suiv }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button type="button" class="agenda-roue" id="agenda-roue" aria-expanded="false" aria-controls="agenda-reglages" aria-label="{{ ag.reglages }}" title="{{ ag.reglages }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+
+  <p class="agenda-prochain" id="agenda-prochain" hidden></p>
+
+  <div class="agenda-semaine" id="agenda-semaine" role="tablist" aria-label="{{ ag.js.jours_aria }}"></div>
+
+  <div class="agenda-journee" id="agenda-journee" role="tabpanel" aria-live="polite">
+    <ol class="agenda-liste" id="agenda-liste"></ol>
+    <p class="agenda-rien" id="agenda-rien" hidden></p>
+  </div>
+
+  {%- comment -%} Pas encore de lien MyESTP : 3 étapes {%- endcomment %}
+  <form class="agenda-relier" id="agenda-relier" novalidate hidden>
+    <p class="agenda-relier-t">{{ ag.relier_texte }}</p>
+    <ol class="agenda-etapes">
+      {%- for e in ag.etapes %}
+      <li>{{ e }}</li>
+      {%- endfor %}
+    </ol>
+    <label class="visually-hidden" for="agenda-url">{{ ag.champ }}</label>
+    <div class="agenda-ligne">
+      <input type="url" id="agenda-url" maxlength="400" placeholder="{{ ag.champ }}" autocomplete="off" spellcheck="false">
+      <button type="submit" class="btn primary small">{{ ag.relier }}</button>
+    </div>
+    <p class="agenda-petit">{{ ag.prive }}</p>
+  </form>
+
+  <p class="agenda-msg" id="agenda-msg" role="status" aria-live="polite" hidden></p>
+
+  {%- comment -%} Réglages (roue) : lien, abonnement, applis de l'école {%- endcomment %}
+  <div class="agenda-reglages" id="agenda-reglages" hidden>
+    <div class="agenda-reglage" id="agenda-lien-actuel" hidden>
+      <span class="agenda-reglage-t">{{ ag.lien_titre }}</span>
+      <span class="agenda-reglage-actions"><button type="button" class="agenda-lien" id="agenda-changer">{{ ag.changer }}</button><button type="button" class="agenda-lien agenda-danger" id="agenda-retirer">{{ ag.retirer }}</button></span>
+    </div>
+    <div class="agenda-reglage">
+      <span class="agenda-reglage-t">{{ ag.abonner_titre }}</span>
+      <span class="agenda-reglage-actions">
+        <a class="agenda-lien" href="webcal://{{ site.url | remove: 'https://' | remove: 'http://' }}{{ '/evenements.ics' | relative_url }}">{{ ag.abonner_btn }}</a>
+        <a class="agenda-lien" href="https://calendar.google.com/calendar/r?cid={{ 'webcal://' | append: site.url | remove: 'https://' | remove: 'http://' | append: '/evenements.ics' | url_encode }}">{{ ag.abonner_google }}</a>
+      </span>
+    </div>
+    <p class="agenda-reglage-t agenda-applis-t">{{ ag.applis_titre }}</p>
+    <ul class="agenda-applis">
+      {%- for a in site.data.applis_ecole %}
+      {%- assign _tk = "texte_" | append: page.lang %}
+      {%- assign _href = a.web %}{% if _href == "" %}{% assign _href = a.ios %}{% endif %}
+      <li><a class="agenda-appli" href="{{ _href }}" rel="noopener" data-ios="{{ a.ios }}" data-android="{{ a.android }}"><img class="agenda-appli-ico" src="{{ '/assets/img/applis/' | append: a.id | append: '.png' | relative_url }}" alt="" width="36" height="36" loading="lazy"><span class="agenda-appli-txt"><b>{{ a.nom }}</b><span>{{ a[_tk] | default: a.texte }}</span></span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
