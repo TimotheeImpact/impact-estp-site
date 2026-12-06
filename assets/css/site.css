@@ -2191,3 +2191,19 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .ajd-bas { font-size: 0.88rem; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ajd-lien { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand); text-decoration: none; }
 .ajd-lien:hover { text-decoration: underline; }
+
+/* Bulle « Une question ? » (bas à droite de chaque page) */
+.bulle-q { position: fixed; right: 18px; bottom: 18px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.bulle-q > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); font: 600 0.95rem/1 var(--font-display); cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); order: 2; }
+.bulle-q > summary::-webkit-details-marker { display: none; }
+.bulle-q > summary:hover { filter: brightness(1.12); }
+.bulle-q[open] > summary span { display: none; }
+.bulle-q-panneau { order: 1; width: min(340px, calc(100vw - 36px)); display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
+.bulle-q-titre { margin: 0; font: 600 1.1rem/1.2 var(--font-display); color: var(--ink); }
+.bulle-q-intro { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+.bulle-q-panneau textarea, .bulle-q-panneau input[type="email"] { width: 100%; box-sizing: border-box; font: inherit; }
+.bulle-q-panneau textarea { resize: vertical; min-height: 90px; }
+.bulle-q-etat { margin: 0; font-size: 0.9rem; color: var(--ink-soft); min-height: 1.2em; }
+.bulle-q-etat:empty { display: none; }
+@media (max-width: 640px) { .bulle-q { right: 12px; bottom: 12px; } .bulle-q > summary { padding: 12px; } .bulle-q:not([open]) > summary span { display: none; } }
+@media print { .bulle-q { display: none; } }

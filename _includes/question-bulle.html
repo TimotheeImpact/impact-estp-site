@@ -1,0 +1,22 @@
+{%- comment -%}
+  Bulle « Une question ? » en bas à droite de chaque page : un message court sans passer par sa messagerie.
+  Envoi par FormSubmit (même adresse que le formulaire de contact). Sans JavaScript, le formulaire mène à la page Merci.
+{%- endcomment -%}
+{%- if site.formulaire_contact != "" -%}
+{%- assign tq = site.data.textes[page.lang].question | default: site.data.textes.fr.question -%}
+<details class="bulle-q" id="bulle-q">
+  <summary aria-label="{{ tq.ouvrir }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>{{ tq.bouton }}</span></summary>
+  <form class="bulle-q-panneau" action="{{ site.formulaire_contact }}" method="POST" data-ajax="{{ site.formulaire_contact | replace: 'formsubmit.co/', 'formsubmit.co/ajax/' }}">
+    <p class="bulle-q-titre">{{ tq.titre }}</p>
+    <p class="bulle-q-intro">{{ tq.intro }}</p>
+    <label class="visually-hidden" for="bulle-q-message">{{ tq.message }}</label>
+    <textarea id="bulle-q-message" name="message" rows="4" maxlength="2000" required placeholder="{{ tq.message }}"></textarea>
+    <label class="visually-hidden" for="bulle-q-email">{{ tq.email }}</label>
+    <input id="bulle-q-email" type="email" name="email" autocomplete="email" placeholder="{{ tq.email }}">
+    <input type="hidden" name="page" value="{{ page.url | absolute_url }}">
+    {% include form-hidden.html sujet="Impact ESTP, question rapide" type="question" %}
+    <button class="btn primary" type="submit">{{ tq.envoyer }}</button>
+    <p class="bulle-q-etat" role="status" aria-live="polite" data-ok="{{ tq.ok | escape }}" data-ko="{{ tq.ko | escape }}" data-envoi="{{ tq.envoi | escape }}"></p>
+  </form>
+</details>
+{%- endif -%}
