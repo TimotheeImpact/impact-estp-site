@@ -109,3 +109,10 @@ delete from auth.users where last_sign_in_at < now() - interval '2 years';
 3. **Valider une page entreprise** : Table Editor > `entreprises_comptes` : `statut = valide` et `entreprise_id` = le nom de la fiche (ex. `autodesk`). L'accès au vivier n'est pas nécessaire pour modifier sa page.
 4. **Questions des élèves** : Table Editor > `entreprises_questions` : passer `statut` de `en_attente` à `publiee` (ou `masquee`). Un mail arrive sur contact@ à chaque nouvelle question.
 5. **Cacher un encart** : Table Editor > `entreprises_encarts` : `masque = true`.
+
+## Notifications des pages entreprise (SQL 16, 2026-12-06)
+
+Coller `supabase/16-notifications-entreprises.sql` dans SQL Editor > New query > Run (la fonction `mails` est mise à jour par Claude). Ensuite, sans rien faire de plus :
+- l'élève reçoit un mail quand l'entreprise répond à sa question ;
+- l'entreprise reçoit un mail quand Impact publie une question (statut `publiee`) ;
+- les abonnés d'une entreprise reçoivent un mail quand elle publie une actualité ou met à jour son encart Recrutement (au plus un par entreprise et par jour).
