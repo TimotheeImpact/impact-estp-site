@@ -265,6 +265,34 @@
     if (envoye && /^[a-z]+$/.test(envoye) && merci.getAttribute('data-' + envoye)) merci.textContent = merci.getAttribute('data-' + envoye);
   }
 
+  // Bulle « Une question ? » : envoi sans quitter la page (FormSubmit AJAX), sinon envoi classique
+  var bulle = document.getElementById('bulle-q');
+  if (bulle) {
+    var bForm = bulle.querySelector('form');
+    var bEtat = bulle.querySelector('.bulle-q-etat');
+    bulle.addEventListener('toggle', function () {
+      if (bulle.open) { var ta = bulle.querySelector('textarea'); if (ta) ta.focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bulle.open) bulle.open = false; });
+    bForm.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      var bouton = bForm.querySelector('button[type="submit"]');
+      bouton.disabled = true;
+      bEtat.textContent = bEtat.getAttribute('data-envoi');
+      var donnees = {};
+      new FormData(bForm).forEach(function (v, k) { if (k !== '_next') donnees[k] = v; });
+      fetch(bForm.getAttribute('data-ajax'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(donnees) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (r) {
+          if (r && (r.success === true || r.success === 'true')) { bEtat.textContent = bEtat.getAttribute('data-ok'); bForm.reset(); }
+          else throw new Error('ko');
+        })
+        .catch(function () { bEtat.textContent = bEtat.getAttribute('data-ko'); })
+        .then(function () { bouton.disabled = false; });
+    });
+  }
+
   // Liens vers d'autres sites (réseaux sociaux, YouTube, partenaires) ouverts dans un nouvel onglet
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
     if (a.hostname && a.hostname !== window.location.hostname) {
