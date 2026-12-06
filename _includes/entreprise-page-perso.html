@@ -9,7 +9,7 @@
 {%- assign pe = t.page_entreprise -%}
 {%- if site.supabase_url != "" %}
 {%- if include.partie == "communaute" %}
-  <section class="co-section co-communaute" data-communaute-entreprise="{{ include.slug }}" aria-labelledby="t-co-communaute" hidden>
+  <section class="co-section co-communaute" id="communaute" data-communaute-entreprise="{{ include.slug }}" aria-labelledby="t-co-communaute" hidden>
     <h2 id="t-co-communaute">{{ pe.communaute_titre }}</h2>
     <div class="co-suivre">
       <p class="co-suivre-txt"><span class="co-suivre-n" hidden></span>{{ pe.suivre_texte | replace: "%nom%", include.nom }}</p>
