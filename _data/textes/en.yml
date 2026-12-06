@@ -1589,3 +1589,18 @@ agenda:
     erreur_bientot: "Your classes will show here very soon. Meanwhile, here are the Impact events."
     erreur_ecole: "MyESTP is not responding right now. Try again later."
     erreur_lecture: "Your classes could not be read. Check your link."
+
+aujourdhui:
+  titre: "Today"
+  voir: "My calendar"
+  en_cours: "Now, until %h"
+  dans_min: "In %n min"
+  a: "Today at %h"
+  cours_jour: "Today's classes"
+  n_restants: "%n of %t left"
+  fini: "Day finished"
+  fin_a: "Ends at %h"
+  aucun: "No classes"
+  relier: "Link your timetable"
+  relier_bas: "30 seconds, from MyESTP"
+  evenement: "Next event"

@@ -1589,3 +1589,18 @@ agenda:
     erreur_bientot: "Le tue lezioni appariranno qui molto presto. Intanto, ecco gli eventi Impact."
     erreur_ecole: "MyESTP non risponde per ora. Riprova più tardi."
     erreur_lecture: "Non è stato possibile leggere le lezioni. Controlla il link."
+
+aujourdhui:
+  titre: "Oggi"
+  voir: "La mia agenda"
+  en_cours: "In corso, fino alle %h"
+  dans_min: "Tra %n min"
+  a: "Oggi alle %h"
+  cours_jour: "Lezioni di oggi"
+  n_restants: "%n su %t rimaste"
+  fini: "Giornata finita"
+  fin_a: "Fine alle %h"
+  aucun: "Nessuna lezione"
+  relier: "Collega il tuo orario"
+  relier_bas: "30 secondi, da MyESTP"
+  evenement: "Prossimo evento"
