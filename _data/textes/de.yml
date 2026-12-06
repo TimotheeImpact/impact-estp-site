@@ -4,6 +4,13 @@
 # Tutoiement des étudiants : « du » (en minuscule). Vouvoiement des entreprises : « Sie ».
 
 commun:
+  parametres: "Einstellungen"
+  langue: "Sprache"
+  theme: "Design"
+  sombre: "Dunkel"
+  clair: "Hell"
+  lecture_auto: "Videos automatisch abspielen"
+  reglages_compte: "Kontoeinstellungen"
   aller_contenu: "Zum Inhalt springen"
   accueil_alt: "Impact ESTP, Startseite"
   nav_principale: "Hauptnavigation"

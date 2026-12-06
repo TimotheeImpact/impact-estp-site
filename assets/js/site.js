@@ -403,18 +403,46 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuLangue.open) { menuLangue.open = false; menuLangue.querySelector('summary').focus(); } });
   }
 
-  // Bouton clair / sombre : le thème clair est celui par défaut, le choix est retenu dans ce navigateur
-  var boutonTheme = document.querySelector('.theme-toggle');
-  if (boutonTheme) {
-    var racine = document.documentElement;
-    boutonTheme.setAttribute('aria-pressed', racine.getAttribute('data-theme') === 'sombre' ? 'true' : 'false');
-    boutonTheme.addEventListener('click', function () {
-      var sombre = boutonTheme.getAttribute('aria-pressed') !== 'true';
-      if (sombre) racine.setAttribute('data-theme', 'sombre'); else racine.removeAttribute('data-theme');
-      boutonTheme.setAttribute('aria-pressed', sombre ? 'true' : 'false');
+  // Paramètres du site : thème sombre / clair (sombre par défaut) et lecture auto des vidéos, retenus dans ce navigateur
+  var racineR = document.documentElement;
+  var boutonsTheme = document.querySelectorAll('[data-theme-choix]');
+  var majTheme = function () {
+    var sombre = racineR.getAttribute('data-theme') === 'sombre';
+    boutonsTheme.forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-theme-choix') === 'sombre') === sombre ? 'true' : 'false'); });
+  };
+  boutonsTheme.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sombre = b.getAttribute('data-theme-choix') === 'sombre';
+      if (sombre) racineR.setAttribute('data-theme', 'sombre'); else racineR.removeAttribute('data-theme');
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', sombre ? '#0b1a1f' : '#eff5f1');
       try { window.localStorage.setItem('theme', sombre ? 'sombre' : 'clair'); } catch (e) {}
+      majTheme();
+    });
+  });
+  majTheme();
+  // « Paramètres du compte » : sur Mon profil, ouvre le panneau du compte au lieu de recharger la page
+  var ouvrirCompte = function () {
+    var d = document.getElementById('c-compte');
+    if (!d) return false;
+    d.open = true;
+    var r = document.querySelector('details.reglages-site'); if (r) r.open = false;
+    d.scrollIntoView({ block: 'center' });
+    return true;
+  };
+  document.querySelectorAll('.reglages-compte').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (ouvrirCompte()) e.preventDefault(); });
+  });
+  if (/[?&]reglages\b/.test(window.location.search)) window.setTimeout(ouvrirCompte, 600);
+  var caseAuto = document.getElementById('reglage-autoplay');
+  var arreterAuto = function () { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); };
+  if (racineR.classList.contains('sans-autoplay')) arreterAuto();
+  if (caseAuto) {
+    caseAuto.checked = !racineR.classList.contains('sans-autoplay');
+    caseAuto.addEventListener('change', function () {
+      try { window.localStorage.setItem('autoplay', caseAuto.checked ? 'oui' : 'non'); } catch (e) {}
+      racineR.classList.toggle('sans-autoplay', !caseAuto.checked);
+      if (!caseAuto.checked) arreterAuto(); else window.location.reload();
     });
   }
 

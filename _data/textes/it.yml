@@ -3,6 +3,13 @@
 # Les balises <b>…</b> mettent un mot en gras.
 
 commun:
+  parametres: "Impostazioni"
+  langue: "Lingua"
+  theme: "Tema"
+  sombre: "Scuro"
+  clair: "Chiaro"
+  lecture_auto: "Riproduzione automatica dei video"
+  reglages_compte: "Impostazioni dell'account"
   aller_contenu: "Vai al contenuto"
   accueil_alt: "Impact ESTP, home"
   nav_principale: "Navigazione principale"
