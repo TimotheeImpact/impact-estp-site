@@ -42,7 +42,7 @@ layout: default
             <h3>{{ e.titre }}</h3>
             <p class="who"><span class="who-role">{{ e.poste }}, {{ page.nom }}</span></p>
             <p class="when soon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3" width="12.5" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.75 6.5h12.5M5 1.5v3M11 1.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{{ e.quand | default: "Bientôt" }}</p>
-            <div class="tags"><span class="tag pod"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13" width="4.5" height="7" rx="2" fill="currentColor"/></svg>Podcast</span><span class="tag studio">{{ t.carte.en_studio }}</span></div>
+            <div class="tags"><span class="tag pod"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13" width="4.5" height="7" rx="2" fill="currentColor"/></svg>Podcast</span><span class="tag studio">{{ page.tag_lieu | default: t.carte.en_studio }}</span></div>
           </div>
         </a>
         {%- endfor %}

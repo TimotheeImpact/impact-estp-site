@@ -1,0 +1,21 @@
+---
+title: "Implenia sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Implenia sur Impact ESTP."
+nom: "Implenia"
+de_nom: "d'Implenia"
+nom_complet: "Implenia France"
+secteur: "Génie civil et travaux souterrains"
+ou: "Chantier du Lyon-Turin (Savoie)"
+site_web: "https://implenia.com/fr-fr/"
+logo: "implenia.png"
+presentation: "Groupe de construction et d'ingénierie d'origine suisse. En Savoie, ses équipes creusent sous la montagne une partie du tunnel ferroviaire Lyon-Turin : un chantier hors norme, raconté ici par ceux qui le font."
+tag_lieu: "Sur le chantier"
+titre_episodes: "Le Lyon-Turin raconté par ceux qui le creusent"
+episodes:
+  - titre: "Creuser sans tunnelier"
+    poste: "Ingénieur(e) travaux"
+  - titre: "Quand la roche surprend"
+    poste: "Géologue de chantier"
+  - titre: "La vie sous la montagne"
+    poste: "Chef(fe) de poste"
+---
