@@ -2191,3 +2191,25 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .ajd-bas { font-size: 0.88rem; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ajd-lien { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand); text-decoration: none; }
 .ajd-lien:hover { text-decoration: underline; }
+.agenda-zone { font: inherit; font-size: 0.9rem; padding: 5px 30px 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); }
+
+/* ---------- Mon profil : ranger ses blocs (assets/js/blocs-perso.js) ---------- */
+.blocs-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font: inherit; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; cursor: pointer; margin-right: 8px; }
+.blocs-btn:hover { background: var(--brand-tint); }
+.blocs-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.blocs-btn-actif { background: var(--brand); border-color: var(--brand); color: var(--sheet); }
+.blocs-btn-actif:hover { background: var(--brand); }
+.blocs-aide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--radius); background: var(--brand-tint); font-size: 0.9rem; color: var(--ink-soft); }
+.blocs-aide[hidden] { display: none; }
+.blocs-reinit { border: 0; background: none; padding: 0; color: var(--brand); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.blocs-edition > :not(script):not(.blocs-aide):not(.blocs-liste):not(.visually-hidden) { display: none !important; }
+.blocs-liste { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.blocs-ligne { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--radius); background: var(--sheet); border: 1px solid var(--line); }
+.blocs-nom { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blocs-poignee, .blocs-fleche { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--brand-tint); color: var(--ink); cursor: pointer; padding: 0; }
+.blocs-poignee { cursor: grab; touch-action: none; }
+.blocs-poignee:active { cursor: grabbing; }
+.blocs-poignee svg, .blocs-fleche svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.blocs-poignee svg { stroke-width: 3.2; }
+.blocs-fleche:disabled { opacity: 0.35; cursor: default; }
+.blocs-saisi { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); z-index: 3; }

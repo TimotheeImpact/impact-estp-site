@@ -1542,6 +1542,7 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  zone_titre: "Events near"
   reglages: "Calendar settings"
   lien_titre: "MyESTP link"
   titre: "My calendar"
@@ -1633,3 +1634,12 @@ aujourdhui:
   relier: "Link your timetable"
   relier_bas: "30 seconds, from MyESTP"
   evenement: "Next event"
+
+blocs_perso:
+  organiser: "Arrange"
+  termine: "Done"
+  aide: "Drag the blocks or use the arrows."
+  reinit: "Default order"
+  deplacer: "Drag to move"
+  monter: "Move up"
+  descendre: "Move down"

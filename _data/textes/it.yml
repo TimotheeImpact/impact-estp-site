@@ -1542,6 +1542,7 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  zone_titre: "Eventi vicino a"
   reglages: "Impostazioni dell'agenda"
   lien_titre: "Link MyESTP"
   titre: "La mia agenda"
@@ -1633,3 +1634,12 @@ aujourdhui:
   relier: "Collega il tuo orario"
   relier_bas: "30 secondi, da MyESTP"
   evenement: "Prossimo evento"
+
+blocs_perso:
+  organiser: "Organizza"
+  termine: "Fatto"
+  aide: "Trascina i blocchi o usa le frecce."
+  reinit: "Ordine predefinito"
+  deplacer: "Trascina per spostare"
+  monter: "Sposta su"
+  descendre: "Sposta giù"

@@ -1,13 +1,13 @@
 // Fonction Supabase « agenda » : l'emploi du temps MyESTP de l'élève connecté, pour « Mon agenda » (Mon profil).
 // L'élève a collé son lien de calendrier (table agendas_eleves, supabase/15-agenda-eleves.sql).
 // La fonction lit ce lien avec les droits de l'élève (il ne voit que le sien), télécharge le calendrier
-// côté serveur (le navigateur ne peut pas le faire lui-même) et renvoie les cours des 14 prochains jours.
+// côté serveur (le navigateur ne peut pas le faire lui-même) et renvoie les cours du lundi de cette semaine à 20 semaines plus tard (tout le semestre).
 // Réglage dans Supabase : Edge Functions > agenda > « Verify JWT » laissé COCHÉ (seul un élève connecté peut l'appeler).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 // Seuls ces serveurs de calendrier sont acceptés (sécurité : la fonction ne va jamais chercher ailleurs).
 const HOTES = ['connecteur.alcuin.com'];
-const JOURS = 14;
+const JOURS = 7 * 20;
 const ORIGINES = ['https://impactestp.fr', 'https://www.impactestp.fr'];
 
 const entetes = (origine: string | null) => ({
@@ -115,7 +115,10 @@ Deno.serve(async (req) => {
   const maintenant = new Date();
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' })
     .formatToParts(maintenant).map((x) => [x.type, x.value]));
-  const de = parisVersUtc(+p.year, +p.month, +p.day, 0, 0, 0);
+  // Du lundi de la semaine en cours (heure de Paris), pour voir aussi les jours déjà passés de la semaine.
+  const recul = (new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay() + 6) % 7;
+  const lundi = new Date(Date.UTC(+p.year, +p.month - 1, +p.day - recul));
+  const de = parisVersUtc(lundi.getUTCFullYear(), lundi.getUTCMonth() + 1, lundi.getUTCDate(), 0, 0, 0);
   const a = de + JOURS * 86400000;
-  return new Response(JSON.stringify({ evenements: analyser(ics, de, a), lien: true }), { headers: h });
+  return new Response(JSON.stringify({ evenements: analyser(ics, de, a), lien: true, jusqu: new Date(a).toISOString() }), { headers: h });
 });

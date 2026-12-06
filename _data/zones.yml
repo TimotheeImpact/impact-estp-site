@@ -1,0 +1,24 @@
+# Zones pour filtrer les évènements Impact dans « Mon agenda » et le bloc « Aujourd'hui » (assets/js/agenda.js, aujourdhui.js).
+# Un évènement s'affiche si sa ville contient un des mots de la zone choisie par l'élève (sans accents ni majuscules),
+# ou si sa ville contient un mot de « partout » (évènement national ou en ligne).
+# Pour une nouvelle ville d'évènement en Île-de-France, ajouter son nom à la liste idf.
+partout: ["partout", "en ligne", "online", "visio", "france entiere"]
+zones:
+  - id: idf
+    nom: "Île-de-France"
+    villes: ["paris", "cachan", "la defense", "saint-denis", "saint-ouen", "versailles", "marne-la-vallee", "champs-sur-marne", "nanterre", "boulogne", "issy", "montreuil", "creteil", "noisy", "saclay", "palaiseau", "vincennes", "pantin", "aubervilliers", "courbevoie", "puteaux", "rueil", "massy", "evry", "cergy", "guyancourt", "villepinte", "le bourget", "roissy", "arcueil", "ivry", "vitry", "malakoff", "montrouge", "clichy", "levallois", "neuilly"]
+  - id: troyes
+    nom: "Troyes"
+    villes: ["troyes"]
+  - id: dijon
+    nom: "Dijon"
+    villes: ["dijon"]
+  - id: orleans
+    nom: "Orléans"
+    villes: ["orleans"]
+  - id: france
+    nom: "Toute la France"
+    nom_en: "All of France"
+    nom_it: "Tutta la Francia"
+    nom_de: "Ganz Frankreich"
+    villes: []
