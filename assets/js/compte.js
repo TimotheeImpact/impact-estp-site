@@ -17,6 +17,10 @@
   if (/^[a-f0-9]{8}$/.test(params.get('parrain') || '')) {
     try { window.localStorage.setItem('impact-parrain', params.get('parrain')); } catch (e) { /* rien */ }
   }
+  // Lien de campagne (?src=insta, whatsapp, affiche…) : on note d'où vient l'élève, enregistré à la création du compte.
+  if (/^[a-z0-9-]{2,20}$/.test(params.get('src') || '')) {
+    try { window.localStorage.setItem('impact-src', params.get('src')); } catch (e) { /* rien */ }
+  }
   var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') ||
     hash.has('access_token') || hash.has('error');
   // Déjà connecté sur cet appareil (par exemple après un test avec ?essai) : on montre directement le compte.
@@ -76,7 +80,7 @@
       var bouton = formConnexion.querySelector('button[type="submit"]');
       bouton.disabled = true;
       message(msgConnexion, txt('envoi_en_cours'));
-      sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: { langue: langue } } })
+      sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: (function () { var d = { langue: langue }; try { var src = window.localStorage.getItem('impact-src'); if (src) d.source = src; } catch (e) { /* rien */ } return d; })() } })
         .then(function (r) {
           bouton.disabled = false;
           if (r.error) {
