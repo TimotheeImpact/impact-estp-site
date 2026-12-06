@@ -1,0 +1,29 @@
+# Les applis de l'école, en raccourcis dans Mon profil (bloc « Mon agenda »). Impact ne les remplace pas : il renvoie vers elles.
+# ios / android / web : liens à ouvrir (laisser vide si inconnu). texte_xx = traductions facultatives.
+- id: myestp
+  nom: "MyESTP"
+  texte: "Ton emploi du temps et les changements de salle"
+  texte_en: "Your timetable and room changes"
+  texte_it: "Il tuo orario e i cambi d'aula"
+  texte_de: "Dein Stundenplan und Raumänderungen"
+  ios: "https://apps.apple.com/fr/app/myestp/id1640058428"
+  android: "https://play.google.com/store/search?q=MyESTP&c=apps"
+  web: ""
+- id: alumni
+  nom: "ESTP Alumni"
+  texte: "Le réseau des anciens, l'annuaire et les évènements"
+  texte_en: "The alumni network, directory and events"
+  texte_it: "La rete degli ex allievi, l'annuario e gli eventi"
+  texte_de: "Das Alumni-Netzwerk, Verzeichnis und Veranstaltungen"
+  ios: "https://apps.apple.com/fr/app/estp-alumni/id1110825075"
+  android: "https://play.google.com/store/search?q=ESTP%20Alumni&c=apps"
+  web: "https://www.estp-alumni.org/"
+- id: careercenter
+  nom: "Career Center"
+  texte: "Les offres de l'école sur JobTeaser"
+  texte_en: "The school's offers on JobTeaser"
+  texte_it: "Le offerte della scuola su JobTeaser"
+  texte_de: "Die Angebote der Schule auf JobTeaser"
+  ios: ""
+  android: ""
+  web: "https://estp.jobteaser.com/fr/job-offers"
