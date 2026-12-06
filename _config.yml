@@ -282,6 +282,11 @@ collections:
   entreprises_de:
     output: true
     permalink: /de/entreprises/:name/
+  # Aperçus privés des pages entreprises, préparés pour des entreprises en discussion (calls de prospection).
+  # Pages non listées : hors annuaire, menus, recherche et plan du site, et non indexées (noindex). En français seulement.
+  apercus:
+    output: true
+    permalink: /apercu/:name/
   # Profils des étudiants qui cherchent un stage (page Entreprises), un fichier par étudiant
   etudiants:
     output: true
@@ -314,6 +319,8 @@ defaults:
     values: { layout: interview }
   - scope: { path: "", type: entreprises }
     values: { layout: entreprise }
+  - scope: { path: "", type: apercus }
+    values: { layout: apercu-entreprise, sitemap: false, noindex: true, sans_traduction: true, lang: fr, prefixe: "", locale: fr_FR }
   - scope: { path: "", type: interviews_en }
     values: { layout: interview, lang: en, prefixe: "/en", locale: en_GB }
   - scope: { path: "", type: interviews_it }

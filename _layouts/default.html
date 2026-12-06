@@ -36,7 +36,7 @@
   {%- unless site.rubriques_masquees contains "presse" %}
   {% feed_meta %}
   {%- endunless %}
-  {%- if page.rubrique and site.rubriques_masquees contains page.rubrique %}
+  {%- if page.noindex or page.rubrique and site.rubriques_masquees contains page.rubrique %}
   <meta name="robots" content="noindex">
   {%- endif %}
   {%- comment -%} Titre Google des interviews : « Invité (Entreprise) : titre | Impact ESTP » {%- endcomment -%}

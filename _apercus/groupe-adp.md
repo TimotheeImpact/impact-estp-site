@@ -1,0 +1,23 @@
+---
+title: "Groupe ADP sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Groupe ADP sur Impact ESTP."
+nom: "Groupe ADP"
+de_nom: "du Groupe ADP"
+nom_complet: "Aéroports de Paris"
+secteur: "Aéroports et infrastructures"
+ou: "Île-de-France"
+site_web: "https://www.parisaeroport.fr/groupe"
+logo: "groupe-adp.png"
+presentation: "Le Groupe ADP conçoit, construit et exploite les aéroports Paris-Charles de Gaulle, Paris-Orly et Paris-Le Bourget. Derrière chaque vol : des terminaux à transformer, des pistes à entretenir et une énergie à décarboner."
+cta_titre: "Envie de rejoindre le Groupe ADP ?"
+cta_texte: "Envoie-nous ton CV et quelques mots sur toi : on transmet ta candidature au Groupe ADP."
+cta_btn: "Postuler au Groupe ADP"
+texte_offres: "Les offres de stage et d'alternance du Groupe ADP apparaîtront ici, juste sous ses interviews."
+episodes:
+  - titre: "Transformer un terminal sans jamais fermer l'aéroport"
+    poste: "Chef(fe) de projet travaux"
+  - titre: "Pistes et postes avions : le génie civil XXL"
+    poste: "Ingénieur(e) infrastructures"
+  - titre: "L'aéroport qui consomme moins"
+    poste: "Ingénieur(e) énergie"
+---
