@@ -298,7 +298,7 @@ const nomEntreprise = async (slug: string) => {
       nomsEntreprises = r.ok ? await r.json() : {};
     } catch (_) { nomsEntreprises = {}; }
   }
-  return nomsEntreprises?.[slug] || slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  return nomsEntreprises?.[slug] || slug.split('-').map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join(' ');
 };
 const ficheUrl = (l: Langue, slug: string, ancre = '') => `${SITE}${prefixe(l)}/entreprises/${encodeURIComponent(slug)}/${ancre}`;
 const citation = (txt: string, max = 400) =>
@@ -307,7 +307,7 @@ const citation = (txt: string, max = 400) =>
 const PE = {
   fr: {
     s_rep: '%c a répondu à ta question', c_rep: '<b>%c</b> a répondu à la question que tu as posée sur sa page Impact :', q: 'Ta question', r: 'Sa réponse', b_rep: 'Voir la page',
-    s_abo: 'Du nouveau chez %c', c_actu: '<b>%c</b>, que tu suis sur Impact, a publié une actualité :', c_recrut: '<b>%c</b>, que tu suis sur Impact, a mis à jour ce qu\'elle recherche :', b_abo: 'Voir la page', stop: 'Tu reçois ce mail parce que tu suis %c. Pour ne plus le recevoir, clique sur « Ne plus suivre » sur sa page.',
+    s_abo: 'Du nouveau chez %c', c_actu: '<b>%c</b>, que tu suis sur Impact, a publié une actualité :', c_recrut: "<b>%c</b>, que tu suis sur Impact, a mis à jour ce qu'elle recherche :", b_abo: 'Voir la page', stop: 'Tu reçois ce mail parce que tu suis %c. Pour ne plus le recevoir, clique sur « Ne plus suivre » sur sa page.',
   },
   en: {
     s_rep: '%c answered your question', c_rep: '<b>%c</b> answered the question you asked on its Impact page:', q: 'Your question', r: 'Their answer', b_rep: 'See the page',
