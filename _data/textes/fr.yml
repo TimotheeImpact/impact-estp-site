@@ -3,6 +3,13 @@
 # Les balises <b>…</b> mettent un mot en gras.
 
 commun:
+  parametres: "Paramètres"
+  langue: "Langue"
+  theme: "Thème"
+  sombre: "Sombre"
+  clair: "Clair"
+  lecture_auto: "Lecture auto des vidéos"
+  reglages_compte: "Paramètres du compte"
   aller_contenu: "Aller au contenu"
   accueil_alt: "Impact ESTP, accueil"
   nav_principale: "Navigation principale"
