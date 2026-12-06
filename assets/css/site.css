@@ -2174,3 +2174,20 @@ a.agenda-t:hover { text-decoration: underline; }
   .compte-grille:has(.agenda-bandeau .agenda:not([hidden])) { grid-template-columns: 340px minmax(0, 1fr); }
   .agenda-bandeau { position: sticky; top: 92px; max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }
 }
+/* ---------- Bloc « Aujourd'hui » de l'accueil (_includes/aujourdhui-eleve.html, assets/js/aujourdhui.js) ---------- */
+.ajd { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px 18px 14px; margin: 0 0 22px; }
+.ajd[hidden] { display: none; }
+.ajd-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.ajd-t { font-size: var(--step-1); font-weight: 800; line-height: 1.1; margin: 0; }
+.ajd-date { margin: 0; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); }
+.ajd-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.ajd-carte { display: grid; align-content: start; gap: 2px; padding: 12px 14px 12px 16px; border-radius: var(--radius); background: color-mix(in srgb, var(--ag) 11%, transparent); border-left: 4px solid var(--ag); color: var(--ink); text-decoration: none; min-width: 0; }
+a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); }
+.ajd-stat { --ag: var(--ink-soft); }
+.ajd-evt { --ag: var(--leaf); }
+.ajd-relier { --ag: var(--brand); }
+.ajd-haut { font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ag); }
+.ajd-titre { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ajd-bas { font-size: 0.88rem; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ajd-lien { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand); text-decoration: none; }
+.ajd-lien:hover { text-decoration: underline; }

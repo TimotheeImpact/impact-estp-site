@@ -1608,3 +1608,18 @@ jeux:
   chrono: "Chrono"
   grille: "Grille"
   clavier: "Clavier"
+
+aujourdhui:
+  titre: "Aujourd'hui"
+  voir: "Mon agenda"
+  en_cours: "En cours, jusqu'à %h"
+  dans_min: "Dans %n min"
+  a: "Aujourd'hui à %h"
+  cours_jour: "Cours du jour"
+  n_restants: "%n sur %t restants"
+  fini: "Journée terminée"
+  fin_a: "Fin à %h"
+  aucun: "Pas de cours"
+  relier: "Relie ton emploi du temps"
+  relier_bas: "30 secondes, depuis MyESTP"
+  evenement: "Prochain évènement"

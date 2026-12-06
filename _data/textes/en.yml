@@ -1618,3 +1618,18 @@ jeux:
   chrono: "Timer"
   grille: "Grid"
   clavier: "Keyboard"
+
+aujourdhui:
+  titre: "Today"
+  voir: "My calendar"
+  en_cours: "Now, until %h"
+  dans_min: "In %n min"
+  a: "Today at %h"
+  cours_jour: "Today's classes"
+  n_restants: "%n of %t left"
+  fini: "Day finished"
+  fin_a: "Ends at %h"
+  aucun: "No classes"
+  relier: "Link your timetable"
+  relier_bas: "30 seconds, from MyESTP"
+  evenement: "Next event"
