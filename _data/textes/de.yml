@@ -681,7 +681,7 @@ compte:
   - v: Emploi
     l: Stelle (unbefristet oder befristet)
   cand_titre: "Meine Bewerbungen"
-  cand_vide: "Du hast dich noch nicht beworben. Unter jedem Interview und jedem Impact-Angebot schickt der Button „Mit einem Klick bewerben“ dein Profil und deinen Lebenslauf."
+  cand_vide: "Du hast dich noch nicht beworben."
   bord_titre: "Dein Überblick"
   jauge_label: "Dein Profil ist vollständig zu"
   complet: "Dein Profil ist vollständig: Du kannst dich unter den Interviews und den Impact-Angeboten mit einem Klick bewerben."
@@ -723,7 +723,7 @@ compte:
   parrain_compteur: "Anmeldung(en) dank dir"
   parrain_copier: "Link kopieren"
   cote_forum: "Das Studierendenforum"
-  cote_forum_vide: "Ruhig wie eine Baustelle am Sonntag. Starte die erste Diskussion!"
+  cote_forum_vide: "Starte die erste Diskussion."
   cote_forum_lien: "Zum Forum"
   badges_titre: "Meine Abzeichen"
   cv_choisir: "PDF auswählen"

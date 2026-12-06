@@ -670,7 +670,7 @@ compte:
   - v: Emploi
     l: Emploi (CDI ou CDD)
   cand_titre: "Mes candidatures"
-  cand_vide: "Tu n'as pas encore postulé. Sous chaque interview et chaque offre Impact, le bouton « Postuler en un clic » envoie ton profil et ton CV."
+  cand_vide: "Tu n'as pas encore postulé."
   bord_titre: "Ton tableau de bord"
   jauge_label: "Ton profil est complet à"
   complet: "Ton profil est complet : tu peux postuler en un clic sous les interviews et les offres Impact."
@@ -712,7 +712,7 @@ compte:
   parrain_compteur: "camarade(s) inscrit(s) grâce à toi"
   parrain_copier: "Copier le lien"
   cote_forum: "Le forum des élèves"
-  cote_forum_vide: "Calme plat, comme un chantier un dimanche. Lance la première discussion !"
+  cote_forum_vide: "Lance la première discussion."
   cote_forum_lien: "Aller sur le forum"
   badges_titre: "Mes badges"
   cv_choisir: "Choisir un PDF"

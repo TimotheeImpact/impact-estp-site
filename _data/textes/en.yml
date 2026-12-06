@@ -680,7 +680,7 @@ compte:
   - v: Emploi
     l: Job (permanent or fixed-term)
   cand_titre: "My applications"
-  cand_vide: "You haven't applied yet. Under every interview and every Impact offer, the “Apply in one click” button sends your profile and CV."
+  cand_vide: "You haven't applied yet."
   bord_titre: "Your dashboard"
   jauge_label: "Your profile is complete at"
   complet: "Your profile is complete: you can apply in one click under interviews and Impact offers."
@@ -722,7 +722,7 @@ compte:
   parrain_compteur: "classmate(s) signed up thanks to you"
   parrain_copier: "Copy link"
   cote_forum: "Student forum"
-  cote_forum_vide: "Quiet as a building site on a Sunday. Start the first discussion!"
+  cote_forum_vide: "Start the first discussion."
   cote_forum_lien: "Go to the forum"
   badges_titre: "My badges"
   cv_choisir: "Choose a PDF"

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 22 186 218" width="372" height="436" role="img" aria-label="Bâti, la mascotte Impact ESTP"><title>Bâti, la mascotte Impact ESTP</title>
+<ellipse cx="100" cy="233" rx="60" ry="6" fill="#10262e" fill-opacity="0.12"/>
+<rect x="66" y="202" width="28" height="26" rx="9" fill="#10262e"/>
+<rect x="106" y="202" width="28" height="26" rx="9" fill="#10262e"/>
+<rect x="63" y="223" width="34" height="7" rx="3.5" fill="#3f7a27"/>
+<rect x="103" y="223" width="34" height="7" rx="3.5" fill="#3f7a27"/>
+<path d="M48 172 Q26 168 28 146" stroke="#1f6f80" stroke-width="14" stroke-linecap="round" fill="none"/>
+<rect x="23" y="124" width="10" height="18" rx="5" fill="#1f6f80"/>
+<circle cx="28" cy="142" r="10" fill="#1f6f80"/>
+<path d="M152 172 Q178 170 178 152" stroke="#1f6f80" stroke-width="14" stroke-linecap="round" fill="none"/>
+<rect x="44" y="84" width="112" height="124" rx="40" fill="#1f6f80"/>
+<path d="M46 162 L154 162 L154 184 Q154 208 124 208 L76 208 Q46 208 46 184 Z" fill="#f2a93b"/>
+<path d="M86 162 L100 182 L114 162 Z" fill="#1f6f80"/>
+<rect x="50" y="188" width="100" height="7" fill="#e4eeee"/>
+<path d="M62 176 C64 169 72 167 77 171 C74 177 67 179 62 176 Z" fill="#3f7a27"/>
+<path d="M66 106 Q79 99 92 105" stroke="#10262e" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M108 105 Q121 99 134 106" stroke="#10262e" stroke-width="4" stroke-linecap="round" fill="none"/>
+<ellipse cx="80" cy="126" rx="14" ry="17" fill="#ffffff"/>
+<ellipse cx="120" cy="126" rx="14" ry="17" fill="#ffffff"/>
+<circle cx="83" cy="129" r="7.5" fill="#10262e"/>
+<circle cx="123" cy="129" r="7.5" fill="#10262e"/>
+<circle cx="85.5" cy="126" r="2.4" fill="#ffffff"/>
+<circle cx="125.5" cy="126" r="2.4" fill="#ffffff"/>
+<circle cx="62" cy="146" r="7" fill="#f4a99a" fill-opacity="0.6"/>
+<circle cx="138" cy="146" r="7" fill="#f4a99a" fill-opacity="0.6"/>
+<path d="M88 146 Q100 162 112 146 Z" fill="#10262e"/>
+<rect x="172" y="128" width="12" height="26" rx="5" fill="#10262e"/>
+<rect x="166" y="128" width="24" height="16" rx="4" fill="#0b3e4a"/>
+<path d="M172 140 C173 133 180 131 184 133 C183 139 177 142 172 140 Z" fill="#7cc25a"/>
+<circle cx="178" cy="116" r="13" fill="#10262e"/>
+<circle cx="178" cy="116" r="9" fill="#c8d3d3"/>
+<circle cx="178" cy="152" r="9" fill="#1f6f80"/>
+<g transform="translate(0 -10) rotate(-4 100 90)">
+<path d="M40 96 Q40 44 100 44 Q160 44 160 96 Z" fill="#5c9d3d"/>
+<rect x="93" y="40" width="14" height="52" rx="7" fill="#3f7a27"/>
+<path d="M58 78 C60 66 72 62 78 68 C74 78 64 82 58 78 Z" fill="#fafcf9"/>
+<rect x="32" y="90" width="136" height="14" rx="7" fill="#3f7a27"/>
+</g></svg>

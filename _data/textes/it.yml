@@ -680,7 +680,7 @@ compte:
   - v: Emploi
     l: Lavoro (indeterminato o determinato)
   cand_titre: "Le mie candidature"
-  cand_vide: "Non hai ancora inviato candidature. Sotto ogni intervista e ogni offerta Impact, il pulsante «Candidati in un clic» invia il tuo profilo e il tuo CV."
+  cand_vide: "Non hai ancora inviato candidature."
   bord_titre: "La tua bacheca"
   jauge_label: "Il tuo profilo è completo al"
   complet: "Il tuo profilo è completo: puoi candidarti con un clic sotto le interviste e le offerte Impact."
@@ -722,7 +722,7 @@ compte:
   parrain_compteur: "compagno/i iscritto/i grazie a te"
   parrain_copier: "Copia il link"
   cote_forum: "Il forum degli studenti"
-  cote_forum_vide: "Calma piatta, come un cantiere la domenica. Inizia tu la prima discussione!"
+  cote_forum_vide: "Avvia la prima discussione."
   cote_forum_lien: "Vai al forum"
   badges_titre: "I miei badge"
   cv_choisir: "Scegli un PDF"
