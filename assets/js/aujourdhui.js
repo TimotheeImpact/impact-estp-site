@@ -108,8 +108,27 @@
       } else {
         carte('ajd-relier', 'MyESTP', txt('relier'), txt('relier_bas'), document.querySelector('.ajd-lien').getAttribute('href') + '#agenda');
       }
+      // Zone choisie dans Mon agenda (gardée sur l'appareil), sinon la ville des cours, sinon l'Île-de-France.
+      var Z = { partout: [], zones: [] };
+      try { Z = JSON.parse(document.getElementById('ajd-zones').textContent) || Z; } catch (e2) { /* rien */ }
+      var norm = function (x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+      var z = '';
+      try { z = window.localStorage.getItem('impact-zone') || ''; } catch (e2) { /* rien */ }
+      if (!z) { try { z = window.localStorage.getItem('impact-zone-auto') || ''; } catch (e2) { /* rien */ } }
+      if (!z) {
+        var lieux = norm(((d && d.evenements) || []).map(function (x) { return x.lieu; }).join(' '));
+        var trouvee = Z.zones.filter(function (x) { return x.id !== 'idf' && x.id !== 'france' && x.villes.some(function (m) { return lieux.indexOf(m) !== -1; }); })[0];
+        z = trouvee ? trouvee.id : 'idf';
+      }
+      var defZ = Z.zones.filter(function (x) { return x.id === z; })[0];
+      var dansZone = function (ville) {
+        if (z === 'france') return true;
+        var v = norm(ville);
+        if (!v || Z.partout.some(function (m) { return v.indexOf(m) !== -1; })) return true;
+        return !!defZ && defZ.villes.some(function (m) { return v.indexOf(m) !== -1; });
+      };
       var auj = new Date(maintenant); auj.setHours(0, 0, 0, 0);
-      var e = evts.filter(function (x) { return new Date(x.debut + 'T00:00:00') >= auj; }).sort(function (a, b) { return a.debut < b.debut ? -1 : 1; })[0];
+      var e = evts.filter(function (x) { return new Date(x.debut + 'T00:00:00') >= auj && dansZone(x.ville); }).sort(function (a, b) { return a.debut < b.debut ? -1 : 1; })[0];
       if (e) {
         var dt = new Date(e.debut + 'T00:00:00');
         carte('ajd-evt', txt('evenement') + ' · ' + (fCourt ? fCourt.format(dt) : e.debut), (e.titre && (e.titre[langue] || e.titre.fr)) || '', e.ville || '',

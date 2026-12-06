@@ -69,6 +69,7 @@
   <script src="{{ '/assets/js/compte.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/ecole.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% include blocs-perso.html %}
   {%- endif %}
   {%- if page.forum and site.supabase_url != "" %}
   <script src="{{ '/assets/js/lib/supabase-2.119.0.js' | relative_url }}" defer></script>

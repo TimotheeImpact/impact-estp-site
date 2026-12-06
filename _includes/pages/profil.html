@@ -133,7 +133,7 @@
         {"invite": {{ i.invite | jsonify }}, "titre": {{ tr.title | jsonify }}, "entreprise": {{ i.entreprise | jsonify }}, "url": {{ tr.url | relative_url | jsonify }}, "yt": {{ _yt | strip | jsonify }}, "date": {{ i.date_publication | date: "%Y-%m-%d" | jsonify }}, "article": {{ i.article | default: false | jsonify }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ], "evenements": [
-      {%- for e in _bv_evts limit: 2 -%}
+      {%- for e in _bv_evts limit: 12 -%}
         {%- capture _et %}{% include tr.html o=e k="titre" %}{% endcapture -%}
         {"titre": {{ _et | strip | jsonify }}, "ville": {{ e.ville | jsonify }}, "debut": {{ e.debut | date: "%Y-%m-%d" | jsonify }}, "fin": {{ e.fin | date: "%Y-%m-%d" | jsonify }}, "url": {{ p | append: '/evenements/' | relative_url | append: '#evt-' | append: e.id | jsonify }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}

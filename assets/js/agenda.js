@@ -1,7 +1,8 @@
 /* Mon agenda : emploi du temps MyESTP + évènements Impact, façon appli calendrier
    (bandeau de la semaine, journée choisie, prochain cours en haut). Composant autonome : _includes/agenda-eleve.html.
    L'élève colle le lien d'export de MyESTP (table agendas_eleves, supabase/15-agenda-eleves.sql) ;
-   la fonction Supabase « agenda » lit le calendrier côté serveur et renvoie les cours des 14 prochains jours.
+   la fonction Supabase « agenda » lit le calendrier côté serveur et renvoie les cours du semestre (20 semaines).
+   Évènements Impact filtrés par zone (_data/zones.yml), au choix de l'élève dans les réglages (gardé sur l'appareil).
    Même principe que favoris.js : session lue dans le navigateur, appels directs à l'API de Supabase.
    Aucun HTML écrit depuis ce script (Trusted Types) : uniquement createElement et textContent. */
 (function () {
@@ -82,7 +83,36 @@
     return 'agenda-c' + (h % 6);
   };
 
+  /* ---------- Zone des évènements (Île-de-France, Troyes…) ---------- */
+  var Z = { partout: [], zones: [] };
+  try { Z = JSON.parse($('agenda-zones').textContent) || Z; } catch (e) { /* rien */ }
+  var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  var zoneChoisie = function () { try { return window.localStorage.getItem('impact-zone') || ''; } catch (e) { return ''; } };
+  var zoneDeduite = 'idf';
+  var zone = function () { return zoneChoisie() || zoneDeduite; };
+  var dansZone = function (ville) {
+    var z = zone();
+    if (z === 'france') return true;
+    var v = norm(ville);
+    if (!v || Z.partout.some(function (m) { return v.indexOf(m) !== -1; })) return true;
+    var def = Z.zones.filter(function (x) { return x.id === z; })[0];
+    return !!def && def.villes.some(function (m) { return v.indexOf(m) !== -1; });
+  };
+  // Sans choix de l'élève : la ville de ses cours (Troyes, Dijon, Orléans), sinon l'Île-de-France.
+  var deduireZone = function (cours) {
+    var compte = {};
+    (cours || []).forEach(function (c) {
+      var l = norm(c.lieu);
+      Z.zones.forEach(function (x) { if (x.id !== 'idf' && x.id !== 'france' && x.villes.some(function (m) { return l.indexOf(m) !== -1; })) compte[x.id] = (compte[x.id] || 0) + 1; });
+    });
+    var best = Object.keys(compte).sort(function (a, b) { return compte[b] - compte[a]; })[0];
+    zoneDeduite = best || 'idf';
+    try { window.localStorage.setItem('impact-zone-auto', zoneDeduite); } catch (e) { /* rien */ }
+  };
+
   var aLien = false;
+  var limite = null;
+  var brutCours = [], brutImpact = [];
   var tout = [];
   var parJour = {};
   var auj = minuit(new Date());
@@ -105,7 +135,7 @@
         var d = new Date(+m[1], +m[2] - 1, +m[3]);
         return {
           debut: d, fin: ajoute(d, 1), journee: true, impact: true, vais: !!vais[e.id],
-          titre: (e.titre && (e.titre[langue] || e.titre.fr)) || '', lieu: [e.lieu, e.ville].filter(Boolean).join(', '),
+          titre: (e.titre && (e.titre[langue] || e.titre.fr)) || '', lieu: [e.lieu, e.ville].filter(Boolean).join(', '), ville: e.ville || '',
           lien: page + '#' + e.id
         };
       }).filter(Boolean);
@@ -113,10 +143,12 @@
   };
 
   var ranger = function (cours, impact) {
-    var fin = ajoute(debutSemaine, 21);
-    tout = (cours || []).map(function (c) {
+    if (cours) brutCours = cours;
+    if (impact) brutImpact = impact;
+    var fin = limite || ajoute(debutSemaine, 7 * 20);
+    tout = brutCours.map(function (c) {
       return { debut: new Date(c.debut), fin: new Date(c.fin), journee: c.journee, titre: c.titre, lieu: c.lieu };
-    }).concat((impact || []).filter(function (e) { return e.debut >= debutSemaine && e.debut < fin; }));
+    }).concat(brutImpact.filter(function (e) { return e.debut >= debutSemaine && e.debut < fin && dansZone(e.ville); }));
     tout.sort(function (a, b) { return (b.journee ? 1 : 0) - (a.journee ? 1 : 0) || a.debut - b.debut; });
     parJour = {};
     tout.forEach(function (x) { var k = cleJour(x.debut); (parJour[k] = parJour[k] || []).push(x); });
@@ -164,7 +196,7 @@
       })(ajoute(l, i));
     }
     $('agenda-prec').disabled = semaineAffichee() <= debutSemaine;
-    $('agenda-suiv').disabled = ajoute(semaineAffichee(), 7) >= ajoute(auj, 14);
+    $('agenda-suiv').disabled = ajoute(semaineAffichee(), 7) >= (limite || ajoute(debutSemaine, 7 * 20));
   };
 
   var dessinerJournee = function () {
@@ -244,6 +276,12 @@
     if (cible) a.href = cible;
   });
 
+  $('agenda-zone').addEventListener('change', function () {
+    try { window.localStorage.setItem('impact-zone', this.value); } catch (e) { /* rien */ }
+    ranger(null, null);
+    dessiner();
+  });
+
   /* ---------- Chargement ---------- */
   var charger = function () {
     message('');
@@ -262,6 +300,9 @@
           }).catch(function () { return { erreur: txt('erreur_lecture') }; })
         : Promise.resolve({ evenements: [] });
       return Promise.all([cours, evtsImpact()]).then(function (res) {
+        limite = res[0].jusqu ? new Date(res[0].jusqu) : null;
+        deduireZone(res[0].evenements);
+        $('agenda-zone').value = zone();
         ranger(res[0].evenements || [], res[1]);
         // Le week-end sans rien de prévu : on montre directement lundi.
         var j = auj.getDay();
@@ -271,7 +312,7 @@
       });
     }).catch(function () {
       relier.hidden = true;
-      evtsImpact().then(function (impact) { ranger([], impact); dessiner(); });
+      evtsImpact().then(function (impact) { $('agenda-zone').value = zone(); ranger([], impact); dessiner(); });
     });
   };
 

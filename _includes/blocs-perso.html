@@ -1,0 +1,4 @@
+{%- comment -%} Textes du rangement des blocs de Mon profil (assets/js/blocs-perso.js). Chargé par _layouts/default.html sur les pages de compte. {%- endcomment -%}
+{%- assign _tb = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+<script type="application/json" id="blocs-textes">{{ _tb.blocs_perso | jsonify }}</script>
+<script src="{{ '/assets/js/blocs-perso.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

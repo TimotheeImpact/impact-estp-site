@@ -1543,6 +1543,7 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  zone_titre: "Events near"
   reglages: "Calendar settings"
   lien_titre: "MyESTP link"
   titre: "My calendar"
@@ -1635,3 +1636,12 @@ aujourdhui:
   relier_bas: "30 seconds, from MyESTP"
   evenement: "Next event"
 question: {"bouton": "A question?", "ouvrir": "Ask the team a question", "titre": "A question?", "intro": "Write it here and the team will answer quickly. Leave your email if you'd like a reply.", "message": "Your question", "email": "Your email (so we can reply)", "envoyer": "Send", "ok": "Sent, thank you! We'll get back to you soon.", "ko": "That didn't work. Try again, or write to contact@impactestp.fr.", "envoi": "Sending…"}
+
+blocs_perso:
+  organiser: "Arrange"
+  termine: "Done"
+  aide: "Drag the blocks or use the arrows."
+  reinit: "Default order"
+  deplacer: "Drag to move"
+  monter: "Move up"
+  descendre: "Move down"

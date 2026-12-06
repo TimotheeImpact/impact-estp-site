@@ -1543,6 +1543,7 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  zone_titre: "Eventi vicino a"
   reglages: "Impostazioni dell'agenda"
   lien_titre: "Link MyESTP"
   titre: "La mia agenda"
@@ -1635,3 +1636,12 @@ aujourdhui:
   relier_bas: "30 secondi, da MyESTP"
   evenement: "Prossimo evento"
 question: {"bouton": "Una domanda?", "ouvrir": "Fai una domanda al team", "titre": "Una domanda?", "intro": "Scrivila qui, il team ti risponde presto. Lascia il tuo indirizzo se vuoi una risposta.", "message": "La tua domanda", "email": "Il tuo indirizzo email (per risponderti)", "envoyer": "Invia", "ok": "Inviato, grazie! Ti rispondiamo presto.", "ko": "Non ha funzionato. Riprova o scrivi a contact@impactestp.fr.", "envoi": "Invio…"}
+
+blocs_perso:
+  organiser: "Organizza"
+  termine: "Fatto"
+  aide: "Trascina i blocchi o usa le frecce."
+  reinit: "Ordine predefinito"
+  deplacer: "Trascina per spostare"
+  monter: "Sposta su"
+  descendre: "Sposta giù"

@@ -7,6 +7,8 @@
 {%- assign p = page.prefixe | default: "" -%}
 {%- if site.supabase_url != "" and site.comptes_ouverts %}
 <section class="ajd" id="ajd" aria-labelledby="ajd-t" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
+  {%- capture _zn %}nom_{{ page.lang }}{% endcapture -%}
+<script type="application/json" id="ajd-zones">{"partout": {{ site.data.zones.partout | jsonify }}, "zones": [{% for z in site.data.zones.zones %}{"id": {{ z.id | jsonify }}, "nom": {{ z[_zn] | default: z.nom | jsonify }}, "villes": {{ z.villes | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
   <script type="application/json" id="ajd-textes">{{ t.aujourdhui | jsonify }}</script>
   <div class="ajd-tete">
     <h2 class="ajd-t" id="ajd-t">{{ t.aujourdhui.titre }}</h2>
