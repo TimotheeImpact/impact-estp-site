@@ -30,6 +30,10 @@ Diese Verarbeitung beruht auf deiner **Einwilligung**, die du erteilst, indem du
 Nur die Mitglieder des Vereinsvorstands. Beim Talentpool bekommt ein Unternehmen dein Profil **nur, wenn du für genau dieses Angebot zugestimmt hast**. Wir verkaufen oder vermieten deine Daten niemals.
 
 Die Formulare laufen über den Dienst FormSubmit (formsubmit.co), der uns die Antworten per E-Mail weiterleitet. Die Website wird von GitHub, Inc. gehostet. Einige dieser Auftragsverarbeiter können Daten in den USA verarbeiten, auf Grundlage des EU-US Data Privacy Framework oder der Standardvertragsklauseln der Europäischen Kommission.
+{% if site.formulaire_newsletter contains "sibforms.com" %}
+
+Der Newsletter wird mit **Brevo** (Sendinblue SAS, Frankreich) verschickt, das die Abonnentenliste in der Europäischen Union speichert. Nach deiner Anmeldung schickt dir Brevo eine E-Mail zur Bestätigung deiner Adresse: Ohne diesen Klick erhältst du nichts. Jede Ausgabe enthält einen Abmeldelink.
+{% endif %}
 {% if site.comptes_ouverts %}
 
 Konten und Lebensläufe von Studierenden werden von **Supabase** (Supabase Inc.) auf Servern in der Europäischen Union gespeichert. Dein Lebenslauf liegt in einem privaten Bereich: nur du und der Vorstand des Vereins können ihn öffnen.
