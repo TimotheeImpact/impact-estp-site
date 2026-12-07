@@ -159,10 +159,19 @@
       if (compte.statut === 'refuse') { etat('refuse'); return; }
       if (compte.statut !== 'valide') { etat('attente'); return; }
       var fini = compte.acces_jusqu_au && compte.acces_jusqu_au < aujourdhui();
-      if (!compte.acces_vivier || fini) { etat(fini ? 'fin' : 'sans_acces', fini ? dateLisible(compte.acces_jusqu_au) : ''); return; }
-      $('e-acces').textContent = compte.acces_jusqu_au ? txt('acces_jusqu').replace('%date%', dateLisible(compte.acces_jusqu_au)) : txt('acces_ok');
+      var vivierOk = compte.acces_vivier && !fini;
+      var fiche = compte.entreprise_id || '';
+      if (!vivierOk && !fiche) { etat(fini ? 'fin' : 'sans_acces', fini ? dateLisible(compte.acces_jusqu_au) : ''); return; }
+      // Un compte validé relié à sa fiche peut toujours personnaliser sa page (supabase/14-pages-entreprises.sql) ;
+      // le vivier, les candidatures et les profils signalés restent réservés aux offres partenaires.
+      ['e-tab-vivier', 'e-tab-cand', 'e-tab-interets'].forEach(function (id) { $(id).hidden = !vivierOk; });
+      $('e-tab-page').hidden = !fiche;
+      if (vivierOk) $('e-acces').textContent = compte.acces_jusqu_au ? txt('acces_jusqu').replace('%date%', dateLisible(compte.acces_jusqu_au)) : txt('acces_ok');
+      else $('e-acces').textContent = fini ? txt('page_vivier_fini').replace('%date%', dateLisible(compte.acces_jusqu_au)) : txt('page_sans_vivier');
       montrer('espace');
-      chargerTout();
+      choisir($(vivierOk ? 'e-tab-vivier' : 'e-tab-page'));
+      if (vivierOk) chargerTout();
+      if (fiche) chargerPage(fiche);
     });
   };
 
@@ -390,6 +399,160 @@
     $('e-n-cand').textContent = liste.children.length;
   };
 
+
+  /* ---------- 4 bis. Ma page : encarts personnalisables et questions des élèves ---------- */
+  var TYPES = ['actu', 'journee', 'metiers', 'projets', 'profils', 'recrutement', 'chiffres', 'rencontrer', 'liens'];
+  var encartsExistants = {};
+  var compterPage = function () {
+    $('e-n-page').textContent = Object.keys(encartsExistants).filter(function (k) {
+      var x = encartsExistants[k]; return x && (x.texte || x.lien);
+    }).length;
+  };
+  var champ = function (parent, id, label, noeud, aide) {
+    var f = el('div', 'field' + (noeud.tagName === 'TEXTAREA' ? ' full' : ''));
+    var l = el('label', '', label);
+    l.htmlFor = id;
+    noeud.id = id;
+    f.appendChild(l);
+    f.appendChild(noeud);
+    if (aide) f.appendChild(el('p', 'compte-petit', aide));
+    parent.appendChild(f);
+    return noeud;
+  };
+  var formulaireEncart = function (fiche, type) {
+    var info = (T.page_types || {})[type] || {};
+    var ex = encartsExistants[type] || {};
+    var d = el('details', 'e-encart');
+    var resume = el('summary', '');
+    resume.appendChild(el('span', 'e-encart-nom', info.titre || type));
+    var pastille = el('span', 'tag e-encart-etat');
+    var majPastille = function () {
+      var x = encartsExistants[type];
+      var rempli = x && (x.texte || x.lien);
+      pastille.textContent = rempli ? txt('page_rempli') : txt('page_vide');
+      pastille.classList.toggle('e-rempli', !!rempli);
+    };
+    majPastille();
+    resume.appendChild(pastille);
+    d.appendChild(resume);
+    var form = el('form', 'e-encart-form');
+    form.noValidate = true;
+    if (info.aide) form.appendChild(el('p', 'compte-aide full', info.aide));
+    var titre = el('input'); titre.type = 'text'; titre.maxLength = 80; titre.placeholder = info.titre || ''; titre.value = ex.titre || '';
+    champ(form, 'e-enc-titre-' + type, txt('page_champ_titre'), titre, txt('page_champ_titre_aide'));
+    var texte = el('textarea'); texte.maxLength = 1500; texte.rows = 6; texte.placeholder = info.exemple || ''; texte.value = ex.texte || '';
+    champ(form, 'e-enc-texte-' + type, txt('page_champ_texte'), texte, type === 'chiffres' ? txt('page_aide_chiffres') : txt('page_aide_texte'));
+    var lien = el('input'); lien.type = 'url'; lien.maxLength = 300; lien.placeholder = 'https://'; lien.value = ex.lien || '';
+    champ(form, 'e-enc-lien-' + type, txt('page_champ_lien'), lien);
+    var lienTxt = el('input'); lienTxt.type = 'text'; lienTxt.maxLength = 60; lienTxt.placeholder = txt('page_champ_lien_texte_ex'); lienTxt.value = ex.lien_texte || '';
+    champ(form, 'e-enc-lientxt-' + type, txt('page_champ_lien_texte'), lienTxt);
+    var actions = el('div', 'full actions');
+    var ok = el('button', 'btn primary', txt('page_enregistrer')); ok.type = 'submit';
+    var vide = el('button', 'btn ghost', txt('page_vider')); vide.type = 'button';
+    actions.appendChild(ok);
+    actions.appendChild(vide);
+    form.appendChild(actions);
+    var m = el('p', 'full compte-msg');
+    m.setAttribute('role', 'status');
+    m.hidden = true;
+    form.appendChild(m);
+    d.appendChild(form);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var l = lien.value.trim();
+      if (l && !/^https:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(l)) { message(m, txt('page_lien_invalide'), 'erreur'); lien.focus(); return; }
+      var ligne = { titre: titre.value.trim(), texte: texte.value.trim(), lien: l, lien_texte: lienTxt.value.trim() };
+      ok.disabled = true;
+      message(m, txt('envoi_en_cours'));
+      var req = encartsExistants[type]
+        ? sb.from('entreprises_encarts').update(ligne).eq('entreprise_id', fiche).eq('type', type)
+        : sb.from('entreprises_encarts').insert(Object.assign({ entreprise_id: fiche, type: type }, ligne));
+      req.then(function (r) {
+        ok.disabled = false;
+        if (r.error) { message(m, txt('erreur_action'), 'erreur'); return; }
+        encartsExistants[type] = ligne;
+        majPastille();
+        compterPage();
+        message(m, txt('page_enregistre'), 'ok');
+        prevenir('Page entreprise modifiée : ' + (compte.nom_entreprise || fiche), {
+          'Entreprise': compte.nom_entreprise || '', 'Fiche': fiche, 'Encart': info.titre || type,
+          'Titre': ligne.titre, 'Texte': ligne.texte, 'Lien': ligne.lien,
+          'Si besoin': 'Supabase > Table Editor > entreprises_encarts : masque = true pour cacher cet encart'
+        });
+      });
+    });
+    vide.addEventListener('click', function () {
+      if (!encartsExistants[type]) { titre.value = ''; texte.value = ''; lien.value = ''; lienTxt.value = ''; return; }
+      vide.disabled = true;
+      sb.from('entreprises_encarts').delete().eq('entreprise_id', fiche).eq('type', type).then(function (r) {
+        vide.disabled = false;
+        if (r.error) { message(m, txt('erreur_action'), 'erreur'); return; }
+        delete encartsExistants[type];
+        titre.value = ''; texte.value = ''; lien.value = ''; lienTxt.value = '';
+        majPastille();
+        compterPage();
+        message(m, txt('page_vide_ok'), 'ok');
+      });
+    });
+    return d;
+  };
+
+  var afficherQuestions = function (qs) {
+    var liste = $('e-q-liste');
+    vider(liste);
+    (qs || []).forEach(function (q) {
+      var li = el('li', 'e-q');
+      li.appendChild(el('p', 'e-q-question', q.question));
+      li.appendChild(el('p', 'compte-petit', txt('page_q_le').replace('%date%', dateLisible(q.cree_le))));
+      var id = 'e-q-rep-' + q.id;
+      var lab = el('label', '', txt('page_q_reponse'));
+      lab.htmlFor = id;
+      var ta = el('textarea');
+      ta.id = id; ta.maxLength = 2000; ta.rows = 4; ta.value = q.reponse || '';
+      var b = el('button', 'btn small primary', q.reponse ? txt('page_q_modifier') : txt('page_q_publier'));
+      b.type = 'button';
+      var m = el('p', 'compte-msg');
+      m.hidden = true;
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        sb.rpc('entreprise_repondre', { p_id: q.id, p_reponse: ta.value }).then(function (r) {
+          b.disabled = false;
+          if (r.error) { message(m, txt('erreur_action'), 'erreur'); return; }
+          b.textContent = ta.value.trim() ? txt('page_q_modifier') : txt('page_q_publier');
+          message(m, ta.value.trim() ? txt('page_q_ok') : txt('page_q_retiree'), 'ok');
+        });
+      });
+      li.appendChild(lab);
+      li.appendChild(ta);
+      li.appendChild(b);
+      li.appendChild(m);
+      liste.appendChild(li);
+    });
+    $('e-q-vide').hidden = liste.children.length > 0;
+  };
+
+  var chargerPage = function (fiche) {
+    $('e-voir-page').href = (racine.getAttribute('data-fiches') || '/entreprises/') + encodeURIComponent(fiche) + '/';
+    Promise.all([
+      sb.from('entreprises_encarts').select('type, titre, texte, lien, lien_texte, masque').eq('entreprise_id', fiche),
+      sb.rpc('ma_page_entreprise')
+    ]).then(function (res) {
+      var boite = $('e-encarts');
+      vider(boite);
+      if (res[0].error) { boite.appendChild(el('p', 'compte-aide', txt('page_pas_prete'))); return; }
+      encartsExistants = {};
+      (res[0].data || []).forEach(function (x) { encartsExistants[x.type] = x; });
+      TYPES.forEach(function (ty) { boite.appendChild(formulaireEncart(fiche, ty)); });
+      compterPage();
+      var d = res[1].data || {};
+      var stats = [txt(d.abonnes > 1 ? 'page_abonnes' : 'page_abonne').replace('%n%', d.abonnes || 0)];
+      if (d.en_attente) stats.push(txt('page_en_relecture').replace('%n%', d.en_attente));
+      $('e-page-stats').textContent = stats.join(' · ');
+      afficherQuestions(d.questions);
+    }).catch(function () { message(msg, txt('erreur_reseau'), 'erreur'); });
+  };
+
   var chargerTout = function () {
     Promise.all([
       lireEleves(function (cols) { return sb.from('etudiants').select(cols).eq('visible_entreprises', true).order('modifie_le', { ascending: false }); }),
@@ -425,12 +588,14 @@
     });
     message(msg, '');
   };
-  onglets.forEach(function (o, i) {
+  onglets.forEach(function (o) {
     o.addEventListener('click', function () { choisir(o); });
     o.addEventListener('keydown', function (ev) {
       var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
-      var n = onglets[(i + d + onglets.length) % onglets.length];
+      var vus = onglets.filter(function (x) { return !x.hidden; });
+      var i = vus.indexOf(o);
+      var n = vus[(i + d + vus.length) % vus.length];
       choisir(n);
       n.focus();
     });

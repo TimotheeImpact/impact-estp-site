@@ -11,11 +11,11 @@
     if (_s && _s.access_token) racine.className += ' a-compte';
   } catch (e) {}
 
-  // Thème : clair par défaut. Le bouton lune / soleil en haut à droite passe en sombre,
-  // et ce choix est retenu dans le navigateur du visiteur (rien n'est envoyé ailleurs).
+  // Thème : sombre par défaut (Timo, 2026-12-06). Le choix « Clair » des Paramètres est retenu dans ce navigateur.
   var choix = null;
   try { choix = window.localStorage.getItem('theme'); } catch (e) {}
-  if (choix === 'sombre') {
+  try { if (window.localStorage.getItem('autoplay') === 'non') racine.className += ' sans-autoplay'; } catch (e) {}
+  if (choix !== 'clair') {
     racine.setAttribute('data-theme', 'sombre');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', '#0b1a1f');

@@ -265,6 +265,34 @@
     if (envoye && /^[a-z]+$/.test(envoye) && merci.getAttribute('data-' + envoye)) merci.textContent = merci.getAttribute('data-' + envoye);
   }
 
+  // Bulle « Une question ? » : envoi sans quitter la page (FormSubmit AJAX), sinon envoi classique
+  var bulle = document.getElementById('bulle-q');
+  if (bulle) {
+    var bForm = bulle.querySelector('form');
+    var bEtat = bulle.querySelector('.bulle-q-etat');
+    bulle.addEventListener('toggle', function () {
+      if (bulle.open) { var ta = bulle.querySelector('textarea'); if (ta) ta.focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bulle.open) bulle.open = false; });
+    bForm.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      var bouton = bForm.querySelector('button[type="submit"]');
+      bouton.disabled = true;
+      bEtat.textContent = bEtat.getAttribute('data-envoi');
+      var donnees = {};
+      new FormData(bForm).forEach(function (v, k) { if (k !== '_next') donnees[k] = v; });
+      fetch(bForm.getAttribute('data-ajax'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(donnees) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (r) {
+          if (r && (r.success === true || r.success === 'true')) { bEtat.textContent = bEtat.getAttribute('data-ok'); bForm.reset(); }
+          else throw new Error('ko');
+        })
+        .catch(function () { bEtat.textContent = bEtat.getAttribute('data-ko'); })
+        .then(function () { bouton.disabled = false; });
+    });
+  }
+
   // Liens vers d'autres sites (réseaux sociaux, YouTube, partenaires) ouverts dans un nouvel onglet
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
     if (a.hostname && a.hostname !== window.location.hostname) {
@@ -403,18 +431,46 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuLangue.open) { menuLangue.open = false; menuLangue.querySelector('summary').focus(); } });
   }
 
-  // Bouton clair / sombre : le thème clair est celui par défaut, le choix est retenu dans ce navigateur
-  var boutonTheme = document.querySelector('.theme-toggle');
-  if (boutonTheme) {
-    var racine = document.documentElement;
-    boutonTheme.setAttribute('aria-pressed', racine.getAttribute('data-theme') === 'sombre' ? 'true' : 'false');
-    boutonTheme.addEventListener('click', function () {
-      var sombre = boutonTheme.getAttribute('aria-pressed') !== 'true';
-      if (sombre) racine.setAttribute('data-theme', 'sombre'); else racine.removeAttribute('data-theme');
-      boutonTheme.setAttribute('aria-pressed', sombre ? 'true' : 'false');
+  // Paramètres du site : thème sombre / clair (sombre par défaut) et lecture auto des vidéos, retenus dans ce navigateur
+  var racineR = document.documentElement;
+  var boutonsTheme = document.querySelectorAll('[data-theme-choix]');
+  var majTheme = function () {
+    var sombre = racineR.getAttribute('data-theme') === 'sombre';
+    boutonsTheme.forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-theme-choix') === 'sombre') === sombre ? 'true' : 'false'); });
+  };
+  boutonsTheme.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sombre = b.getAttribute('data-theme-choix') === 'sombre';
+      if (sombre) racineR.setAttribute('data-theme', 'sombre'); else racineR.removeAttribute('data-theme');
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', sombre ? '#0b1a1f' : '#eff5f1');
       try { window.localStorage.setItem('theme', sombre ? 'sombre' : 'clair'); } catch (e) {}
+      majTheme();
+    });
+  });
+  majTheme();
+  // « Paramètres du compte » : sur Mon profil, ouvre le panneau du compte au lieu de recharger la page
+  var ouvrirCompte = function () {
+    var d = document.getElementById('c-compte');
+    if (!d) return false;
+    d.open = true;
+    var r = document.querySelector('details.reglages-site'); if (r) r.open = false;
+    d.scrollIntoView({ block: 'center' });
+    return true;
+  };
+  document.querySelectorAll('.reglages-compte').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (ouvrirCompte()) e.preventDefault(); });
+  });
+  if (/[?&]reglages\b/.test(window.location.search)) window.setTimeout(ouvrirCompte, 600);
+  var caseAuto = document.getElementById('reglage-autoplay');
+  var arreterAuto = function () { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); };
+  if (racineR.classList.contains('sans-autoplay')) arreterAuto();
+  if (caseAuto) {
+    caseAuto.checked = !racineR.classList.contains('sans-autoplay');
+    caseAuto.addEventListener('change', function () {
+      try { window.localStorage.setItem('autoplay', caseAuto.checked ? 'oui' : 'non'); } catch (e) {}
+      racineR.classList.toggle('sans-autoplay', !caseAuto.checked);
+      if (!caseAuto.checked) arreterAuto(); else window.location.reload();
     });
   }
 

@@ -1,0 +1,98 @@
+# La question mystère : 3 questions par jour, tirées dans cette liste (on boucle).
+# r : la première réponse est la bonne (l'ordre est mélangé à l'affichage). bref : une phrase montrée après la réponse.
+- fr: { q: "Avec quel matériau associe-t-on le béton pour faire du béton armé ?", r: ["L'acier", "L'aluminium", "Le cuivre", "Le bois"], bref: "Le béton résiste bien à la compression, l'acier reprend la traction." }
+  en: { q: "Which material is combined with concrete to make reinforced concrete?", r: ["Steel", "Aluminium", "Copper", "Timber"], bref: "Concrete handles compression well, steel takes the tension." }
+  it: { q: "Con quale materiale si unisce il calcestruzzo per ottenere il cemento armato?", r: ["Acciaio", "Alluminio", "Rame", "Legno"], bref: "Il calcestruzzo resiste alla compressione, l'acciaio alla trazione." }
+  de: { q: "Mit welchem Material wird Beton zu Stahlbeton kombiniert?", r: ["Stahl", "Aluminium", "Kupfer", "Holz"], bref: "Beton nimmt Druck auf, Stahl die Zugkräfte." }
+- fr: { q: "Au bout de combien de jours mesure-t-on la résistance de référence d'un béton ?", r: ["28 jours", "7 jours", "90 jours", "1 an"], bref: "La résistance à 28 jours sert de référence dans les normes." }
+  en: { q: "After how many days is the reference strength of concrete measured?", r: ["28 days", "7 days", "90 days", "1 year"], bref: "28-day strength is the reference value in the standards." }
+  it: { q: "Dopo quanti giorni si misura la resistenza di riferimento del calcestruzzo?", r: ["28 giorni", "7 giorni", "90 giorni", "1 anno"], bref: "La resistenza a 28 giorni è il valore di riferimento delle norme." }
+  de: { q: "Nach wie vielen Tagen wird die Referenzfestigkeit von Beton gemessen?", r: ["28 Tage", "7 Tage", "90 Tage", "1 Jahr"], bref: "Die 28-Tage-Festigkeit ist der Referenzwert der Normen." }
+- fr: { q: "Quelle est la longueur du tunnel sous la Manche ?", r: ["Environ 50 km", "Environ 20 km", "Environ 35 km", "Environ 80 km"], bref: "Dont près de 38 km sous la mer." }
+  en: { q: "How long is the Channel Tunnel?", r: ["About 50 km", "About 20 km", "About 35 km", "About 80 km"], bref: "Nearly 38 km of it runs under the sea." }
+  it: { q: "Quanto è lungo il tunnel sotto la Manica?", r: ["Circa 50 km", "Circa 20 km", "Circa 35 km", "Circa 80 km"], bref: "Di cui quasi 38 km sotto il mare." }
+  de: { q: "Wie lang ist der Eurotunnel unter dem Ärmelkanal?", r: ["Etwa 50 km", "Etwa 20 km", "Etwa 35 km", "Etwa 80 km"], bref: "Davon verlaufen fast 38 km unter dem Meer." }
+- fr: { q: "Quelle est la première source d'électricité en France ?", r: ["Le nucléaire", "L'hydraulique", "L'éolien", "Le gaz"], bref: "Le nucléaire produit environ les deux tiers de l'électricité française." }
+  en: { q: "What is France's largest source of electricity?", r: ["Nuclear", "Hydro", "Wind", "Gas"], bref: "Nuclear produces roughly two thirds of France's electricity." }
+  it: { q: "Qual è la prima fonte di elettricità in Francia?", r: ["Il nucleare", "L'idroelettrico", "L'eolico", "Il gas"], bref: "Il nucleare produce circa due terzi dell'elettricità francese." }
+  de: { q: "Was ist Frankreichs größte Stromquelle?", r: ["Kernkraft", "Wasserkraft", "Windkraft", "Gas"], bref: "Kernkraft liefert rund zwei Drittel des französischen Stroms." }
+- fr: { q: "Le kilowattheure (kWh) mesure…", r: ["Une énergie", "Une puissance", "Une tension", "Une intensité"], bref: "1 kWh, c'est une puissance de 1 kW pendant une heure." }
+  en: { q: "A kilowatt-hour (kWh) measures…", r: ["Energy", "Power", "Voltage", "Current"], bref: "1 kWh is a power of 1 kW for one hour." }
+  it: { q: "Il chilowattora (kWh) misura…", r: ["Un'energia", "Una potenza", "Una tensione", "Un'intensità"], bref: "1 kWh è una potenza di 1 kW per un'ora." }
+  de: { q: "Eine Kilowattstunde (kWh) misst…", r: ["Energie", "Leistung", "Spannung", "Stromstärke"], bref: "1 kWh ist eine Leistung von 1 kW während einer Stunde." }
+- fr: { q: "Que veut dire BIM ?", r: ["Building Information Modeling", "Bâtiment Intelligent Modulaire", "Bureau d'Ingénierie Mixte", "Base Industrielle des Matériaux"], bref: "Une maquette numérique partagée par tous les acteurs d'un projet." }
+  en: { q: "What does BIM stand for?", r: ["Building Information Modeling", "Built Infrastructure Management", "Basic Industrial Materials", "Building Inspection Method"], bref: "A digital model shared by everyone working on a project." }
+  it: { q: "Cosa significa BIM?", r: ["Building Information Modeling", "Building Infrastructure Management", "Base Industriale dei Materiali", "Building Inspection Method"], bref: "Un modello digitale condiviso da tutti gli attori di un progetto." }
+  de: { q: "Wofür steht BIM?", r: ["Building Information Modeling", "Bau-Infrastruktur-Management", "Basis industrieller Materialien", "Bauinspektionsmethode"], bref: "Ein digitales Modell, das alle Projektbeteiligten teilen." }
+- fr: { q: "Quel matériau compose l'essentiel d'un panneau solaire photovoltaïque ?", r: ["Le silicium", "Le cuivre", "Le plomb", "Le lithium"], bref: "Le silicium transforme la lumière en électricité." }
+  en: { q: "Which material makes up most solar photovoltaic cells?", r: ["Silicon", "Copper", "Lead", "Lithium"], bref: "Silicon turns light into electricity." }
+  it: { q: "Di quale materiale sono fatte quasi tutte le celle fotovoltaiche?", r: ["Silicio", "Rame", "Piombo", "Litio"], bref: "Il silicio trasforma la luce in elettricità." }
+  de: { q: "Aus welchem Material bestehen die meisten Solarzellen?", r: ["Silizium", "Kupfer", "Blei", "Lithium"], bref: "Silizium wandelt Licht in Strom um." }
+- fr: { q: "Qui a construit le pont du Gard ?", r: ["Les Romains", "Les Grecs", "Les Gaulois", "Les Égyptiens"], bref: "Un aqueduc du Ier siècle, toujours debout." }
+  en: { q: "Who built the Pont du Gard?", r: ["The Romans", "The Greeks", "The Gauls", "The Egyptians"], bref: "A 1st-century aqueduct that still stands." }
+  it: { q: "Chi ha costruito il Pont du Gard?", r: ["I Romani", "I Greci", "I Galli", "Gli Egizi"], bref: "Un acquedotto del I secolo, ancora in piedi." }
+  de: { q: "Wer hat den Pont du Gard gebaut?", r: ["Die Römer", "Die Griechen", "Die Gallier", "Die Ägypter"], bref: "Ein Aquädukt aus dem 1. Jahrhundert, der noch steht." }
+- fr: { q: "Dans la fabrication du ciment, d'où vient l'essentiel du CO2 ?", r: ["De la cuisson du calcaire", "Du transport", "De l'eau", "Des emballages"], bref: "Chauffé, le calcaire libère du CO2 : c'est la décarbonatation." }
+  en: { q: "When making cement, where does most of the CO2 come from?", r: ["Heating the limestone", "Transport", "Water", "Packaging"], bref: "Heated limestone releases CO2: this is calcination." }
+  it: { q: "Nella produzione del cemento, da dove viene gran parte della CO2?", r: ["Dalla cottura del calcare", "Dal trasporto", "Dall'acqua", "Dagli imballaggi"], bref: "Riscaldato, il calcare libera CO2: è la decarbonatazione." }
+  de: { q: "Woher stammt bei der Zementherstellung der Großteil des CO2?", r: ["Vom Brennen des Kalksteins", "Vom Transport", "Vom Wasser", "Von der Verpackung"], bref: "Erhitzter Kalkstein setzt CO2 frei: die Entsäuerung." }
+- fr: { q: "Sur un projet, qui est le maître d'ouvrage ?", r: ["Le client qui commande l'ouvrage", "L'architecte", "L'entreprise de travaux", "Le bureau de contrôle"], bref: "Il finance et commande ; le maître d'œuvre conçoit et suit les travaux." }
+  en: { q: "On a construction project, who is the 'project owner'?", r: ["The client who commissions the work", "The architect", "The contractor", "The inspection body"], bref: "The owner pays and commissions; the designer plans and supervises." }
+  it: { q: "In un progetto, chi è il committente?", r: ["Il cliente che ordina l'opera", "L'architetto", "L'impresa", "L'ente di controllo"], bref: "Finanzia e ordina; il direttore dei lavori progetta e segue il cantiere." }
+  de: { q: "Wer ist bei einem Bauprojekt der Bauherr?", r: ["Der Kunde, der das Bauwerk beauftragt", "Der Architekt", "Die Baufirma", "Die Prüfstelle"], bref: "Er bezahlt und beauftragt; der Planer entwirft und überwacht." }
+- fr: { q: "Dans quel pays se trouve le barrage des Trois-Gorges ?", r: ["En Chine", "Au Brésil", "En Inde", "En Russie"], bref: "C'est la plus grande centrale électrique du monde en puissance." }
+  en: { q: "In which country is the Three Gorges Dam?", r: ["China", "Brazil", "India", "Russia"], bref: "It is the world's largest power station by capacity." }
+  it: { q: "In quale paese si trova la diga delle Tre Gole?", r: ["Cina", "Brasile", "India", "Russia"], bref: "È la centrale elettrica più potente del mondo." }
+  de: { q: "In welchem Land steht der Drei-Schluchten-Damm?", r: ["China", "Brasilien", "Indien", "Russland"], bref: "Es ist das leistungsstärkste Kraftwerk der Welt." }
+- fr: { q: "Combien pèse environ 1 m³ de béton ?", r: ["2,4 tonnes", "0,8 tonne", "1,2 tonne", "7,8 tonnes"], bref: "7,8 tonnes, c'est l'acier." }
+  en: { q: "Roughly how much does 1 m³ of concrete weigh?", r: ["2.4 tonnes", "0.8 tonnes", "1.2 tonnes", "7.8 tonnes"], bref: "7.8 tonnes is steel." }
+  it: { q: "Quanto pesa circa 1 m³ di calcestruzzo?", r: ["2,4 tonnellate", "0,8 tonnellate", "1,2 tonnellate", "7,8 tonnellate"], bref: "7,8 tonnellate è l'acciaio." }
+  de: { q: "Wie viel wiegt etwa 1 m³ Beton?", r: ["2,4 Tonnen", "0,8 Tonnen", "1,2 Tonnen", "7,8 Tonnen"], bref: "7,8 Tonnen wiegt Stahl." }
+- fr: { q: "Combien de kilomètres de nouvelles lignes de métro compte le Grand Paris Express ?", r: ["Environ 200 km", "Environ 50 km", "Environ 100 km", "Environ 400 km"], bref: "Quatre nouvelles lignes et 68 gares autour de Paris." }
+  en: { q: "How many kilometres of new metro lines does the Grand Paris Express add?", r: ["About 200 km", "About 50 km", "About 100 km", "About 400 km"], bref: "Four new lines and 68 stations around Paris." }
+  it: { q: "Quanti chilometri di nuove linee di metro conta il Grand Paris Express?", r: ["Circa 200 km", "Circa 50 km", "Circa 100 km", "Circa 400 km"], bref: "Quattro nuove linee e 68 stazioni intorno a Parigi." }
+  de: { q: "Wie viele Kilometer neue Metrolinien umfasst der Grand Paris Express?", r: ["Etwa 200 km", "Etwa 50 km", "Etwa 100 km", "Etwa 400 km"], bref: "Vier neue Linien und 68 Bahnhöfe rund um Paris." }
+- fr: { q: "Comment produit-on de l'hydrogène « vert » ?", r: ["Par électrolyse de l'eau avec de l'électricité renouvelable", "À partir de gaz naturel", "En brûlant du charbon", "En distillant du pétrole"], bref: "L'électricité sépare l'eau en hydrogène et en oxygène." }
+  en: { q: "How is 'green' hydrogen produced?", r: ["Electrolysis of water with renewable power", "From natural gas", "By burning coal", "By refining oil"], bref: "Electricity splits water into hydrogen and oxygen." }
+  it: { q: "Come si produce l'idrogeno « verde »?", r: ["Elettrolisi dell'acqua con energia rinnovabile", "Dal gas naturale", "Bruciando carbone", "Raffinando petrolio"], bref: "L'elettricità separa l'acqua in idrogeno e ossigeno." }
+  de: { q: "Wie wird „grüner“ Wasserstoff hergestellt?", r: ["Elektrolyse von Wasser mit Ökostrom", "Aus Erdgas", "Durch Verbrennen von Kohle", "Durch Raffinieren von Öl"], bref: "Strom spaltet Wasser in Wasserstoff und Sauerstoff." }
+- fr: { q: "En quel métal est construite la tour Eiffel ?", r: ["Le fer", "L'aluminium", "L'acier inoxydable", "La fonte d'acier moulée"], bref: "Plus de 7 000 tonnes de fer puddlé, assemblées par rivets." }
+  en: { q: "Which metal is the Eiffel Tower made of?", r: ["Iron", "Aluminium", "Stainless steel", "Cast steel"], bref: "Over 7,000 tonnes of puddled iron, joined with rivets." }
+  it: { q: "Di quale metallo è fatta la Torre Eiffel?", r: ["Ferro", "Alluminio", "Acciaio inox", "Acciaio fuso"], bref: "Oltre 7.000 tonnellate di ferro pudellato, unite da rivetti." }
+  de: { q: "Aus welchem Metall besteht der Eiffelturm?", r: ["Eisen", "Aluminium", "Edelstahl", "Stahlguss"], bref: "Über 7.000 Tonnen Puddeleisen, vernietet." }
+- fr: { q: "Quel type de pont est le pont de Normandie ?", r: ["Un pont à haubans", "Un pont suspendu", "Un pont en arc", "Un pont levant"], bref: "Les câbles partent directement des pylônes vers le tablier." }
+  en: { q: "What type of bridge is the Pont de Normandie?", r: ["Cable-stayed", "Suspension", "Arch", "Lift bridge"], bref: "The cables run straight from the pylons to the deck." }
+  it: { q: "Che tipo di ponte è il Pont de Normandie?", r: ["Strallato", "Sospeso", "Ad arco", "Levatoio"], bref: "I cavi vanno direttamente dai piloni all'impalcato." }
+  de: { q: "Welche Brückenart ist der Pont de Normandie?", r: ["Schrägseilbrücke", "Hängebrücke", "Bogenbrücke", "Hubbrücke"], bref: "Die Seile führen direkt von den Pylonen zum Fahrbahnträger." }
+- fr: { q: "Quelle est la hauteur du Burj Khalifa, à Dubaï ?", r: ["Environ 830 m", "Environ 530 m", "Environ 630 m", "Environ 1 030 m"], bref: "Le plus haut bâtiment du monde depuis 2010." }
+  en: { q: "How tall is the Burj Khalifa in Dubai?", r: ["About 830 m", "About 530 m", "About 630 m", "About 1,030 m"], bref: "The world's tallest building since 2010." }
+  it: { q: "Quanto è alto il Burj Khalifa a Dubai?", r: ["Circa 830 m", "Circa 530 m", "Circa 630 m", "Circa 1.030 m"], bref: "L'edificio più alto del mondo dal 2010." }
+  de: { q: "Wie hoch ist der Burj Khalifa in Dubai?", r: ["Etwa 830 m", "Etwa 530 m", "Etwa 630 m", "Etwa 1.030 m"], bref: "Das höchste Gebäude der Welt seit 2010." }
+- fr: { q: "Où une pompe à chaleur air-eau prend-elle sa chaleur ?", r: ["Dans l'air extérieur", "Dans le gaz", "Dans le fioul", "Dans une résistance électrique"], bref: "Elle donne plus de chaleur qu'elle ne consomme d'électricité." }
+  en: { q: "Where does an air-to-water heat pump take its heat from?", r: ["The outside air", "Gas", "Heating oil", "An electric heater"], bref: "It delivers more heat than the electricity it uses." }
+  it: { q: "Da dove prende il calore una pompa di calore aria-acqua?", r: ["Dall'aria esterna", "Dal gas", "Dal gasolio", "Da una resistenza elettrica"], bref: "Fornisce più calore dell'elettricità che consuma." }
+  de: { q: "Woher bezieht eine Luft-Wasser-Wärmepumpe ihre Wärme?", r: ["Aus der Außenluft", "Aus Gas", "Aus Heizöl", "Aus einem Heizstab"], bref: "Sie liefert mehr Wärme, als sie Strom verbraucht." }
+- fr: { q: "En quel matériau est la coupole du Panthéon de Rome ?", r: ["En béton romain non armé", "En acier", "En marbre massif", "En briques creuses"], bref: "Près de 2 000 ans après, c'est toujours la plus grande coupole en béton non armé." }
+  en: { q: "What is the dome of Rome's Pantheon made of?", r: ["Unreinforced Roman concrete", "Steel", "Solid marble", "Hollow bricks"], bref: "Almost 2,000 years on, still the largest unreinforced concrete dome." }
+  it: { q: "Di che materiale è la cupola del Pantheon di Roma?", r: ["Calcestruzzo romano non armato", "Acciaio", "Marmo massiccio", "Mattoni forati"], bref: "Dopo quasi 2.000 anni, resta la più grande cupola in calcestruzzo non armato." }
+  de: { q: "Woraus besteht die Kuppel des Pantheons in Rom?", r: ["Unbewehrter römischer Beton", "Stahl", "Massiver Marmor", "Hohlziegel"], bref: "Nach fast 2.000 Jahren die größte Kuppel aus unbewehrtem Beton." }
+- fr: { q: "Quelle puissance a une éolienne terrestre récente ?", r: ["Quelques mégawatts", "Quelques kilowatts", "Quelques gigawatts", "Quelques watts"], bref: "Un réacteur nucléaire, lui, fait environ un gigawatt." }
+  en: { q: "What is the power of a modern onshore wind turbine?", r: ["A few megawatts", "A few kilowatts", "A few gigawatts", "A few watts"], bref: "A nuclear reactor is about one gigawatt." }
+  it: { q: "Che potenza ha una moderna turbina eolica a terra?", r: ["Qualche megawatt", "Qualche kilowatt", "Qualche gigawatt", "Qualche watt"], bref: "Un reattore nucleare è circa un gigawatt." }
+  de: { q: "Welche Leistung hat ein modernes Windrad an Land?", r: ["Einige Megawatt", "Einige Kilowatt", "Einige Gigawatt", "Einige Watt"], bref: "Ein Kernreaktor hat etwa ein Gigawatt." }
+- fr: { q: "Sur un chantier, à quoi sert un coffrage ?", r: ["À mouler le béton frais", "À stocker les outils", "À protéger du bruit", "À lever les charges"], bref: "On le retire une fois le béton durci : c'est le décoffrage." }
+  en: { q: "On a building site, what is formwork for?", r: ["Shaping fresh concrete", "Storing tools", "Blocking noise", "Lifting loads"], bref: "It comes off once the concrete has hardened." }
+  it: { q: "In cantiere, a cosa serve una cassaforma?", r: ["A dare forma al calcestruzzo fresco", "A riporre gli attrezzi", "A ridurre il rumore", "A sollevare i carichi"], bref: "Si toglie quando il calcestruzzo è indurito: è il disarmo." }
+  de: { q: "Wozu dient auf der Baustelle eine Schalung?", r: ["Um frischen Beton zu formen", "Um Werkzeug zu lagern", "Als Lärmschutz", "Um Lasten zu heben"], bref: "Nach dem Aushärten wird sie entfernt: das Ausschalen." }
+- fr: { q: "Quelle est la hauteur maximale du viaduc de Millau ?", r: ["Environ 343 m", "Environ 143 m", "Environ 243 m", "Environ 443 m"], bref: "Plus haut que la tour Eiffel, au sommet d'un de ses pylônes." }
+  en: { q: "What is the maximum height of the Millau Viaduct?", r: ["About 343 m", "About 143 m", "About 243 m", "About 443 m"], bref: "Taller than the Eiffel Tower at the top of one mast." }
+  it: { q: "Qual è l'altezza massima del viadotto di Millau?", r: ["Circa 343 m", "Circa 143 m", "Circa 243 m", "Circa 443 m"], bref: "Più alto della Torre Eiffel, in cima a uno dei piloni." }
+  de: { q: "Wie hoch ist das Viadukt von Millau maximal?", r: ["Etwa 343 m", "Etwa 143 m", "Etwa 243 m", "Etwa 443 m"], bref: "An der Spitze eines Pylons höher als der Eiffelturm." }
+- fr: { q: "Qu'est-ce qu'un DTU dans le bâtiment en France ?", r: ["Un recueil des règles de l'art", "Un permis de construire", "Une assurance", "Un logiciel de calcul"], bref: "Document technique unifié : comment bien exécuter un ouvrage." }
+  en: { q: "In French construction, what is a DTU?", r: ["A code of good practice", "A building permit", "An insurance policy", "Design software"], bref: "A unified technical document on how to build properly." }
+  it: { q: "Nell'edilizia francese, cos'è un DTU?", r: ["Una raccolta di regole dell'arte", "Un permesso di costruire", "Un'assicurazione", "Un software di calcolo"], bref: "Documento tecnico unificato: come eseguire bene un'opera." }
+  de: { q: "Was ist im französischen Bauwesen ein DTU?", r: ["Ein Regelwerk der Baukunst", "Eine Baugenehmigung", "Eine Versicherung", "Eine Statiksoftware"], bref: "Einheitliches technisches Dokument: wie man fachgerecht baut." }
+- fr: { q: "À quoi sert une étude géotechnique avant de construire ?", r: ["À connaître le sol", "À choisir les couleurs", "À calculer les impôts", "À recruter l'équipe"], bref: "Le sol décide du type de fondations." }
+  en: { q: "What is a geotechnical survey for, before building?", r: ["Understanding the ground", "Choosing colours", "Working out taxes", "Hiring the team"], bref: "The ground decides the type of foundations." }
+  it: { q: "A cosa serve una relazione geotecnica prima di costruire?", r: ["A conoscere il terreno", "A scegliere i colori", "A calcolare le tasse", "A reclutare la squadra"], bref: "Il terreno decide il tipo di fondazioni." }
+  de: { q: "Wozu dient vor dem Bauen ein Baugrundgutachten?", r: ["Um den Boden zu kennen", "Um Farben zu wählen", "Um Steuern zu berechnen", "Um das Team einzustellen"], bref: "Der Boden bestimmt die Art der Gründung." }

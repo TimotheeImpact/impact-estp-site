@@ -21,7 +21,7 @@ Pour toute question ou demande : {% if site.email != "" %}[{{ site.email }}](mai
 | Contact | Nom, e-mail, objet, école ou entreprise si tu l'indiques, message, pièces jointes si tu en ajoutes (2 au maximum) | Répondre à ton message |
 | Newsletter | E-mail, prénom et profil (étudiant, entreprise, école) si tu les indiques | T'envoyer la newsletter d'Impact ESTP une fois par mois |
 | Profil public d'étudiant (page Entreprises) | Prénom et initiale du nom, école, formation, type de stage recherché, durée, lieu, présentation et points forts. Jamais d'e-mail, de téléphone ni de photo | Présenter ta recherche de stage aux entreprises, avec ton accord écrit |{% if site.comptes_ouverts %}
-| Compte élève (page Mon profil) | E-mail, prénom, nom si tu l'indiques, école, année, spécialité, recherche, disponibilité, lieu souhaité, LinkedIn et présentation si tu les indiques, CV en PDF si tu le déposes | Gérer ton compte, te proposer des offres et, seulement si tu coches la case prévue, présenter ton profil aux entreprises qui recrutent |{% endif %}
+| Compte élève (page Mon profil) | E-mail, prénom, nom si tu l'indiques, école, année, spécialité, recherche, disponibilité, lieu souhaité, LinkedIn et présentation si tu les indiques, CV en PDF si tu le déposes, lien privé de ton emploi du temps si tu le relies (Mon agenda), entreprises que tu suis et questions que tu leur poses (publiées sans ton nom, après relecture), lien par lequel tu es arrivé (campagne d'inscription) | Gérer ton compte, te proposer des offres et, seulement si tu coches la case prévue, présenter ton profil aux entreprises qui recrutent |{% endif %}
 
 Ces traitements reposent sur ton **consentement**, que tu donnes en cochant la case du formulaire. Tu peux le retirer à tout moment.
 

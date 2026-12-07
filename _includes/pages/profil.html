@@ -109,7 +109,6 @@
           <button type="button" class="btn small" id="c-deconnexion">{{ c.deconnexion }}</button>
           <hr>
           <p class="reglages-t">{{ c.supprimer_titre }}</p>
-          <p class="cote-petit">{{ c.supprimer_texte }}</p>
           <button type="button" class="lien-btn reglages-danger" id="c-supprimer">{{ c.supprimer_btn }}</button>
           <p class="compte-msg" id="c-msg-supprimer" role="status" aria-live="polite" hidden></p>
         </div>
@@ -117,6 +116,10 @@
     </div>
 
     <div class="compte-grille">
+    {%- comment -%} Bandeau de gauche : l'agenda, visible dès la connexion (demande de Timo, 6 déc. 2026) {%- endcomment %}
+    <aside class="agenda-bandeau">
+    {% include agenda-eleve.html %}
+    </aside>
     <div class="compte-principal">
 
     {%- comment -%} Message de bienvenue au retour : nouveautés depuis la dernière visite (rempli par compte.js) {%- endcomment %}
@@ -130,7 +133,7 @@
         {"invite": {{ i.invite | jsonify }}, "titre": {{ tr.title | jsonify }}, "entreprise": {{ i.entreprise | jsonify }}, "url": {{ tr.url | relative_url | jsonify }}, "yt": {{ _yt | strip | jsonify }}, "date": {{ i.date_publication | date: "%Y-%m-%d" | jsonify }}, "article": {{ i.article | default: false | jsonify }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ], "evenements": [
-      {%- for e in _bv_evts limit: 2 -%}
+      {%- for e in _bv_evts limit: 12 -%}
         {%- capture _et %}{% include tr.html o=e k="titre" %}{% endcapture -%}
         {"titre": {{ _et | strip | jsonify }}, "ville": {{ e.ville | jsonify }}, "debut": {{ e.debut | date: "%Y-%m-%d" | jsonify }}, "fin": {{ e.fin | date: "%Y-%m-%d" | jsonify }}, "url": {{ p | append: '/evenements/' | relative_url | append: '#evt-' | append: e.id | jsonify }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
@@ -209,7 +212,6 @@
       <fieldset class="all">
         <legend class="visually-hidden">{{ f.ton_profil }}</legend>
         <h2 class="full sheet-title">{{ c.profil_titre }}</h2>
-        <p class="full compte-aide">{{ c.profil_texte }}</p>
         <details class="full compte-pli" id="c-g-qui">
           <summary><span class="compte-pli-n" aria-hidden="true">1</span><span class="compte-pli-t">{{ c.groupe_qui }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
           <div class="compte-pli-corps">
@@ -387,14 +389,13 @@
       </section>
       <section class="cote-carte cote-annee">
         <h2 class="cote-t">{{ t.annee.titre }}</h2>
-        <p class="cote-petit">{{ t.annee.cote_texte }}</p>
         <a class="btn small primary" href="{{ p | append: '/mon-annee/' | relative_url }}">{{ t.annee.cote_btn }}</a>
       </section>
-      <section class="cote-carte">
-        <h2 class="cote-t">{{ t.jeu.cote_titre }}</h2>
-        <p class="cote-petit">{{ t.jeu.cote_texte }}</p>
-        <a class="cote-lien" href="{{ p | append: '/jeu/' | relative_url }}">{{ t.jeu.cote_btn }} →</a>
-      </section>
+      <a class="cote-carte cote-jeu" href="{{ p | append: '/jeux/' | relative_url }}">
+        {% include bati-jeu.html %}
+        <h2 class="cote-t">{{ t.jeux.label }}</h2>
+        <span class="btn small primary">{{ t.jeu.cote_btn }}</span>
+      </a>
       <section class="cote-carte cote-forum" id="c-forum">
         <h2 class="cote-t">{{ c.cote_forum }}</h2>
         <ul class="cote-forum-liste" id="c-forum-liste"></ul>
@@ -407,7 +408,6 @@
       </section>
       <section class="cote-carte cote-question" id="c-questions" aria-labelledby="t-q">
         <h2 class="cote-t" id="t-q">{{ c.q_titre }}</h2>
-        <p class="cote-petit">{{ c.q_texte }}</p>
         <form id="c-form-question" class="cote-form" novalidate>
           <label class="visually-hidden" for="c-question">{{ c.q_titre }}</label>
           <textarea id="c-question" maxlength="400" rows="3" placeholder="{{ c.q_exemple }}"></textarea>
@@ -418,7 +418,6 @@
       </section>
       <section class="cote-carte cote-parrain" id="c-parrain" aria-labelledby="t-parrain" hidden>
         <h2 class="cote-t" id="t-parrain">{{ c.parrain_titre }}</h2>
-        <p class="cote-petit">{{ c.parrain_texte }}</p>
         <p class="cote-compteur"><b id="c-filleuls">0</b> <span id="c-filleuls-l">{{ c.parrain_compteur }}</span></p>
         <label class="visually-hidden" for="c-parrain-lien">{{ c.parrain_titre }}</label>
         <input type="text" id="c-parrain-lien" readonly>

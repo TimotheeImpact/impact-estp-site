@@ -1,0 +1,43 @@
+---
+layout: null
+permalink: /evenements.ics
+sitemap: false
+---
+{%- comment -%}
+  Agenda Impact ESTP à ajouter dans son agenda (Google, Outlook, iPhone) : webcal://impactestp.fr/evenements.ics
+  Généré depuis _data/evenements.yml (évènements sur une ou plusieurs journées). Lien proposé dans Mon profil > Mon agenda.
+{%- endcomment -%}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Impact ESTP//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Impact ESTP
+X-WR-CALDESC:Salons, forums et conférences du BTP et de l'énergie repérés par Impact ESTP
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+{%- for e in site.data.evenements %}
+{%- assign fin = e.fin | default: e.debut %}
+{%- assign fin_s = fin | date: "%s" | plus: 86400 %}
+{%- capture titre %}{% if e.impact %}[Impact] {% endif %}{{ e.titre }}{% endcapture %}
+{%- capture lieu %}{{ e.lieu }}{% if e.lieu and e.ville %}, {% endif %}{{ e.ville }}{% endcapture %}
+{%- capture desc %}{{ e.description | default: e.etudiants | default: "" }}{% if e.lien %} {{ e.lien }}{% endif %}{% endcapture %}
+BEGIN:VEVENT
+UID:{{ e.id }}@impactestp.fr
+DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
+DTSTART;VALUE=DATE:{{ e.debut | date: "%Y%m%d" }}
+DTEND;VALUE=DATE:{{ fin_s | date: "%Y%m%d" }}
+SUMMARY:{{ titre | strip | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" | strip_newlines }}
+{%- if lieu != "" %}
+LOCATION:{{ lieu | strip | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" | strip_newlines }}
+{%- endif %}
+{%- if desc != "" %}
+DESCRIPTION:{{ desc | strip | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" | strip_newlines | truncate: 600 }}
+{%- endif %}
+{%- if e.lien %}
+URL:{{ e.lien }}
+{%- endif %}
+END:VEVENT
+{%- endfor %}
+END:VCALENDAR
