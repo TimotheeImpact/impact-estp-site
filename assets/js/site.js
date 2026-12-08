@@ -133,6 +133,21 @@
       });
     });
     if (champOffres) champOffres.addEventListener('input', appliquerOffres);
+    // Offres arrivées par l'API (offres-api.js) : on les ajoute aux filtres et aux compteurs des boutons.
+    document.addEventListener('impact:offres', function () {
+      offresJobs = Array.prototype.slice.call(listeOffres.querySelectorAll('.job'));
+      textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
+      barreOffres.querySelectorAll('[data-off]').forEach(function (groupe) {
+        var g = groupe.getAttribute('data-off');
+        groupe.querySelectorAll('button').forEach(function (b) {
+          var v = b.getAttribute('data-filter');
+          var n = offresJobs.filter(function (j) { return v === 'all' || j.getAttribute('data-' + g) === v; }).length;
+          var s = b.querySelector('.off-n');
+          if (s) s.textContent = String(n);
+        });
+      });
+      appliquerOffres();
+    });
     // Menu « Région » : choisir une région remet le lieu sur « Partout » (et inversement)
     if (choixRegion) {
       choixRegion.addEventListener('change', function () {

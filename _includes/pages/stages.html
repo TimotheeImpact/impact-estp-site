@@ -66,6 +66,10 @@
     {%- endfor %}
     {%- endfor %}
   </div>
+  {%- if site.supabase_url != "" %}
+  {%- comment -%} Offres envoyées par les entreprises via l'API (supabase/17-api-offres.sql), ajoutées par offres-api.js. {%- endcomment -%}
+  <script type="application/json" id="offres-api-config">{"url": {{ site.supabase_url | jsonify }}, "cle": {{ site.supabase_cle | jsonify }}, "logos": {{ '/assets/img/logos/' | relative_url | jsonify }}, "fiches": {{ p | append: '/entreprises/' | relative_url | jsonify }}, "contact": {{ p | append: '/contact/' | relative_url | jsonify }}, "textes": {"voir": {{ t.offre.voir | jsonify }}, "postuler": {{ t.offre.postuler | jsonify }}, "debut": {{ t.offre.debut | jsonify }}, "badge": {{ ts.badge_direct | jsonify }}, "types": {{ ts.f_types | jsonify }}}, "entreprises": { {%- for e in site.entreprises -%}{{ e.slug | jsonify }}:{"nom":{{ e.nom | jsonify }},"logo":{{ e.logo | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%} }}</script>
+  {%- endif %}
   {%- if offres_jt.size > 0 %}
   <p class="off-jt">{% capture d %}{% include date-fr.html date=jt.releve %}{% endcapture %}{{ ts.jt_note | replace: "%date%", d }} <a href="{{ jt.lien }}">{{ ts.jt_tout }}</a></p>
   {%- endif %}

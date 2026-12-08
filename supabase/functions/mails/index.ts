@@ -142,6 +142,14 @@ async function hebdo() {
   const r = await fetch(`${SITE}/offres.json`, { headers: { 'Cache-Control': 'no-cache' } });
   if (!r.ok) return 'flux indisponible';
   const offres: Offre[] = await r.json();
+  // Offres envoyées par les entreprises via l'API (supabase/17-api-offres.sql), si la table existe.
+  const { data: api } = await sb.from('offres_api').select('id, entreprise_id, entreprise, titre, titre_en, type, lieu, expire_le').eq('statut', 'publiee');
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  for (const o of api ?? []) {
+    if (o.expire_le && o.expire_le < aujourdhui) continue;
+    const en = o.titre_en || o.titre;
+    offres.push({ id: `offre-api-${o.id}`, cle: o.type === 'alternance' ? 'alternance' : o.type === 'stage' ? 'stage' : 'emploi', entreprise: o.entreprise || o.entreprise_id, titre: { fr: o.titre, en, it: en, de: en }, lieu: o.lieu || '' });
+  }
   const { data: connues } = await sb.from('offres_connues').select('id');
   const deja = new Set((connues ?? []).map((o) => o.id));
   const nouvelles = offres.filter((o) => !deja.has(o.id));

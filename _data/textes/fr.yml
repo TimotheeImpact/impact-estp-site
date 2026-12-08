@@ -270,6 +270,7 @@ stages:
   aucune: "Aucune offre pour ce choix."
   reinit: "Tout afficher"
   badge_impact: "Offre Impact"
+  badge_direct: "En direct de l'entreprise"
   jt_badges: { ciblee: "Ciblée ESTP", partenaire: "Partenaire ESTP", reseau: "Réseau école" }
   jt_note: "Les offres JobTeaser s'ouvrent avec ton compte ESTP. Relevé du %date%."
   jt_tout: "Tout voir sur JobTeaser"

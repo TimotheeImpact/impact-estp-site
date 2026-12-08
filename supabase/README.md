@@ -116,3 +116,13 @@ Coller `supabase/16-notifications-entreprises.sql` dans SQL Editor > New query >
 - l'élève reçoit un mail quand l'entreprise répond à sa question ;
 - l'entreprise reçoit un mail quand Impact publie une question (statut `publiee`) ;
 - les abonnés d'une entreprise reçoivent un mail quand elle publie une actualité ou met à jour son encart Recrutement (au plus un par entreprise et par jour).
+
+## API des offres (SQL 17, 2026-12-08)
+
+Les entreprises branchent leurs offres elles-mêmes (documentation publique : /api/).
+
+1. **SQL** : coller `supabase/17-api-offres.sql` dans SQL Editor > New query > Run (la fonction `offres` est déployée par Claude, « Verify JWT » décoché).
+2. **Donner une clé à une entreprise** : dans SQL Editor, `select public.creer_cle_api('groupe-adp', 'Groupe ADP', 'Clé principale');` (le premier mot = nom de la fiche entreprise sur le site). La clé s'affiche une seule fois : la copier et l'envoyer. Pour couper une clé : Table Editor > `entreprises_cles_api` > `active = false`.
+3. **Brancher un flux d'offres** (le plus simple pour l'entreprise) : Table Editor > `entreprises_flux` > Insert : `entreprise_id`, `entreprise` (nom affiché), `url` (https). Relu toutes les heures ; `dernier_resultat` dit ce qui s'est passé.
+4. **Retirer une offre à la main** : Table Editor > `offres_api` > `statut = retiree`.
+5. **Chiffres par entreprise** (vues, clics, candidatures, taux de clic) : `select * from public.stats_offres('2026-12-01');`
