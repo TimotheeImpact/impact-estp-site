@@ -95,6 +95,7 @@
   {%- if page.jeux %}<script src="{{ '/assets/js/jeux.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.outil %}<script src="{{ '/assets/js/outils.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.annee %}<script src="{{ '/assets/js/annee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {%- if site.supabase_url != "" and page.url contains "/stages/" %}<script src="{{ '/assets/js/offres-api.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

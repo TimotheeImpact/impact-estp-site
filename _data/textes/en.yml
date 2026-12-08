@@ -270,6 +270,7 @@ stages:
   aucune: "No offers match this choice."
   reinit: "Show all"
   badge_impact: "Impact offer"
+  badge_direct: "Direct from the company"
   jt_badges: { ciblee: "ESTP-targeted", partenaire: "ESTP partner", reseau: "School network" }
   jt_note: "JobTeaser offers open with your ESTP account. Listed on %date%."
   jt_tout: "See everything on JobTeaser"
