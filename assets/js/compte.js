@@ -827,7 +827,7 @@
     if (evenement === 'SIGNED_OUT') return;
     if (session && session.user && (!utilisateur || utilisateur.id !== session.user.id)) {
       demarre = true;
-      if (window.location.hash && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (/=/.test(window.location.hash) && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
       // Supabase conseille de ne pas l'appeler directement dans ce rappel : on attend la fin de l'évènement.
       window.setTimeout(function () { entrer(session); }, 0);
     }

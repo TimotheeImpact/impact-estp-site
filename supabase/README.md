@@ -126,3 +126,12 @@ Les entreprises branchent leurs offres elles-mêmes (documentation publique : /a
 3. **Brancher un flux d'offres** (le plus simple pour l'entreprise) : Table Editor > `entreprises_flux` > Insert : `entreprise_id`, `entreprise` (nom affiché), `url` (https). Relu toutes les heures ; `dernier_resultat` dit ce qui s'est passé.
 4. **Retirer une offre à la main** : Table Editor > `offres_api` > `statut = retiree`.
 5. **Chiffres par entreprise** (vues, clics, candidatures, taux de clic) : `select * from public.stats_offres('2026-12-01');`
+
+## Évènements des assos dans Mon agenda (SQL 18, 2026-12-09)
+
+LeaderPlanning ne partage pas ses évènements : les assos publient donc elles-mêmes sur Impact (bloc « Mes assos » de Mon profil).
+
+1. **SQL** : coller `supabase/18-assos.sql` dans SQL Editor > New query > Run (la fonction `mails` est mise à jour par Claude).
+2. **Valider une asso** : un membre (BDE, BDS…) demande l'accès depuis Mon profil, tu reçois un mail « Asso : demande d'accès ». Table Editor > `assos_demandes` : `statut = valide` (ou `refuse`). L'asso et l'accès sont créés tout seuls et le membre reçoit un mail.
+3. **Retirer un évènement** : Table Editor > `assos_evenements` > `statut = retire`. **Cacher une asso** : `assos` > `active = false`. **Retirer un accès** : supprimer la ligne dans `assos_membres`.
+4. Ajouter une asso à la liste sans demande (pour que les élèves la suivent dès le départ) : `insert into public.assos (id, nom) values ('bde-estp', 'BDE ESTP');`
