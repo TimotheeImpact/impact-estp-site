@@ -24,7 +24,7 @@ layout: default
     {%- endif %}
     <p class="intro">{{ page.presentation }}</p>
   </div>
-  <span class="plate big co-plate"><img src="{{ logo }}" alt="{{ page.nom }}"></span>
+  <span class="plate big co-plate">{% if page.logo and page.logo != "" %}<img src="{{ logo }}" alt="{{ page.nom }}">{% else %}<span class="plate-nom">{{ page.nom }}</span>{% endif %}</span>
 </div>
 
 <div class="split">
@@ -35,7 +35,7 @@ layout: default
         {%- for e in page.episodes %}
         <a class="card" href="#postuler" data-statut="a-venir">
           <div class="thumb upcoming">
-            <span class="plate"><img src="{{ logo }}" alt="{{ page.nom }}" loading="lazy"></span>
+            <span class="plate">{% if page.logo and page.logo != "" %}<img src="{{ logo }}" alt="{{ page.nom }}" loading="lazy">{% else %}<span class="plate-nom">{{ page.nom }}</span>{% endif %}</span>
             <span class="stamp">{{ e.statut | default: t.carte.a_venir }}</span>
           </div>
           <div class="body">

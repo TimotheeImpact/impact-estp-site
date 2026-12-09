@@ -2230,3 +2230,4 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .blocs-poignee svg { stroke-width: 3.2; }
 .blocs-fleche:disabled { opacity: 0.35; cursor: default; }
 .blocs-saisi { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); z-index: 3; }
+.plate-nom { font: 800 clamp(1.1rem, 3vw, 1.9rem)/1 var(--font-display); color: #10262e; letter-spacing: -.01em; }
