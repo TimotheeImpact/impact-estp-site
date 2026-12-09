@@ -8,6 +8,7 @@
 //   mode "question_reponse"    : l'entreprise a répondu à la question d'un élève (SQL 16)
 //   mode "question_entreprise" : Impact a publié une question, l'entreprise est invitée à répondre (SQL 16)
 //   mode "abonnes"             : actualité ou recrutement d'une entreprise suivie, aux abonnés (SQL 16)
+//   mode "asso_demande" / "asso_valide" : demande d'accès asso (alerte à contact@), puis accès validé (mail au membre) (SQL 18)
 // Réglage : Edge Functions > Secrets > SMTP_PASS = mot de passe de la boîte contact@impactestp.fr (OVH).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import nodemailer from 'npm:nodemailer@6.9.16';
@@ -312,9 +313,8 @@ async function assoValide(id: number) {
   const { data: a } = d.asso_id ? await sb.from('assos').select('nom').eq('id', d.asso_id).maybeSingle() : { data: null };
   const l = langueDe(e?.langue);
   const t = PA[l] ?? PA.fr;
-  const prefixe = l === 'fr' ? '' : `/${l}`;
   await envoyer(mail, t.s, gabarit(l, e?.prenom ?? '', `<p style="margin:0 0 16px">${t.c.replace('%a', echap(a?.nom || d.nom_asso || ''))}</p>`,
-    { url: `https://impactestp.fr${prefixe}/mon-profil/#assos`, texte: t.b }));
+    { url: `${SITE}${prefixe(l)}/mon-profil/#assos`, texte: t.b }));
   return 'envoye';
 }
 
