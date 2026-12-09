@@ -142,6 +142,31 @@
     });
   };
 
+  // Évènements publics des assos que l'élève suit (supabase/18-assos.sql, bloc « Mes assos » de Mon profil).
+  var evtsAssos = function () {
+    var vide = function () { return []; };
+    return api('/rest/v1/assos_abonnes?select=asso_id').then(function (r) { return r.ok ? r.json() : []; }).then(function (ab) {
+      var ids = (ab || []).map(function (x) { return x.asso_id; }).filter(function (x) { return /^[a-z0-9-]+$/.test(x); });
+      if (!ids.length) return [];
+      var liste = '(' + ids.join(',') + ')';
+      return Promise.all([
+        api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,asso_id&statut=eq.publie&asso_id=in.' + liste + '&order=debut.asc&limit=300').then(function (r) { return r.ok ? r.json() : []; }),
+        api('/rest/v1/assos?select=id,nom&id=in.' + liste).then(function (r) { return r.ok ? r.json() : []; })
+      ]).then(function (res) {
+        var noms = {};
+        (res[1] || []).forEach(function (a) { noms[a.id] = a.nom; });
+        return (res[0] || []).map(function (e) {
+          var d = new Date(e.debut), f = new Date(e.fin);
+          if (isNaN(d) || isNaN(f)) return null;
+          return { debut: d, fin: f, journee: false, asso: true, assoNom: noms[e.asso_id] || '', titre: e.titre, lieu: e.lieu || '', ville: '', lien: /^https:\/\//.test(e.lien || '') ? e.lien : '' };
+        }).filter(Boolean);
+      });
+    }).catch(vide);
+  };
+  var evtsTous = function () {
+    return Promise.all([evtsImpact(), evtsAssos()]).then(function (r) { return r[0].concat(r[1]); });
+  };
+
   var ranger = function (cours, impact) {
     if (cours) brutCours = cours;
     if (impact) brutImpact = impact;
@@ -178,8 +203,9 @@
         b.appendChild(el('span', 'agenda-jour-num', String(d.getDate())));
         var points = el('span', 'agenda-points');
         var items = parJour[k] || [];
-        var nCours = items.filter(function (x) { return !x.impact; }).length;
+        var nCours = items.filter(function (x) { return !x.impact && !x.asso; }).length;
         if (nCours) points.appendChild(el('span', 'agenda-point'));
+        if (items.some(function (x) { return x.asso; })) points.appendChild(el('span', 'agenda-point agenda-point-asso'));
         if (items.some(function (x) { return x.impact; })) points.appendChild(el('span', 'agenda-point agenda-point-impact'));
         b.appendChild(points);
         b.addEventListener('click', function () { choisi = d; dessiner(); });
@@ -205,7 +231,7 @@
     var maintenant = new Date();
     var items = parJour[cleJour(choisi)] || [];
     items.forEach(function (x) {
-      var li = el('li', 'agenda-item ' + (x.impact ? 'agenda-impact' : teinte(x.titre)));
+      var li = el('li', 'agenda-item ' + (x.impact ? 'agenda-impact' : x.asso ? 'agenda-asso' : teinte(x.titre)));
       if (!x.journee && x.fin <= maintenant) li.classList.add('agenda-fini');
       if (!x.journee && x.debut <= maintenant && x.fin > maintenant) li.classList.add('agenda-encours');
       var h = el('span', 'agenda-heures');
@@ -214,12 +240,14 @@
       li.appendChild(h);
       var corps = el('span', 'agenda-corps');
       if (x.impact && x.lien) { var a = el('a', 'agenda-t', x.titre); a.href = x.lien; corps.appendChild(a); }
+      else if (x.asso && x.lien) { var ax = el('a', 'agenda-t', x.titre); ax.href = x.lien; ax.rel = 'noopener'; ax.target = '_blank'; corps.appendChild(ax); }
       else corps.appendChild(el('span', 'agenda-t', x.titre));
       var meta = [];
       if (x.lieu) meta.push(x.lieu);
       if (meta.length) corps.appendChild(el('span', 'agenda-l', meta.join(' · ')));
       li.appendChild(corps);
       if (x.impact) li.appendChild(el('span', 'agenda-badge' + (x.vais ? ' agenda-badge-vais' : ''), x.vais ? txt('jy_vais') : 'Impact'));
+      else if (x.asso) li.appendChild(el('span', 'agenda-badge agenda-badge-asso', x.assoNom || txt('asso')));
       else if (li.classList.contains('agenda-encours')) li.appendChild(el('span', 'agenda-badge agenda-badge-live', txt('maintenant')));
       liste.appendChild(li);
     });
@@ -232,7 +260,7 @@
     var p = $('agenda-prochain');
     vider(p);
     var maintenant = new Date();
-    var cours = tout.filter(function (x) { return !x.impact && !x.journee && x.fin > maintenant; });
+    var cours = tout.filter(function (x) { return !x.impact && !x.asso && !x.journee && x.fin > maintenant; });
     var x = cours[0];
     if (!x) { p.hidden = true; return; }
     var etiquette;
@@ -299,7 +327,7 @@
             return r.json().then(function (d) { return r.ok ? d : { erreur: d && d.erreur === 'ecole' ? txt('erreur_ecole') : txt('erreur_lecture') }; });
           }).catch(function () { return { erreur: txt('erreur_lecture') }; })
         : Promise.resolve({ evenements: [] });
-      return Promise.all([cours, evtsImpact()]).then(function (res) {
+      return Promise.all([cours, evtsTous()]).then(function (res) {
         limite = res[0].jusqu ? new Date(res[0].jusqu) : null;
         deduireZone(res[0].evenements);
         $('agenda-zone').value = zone();
@@ -312,7 +340,7 @@
       });
     }).catch(function () {
       relier.hidden = true;
-      evtsImpact().then(function (impact) { $('agenda-zone').value = zone(); ranger([], impact); dessiner(); });
+      evtsTous().then(function (impact) { $('agenda-zone').value = zone(); ranger([], impact); dessiner(); });
     });
   };
 
@@ -358,6 +386,8 @@
     if (++essais < 20) window.setTimeout(demarrer, 500);
   };
   demarrer();
+  // Une asso suivie ou retirée dans « Mes assos », ou un évènement publié : on recharge.
+  document.addEventListener('impact:assos', function () { if (!bloc.hidden) charger(); });
   // Rafraîchit « maintenant » et le prochain cours chaque minute.
   window.setInterval(function () { if (!bloc.hidden && tout.length) { auj = minuit(new Date()); dessinerJournee(); dessinerProchain(); } }, 60000);
 })();
