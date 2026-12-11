@@ -1,0 +1,88 @@
+---
+layout: default
+---
+{%- comment -%}
+  Aperçu privé d'une page entreprise, préparé pour une entreprise en discussion avec Impact ESTP.
+  Même présentation qu'une fiche entreprise (_layouts/entreprise.html), mais les interviews sont des épisodes proposés (page.episodes).
+  La page n'est liée nulle part et n'est pas indexée (noindex, hors plan du site et recherche : réglages de la collection « apercus » dans _config.yml).
+{%- endcomment -%}
+{%- assign t = site.data.textes.fr -%}
+{%- capture site_court -%}{{ page.site_web | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first }}{%- endcapture -%}
+{%- assign logo = '/assets/img/logos/' | append: page.logo | relative_url -%}
+
+<aside class="fun-fact" aria-label="Aperçu">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+  <p><span class="fun-fact-lab">Aperçu privé</span> Voici à quoi ressemblera la page {{ page.de_nom | default: page.nom }} sur Impact ESTP. Les épisodes sont des propositions, à choisir ensemble. Cette page n'est pas publique.</p>
+</aside>
+
+<div class="page-head co-head">
+  <div>
+    <p class="label">{{ page.label | default: t.entreprise.label }}{% if page.secteur != "" %} · {{ page.secteur }}{% endif %}</p>
+    <h1>{{ page.nom }}</h1>
+    {%- if page.nom_complet and page.nom_complet != "" %}
+    <p class="co-full">{{ page.nom_complet }}</p>
+    {%- endif %}
+    <p class="intro">{{ page.presentation }}</p>
+  </div>
+  <span class="plate big co-plate">{% if page.logo and page.logo != "" %}<img src="{{ logo }}" alt="{{ page.nom }}">{% else %}<span class="plate-nom">{{ page.nom }}</span>{% endif %}</span>
+</div>
+
+<div class="split">
+  <div>
+    <section class="co-section" aria-labelledby="t-co-interviews">
+      <h2 id="t-co-interviews">{{ page.titre_episodes | default: "Les interviews" }}</h2>
+      <div class="grid two">
+        {%- for e in page.episodes %}
+        <a class="card" href="#postuler" data-statut="a-venir">
+          <div class="thumb upcoming">
+            <span class="plate">{% if page.logo and page.logo != "" %}<img src="{{ logo }}" alt="{{ page.nom }}" loading="lazy">{% else %}<span class="plate-nom">{{ page.nom }}</span>{% endif %}</span>
+            <span class="stamp">{{ e.statut | default: t.carte.a_venir }}</span>
+          </div>
+          <div class="body">
+            <h3>{{ e.titre }}</h3>
+            <p class="who"><span class="who-role">{{ e.poste }}, {{ page.nom }}</span></p>
+            <p class="when soon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3" width="12.5" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.75 6.5h12.5M5 1.5v3M11 1.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{{ e.quand | default: "Bientôt" }}</p>
+            <div class="tags"><span class="tag pod"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13" width="4.5" height="7" rx="2" fill="currentColor"/></svg>Podcast</span><span class="tag studio">{{ page.tag_lieu | default: t.carte.en_studio }}</span></div>
+          </div>
+        </a>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <div class="postuler mt-28" id="postuler">
+      <div class="postuler-txt">
+        <p class="label">{{ page.cta_label | default: t.interview.postuler_label }}</p>
+        <p class="postuler-t">{{ page.cta_titre | default: t.interview.postuler_titre | replace: "%entreprise%", page.nom }}</p>
+        <p class="postuler-s">{{ page.cta_texte | default: t.interview.postuler_texte | replace: "%entreprise%", page.nom }}</p>
+      </div>
+      <div class="postuler-actions">
+        <a class="btn primary" href="{{ '/contact/' | relative_url }}?objet={{ page.cta_objet | default: 'Candidature spontanée' | uri_escape }}&amp;offre={{ page.nom | uri_escape }}">{{ page.cta_btn | default: t.interview.postuler_btn | replace: "%entreprise%", page.nom }}</a>
+      </div>
+    </div>
+
+    {% include podcast-bande.html titre=t.podcast.bande_titre texte=t.podcast.bande_texte %}
+
+    {%- assign texte = content | strip %}
+    {%- if texte != "" %}
+    <div class="prose mt-28">{{ content }}</div>
+    {%- endif %}
+
+    <section class="co-section" aria-labelledby="t-co-offres">
+      <h2 id="t-co-offres">{{ page.titre_offres | default: t.entreprise.stages }}</h2>
+      <div class="empty">
+        <p>{{ page.texte_offres | default: "Les offres de stage et d'alternance de %nom% apparaîtront ici, juste sous ses interviews." | replace: "%nom%", page.nom }}</p>
+        <p class="mt-14"><a class="btn" href="{{ '/stages/' | relative_url }}">{{ t.commun.rejoindre_vivier }}</a></p>
+      </div>
+    </section>
+  </div>
+
+  <aside class="facts" aria-label="{{ t.entreprise.fiche_aria }}">
+    <div><p class="label">{{ page.label | default: t.entreprise.label }}</p><div class="v">{{ page.nom_complet | default: page.nom }}</div></div>
+    {%- if page.secteur != "" %}<div><p class="label">{{ t.entreprise.secteur }}</p><div class="v">{{ page.secteur }}</div></div>{% endif %}
+    {%- if page.ou and page.ou != "" %}<div><p class="label">{{ t.entreprise.ou }}</p><div class="v">{{ page.ou }}</div></div>{% endif %}
+    {%- if page.quand and page.quand != "" %}<div><p class="label">Quand</p><div class="v">{{ page.quand }}</div></div>{% endif %}
+    {%- if page.site_web != "" %}<div><p class="label">{{ t.entreprise.site_web }}</p><div class="v"><a href="{{ page.site_web }}">{{ site_court }}</a></div></div>{% endif %}
+    <div><p class="label">{{ t.entreprise.sur_impact }}</p><div class="v">{{ page.episodes.size }} {{ page.sur_impact | default: "interviews à venir" }}</div></div>
+    <div><p class="label">{{ t.commun.tu_cherches_stage }}</p><div class="v"><a href="{{ '/stages/' | relative_url }}">{{ t.commun.rejoins_vivier }}</a></div></div>
+  </aside>
+</div>

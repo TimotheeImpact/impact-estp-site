@@ -86,7 +86,8 @@
     var textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
     var compteOffres = document.getElementById('off-compte');
     var champOffres = document.getElementById('off-q');
-    var etatOffres = { type: 'all', zone: 'all' };
+    var etatOffres = { type: 'all', zone: 'all', region: 'all' };
+    var choixRegion = document.getElementById('off-region');
     var choisirOffres = function (g, v) {
       var groupe = barreOffres.querySelector('[data-off="' + g + '"]');
       if (!groupe) return;
@@ -101,6 +102,7 @@
       offresJobs.forEach(function (j, i) {
         var ok = (etatOffres.type === 'all' || j.getAttribute('data-type') === etatOffres.type) &&
           (etatOffres.zone === 'all' || j.getAttribute('data-zone') === etatOffres.zone) &&
+          (etatOffres.region === 'all' || j.getAttribute('data-region') === etatOffres.region) &&
           mots.every(function (m) { return textesOffres[i].indexOf(m) !== -1; });
         j.hidden = !ok;
         if (ok) n++;
@@ -118,6 +120,7 @@
       r.addEventListener('click', function () {
         choisirOffres('type', 'all');
         choisirOffres('zone', 'all');
+        etatOffres.region = 'all'; if (choixRegion) choixRegion.value = 'all';
         if (champOffres) champOffres.value = '';
         appliquerOffres();
       });
@@ -130,8 +133,35 @@
       });
     });
     if (champOffres) champOffres.addEventListener('input', appliquerOffres);
+    // Offres arrivées par l'API (offres-api.js) : on les ajoute aux filtres et aux compteurs des boutons.
+    document.addEventListener('impact:offres', function () {
+      offresJobs = Array.prototype.slice.call(listeOffres.querySelectorAll('.job'));
+      textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
+      barreOffres.querySelectorAll('[data-off]').forEach(function (groupe) {
+        var g = groupe.getAttribute('data-off');
+        groupe.querySelectorAll('button').forEach(function (b) {
+          var v = b.getAttribute('data-filter');
+          var n = offresJobs.filter(function (j) { return v === 'all' || j.getAttribute('data-' + g) === v; }).length;
+          var s = b.querySelector('.off-n');
+          if (s) s.textContent = String(n);
+        });
+      });
+      appliquerOffres();
+    });
+    // Menu « Région » : choisir une région remet le lieu sur « Partout » (et inversement)
+    if (choixRegion) {
+      choixRegion.addEventListener('change', function () {
+        etatOffres.region = choixRegion.value;
+        if (choixRegion.value !== 'all') choisirOffres('zone', 'all');
+        appliquerOffres();
+      });
+      barreOffres.querySelectorAll('[data-off="zone"] button').forEach(function (b) {
+        b.addEventListener('click', function () { if (b.getAttribute('data-filter') !== 'all' && etatOffres.region !== 'all') { etatOffres.region = 'all'; choixRegion.value = 'all'; appliquerOffres(); } });
+      });
+    }
     var paOffres = new URLSearchParams(window.location.search);
-    if (paOffres.get('type') || paOffres.get('lieu')) {
+    if (paOffres.get('type') || paOffres.get('lieu') || paOffres.get('region')) {
+      if (paOffres.get('region') && choixRegion) { choixRegion.value = paOffres.get('region').replace(/[^a-z-]/g, ''); etatOffres.region = choixRegion.value || 'all'; }
       if (paOffres.get('type')) choisirOffres('type', paOffres.get('type').replace(/[^a-z]/g, ''));
       if (paOffres.get('lieu')) choisirOffres('zone', paOffres.get('lieu').replace(/[^a-z]/g, ''));
       appliquerOffres();
@@ -152,6 +182,42 @@
       f.loading = 'lazy';
       z.replaceChildren(f);
       z.classList.add('charge');
+    });
+  });
+
+  // Cartes d'interview : l'extrait vidéo s'anime au survol de la souris (ou au clavier), sans le son.
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.querySelectorAll('.card .thumb-apercu').forEach(function (v) {
+      var carte = v.closest('.card');
+      var jouer = function () {
+        if (!v.src) v.src = v.getAttribute('data-src');
+        var pr = v.play();
+        if (pr && pr.then) pr.then(function () { v.classList.add('joue'); }).catch(function () { /* l'image reste */ });
+      };
+      var stop = function () { v.pause(); v.classList.remove('joue'); };
+      carte.addEventListener('mouseenter', jouer);
+      carte.addEventListener('focus', jouer);
+      carte.addEventListener('mouseleave', stop);
+      carte.addEventListener('blur', stop);
+    });
+  }
+
+  // Bouton son des extraits vidéo (accueil, fiche interview) : n'apparaît que si la vidéo a une piste audio.
+  document.querySelectorAll('.son-video[data-cible]').forEach(function (b) {
+    var v = document.getElementById(b.getAttribute('data-cible'));
+    if (!v) return;
+    var aDuSon = function () { return v.mozHasAudio || (v.audioTracks && v.audioTracks.length > 0) || v.webkitAudioDecodedByteCount > 0; };
+    var verifier = function () { if (aDuSon()) b.hidden = false; };
+    v.addEventListener('playing', function () { window.setTimeout(verifier, 800); });
+    v.addEventListener('loadedmetadata', verifier);
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      v.muted = !v.muted;
+      if (!v.muted) { v.currentTime = 0; v.play().catch(function () { v.muted = true; }); }
+      b.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+      b.setAttribute('aria-label', b.getAttribute(v.muted ? 'data-on' : 'data-off'));
+      b.classList.toggle('actif', !v.muted);
     });
   });
 
@@ -212,6 +278,34 @@
   if (merci) {
     var envoye = params.get('formulaire');
     if (envoye && /^[a-z]+$/.test(envoye) && merci.getAttribute('data-' + envoye)) merci.textContent = merci.getAttribute('data-' + envoye);
+  }
+
+  // Bulle « Une question ? » : envoi sans quitter la page (FormSubmit AJAX), sinon envoi classique
+  var bulle = document.getElementById('bulle-q');
+  if (bulle) {
+    var bForm = bulle.querySelector('form');
+    var bEtat = bulle.querySelector('.bulle-q-etat');
+    bulle.addEventListener('toggle', function () {
+      if (bulle.open) { var ta = bulle.querySelector('textarea'); if (ta) ta.focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bulle.open) bulle.open = false; });
+    bForm.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      var bouton = bForm.querySelector('button[type="submit"]');
+      bouton.disabled = true;
+      bEtat.textContent = bEtat.getAttribute('data-envoi');
+      var donnees = {};
+      new FormData(bForm).forEach(function (v, k) { if (k !== '_next') donnees[k] = v; });
+      fetch(bForm.getAttribute('data-ajax'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(donnees) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (r) {
+          if (r && (r.success === true || r.success === 'true')) { bEtat.textContent = bEtat.getAttribute('data-ok'); bForm.reset(); }
+          else throw new Error('ko');
+        })
+        .catch(function () { bEtat.textContent = bEtat.getAttribute('data-ko'); })
+        .then(function () { bouton.disabled = false; });
+    });
   }
 
   // Liens vers d'autres sites (réseaux sociaux, YouTube, partenaires) ouverts dans un nouvel onglet
@@ -352,18 +446,46 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuLangue.open) { menuLangue.open = false; menuLangue.querySelector('summary').focus(); } });
   }
 
-  // Bouton clair / sombre : le thème clair est celui par défaut, le choix est retenu dans ce navigateur
-  var boutonTheme = document.querySelector('.theme-toggle');
-  if (boutonTheme) {
-    var racine = document.documentElement;
-    boutonTheme.setAttribute('aria-pressed', racine.getAttribute('data-theme') === 'sombre' ? 'true' : 'false');
-    boutonTheme.addEventListener('click', function () {
-      var sombre = boutonTheme.getAttribute('aria-pressed') !== 'true';
-      if (sombre) racine.setAttribute('data-theme', 'sombre'); else racine.removeAttribute('data-theme');
-      boutonTheme.setAttribute('aria-pressed', sombre ? 'true' : 'false');
+  // Paramètres du site : thème sombre / clair (sombre par défaut) et lecture auto des vidéos, retenus dans ce navigateur
+  var racineR = document.documentElement;
+  var boutonsTheme = document.querySelectorAll('[data-theme-choix]');
+  var majTheme = function () {
+    var sombre = racineR.getAttribute('data-theme') === 'sombre';
+    boutonsTheme.forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-theme-choix') === 'sombre') === sombre ? 'true' : 'false'); });
+  };
+  boutonsTheme.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sombre = b.getAttribute('data-theme-choix') === 'sombre';
+      if (sombre) racineR.setAttribute('data-theme', 'sombre'); else racineR.removeAttribute('data-theme');
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', sombre ? '#0b1a1f' : '#eff5f1');
       try { window.localStorage.setItem('theme', sombre ? 'sombre' : 'clair'); } catch (e) {}
+      majTheme();
+    });
+  });
+  majTheme();
+  // « Paramètres du compte » : sur Mon profil, ouvre le panneau du compte au lieu de recharger la page
+  var ouvrirCompte = function () {
+    var d = document.getElementById('c-compte');
+    if (!d) return false;
+    d.open = true;
+    var r = document.querySelector('details.reglages-site'); if (r) r.open = false;
+    d.scrollIntoView({ block: 'center' });
+    return true;
+  };
+  document.querySelectorAll('.reglages-compte').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (ouvrirCompte()) e.preventDefault(); });
+  });
+  if (/[?&]reglages\b/.test(window.location.search)) window.setTimeout(ouvrirCompte, 600);
+  var caseAuto = document.getElementById('reglage-autoplay');
+  var arreterAuto = function () { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); };
+  if (racineR.classList.contains('sans-autoplay')) arreterAuto();
+  if (caseAuto) {
+    caseAuto.checked = !racineR.classList.contains('sans-autoplay');
+    caseAuto.addEventListener('change', function () {
+      try { window.localStorage.setItem('autoplay', caseAuto.checked ? 'oui' : 'non'); } catch (e) {}
+      racineR.classList.toggle('sans-autoplay', !caseAuto.checked);
+      if (!caseAuto.checked) arreterAuto(); else window.location.reload();
     });
   }
 

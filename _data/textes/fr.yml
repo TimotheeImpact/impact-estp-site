@@ -3,6 +3,13 @@
 # Les balises <b>…</b> mettent un mot en gras.
 
 commun:
+  parametres: "Paramètres"
+  langue: "Langue"
+  theme: "Thème"
+  sombre: "Sombre"
+  clair: "Clair"
+  lecture_auto: "Lecture auto des vidéos"
+  reglages_compte: "Paramètres du compte"
   aller_contenu: "Aller au contenu"
   accueil_alt: "Impact ESTP, accueil"
   nav_principale: "Navigation principale"
@@ -62,6 +69,18 @@ carte:
   partenaire: "Collaboration commerciale"
   francais: "Français"
   italien: "Italien"
+
+fil_reels:
+  aria: "Fil de réels"
+  voir_interview: "Voir l'interview"
+  voir: "Voir"
+  postuler: "Postuler chez %e"
+  son_on: "Activer le son"
+  son_off: "Couper le son"
+  partager: "Partager"
+  copie: "Lien copié"
+  glisse: "Glisse vers le haut pour la suite"
+  tout_voir: "Voir tous les réels"
 
 accueil:
   reels:
@@ -239,6 +258,8 @@ stages:
   intro: "Stages, alternances et premiers emplois de la construction et de l'énergie. Filtre, clique, postule."
   filtre_type: "Type"
   filtre_lieu: "Lieu"
+  filtre_region: "Région"
+  toutes_regions: "Toutes les régions"
   f_types: { tous: "Tout", stage: "Stage", alternance: "Alternance", emploi: "Emploi" }
   f_zones: { tous: "Partout", idf: "Île-de-France", regions: "Régions", etranger: "À l'étranger" }
   recherche_offres: "Un métier, une entreprise, une ville…"
@@ -249,6 +270,7 @@ stages:
   aucune: "Aucune offre pour ce choix."
   reinit: "Tout afficher"
   badge_impact: "Offre Impact"
+  badge_direct: "En direct de l'entreprise"
   jt_badges: { ciblee: "Ciblée ESTP", partenaire: "Partenaire ESTP", reseau: "Réseau école" }
   jt_note: "Les offres JobTeaser s'ouvrent avec ton compte ESTP. Relevé du %date%."
   jt_tout: "Tout voir sur JobTeaser"
@@ -268,7 +290,7 @@ stages:
   offres_impact_titre: "Les offres Impact"
   offres_impact_intro: "Des offres que nous dénichons nous-mêmes, souvent auprès des entreprises passées au micro."
   jt_titre: "Les offres de l'ESTP sur JobTeaser"
-  jt_intro: "L'école publie ses offres sur JobTeaser, en trois catégories. Les voici, relevées le 10 octobre 2026 ; pour postuler, connecte-toi à JobTeaser avec ton compte ESTP."
+  jt_intro: "L'école publie ses offres sur JobTeaser, en trois catégories."
   jt_nombre: "offres"
   jt_btn: "Voir les offres sur JobTeaser"
   jt_acces: "Connexion avec ton compte ESTP."
@@ -379,7 +401,7 @@ formulaire:
     - { v: "Organiser un évènement avec Impact", l: "Organiser un évènement avec Impact" }
     - { v: "Signaler un problème", l: "Signaler un problème (vidéo, montage, droits)" }
     - { v: "Autre demande", l: "Autre demande" }
-  structure: "École ou entreprise (facultatif)"
+  structure: "École ou entreprise"
   consent_contact: "J'accepte qu'Impact ESTP utilise ces informations pour répondre à mon message (<a href=\"%lien%\">confidentialité</a>)."
   envoyer: "Envoyer"
   contact_ferme: "Le formulaire ouvre très bientôt. En attendant, écris-nous par e-mail."
@@ -404,11 +426,11 @@ presse:
   rubrique: "Rubrique"
   rubrique_aria: "Filtrer par rubrique"
   toutes: "Toutes"
-  vide: "Le premier article sort le %date%. Ensuite, un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
-  vide_sans_date: "La rédaction prépare son premier article, avec un objectif : un nouvel article chaque mois. En attendant, toutes nos interviews sont <a href=\"%lien%\">en vidéo</a>."
+  vide: "Le premier article sort le %date%."
+  vide_sans_date: "La rédaction prépare son premier article, avec un objectif : un nouvel article chaque mois."
   formats_label: "Nos articles"
   formats_titre: "Quatre types d'articles"
-  formats_intro: "La rédaction écrit quatre types d'articles, publiés à tour de rôle : un par mois, donc chaque type revient tous les quatre mois. Dans tous les cas, l'article répond à une question simple : qu'est-ce qu'un étudiant ingénieur apprend en le lisant ?"
+  formats_intro: "La rédaction écrit quatre types d'articles, publiés à tour de rôle : un par mois, donc chaque type revient tous les quatre mois."
   semaine: "Type"
   rubriques_label: "Nos sujets"
   rubriques_titre: "Cinq rubriques"
@@ -501,7 +523,7 @@ apropos:
   estp_titre: "L'ESTP en bref"
   estp:
     - "L'ESTP est la grande école d'ingénieurs de la construction. Fondée en 1891 par Léon Eyrolles et reconnue par l'État depuis 1921, elle forme les ingénieurs et les cadres du bâtiment, des travaux publics et de l'énergie sur six campus : Cachan, Paris, Dijon, Troyes, Orléans et Aix-en-Provence."
-    - "Plus de 50 000 diplômés travaillent aujourd'hui dans le secteur, réunis dans l'association ESTP Alumni. Impact ESTP est une association d'étudiants de l'école, créée avec son accord."
+    - "Plus de 50 000 diplômés travaillent aujourd'hui dans le secteur, réunis dans l'association ESTP Alumni."
   estp_site: "https://www.estp.fr/"
   estp_site_btn: "Le site de l'ESTP"
   estp_alumni_btn: "ESTP Alumni, le réseau des diplômés"
@@ -656,7 +678,7 @@ compte:
   - v: Emploi
     l: Emploi (CDI ou CDD)
   cand_titre: "Mes candidatures"
-  cand_vide: "Tu n'as pas encore postulé. Sous chaque interview et chaque offre Impact, le bouton « Postuler en un clic » envoie ton profil et ton CV."
+  cand_vide: "Tu n'as pas encore postulé."
   bord_titre: "Ton tableau de bord"
   jauge_label: "Ton profil est complet à"
   complet: "Ton profil est complet : tu peux postuler en un clic sous les interviews et les offres Impact."
@@ -669,6 +691,7 @@ compte:
   nav_aria: "Sections de ton espace"
   nav_profil: "Mon profil"
   nav_compte: "Mon compte"
+  reglages: "Paramètres"
   groupe_qui: "Qui es-tu ?"
   groupe_recherche: "Ce que tu cherches"
   groupe_presenter: "Pour te présenter"
@@ -697,7 +720,7 @@ compte:
   parrain_compteur: "camarade(s) inscrit(s) grâce à toi"
   parrain_copier: "Copier le lien"
   cote_forum: "Le forum des élèves"
-  cote_forum_vide: "Calme plat, comme un chantier un dimanche. Lance la première discussion !"
+  cote_forum_vide: "Lance la première discussion."
   cote_forum_lien: "Aller sur le forum"
   badges_titre: "Mes badges"
   cv_choisir: "Choisir un PDF"
@@ -812,6 +835,7 @@ merci:
   newsletter: "C'est noté : la prochaine newsletter arrivera directement dans ta boîte mail."
   equipe: "Ta candidature est bien arrivée. On te recontacte très vite pour en discuter."
   contact: "Ton message est bien arrivé. On te répond très vite à l'adresse que tu as indiquée."
+  question: "Ta question est bien arrivée. On te répond très vite, par mail si tu as laissé ton adresse."
 
 erreur:
   label: "Erreur 404"
@@ -826,7 +850,7 @@ evenements:
   agenda_titre: "Les prochains rendez-vous"
   impact_label: "Organisés par Impact"
   impact_titre: "Nos évènements"
-  impact_vide: "Nos premiers évènements arrivent : conférences métiers, projections d'interviews et rencontres avec nos invités. Tu as une idée, ou une salle à nous prêter ?"
+  impact_vide: "Nos premiers évènements arrivent : conférences métiers, projections d'interviews et rencontres avec nos invités."
   impact_proposer: "Organiser un évènement avec nous"
   impact_cta: "Tu veux co-organiser une conférence, une projection ou une visite de chantier avec nous ?"
   ajouter_label: "Il manque un évènement ?"
@@ -894,7 +918,7 @@ evenements:
   passe: "Passé"
   en_cours: "En ce moment"
   impact_badge: "Impact"
-  avertissement: "Agenda vérifié le %date%. Les dates peuvent changer : vérifie toujours sur le site officiel avant de te déplacer."
+  avertissement: "Agenda vérifié le %date%."
   du_au: "du %debut% au %fin%"
   le: "le %date%"
   accueil_label: "Agenda"
@@ -985,7 +1009,7 @@ podcast:
   ecouter_btn: "Écouter"
   chroniques_label: "Chronique audio"
   chroniques_titre: "La chronique d'Éric"
-  chroniques_intro: "Impact ESTP t'offre une chronique rapide comme un coup de poing : quelques minutes chrono, un sujet du BTP ou de l'énergie, zéro jargon. Éric frappe vite, frappe juste, et repart avant que ton café refroidisse."
+  chroniques_intro: "Impact ESTP t'offre une chronique rapide comme un coup de poing : quelques minutes chrono, un sujet du BTP ou de l'énergie, zéro jargon."
   chroniques_vide: "Les chroniques audio sont en préparation. En attendant, toutes nos interviews sont en vidéo."
   par: "par"
   chroniquer: "<b>Toi aussi, tu as du punch ?</b> Propose ton sujet : on t'aide à l'écrire et à l'enregistrer. Gants non fournis."
@@ -1000,7 +1024,7 @@ appli:
   direct: "Installer maintenant"
   deja: "L'appli est installée sur cet appareil. Bonne lecture !"
   comment: "Comment l'installer"
-  note: "L'appli affiche le même contenu que le site, toujours à jour. Pour la retirer, supprime-la comme n'importe quelle appli."
+  note: "L'appli affiche le même contenu que le site, toujours à jour."
   appareils:
     - t: "iPhone et iPad"
       etapes:
@@ -1059,12 +1083,12 @@ recherche:
     profil: "Profil étudiant"
 
 amis:
-  label: "Assos amies"
-  titre: "Les assos qu'on soutient"
+  label: "Assos partenaires"
+  titre: "Nos assos partenaires"
   intro: "Elles font bouger le BTP à l'ESTP. Allez les voir de notre part."
   decouvrir: "Découvrir %nom%"
-  pied: "Asso amie :"
-  pied_n: "Assos amies :"
+  pied: "Asso partenaire :"
+  pied_n: "Assos partenaires :"
 
 partenaires:
   label: "Pour les entreprises"
@@ -1179,6 +1203,12 @@ espace_entreprise:
   cand_vide: "Aucune candidature transmise pour l'instant."
   interets_texte: "Les profils pour lesquels vous avez cliqué « Je suis intéressé ». L'équipe Impact vous met en relation."
   interets_vide: "Vous n'avez encore signalé aucun profil."
+  onglet_page: "Ma page"
+  page_texte: "Votre fiche sur Impact ESTP : nous y mettons votre logo et une courte description. Le reste, c'est vous qui le remplissez, encart par encart. Un encart vide n'apparaît pas sur le site."
+  page_voir: "Voir ma page"
+  page_questions: "Questions des élèves"
+  page_questions_texte: "Les questions posées par les élèves sur votre fiche, après relecture par l'équipe Impact. Votre réponse s'affiche aussitôt sous la question."
+  page_questions_vide: "Aucune question publiée pour l'instant."
   js:
     verifie: "Vérifié par Impact"
     lien_expire: "Ce lien de connexion a expiré. Demandez-en un nouveau ci-dessous."
@@ -1234,6 +1264,70 @@ espace_entreprise:
     statut_ok: "Statut mis à jour : %prenom% le voit dans son espace."
     ecrire: "Écrire"
     statuts: { transmise: "Reçue", entretien: "Entretien prévu", retenue: "Retenue", non_retenue: "Non retenue" }
+    page_sans_vivier: "Votre page est à vous : complétez-la ci-dessous. L'accès au vivier fait partie des offres partenaires."
+    page_vivier_fini: "Votre accès au vivier s'est terminé le %date%. Votre page reste modifiable."
+    page_rempli: "En ligne"
+    page_vide: "Vide"
+    page_champ_titre: "Titre (facultatif)"
+    page_champ_titre_aide: "Laissez vide pour garder le titre proposé."
+    page_champ_texte: "Texte"
+    page_aide_texte: "Sautez une ligne entre deux paragraphes. Une liste : commencez chaque ligne par « - »."
+    page_aide_chiffres: "Un chiffre par ligne, sous la forme « 2 500 — collaborateurs »."
+    page_champ_lien: "Lien (facultatif)"
+    page_champ_lien_texte: "Texte du bouton"
+    page_champ_lien_texte_ex: "Découvrir nos métiers"
+    page_enregistrer: "Enregistrer"
+    page_vider: "Vider l'encart"
+    page_enregistre: "Enregistré : c'est en ligne sur votre page."
+    page_vide_ok: "Encart vidé : il n'apparaît plus sur votre page."
+    page_lien_invalide: "Le lien doit commencer par https://"
+    page_q_le: "Posée le %date%"
+    page_q_reponse: "Votre réponse"
+    page_q_publier: "Publier la réponse"
+    page_q_modifier: "Modifier la réponse"
+    page_q_ok: "Réponse publiée sous la question."
+    page_q_retiree: "Réponse retirée."
+    page_abonne: "%n% élève suit votre entreprise"
+    page_abonnes: "%n% élèves suivent votre entreprise"
+    page_en_relecture: "%n% question(s) en relecture chez Impact"
+    page_pas_prete: "Votre page sera modifiable très bientôt."
+    page_types:
+      actu:
+        titre: "Nos actualités"
+        aide: "Une nouvelle à partager : un chantier qui démarre, un prix, une campagne de recrutement. La date de mise à jour s'affiche."
+        exemple: "Nous ouvrons 15 stages de fin d'études pour la rentrée de septembre."
+      journee:
+        titre: "Une journée chez nous"
+        aide: "Racontez concrètement le quotidien d'un jeune ingénieur ou d'un stagiaire."
+        exemple: "7 h 30, point sécurité sur le chantier…"
+      metiers:
+        titre: "Nos métiers"
+        aide: "Les métiers que l'on peut exercer chez vous, en quelques lignes."
+        exemple: "- Conducteur de travaux\n- Ingénieur méthodes\n- Chargé d'affaires"
+      projets:
+        titre: "Nos projets phares"
+        aide: "Deux ou trois réalisations dont vous êtes fiers."
+        exemple: "La rénovation de la gare de…"
+      profils:
+        titre: "Les profils que nous recherchons"
+        aide: "Écoles, spécialités, qualités : ce qui fait la différence pour vous."
+        exemple: "Des élèves curieux, à l'aise sur le terrain…"
+      recrutement:
+        titre: "Comment nous recrutons"
+        aide: "Les étapes, les délais, les périodes de recrutement, vos conseils aux candidats."
+        exemple: "1. Candidature en ligne\n2. Entretien RH…"
+      chiffres:
+        titre: "En chiffres"
+        aide: "Vos chiffres clés."
+        exemple: "2 500 — collaborateurs\n120 — stagiaires par an"
+      rencontrer:
+        titre: "Où nous rencontrer"
+        aide: "Forums, visites de chantier, conférences, journées portes ouvertes."
+        exemple: "Forum ESTP, le 12 février, stand 24"
+      liens:
+        titre: "Pour aller plus loin"
+        aide: "Votre page carrière, une vidéo, une brochure."
+        exemple: "Toutes nos offres sont sur notre site carrière."
 
 # Forum des élèves (/forum/, assets/js/forum.js)
 forum:
@@ -1241,7 +1335,7 @@ forum:
   titre: Le forum des élèves
   intro: 'Bons plans de stage, conseils d''entretien, vie d''école : on s''entraide entre élèves. Anonyme, et invisible pour les entreprises.'
   ferme_titre: Réservé aux élèves
-  ferme_texte: 'Le forum est ouvert aux élèves qui ont un compte Impact. Ton nom n''apparaît jamais : les autres voient seulement ton année et ta spécialité. Les entreprises n''y ont pas accès.'
+  ferme_texte: 'Le forum est ouvert aux élèves qui ont un compte Impact.'
   ferme_btn: Créer mon compte ou me connecter
   nouveau: Nouveau sujet
   tout: Tout
@@ -1344,7 +1438,7 @@ annee:
   titre: Ton année Impact
   intro: "Tes candidatures, tes messages, tes camarades invités : ton année résumée en une image, prête à partager en story ou sur LinkedIn."
   ferme_titre: Connecte-toi pour voir ton année
-  ferme_texte: "Ton bilan se calcule à partir de ton compte élève. Rien n'est publié sans toi : l'image reste sur ton téléphone tant que tu ne la partages pas."
+  ferme_texte: "Ton bilan se calcule à partir de ton compte élève."
   ferme_btn: Me connecter
   image_aria: Ton année Impact en image
   partager_titre: Ton image est prête
@@ -1397,3 +1491,190 @@ verrou:
   connexion: "Déjà inscrit ? Me connecter"
 outils: {"compte_titre": "Réservé aux élèves inscrits", "compte_texte": "Crée ton compte gratuit (une minute, avec ton adresse mail ou Google) pour participer : tu pourras choisir parmi toutes les entreprises de France.", "compte_btn": "Créer mon compte gratuit", "connexion": "Déjà inscrit ? Me connecter", "erreur": "Ça n'a pas marché. Réessaie dans un instant.", "erreur_eleve": "Complète d'abord ton profil élève (prénom, école) dans Mon profil.", "envoye": "C'est enregistré, merci !", "pilote": "Pilote", "c_label": "Classement Impact", "c_titre": "Les employeurs préférés des élèves", "c_intro": "Chaque élève choisit les 3 entreprises où il rêve de faire son stage ou de commencer sa carrière, parmi toutes les entreprises de France. Le classement est anonyme et repart à zéro chaque année.", "c_vote": "Ton top 3", "c_rangs": ["1er choix", "2e choix", "3e choix"], "c_choisir": "Tape le nom d'une entreprise", "c_btn": "Enregistrer mon top 3", "c_deja": "Ton top 3 est enregistré. Tu peux le changer jusqu'au 31 décembre.", "c_doublon": "Choisis trois entreprises différentes.", "c_votants": "%n% élève(s) ont déjà voté", "c_seuil": "Le classement s'affiche à partir de 20 votants, pour qu'il veuille vraiment dire quelque chose. Encore %n% vote(s) !", "c_pts": "pts", "c_methode": "3 points pour un 1er choix, 2 pour un 2e, 1 pour un 3e. Un vote par élève et par an.", "c_resultats": "Le classement", "g_label": "Baromètre des stages et emplois", "g_titre": "Combien sont payés les stages et les premiers emplois dans le BTP et l'énergie ?", "g_intro": "Un baromètre fiable : uniquement des rémunérations déclarées par des élèves inscrits, de façon anonyme. Une moyenne n'est publiée qu'à partir de 3 déclarations, pour que personne ne soit reconnaissable.", "g_types": {"ouvrier": "Stage ouvrier", "assistant": "Stage assistant (travaux ou études)", "ingenieur": "Stage ingénieur / fin d'études", "cesure": "Césure", "alternance": "Alternance", "emploi": "Premier emploi (CDI / CDD)", "vie": "VIE"}, "g_par_type": "Par type de stage ou d'emploi", "g_par_ent": "Par entreprise", "g_col_type": "Type", "g_col_ent": "Entreprise", "g_col_n": "Déclarations", "g_col_moy": "Moyenne", "g_col_med": "Médiane", "g_total": "%n% déclaration(s) au total", "g_vide": "Pas encore assez de déclarations pour publier une moyenne. Partage la tienne, c'est anonyme.", "g_mois_unite": "€ brut / mois", "g_f_titre": "Déclarer ma rémunération", "g_f_entreprise": "Entreprise", "g_f_type": "Stage ou emploi", "g_f_metier": "Poste", "g_f_ville": "Ville", "g_f_annee": "Année", "g_f_mois": "Durée (en mois, 24 pour un CDI)", "g_f_montant": "Rémunération mensuelle brute (en €)", "g_f_avantages": "Avantages (facultatif) : logement, tickets resto, prime…", "g_f_btn": "Envoyer anonymement", "g_mes": "Mes déclarations", "g_retirer": "Retirer", "g_note": "Ton nom n'apparaît jamais : seules les moyennes de 3 déclarations ou plus sont publiées. Tu peux retirer une déclaration à tout moment.", "m_label": "Mentorat", "m_titre": "Échange avec un professionnel du BTP", "m_intro": "Pendant ce pilote, Impact te met en relation avec un professionnel de son réseau pour un échange de 20 minutes en visio : orientation, choix de stage, découverte d'un métier. Chaque demande est lue par l'équipe.", "m_etapes": ["Tu envoies ta demande", "Impact cherche le bon professionnel", "Vous échangez 20 minutes en visio"], "m_domaines": ["Travaux et chantier", "Bureau d'études et structure", "Énergie et environnement", "Immobilier et promotion", "Innovation et numérique", "Entrepreneuriat", "Autre"], "m_f_titre": "Faire une demande", "m_f_domaine": "Domaine", "m_f_btn": "Envoyer ma demande", "m_mes": "Mes demandes", "m_statuts": {"nouvelle": "Reçue", "transmise": "Mise en relation en cours", "faite": "Échange fait", "refusee": "Pas possible pour l'instant"}, "m_note": "C'est un pilote : les places sont limitées et nous ne pouvons pas promettre un échange à chaque demande. 3 demandes en attente au maximum.", "m_trop": "Tu as déjà 3 demandes en attente : attends notre réponse avant d'en envoyer une autre.", "liens_titre": "Outils élèves", "recherche": "Tape le nom d'une entreprise", "recherche_aide": "Toutes les entreprises de France sont dans la liste.", "recherche_aucune": "Aucune entreprise trouvée : vérifie l'orthographe.", "recherche_choisir": "Choisis une entreprise dans la liste.", "m_f_autre": "Précise le domaine", "m_questions": ["Où en es-tu dans tes études (école, année, spécialité) ?", "Quel métier ou quel secteur aimerais-tu mieux connaître ?", "Qu'attends-tu de cet échange de 20 minutes ?"], "m_f_libre": "Autre chose à ajouter ? (facultatif)", "m_ent_titre": "Vous êtes une entreprise ?", "m_ent_texte": "Vos ingénieurs et managers peuvent devenir mentors : 20 minutes en visio avec un élève motivé, quand ils le souhaitent. C'est aussi une belle façon de faire connaître vos métiers.", "m_ent_btn": "Proposer un mentor"}
 ecole: {"titre": "Confirme ton adresse d'école", "texte": "Le forum et le baromètre sont réservés aux élèves qui ont confirmé leur adresse mail d'école : c'est ce qui garantit qu'aucune entreprise ne s'y glisse.", "btn": "Confirmer mon adresse d'école", "p_titre": "🎓 Ton adresse d'école", "p_texte": "Pour accéder au forum et au baromètre, et pour voter au classement, confirme ton adresse mail d'école (par exemple prenom.nom@estp.fr). Elle ne s'affiche nulle part.", "p_label": "Adresse mail de ton école", "p_btn": "Recevoir le lien de confirmation", "envoye": "C'est envoyé ! Ouvre le mail reçu sur ton adresse d'école et clique sur le lien (valable 3 jours).", "domaine": "Cette adresse n'est pas reconnue comme une adresse d'école. Utilise celle de ton école, ou écris-nous si ton école n'est pas encore dans la liste.", "format": "Cette adresse n'a pas l'air valide.", "attends": "Un mail vient de partir : attends 2 minutes avant d'en redemander un.", "deja": "Cette adresse est déjà confirmée.", "confirme": "✅ Adresse d'école confirmée", "en_attente": "⏳ En attente : clique sur le lien reçu sur %email%.", "ok_lien": "✅ Ton adresse d'école est confirmée. Bienvenue sur le forum et le baromètre !", "ko_lien": "Ce lien ne marche plus (déjà utilisé ou expiré). Redemande un lien ci-dessous.", "connecte_toi": "Connecte-toi avec le même compte, puis rouvre le lien reçu par mail.", "erreur": "Ça n'a pas marché. Réessaie dans un instant.", "pastille_non": "À confirmer", "pastille_attente": "En attente du clic", "pastille_ok": "Confirmée"}
+
+# Fiches entreprise personnalisables (supabase/14-pages-entreprises.sql, assets/js/fiche-entreprise.js)
+page_entreprise:
+  titre: "%nom% se présente"
+  note: "Ces encarts sont rédigés par %nom%."
+  communaute_titre: "La communauté"
+  suivre_texte: "Suis %nom% pour être prévenu de ses actualités et de ses offres."
+  suivre: "Suivre"
+  question_label: "Ta question à %nom%"
+  question_exemple: "Ex. : Quelles missions confiez-vous à un stagiaire de 2e année ?"
+  question_note: "Les questions sont relues par Impact avant de paraître (en général sous 48 h). Ton nom n'apparaît jamais."
+  question_envoyer: "Envoyer ma question"
+  question_connexion: "Connecte-toi pour suivre l'entreprise et lui poser une question"
+  questions_titre: "Questions des élèves"
+  questions_vide: "Aucune question pour l'instant. Pose la première à %nom% !"
+  vous_etes: "Vous représentez %nom% ? Complétez cette page depuis votre espace entreprise"
+  js:
+    en_savoir_plus: "En savoir plus"
+    mis_a_jour: "Mis à jour le %date%"
+    suivre: "Suivre"
+    suivi: "Suivi ✓"
+    n_abonne: "%n% élève suit déjà."
+    n_abonnes: "%n% élèves suivent déjà."
+    posee_le: "Posée le %date%"
+    reponse_de: "Réponse de %nom%"
+    pas_encore_repondu: "En attente de réponse de l'entreprise."
+    question_courte: "Ta question est un peu courte (10 caractères minimum)."
+    question_limite: "Tu as déjà posé 5 questions aujourd'hui. Réessaie demain."
+    question_ok: "Merci ! Ta question paraîtra après relecture par Impact."
+    erreur: "Ça n'a pas marché. Réessaie dans un instant."
+    types:
+      actu: "Nos actualités"
+      journee: "Une journée chez nous"
+      metiers: "Nos métiers"
+      projets: "Nos projets phares"
+      profils: "Les profils que nous recherchons"
+      recrutement: "Comment nous recrutons"
+      chiffres: "En chiffres"
+      rencontrer: "Où nous rencontrer"
+      liens: "Pour aller plus loin"
+
+# Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
+agenda:
+  zone_titre: "Évènements près de"
+  reglages: "Réglages de l'agenda"
+  lien_titre: "Lien MyESTP"
+  titre: "Mon agenda"
+  relier_texte: "Retrouve tes cours et les évènements Impact au même endroit, sur deux semaines. Ça prend 30 secondes :"
+  etapes:
+    - "Ouvre l'appli MyESTP et va dans ton emploi du temps."
+    - "Touche « Exporter » : le lien de ton calendrier est copié."
+    - "Colle-le ici et valide."
+  champ: "Lien de ton calendrier MyESTP"
+  relier: "Relier"
+  prive: "Ce lien est personnel : il est rangé dans ton compte, personne d'autre ne le voit, et tu peux le retirer quand tu veux."
+  vide: "Rien de prévu sur les deux prochaines semaines."
+  changer: "Changer de lien"
+  retirer: "Retirer le lien"
+  abonner_titre: "Les évènements Impact dans ton agenda"
+  abonner_texte: "Salons, forums et conférences du BTP et de l'énergie s'ajoutent tout seuls dans l'agenda de ton téléphone, à côté de tes cours."
+  abonner_btn: "Ajouter à mon agenda"
+  abonner_google: "Google Agenda"
+  applis_titre: "Tes applis de l'école"
+  applis_note: "Impact ne remplace pas ces applis : il te renvoie vers elles."
+  ouvrir: "Ouvrir"
+  js:
+    asso: "Asso"
+    semaine_prec: "Semaine précédente"
+    semaine_suiv: "Semaine suivante"
+    jours_aria: "Jours de la semaine"
+    rien_jour: "Rien de prévu ce jour-là."
+    rien_sans_lien: "Relie MyESTP pour voir tes cours ici."
+    en_cours: "En cours, jusqu'à %h"
+    dans_min: "Dans %n min"
+    aujourdhui_a: "Aujourd'hui à %h"
+    maintenant: "Maintenant"
+    aujourdhui: "aujourd'hui"
+    demain: "demain"
+    journee: "Journée"
+    jy_vais: "J'y vais"
+    prochain: "Prochain : %h, %t"
+    demain_a: "Demain dès %h"
+    relie: "Relié à MyESTP"
+    a_relier: "À relier"
+    lien_invalide: "Ce lien ne vient pas de MyESTP. Il doit commencer par https://connecteur.alcuin.com/"
+    enregistrement: "Enregistrement…"
+    erreur_enregistrement: "Ça n'a pas marché. Réessaie dans un instant."
+    relie_ok: "C'est relié : tes cours s'affichent ci-dessous."
+    retire_ok: "Lien retiré."
+    erreur_bientot: "L'affichage de tes cours arrive très bientôt. En attendant, voici les évènements Impact."
+    erreur_ecole: "MyESTP ne répond pas pour l'instant. Réessaie plus tard."
+    erreur_lecture: "Tes cours n'ont pas pu être lus. Vérifie ton lien."
+jeux:
+  titre: "Jeux"
+  label: "Jeux du jour"
+  jouer: "Jouer"
+  fait: "Fait"
+  sudoku: "Sudoku du chantier"
+  mot: "Mot du chantier"
+  quiz: "Question mystère"
+  metier: "Métier mystère"
+  sudoku_s: "6 × 6"
+  mot_s: "6 essais"
+  quiz_s: "3 questions"
+  metier_s: "5 indices"
+  effacer: "Effacer"
+  entrer: "Entrer"
+  suivant: "Suivante"
+  resultat: "Voir le résultat"
+  bravo: "Bravo !"
+  perdu: "Pas cette fois."
+  c_etait: "C'était"
+  score: "{k}/3"
+  partager: "Partager"
+  copie: "Copié."
+  autres: "Autres jeux"
+  demain: "Nouveau jeu dans"
+  trop_court: "Mot trop court"
+  chrono: "Chrono"
+  grille: "Grille"
+  clavier: "Clavier"
+
+aujourdhui:
+  titre: "Aujourd'hui"
+  voir: "Mon agenda"
+  en_cours: "En cours, jusqu'à %h"
+  dans_min: "Dans %n min"
+  a: "Aujourd'hui à %h"
+  cours_jour: "Cours du jour"
+  n_restants: "%n sur %t restants"
+  fini: "Journée terminée"
+  fin_a: "Fin à %h"
+  aucun: "Pas de cours"
+  relier: "Relie ton emploi du temps"
+  relier_bas: "30 secondes, depuis MyESTP"
+  evenement: "Prochain évènement"
+question: {"bouton": "Une question ?", "ouvrir": "Poser une question à l'équipe", "titre": "Une question ?", "intro": "Écris-la ici, l'équipe te répond vite. Laisse ton adresse si tu veux une réponse.", "message": "Ta question", "email": "Ton adresse mail (pour te répondre)", "envoyer": "Envoyer", "ok": "C'est envoyé, merci ! On te répond très vite.", "ko": "Ça n'a pas marché. Réessaie, ou écris à contact@impactestp.fr.", "envoi": "Envoi…"}
+
+blocs_perso:
+  organiser: "Organiser"
+  termine: "Terminé"
+  aide: "Glisse les blocs ou utilise les flèches."
+  reinit: "Ordre par défaut"
+  deplacer: "Glisser pour déplacer"
+  monter: "Monter"
+  descendre: "Descendre"
+assos:
+  titre: "Mes assos"
+  aide: "Suis tes assos : leurs évènements s'ajoutent à ton agenda."
+  vide: "Aucune asso pour l'instant. Tu en gères une ? Ajoute-la ci-dessous."
+  f_titre: "Titre de l'évènement"
+  f_date: "Date"
+  f_debut: "Début"
+  f_fin: "Fin"
+  f_lieu: "Lieu"
+  f_lien: "Lien d'inscription (facultatif)"
+  f_desc: "Description (facultatif)"
+  publier: "Publier"
+  a_venir: "Évènements à venir"
+  aucun_evt: "Aucun évènement à venir."
+  demande_titre: "Tu gères une asso ? Publie ses évènements"
+  demande_aide: "Impact valide ton accès, puis tu publies les évènements publics de ton asso."
+  d_asso: "Ton asso"
+  d_autre: "Autre (pas dans la liste)"
+  d_nom: "Nom de l'asso"
+  d_role: "Ton rôle"
+  d_role_ex: "Président, responsable évènements…"
+  demander: "Demander l'accès"
+  attente: "Demande envoyée : Impact te répond vite par mail."
+  js:
+    suivre: "Suivre"
+    ne_plus_suivre: "Ne plus suivre"
+    erreur: "Ça n'a pas marché. Réessaie dans un instant."
+    retirer: "Retirer"
+    retire_ok: "Évènement retiré."
+    abonnes_1: "1 élève suit ton asso."
+    abonnes_n: "%n élèves suivent ton asso."
+    choisir_asso: "Choisir l'asso"
+    publier_pour: "Publier pour"
+    manque_titre: "Donne un titre à l'évènement."
+    manque_date: "Indique la date, l'heure de début et l'heure de fin."
+    lien_invalide: "Le lien doit commencer par https://"
+    envoi: "Publication…"
+    limite: "Ton asso a déjà 30 évènements à venir."
+    publie_ok: "Publié : l'évènement est dans l'agenda de tes abonnés."
+    manque_nom: "Indique le nom de ton asso."
+    demande_ok: "Demande envoyée."

@@ -1,0 +1,33 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign r = t.fil_reels -%}
+{%- comment -%}
+  Fil de réels infini (assets/js/fil-reels.js) : plein écran, on glisse vers le haut, lecture automatique sans le son (choix de Timo, 2026-12-05).
+  Les réels viennent de _data/reels.yml ; un réel lié à une interview n'apparaît que si l'interview est publiée (lien YouTube présent).
+{%- endcomment -%}
+<script type="application/json" id="reels-donnees">[
+{%- assign premier = true -%}
+{%- for x in site.data.reels -%}
+  {%- if x.langue and x.langue != page.lang %}{% continue %}{% endif -%}
+  {%- assign itv = nil -%}
+  {%- assign url = "" -%}
+  {%- assign ent = "" -%}
+  {%- assign invite = "" -%}
+  {%- if x.interview -%}
+    {%- assign itv = site.interviews | where: "slug", x.interview | first -%}
+    {%- if itv == nil or itv.youtube == nil or itv.youtube == "" or itv.youtube == "A_REMPLIR" %}{% continue %}{% endif -%}
+    {%- capture url %}{{ p | append: '/interviews/' | append: x.interview | append: '/' | relative_url }}{% endcapture -%}
+    {%- assign ent = itv.entreprise | default: "" -%}
+    {%- assign invite = itv.invite | default: "" -%}
+  {%- else -%}
+    {%- capture url %}{{ p | append: x.lien | relative_url }}{% endcapture -%}
+  {%- endif -%}
+  {%- capture titre %}{% include tr.html o=x k="titre" %}{% endcapture -%}
+  {%- unless premier %},{% endunless %}{% assign premier = false -%}
+  {"video": {{ '/assets/video/' | append: x.fichier | append: '.mp4' | relative_url | jsonify }}, "affiche": {{ '/assets/video/' | append: x.fichier | append: '.jpg' | relative_url | jsonify }}, "titre": {{ titre | strip | jsonify }}, "invite": {{ invite | jsonify }}, "entreprise": {{ ent | jsonify }}, "url": {{ url | strip | jsonify }}, "interview": {% if x.interview %}true{% else %}false{% endif %}}
+{%- endfor -%}
+]</script>
+<script type="application/json" id="reels-textes">{{ r | jsonify }}</script>
+<h1 class="visually-hidden">{{ page.title }}</h1>
+<section class="fil-reels" id="fil-reels" aria-label="{{ r.aria }}" tabindex="0"></section>
+<p class="fil-glisse" id="fil-glisse" aria-hidden="true">{{ r.glisse }}</p>

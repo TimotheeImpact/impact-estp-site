@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /entreprises.json
+sitemap: false
+---
+{%- comment -%} Noms des fiches entreprises, pour les mails automatiques (fonction « mails » de Supabase : abonnés, questions). {%- endcomment -%}
+{ {%- for e in site.entreprises -%}{{ e.slug | jsonify }}:{{ e.nom | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }

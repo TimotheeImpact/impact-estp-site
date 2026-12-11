@@ -11,6 +11,7 @@ langue: fr
 youtube: "https://youtu.be/VBFLfedryE0"
 duree: "45 min"
 date_publication: 2026-12-04
+apercu: apercu-nge-directeur-innovation
 numero: 14
 reel: reel-quignon
 logo: /assets/img/logos/nge.png

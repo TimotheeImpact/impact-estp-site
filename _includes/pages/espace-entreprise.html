@@ -18,7 +18,7 @@
   <p class="intro">{{ e.intro }}</p>
 </div>
 
-<div id="espace-entreprise" class="compte entreprise" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-ouvert="{{ site.comptes_entreprises_ouverts }}" data-langue="{{ page.lang | default: 'fr' }}" data-retour="{{ page.url | absolute_url }}" data-alerte="{{ _alerte | strip }}">
+<div id="espace-entreprise" class="compte entreprise" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-ouvert="{{ site.comptes_entreprises_ouverts }}" data-langue="{{ page.lang | default: 'fr' }}" data-retour="{{ page.url | absolute_url }}" data-alerte="{{ _alerte | strip }}" data-fiches="{{ p | append: '/entreprises/' | relative_url }}">
   <script type="application/json" id="entreprise-textes">{{ e.js | jsonify }}</script>
   <script type="application/json" id="entreprise-listes">{"mois": {{ t.commun.mois | split: "," | jsonify }}, "specialites": {{ f.specialites | jsonify }}, "annees": {{ f.annees | jsonify }}, "recherches": {{ f.recherches | jsonify }}}</script>
 
@@ -134,10 +134,21 @@
   <div class="compte-espace entreprise-espace" id="e-espace" hidden>
     <p class="compte-petit" id="e-acces"></p>
     <div class="entreprise-onglets" role="tablist" aria-label="{{ e.onglets_aria }}">
+      <button type="button" role="tab" id="e-tab-page" aria-controls="e-p-page" aria-selected="false" tabindex="-1" hidden>{{ e.onglet_page }} <span class="compte-nav-n" id="e-n-page">0</span></button>
       <button type="button" role="tab" id="e-tab-vivier" aria-controls="e-p-vivier" aria-selected="true">{{ e.onglet_vivier }} <span class="compte-nav-n" id="e-n-vivier">0</span></button>
       <button type="button" role="tab" id="e-tab-cand" aria-controls="e-p-cand" aria-selected="false" tabindex="-1">{{ e.onglet_cand }} <span class="compte-nav-n" id="e-n-cand">0</span></button>
       <button type="button" role="tab" id="e-tab-interets" aria-controls="e-p-interets" aria-selected="false" tabindex="-1">{{ e.onglet_interets }} <span class="compte-nav-n" id="e-n-interets">0</span></button>
     </div>
+
+    <section class="entreprise-panneau" id="e-p-page" role="tabpanel" aria-labelledby="e-tab-page" hidden>
+      <p class="compte-aide">{{ e.page_texte }}</p>
+      <p class="e-page-haut"><a class="btn small" id="e-voir-page" href="#" target="_blank" rel="noopener">{{ e.page_voir }}</a> <span class="compte-petit" id="e-page-stats"></span></p>
+      <div class="e-encarts" id="e-encarts"></div>
+      <h3 class="e-q-titre">{{ e.page_questions }}</h3>
+      <p class="compte-aide">{{ e.page_questions_texte }}</p>
+      <ul class="e-q-liste" id="e-q-liste"></ul>
+      <p class="compte-aide" id="e-q-vide" hidden>{{ e.page_questions_vide }}</p>
+    </section>
 
     <section class="entreprise-panneau" id="e-p-vivier" role="tabpanel" aria-labelledby="e-tab-vivier">
       <form class="entreprise-filtres" id="e-filtres" role="search">

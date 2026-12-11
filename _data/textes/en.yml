@@ -3,6 +3,13 @@
 # Les balises <b>…</b> mettent un mot en gras.
 
 commun:
+  parametres: "Settings"
+  langue: "Language"
+  theme: "Theme"
+  sombre: "Dark"
+  clair: "Light"
+  lecture_auto: "Autoplay videos"
+  reglages_compte: "Account settings"
   aller_contenu: "Skip to content"
   accueil_alt: "Impact ESTP, home"
   nav_principale: "Main navigation"
@@ -62,6 +69,18 @@ carte:
   partenaire: "Paid partnership"
   francais: "French"
   italien: "Italian"
+
+fil_reels:
+  aria: "Reels feed"
+  voir_interview: "Watch the interview"
+  voir: "Watch"
+  postuler: "Apply to %e"
+  son_on: "Turn sound on"
+  son_off: "Mute"
+  partager: "Share"
+  copie: "Link copied"
+  glisse: "Swipe up for more"
+  tout_voir: "Watch all reels"
 
 accueil:
   reels:
@@ -239,6 +258,8 @@ stages:
   intro: "Internships, work-study and first jobs in construction and energy. Filter, click, apply."
   filtre_type: "Type"
   filtre_lieu: "Location"
+  filtre_region: "Region"
+  toutes_regions: "All French regions"
   f_types: { tous: "All", stage: "Internship", alternance: "Work-study", emploi: "Job" }
   f_zones: { tous: "Anywhere", idf: "Paris region", regions: "Rest of France", etranger: "Abroad" }
   recherche_offres: "A job, a company, a city…"
@@ -249,6 +270,7 @@ stages:
   aucune: "No offers match this choice."
   reinit: "Show all"
   badge_impact: "Impact offer"
+  badge_direct: "Direct from the company"
   jt_badges: { ciblee: "ESTP-targeted", partenaire: "ESTP partner", reseau: "School network" }
   jt_note: "JobTeaser offers open with your ESTP account. Listed on %date%."
   jt_tout: "See everything on JobTeaser"
@@ -268,7 +290,7 @@ stages:
   offres_impact_titre: "Impact offers"
   offres_impact_intro: "Offers we find ourselves, often with companies that have been on our mic."
   jt_titre: "ESTP offers on JobTeaser"
-  jt_intro: "The school posts its offers on JobTeaser, in three categories. Here they are, as of 10 October 2026; to apply, log in to JobTeaser with your ESTP account."
+  jt_intro: "The school posts its offers on JobTeaser, in three categories."
   jt_nombre: "offers"
   jt_btn: "See the offers on JobTeaser"
   jt_acces: "Log in with your ESTP account."
@@ -379,7 +401,7 @@ formulaire:
     - { v: "Organiser un évènement avec Impact", l: "Organise an event with Impact" }
     - { v: "Signaler un problème", l: "Report a problem (video, editing, rights)" }
     - { v: "Autre demande", l: "Other request" }
-  structure: "School or company (optional)"
+  structure: "School or company"
   consent_contact: "I agree that Impact ESTP may use this information to reply to my message (<a href=\"%lien%\">privacy</a>)."
   envoyer: "Send"
   contact_ferme: "The form opens very soon. In the meantime, email us."
@@ -414,11 +436,11 @@ presse:
   rubrique: "Section"
   rubrique_aria: "Filter by section"
   toutes: "All"
-  vide: "The first article comes out on %date%. After that, a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
-  vide_sans_date: "The newsroom is preparing its first article, with one goal: a new article every month. In the meantime, all our interviews are <a href=\"%lien%\">on video</a>."
+  vide: "The first article comes out on %date%."
+  vide_sans_date: "The newsroom is preparing its first article, with one goal: a new article every month."
   formats_label: "Our articles"
   formats_titre: "Four types of articles"
-  formats_intro: "The editorial team writes four types of articles, published in turn: one a month, so each type comes back every four months. Whatever the type, the article answers one simple question: what does an engineering student learn from reading it?"
+  formats_intro: "The editorial team writes four types of articles, published in turn: one a month, so each type comes back every four months."
   semaine: "Type"
   rubriques_label: "Our topics"
   rubriques_titre: "Five sections"
@@ -511,7 +533,7 @@ apropos:
   estp_titre: "ESTP in brief"
   estp:
     - "ESTP is the leading French engineering school for construction. Founded in 1891 by Léon Eyrolles and recognised by the State since 1921, it trains engineers and managers for building, civil works and energy on six campuses: Cachan, Paris, Dijon, Troyes, Orléans and Aix-en-Provence."
-    - "More than 50,000 graduates now work in the sector, brought together in the ESTP Alumni association. Impact ESTP is an association of the school's students, created with its approval."
+    - "More than 50,000 graduates now work in the sector, brought together in the ESTP Alumni association."
   estp_site: "https://www.estp.fr/en/home-page/"
   estp_site_btn: "ESTP website"
   estp_alumni_btn: "ESTP Alumni, the graduate network"
@@ -666,7 +688,7 @@ compte:
   - v: Emploi
     l: Job (permanent or fixed-term)
   cand_titre: "My applications"
-  cand_vide: "You haven't applied yet. Under every interview and every Impact offer, the “Apply in one click” button sends your profile and CV."
+  cand_vide: "You haven't applied yet."
   bord_titre: "Your dashboard"
   jauge_label: "Your profile is complete at"
   complet: "Your profile is complete: you can apply in one click under interviews and Impact offers."
@@ -679,6 +701,7 @@ compte:
   nav_aria: "Sections of your space"
   nav_profil: "My profile"
   nav_compte: "My account"
+  reglages: "Settings"
   groupe_qui: "Who are you?"
   groupe_recherche: "What you are looking for"
   groupe_presenter: "Introduce yourself"
@@ -707,7 +730,7 @@ compte:
   parrain_compteur: "classmate(s) signed up thanks to you"
   parrain_copier: "Copy link"
   cote_forum: "Student forum"
-  cote_forum_vide: "Quiet as a building site on a Sunday. Start the first discussion!"
+  cote_forum_vide: "Start the first discussion."
   cote_forum_lien: "Go to the forum"
   badges_titre: "My badges"
   cv_choisir: "Choose a PDF"
@@ -822,6 +845,7 @@ merci:
   newsletter: "Done: the next newsletter will land straight in your inbox."
   equipe: "Your application has arrived. We'll be in touch very soon to talk about it."
   contact: "Your message has arrived. We'll reply very soon at the address you gave."
+  question: "Your question has arrived. We'll get back to you soon, by email if you left your address."
 
 erreur:
   label: "Error 404"
@@ -836,7 +860,7 @@ evenements:
   agenda_titre: "Upcoming events"
   impact_label: "Organised by Impact"
   impact_titre: "Our events"
-  impact_vide: "Our first events are on their way: career talks, interview screenings and meetups with our guests. Got an idea, or a room you could lend us?"
+  impact_vide: "Our first events are on their way: career talks, interview screenings and meetups with our guests."
   impact_proposer: "Organise an event with us"
   impact_cta: "Want to co-organise a talk, a screening or a site visit with us?"
   ajouter_label: "Missing an event?"
@@ -904,7 +928,7 @@ evenements:
   passe: "Past"
   en_cours: "On now"
   impact_badge: "Impact"
-  avertissement: "Calendar checked on %date%. Dates can change: always check the official website before you go."
+  avertissement: "Calendar checked on %date%."
   du_au: "from %debut% to %fin%"
   le: "on %date%"
   accueil_label: "Calendar"
@@ -995,7 +1019,7 @@ podcast:
   ecouter_btn: "Listen"
   chroniques_label: "Audio column"
   chroniques_titre: "Éric's column"
-  chroniques_intro: "Impact ESTP brings you a column as quick as a knockout punch: a few minutes flat, one topic from construction or energy, zero jargon. Éric hits fast, hits hard, and is gone before your coffee gets cold."
+  chroniques_intro: "Impact ESTP brings you a column as quick as a knockout punch: a few minutes flat, one topic from construction or energy, zero jargon."
   chroniques_vide: "The audio columns are in the works. In the meantime, all our interviews are on video."
   par: "by"
   chroniquer: "<b>Got some punch too?</b> Pitch your topic: we'll help you write and record it. Gloves not included."
@@ -1010,7 +1034,7 @@ appli:
   direct: "Install now"
   deja: "The app is installed on this device. Enjoy!"
   comment: "How to install it"
-  note: "The app shows the same content as the website, always up to date. To remove it, delete it like any other app."
+  note: "The app shows the same content as the website, always up to date."
   appareils:
     - t: "iPhone and iPad"
       etapes:
@@ -1069,12 +1093,12 @@ recherche:
     profil: "Student profile"
 
 amis:
-  label: "Friends"
-  titre: "Student associations we support"
+  label: "Partner associations"
+  titre: "Our partner associations"
   intro: "They get things moving in construction at ESTP. Go and say hi from us."
   decouvrir: "Discover %nom%"
-  pied: "Friends:"
-  pied_n: "Friends:"
+  pied: "Partner association:"
+  pied_n: "Partner associations:"
 
 partenaires:
   label: "For companies"
@@ -1189,6 +1213,12 @@ espace_entreprise:
   cand_vide: "No application forwarded yet."
   interets_texte: "The profiles you clicked “I'm interested” on. The Impact team puts you in touch."
   interets_vide: "You haven't flagged any profile yet."
+  onglet_page: "My page"
+  page_texte: "Your page on Impact ESTP: we add your logo and a short description. You fill in the rest, section by section. An empty section does not appear on the website."
+  page_voir: "View my page"
+  page_questions: "Students' questions"
+  page_questions_texte: "Questions students ask on your page, after review by the Impact team. Your answer appears right under the question."
+  page_questions_vide: "No published questions yet."
   js:
     verifie: "Verified by Impact"
     lien_expire: "This sign-in link has expired. Request a new one below."
@@ -1244,6 +1274,70 @@ espace_entreprise:
     statut_ok: "Status updated: %prenom% sees it in their area."
     ecrire: "Write"
     statuts: { transmise: "Received", entretien: "Interview scheduled", retenue: "Accepted", non_retenue: "Not selected" }
+    page_sans_vivier: "Your page is yours: fill it in below. Access to the talent pool is part of our partner offers."
+    page_vivier_fini: "Your talent pool access ended on %date%. You can still edit your page."
+    page_rempli: "Live"
+    page_vide: "Empty"
+    page_champ_titre: "Title (optional)"
+    page_champ_titre_aide: "Leave empty to keep the suggested title."
+    page_champ_texte: "Text"
+    page_aide_texte: "Leave a blank line between paragraphs. For a list, start each line with “-”."
+    page_aide_chiffres: "One figure per line, like “2,500 — employees”."
+    page_champ_lien: "Link (optional)"
+    page_champ_lien_texte: "Button text"
+    page_champ_lien_texte_ex: "Discover our careers"
+    page_enregistrer: "Save"
+    page_vider: "Clear section"
+    page_enregistre: "Saved: it is live on your page."
+    page_vide_ok: "Section cleared: it no longer appears on your page."
+    page_lien_invalide: "The link must start with https://"
+    page_q_le: "Asked on %date%"
+    page_q_reponse: "Your answer"
+    page_q_publier: "Publish answer"
+    page_q_modifier: "Edit answer"
+    page_q_ok: "Answer published under the question."
+    page_q_retiree: "Answer removed."
+    page_abonne: "%n% student follows your company"
+    page_abonnes: "%n% students follow your company"
+    page_en_relecture: "%n% question(s) being reviewed by Impact"
+    page_pas_prete: "You will be able to edit your page very soon."
+    page_types:
+      actu:
+        titre: "Our news"
+        aide: "Something to share: a project starting, an award, a recruitment campaign. The update date is shown."
+        exemple: "We are opening 15 final-year internships for September."
+      journee:
+        titre: "A day with us"
+        aide: "Describe the daily life of a young engineer or intern."
+        exemple: "7:30 am, safety briefing on site…"
+      metiers:
+        titre: "Our jobs"
+        aide: "The jobs people do at your company, in a few lines."
+        exemple: "- Site manager\n- Methods engineer\n- Project manager"
+      projets:
+        titre: "Our flagship projects"
+        aide: "Two or three projects you are proud of."
+        exemple: "The renovation of … station"
+      profils:
+        titre: "Who we are looking for"
+        aide: "Schools, specialisations, qualities: what makes the difference for you."
+        exemple: "Curious students who enjoy being on site…"
+      recrutement:
+        titre: "How we recruit"
+        aide: "Steps, timing, recruitment periods, tips for candidates."
+        exemple: "1. Online application\n2. HR interview…"
+      chiffres:
+        titre: "Key figures"
+        aide: "Your key figures."
+        exemple: "2,500 — employees\n120 — interns a year"
+      rencontrer:
+        titre: "Where to meet us"
+        aide: "Career fairs, site visits, talks, open days."
+        exemple: "ESTP career fair, 12 February, stand 24"
+      liens:
+        titre: "Find out more"
+        aide: "Your careers page, a video, a brochure."
+        exemple: "All our openings are on our careers website."
 
 # Forum des élèves (/forum/, assets/js/forum.js)
 forum:
@@ -1251,7 +1345,7 @@ forum:
   titre: The student forum
   intro: 'Internship tips, interview advice, school life: students helping students. Anonymous, and invisible to companies.'
   ferme_titre: Students only
-  ferme_texte: 'The forum is open to students with an Impact account. Your name never appears: others only see your year and your field. Companies have no access.'
+  ferme_texte: 'The forum is open to students with an Impact account.'
   ferme_btn: Create my account or sign in
   nouveau: New topic
   tout: All
@@ -1354,7 +1448,7 @@ annee:
   titre: Your Impact year
   intro: "Your applications, your posts, the friends you invited: your year in one image, ready to share in a story or on LinkedIn."
   ferme_titre: Sign in to see your year
-  ferme_texte: "Your recap is built from your student account. Nothing is published without you: the image stays on your phone until you share it."
+  ferme_texte: "Your recap is built from your student account."
   ferme_btn: Sign in
   image_aria: Your Impact year as an image
   partager_titre: Your image is ready
@@ -1407,3 +1501,190 @@ verrou:
   connexion: "Already registered? Log in"
 outils: {"compte_titre": "For registered students only", "compte_texte": "Create your free account (one minute, with your email or Google) to take part: you will be able to choose among all companies registered in France.", "compte_btn": "Create my free account", "connexion": "Already registered? Log in", "erreur": "That didn't work. Try again in a moment.", "erreur_eleve": "First complete your student profile (first name, school) in My profile.", "envoye": "Saved, thank you!", "pilote": "Pilot", "c_label": "Impact ranking", "c_titre": "Students' favourite employers", "c_intro": "Each student picks the 3 companies where they dream of doing an internship or starting their career, among all companies registered in France. The ranking is anonymous and starts again from zero every year.", "c_vote": "Your top 3", "c_rangs": ["1st choice", "2nd choice", "3rd choice"], "c_choisir": "Type a company name", "c_btn": "Save my top 3", "c_deja": "Your top 3 is saved. You can change it until 31 December.", "c_doublon": "Choose three different companies.", "c_votants": "%n% student(s) have voted so far", "c_seuil": "The ranking appears from 20 voters, so that it really means something. %n% vote(s) to go!", "c_pts": "pts", "c_methode": "3 points for a 1st choice, 2 for a 2nd, 1 for a 3rd. One vote per student per year.", "c_resultats": "The ranking", "g_label": "Internship and job pay barometer", "g_titre": "How much do internships and first jobs pay in construction and energy?", "g_intro": "A reliable barometer: only pay reported anonymously by registered students. An average is only published from 3 reports, so that nobody can be identified.", "g_types": {"ouvrier": "Site worker internship", "assistant": "Assistant internship (site or design office)", "ingenieur": "Engineering / final-year internship", "cesure": "Gap year", "alternance": "Work-study", "emploi": "First job (permanent / fixed-term)", "vie": "VIE (international volunteer)"}, "g_par_type": "By type of internship or job", "g_par_ent": "By company", "g_col_type": "Type", "g_col_ent": "Company", "g_col_n": "Reports", "g_col_moy": "Average", "g_col_med": "Median", "g_total": "%n% report(s) in total", "g_vide": "Not enough reports yet to publish an average. Share yours, it's anonymous.", "g_mois_unite": "€ gross / month", "g_f_titre": "Report my pay", "g_f_entreprise": "Company", "g_f_type": "Internship or job", "g_f_metier": "Position", "g_f_ville": "City", "g_f_annee": "Year", "g_f_mois": "Length (months, 24 for a permanent job)", "g_f_montant": "Gross monthly pay (€)", "g_f_avantages": "Benefits (optional): housing, meal vouchers, bonus…", "g_f_btn": "Send anonymously", "g_mes": "My reports", "g_retirer": "Remove", "g_note": "Your name never appears: only averages of 3 or more reports are published. You can remove a report at any time.", "m_label": "Mentoring", "m_titre": "Talk with a construction professional", "m_intro": "During this pilot, Impact puts you in touch with a professional from its network for a 20-minute video call: career guidance, choosing an internship, discovering a job. Every request is read by the team.", "m_etapes": ["You send your request", "Impact finds the right professional", "You talk for 20 minutes by video"], "m_domaines": ["Site work and construction", "Design office and structures", "Energy and environment", "Real estate and development", "Innovation and digital", "Entrepreneurship", "Other"], "m_f_titre": "Make a request", "m_f_domaine": "Field", "m_f_btn": "Send my request", "m_mes": "My requests", "m_statuts": {"nouvelle": "Received", "transmise": "Being matched", "faite": "Call done", "refusee": "Not possible for now"}, "m_note": "This is a pilot: places are limited and we cannot promise a call for every request. 3 pending requests at most.", "m_trop": "You already have 3 pending requests: wait for our answer before sending another one.", "liens_titre": "Student tools", "recherche": "Type a company name", "recherche_aide": "Every company registered in France is in the list.", "recherche_aucune": "No company found: check the spelling.", "recherche_choisir": "Choose a company from the list.", "m_f_autre": "Specify the field", "m_questions": ["Where are you in your studies (school, year, specialisation)?", "Which job or sector would you like to know better?", "What do you expect from this 20-minute talk?"], "m_f_libre": "Anything else to add? (optional)", "m_ent_titre": "Are you a company?", "m_ent_texte": "Your engineers and managers can become mentors: 20 minutes by video with a motivated student, whenever it suits them. It's also a great way to showcase your jobs.", "m_ent_btn": "Offer a mentor"}
 ecole: {"titre": "Confirm your school email", "texte": "The forum and the barometer are reserved for students who have confirmed their school email address: that's how we make sure no company slips in.", "btn": "Confirm my school email", "p_titre": "🎓 Your school email", "p_texte": "To access the forum and the barometer, and to vote in the ranking, confirm your school email address (for example firstname.lastname@estp.fr). It is never displayed.", "p_label": "Your school email address", "p_btn": "Get the confirmation link", "envoye": "Sent! Open the email received at your school address and click the link (valid for 3 days).", "domaine": "This address isn't recognised as a school address. Use your school's, or write to us if your school isn't on the list yet.", "format": "This address doesn't look valid.", "attends": "An email has just been sent: wait 2 minutes before asking for another one.", "deja": "This address is already confirmed.", "confirme": "✅ School email confirmed", "en_attente": "⏳ Waiting: click the link sent to %email%.", "ok_lien": "✅ Your school email is confirmed. Welcome to the forum and the barometer!", "ko_lien": "This link no longer works (already used or expired). Ask for a new link below.", "connecte_toi": "Log in with the same account, then open the link from the email again.", "erreur": "That didn't work. Try again in a moment.", "pastille_non": "To confirm", "pastille_attente": "Waiting for your click", "pastille_ok": "Confirmed"}
+
+# Fiches entreprise personnalisables (supabase/14-pages-entreprises.sql, assets/js/fiche-entreprise.js)
+page_entreprise:
+  titre: "%nom% in their own words"
+  note: "These sections are written by %nom%."
+  communaute_titre: "Community"
+  suivre_texte: "Follow %nom% to hear about their news and openings."
+  suivre: "Follow"
+  question_label: "Your question to %nom%"
+  question_exemple: "E.g. What tasks do you give a second-year intern?"
+  question_note: "Questions are reviewed by Impact before they appear (usually within 48 hours). Your name is never shown."
+  question_envoyer: "Send my question"
+  question_connexion: "Log in to follow this company and ask a question"
+  questions_titre: "Students' questions"
+  questions_vide: "No questions yet. Be the first to ask %nom%!"
+  vous_etes: "Do you represent %nom%? Complete this page from your company area"
+  js:
+    en_savoir_plus: "Find out more"
+    mis_a_jour: "Updated on %date%"
+    suivre: "Follow"
+    suivi: "Following ✓"
+    n_abonne: "%n% student already follows."
+    n_abonnes: "%n% students already follow."
+    posee_le: "Asked on %date%"
+    reponse_de: "Answer from %nom%"
+    pas_encore_repondu: "Waiting for the company's answer."
+    question_courte: "Your question is a bit short (10 characters minimum)."
+    question_limite: "You have already asked 5 questions today. Try again tomorrow."
+    question_ok: "Thanks! Your question will appear after review by Impact."
+    erreur: "That didn't work. Try again in a moment."
+    types:
+      actu: "Our news"
+      journee: "A day with us"
+      metiers: "Our jobs"
+      projets: "Our flagship projects"
+      profils: "Who we are looking for"
+      recrutement: "How we recruit"
+      chiffres: "Key figures"
+      rencontrer: "Where to meet us"
+      liens: "Find out more"
+
+# Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
+agenda:
+  zone_titre: "Events near"
+  reglages: "Calendar settings"
+  lien_titre: "MyESTP link"
+  titre: "My calendar"
+  relier_texte: "See your classes and Impact events in one place, over two weeks. It takes 30 seconds:"
+  etapes:
+    - "Open the MyESTP app and go to your timetable."
+    - "Tap “Export”: your calendar link is copied."
+    - "Paste it here and confirm."
+  champ: "Your MyESTP calendar link"
+  relier: "Connect"
+  prive: "This link is personal: it is stored in your account, nobody else sees it, and you can remove it at any time."
+  vide: "Nothing planned for the next two weeks."
+  changer: "Change link"
+  retirer: "Remove link"
+  abonner_titre: "Impact events in your calendar"
+  abonner_texte: "Construction and energy fairs, forums and talks are added automatically to your phone calendar, next to your classes."
+  abonner_btn: "Add to my calendar"
+  abonner_google: "Google Calendar"
+  applis_titre: "Your school apps"
+  applis_note: "Impact does not replace these apps: it points you to them."
+  ouvrir: "Open"
+  js:
+    asso: "Club"
+    semaine_prec: "Previous week"
+    semaine_suiv: "Next week"
+    jours_aria: "Days of the week"
+    rien_jour: "Nothing planned that day."
+    rien_sans_lien: "Connect MyESTP to see your classes here."
+    en_cours: "Now, until %h"
+    dans_min: "In %n min"
+    aujourdhui_a: "Today at %h"
+    maintenant: "Now"
+    aujourdhui: "today"
+    demain: "tomorrow"
+    journee: "All day"
+    jy_vais: "I'm going"
+    prochain: "Next: %h, %t"
+    demain_a: "Tomorrow from %h"
+    relie: "Connected to MyESTP"
+    a_relier: "Not connected"
+    lien_invalide: "This link does not come from MyESTP. It must start with https://connecteur.alcuin.com/"
+    enregistrement: "Saving…"
+    erreur_enregistrement: "That didn't work. Try again in a moment."
+    relie_ok: "Connected: your classes are shown below."
+    retire_ok: "Link removed."
+    erreur_bientot: "Your classes will show here very soon. Meanwhile, here are the Impact events."
+    erreur_ecole: "MyESTP is not responding right now. Try again later."
+    erreur_lecture: "Your classes could not be read. Check your link."
+jeux:
+  titre: "Games"
+  label: "Daily games"
+  jouer: "Play"
+  fait: "Done"
+  sudoku: "Site sudoku"
+  mot: "Site word"
+  quiz: "Mystery question"
+  metier: "Mystery job"
+  sudoku_s: "6 × 6"
+  mot_s: "6 tries"
+  quiz_s: "3 questions"
+  metier_s: "5 clues"
+  effacer: "Clear"
+  entrer: "Enter"
+  suivant: "Next"
+  resultat: "See result"
+  bravo: "Well done!"
+  perdu: "Not this time."
+  c_etait: "It was"
+  score: "{k}/3"
+  partager: "Share"
+  copie: "Copied."
+  autres: "More games"
+  demain: "New game in"
+  trop_court: "Too short"
+  chrono: "Timer"
+  grille: "Grid"
+  clavier: "Keyboard"
+
+aujourdhui:
+  titre: "Today"
+  voir: "My calendar"
+  en_cours: "Now, until %h"
+  dans_min: "In %n min"
+  a: "Today at %h"
+  cours_jour: "Today's classes"
+  n_restants: "%n of %t left"
+  fini: "Day finished"
+  fin_a: "Ends at %h"
+  aucun: "No classes"
+  relier: "Link your timetable"
+  relier_bas: "30 seconds, from MyESTP"
+  evenement: "Next event"
+question: {"bouton": "A question?", "ouvrir": "Ask the team a question", "titre": "A question?", "intro": "Write it here and the team will answer quickly. Leave your email if you'd like a reply.", "message": "Your question", "email": "Your email (so we can reply)", "envoyer": "Send", "ok": "Sent, thank you! We'll get back to you soon.", "ko": "That didn't work. Try again, or write to contact@impactestp.fr.", "envoi": "Sending…"}
+
+blocs_perso:
+  organiser: "Arrange"
+  termine: "Done"
+  aide: "Drag the blocks or use the arrows."
+  reinit: "Default order"
+  deplacer: "Drag to move"
+  monter: "Move up"
+  descendre: "Move down"
+assos:
+  titre: "My clubs"
+  aide: "Follow your student clubs: their events are added to your calendar."
+  vide: "No clubs yet. Do you run one? Add it below."
+  f_titre: "Event title"
+  f_date: "Date"
+  f_debut: "Start"
+  f_fin: "End"
+  f_lieu: "Place"
+  f_lien: "Sign-up link (optional)"
+  f_desc: "Description (optional)"
+  publier: "Publish"
+  a_venir: "Upcoming events"
+  aucun_evt: "No upcoming events."
+  demande_titre: "Do you run a club? Publish its events"
+  demande_aide: "Impact approves your access, then you publish your club's public events."
+  d_asso: "Your club"
+  d_autre: "Other (not in the list)"
+  d_nom: "Club name"
+  d_role: "Your role"
+  d_role_ex: "President, events lead…"
+  demander: "Request access"
+  attente: "Request sent: Impact will reply by email soon."
+  js:
+    suivre: "Follow"
+    ne_plus_suivre: "Unfollow"
+    erreur: "That didn't work. Try again in a moment."
+    retirer: "Remove"
+    retire_ok: "Event removed."
+    abonnes_1: "1 student follows your club."
+    abonnes_n: "%n students follow your club."
+    choisir_asso: "Choose the club"
+    publier_pour: "Publish for"
+    manque_titre: "Give the event a title."
+    manque_date: "Enter the date, start time and end time."
+    lien_invalide: "The link must start with https://"
+    envoi: "Publishing…"
+    limite: "Your club already has 30 upcoming events."
+    publie_ok: "Published: the event is in your followers' calendars."
+    manque_nom: "Enter your club's name."
+    demande_ok: "Request sent."

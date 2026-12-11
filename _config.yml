@@ -32,7 +32,7 @@ instagram: "https://www.instagram.com/impact.estp/"
 chiffres:
   # auto : calculé tout seul (filmees = publiées + en montage, total = toutes les interviews, publiees, montage, tournages,
   # entreprises = fiches entreprises, evenements = évènements à venir de l'agenda) ; sinon valeur à la main.
-  - auto: filmees
+  - auto: total   # toutes les interviews (publiées, en montage, tournages à venir) : 24 au 2026-12-05, demande de Timo
     legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
     legende_en: "filmed interviews with leaders, engineers and entrepreneurs"
     legende_it: "interviste filmate con dirigenti, ingegneri e imprenditori"
@@ -62,7 +62,7 @@ chiffres:
 # Chiffres de la page « Pour les entreprises » (/partenaires/). Mêmes règles que « chiffres » au-dessus.
 # Chiffres repris des présentations aux entreprises (Timo, 2026-12-04) : pas de chiffres d'abonnés bruts.
 chiffres_partenaires:
-  - auto: filmees
+  - auto: total   # toutes les interviews (publiées, en montage, tournages à venir) : 24 au 2026-12-05, demande de Timo
     legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
     legende_en: "filmed interviews with leaders, engineers and entrepreneurs"
     legende_it: "interviste filmate con dirigenti, ingegneri e imprenditori"
@@ -170,10 +170,10 @@ presse_rendezvous: "Chaque mois"   # depuis le 23 octobre 2026 : 1er article le 
 presse_rendezvous_en: "Every month"
 presse_rendezvous_it: "Ogni mese"
 presse_rendezvous_de: "Jeden Monat"
-presse_premier_article: ""   # date du 1er article (ex. « mardi 1er décembre 2026 ») ; vide = « très bientôt ». Le 1er novembre est passé sans article.
-presse_premier_article_en: ""
-presse_premier_article_it: ""
-presse_premier_article_de: ""
+presse_premier_article: "1er janvier 2027"   # date du 1er article (ex. « mardi 1er décembre 2026 ») ; vide = « très bientôt ». Le 1er novembre est passé sans article.
+presse_premier_article_en: "1 January 2027"
+presse_premier_article_it: "1° gennaio 2027"
+presse_premier_article_de: "1. Januar 2027"
 presse_redaction:
   - nom: "Camille"
     role: "Cheffe de pôle presse écrite"
@@ -199,7 +199,7 @@ presse_redaction:
 # ── Mesure d'audience (sans cookie) ──────────────────────────
 # Jeton Cloudflare Web Analytics (une suite de lettres et chiffres, voir le guide).
 # Tant que c'est vide, aucune mesure n'est faite.
-cloudflare_analytics: ""
+cloudflare_analytics: "686dc7b8762946b7ac66960f6b68e483"
 
 # ── Formulaires ──────────────────────────────────────────────
 # Adresse d'envoi des formulaires (vivier de stages, candidatures à l'équipe, contact).
@@ -282,6 +282,11 @@ collections:
   entreprises_de:
     output: true
     permalink: /de/entreprises/:name/
+  # Aperçus privés des pages entreprises, préparés pour des entreprises en discussion (calls de prospection).
+  # Pages non listées : hors annuaire, menus, recherche et plan du site, et non indexées (noindex). En français seulement.
+  apercus:
+    output: true
+    permalink: /apercu/:name/
   # Profils des étudiants qui cherchent un stage (page Entreprises), un fichier par étudiant
   etudiants:
     output: true
@@ -314,6 +319,8 @@ defaults:
     values: { layout: interview }
   - scope: { path: "", type: entreprises }
     values: { layout: entreprise }
+  - scope: { path: "", type: apercus }
+    values: { layout: apercu-entreprise, sitemap: false, noindex: true, sans_traduction: true, lang: fr, prefixe: "", locale: fr_FR }
   - scope: { path: "", type: interviews_en }
     values: { layout: interview, lang: en, prefixe: "/en", locale: en_GB }
   - scope: { path: "", type: interviews_it }

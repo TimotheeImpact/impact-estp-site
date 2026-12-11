@@ -2,7 +2,7 @@
 title: "Pathologies du bâtiment, expertise indépendante et entrepreneuriat"
 description: "Handball de haut niveau, 13 ans à la tête d'une entreprise du bâtiment, puis expert indépendant : Aurélien Heilles raconte les pathologies du bâtiment et un parcours 100 % terrain."
 invite: "Aurélien Heilles"
-linkedin: ""
+linkedin: "https://www.linkedin.com/in/aurelien-heilles/"
 poste: "Expert en bâtiment et fondateur"
 entreprise: "Aulea Expertise"
 entreprise_id: aulea-expertise
@@ -10,6 +10,7 @@ theme: carrieres
 langue: fr
 youtube: "https://youtu.be/VAD3QDADkAw"
 duree: "31 min"
+apercu: apercu-aurelien-heilles
 numero: 2
 audio: "https://podcasters.spotify.com/pod/show/impact-estp1/episodes/Pathologies-du-btiment--expertise-indpendante-et-entrepreneuriat-e3q9tb4"
 episode: 1

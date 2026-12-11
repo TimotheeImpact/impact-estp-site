@@ -226,5 +226,6 @@
 
   /* Reprise : partie finie → résultat ; partie commencée → on continue */
   if (jour.fini) dessinerFin(false);
-  else if (jour.essais.length || jour.duree) { ecran('jeu-partie'); dessinerPartie(); lancerChrono(); }
+  // Pas d'écran « Jouer » : la partie s'affiche tout de suite (Timo, 2026-12-05).
+  else { ecran('jeu-partie'); dessinerPartie(); lancerChrono(); sauver(); }
 })();

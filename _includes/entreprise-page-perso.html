@@ -1,0 +1,45 @@
+{%- comment -%}
+  Partie personnalisable d'une fiche entreprise (supabase/14-pages-entreprises.sql, assets/js/fiche-entreprise.js).
+  Impact garde le logo et la description ; l'entreprise remplit ses encarts depuis son espace.
+  Les élèves posent des questions (relues par Impact) et peuvent suivre l'entreprise.
+  Paramètres : slug, nom, partie (encarts = juste sous la description ; communaute = après les offres).
+{%- endcomment -%}
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign pe = t.page_entreprise -%}
+{%- if site.supabase_url != "" %}
+{%- if include.partie == "communaute" %}
+  <section class="co-section co-communaute" id="communaute" data-communaute-entreprise="{{ include.slug }}" aria-labelledby="t-co-communaute" hidden>
+    <h2 id="t-co-communaute">{{ pe.communaute_titre }}</h2>
+    <div class="co-suivre">
+      <p class="co-suivre-txt"><span class="co-suivre-n" hidden></span>{{ pe.suivre_texte | replace: "%nom%", include.nom }}</p>
+      <button type="button" class="btn primary co-suivre-btn" hidden>{{ pe.suivre }}</button>
+      <a class="btn co-suivre-lien" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ pe.suivre }}</a>
+    </div>
+
+    <h3 class="co-q-titre">{{ pe.questions_titre }}</h3>
+    <ol class="co-q-liste"></ol>
+    <p class="co-q-vide">{{ pe.questions_vide | replace: "%nom%", include.nom }}</p>
+    <form class="co-q-form" hidden novalidate>
+      <label for="co-q-champ-{{ include.slug }}">{{ pe.question_label | replace: "%nom%", include.nom }}</label>
+      <textarea id="co-q-champ-{{ include.slug }}" maxlength="500" minlength="10" placeholder="{{ pe.question_exemple }}"></textarea>
+      <p class="compte-petit">{{ pe.question_note }}</p>
+      <button type="submit" class="btn primary">{{ pe.question_envoyer }}</button>
+      <p class="compte-msg" role="status" aria-live="polite" hidden></p>
+    </form>
+    <p class="co-q-connexion"><a href="{{ p | append: '/mon-profil/' | relative_url }}">{{ pe.question_connexion }}</a></p>
+  </section>
+
+{%- else %}
+<div class="co-perso" data-page-entreprise="{{ include.slug }}" data-nom="{{ include.nom }}" data-profil="{{ p | append: '/mon-profil/' | relative_url }}" data-espace="{{ p | append: '/espace-entreprise/' | relative_url }}" data-langue="{{ page.lang | default: 'fr' }}">
+  <script type="application/json" class="co-perso-textes">{{ pe.js | jsonify }}</script>
+  <section class="co-section co-encarts" aria-labelledby="t-co-encarts" hidden>
+    <h2 id="t-co-encarts">{{ pe.titre | replace: "%nom%", include.nom }}</h2>
+    <p class="count co-encarts-note">{{ pe.note | replace: "%nom%", include.nom }}</p>
+    <div class="co-encarts-grille"></div>
+  </section>
+
+  <p class="co-perso-pro" hidden><a href="{{ p | append: '/espace-entreprise/' | relative_url }}">{{ pe.vous_etes | replace: "%nom%", include.nom }}</a></p>
+</div>
+{%- endif %}
+{%- endif %}

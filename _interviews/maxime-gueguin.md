@@ -10,6 +10,7 @@ theme: carrieres
 langue: fr
 youtube: "https://youtu.be/Ct5tnkT-XfQ"
 duree: "34 min"
+apercu: apercu-maxime-gueguin
 numero: 3
 audio: "https://podcasters.spotify.com/pod/show/impact-estp1/episodes/3--Maxime-Gueguin-Simvia--du-labo--la-startup--il-rvolutionne-la-simulation-numrique-e3t9ejh"
 episode: 3

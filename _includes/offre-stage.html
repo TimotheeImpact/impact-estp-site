@@ -20,7 +20,8 @@
 {%- capture o_id %}{% include offre-id.html offre=o %}{% endcapture -%}
 {%- assign o_type_fr = o.type | default: "" | downcase -%}
 {%- if o_type_fr contains "altern" -%}{%- assign o_cle = "alternance" -%}{%- elsif o_type_fr contains "stage" or o_type_fr == "" -%}{%- assign o_cle = "stage" -%}{%- else -%}{%- assign o_cle = "emploi" -%}{%- endif -%}
-<article class="job{% if include.sans_logo %} job-sans-logo{% endif %}{% if o.source != "jobteaser" %} job-impact{% endif %}" id="{{ o_id | strip }}" data-type="{{ o_cle }}" data-zone="{{ o.zone }}">
+{%- capture o_ent %}{% if o.entreprise_id and o.entreprise_id != "" %}{{ o.entreprise_id }}{% else %}{{ o.entreprise | slugify: "latin" }}{% endif %}{% endcapture %}
+<article class="job{% if include.sans_logo %} job-sans-logo{% endif %}{% if o.source != "jobteaser" %} job-impact{% endif %}" id="{{ o_id | strip }}" data-type="{{ o_cle }}" data-zone="{{ o.zone }}" data-region="{{ o.region | slugify: 'latin' }}" data-ent="{{ o_ent | strip }}">
   {%- unless include.sans_logo %}
   <span class="plate job-plate{% unless fiche and fiche_fr.logo != "" %} plate-text{% endunless %}">
     {%- if fiche and fiche_fr.logo != "" %}<img src="{{ '/assets/img/logos/' | append: fiche_fr.logo | relative_url }}" alt="{{ o.entreprise }}" loading="lazy">{% else %}{{ o.entreprise }}{% endif -%}
@@ -42,7 +43,6 @@
   </div>
   {%- assign un_clic = false -%}
   {%- if o.source != "jobteaser" -%}{%- if o.lien == nil or o.lien == "" -%}{%- assign un_clic = true -%}{%- else -%}{%- assign _premier = o.lien | slice: 0 -%}{%- if _premier == "/" -%}{%- assign un_clic = true -%}{%- endif -%}{%- endif -%}{%- endif %}
-  {%- capture o_ent %}{% if o.entreprise_id and o.entreprise_id != "" %}{{ o.entreprise_id }}{% else %}{{ o.entreprise | slugify: "latin" }}{% endif %}{% endcapture %}
   <div class="job-go"{% if un_clic %} data-postuler data-postuler-actions data-cible-type="offre" data-cible-id="{{ o_id | strip }}" data-entreprise-id="{{ o_ent | strip }}" data-cible-nom="{{ o_titre | strip | append: ' · ' | append: o.entreprise | escape }}"{% endif %}>
     {%- if o.lien and o.lien != "" %}
     {%- assign premier = o.lien | slice: 0 %}

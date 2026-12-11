@@ -10,6 +10,7 @@ theme: international
 langue: fr
 youtube: "https://youtu.be/dcP2Kfd9Nf4"
 duree: "47 min"
+apercu: apercu-emmanuel-bordignon-costruire-group
 numero: 4
 ---
 Emmanuel Bordignon est diplômé de l'ESTP et a 25 ans d'expérience dans l'investissement immobilier entre Paris, Londres et Milan.

@@ -101,3 +101,37 @@ delete from auth.users where last_sign_in_at < now() - interval '2 years';
 ```
 
 (Les CV de ces comptes restent dans Storage : les supprimer à la main dans le dossier `cv`.)
+
+## Pages entreprise personnalisables et Mon agenda (2026-12-06)
+
+1. **SQL** : coller `supabase/14-pages-entreprises.sql` puis `supabase/15-agenda-eleves.sql` dans SQL Editor > New query > Run.
+2. **Fonction « agenda »** : Edge Functions > Deploy a new function > Via Editor, nom `agenda`, coller `supabase/functions/agenda/index.ts`, Deploy. Laisser « Verify JWT » coché.
+3. **Valider une page entreprise** : Table Editor > `entreprises_comptes` : `statut = valide` et `entreprise_id` = le nom de la fiche (ex. `autodesk`). L'accès au vivier n'est pas nécessaire pour modifier sa page.
+4. **Questions des élèves** : Table Editor > `entreprises_questions` : passer `statut` de `en_attente` à `publiee` (ou `masquee`). Un mail arrive sur contact@ à chaque nouvelle question.
+5. **Cacher un encart** : Table Editor > `entreprises_encarts` : `masque = true`.
+
+## Notifications des pages entreprise (SQL 16, 2026-12-06)
+
+Coller `supabase/16-notifications-entreprises.sql` dans SQL Editor > New query > Run (la fonction `mails` est mise à jour par Claude). Ensuite, sans rien faire de plus :
+- l'élève reçoit un mail quand l'entreprise répond à sa question ;
+- l'entreprise reçoit un mail quand Impact publie une question (statut `publiee`) ;
+- les abonnés d'une entreprise reçoivent un mail quand elle publie une actualité ou met à jour son encart Recrutement (au plus un par entreprise et par jour).
+
+## API des offres (SQL 17, 2026-12-08)
+
+Les entreprises branchent leurs offres elles-mêmes (documentation publique : /api/).
+
+1. **SQL** : coller `supabase/17-api-offres.sql` dans SQL Editor > New query > Run (la fonction `offres` est déployée par Claude, « Verify JWT » décoché).
+2. **Donner une clé à une entreprise** : dans SQL Editor, `select public.creer_cle_api('groupe-adp', 'Groupe ADP', 'Clé principale');` (le premier mot = nom de la fiche entreprise sur le site). La clé s'affiche une seule fois : la copier et l'envoyer. Pour couper une clé : Table Editor > `entreprises_cles_api` > `active = false`.
+3. **Brancher un flux d'offres** (le plus simple pour l'entreprise) : Table Editor > `entreprises_flux` > Insert : `entreprise_id`, `entreprise` (nom affiché), `url` (https). Relu toutes les heures ; `dernier_resultat` dit ce qui s'est passé.
+4. **Retirer une offre à la main** : Table Editor > `offres_api` > `statut = retiree`.
+5. **Chiffres par entreprise** (vues, clics, candidatures, taux de clic) : `select * from public.stats_offres('2026-12-01');`
+
+## Évènements des assos dans Mon agenda (SQL 18, 2026-12-09)
+
+LeaderPlanning ne partage pas ses évènements : les assos publient donc elles-mêmes sur Impact (bloc « Mes assos » de Mon profil).
+
+1. **SQL** : coller `supabase/18-assos.sql` dans SQL Editor > New query > Run (la fonction `mails` est mise à jour par Claude).
+2. **Valider une asso** : un membre (BDE, BDS…) demande l'accès depuis Mon profil, tu reçois un mail « Asso : demande d'accès ». Table Editor > `assos_demandes` : `statut = valide` (ou `refuse`). L'asso et l'accès sont créés tout seuls et le membre reçoit un mail.
+3. **Retirer un évènement** : Table Editor > `assos_evenements` > `statut = retire`. **Cacher une asso** : `assos` > `active = false`. **Retirer un accès** : supprimer la ligne dans `assos_membres`.
+4. Ajouter une asso à la liste sans demande (pour que les élèves la suivent dès le départ) : `insert into public.assos (id, nom) values ('bde-estp', 'BDE ESTP');`

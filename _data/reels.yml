@@ -1,0 +1,351 @@
+# Banque de réels du fil infini (/reels/) : vidéo dans assets/video/<fichier>.mp4 + affiche <fichier>.jpg (720x1280, 3 Mo max).
+# interview = nom du fichier dans _interviews (sans .md) : le réel ne s'affiche que si l'interview est publiée (lien YouTube présent).
+# langue: it = réel en italien, montré seulement dans le fil italien.
+# lien = page ouverte par « Voir » quand ce n'est pas une interview (ex. /podcast/). Titres traduits facultatifs (_en, _it, _de).
+- fichier: reel-quignon
+  interview: nge-directeur-innovation
+  titre: "« Sinon, ce n'est pas de l'innovation »"
+  titre_en: "\"Otherwise, it's not innovation\""
+  titre_it: "« Altrimenti non è innovazione »"
+  titre_de: "„Sonst ist es keine Innovation“"
+- fichier: reel-pascale-commun
+  interview: pascale-commun-aecon
+  titre: "35 ans de grands projets"
+  titre_en: "35 years of major projects"
+  titre_it: "35 anni di grandi progetti"
+  titre_de: "35 Jahre Großprojekte"
+- fichier: reel-dunkerque
+  interview: s3d-spad-directeur-general
+  titre: "Le pari fou de Dunkerque"
+  titre_en: "Dunkirk's crazy bet"
+  titre_it: "La scommessa folle di Dunkerque"
+  titre_de: "Die verrückte Wette von Dünkirchen"
+- fichier: reel-podcast
+  lien: /podcast/
+  titre: "Le podcast est lancé"
+  titre_en: "The podcast is live"
+  titre_it: "Il podcast è online"
+  titre_de: "Der Podcast ist da"
+# Banque livrée le 2026-12-05 (57 réels).
+- fichier: reel-autodesk-bim-aec-1
+  interview: autodesk-bim-aec
+  titre: "Un ordinateur avec de la 3D ? Impensable"
+  titre_en: "A computer with 3D? Unthinkable"
+  titre_it: "Un computer con il 3D? Impensabile"
+  titre_de: "Ein Computer mit 3D? Undenkbar"
+- fichier: reel-autodesk-bim-aec-2
+  interview: autodesk-bim-aec
+  titre: "Déjà de la CAO il y a 35 ans"
+  titre_en: "Already doing CAD 35 years ago"
+  titre_it: "Già CAD 35 anni fa"
+  titre_de: "Schon vor 35 Jahren CAD"
+- fichier: reel-autodesk-bim-aec-3
+  interview: autodesk-bim-aec
+  titre: "Avoir un maître visionnaire"
+  titre_en: "Having a visionary mentor"
+  titre_it: "Avere un maestro visionario"
+  titre_de: "Einen visionären Mentor haben"
+- fichier: reel-autodesk-bim-aec-4
+  interview: autodesk-bim-aec
+  titre: "Robinson Crusoé et la 3D"
+  titre_en: "Robinson Crusoe and 3D"
+  titre_it: "Robinson Crusoe e il 3D"
+  titre_de: "Robinson Crusoe und 3D"
+- fichier: reel-autodesk-bim-aec-5
+  interview: autodesk-bim-aec
+  titre: "Les CD-Rom, comme de l'architecture"
+  titre_en: "CD-ROMs, built like architecture"
+  titre_it: "I CD-Rom, come l'architettura"
+  titre_de: "CD-ROMs, gebaut wie Architektur"
+- fichier: reel-autodesk-bim-aec-6
+  interview: autodesk-bim-aec
+  titre: "La vraie naissance de Revit"
+  titre_en: "The real birth of Revit"
+  titre_it: "La vera nascita di Revit"
+  titre_de: "Die wahre Geburt von Revit"
+- fichier: reel-autodesk-bim-aec-7
+  interview: autodesk-bim-aec
+  titre: "Pourquoi le nom Revit ?"
+  titre_en: "Why the name Revit?"
+  titre_it: "Perché il nome Revit?"
+  titre_de: "Warum der Name Revit?"
+- fichier: reel-autodesk-bim-aec-8
+  interview: autodesk-bim-aec
+  titre: "La vraie vision derrière Revit"
+  titre_en: "The real vision behind Revit"
+  titre_it: "La vera visione dietro Revit"
+  titre_de: "Die wahre Vision hinter Revit"
+- fichier: reel-autodesk-bim-aec-9
+  interview: autodesk-bim-aec
+  titre: "Pas de plan 2D de Notre-Dame"
+  titre_en: "No 2D drawings of Notre-Dame"
+  titre_it: "Nessuna pianta 2D di Notre-Dame"
+  titre_de: "Keine 2D-Pläne von Notre-Dame"
+- fichier: reel-autodesk-bim-aec-10
+  interview: autodesk-bim-aec
+  titre: "L'IA chez Autodesk depuis 10 ans"
+  titre_en: "AI at Autodesk for 10 years"
+  titre_it: "L'IA in Autodesk da 10 anni"
+  titre_de: "KI bei Autodesk seit 10 Jahren"
+- fichier: reel-autodesk-bim-aec-11
+  interview: autodesk-bim-aec
+  titre: "Le serveur MCP qui attaque les API"
+  titre_en: "The MCP server that taps into APIs"
+  titre_it: "Il server MCP che attacca le API"
+  titre_de: "Der MCP-Server, der APIs anzapft"
+- fichier: reel-autodesk-bim-aec-12
+  interview: autodesk-bim-aec
+  titre: "L'outil numérique, considéré comme « sale » ?"
+  titre_en: "Digital tools, seen as \"dirty\"?"
+  titre_it: "Lo strumento digitale, considerato « sporco »?"
+  titre_de: "Digitale Werkzeuge, als „schmutzig“ angesehen?"
+- fichier: reel-gregory-pons-1
+  interview: gregory-pons
+  titre: "Investir dans la centrale solaire près de chez soi, grâce à la blockchain"
+  titre_en: "Invest in the solar plant next door, thanks to blockchain"
+  titre_it: "Investire nella centrale solare vicino a casa, grazie alla blockchain"
+  titre_de: "Per Blockchain in den Solarpark nebenan investieren"
+- fichier: reel-gregory-pons-2
+  interview: gregory-pons
+  titre: "Le vrai frein des renouvelables en France"
+  titre_en: "The real brake on renewables in France"
+  titre_it: "Il vero freno alle rinnovabili in Francia"
+  titre_de: "Die wahre Bremse der Erneuerbaren in Frankreich"
+- fichier: reel-gregory-pons-3
+  interview: gregory-pons
+  titre: "Nucléaire inclus : l'obligation qui change tout"
+  titre_en: "Nuclear included: the obligation that changes everything"
+  titre_it: "Nucleare incluso: l'obbligo che cambia tutto"
+  titre_de: "Kernkraft inklusive: die Pflicht, die alles ändert"
+- fichier: reel-gregory-pons-4
+  interview: gregory-pons
+  titre: "L'autoconsommation collective, futur de l'énergie ?"
+  titre_en: "Collective self-consumption, the future of energy?"
+  titre_it: "L'autoconsumo collettivo, futuro dell'energia?"
+  titre_de: "Gemeinschaftlicher Eigenverbrauch, die Zukunft der Energie?"
+- fichier: reel-gregory-pons-5
+  interview: gregory-pons
+  titre: "À 17 ans, il installait des panneaux solaires à 2 000 m"
+  titre_en: "At 17, he was installing solar panels at 2,000 m"
+  titre_it: "A 17 anni installava pannelli solari a 2.000 m"
+  titre_de: "Mit 17 installierte er Solarmodule auf 2.000 m"
+- fichier: reel-nge-directeur-innovation-1
+  interview: nge-directeur-innovation
+  titre: "On ne fait pas de POC pour des POC"
+  titre_en: "We don't do POCs for the sake of POCs"
+  titre_it: "Non facciamo POC per fare POC"
+  titre_de: "Wir machen keine POCs um der POCs willen"
+- fichier: reel-nge-directeur-innovation-3
+  interview: nge-directeur-innovation
+  titre: "Le filtre de NGE pour choisir ses startups"
+  titre_en: "NGE's filter for choosing startups"
+  titre_it: "Il filtro di NGE per scegliere le startup"
+  titre_de: "NGEs Filter für die Wahl seiner Start-ups"
+- fichier: reel-nge-directeur-innovation-4
+  interview: nge-directeur-innovation
+  titre: "Je ne suis pas banquier, je fais du BTP"
+  titre_en: "I'm not a banker, I build things"
+  titre_it: "Non sono un banchiere, faccio edilizia"
+  titre_de: "Ich bin kein Banker, ich baue"
+- fichier: reel-nge-directeur-innovation-5
+  interview: nge-directeur-innovation
+  titre: "Quand tout le monde l'a, ce n'est plus de l'innovation"
+  titre_en: "When everyone has it, it's no longer innovation"
+  titre_it: "Quando ce l'hanno tutti, non è più innovazione"
+  titre_de: "Wenn alle es haben, ist es keine Innovation mehr"
+- fichier: reel-nge-directeur-innovation-6
+  interview: nge-directeur-innovation
+  titre: "Engin électrique : le conducteur devient ambassadeur"
+  titre_en: "Electric machines: the operator becomes an ambassador"
+  titre_it: "Macchina elettrica: l'operatore diventa ambasciatore"
+  titre_de: "Elektrische Baumaschine: der Fahrer wird Botschafter"
+- fichier: reel-nge-directeur-innovation-7
+  interview: nge-directeur-innovation
+  titre: "Ce que la montagne apprend aux leaders"
+  titre_en: "What the mountains teach leaders"
+  titre_it: "Cosa insegna la montagna ai leader"
+  titre_de: "Was die Berge Führungskräfte lehren"
+- fichier: reel-nge-directeur-innovation-8
+  interview: nge-directeur-innovation
+  titre: "Ce que NGE attend des jeunes ingénieurs"
+  titre_en: "What NGE expects from young engineers"
+  titre_it: "Cosa si aspetta NGE dai giovani ingegneri"
+  titre_de: "Was NGE von jungen Ingenieuren erwartet"
+- fichier: reel-nge-directeur-innovation-9
+  interview: nge-directeur-innovation
+  titre: "Vendre en Suisse ou en France"
+  titre_en: "Selling in Switzerland or in France"
+  titre_it: "Vendere in Svizzera o in Francia"
+  titre_de: "Verkaufen in der Schweiz oder in Frankreich"
+- fichier: reel-nge-directeur-innovation-10
+  interview: nge-directeur-innovation
+  titre: "Créer sa boîte : le bon moment, c'est maintenant"
+  titre_en: "Starting your company: the right time is now"
+  titre_it: "Creare la propria azienda: il momento giusto è adesso"
+  titre_de: "Eine Firma gründen: der richtige Moment ist jetzt"
+- fichier: reel-stephanie-peigney-couderc-vnf-1
+  interview: stephanie-peigney-couderc-vnf
+  titre: "Eau : pas d'incompatibilité entre les usages"
+  titre_en: "Water: no conflict between uses"
+  titre_it: "Acqua: nessuna incompatibilità tra gli usi"
+  titre_de: "Wasser: kein Widerspruch zwischen den Nutzungen"
+- fichier: reel-stephanie-peigney-couderc-vnf-2
+  interview: stephanie-peigney-couderc-vnf
+  titre: "IKEA livre Paris par bateau, et ça a pris 10 ans"
+  titre_en: "IKEA delivers Paris by boat, and it took 10 years"
+  titre_it: "IKEA consegna a Parigi in barca, e ci sono voluti 10 anni"
+  titre_de: "IKEA beliefert Paris per Schiff, und das dauerte 10 Jahre"
+- fichier: reel-stephanie-peigney-couderc-vnf-3
+  interview: stephanie-peigney-couderc-vnf
+  titre: "La Seine, tapis roulant de céréales"
+  titre_en: "The Seine, a conveyor belt for grain"
+  titre_it: "La Senna, nastro trasportatore di cereali"
+  titre_de: "Die Seine, ein Förderband für Getreide"
+- fichier: reel-stephanie-peigney-couderc-vnf-4
+  interview: stephanie-peigney-couderc-vnf
+  titre: "La rupture de charge, le détail qui fait exploser les coûts"
+  titre_en: "Transshipment, the detail that sends costs soaring"
+  titre_it: "La rottura di carico, il dettaglio che fa esplodere i costi"
+  titre_de: "Der Umschlag, das Detail, das die Kosten explodieren lässt"
+- fichier: reel-stephanie-peigney-couderc-vnf-5
+  interview: stephanie-peigney-couderc-vnf
+  titre: "Le fluvial : 4 à 5 fois moins de CO₂"
+  titre_en: "Inland waterways: 4 to 5 times less CO₂"
+  titre_it: "Il trasporto fluviale: da 4 a 5 volte meno CO₂"
+  titre_de: "Binnenschifffahrt: 4- bis 5-mal weniger CO₂"
+- fichier: reel-stephanie-peigney-couderc-vnf-6
+  interview: stephanie-peigney-couderc-vnf
+  titre: "Une infrastructure fragile, trop peu entretenue"
+  titre_en: "A fragile, under-maintained infrastructure"
+  titre_it: "Un'infrastruttura fragile, troppo poco curata"
+  titre_de: "Eine fragile, zu wenig gewartete Infrastruktur"
+- fichier: reel-stephanie-peigney-couderc-vnf-7
+  interview: stephanie-peigney-couderc-vnf
+  titre: "En crue, nos barrages… n'existent plus"
+  titre_en: "In a flood, our dams… disappear"
+  titre_it: "In piena, le nostre dighe… non esistono più"
+  titre_de: "Bei Hochwasser gibt es unsere Wehre… nicht mehr"
+- fichier: reel-s3d-spad-directeur-general-1
+  interview: s3d-spad-directeur-general
+  titre: "2 500 salariés, 50 places : l'usine sans parking"
+  titre_en: "2,500 employees, 50 spaces: the factory without a car park"
+  titre_it: "2.500 dipendenti, 50 posti: la fabbrica senza parcheggio"
+  titre_de: "2.500 Beschäftigte, 50 Plätze: die Fabrik ohne Parkplatz"
+- fichier: reel-s3d-spad-directeur-general-2
+  interview: s3d-spad-directeur-general
+  titre: "Dunkerque, la recette d'une réindustrialisation décarbonée"
+  titre_en: "Dunkirk, the recipe for low-carbon reindustrialisation"
+  titre_it: "Dunkerque, la ricetta di una reindustrializzazione decarbonizzata"
+  titre_de: "Dünkirchen, das Rezept für eine CO₂-arme Reindustrialisierung"
+- fichier: reel-s3d-spad-directeur-general-3
+  interview: s3d-spad-directeur-general
+  titre: "La méthode Dunkerque pour réindustrialiser"
+  titre_en: "The Dunkirk method for reindustrialising"
+  titre_it: "Il metodo Dunkerque per reindustrializzare"
+  titre_de: "Die Dünkirchen-Methode der Reindustrialisierung"
+- fichier: reel-s3d-spad-directeur-general-4
+  interview: s3d-spad-directeur-general
+  titre: "La ville de demain sera mixte, inclusive et variée"
+  titre_en: "Tomorrow's city will be mixed, inclusive and varied"
+  titre_it: "La città di domani sarà mista, inclusiva e varia"
+  titre_de: "Die Stadt von morgen wird gemischt, inklusiv und vielfältig"
+- fichier: reel-s3d-spad-directeur-general-5
+  interview: s3d-spad-directeur-general
+  titre: "Tout peut s'apprendre, mais pas sans curiosité"
+  titre_en: "Anything can be learned, but not without curiosity"
+  titre_it: "Tutto si può imparare, ma non senza curiosità"
+  titre_de: "Alles kann man lernen, aber nicht ohne Neugier"
+- fichier: reel-s3d-spad-directeur-general-6
+  interview: s3d-spad-directeur-general
+  titre: "Un musée des Beaux-Arts avec des logements au-dessus"
+  titre_en: "A fine arts museum with housing on top"
+  titre_it: "Un museo di Belle Arti con alloggi sopra"
+  titre_de: "Ein Kunstmuseum mit Wohnungen darüber"
+- fichier: reel-s3d-spad-directeur-general-7
+  interview: s3d-spad-directeur-general
+  titre: "« Vous vous rendez compte de l'ampleur ? » : Dunkerque bascule"
+  titre_en: "\"Do you realise the scale?\": Dunkirk tips over"
+  titre_it: "« Vi rendete conto della portata? »: Dunkerque cambia"
+  titre_de: "„Ist Ihnen das Ausmaß bewusst?“: Dünkirchen kippt"
+- fichier: reel-s3d-spad-directeur-general-8
+  interview: s3d-spad-directeur-general
+  titre: "À Dunkerque, des usines sans parking et des bus gratuits"
+  titre_en: "In Dunkirk, factories without car parks and free buses"
+  titre_it: "A Dunkerque, fabbriche senza parcheggio e autobus gratuiti"
+  titre_de: "In Dünkirchen: Fabriken ohne Parkplatz und Gratisbusse"
+- fichier: reel-ivan-quaglia-1
+  interview: ivan-quaglia
+  titre: "Le vrai luxe : le temps qu'on ne peut pas acheter"
+  titre_it: "Il vero lusso: il tempo che non si può comprare"
+  langue: it
+- fichier: reel-ivan-quaglia-2
+  interview: ivan-quaglia
+  titre: "La vérité qui dérange sur le « 100 % vert » à l'hôtel"
+  titre_it: "La verità scomoda sul « 100 % green » in hotel"
+  langue: it
+- fichier: reel-ivan-quaglia-3
+  interview: ivan-quaglia
+  titre: "Pourquoi de plus en plus de gens évitent la haute saison"
+  titre_it: "Perché sempre più persone evitano l'alta stagione"
+  langue: it
+- fichier: reel-ivan-quaglia-4
+  interview: ivan-quaglia
+  titre: "Le marketing de recommandation, 18 ans avant l'Italie"
+  titre_it: "Il marketing del passaparola, 18 anni prima dell'Italia"
+  langue: it
+- fichier: reel-ivan-quaglia-5
+  interview: ivan-quaglia
+  titre: "Un hôtel sans personnel est une boîte vide"
+  titre_it: "Un hotel senza personale è una scatola vuota"
+  langue: it
+- fichier: reel-fabio-vigitello-1
+  interview: fabio-vigitello
+  titre: "Ouvrir un hôtel en Chine avant qu'elle soit prête"
+  titre_it: "Aprire un hotel in Cina prima che fosse pronta"
+  langue: it
+- fichier: reel-fabio-vigitello-2
+  interview: fabio-vigitello
+  titre: "Assez de préjugés : ce métier a d'immenses avantages"
+  titre_it: "Basta pregiudizi: questo mestiere ha enormi vantaggi"
+  langue: it
+- fichier: reel-fabio-vigitello-3
+  interview: fabio-vigitello
+  titre: "Ce que veulent vraiment les clients du lac Majeur"
+  titre_it: "Cosa vogliono davvero i clienti del Lago Maggiore"
+  langue: it
+- fichier: reel-fabio-vigitello-4
+  interview: fabio-vigitello
+  titre: "Le monde vient à toi"
+  titre_it: "Il mondo viene da te"
+  langue: it
+- fichier: reel-fabio-vigitello-5
+  interview: fabio-vigitello
+  titre: "Le secret de l'hospitalité : la perception"
+  titre_it: "Il segreto dell'ospitalità: la percezione"
+  langue: it
+- fichier: reel-fabio-vigitello-6
+  interview: fabio-vigitello
+  titre: "Le conseil : résoudre des problèmes que tu n'as pas encore"
+  titre_it: "La consulenza: risolvere problemi che non hai ancora"
+  langue: it
+- fichier: reel-fabio-vigitello-7
+  interview: fabio-vigitello
+  titre: "La formation, base de la passion"
+  titre_it: "La formazione, base della passione"
+  langue: it
+- fichier: reel-fabio-vigitello-8
+  interview: fabio-vigitello
+  titre: "Pourquoi créer un hôtel de zéro"
+  titre_it: "Perché creare un hotel da zero"
+  langue: it
+- fichier: reel-fabio-vigitello-9
+  interview: fabio-vigitello
+  titre: "Quand la valeur ajoutée disparaît : le tournant"
+  titre_it: "Quando il valore aggiunto sparisce: la svolta"
+  langue: it
+- fichier: reel-pascale-commun-aecon-1
+  interview: pascale-commun-aecon
+  titre: "« La construction, c'est un métier de passion et de patience »"
+  titre_en: "\"Construction is a job of passion and patience\""
+  titre_it: "« L'edilizia è un mestiere di passione e pazienza »"
+  titre_de: "„Bauen ist ein Beruf aus Leidenschaft und Geduld“"

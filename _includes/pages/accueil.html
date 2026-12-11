@@ -19,6 +19,8 @@
 </a>
 {%- endif %}
 
+{% include aujourdhui-eleve.html %}
+
 <div class="hero{% if publiees.size > 0 %} with-teaser{% endif %}">
   <div class="hero-text">
     <p class="label rise">{{ t.accueil.label }}</p>
@@ -40,18 +42,21 @@
   {%- include trad.html doc=derniere %}
   {%- capture ytid %}{% include youtube-id.html lien=derniere.youtube %}{% endcapture %}
   {%- assign d_poste = tr.poste | default: derniere.poste %}
-  {%- comment -%} Si la dernière interview a un reel (champ « reel: nom-du-fichier » dans sa fiche, vidéo dans assets/video/), il tourne ici en boucle, sans le son. {%- endcomment %}
-  <a class="teaser{% if derniere.reel %} teaser-avec-reel{% endif %}" href="{{ tr.url | relative_url }}">
+  {%- comment -%} « apercu: nom » dans la fiche = extrait 16:9 de l'interview qui démarre sans le son (prioritaire) ; sinon le reel. Si la dernière interview a un reel (champ « reel: nom-du-fichier » dans sa fiche, vidéo dans assets/video/), il tourne ici en boucle, sans le son. {%- endcomment %}
+  <div class="teaser-cadre">
+  <a class="teaser{% if derniere.reel and derniere.apercu == nil %} teaser-avec-reel{% endif %}" href="{{ tr.url | relative_url }}">
     <span class="side-flag">{{ t.accueil.nouvelle }}</span>
     <span class="thumb">
-      {%- if derniere.reel %}
+      {%- if derniere.apercu %}
+      <video id="teaser-apercu" src="{{ '/assets/video/' | append: derniere.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: derniere.apercu | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
+      {%- elsif derniere.reel %}
       <video src="{{ '/assets/video/' | append: derniere.reel | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: derniere.reel | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="540" height="960" aria-hidden="true"></video>
       {%- elsif site.accueil_clip and site.accueil_clip != "" %}
       <video src="{{ site.accueil_clip | relative_url }}" poster="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       {%- else %}
       <img src="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" width="480" height="360">
       {%- endif %}
-      {%- unless derniere.reel %}<span class="play" aria-hidden="true"></span>{% endunless %}
+      {%- unless derniere.reel or derniere.apercu %}<span class="play" aria-hidden="true"></span>{% endunless %}
     </span>
     <span class="teaser-body">
       <span class="teaser-t"{% if derniere.langue == "it" and page.lang != "it" %} lang="it"{% endif %}>{{ tr.title }}</span>
@@ -60,6 +65,10 @@
       {%- endif %}
     </span>
   </a>
+  {%- if derniere.apercu %}
+  <button type="button" class="son-video son-teaser" data-cible="teaser-apercu" aria-pressed="false" data-on="{{ t.fil_reels.son_on }}" data-off="{{ t.fil_reels.son_off }}" aria-label="{{ t.fil_reels.son_on }}" hidden><span class="fil-ico" aria-hidden="true"></span></button>
+  {%- endif %}
+  </div>
   {%- endif %}
   {%- if prochains.size > 0 %}
   {%- comment -%} Prochain évènement de l'agenda : plusieurs sont préparés, le navigateur garde le premier qui n'est pas passé. {%- endcomment -%}
@@ -131,18 +140,6 @@
   </div>
 </section>
 
-{%- if montage.size > 0 or tournages.size > 0 %}
-<div class="soon-strip reveal">
-  <div>
-    <p class="label">{{ t.accueil.bientot_label }}</p>
-    <p class="soon-strip-t">{% if montage.size > 0 %}{{ montage.size }} {% if montage.size > 1 %}{{ t.accueil.bientot_prod_n }}{% else %}{{ t.accueil.bientot_prod_1 }}{% endif %}{% endif %}{% if montage.size > 0 and tournages.size > 0 %} {{ t.commun.et }} {% endif %}{% if tournages.size > 0 %}{{ tournages.size }} {% if tournages.size > 1 %}{{ t.accueil.bientot_venir_n }}{% else %}{{ t.accueil.bientot_venir_1 }}{% endif %}{% endif %}</p>
-  </div>
-  <div class="actions mt-0">
-    {%- if montage.size > 0 %}<a class="btn" href="{{ p | append: '/interviews/' | relative_url }}?statut=post-prod">{{ t.accueil.voir_montage }}</a>{% endif %}
-    {%- if tournages.size > 0 %}<a class="btn" href="{{ p | append: '/interviews/' | relative_url }}?statut=a-venir">{{ t.accueil.voir_venir }}</a>{% endif %}
-  </div>
-</div>
-{%- endif %}
 
 {%- if site.comptes_ouverts %}
 {%- comment -%} Question de la semaine (supabase/06-forum-sondage.sql, assets/js/sondage.js) : cachée tant qu'aucune question n'est active. {%- endcomment %}
@@ -174,15 +171,14 @@
     </figure>
     {%- endfor %}
   </div>
+  <p class="reels-tout"><a class="btn" href="{{ p | append: '/reels/' | relative_url }}">{{ t.fil_reels.tout_voir }}</a></p>
 </section>
 
 <section class="block jeu-accueil" aria-labelledby="t-jeu-acc">
-  <a class="jeu-accueil-carte" href="{{ p | append: '/jeu/' | relative_url }}">
-    <span class="jeu-logo" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="4" y="4" width="56" height="56" rx="16" fill="currentColor"/><path d="M16 38c0-9 7-16 16-16s16 7 16 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M12 40h40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 22v-6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="18" r="6" fill="#f2b33d"/><text x="46" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="#0b3e4a" font-family="Archivo, Arial, sans-serif">?</text></svg></span>
+  <a class="jeu-accueil-carte" href="{{ p | append: '/jeux/' | relative_url }}">
+    {% include bati-jeu.html %}
     <span class="jeu-accueil-mots">
-      <span class="jeu-sur">{{ t.jeu.label }}</span>
-      <span class="jeu-accueil-t" id="t-jeu-acc">{{ t.jeu.cote_titre }}</span>
-      <span class="jeu-accueil-x">{{ t.jeu.cote_texte }}</span>
+      <span class="jeu-accueil-t" id="t-jeu-acc">{{ t.jeux.label }}</span>
     </span>
     <span class="jeu-go">{{ t.jeu.cote_btn }}</span>
   </a>

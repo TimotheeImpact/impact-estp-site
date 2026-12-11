@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.impactestp.app",
+      "sha256_cert_fingerprints": [
+        "87:B8:6B:9E:8B:61:4F:CE:48:5D:03:0C:76:C2:F9:02:18:79:7A:1B:87:DA:48:47:73:EC:4E:F4:08:96:F2:9D",
+        "21:07:EE:31:BB:C5:0F:61:F6:AF:A3:AC:0C:F3:0B:E0:84:C9:D0:03:23:10:F7:65:5B:68:67:4B:AD:BF:54:1C"
+      ]
+    }
+  }
+]

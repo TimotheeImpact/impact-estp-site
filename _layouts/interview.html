@@ -50,11 +50,23 @@ layout: default
     {%- endif %}
 
     {%- if ytid != "" %}
-    <div class="player" data-youtube="{{ ytid }}" data-titre="{{ page.title | escape }}">
+    {%- comment -%} Extrait 16:9 de l'interview (champ « apercu ») qui démarre sans le son, avec un bouton son ; à défaut le réel, sinon la miniature. Un clic lance la vraie vidéo YouTube. {%- endcomment %}
+    {%- assign reel_f = nil -%}
+    {%- unless src.apercu %}{% assign reel_f = src.reel %}{% unless reel_f %}{% assign reel_x = site.data.reels | where: "interview", src.slug | first %}{% if reel_x %}{% assign reel_f = reel_x.fichier %}{% endif %}{% endunless %}{% endunless -%}
+    <div class="player{% if src.apercu %} player-avec-apercu{% elsif reel_f %} player-avec-reel{% endif %}" data-youtube="{{ ytid }}" data-titre="{{ page.title | escape }}">
       <button type="button" aria-label="{{ t.interview.lire }} {{ page.title | escape }}">
+        {%- if src.apercu %}
+        <video class="player-apercu" id="player-apercu" src="{{ '/assets/video/' | append: src.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: src.apercu | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
+        {%- elsif reel_f %}
+        <video class="player-reel" src="{{ '/assets/video/' | append: reel_f | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: reel_f | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="540" height="960" aria-hidden="true"></video>
+        {%- else %}
         <img src="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" width="480" height="360">
+        {%- endif %}
         <span class="big-play" aria-hidden="true"></span>
       </button>
+      {%- if src.apercu %}
+      <button type="button" class="son-video" data-cible="player-apercu" aria-pressed="false" data-on="{{ t.fil_reels.son_on }}" data-off="{{ t.fil_reels.son_off }}" aria-label="{{ t.fil_reels.son_on }}" hidden><span class="fil-ico" aria-hidden="true"></span></button>
+      {%- endif %}
     </div>
     <p class="player-note">{{ t.interview.note_lecteur }} <a href="https://www.youtube.com/watch?v={{ ytid }}">{{ t.interview.voir_youtube }}</a></p>
     {%- if chapitres and chapitres.size > 0 %}
@@ -104,7 +116,7 @@ layout: default
     {%- if src.entreprise_id and src.entreprise_id != "" %}{% assign nb_offres = site.data.offres_stage | where: "entreprise_id", src.entreprise_id | size %}{% endif %}
     {%- capture lien_postuler %}{% if site.comptes_ouverts %}{{ p | append: '/mon-profil/' | relative_url }}{% else %}{{ p | append: '/contact/' | relative_url }}?objet={{ 'Candidature spontanée' | uri_escape }}&amp;offre={{ src.entreprise | uri_escape }}{% endif %}{% endcapture %}
     {%- capture cible_id %}{% if src.entreprise_id and src.entreprise_id != "" %}{{ src.entreprise_id }}{% else %}{{ src.entreprise | slugify: "latin" }}{% endif %}{% endcapture %}
-    <div class="postuler" data-postuler data-cible-type="entreprise" data-cible-id="{{ cible_id | strip }}" data-entreprise-id="{{ cible_id | strip }}" data-cible-nom="{{ src.entreprise | escape }}">
+    <div class="postuler" id="postuler" data-postuler data-cible-type="entreprise" data-cible-id="{{ cible_id | strip }}" data-entreprise-id="{{ cible_id | strip }}" data-cible-nom="{{ src.entreprise | escape }}">
       <div class="postuler-txt">
         <p class="label">{{ t.interview.postuler_label }}</p>
         <p class="postuler-t">{{ t.interview.postuler_titre | replace: "%entreprise%", src.entreprise }}</p>

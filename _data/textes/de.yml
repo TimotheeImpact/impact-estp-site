@@ -4,6 +4,13 @@
 # Tutoiement des étudiants : « du » (en minuscule). Vouvoiement des entreprises : « Sie ».
 
 commun:
+  parametres: "Einstellungen"
+  langue: "Sprache"
+  theme: "Design"
+  sombre: "Dunkel"
+  clair: "Hell"
+  lecture_auto: "Videos automatisch abspielen"
+  reglages_compte: "Kontoeinstellungen"
   aller_contenu: "Zum Inhalt springen"
   accueil_alt: "Impact ESTP, Startseite"
   nav_principale: "Hauptnavigation"
@@ -63,6 +70,18 @@ carte:
   partenaire: "Bezahlte Kooperation"
   francais: "Französisch"
   italien: "Italienisch"
+
+fil_reels:
+  aria: "Reels-Feed"
+  voir_interview: "Interview ansehen"
+  voir: "Ansehen"
+  postuler: "Bei %e bewerben"
+  son_on: "Ton an"
+  son_off: "Ton aus"
+  partager: "Teilen"
+  copie: "Link kopiert"
+  glisse: "Nach oben wischen für mehr"
+  tout_voir: "Alle Reels ansehen"
 
 accueil:
   reels:
@@ -240,6 +259,8 @@ stages:
   intro: "Praktika, duale Stellen und erste Jobs in Bau und Energie. Filtern, klicken, bewerben."
   filtre_type: "Art"
   filtre_lieu: "Ort"
+  filtre_region: "Region"
+  toutes_regions: "Alle Regionen Frankreichs"
   f_types: { tous: "Alle", stage: "Praktikum", alternance: "Dual", emploi: "Job" }
   f_zones: { tous: "Überall", idf: "Großraum Paris", regions: "Übriges Frankreich", etranger: "Im Ausland" }
   recherche_offres: "Ein Beruf, ein Unternehmen, eine Stadt…"
@@ -250,6 +271,7 @@ stages:
   aucune: "Kein Angebot für diese Auswahl."
   reinit: "Alle anzeigen"
   badge_impact: "Impact-Angebot"
+  badge_direct: "Direkt vom Unternehmen"
   jt_badges: { ciblee: "ESTP-gezielt", partenaire: "ESTP-Partner", reseau: "Schulnetzwerk" }
   jt_note: "JobTeaser-Angebote öffnen sich mit deinem ESTP-Konto. Stand: %date%."
   jt_tout: "Alles auf JobTeaser ansehen"
@@ -269,7 +291,7 @@ stages:
   offres_impact_titre: "Angebote von Impact"
   offres_impact_intro: "Angebote, die wir selbst finden, oft bei Unternehmen, die schon bei uns am Mikrofon waren."
   jt_titre: "Angebote der ESTP auf JobTeaser"
-  jt_intro: "Die Hochschule veröffentlicht ihre Angebote auf JobTeaser, in drei Kategorien. Hier sind sie, Stand 10. Oktober 2026; für die Bewerbung meldest du dich mit deinem ESTP-Konto bei JobTeaser an."
+  jt_intro: "Die Hochschule veröffentlicht ihre Angebote auf JobTeaser, in drei Kategorien."
   jt_nombre: "Angebote"
   jt_btn: "Angebote auf JobTeaser ansehen"
   jt_acces: "Anmeldung mit deinem ESTP-Konto."
@@ -380,7 +402,7 @@ formulaire:
     - { v: "Organiser un évènement avec Impact", l: "Veranstaltung mit Impact organisieren" }
     - { v: "Signaler un problème", l: "Ein Problem melden (Video, Schnitt, Rechte)" }
     - { v: "Autre demande", l: "Sonstiges Anliegen" }
-  structure: "Hochschule oder Unternehmen (optional)"
+  structure: "Hochschule oder Unternehmen"
   consent_contact: "Ich bin einverstanden, dass Impact ESTP diese Daten nutzt, um auf meine Nachricht zu antworten (<a href=\"%lien%\">Datenschutz</a>)."
   envoyer: "Senden"
   contact_ferme: "Das Formular ist bald verfügbar. Bis dahin schreib uns einfach eine E-Mail."
@@ -415,11 +437,11 @@ presse:
   rubrique: "Rubrik"
   rubrique_aria: "Nach Rubrik filtern"
   toutes: "Alle"
-  vide: "Der erste Artikel erscheint am %date%. Danach gibt es jeden Monat einen neuen. Bis dahin findest du alle unsere Interviews <a href=\"%lien%\">als Video</a>."
-  vide_sans_date: "Die Redaktion bereitet ihren ersten Artikel vor, mit einem Ziel: jeden Monat ein neuer Artikel. Bis dahin findest du alle unsere Interviews <a href=\"%lien%\">als Video</a>."
+  vide: "Der erste Artikel erscheint am %date%."
+  vide_sans_date: "Die Redaktion bereitet ihren ersten Artikel vor, mit einem Ziel: jeden Monat ein neuer Artikel."
   formats_label: "Unsere Artikel"
   formats_titre: "Vier Arten von Artikeln"
-  formats_intro: "Die Redaktion schreibt vier Arten von Artikeln, die sich abwechseln: einer pro Monat, jede Art kommt also alle vier Monate wieder. In jedem Fall beantwortet der Artikel eine einfache Frage: Was lernen Ingenieurstudierende, wenn sie ihn lesen?"
+  formats_intro: "Die Redaktion schreibt vier Arten von Artikeln, die sich abwechseln: einer pro Monat, jede Art kommt also alle vier Monate wieder."
   semaine: "Art"
   rubriques_label: "Unsere Themen"
   rubriques_titre: "Fünf Rubriken"
@@ -512,7 +534,7 @@ apropos:
   estp_titre: "Die ESTP in Kürze"
   estp:
     - "Die ESTP ist die führende französische Ingenieurhochschule für das Bauwesen. 1891 von Léon Eyrolles gegründet und seit 1921 staatlich anerkannt, bildet sie Ingenieurinnen, Ingenieure und Führungskräfte für Hochbau, Tiefbau und Energie an sechs Standorten aus: Cachan, Paris, Dijon, Troyes, Orléans und Aix-en-Provence."
-    - "Über 50.000 Absolventinnen und Absolventen arbeiten heute in der Branche, vereint im Verband ESTP Alumni. Impact ESTP ist ein Verein von Studierenden der Hochschule, gegründet mit ihrer Zustimmung."
+    - "Über 50.000 Absolventinnen und Absolventen arbeiten heute in der Branche, vereint im Verband ESTP Alumni."
   estp_site: "https://www.estp.fr/en/home-page/"
   estp_site_btn: "Website der ESTP"
   estp_alumni_btn: "ESTP Alumni, das Absolventennetzwerk"
@@ -667,7 +689,7 @@ compte:
   - v: Emploi
     l: Stelle (unbefristet oder befristet)
   cand_titre: "Meine Bewerbungen"
-  cand_vide: "Du hast dich noch nicht beworben. Unter jedem Interview und jedem Impact-Angebot schickt der Button „Mit einem Klick bewerben“ dein Profil und deinen Lebenslauf."
+  cand_vide: "Du hast dich noch nicht beworben."
   bord_titre: "Dein Überblick"
   jauge_label: "Dein Profil ist vollständig zu"
   complet: "Dein Profil ist vollständig: Du kannst dich unter den Interviews und den Impact-Angeboten mit einem Klick bewerben."
@@ -680,6 +702,7 @@ compte:
   nav_aria: "Bereiche deines Kontos"
   nav_profil: "Mein Profil"
   nav_compte: "Mein Konto"
+  reglages: "Einstellungen"
   groupe_qui: "Wer bist du?"
   groupe_recherche: "Was du suchst"
   groupe_presenter: "Stell dich vor"
@@ -708,7 +731,7 @@ compte:
   parrain_compteur: "Anmeldung(en) dank dir"
   parrain_copier: "Link kopieren"
   cote_forum: "Das Studierendenforum"
-  cote_forum_vide: "Ruhig wie eine Baustelle am Sonntag. Starte die erste Diskussion!"
+  cote_forum_vide: "Starte die erste Diskussion."
   cote_forum_lien: "Zum Forum"
   badges_titre: "Meine Abzeichen"
   cv_choisir: "PDF auswählen"
@@ -823,6 +846,7 @@ merci:
   newsletter: "Erledigt: Der nächste Newsletter landet direkt in deinem Postfach."
   equipe: "Deine Bewerbung ist angekommen. Wir melden uns ganz bald, um darüber zu sprechen."
   contact: "Deine Nachricht ist angekommen. Wir antworten dir ganz bald an die Adresse, die du angegeben hast."
+  question: "Deine Frage ist angekommen. Wir antworten dir bald, per Mail, wenn du deine Adresse angegeben hast."
 
 erreur:
   label: "Fehler 404"
@@ -837,7 +861,7 @@ evenements:
   agenda_titre: "Die nächsten Termine"
   impact_label: "Von Impact organisiert"
   impact_titre: "Unsere Veranstaltungen"
-  impact_vide: "Unsere ersten Veranstaltungen kommen bald: Vorträge über Berufe, Interview-Vorführungen und Treffen mit unseren Gästen. Du hast eine Idee oder einen Raum, den du uns leihen kannst?"
+  impact_vide: "Unsere ersten Veranstaltungen kommen bald: Vorträge über Berufe, Interview-Vorführungen und Treffen mit unseren Gästen."
   impact_proposer: "Mit uns eine Veranstaltung organisieren"
   impact_cta: "Du willst mit uns einen Vortrag, eine Vorführung oder eine Baustellenbesichtigung organisieren?"
   ajouter_label: "Fehlt eine Veranstaltung?"
@@ -905,7 +929,7 @@ evenements:
   passe: "Vorbei"
   en_cours: "Läuft gerade"
   impact_badge: "Impact"
-  avertissement: "Kalender geprüft am %date%. Termine können sich ändern: Schau vor dem Hingehen immer auf der offiziellen Website nach."
+  avertissement: "Kalender geprüft am %date%."
   du_au: "vom %debut% bis %fin%"
   le: "am %date%"
   accueil_label: "Termine"
@@ -996,7 +1020,7 @@ podcast:
   ecouter_btn: "Anhören"
   chroniques_label: "Audio-Kolumne"
   chroniques_titre: "Érics Kolumne"
-  chroniques_intro: "Impact ESTP schenkt dir eine Kolumne, schnell wie ein Faustschlag: ein paar Minuten, ein Thema aus Bau oder Energie, null Fachchinesisch. Éric schlägt schnell zu, trifft genau und ist weg, bevor dein Kaffee kalt wird."
+  chroniques_intro: "Impact ESTP schenkt dir eine Kolumne, schnell wie ein Faustschlag: ein paar Minuten, ein Thema aus Bau oder Energie, null Fachchinesisch."
   chroniques_vide: "Die Audio-Kolumnen sind in Vorbereitung. Bis dahin gibt es alle unsere Interviews als Video."
   par: "von"
   chroniquer: "<b>Du hast auch Schlagkraft?</b> Schlag dein Thema vor: Wir helfen dir beim Schreiben und Aufnehmen. Boxhandschuhe nicht inklusive."
@@ -1011,7 +1035,7 @@ appli:
   direct: "Jetzt installieren"
   deja: "Die App ist auf diesem Gerät installiert. Viel Spaß beim Lesen!"
   comment: "So wird sie installiert"
-  note: "Die App zeigt dieselben Inhalte wie die Website, immer aktuell. Zum Entfernen löschst du sie wie jede andere App."
+  note: "Die App zeigt dieselben Inhalte wie die Website, immer aktuell."
   appareils:
     - t: "iPhone und iPad"
       etapes:
@@ -1070,12 +1094,12 @@ recherche:
     profil: "Studierendenprofil"
 
 amis:
-  label: "Befreundete Vereine"
-  titre: "Vereine, die wir unterstützen"
+  label: "Partnervereine"
+  titre: "Unsere Partnervereine"
   intro: "Sie bringen das Bauwesen an der ESTP in Bewegung. Schaut von uns aus vorbei."
   decouvrir: "%nom% entdecken"
-  pied: "Befreundeter Verein:"
-  pied_n: "Befreundete Vereine:"
+  pied: "Partnerverein:"
+  pied_n: "Partnervereine:"
 
 partenaires:
   label: "Für Unternehmen"
@@ -1190,6 +1214,12 @@ espace_entreprise:
   cand_vide: "Noch keine weitergeleitete Bewerbung."
   interets_texte: "Die Profile, bei denen Sie „Ich bin interessiert“ geklickt haben. Das Impact-Team stellt den Kontakt her."
   interets_vide: "Sie haben noch kein Profil markiert."
+  onglet_page: "Meine Seite"
+  page_texte: "Ihre Seite auf Impact ESTP: Wir setzen Ihr Logo und eine kurze Beschreibung ein. Den Rest füllen Sie selbst aus, Feld für Feld. Ein leeres Feld erscheint nicht auf der Website."
+  page_voir: "Meine Seite ansehen"
+  page_questions: "Fragen der Studierenden"
+  page_questions_texte: "Fragen, die Studierende auf Ihrer Seite stellen, nach Prüfung durch das Impact-Team. Ihre Antwort erscheint sofort unter der Frage."
+  page_questions_vide: "Noch keine veröffentlichten Fragen."
   js:
     verifie: "Von Impact geprüft"
     lien_expire: "Dieser Anmeldelink ist abgelaufen. Fordern Sie unten einen neuen an."
@@ -1245,6 +1275,70 @@ espace_entreprise:
     statut_ok: "Status aktualisiert: %prenom% sieht ihn im eigenen Bereich."
     ecrire: "Schreiben"
     statuts: { transmise: "Erhalten", entretien: "Gespräch geplant", retenue: "Angenommen", non_retenue: "Nicht ausgewählt" }
+    page_sans_vivier: "Ihre Seite gehört Ihnen: Füllen Sie sie unten aus. Der Zugang zum Talentpool ist Teil unserer Partnerangebote."
+    page_vivier_fini: "Ihr Zugang zum Talentpool endete am %date%. Ihre Seite bleibt bearbeitbar."
+    page_rempli: "Online"
+    page_vide: "Leer"
+    page_champ_titre: "Titel (optional)"
+    page_champ_titre_aide: "Leer lassen, um den vorgeschlagenen Titel zu behalten."
+    page_champ_texte: "Text"
+    page_aide_texte: "Lassen Sie zwischen zwei Absätzen eine Zeile frei. Für eine Liste jede Zeile mit „-“ beginnen."
+    page_aide_chiffres: "Eine Zahl pro Zeile, z. B. „2.500 — Mitarbeitende“."
+    page_champ_lien: "Link (optional)"
+    page_champ_lien_texte: "Text der Schaltfläche"
+    page_champ_lien_texte_ex: "Unsere Berufe entdecken"
+    page_enregistrer: "Speichern"
+    page_vider: "Feld leeren"
+    page_enregistre: "Gespeichert: Es ist auf Ihrer Seite online."
+    page_vide_ok: "Feld geleert: Es erscheint nicht mehr auf Ihrer Seite."
+    page_lien_invalide: "Der Link muss mit https:// beginnen"
+    page_q_le: "Gestellt am %date%"
+    page_q_reponse: "Ihre Antwort"
+    page_q_publier: "Antwort veröffentlichen"
+    page_q_modifier: "Antwort ändern"
+    page_q_ok: "Antwort unter der Frage veröffentlicht."
+    page_q_retiree: "Antwort entfernt."
+    page_abonne: "%n% Studierende/r folgt Ihrem Unternehmen"
+    page_abonnes: "%n% Studierende folgen Ihrem Unternehmen"
+    page_en_relecture: "%n% Frage(n) in Prüfung bei Impact"
+    page_pas_prete: "Sie können Ihre Seite sehr bald bearbeiten."
+    page_types:
+      actu:
+        titre: "Unsere Neuigkeiten"
+        aide: "Etwas zu teilen: ein Baustart, eine Auszeichnung, eine Recruiting-Kampagne. Das Aktualisierungsdatum wird angezeigt."
+        exemple: "Wir bieten 15 Abschlusspraktika ab September an."
+      journee:
+        titre: "Ein Tag bei uns"
+        aide: "Beschreiben Sie den Alltag einer jungen Ingenieurin oder eines Praktikanten."
+        exemple: "7:30 Uhr, Sicherheitsbesprechung auf der Baustelle…"
+      metiers:
+        titre: "Unsere Berufe"
+        aide: "Die Berufe in Ihrem Unternehmen, in wenigen Zeilen."
+        exemple: "- Bauleiter/in\n- Arbeitsvorbereitung\n- Projektleiter/in"
+      projets:
+        titre: "Unsere Leuchtturmprojekte"
+        aide: "Zwei oder drei Projekte, auf die Sie stolz sind."
+        exemple: "Die Sanierung des Bahnhofs …"
+      profils:
+        titre: "Wen wir suchen"
+        aide: "Hochschulen, Fachrichtungen, Eigenschaften: Was für Sie den Unterschied macht."
+        exemple: "Neugierige Studierende, die gern auf der Baustelle sind…"
+      recrutement:
+        titre: "So stellen wir ein"
+        aide: "Schritte, Fristen, Einstellungszeiträume, Tipps für Bewerbende."
+        exemple: "1. Online-Bewerbung\n2. Gespräch mit HR…"
+      chiffres:
+        titre: "In Zahlen"
+        aide: "Ihre wichtigsten Zahlen."
+        exemple: "2.500 — Mitarbeitende\n120 — Praktikanten pro Jahr"
+      rencontrer:
+        titre: "Wo Sie uns treffen"
+        aide: "Messen, Baustellenbesuche, Vorträge, Tage der offenen Tür."
+        exemple: "ESTP-Firmenforum, 12. Februar, Stand 24"
+      liens:
+        titre: "Mehr erfahren"
+        aide: "Ihre Karriereseite, ein Video, eine Broschüre."
+        exemple: "Alle Stellen finden Sie auf unserer Karriereseite."
 
 # Forum des élèves (/forum/, assets/js/forum.js)
 forum:
@@ -1252,7 +1346,7 @@ forum:
   titre: Das Forum der Studierenden
   intro: 'Praktikumstipps, Ratschläge fürs Vorstellungsgespräch, Hochschulleben: Studierende helfen sich gegenseitig. Anonym und für Unternehmen unsichtbar.'
   ferme_titre: Nur für Studierende
-  ferme_texte: 'Das Forum steht Studierenden mit einem Impact-Konto offen. Dein Name erscheint nie: Andere sehen nur dein Studienjahr und deine Fachrichtung. Unternehmen haben keinen Zugang.'
+  ferme_texte: 'Das Forum steht Studierenden mit einem Impact-Konto offen.'
   ferme_btn: Konto erstellen oder anmelden
   nouveau: Neues Thema
   tout: Alle
@@ -1355,7 +1449,7 @@ annee:
   titre: Dein Impact-Jahr
   intro: "Deine Bewerbungen, deine Beiträge, deine eingeladenen Freunde: dein Jahr in einem Bild, bereit für deine Story oder LinkedIn."
   ferme_titre: Melde dich an, um dein Jahr zu sehen
-  ferme_texte: "Dein Rückblick entsteht aus deinem Studierendenkonto. Nichts wird ohne dich veröffentlicht: Das Bild bleibt auf deinem Handy, bis du es teilst."
+  ferme_texte: "Dein Rückblick entsteht aus deinem Studierendenkonto."
   ferme_btn: Anmelden
   image_aria: Dein Impact-Jahr als Bild
   partager_titre: Dein Bild ist fertig
@@ -1408,3 +1502,190 @@ verrou:
   connexion: "Schon registriert? Anmelden"
 outils: {"compte_titre": "Nur für registrierte Studierende", "compte_texte": "Erstelle dein kostenloses Konto (eine Minute, mit deiner E-Mail oder Google), um mitzumachen: Du kannst unter allen in Frankreich eingetragenen Unternehmen wählen.", "compte_btn": "Kostenloses Konto erstellen", "connexion": "Schon registriert? Anmelden", "erreur": "Das hat nicht geklappt. Versuch es gleich noch einmal.", "erreur_eleve": "Vervollständige zuerst dein Studierendenprofil (Vorname, Hochschule) unter Mein Profil.", "envoye": "Gespeichert, danke!", "pilote": "Pilot", "c_label": "Impact-Ranking", "c_titre": "Die Lieblingsarbeitgeber der Studierenden", "c_intro": "Alle Studierenden wählen die 3 Unternehmen, bei denen sie am liebsten ein Praktikum machen oder ihre Karriere beginnen würden, unter allen in Frankreich eingetragenen Unternehmen. Das Ranking ist anonym und beginnt jedes Jahr bei null.", "c_vote": "Deine Top 3", "c_rangs": ["1. Wahl", "2. Wahl", "3. Wahl"], "c_choisir": "Unternehmensnamen eingeben", "c_btn": "Meine Top 3 speichern", "c_deja": "Deine Top 3 ist gespeichert. Du kannst sie bis zum 31. Dezember ändern.", "c_doublon": "Wähle drei verschiedene Unternehmen.", "c_votants": "%n% Studierende haben schon abgestimmt", "c_seuil": "Das Ranking erscheint ab 20 Abstimmenden, damit es wirklich aussagekräftig ist. Noch %n% Stimme(n)!", "c_pts": "Pkt.", "c_methode": "3 Punkte für die 1. Wahl, 2 für die 2., 1 für die 3. Eine Stimme pro Person und Jahr.", "c_resultats": "Das Ranking", "g_label": "Barometer für Praktika und Jobs", "g_titre": "Wie viel verdient man im Praktikum und im ersten Job in Bau und Energie?", "g_intro": "Ein verlässliches Barometer: nur Vergütungen, die registrierte Studierende anonym gemeldet haben. Ein Durchschnitt wird erst ab 3 Meldungen veröffentlicht, damit niemand erkennbar ist.", "g_types": {"ouvrier": "Baustellenpraktikum", "assistant": "Assistenzpraktikum (Baustelle oder Planung)", "ingenieur": "Ingenieurpraktikum / Abschlusspraktikum", "cesure": "Gap Year", "alternance": "Duales Studium", "emploi": "Erster Job (unbefristet / befristet)", "vie": "VIE (internationaler Freiwilligendienst)"}, "g_par_type": "Nach Art des Praktikums oder Jobs", "g_par_ent": "Nach Unternehmen", "g_col_type": "Art", "g_col_ent": "Unternehmen", "g_col_n": "Meldungen", "g_col_moy": "Durchschnitt", "g_col_med": "Median", "g_total": "%n% Meldung(en) insgesamt", "g_vide": "Noch nicht genug Meldungen für einen Durchschnitt. Teile deine, sie bleibt anonym.", "g_mois_unite": "€ brutto / Monat", "g_f_titre": "Meine Vergütung melden", "g_f_entreprise": "Unternehmen", "g_f_type": "Praktikum oder Job", "g_f_metier": "Position", "g_f_ville": "Stadt", "g_f_annee": "Jahr", "g_f_mois": "Dauer (Monate, 24 bei unbefristet)", "g_f_montant": "Monatliche Bruttovergütung (€)", "g_f_avantages": "Vorteile (optional): Unterkunft, Essensgutscheine, Prämie…", "g_f_btn": "Anonym senden", "g_mes": "Meine Meldungen", "g_retirer": "Entfernen", "g_note": "Dein Name erscheint nie: Veröffentlicht werden nur Durchschnitte aus 3 oder mehr Meldungen. Du kannst eine Meldung jederzeit entfernen.", "m_label": "Mentoring", "m_titre": "Sprich mit einem Profi aus der Baubranche", "m_intro": "In diesem Pilotprojekt bringt dich Impact mit einer Fachperson aus seinem Netzwerk für ein 20-minütiges Videogespräch zusammen: Orientierung, Praktikumswahl, einen Beruf kennenlernen. Jede Anfrage wird vom Team gelesen.", "m_etapes": ["Du sendest deine Anfrage", "Impact sucht die passende Fachperson", "Ihr sprecht 20 Minuten per Video"], "m_domaines": ["Baustelle und Bauausführung", "Planungsbüro und Tragwerk", "Energie und Umwelt", "Immobilien und Projektentwicklung", "Innovation und Digitales", "Gründung", "Sonstiges"], "m_f_titre": "Anfrage stellen", "m_f_domaine": "Bereich", "m_f_btn": "Anfrage senden", "m_mes": "Meine Anfragen", "m_statuts": {"nouvelle": "Eingegangen", "transmise": "Kontakt wird hergestellt", "faite": "Gespräch geführt", "refusee": "Derzeit nicht möglich"}, "m_note": "Dies ist ein Pilotprojekt: Die Plätze sind begrenzt, und wir können nicht für jede Anfrage ein Gespräch versprechen. Höchstens 3 offene Anfragen.", "m_trop": "Du hast schon 3 offene Anfragen: Warte auf unsere Antwort, bevor du eine weitere sendest.", "liens_titre": "Tools für Studierende", "recherche": "Unternehmensnamen eingeben", "recherche_aide": "Alle in Frankreich eingetragenen Unternehmen sind in der Liste.", "recherche_aucune": "Kein Unternehmen gefunden: Prüfe die Schreibweise.", "recherche_choisir": "Wähle ein Unternehmen aus der Liste.", "m_f_autre": "Bereich angeben", "m_questions": ["Wo stehst du im Studium (Hochschule, Jahr, Fachrichtung)?", "Welchen Beruf oder welche Branche möchtest du besser kennenlernen?", "Was erwartest du von diesem 20-minütigen Gespräch?"], "m_f_libre": "Möchtest du noch etwas ergänzen? (optional)", "m_ent_titre": "Sie sind ein Unternehmen?", "m_ent_texte": "Ihre Ingenieurinnen, Ingenieure und Führungskräfte können Mentoren werden: 20 Minuten per Video mit motivierten Studierenden, wann es ihnen passt. Auch eine schöne Art, Ihre Berufe bekannt zu machen.", "m_ent_btn": "Mentor vorschlagen"}
 ecole: {"titre": "Bestätige deine Hochschul-E-Mail", "texte": "Forum und Barometer sind Studierenden vorbehalten, die ihre Hochschul-E-Mail bestätigt haben: So stellen wir sicher, dass sich kein Unternehmen einschleicht.", "btn": "Hochschul-E-Mail bestätigen", "p_titre": "🎓 Deine Hochschul-E-Mail", "p_texte": "Um Forum und Barometer zu nutzen und im Ranking abzustimmen, bestätige deine Hochschul-E-Mail (zum Beispiel vorname.nachname@estp.fr). Sie wird nirgends angezeigt.", "p_label": "E-Mail-Adresse deiner Hochschule", "p_btn": "Bestätigungslink erhalten", "envoye": "Gesendet! Öffne die E-Mail an deine Hochschuladresse und klicke auf den Link (3 Tage gültig).", "domaine": "Diese Adresse wird nicht als Hochschuladresse erkannt. Nutze die deiner Hochschule oder schreib uns, wenn deine Hochschule noch nicht in der Liste ist.", "format": "Diese Adresse scheint ungültig zu sein.", "attends": "Gerade wurde eine E-Mail verschickt: Warte 2 Minuten, bevor du eine neue anforderst.", "deja": "Diese Adresse ist bereits bestätigt.", "confirme": "✅ Hochschul-E-Mail bestätigt", "en_attente": "⏳ Ausstehend: Klicke auf den Link, der an %email% geschickt wurde.", "ok_lien": "✅ Deine Hochschul-E-Mail ist bestätigt. Willkommen im Forum und beim Barometer!", "ko_lien": "Dieser Link funktioniert nicht mehr (schon benutzt oder abgelaufen). Fordere unten einen neuen an.", "connecte_toi": "Melde dich mit demselben Konto an und öffne dann den Link aus der E-Mail erneut.", "erreur": "Das hat nicht geklappt. Versuch es gleich noch einmal.", "pastille_non": "Zu bestätigen", "pastille_attente": "Wartet auf deinen Klick", "pastille_ok": "Bestätigt"}
+
+# Fiches entreprise personnalisables (supabase/14-pages-entreprises.sql, assets/js/fiche-entreprise.js)
+page_entreprise:
+  titre: "%nom% stellt sich vor"
+  note: "Diese Felder schreibt %nom% selbst."
+  communaute_titre: "Community"
+  suivre_texte: "Folge %nom%, um Neuigkeiten und Angebote zu erhalten."
+  suivre: "Folgen"
+  question_label: "Deine Frage an %nom%"
+  question_exemple: "Z. B.: Welche Aufgaben bekommt ein Praktikant im 2. Jahr?"
+  question_note: "Fragen werden von Impact geprüft, bevor sie erscheinen (meist innerhalb von 48 Stunden). Dein Name wird nie angezeigt."
+  question_envoyer: "Frage senden"
+  question_connexion: "Melde dich an, um dem Unternehmen zu folgen und eine Frage zu stellen"
+  questions_titre: "Fragen der Studierenden"
+  questions_vide: "Noch keine Fragen. Stell %nom% die erste!"
+  vous_etes: "Sie vertreten %nom%? Vervollständigen Sie diese Seite in Ihrem Unternehmensbereich"
+  js:
+    en_savoir_plus: "Mehr erfahren"
+    mis_a_jour: "Aktualisiert am %date%"
+    suivre: "Folgen"
+    suivi: "Gefolgt ✓"
+    n_abonne: "%n% Studierende/r folgt bereits."
+    n_abonnes: "%n% Studierende folgen bereits."
+    posee_le: "Gestellt am %date%"
+    reponse_de: "Antwort von %nom%"
+    pas_encore_repondu: "Wartet auf die Antwort des Unternehmens."
+    question_courte: "Deine Frage ist etwas kurz (mindestens 10 Zeichen)."
+    question_limite: "Du hast heute schon 5 Fragen gestellt. Versuch es morgen wieder."
+    question_ok: "Danke! Deine Frage erscheint nach der Prüfung durch Impact."
+    erreur: "Das hat nicht geklappt. Versuch es gleich noch einmal."
+    types:
+      actu: "Unsere Neuigkeiten"
+      journee: "Ein Tag bei uns"
+      metiers: "Unsere Berufe"
+      projets: "Unsere Leuchtturmprojekte"
+      profils: "Wen wir suchen"
+      recrutement: "So stellen wir ein"
+      chiffres: "In Zahlen"
+      rencontrer: "Wo Sie uns treffen"
+      liens: "Mehr erfahren"
+
+# Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
+agenda:
+  zone_titre: "Events in der Nähe von"
+  reglages: "Kalendereinstellungen"
+  lien_titre: "MyESTP-Link"
+  titre: "Mein Kalender"
+  relier_texte: "Deine Kurse und die Impact-Veranstaltungen an einem Ort, für zwei Wochen. Dauert 30 Sekunden:"
+  etapes:
+    - "Öffne die App MyESTP und geh zu deinem Stundenplan."
+    - "Tippe auf „Exportieren“: Der Link deines Kalenders wird kopiert."
+    - "Füge ihn hier ein und bestätige."
+  champ: "Link deines MyESTP-Kalenders"
+  relier: "Verbinden"
+  prive: "Dieser Link ist persönlich: Er liegt in deinem Konto, niemand sonst sieht ihn, und du kannst ihn jederzeit entfernen."
+  vide: "In den nächsten zwei Wochen ist nichts geplant."
+  changer: "Link ändern"
+  retirer: "Link entfernen"
+  abonner_titre: "Impact-Veranstaltungen in deinem Kalender"
+  abonner_texte: "Messen, Foren und Vorträge aus Bau und Energie erscheinen automatisch im Kalender deines Handys, neben deinen Kursen."
+  abonner_btn: "Zu meinem Kalender hinzufügen"
+  abonner_google: "Google Kalender"
+  applis_titre: "Deine Apps der Hochschule"
+  applis_note: "Impact ersetzt diese Apps nicht: Es leitet dich zu ihnen weiter."
+  ouvrir: "Öffnen"
+  js:
+    asso: "Verein"
+    semaine_prec: "Vorherige Woche"
+    semaine_suiv: "Nächste Woche"
+    jours_aria: "Wochentage"
+    rien_jour: "An diesem Tag ist nichts geplant."
+    rien_sans_lien: "Verbinde MyESTP, um hier deine Kurse zu sehen."
+    en_cours: "Läuft, bis %h"
+    dans_min: "In %n Min."
+    aujourdhui_a: "Heute um %h"
+    maintenant: "Jetzt"
+    aujourdhui: "heute"
+    demain: "morgen"
+    journee: "Ganztägig"
+    jy_vais: "Ich gehe hin"
+    prochain: "Nächster: %h, %t"
+    demain_a: "Morgen ab %h"
+    relie: "Mit MyESTP verbunden"
+    a_relier: "Nicht verbunden"
+    lien_invalide: "Dieser Link stammt nicht von MyESTP. Er muss mit https://connecteur.alcuin.com/ beginnen"
+    enregistrement: "Wird gespeichert…"
+    erreur_enregistrement: "Das hat nicht geklappt. Versuch es gleich noch einmal."
+    relie_ok: "Verbunden: Deine Kurse stehen unten."
+    retire_ok: "Link entfernt."
+    erreur_bientot: "Deine Kurse erscheinen hier sehr bald. Bis dahin die Impact-Veranstaltungen."
+    erreur_ecole: "MyESTP antwortet gerade nicht. Versuch es später."
+    erreur_lecture: "Deine Kurse konnten nicht gelesen werden. Prüfe deinen Link."
+jeux:
+  titre: "Spiele"
+  label: "Spiele des Tages"
+  jouer: "Spielen"
+  fait: "Erledigt"
+  sudoku: "Baustellen-Sudoku"
+  mot: "Baustellen-Wort"
+  quiz: "Rätselfrage"
+  metier: "Rätselberuf"
+  sudoku_s: "6 × 6"
+  mot_s: "6 Versuche"
+  quiz_s: "3 Fragen"
+  metier_s: "5 Hinweise"
+  effacer: "Löschen"
+  entrer: "Eingabe"
+  suivant: "Weiter"
+  resultat: "Ergebnis"
+  bravo: "Super!"
+  perdu: "Diesmal nicht."
+  c_etait: "Es war"
+  score: "{k}/3"
+  partager: "Teilen"
+  copie: "Kopiert."
+  autres: "Weitere Spiele"
+  demain: "Neues Spiel in"
+  trop_court: "Zu kurz"
+  chrono: "Zeit"
+  grille: "Gitter"
+  clavier: "Tastatur"
+
+aujourdhui:
+  titre: "Heute"
+  voir: "Mein Kalender"
+  en_cours: "Läuft, bis %h"
+  dans_min: "In %n Min."
+  a: "Heute um %h"
+  cours_jour: "Kurse heute"
+  n_restants: "%n von %t übrig"
+  fini: "Tag vorbei"
+  fin_a: "Ende um %h"
+  aucun: "Keine Kurse"
+  relier: "Stundenplan verbinden"
+  relier_bas: "30 Sekunden, aus MyESTP"
+  evenement: "Nächstes Event"
+question: {"bouton": "Eine Frage?", "ouvrir": "Dem Team eine Frage stellen", "titre": "Eine Frage?", "intro": "Schreib sie hier, das Team antwortet schnell. Gib deine Adresse an, wenn du eine Antwort möchtest.", "message": "Deine Frage", "email": "Deine E-Mail-Adresse (für die Antwort)", "envoyer": "Senden", "ok": "Gesendet, danke! Wir antworten dir bald.", "ko": "Das hat nicht geklappt. Versuch es noch einmal oder schreib an contact@impactestp.fr.", "envoi": "Wird gesendet…"}
+
+blocs_perso:
+  organiser: "Anordnen"
+  termine: "Fertig"
+  aide: "Blöcke ziehen oder die Pfeile nutzen."
+  reinit: "Standardreihenfolge"
+  deplacer: "Zum Verschieben ziehen"
+  monter: "Nach oben"
+  descendre: "Nach unten"
+assos:
+  titre: "Meine Vereine"
+  aide: "Folge deinen Studentenvereinen: Ihre Veranstaltungen erscheinen in deinem Kalender."
+  vide: "Noch keine Vereine. Leitest du einen? Füge ihn unten hinzu."
+  f_titre: "Titel der Veranstaltung"
+  f_date: "Datum"
+  f_debut: "Beginn"
+  f_fin: "Ende"
+  f_lieu: "Ort"
+  f_lien: "Anmeldelink (optional)"
+  f_desc: "Beschreibung (optional)"
+  publier: "Veröffentlichen"
+  a_venir: "Kommende Veranstaltungen"
+  aucun_evt: "Keine kommenden Veranstaltungen."
+  demande_titre: "Leitest du einen Verein? Veröffentliche seine Veranstaltungen"
+  demande_aide: "Impact bestätigt deinen Zugang, dann veröffentlichst du die öffentlichen Veranstaltungen deines Vereins."
+  d_asso: "Dein Verein"
+  d_autre: "Anderer (nicht in der Liste)"
+  d_nom: "Name des Vereins"
+  d_role: "Deine Rolle"
+  d_role_ex: "Vorsitz, Veranstaltungen…"
+  demander: "Zugang anfragen"
+  attente: "Anfrage gesendet: Impact antwortet dir bald per E-Mail."
+  js:
+    suivre: "Folgen"
+    ne_plus_suivre: "Nicht mehr folgen"
+    erreur: "Das hat nicht geklappt. Versuche es gleich noch einmal."
+    retirer: "Entfernen"
+    retire_ok: "Veranstaltung entfernt."
+    abonnes_1: "1 Person folgt deinem Verein."
+    abonnes_n: "%n Personen folgen deinem Verein."
+    choisir_asso: "Verein wählen"
+    publier_pour: "Veröffentlichen für"
+    manque_titre: "Gib der Veranstaltung einen Titel."
+    manque_date: "Gib Datum, Beginn und Ende an."
+    lien_invalide: "Der Link muss mit https:// beginnen"
+    envoi: "Wird veröffentlicht…"
+    limite: "Dein Verein hat schon 30 kommende Veranstaltungen."
+    publie_ok: "Veröffentlicht: Die Veranstaltung steht im Kalender deiner Follower."
+    manque_nom: "Gib den Namen deines Vereins an."
+    demande_ok: "Anfrage gesendet."
