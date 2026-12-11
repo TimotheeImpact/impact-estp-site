@@ -8,7 +8,9 @@ entreprise: "Bellivo Immo et VAT IMMO"
 entreprise_id: bellivo
 theme: carrieres
 langue: fr
-youtube: "A_REMPLIR"
+youtube: "https://youtu.be/oCcKOjW0zvU"
+apercu: apercu-bellivo-vat-immo-fondateur
+reel: reel-bellivo-vat-immo-fondateur-1
 duree: "38 min"
 date_publication: 2026-12-11
 numero: 12
