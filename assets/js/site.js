@@ -180,6 +180,16 @@
       });
     });
     if (champOffres) champOffres.addEventListener('input', appliquerOffres);
+    // Tri : ordre d'origine (offres Impact d'abord) ou les plus récentes en premier (date de publication).
+    var choixTri = document.getElementById('off-tri');
+    var ordreOrigine = offresJobs.slice();
+    var trier = function () {
+      var liste = choixTri && choixTri.value === 'recentes'
+        ? offresJobs.slice().sort(function (a, b) { return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''); })
+        : ordreOrigine.concat(offresJobs.filter(function (j) { return ordreOrigine.indexOf(j) === -1; }));
+      liste.forEach(function (j) { listeOffres.appendChild(j); });
+    };
+    if (choixTri) choixTri.addEventListener('change', trier);
     // Offres arrivées par l'API (offres-api.js) : on les ajoute aux filtres et aux compteurs des boutons.
     document.addEventListener('impact:offres', function () {
       offresJobs = Array.prototype.slice.call(listeOffres.querySelectorAll('.job'));
@@ -196,6 +206,7 @@
         });
       });
       compterDurees();
+      if (choixTri && choixTri.value === 'recentes') trier();
       appliquerOffres();
     });
     // Menu « Région » : choisir une région remet le lieu sur « Partout » (et inversement)
@@ -527,17 +538,18 @@
     a.addEventListener('click', function (e) { if (ouvrirCompte()) e.preventDefault(); });
   });
   if (/[?&]reglages\b/.test(window.location.search)) window.setTimeout(ouvrirCompte, 600);
-  var caseAuto = document.getElementById('reglage-autoplay');
-  var arreterAuto = function () { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); };
-  if (racineR.classList.contains('sans-autoplay')) arreterAuto();
-  if (caseAuto) {
-    caseAuto.checked = !racineR.classList.contains('sans-autoplay');
-    caseAuto.addEventListener('change', function () {
-      try { window.localStorage.setItem('autoplay', caseAuto.checked ? 'oui' : 'non'); } catch (e) {}
-      racineR.classList.toggle('sans-autoplay', !caseAuto.checked);
-      if (!caseAuto.checked) arreterAuto(); else window.location.reload();
-    });
+  // Paramètres : état des notifications, « Revoir le guide » (appli)
+  var etatNotifs = document.getElementById('regl-notifs');
+  if (etatNotifs) {
+    var permis = ('Notification' in window) && window.Notification.permission === 'granted';
+    etatNotifs.textContent = etatNotifs.getAttribute(permis ? 'data-oui' : 'data-non');
+    etatNotifs.classList.toggle('regl-oui', permis);
   }
+  var btnGuide = document.getElementById('regl-guide');
+  if (btnGuide) btnGuide.addEventListener('click', function () {
+    try { window.localStorage.removeItem('impact-guide'); window.localStorage.removeItem('autoplay'); } catch (e) {}
+    window.location.href = btnGuide.closest('header').querySelector('.brand, a[rel="home"], a').getAttribute('href') || '/';
+  });
 
   // Menu du téléphone : bouton « Menu » qui ouvre et ferme la liste des pages
   var boutonMenu = document.querySelector('.menu-toggle');
@@ -579,6 +591,37 @@
       return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
     };
     var pourChercher = function (s) { return ' ' + sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' '; };
+    // Fautes de frappe et mots tapés à l'oreille (« kinon » trouve « Quignon ») : forme sonore + 1 ou 2 lettres d'écart
+    var son = function (m) {
+      return m.replace(/qu/g, 'k').replace(/c([aouklr])/g, 'k$1').replace(/ck/g, 'k').replace(/gn/g, 'n').replace(/ph/g, 'f')
+        .replace(/h/g, '').replace(/y/g, 'i').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').replace(/[estxd]$/, '');
+    };
+    var ecart = function (a, b, max) {
+      if (Math.abs(a.length - b.length) > max) return max + 1;
+      var prec = [], i, j;
+      for (j = 0; j <= b.length; j++) prec[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        var cour = [i], minL = i;
+        for (j = 1; j <= b.length; j++) {
+          cour[j] = Math.min(prec[j] + 1, cour[j - 1] + 1, prec[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+          if (cour[j] < minL) minL = cour[j];
+        }
+        if (minL > max) return max + 1;
+        prec = cour;
+      }
+      return prec[b.length];
+    };
+    var proche = function (e, m) {
+      if (m.length < 4) return false;
+      var sm = son(m), max = sm.length >= 7 ? 2 : 1;
+      if (sm.length < 4) return false;
+      for (var i = 0; i < e.sons.length; i++) {
+        var w = e.sons[i];
+        if (w.length < 4) continue;
+        if (w === sm || (w.length > sm.length && w.indexOf(sm) === 0) || ecart(w, sm, max) <= max) return true;
+      }
+      return false;
+    };
     var el = function (tag, classe, texte) {
       var e = document.createElement(tag);
       if (classe) e.className = classe;
@@ -702,6 +745,7 @@
           else if (e.nt.indexOf(m) !== -1) pts = 7;
           else if (e.ns.indexOf(m) !== -1) pts = 4;
           else if (e.nx.indexOf(m) !== -1) pts = 1;
+          else if (proche(e, m)) pts = 3;
           if (pts) { trouves++; score += pts * rarete[i]; }
         }
         if (!trouves) return;
@@ -751,6 +795,7 @@
             e.nt = pourChercher(e.t);
             e.ns = pourChercher(e.s);
             e.nx = pourChercher(e.k + ' ' + e.x);
+            e.sons = (e.nt + e.ns).trim().split(/ +/).filter(function (w) { return w.length > 2; }).map(son);
             return e;
           });
           chercher();

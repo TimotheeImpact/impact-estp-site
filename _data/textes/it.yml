@@ -8,7 +8,16 @@ commun:
   theme: "Tema"
   sombre: "Scuro"
   clair: "Chiaro"
-  lecture_auto: "Riproduzione automatica dei video"
+  reglages:
+    notifs: "Notifiche"
+    oui: "Attive"
+    non: "Disattivate"
+    compte: "Il mio account"
+    connexion: "Accedi"
+    installer: "Installa l'app"
+    guide: "Rivedi la guida"
+    contact: "Contatti"
+    confidentialite: "Privacy"
   reglages_compte: "Impostazioni dell'account"
   aller_contenu: "Vai al contenuto"
   accueil_alt: "Impact ESTP, home"
@@ -262,6 +271,9 @@ stages:
   toutes_regions: "Tutte le regioni francesi"
   f_types: { tous: "Tutti", stage: "Stage", alternance: "Alternanza", emploi: "Lavoro" }
   f_zones: { tous: "Ovunque", idf: "Île-de-France", regions: "Resto della Francia", etranger: "All'estero" }
+  tri: "Ordina"
+  tri_pertinence: "Pertinenza"
+  tri_recentes: "Più recenti"
   filtre_duree: "Durata"
   f_durees: { tous: "Tutte", court: "Meno di 6 mesi", six: "6 mesi", long: "Più lunga" }
   details: "Dettagli"

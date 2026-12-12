@@ -9,7 +9,16 @@ commun:
   theme: "Design"
   sombre: "Dunkel"
   clair: "Hell"
-  lecture_auto: "Videos automatisch abspielen"
+  reglages:
+    notifs: "Benachrichtigungen"
+    oui: "An"
+    non: "Aus"
+    compte: "Mein Konto"
+    connexion: "Anmelden"
+    installer: "App installieren"
+    guide: "Einführung ansehen"
+    contact: "Kontakt"
+    confidentialite: "Datenschutz"
   reglages_compte: "Kontoeinstellungen"
   aller_contenu: "Zum Inhalt springen"
   accueil_alt: "Impact ESTP, Startseite"
@@ -263,6 +272,9 @@ stages:
   toutes_regions: "Alle Regionen Frankreichs"
   f_types: { tous: "Alle", stage: "Praktikum", alternance: "Dual", emploi: "Job" }
   f_zones: { tous: "Überall", idf: "Großraum Paris", regions: "Übriges Frankreich", etranger: "Im Ausland" }
+  tri: "Sortieren"
+  tri_pertinence: "Relevanz"
+  tri_recentes: "Neueste"
   filtre_duree: "Dauer"
   f_durees: { tous: "Alle", court: "Unter 6 Monaten", six: "6 Monate", long: "Länger" }
   details: "Details"

@@ -457,7 +457,8 @@ section.block { padding-block: 64px 24px; }
 .co-nav-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .co-nav-suiv .co-nav-txt { text-align: right; }
 .co-nav-lab { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-.co-nav-nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co-nav-nom, .co-nav-lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .co-nav-lab { display: none; } .co-nav a { font-size: 0.88rem; padding: 7px 14px 7px 8px; } .co-nav .co-nav-suiv { padding: 7px 8px 7px 14px; } }
 @media (min-width: 1320px) {
   .co-nav { margin: 0; }
   .co-nav a, .co-nav .co-nav-suiv { position: fixed; top: 50%; z-index: 4; width: 54px; height: 54px; max-width: none; padding: 0; justify-content: center; box-shadow: var(--shadow); transform: translateY(-50%); }
@@ -1072,7 +1073,8 @@ footer { padding-block: 72px 40px; }
   .co-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evt-selects select { padding-inline: 10px; font-size: 0.95rem; }
   /* Filtres en une ligne qu'on fait glisser du doigt */
-  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px; }
+  /* position: relative : sinon un <select> dans la ligne élargit toute la page sur Android (vu le 12 déc.) */
+  .filters { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px; }
   /* Fondu à droite tant qu'il reste des filtres cachés (site.js ajoute « au-bout » quand on a tout vu) */
   .filters:not(.au-bout) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
   .evt-filters .filters { margin-inline: -14px; padding-inline: 14px; }
@@ -2423,9 +2425,33 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 
 /* Appli : onglet Agenda = l'agenda de l'élève d'abord ; filtres des offres sur une ligne qui défile ; cartes plus serrées */
 .en-appli.a-compte main:has(.evts-agenda .agenda:not([hidden])) .page-head { display: none; }
-.en-appli .off-filtres { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+.en-appli .off-filtres { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
+.en-appli .off-barre { overflow: hidden; min-width: 0; }
+.en-appli, .en-appli body { overflow-x: clip; }
 .en-appli .off-filtres::-webkit-scrollbar { display: none; }
 .en-appli .off-filtres > * { flex: none; }
 .en-appli .jobs-compacts .job { padding: 12px; gap: 8px 12px; }
 .en-appli .jobs-compacts .job-main h3 { font-size: 0.95rem; }
 .en-appli .jobs-compacts .job-go .btn { padding: 8px 16px; font-size: 0.88rem; }
+
+/* Offres : nombre + tri sur une ligne */
+.off-tri-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.off-tri select { font: inherit; font-size: 0.88rem; padding: 6px 28px 6px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--sheet); color: var(--ink); }
+
+/* Paramètres : liste façon réglages de téléphone */
+.reglages-site .regl-liste { position: static; min-width: 0; box-shadow: none; background: none; border: 0; border-radius: 0; list-style: none; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.reglages-site .regl-liste a, .reglages-site .regl-liste button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+.reglages-site .regl-liste a:hover, .reglages-site .regl-liste button:hover { background: var(--paper); }
+.regl-liste a:focus-visible, .regl-liste button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.regl-liste a > span:first-child, .regl-liste button > span:first-child { flex: 1; }
+.regl-etat { font-family: var(--font-body, inherit); font-weight: 400; font-size: 0.82rem; color: var(--ink-soft); }
+.regl-etat.regl-oui { color: var(--brand); }
+.regl-chev { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--ink-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.reglages-site .regl-liste .reglages-compte, .a-compte .reglages-site .regl-liste .reglages-compte { display: flex; margin: 0; padding: 9px 4px; border: 0; color: var(--ink); }
+.regl-compte-seul, .regl-appli-seul { display: none; }
+.a-compte .regl-compte-seul { display: block; }
+.a-compte .regl-sans-compte { display: none; }
+.en-appli .regl-appli-seul { display: block; }
+.en-appli .regl-site-seul { display: none; }
+.en-appli .reglages-site-panneau { width: min(300px, calc(100vw - 24px)); max-height: calc(100vh - 160px); overflow-y: auto; }
+html:not(.a-compte) .off-tri { display: none; }

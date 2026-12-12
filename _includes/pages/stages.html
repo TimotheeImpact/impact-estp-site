@@ -60,7 +60,8 @@
       {%- endif %}
     </div>
   </div>
-  <p class="off-compte" id="off-compte" aria-live="polite" data-un="{{ ts.n_1 }}" data-plusieurs="{{ ts.n_n }}" data-aucune="{{ ts.aucune }}" data-reinit="{{ ts.reinit }}">{{ offres.size }} {% if offres.size > 1 %}{{ ts.n_n }}{% else %}{{ ts.n_1 }}{% endif %}</p>
+  <div class="off-tri-ligne"><p class="off-compte" id="off-compte" aria-live="polite" data-un="{{ ts.n_1 }}" data-plusieurs="{{ ts.n_n }}" data-aucune="{{ ts.aucune }}" data-reinit="{{ ts.reinit }}">{{ offres.size }} {% if offres.size > 1 %}{{ ts.n_n }}{% else %}{{ ts.n_1 }}{% endif %}</p>
+  <label class="off-tri"><span class="visually-hidden">{{ ts.tri }}</span><select id="off-tri"><option value="pertinence">{{ ts.tri_pertinence }}</option><option value="recentes">{{ ts.tri_recentes }}</option></select></label></div>
   <div class="jobs jobs-compacts" id="offres-liste" data-details="{{ ts.details }}" data-moins="{{ ts.moins }}">
     {%- for o in offres_impact %}
     {% include offre-stage.html offre=o %}

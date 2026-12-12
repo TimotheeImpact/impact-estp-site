@@ -106,7 +106,7 @@
             restants.length ? txt('fin_a').replace('%h', heure(duJour[duJour.length - 1].fin)) : '');
         } else if (!proch) carte('ajd-stat', txt('cours_jour'), txt('aucun'), '');
       } else {
-        carte('ajd-relier', 'MyESTP', txt('relier'), txt('relier_bas'), document.querySelector('.ajd-lien').getAttribute('href').replace('mon-profil/', 'evenements/') + '#agenda-relier');
+        carte('ajd-relier', 'MyESTP', txt('relier'), txt('relier_bas'), document.querySelector('.ajd-lien').getAttribute('href').split('#')[0] + '#agenda-relier');
       }
       // Zone choisie dans Mon agenda (gardée sur l'appareil), sinon la ville des cours, sinon l'Île-de-France.
       var Z = { partout: [], zones: [] };

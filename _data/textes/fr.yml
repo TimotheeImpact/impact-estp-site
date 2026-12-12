@@ -8,7 +8,16 @@ commun:
   theme: "Thème"
   sombre: "Sombre"
   clair: "Clair"
-  lecture_auto: "Lecture auto des vidéos"
+  reglages:
+    notifs: "Notifications"
+    oui: "Activées"
+    non: "Désactivées"
+    compte: "Mon compte"
+    connexion: "Se connecter"
+    installer: "Installer l'appli"
+    guide: "Revoir le guide"
+    contact: "Contact"
+    confidentialite: "Confidentialité"
   reglages_compte: "Paramètres du compte"
   aller_contenu: "Aller au contenu"
   accueil_alt: "Impact ESTP, accueil"
@@ -262,6 +271,9 @@ stages:
   toutes_regions: "Toutes les régions"
   f_types: { tous: "Tout", stage: "Stage", alternance: "Alternance", emploi: "Emploi" }
   f_zones: { tous: "Partout", idf: "Île-de-France", regions: "Régions", etranger: "À l'étranger" }
+  tri: "Trier"
+  tri_pertinence: "Pertinence"
+  tri_recentes: "Plus récentes"
   filtre_duree: "Durée"
   f_durees: { tous: "Toutes", court: "Moins de 6 mois", six: "6 mois", long: "Plus long" }
   details: "Détails"

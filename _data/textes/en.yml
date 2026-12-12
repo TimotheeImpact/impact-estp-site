@@ -8,7 +8,16 @@ commun:
   theme: "Theme"
   sombre: "Dark"
   clair: "Light"
-  lecture_auto: "Autoplay videos"
+  reglages:
+    notifs: "Notifications"
+    oui: "On"
+    non: "Off"
+    compte: "My account"
+    connexion: "Sign in"
+    installer: "Install the app"
+    guide: "Replay the tour"
+    contact: "Contact"
+    confidentialite: "Privacy"
   reglages_compte: "Account settings"
   aller_contenu: "Skip to content"
   accueil_alt: "Impact ESTP, home"
@@ -262,6 +271,9 @@ stages:
   toutes_regions: "All French regions"
   f_types: { tous: "All", stage: "Internship", alternance: "Work-study", emploi: "Job" }
   f_zones: { tous: "Anywhere", idf: "Paris region", regions: "Rest of France", etranger: "Abroad" }
+  tri: "Sort"
+  tri_pertinence: "Relevance"
+  tri_recentes: "Most recent"
   filtre_duree: "Length"
   f_durees: { tous: "All", court: "Under 6 months", six: "6 months", long: "Longer" }
   details: "Details"
