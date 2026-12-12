@@ -18,8 +18,11 @@
   <p class="intro">{{ te.intro }}</p>
 </div>
 
+{%- comment -%} L'agenda de l'élève connecté en tête (cours MyESTP + évènements du secteur + assos suivies) : onglet Agenda de l'appli (Timo, 12 déc. 2026). {%- endcomment %}
+<div class="evts-agenda">{% include agenda-eleve.html %}</div>
+
 <div class="folds">
-{% include fold-ouvre.html id="agenda" label=te.agenda_label titre=te.agenda_titre compte=evts_secteur.size %}
+{% include fold-ouvre.html id="rdv-secteur" label=te.agenda_label titre=te.agenda_titre compte=evts_secteur.size %}
   <div class="evt-filters" id="evt-filtres" role="search" aria-label="{{ te.filtres_aria }}">
     <div class="filters" data-evt="type" role="group" aria-label="{{ te.filtre_type }}">
       <span class="label">{{ te.filtre_type }}</span>

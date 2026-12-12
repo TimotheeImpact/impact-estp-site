@@ -37,6 +37,12 @@
       <button type="button" aria-pressed="{% if v == 'all' %}true{% else %}false{% endif %}" data-filter="{{ v }}">{{ f[1] }} <span class="off-n">{{ n }}</span></button>
       {%- endfor %}
     </div>
+    <div class="filters off-filtres" role="group" aria-label="{{ ts.filtre_duree }}" data-off="duree">
+      <span class="label">{{ ts.filtre_duree }}</span>
+      {%- for f in ts.f_durees %}
+      <button type="button" aria-pressed="{% if f[0] == 'tous' %}true{% else %}false{% endif %}" data-filter="{% if f[0] == 'tous' %}all{% else %}{{ f[0] }}{% endif %}">{{ f[1] }} <span class="off-n"></span></button>
+      {%- endfor %}
+    </div>
     <div class="filters off-filtres" role="group" aria-label="{{ ts.filtre_lieu }}" data-off="zone">
       <span class="label">{{ ts.filtre_lieu }}</span>
       {%- for f in ts.f_zones %}
@@ -55,7 +61,7 @@
     </div>
   </div>
   <p class="off-compte" id="off-compte" aria-live="polite" data-un="{{ ts.n_1 }}" data-plusieurs="{{ ts.n_n }}" data-aucune="{{ ts.aucune }}" data-reinit="{{ ts.reinit }}">{{ offres.size }} {% if offres.size > 1 %}{{ ts.n_n }}{% else %}{{ ts.n_1 }}{% endif %}</p>
-  <div class="jobs" id="offres-liste">
+  <div class="jobs jobs-compacts" id="offres-liste" data-details="{{ ts.details }}" data-moins="{{ ts.moins }}">
     {%- for o in offres_impact %}
     {% include offre-stage.html offre=o %}
     {%- endfor %}

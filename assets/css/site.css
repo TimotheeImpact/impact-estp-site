@@ -167,12 +167,35 @@ nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--leaf); }
 .nav-groupe, .nav-appli { display: none; }
 .nav-appli svg { flex: none; margin-right: 10px; color: var(--brand); }
 
-/* Écran d'ouverture de l'appli installée sur téléphone (logo et slogan, une fois par session, voir debut.js) */
-.ouverture body::before, .ouverture body::after { position: fixed; left: 0; right: 0; z-index: 100; pointer-events: none; animation: ouverture-fin 0.45s ease 1.1s forwards; }
-.ouverture body::before { content: ""; top: 0; bottom: 0; background: var(--paper) url("../img/logo.png") center calc(50% - 30px) / 210px auto no-repeat; }
-[data-theme="sombre"].ouverture body::before { background-image: url("../img/logo-sombre.png"); }
-.ouverture body::after { content: attr(data-slogan); top: calc(50% + 42px); padding: 0 16px; text-align: center; font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 1.35rem; color: var(--leaf-ink); }
-@keyframes ouverture-fin { to { opacity: 0; visibility: hidden; } }
+/* Ouverture avec Bâti (appli seulement, une fois par session : classe « ouverture » posée par debut.js) */
+.intro-bati { display: none; }
+.ouverture .intro-bati { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--paper); animation: ib-fin 0.4s ease 1.9s forwards; }
+.ib-scene { position: relative; width: 150px; height: 176px; animation: ib-chute 0.5s cubic-bezier(.55, 0, 1, .45) both; }
+.ib-bati { position: absolute; inset: 0; width: 150px; height: 176px; transform-origin: 50% 100%; animation: ib-atterrit 0.7s ease-out 0.5s both; }
+.ib-pouss { position: absolute; bottom: 2px; width: 34px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 18%, transparent); opacity: 0; }
+.ib-pouss-g { left: 8px; animation: ib-pouss-g 0.6s ease-out 0.5s both; }
+.ib-pouss-d { right: 8px; animation: ib-pouss-d 0.6s ease-out 0.5s both; }
+.ib-logo { width: 170px; height: auto; opacity: 0; animation: ib-logo 0.45s cubic-bezier(.2, 1.4, .4, 1) 1.05s both; }
+.ib-logo-sombre { display: none; }
+[data-theme="sombre"] .ib-logo-clair { display: none; }
+[data-theme="sombre"] .ib-logo-sombre { display: block; }
+@keyframes ib-chute { from { transform: translateY(-110vh) rotate(-12deg); } to { transform: translateY(0) rotate(0); } }
+@keyframes ib-atterrit {
+  0% { transform: scale(1.18, 0.78); }
+  25% { transform: scale(0.94, 1.08) translateY(-34px) rotate(-6deg); }
+  50% { transform: scale(1, 1) translateY(-40px) rotate(6deg); }
+  75% { transform: scale(1.06, 0.94) translateY(0) rotate(0); }
+  100% { transform: none; }
+}
+@keyframes ib-pouss-g { 0% { opacity: 0.9; transform: translateX(0) scale(0.5); } 100% { opacity: 0; transform: translateX(-46px) scale(1.6); } }
+@keyframes ib-pouss-d { 0% { opacity: 0.9; transform: translateX(0) scale(0.5); } 100% { opacity: 0; transform: translateX(46px) scale(1.6); } }
+@keyframes ib-logo { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes ib-fin { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .ib-scene, .ib-bati, .ib-pouss, .ib-logo { animation: none; opacity: 1; }
+  .ib-pouss { display: none; }
+  .ouverture .intro-bati { animation-delay: 1s; }
+}
 
 /* Recherche : loupe dans l'en-tête et fenêtre de résultats */
 .search-toggle { display: none; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
@@ -376,8 +399,11 @@ section.block { padding-block: 64px 24px; }
 .annonce-go { flex: none; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 700; color: var(--brand); white-space: nowrap; }
 .annonce + .hero { padding-top: 34px; }
 @media (max-width: 760px) {
-  .annonce { flex-wrap: wrap; padding: 14px; }
-  .annonce-txt { flex-basis: 100%; }
+  .annonce { flex-wrap: nowrap; gap: 12px; padding: 10px 12px; }
+  .annonce-tag, .annonce-go span { display: none; }
+  .annonce-logo { padding: 4px 8px; }
+  .annonce-logo img { height: 22px; }
+  .annonce-txt b { font-size: var(--step-0); }
 }
 /* Accueil : encadré « Info spéciale », façon affiche (titre en capitales grasses, pastille penchée) */
 .info-speciale { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px 40px; align-items: center; margin: 14px 0 44px; padding: 34px 36px 30px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--sheet); }
@@ -2321,3 +2347,85 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .en-appli .page-head .label,
 .en-appli .page-head .intro { display: none; }
 .en-appli .page-head h1 { font-size: 1.7rem; margin-top: 0; max-width: none; }
+
+/* Réels (Timo 12 déc) : rien par-dessus les sous-titres incrustés. Le nom et les boutons passent dans une bande
+   noire sous la vidéo ; le titre (souvent déjà dans la vidéo) n'est plus affiché ; son et partage en haut à droite. */
+.fil-reel { display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); place-items: stretch; }
+.fil-reel::after { display: none; }
+.fil-video { justify-self: center; min-height: 0; }
+.fil-infos { position: static; transform: none; justify-self: center; width: 100%; max-width: calc(100svh * 9 / 16); box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 8px 12px 10px; background: #000; }
+.fil-qui { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fil-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.fil-actions { flex: none; flex-wrap: nowrap; gap: 6px; }
+.fil-actions .btn { padding: 7px 12px; font-size: 0.85rem; }
+.fil-cote { top: 14px; bottom: auto; gap: 10px; }
+.fil-rond { width: 40px; height: 40px; }
+
+/* Offres repliées (Timo 12 déc) : logo, titre, type, durée, Postuler, favori ; « Détails » déplie le reste */
+.job-replie .job-desc, .job-replie .tag-debut, .job-replie .job-pdf, .job-replie .tag-jt, .job-replie .tag-impact { display: none; }
+.job-deplier { all: unset; cursor: pointer; align-self: center; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.job-deplier:hover { color: var(--ink); }
+.job-deplier:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.job:not(.job-replie) .job-desc { -webkit-line-clamp: unset; display: block; }
+@media (max-width: 640px) {
+  .jobs-compacts .job:not(.job-sans-logo) { grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; }
+  .jobs-compacts .job-plate { display: grid; width: 52px; height: 52px; align-self: start; }
+  .jobs-compacts .job-plate.plate-text { font-size: 0.55rem; padding: 3px; }
+  .jobs-compacts .job-plate img { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+  .jobs-compacts .job-go { grid-column: 1 / -1; }
+  .jobs-compacts .job-go .btn { flex: 0 1 auto; }
+}
+
+/* Accueil guidé au premier lancement de l'appli (assets/js/appli.js) */
+.guide { position: fixed; inset: 0; z-index: 90; display: grid; place-items: end center; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.55); animation: guide-entre 0.25s ease both; }
+.guide-part { animation: guide-sort 0.25s ease both; }
+.guide-carte { width: min(420px, 100%); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 22px 18px; border-radius: 24px; background: var(--sheet); border: 1px solid var(--line); text-align: center; animation: guide-monte 0.3s cubic-bezier(.2, 1.2, .4, 1) both; }
+.guide-bati { width: 110px; height: auto; animation: guide-salut 1.2s ease-in-out 0.3s 2 both; transform-origin: 50% 100%; }
+.guide-ico { width: 64px; height: 64px; border-radius: 50%; background: var(--leaf-tint); display: grid; place-items: center; position: relative; }
+.guide-ico::after { content: ""; width: 30px; height: 30px; background: var(--leaf-ink); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.guide-ico-agenda { --ico: url("../img/ico/agenda.svg"); }
+.guide-ico-assos { --ico: url("../img/ico/assos.svg"); }
+.guide-ico-notifs { --ico: url("../img/ico/cloche.svg"); }
+.guide-ico-compte { --ico: url("../img/ico/compte.svg"); }
+.guide-t { margin: 4px 0 0; font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; }
+.guide-d { margin: 0; color: var(--ink-soft); max-width: 30ch; }
+.guide-points { display: flex; gap: 6px; margin: 6px 0 4px; }
+.guide-points span { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.guide-points span.actif { width: 20px; border-radius: 4px; background: var(--leaf); }
+.guide-bas { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; }
+.guide-bas .btn { justify-content: center; }
+.guide-lien { all: unset; cursor: pointer; padding: 8px; font-family: var(--font-display); font-weight: 600; color: var(--ink-soft); }
+.guide-lien:focus-visible { outline: 3px solid var(--brand); border-radius: 8px; }
+@keyframes guide-entre { from { opacity: 0; } }
+@keyframes guide-sort { to { opacity: 0; } }
+@keyframes guide-monte { from { transform: translateY(40px); opacity: 0; } }
+@keyframes guide-salut { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .guide, .guide-carte, .guide-bati, .guide-part { animation: none; } }
+
+/* Appli : l'agenda est dans l'onglet Agenda, pas répété dans Profil */
+.en-appli .compte-grille > .agenda-bandeau { display: none; }
+.evts-agenda .agenda:not([hidden]) { margin-block: 8px 20px; }
+
+/* Bandeau « Complète ton profil » (accueil, élève connecté) */
+.profil-bandeau { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; }
+.profil-bandeau[hidden] { display: none; }
+.profil-bandeau:hover { border-color: var(--leaf); }
+.pb-anneau { --pct: 0; flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--leaf) calc(var(--pct) * 1%), var(--line) 0); }
+.pb-anneau span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--sheet); font-family: var(--font-display); font-weight: 800; font-size: 0.72rem; }
+.pb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.88rem; color: var(--ink-soft); }
+.pb-txt b { font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+.profil-bandeau svg { flex: none; color: var(--ink-soft); }
+.e-api { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.e-api-cle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.e-api-cle input { flex: 1 1 260px; min-width: 0; font-family: var(--font-mono); font-size: 0.85rem; }
+.e-api-cle p { flex-basis: 100%; margin: 0; }
+.en-appli.hors-ligne .barre-appli::before { content: attr(data-hors-ligne); position: absolute; left: 0; right: 0; bottom: 100%; padding: 6px 12px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; background: #f2a93b; color: #10262e; }
+
+/* Appli : onglet Agenda = l'agenda de l'élève d'abord ; filtres des offres sur une ligne qui défile ; cartes plus serrées */
+.en-appli.a-compte main:has(.evts-agenda .agenda:not([hidden])) .page-head { display: none; }
+.en-appli .off-filtres { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+.en-appli .off-filtres::-webkit-scrollbar { display: none; }
+.en-appli .off-filtres > * { flex: none; }
+.en-appli .jobs-compacts .job { padding: 12px; gap: 8px 12px; }
+.en-appli .jobs-compacts .job-main h3 { font-size: 0.95rem; }
+.en-appli .jobs-compacts .job-go .btn { padding: 8px 16px; font-size: 0.88rem; }

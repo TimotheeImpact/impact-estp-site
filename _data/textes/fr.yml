@@ -72,9 +72,9 @@ carte:
 
 fil_reels:
   aria: "Fil de réels"
-  voir_interview: "Voir l'interview"
+  voir_interview: "Interview"
   voir: "Voir"
-  postuler: "Postuler chez %e"
+  postuler: "Postuler"
   son_on: "Activer le son"
   son_off: "Couper le son"
   partager: "Partager"
@@ -254,7 +254,7 @@ offre:
 
 stages:
   label: "Stages et premier emploi"
-  titre: "Ton stage dans la construction et l'énergie"
+  titre: "Stages et emplois dans la construction et l'énergie"
   intro: "Stages, alternances et premiers emplois de la construction et de l'énergie. Filtre, clique, postule."
   filtre_type: "Type"
   filtre_lieu: "Lieu"
@@ -262,6 +262,10 @@ stages:
   toutes_regions: "Toutes les régions"
   f_types: { tous: "Tout", stage: "Stage", alternance: "Alternance", emploi: "Emploi" }
   f_zones: { tous: "Partout", idf: "Île-de-France", regions: "Régions", etranger: "À l'étranger" }
+  filtre_duree: "Durée"
+  f_durees: { tous: "Toutes", court: "Moins de 6 mois", six: "6 mois", long: "Plus long" }
+  details: "Détails"
+  moins: "Moins"
   recherche_offres: "Un métier, une entreprise, une ville…"
   recherche_offres_aria: "Chercher dans les offres"
   offres_aria: "Les offres de stage et d'emploi"
@@ -1158,6 +1162,12 @@ postuler:
 
 # Espace entreprise (/espace-entreprise/, assets/js/entreprise.js)
 espace_entreprise:
+  api_titre: "Clé API"
+  api_texte: "Vos offres arrivent toutes seules sur Impact."
+  api_doc: "Mode d'emploi"
+  api_creer: "Créer ma clé API"
+  api_copier: "Copier"
+  api_une_fois: "Gardez-la : elle ne sera plus affichée."
   label: "Espace entreprise"
   titre: "Trouvez vos futurs stagiaires et ingénieurs"
   intro: "Les profils des étudiants du vivier Impact, leurs CV et les candidatures qu'ils vous adressent, au même endroit."
@@ -1210,6 +1220,9 @@ espace_entreprise:
   page_questions_texte: "Les questions posées par les élèves sur votre fiche, après relecture par l'équipe Impact. Votre réponse s'affiche aussitôt sous la question."
   page_questions_vide: "Aucune question publiée pour l'instant."
   js:
+    api_copiee: "Copiée."
+    api_trop: "Vous avez déjà 5 clés actives. Écrivez-nous pour en retirer une."
+    api_erreur: "La clé n'a pas pu être créée. Réessayez."
     verifie: "Vérifié par Impact"
     lien_expire: "Ce lien de connexion a expiré. Demandez-en un nouveau ci-dessous."
     lien_invalide: "Ce lien de connexion ne fonctionne plus. Demandez-en un nouveau ci-dessous."
@@ -1616,6 +1629,9 @@ jeux:
   clavier: "Clavier"
 
 aujourdhui:
+  profil_t: "Complète ton profil"
+  profil_reste_1: "Plus que %n info pour postuler en un clic."
+  profil_reste_n: "Plus que %n infos pour postuler en un clic."
   titre: "Aujourd'hui"
   voir: "Mon agenda"
   en_cours: "En cours, jusqu'à %h"
@@ -1699,6 +1715,7 @@ notifs:
     test_rien: "Aucun appareil trouvé. Désactive puis réactive les notifications."
     erreur: "Ça n'a pas marché. Réessaie dans un instant."
 barre_appli:
+  hors_ligne: "Hors connexion : tu vois la dernière version enregistrée."
   aria: "Navigation de l'appli"
   accueil: "Accueil"
   reels: "Réels"
@@ -1714,3 +1731,22 @@ barre_appli:
   podcast: "Podcast"
   forum: "Forum"
   entreprises: "Entreprises"
+  guide:
+    g_passer: "Passer"
+    g_suivant: "Suivant"
+    g_plus_tard: "Plus tard"
+    g_fin: "C'est parti"
+    g1_t: "Salut, moi c'est Bâti !"
+    g1_d: "Je te fais visiter en 30 secondes."
+    g2_t: "Ton agenda"
+    g2_d: "Tes cours MyESTP, les salons et les soirées d'assos."
+    g2_b: "Relier MyESTP"
+    g3_t: "Tes assos"
+    g3_d: "Suis-les, leurs évènements arrivent dans ton agenda."
+    g3_b: "Choisir mes assos"
+    g4_t: "Les notifications"
+    g4_d: "Un rappel la veille, rien de plus."
+    g4_b: "Activer"
+    g0_t: "Crée ton compte"
+    g0_d: "Gratuit, en une minute. Offres, agenda et assos."
+    g0_b: "Créer mon compte"

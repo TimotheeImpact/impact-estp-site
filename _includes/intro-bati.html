@@ -1,0 +1,13 @@
+{%- comment -%}
+  Ouverture de l'appli (une fois par session, classe « ouverture » posée par debut.js) : Bâti, la mascotte, tombe du ciel,
+  atterrit dans un nuage de poussière, fait un petit saut, puis le logo apparaît. 2 secondes, ensuite l'écran s'efface.
+  Invisible sur le site web. Style : assets/css/site.css (« Ouverture avec Bâti »).
+{%- endcomment -%}
+<div class="intro-bati" aria-hidden="true">
+  <div class="ib-scene">
+    <span class="ib-pouss ib-pouss-g"></span><span class="ib-pouss ib-pouss-d"></span>
+    <img class="ib-bati" src="{{ '/assets/img/bati.svg' | relative_url }}" alt="" width="150" height="176">
+  </div>
+  <img class="ib-logo ib-logo-clair" src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="170" height="60">
+  <img class="ib-logo ib-logo-sombre" src="{{ '/assets/img/logo-sombre.png' | relative_url }}" alt="" width="170" height="60">
+</div>

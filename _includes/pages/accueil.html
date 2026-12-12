@@ -15,8 +15,8 @@
 <a class="annonce rise" href="{{ an_lien | default: '#' }}">
   <span class="annonce-tag"><span class="info-dot" aria-hidden="true"></span>{% include tr.html o=an k="tag" %}</span>
   {%- if an.logo and an.logo != "" %}<span class="annonce-logo"><img src="{{ '/assets/img/logos/' | append: an.logo | relative_url }}" alt="" width="300" height="81"></span>{% endif %}
-  <span class="annonce-txt"><b>{{ an.titre }}</b> {% include tr.html o=an k="texte" %}</span>
-  <span class="annonce-go">{% include tr.html o=an k="bouton" %}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="annonce-txt"><b>{{ an.titre }}</b></span>
+  <span class="annonce-go"><span>{% include tr.html o=an k="bouton" %}</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </a>
 {%- endif %}
 

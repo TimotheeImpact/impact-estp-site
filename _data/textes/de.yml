@@ -73,9 +73,9 @@ carte:
 
 fil_reels:
   aria: "Reels-Feed"
-  voir_interview: "Interview ansehen"
+  voir_interview: "Interview"
   voir: "Ansehen"
-  postuler: "Bei %e bewerben"
+  postuler: "Bewerben"
   son_on: "Ton an"
   son_off: "Ton aus"
   partager: "Teilen"
@@ -255,7 +255,7 @@ offre:
 
 stages:
   label: "Praktika und Berufseinstieg"
-  titre: "Dein Praktikum in Bau und Energie"
+  titre: "Praktika und Jobs in Bau und Energie"
   intro: "Praktika, duale Stellen und erste Jobs in Bau und Energie. Filtern, klicken, bewerben."
   filtre_type: "Art"
   filtre_lieu: "Ort"
@@ -263,6 +263,10 @@ stages:
   toutes_regions: "Alle Regionen Frankreichs"
   f_types: { tous: "Alle", stage: "Praktikum", alternance: "Dual", emploi: "Job" }
   f_zones: { tous: "Überall", idf: "Großraum Paris", regions: "Übriges Frankreich", etranger: "Im Ausland" }
+  filtre_duree: "Dauer"
+  f_durees: { tous: "Alle", court: "Unter 6 Monaten", six: "6 Monate", long: "Länger" }
+  details: "Details"
+  moins: "Weniger"
   recherche_offres: "Ein Beruf, ein Unternehmen, eine Stadt…"
   recherche_offres_aria: "In den Angeboten suchen"
   offres_aria: "Praktikums- und Stellenangebote"
@@ -1169,6 +1173,12 @@ postuler:
 
 # Unternehmensbereich (/de/espace-entreprise/, assets/js/entreprise.js)
 espace_entreprise:
+  api_titre: "API-Schlüssel"
+  api_texte: "Ihre Angebote kommen von selbst zu Impact."
+  api_doc: "Anleitung"
+  api_creer: "Meinen API-Schlüssel erstellen"
+  api_copier: "Kopieren"
+  api_une_fois: "Bewahren Sie ihn gut auf: Er wird nicht mehr angezeigt."
   label: "Unternehmensbereich"
   titre: "Finden Sie Ihre künftigen Praktikanten und Ingenieure"
   intro: "Die Profile der Studierenden im Impact-Talentpool, ihre Lebensläufe und die Bewerbungen, die sie Ihnen schicken, an einem Ort."
@@ -1221,6 +1231,9 @@ espace_entreprise:
   page_questions_texte: "Fragen, die Studierende auf Ihrer Seite stellen, nach Prüfung durch das Impact-Team. Ihre Antwort erscheint sofort unter der Frage."
   page_questions_vide: "Noch keine veröffentlichten Fragen."
   js:
+    api_copiee: "Kopiert."
+    api_trop: "Sie haben bereits 5 aktive Schlüssel. Schreiben Sie uns, um einen zu entfernen."
+    api_erreur: "Der Schlüssel konnte nicht erstellt werden. Bitte erneut versuchen."
     verifie: "Von Impact geprüft"
     lien_expire: "Dieser Anmeldelink ist abgelaufen. Fordern Sie unten einen neuen an."
     lien_invalide: "Dieser Anmeldelink funktioniert nicht mehr. Fordern Sie unten einen neuen an."
@@ -1627,6 +1640,9 @@ jeux:
   clavier: "Tastatur"
 
 aujourdhui:
+  profil_t: "Vervollständige dein Profil"
+  profil_reste_1: "Nur noch %n Angabe, um mit einem Klick zu bewerben."
+  profil_reste_n: "Nur noch %n Angaben, um mit einem Klick zu bewerben."
   titre: "Heute"
   voir: "Mein Kalender"
   en_cours: "Läuft, bis %h"
@@ -1710,6 +1726,7 @@ notifs:
     test_rien: "Kein Gerät gefunden. Deaktiviere und aktiviere die Benachrichtigungen erneut."
     erreur: "Das hat nicht geklappt. Versuche es gleich noch einmal."
 barre_appli:
+  hors_ligne: "Offline: Du siehst die zuletzt gespeicherte Version."
   aria: "App-Navigation"
   accueil: "Start"
   reels: "Reels"
@@ -1725,3 +1742,22 @@ barre_appli:
   podcast: "Podcast"
   forum: "Forum"
   entreprises: "Firmen"
+  guide:
+    g_passer: "Überspringen"
+    g_suivant: "Weiter"
+    g_plus_tard: "Später"
+    g_fin: "Los geht's"
+    g1_t: "Hallo, ich bin Bâti!"
+    g1_d: "Ich zeige dir alles in 30 Sekunden."
+    g2_t: "Dein Kalender"
+    g2_d: "Deine MyESTP-Kurse, Messen und Vereinsabende."
+    g2_b: "MyESTP verbinden"
+    g3_t: "Deine Vereine"
+    g3_d: "Folge ihnen, ihre Termine landen in deinem Kalender."
+    g3_b: "Vereine wählen"
+    g4_t: "Benachrichtigungen"
+    g4_d: "Eine Erinnerung am Vortag, mehr nicht."
+    g4_b: "Aktivieren"
+    g0_t: "Erstelle dein Konto"
+    g0_d: "Kostenlos, in einer Minute. Angebote, Kalender und Vereine."
+    g0_b: "Konto erstellen"

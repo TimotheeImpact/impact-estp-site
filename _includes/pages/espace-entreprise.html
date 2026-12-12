@@ -148,6 +148,19 @@
       <p class="compte-aide">{{ e.page_questions_texte }}</p>
       <ul class="e-q-liste" id="e-q-liste"></ul>
       <p class="compte-aide" id="e-q-vide" hidden>{{ e.page_questions_vide }}</p>
+      {%- comment -%} Clé API : l'entreprise branche ses offres elle-même (RPC ma_cle_api, supabase/17-api-offres.sql). {%- endcomment %}
+      <div class="e-api" id="e-api">
+        <h3 class="e-q-titre">{{ e.api_titre }}</h3>
+        <p class="compte-aide">{{ e.api_texte }} <a href="{{ p | append: '/api/' | relative_url }}">{{ e.api_doc }}</a></p>
+        <button type="button" class="btn primary small" id="e-api-creer">{{ e.api_creer }}</button>
+        <div class="e-api-cle" id="e-api-cle" hidden>
+          <label class="visually-hidden" for="e-api-valeur">{{ e.api_titre }}</label>
+          <input type="text" id="e-api-valeur" readonly spellcheck="false">
+          <button type="button" class="btn small" id="e-api-copier">{{ e.api_copier }}</button>
+          <p class="compte-petit">{{ e.api_une_fois }}</p>
+        </div>
+        <p class="compte-msg" id="e-api-msg" role="status" aria-live="polite" hidden></p>
+      </div>
     </section>
 
     <section class="entreprise-panneau" id="e-p-vivier" role="tabpanel" aria-labelledby="e-tab-vivier">

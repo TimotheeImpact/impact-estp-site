@@ -72,9 +72,9 @@ carte:
 
 fil_reels:
   aria: "Feed dei reel"
-  voir_interview: "Guarda l'intervista"
+  voir_interview: "Intervista"
   voir: "Guarda"
-  postuler: "Candidati da %e"
+  postuler: "Candidati"
   son_on: "Attiva l'audio"
   son_off: "Disattiva l'audio"
   partager: "Condividi"
@@ -254,7 +254,7 @@ offre:
 
 stages:
   label: "Stage e primo impiego"
-  titre: "Il tuo stage nelle costruzioni e nell'energia"
+  titre: "Stage e lavoro nelle costruzioni e nell'energia"
   intro: "Stage, alternanza e primi impieghi nelle costruzioni e nell'energia. Filtra, clicca, candidati."
   filtre_type: "Tipo"
   filtre_lieu: "Luogo"
@@ -262,6 +262,10 @@ stages:
   toutes_regions: "Tutte le regioni francesi"
   f_types: { tous: "Tutti", stage: "Stage", alternance: "Alternanza", emploi: "Lavoro" }
   f_zones: { tous: "Ovunque", idf: "Île-de-France", regions: "Resto della Francia", etranger: "All'estero" }
+  filtre_duree: "Durata"
+  f_durees: { tous: "Tutte", court: "Meno di 6 mesi", six: "6 mesi", long: "Più lunga" }
+  details: "Dettagli"
+  moins: "Meno"
   recherche_offres: "Un mestiere, un'azienda, una città…"
   recherche_offres_aria: "Cerca nelle offerte"
   offres_aria: "Offerte di stage e di lavoro"
@@ -1168,6 +1172,12 @@ postuler:
 
 # Area aziende (/it/espace-entreprise/, assets/js/entreprise.js)
 espace_entreprise:
+  api_titre: "Chiave API"
+  api_texte: "Le vostre offerte arrivano da sole su Impact."
+  api_doc: "Istruzioni"
+  api_creer: "Crea la mia chiave API"
+  api_copier: "Copia"
+  api_une_fois: "Conservatela: non verrà più mostrata."
   label: "Area aziende"
   titre: "Trovate i vostri futuri stagisti e ingegneri"
   intro: "I profili degli studenti del bacino di talenti Impact, i loro CV e le candidature che vi inviano, in un unico posto."
@@ -1220,6 +1230,9 @@ espace_entreprise:
   page_questions_texte: "Le domande poste dagli studenti sulla vostra scheda, dopo la verifica del team Impact. La vostra risposta appare subito sotto la domanda."
   page_questions_vide: "Nessuna domanda pubblicata per ora."
   js:
+    api_copiee: "Copiata."
+    api_trop: "Avete già 5 chiavi attive. Scriveteci per toglierne una."
+    api_erreur: "Impossibile creare la chiave. Riprovate."
     verifie: "Verificato da Impact"
     lien_expire: "Questo link di accesso è scaduto. Richiedetene uno nuovo qui sotto."
     lien_invalide: "Questo link di accesso non funziona più. Richiedetene uno nuovo qui sotto."
@@ -1626,6 +1639,9 @@ jeux:
   clavier: "Tastiera"
 
 aujourdhui:
+  profil_t: "Completa il tuo profilo"
+  profil_reste_1: "Manca %n informazione per candidarti in un clic."
+  profil_reste_n: "Mancano %n informazioni per candidarti in un clic."
   titre: "Oggi"
   voir: "La mia agenda"
   en_cours: "In corso, fino alle %h"
@@ -1709,6 +1725,7 @@ notifs:
     test_rien: "Nessun dispositivo trovato. Disattiva e riattiva le notifiche."
     erreur: "Non ha funzionato. Riprova tra un attimo."
 barre_appli:
+  hors_ligne: "Offline: vedi l'ultima versione salvata."
   aria: "Navigazione dell'app"
   accueil: "Home"
   reels: "Reel"
@@ -1724,3 +1741,22 @@ barre_appli:
   podcast: "Podcast"
   forum: "Forum"
   entreprises: "Aziende"
+  guide:
+    g_passer: "Salta"
+    g_suivant: "Avanti"
+    g_plus_tard: "Più tardi"
+    g_fin: "Andiamo"
+    g1_t: "Ciao, sono Bâti!"
+    g1_d: "Ti faccio fare un giro in 30 secondi."
+    g2_t: "La tua agenda"
+    g2_d: "Le lezioni MyESTP, le fiere e le serate delle associazioni."
+    g2_b: "Collega MyESTP"
+    g3_t: "Le tue associazioni"
+    g3_d: "Seguile, i loro eventi arrivano nella tua agenda."
+    g3_b: "Scegli le associazioni"
+    g4_t: "Le notifiche"
+    g4_d: "Un promemoria il giorno prima, niente di più."
+    g4_b: "Attiva"
+    g0_t: "Crea il tuo account"
+    g0_d: "Gratis, in un minuto. Offerte, agenda e associazioni."
+    g0_b: "Crea il mio account"
