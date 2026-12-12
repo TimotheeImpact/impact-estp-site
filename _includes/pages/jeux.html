@@ -8,6 +8,8 @@
   Un jeu par jour, le même pour tout le monde ; les résultats restent sur l'appareil.
   Mots : _data/jeux_mots.yml ; questions : _data/jeux_quiz.yml.
 {%- endcomment %}
+{%- assign liste_niv = "facile,moyen,difficile" | split: "," -%}
+{%- capture niveaux %}<div class="jeux-niveaux" role="group" aria-label="{{ j.niveau }}">{% for nv in liste_niv %}<button type="button" data-niveau="{{ nv }}" aria-pressed="false">{{ j[nv] }}</button>{% endfor %}</div>{% endcapture -%}
 <div class="jeux jeux-{{ type }}" id="jeux" data-jeu="{{ type }}" data-debut="2026-12-04">
   <script type="application/json" id="jeux-textes">{{ j | jsonify }}</script>
 {%- if type == "hub" %}
@@ -15,6 +17,7 @@
     {% include bati-jeu.html %}
     <h1 class="jeux-h1">{{ j.titre }}</h1>
     <p class="jeu-sur">{{ j.label }} · <span class="jeux-num"></span></p>
+    {{ niveaux }}
   </header>
   <ul class="jeux-tuiles">
     {%- assign liste = "sudoku,mot,quiz,metier" | split: "," -%}
@@ -35,6 +38,7 @@
     <h1 class="jeux-titre">{{ j[type] }} <span class="jeux-num"></span></h1>
     <span class="jeu-chrono" id="jeux-chrono" aria-label="{{ j.chrono }}">0:00</span>
   </div>
+  {{ niveaux }}
   {%- if type == "sudoku" %}
   <div class="sdk-grille" id="sdk-grille" role="grid" aria-label="{{ j.grille }}"></div>
   <div class="sdk-pave" id="sdk-pave" role="group">

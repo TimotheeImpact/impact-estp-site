@@ -29,5 +29,5 @@
 ]</script>
 <script type="application/json" id="reels-textes">{{ r | jsonify }}</script>
 <h1 class="visually-hidden">{{ page.title }}</h1>
-<section class="fil-reels" id="fil-reels" aria-label="{{ r.aria }}" tabindex="0"></section>
+<section class="fil-reels" id="fil-reels" aria-label="{{ r.aria }}" tabindex="0" data-compte="{{ p | append: '/mon-profil/' | relative_url }}"></section>
 <p class="fil-glisse" id="fil-glisse" aria-hidden="true">{{ r.glisse }}</p>

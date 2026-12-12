@@ -20,6 +20,12 @@
     <button type="button" class="agenda-roue" id="agenda-roue" aria-expanded="false" aria-controls="agenda-reglages" aria-label="{{ ag.reglages }}" title="{{ ag.reglages }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
 
+  <div class="agenda-cals" id="agenda-cals" role="group" aria-label="{{ ag.cals_aria }}">
+    <label class="agenda-cal agenda-cal-cours"><input type="checkbox" value="cours" checked><span>{{ ag.cal_cours }}</span></label>
+    <label class="agenda-cal agenda-cal-secteur"><input type="checkbox" value="secteur" checked><span>{{ ag.cal_secteur }}</span></label>
+    <label class="agenda-cal agenda-cal-assos"><input type="checkbox" value="assos" checked><span>{{ ag.cal_assos }}</span></label>
+  </div>
+
   <p class="agenda-prochain" id="agenda-prochain" hidden></p>
 
   <div class="agenda-semaine" id="agenda-semaine" role="tablist" aria-label="{{ ag.js.jours_aria }}"></div>

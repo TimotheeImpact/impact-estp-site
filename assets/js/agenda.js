@@ -167,6 +167,11 @@
     return Promise.all([evtsImpact(), evtsAssos()]).then(function (r) { return r[0].concat(r[1]); });
   };
 
+  // Calendriers affichés (cases à cocher) : cours MyESTP, évènements du secteur, assos suivies.
+  var CLE_CALS = 'impact-agenda-cals';
+  var cals = { cours: true, secteur: true, assos: true };
+  try { var c0 = JSON.parse(window.localStorage.getItem(CLE_CALS) || 'null'); if (c0) Object.keys(cals).forEach(function (k) { if (c0[k] === false) cals[k] = false; }); } catch (e) { /* rien */ }
+  var montre = function (x) { return x.asso ? cals.assos : x.impact ? cals.secteur : cals.cours; };
   var ranger = function (cours, impact) {
     if (cours) brutCours = cours;
     if (impact) brutImpact = impact;
@@ -174,6 +179,7 @@
     tout = brutCours.map(function (c) {
       return { debut: new Date(c.debut), fin: new Date(c.fin), journee: c.journee, titre: c.titre, lieu: c.lieu };
     }).concat(brutImpact.filter(function (e) { return e.debut >= debutSemaine && e.debut < fin && dansZone(e.ville); }));
+    tout = tout.filter(montre);
     tout.sort(function (a, b) { return (b.journee ? 1 : 0) - (a.journee ? 1 : 0) || a.debut - b.debut; });
     parJour = {};
     tout.forEach(function (x) { var k = cleJour(x.debut); (parJour[k] = parJour[k] || []).push(x); });
@@ -290,6 +296,15 @@
 
   /* ---------- Réglages (roue) ---------- */
   var roue = $('agenda-roue');
+  var boiteCals = $('agenda-cals');
+  if (boiteCals) boiteCals.querySelectorAll('input').forEach(function (c) {
+    c.checked = cals[c.value] !== false;
+    c.addEventListener('change', function () {
+      cals[c.value] = c.checked;
+      try { window.localStorage.setItem(CLE_CALS, JSON.stringify(cals)); } catch (e) { /* rien */ }
+      ranger(); dessiner();
+    });
+  });
   var reglages = $('agenda-reglages');
   var ouvrirReglages = function (oui) {
     reglages.hidden = !oui;

@@ -48,7 +48,22 @@
     Object.keys(memo).forEach(function (k) { if (Number(k.split(':')[1]) < n - 14) delete memo[k]; });
     try { window.localStorage.setItem(CLE, JSON.stringify(memo)); } catch (e) { /* navigation privée */ }
   };
-  var cle = type + ':' + n;
+  // Niveau de difficulté (Timo 12 déc) : facile, moyen, difficile ; chaque niveau a sa partie du jour.
+  var NIVEAUX = ['facile', 'moyen', 'difficile'];
+  var niveau = 'moyen';
+  try { niveau = window.localStorage.getItem('impact-jeux-niveau') || 'moyen'; } catch (e) { /* rien */ }
+  if (NIVEAUX.indexOf(niveau) === -1) niveau = 'moyen';
+  var suffixe = niveau === 'moyen' ? '' : ':' + niveau;
+  var cle = type + ':' + n + suffixe;
+  Array.prototype.forEach.call(document.querySelectorAll('.jeux-niveaux button'), function (b) {
+    var v = b.getAttribute('data-niveau');
+    b.setAttribute('aria-pressed', v === niveau ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      if (v === niveau) return;
+      try { window.localStorage.setItem('impact-jeux-niveau', v); } catch (e) { /* rien */ }
+      window.location.reload();
+    });
+  });
 
   /* ---------- Accueil des jeux ---------- */
   if (type === 'hub') {
@@ -57,9 +72,11 @@
       var mj = JSON.parse(window.localStorage.getItem('impact-jeu') || '{}') || {};
       metierFini = !!(mj.jours && mj.jours[n] && mj.jours[n].fini);
     } catch (e) { /* rien */ }
+    var sousMot = document.querySelector('[data-tuile="mot"] .jeux-sous');
+    if (sousMot) sousMot.textContent = sousMot.textContent.replace(/\d+/, String({ facile: 8, moyen: 6, difficile: 4 }[niveau]));
     Array.prototype.forEach.call(document.querySelectorAll('[data-tuile]'), function (a) {
       var k = a.getAttribute('data-tuile');
-      var fini = k === 'metier' ? metierFini : !!(memo[k + ':' + n] && memo[k + ':' + n].fini);
+      var fini = k === 'metier' ? metierFini : !!(memo[k + ':' + n + suffixe] && memo[k + ':' + n + suffixe].fini);
       if (fini) {
         a.classList.add('fait');
         var et = a.querySelector('.jeux-etat');
@@ -155,7 +172,7 @@
     };
     var depart = sol.slice();
     var ordre = melanger(Array.apply(null, Array(36)).map(function (_, i) { return i; }), h);
-    var restants = 36, CIBLE = 13;
+    var restants = 36, CIBLE = { facile: 20, moyen: 15, difficile: 11 }[niveau];
     ordre.forEach(function (i) {
       if (restants <= CIBLE) return;
       var v = depart[i]; depart[i] = 0;
@@ -232,7 +249,7 @@
     try { MOTS = JSON.parse($('mot-liste').textContent) || []; } catch (e) { MOTS = []; }
     if (!MOTS.length) return;
     var mot = String(MOTS[(n - 1) % MOTS.length]).toUpperCase();
-    var L = mot.length, ESSAIS = 6;
+    var L = mot.length, ESSAIS = { facile: 8, moyen: 6, difficile: 4 }[niveau];
     etat.essais = etat.essais || [];
     var saisie = '';
     var grilleMot = $('mot-grille');
@@ -342,7 +359,9 @@
     }
     etat.rep = etat.rep || [];
     var hc = graineDe(3);
-    var options = serie.map(function (x) { return melanger(x.r.map(function (_, i) { return i; }), hc); });
+    // Facile : 2 réponses au choix ; moyen : 3 ; difficile : 4.
+    var nbRep = { facile: 2, moyen: 3, difficile: 4 }[niveau];
+    var options = serie.map(function (x) { return melanger(x.r.map(function (_, i) { return i; }).slice(0, Math.max(2, Math.min(nbRep, x.r.length))), hc); });
     var points = $('quiz-points').children;
     var zq = $('quiz-q'), zc = $('quiz-choix'), zb = $('quiz-bref'), suiv = $('quiz-suivant');
     var score = function () { return etat.rep.filter(function (v) { return v === 0; }).length; };

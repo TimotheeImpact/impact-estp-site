@@ -90,6 +90,20 @@ fil_reels:
   copie: "Link copied"
   glisse: "Swipe up for more"
   tout_voir: "Watch all reels"
+  jaime: "Like"
+  commentaires: "Comments"
+  enregistrer: "Save"
+  ecrire: "Add a comment…"
+  publier: "Post"
+  aucun: "No comments yet"
+  attente: "Pending"
+  connexion: "Sign in to react"
+  se_connecter: "Sign in"
+  supprimer: "Delete"
+  signaler: "Report"
+  signale: "Reported"
+  fermer: "Close"
+  erreur: "Try again later"
 
 accueil:
   reels:
@@ -480,6 +494,7 @@ article:
   video: "The video interview"
 
 entreprises:
+  creer_compte: "Create a company account"
   label: "Companies"
   titre: "Construction and energy companies on Impact"
   intro: "The companies that have been on our mic, our partners and those whose offers we share, along with the students looking for an internship."
@@ -1569,6 +1584,10 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  cal_cours: "Classes"
+  cal_secteur: "Industry"
+  cal_assos: "Clubs"
+  cals_aria: "Calendars"
   zone_titre: "Events near"
   reglages: "Calendar settings"
   lien_titre: "MyESTP link"
@@ -1621,6 +1640,10 @@ agenda:
     cours_du: "Classes shown: version from {date}."
     erreur_lecture: "Your classes could not be read. Check your link."
 jeux:
+  niveau: "Level"
+  facile: "Easy"
+  moyen: "Medium"
+  difficile: "Hard"
   titre: "Games"
   label: "Daily games"
   jouer: "Play"
@@ -1678,6 +1701,10 @@ blocs_perso:
   monter: "Move up"
   descendre: "Move down"
 assos:
+  page_titre: "Student clubs"
+  creer_compte: "Create a club account"
+  connexion: "Sign in to follow your clubs."
+  se_connecter: "Sign in"
   titre: "My clubs"
   aide: "Follow your student clubs: their events are added to your calendar."
   vide: "No clubs yet. Do you run one? Add it below."

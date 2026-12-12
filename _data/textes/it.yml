@@ -90,6 +90,20 @@ fil_reels:
   copie: "Link copiato"
   glisse: "Scorri verso l'alto per continuare"
   tout_voir: "Guarda tutti i reel"
+  jaime: "Mi piace"
+  commentaires: "Commenti"
+  enregistrer: "Salva"
+  ecrire: "Aggiungi un commento…"
+  publier: "Pubblica"
+  aucun: "Nessun commento"
+  attente: "In attesa"
+  connexion: "Accedi per reagire"
+  se_connecter: "Accedi"
+  supprimer: "Elimina"
+  signaler: "Segnala"
+  signale: "Segnalato"
+  fermer: "Chiudi"
+  erreur: "Riprova più tardi"
 
 accueil:
   reels:
@@ -480,6 +494,7 @@ article:
   video: "L'intervista video"
 
 entreprises:
+  creer_compte: "Crea un account aziendale"
   label: "Aziende"
   titre: "Le aziende delle costruzioni e dell'energia su Impact"
   intro: "Quelle passate al nostro microfono, i nostri partner e quelle di cui rilanciamo le offerte, insieme agli studenti che cercano uno stage."
@@ -1569,6 +1584,10 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  cal_cours: "Lezioni"
+  cal_secteur: "Settore"
+  cal_assos: "Associazioni"
+  cals_aria: "Calendari"
   zone_titre: "Eventi vicino a"
   reglages: "Impostazioni dell'agenda"
   lien_titre: "Link MyESTP"
@@ -1621,6 +1640,10 @@ agenda:
     cours_du: "Lezioni mostrate: versione del {date}."
     erreur_lecture: "Non è stato possibile leggere le lezioni. Controlla il link."
 jeux:
+  niveau: "Livello"
+  facile: "Facile"
+  moyen: "Medio"
+  difficile: "Difficile"
   titre: "Giochi"
   label: "Giochi del giorno"
   jouer: "Gioca"
@@ -1678,6 +1701,10 @@ blocs_perso:
   monter: "Sposta su"
   descendre: "Sposta giù"
 assos:
+  page_titre: "Associazioni"
+  creer_compte: "Crea un account associazione"
+  connexion: "Accedi per seguire le tue associazioni."
+  se_connecter: "Accedi"
   titre: "Le mie associazioni"
   aide: "Segui le tue associazioni: i loro eventi si aggiungono alla tua agenda."
   vide: "Ancora nessuna associazione. Ne gestisci una? Aggiungila qui sotto."

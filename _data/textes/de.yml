@@ -91,6 +91,20 @@ fil_reels:
   copie: "Link kopiert"
   glisse: "Nach oben wischen für mehr"
   tout_voir: "Alle Reels ansehen"
+  jaime: "Gefällt mir"
+  commentaires: "Kommentare"
+  enregistrer: "Speichern"
+  ecrire: "Kommentar hinzufügen…"
+  publier: "Posten"
+  aucun: "Noch keine Kommentare"
+  attente: "Wird geprüft"
+  connexion: "Melde dich an, um zu reagieren"
+  se_connecter: "Anmelden"
+  supprimer: "Löschen"
+  signaler: "Melden"
+  signale: "Gemeldet"
+  fermer: "Schließen"
+  erreur: "Versuche es später erneut"
 
 accueil:
   reels:
@@ -481,6 +495,7 @@ article:
   video: "Das Videointerview"
 
 entreprises:
+  creer_compte: "Unternehmenskonto erstellen"
   label: "Unternehmen"
   titre: "Bau- und Energieunternehmen auf Impact"
   intro: "Die Unternehmen, die bei uns am Mikro waren, unsere Partner und die, deren Angebote wir weitergeben, dazu die Studierenden, die ein Praktikum suchen."
@@ -1570,6 +1585,10 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  cal_cours: "Kurse"
+  cal_secteur: "Branche"
+  cal_assos: "Vereine"
+  cals_aria: "Kalender"
   zone_titre: "Events in der Nähe von"
   reglages: "Kalendereinstellungen"
   lien_titre: "MyESTP-Link"
@@ -1622,6 +1641,10 @@ agenda:
     cours_du: "Angezeigte Kurse: Stand vom {date}."
     erreur_lecture: "Deine Kurse konnten nicht gelesen werden. Prüfe deinen Link."
 jeux:
+  niveau: "Stufe"
+  facile: "Leicht"
+  moyen: "Mittel"
+  difficile: "Schwer"
   titre: "Spiele"
   label: "Spiele des Tages"
   jouer: "Spielen"
@@ -1679,6 +1702,10 @@ blocs_perso:
   monter: "Nach oben"
   descendre: "Nach unten"
 assos:
+  page_titre: "Vereine"
+  creer_compte: "Vereinskonto erstellen"
+  connexion: "Melde dich an, um deinen Vereinen zu folgen."
+  se_connecter: "Anmelden"
   titre: "Meine Vereine"
   aide: "Folge deinen Studentenvereinen: Ihre Veranstaltungen erscheinen in deinem Kalender."
   vide: "Noch keine Vereine. Leitest du einen? Füge ihn unten hinzu."
