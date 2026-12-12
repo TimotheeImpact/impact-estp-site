@@ -1,0 +1,213 @@
+// Fonction Supabase « notifs » : notifications sur le téléphone des élèves (Web Push), voir supabase/19-notifications.sql.
+//   GET  ?cle                       : clé publique VAPID (créée au premier appel, rangée dans notifs_cles)
+//   POST {mode:"test"} + jeton élève : notification d'essai sur ses téléphones
+//   POST {mode:"asso_evt", id}       : nouvel évènement d'une asso, à ses abonnés (déclencheur SQL)
+//   POST {mode:"quotidien"}          : rappels du lendemain + nouvelles offres (pg_cron, 18 h à Paris)
+// Les appels de la base portent le jeton secret x-impact-jeton (le même que la fonction « mails »).
+// À déployer avec « Verify JWT » décoché (la fonction vérifie elle-même le jeton ou la session).
+import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
+import webpush from 'npm:web-push@3.6.7';
+
+const SITE = 'https://impactestp.fr';
+const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+const ENTETES = {
+  'Access-Control-Allow-Origin': SITE,
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+};
+const repondre = (corps: unknown, statut = 200) =>
+  new Response(JSON.stringify(corps), { status: statut, headers: { ...ENTETES, 'Content-Type': 'application/json' } });
+
+type Langue = 'fr' | 'en' | 'it' | 'de';
+const prefixe = (l: string) => (l === 'fr' ? '' : '/' + l);
+const T: Record<Langue, Record<string, string>> = {
+  fr: { test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o' },
+  en: { test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o' },
+  it: { test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o' },
+  de: { test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o' },
+};
+const tx = (l: string) => T[(['fr', 'en', 'it', 'de'].includes(l) ? l : 'fr') as Langue];
+
+// ---------- Clés VAPID : créées une seule fois par la fonction ----------
+const b64url = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const deB64url = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+let cles: { publique: string; privee: string } | null = null;
+async function lesCles() {
+  if (cles) return cles;
+  const { data } = await sb.from('notifs_cles').select('publique, privee').eq('id', 1).maybeSingle();
+  if (data) { cles = data; return cles; }
+  const paire = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const jwk = await crypto.subtle.exportKey('jwk', paire.privateKey);
+  const pub = new Uint8Array([4, ...deB64url(jwk.x!), ...deB64url(jwk.y!)]);
+  const neuves = { publique: b64url(pub), privee: jwk.d! };
+  // Si deux appels arrivent en même temps, on garde la première paire enregistrée.
+  await sb.from('notifs_cles').upsert({ id: 1, ...neuves }, { onConflict: 'id', ignoreDuplicates: true });
+  const { data: relu } = await sb.from('notifs_cles').select('publique, privee').eq('id', 1).maybeSingle();
+  cles = relu ?? neuves;
+  return cles;
+}
+
+// ---------- Envoi ----------
+type Abo = { id: number; etudiant_id: string; endpoint: string; p256dh: string; auth: string; langue: string };
+const reserver = async (cle: string) => {
+  const { error } = await sb.from('notifs_envois').insert({ cle });
+  return !error;
+};
+async function pousser(a: Abo, titre: string, corps: string, url: string, tag: string) {
+  const k = await lesCles();
+  webpush.setVapidDetails('mailto:contact@impactestp.fr', k.publique, k.privee);
+  try {
+    await webpush.sendNotification(
+      { endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } },
+      JSON.stringify({ titre: titre.slice(0, 120), corps: corps.slice(0, 240), url, tag }),
+      { TTL: 86400, urgency: 'normal' },
+    );
+    return true;
+  } catch (e) {
+    const code = (e as { statusCode?: number }).statusCode;
+    // Téléphone désabonné ou abonnement expiré : on le retire.
+    if (code === 404 || code === 410) await sb.from('notifs_abonnements').delete().eq('id', a.id);
+    else console.error('push', code, String(e));
+    return false;
+  }
+}
+const abosDe = async (ids: string[]) => {
+  if (!ids.length) return [] as Abo[];
+  const tous: Abo[] = [];
+  for (let i = 0; i < ids.length; i += 200) {
+    const { data } = await sb.from('notifs_abonnements').select('id, etudiant_id, endpoint, p256dh, auth, langue').in('etudiant_id', ids.slice(i, i + 200));
+    tous.push(...((data ?? []) as Abo[]));
+  }
+  return tous;
+};
+
+// Date du jour à Paris, décalée de n jours (AAAA-MM-JJ).
+const jourParis = (n = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date(Date.now() + n * 86400000));
+const heureParis = (iso: string) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+
+// ---------- Modes ----------
+async function test(etudiant: string) {
+  const abos = await abosDe([etudiant]);
+  let n = 0;
+  for (const a of abos) {
+    const t = tx(a.langue);
+    if (await pousser(a, t.test_t, t.test_c, `${SITE}${prefixe(a.langue)}/mon-profil/`, 'test')) n++;
+  }
+  return n;
+}
+
+async function assoEvt(id: string) {
+  const { data: e } = await sb.from('assos_evenements').select('id, asso_id, titre, debut, lieu, statut').eq('id', id).maybeSingle();
+  if (!e || e.statut !== 'publie') return 'rien';
+  const { data: a } = await sb.from('assos').select('nom').eq('id', e.asso_id).maybeSingle();
+  const { data: ab } = await sb.from('assos_abonnes').select('etudiant_id').eq('asso_id', e.asso_id);
+  const quand = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(e.debut));
+  let n = 0;
+  for (const x of await abosDe((ab ?? []).map((r) => r.etudiant_id))) {
+    if (!(await reserver(`asso_evt:${e.id}:${x.id}`))) continue;
+    const t = tx(x.langue);
+    if (await pousser(x, t.nouvel_asso.replace('%a', a?.nom ?? ''), `${e.titre} · ${quand}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
+  }
+  return `${n} notif(s)`;
+}
+
+type EvtSite = { id: string; debut: string; titre: Record<string, string>; ville: string };
+async function rappels() {
+  const demain = jourParis(1);
+  let n = 0;
+  // Évènements Impact (« J'y vais »)
+  try {
+    const r = await fetch(`${SITE}/evenements.json`, { headers: { 'Cache-Control': 'no-cache' } });
+    const evts: EvtSite[] = r.ok ? await r.json() : [];
+    for (const e of evts.filter((x) => x.debut === demain)) {
+      const { data: ins } = await sb.from('evenements_participants').select('etudiant_id').eq('evenement_id', e.id);
+      for (const x of await abosDe((ins ?? []).map((r) => r.etudiant_id))) {
+        if (!(await reserver(`rappel:${e.id}:${x.id}`))) continue;
+        const t = tx(x.langue);
+        if (await pousser(x, t.demain.replace('%e', e.titre[x.langue] || e.titre.fr), e.ville || '', `${SITE}${prefixe(x.langue)}/evenements/#evt-${e.id}`, `evt-${e.id}`)) n++;
+      }
+    }
+  } catch (_) { /* site indisponible : on passe */ }
+  // Évènements des assos suivies
+  const { data: ae } = await sb.from('assos_evenements').select('id, asso_id, titre, debut, lieu').eq('statut', 'publie')
+    .gte('debut', new Date(Date.now()).toISOString()).lt('debut', new Date(Date.now() + 3 * 86400000).toISOString());
+  const jourDe = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date(iso));
+  for (const e of (ae ?? []).filter((x) => jourDe(x.debut) === demain)) {
+    const { data: a } = await sb.from('assos').select('nom').eq('id', e.asso_id).maybeSingle();
+    const { data: ab } = await sb.from('assos_abonnes').select('etudiant_id').eq('asso_id', e.asso_id);
+    for (const x of await abosDe((ab ?? []).map((r) => r.etudiant_id))) {
+      if (!(await reserver(`rappel_asso:${e.id}:${x.id}`))) continue;
+      const t = tx(x.langue);
+      if (await pousser(x, t.demain_asso.replace('%a', a?.nom ?? '').replace('%e', e.titre), `${heureParis(e.debut)}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
+    }
+  }
+  return n;
+}
+
+type Offre = { id: string; cle: string; entreprise: string; titre: Record<string, string> };
+const CLES: Record<string, string> = { Stage: 'stage', Alternance: 'alternance', 'Premier emploi': 'emploi' };
+async function offres() {
+  let liste: Offre[] = [];
+  try {
+    const r = await fetch(`${SITE}/offres.json`, { headers: { 'Cache-Control': 'no-cache' } });
+    if (r.ok) liste = await r.json();
+  } catch (_) { /* rien */ }
+  const { data: api } = await sb.from('offres_api').select('id, entreprise, entreprise_id, titre, type').eq('statut', 'publiee');
+  for (const o of api ?? []) liste.push({ id: `offre-api-${o.id}`, cle: o.type === 'alternance' ? 'alternance' : o.type === 'stage' ? 'stage' : 'emploi', entreprise: o.entreprise || o.entreprise_id, titre: { fr: o.titre } });
+  if (!liste.length) return 0;
+  const { data: connues } = await sb.from('notifs_offres_connues').select('id');
+  const deja = new Set((connues ?? []).map((o) => o.id));
+  const nouvelles = liste.filter((o) => !deja.has(o.id));
+  if (nouvelles.length) await sb.from('notifs_offres_connues').upsert(nouvelles.map((o) => ({ id: o.id })), { ignoreDuplicates: true });
+  // Premier passage : on enregistre les offres existantes sans rien envoyer.
+  if (!deja.size || !nouvelles.length) return 0;
+  const { data: tous } = await sb.from('notifs_abonnements').select('id, etudiant_id, endpoint, p256dh, auth, langue');
+  const parEleve: Record<string, Abo[]> = {};
+  for (const a of (tous ?? []) as Abo[]) (parEleve[a.etudiant_id] ??= []).push(a);
+  const ids = Object.keys(parEleve);
+  const { data: eleves } = ids.length ? await sb.from('etudiants').select('id, recherche').in('id', ids) : { data: [] };
+  const recherche: Record<string, string[]> = {};
+  for (const e of eleves ?? []) recherche[e.id] = (e.recherche ?? []).map((x: string) => CLES[x]).filter(Boolean);
+  const jour = jourParis();
+  let n = 0;
+  for (const id of ids) {
+    const veut = recherche[id] ?? [];
+    const pour = veut.length ? nouvelles.filter((o) => veut.includes(o.cle)) : nouvelles;
+    if (!pour.length || !(await reserver(`offres:${jour}:${id}`))) continue;
+    for (const a of parEleve[id]) {
+      const t = tx(a.langue);
+      const apercu = pour.slice(0, 2).map((o) => `${o.entreprise} : ${o.titre[a.langue] || o.titre.fr}`).join(' · ');
+      if (await pousser(a, t.offres_t.replace('%n', String(pour.length)), apercu, `${SITE}${prefixe(a.langue)}/stages/`, 'offres')) n++;
+    }
+  }
+  return n;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('', { headers: ENTETES });
+  const url = new URL(req.url);
+  try {
+    if (req.method === 'GET' && url.searchParams.has('cle')) return repondre({ cle: (await lesCles()).publique });
+    if (req.method !== 'POST') return repondre({ erreur: 'methode' }, 405);
+    let corps: { mode?: string; id?: string } = {};
+    try { corps = await req.json(); } catch (_) { /* vide */ }
+    // Essai demandé par l'élève lui-même (session Supabase).
+    if (corps.mode === 'test') {
+      const jeton = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+      const { data } = await sb.auth.getUser(jeton);
+      if (!data?.user) return repondre({ erreur: 'session' }, 401);
+      return repondre({ ok: true, n: await test(data.user.id) });
+    }
+    const { data: bon } = await sb.rpc('jeton_mails');
+    if (!bon || req.headers.get('x-impact-jeton') !== bon) return repondre({ erreur: 'non autorisé' }, 401);
+    let r: unknown = 'mode inconnu';
+    if (corps.mode === 'asso_evt' && corps.id) r = await assoEvt(String(corps.id));
+    else if (corps.mode === 'quotidien') r = { rappels: await rappels(), offres: await offres() };
+    return repondre({ ok: true, r });
+  } catch (err) {
+    console.error(err);
+    return repondre({ ok: false }, 500);
+  }
+});
