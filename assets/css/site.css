@@ -2264,3 +2264,60 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .notifs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
 .notifs-actions [hidden] { display: none; }
 .notifs.notifs-ok { padding-block: 14px; }
+
+/* ---------- Appli installée : barre d'onglets en bas façon Instagram (_includes/barre-appli.html, assets/js/appli.js) ----------
+   Tout ce bloc ne s'applique qu'avec la classe en-appli (appli installée, ou aperçu ?appli=1). Le site web ne change pas. */
+.barre-appli, .stories-appli { display: none; }
+.en-appli .barre-appli {
+  display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .en-appli .barre-appli { background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+}
+.barre-appli a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 4px; color: var(--ink-soft); text-decoration: none; font: 600 0.66rem/1.1 var(--font-display); -webkit-tap-highlight-color: transparent; }
+.barre-appli svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.barre-appli a[aria-current="page"] { color: var(--ink); }
+.barre-appli a[aria-current="page"] svg { fill: currentColor; stroke-width: 2; }
+.barre-appli a[aria-current="page"] svg .trait { stroke: var(--paper); }
+.barre-appli a[aria-current="page"] svg .plein-inv { fill: var(--paper); stroke: var(--paper); }
+.barre-appli a:active svg { transform: scale(0.9); }
+.en-appli body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+/* En-tête réduit : logo à gauche, loupe et réglages à droite (le menu et le profil passent dans la barre du bas). */
+.en-appli .top { transition: transform 0.25s ease; padding-top: env(safe-area-inset-top); }
+.en-appli .top .wrap { flex-wrap: nowrap; padding-block: 8px; }
+.en-appli .brand img { height: 34px; }
+.en-appli .menu-toggle, .en-appli #nav-principale, .en-appli .group-link, .en-appli .profile-link { display: none !important; }
+.en-appli .search-toggle { margin-left: auto; }
+.en-appli.top-cache .top { transform: translateY(-100%); }
+.en-appli footer { display: none; }
+.en-appli .bulle-q { bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+/* Réels : plein écran noir, sans en-tête, la barre passe en noir comme sur Instagram. */
+.en-appli.page-reels .top { display: none; }
+.en-appli.page-reels .fil-reels { top: 0 !important; bottom: calc(57px + env(safe-area-inset-bottom)); }
+.en-appli.page-reels .barre-appli { background: #000; border-top-color: #222; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.en-appli.page-reels .barre-appli a { color: #aaa; }
+.en-appli.page-reels .barre-appli a[aria-current="page"] { color: #fff; }
+.en-appli.page-reels .barre-appli a[aria-current="page"] svg .trait, .en-appli.page-reels .barre-appli a[aria-current="page"] svg .plein-inv { stroke: #000; fill: #000; }
+.en-appli.page-reels .bulle-q { display: none; }
+
+/* Raccourcis ronds façon « stories » en haut de l'accueil. */
+.en-appli .stories-appli { display: flex; gap: 14px; overflow-x: auto; padding: 14px 2px 10px; margin: 0 -16px 8px; padding-inline: 16px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.stories-appli::-webkit-scrollbar { display: none; }
+.stories-appli a { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; text-decoration: none; color: var(--ink); scroll-snap-align: start; }
+.story-rond { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: conic-gradient(from 210deg, var(--leaf), #2aa198, #4f8fd9, var(--leaf)); }
+.story-rond svg { width: 100%; height: 100%; padding: 15px; box-sizing: border-box; border-radius: 50%; background: var(--paper); border: 2px solid var(--paper); fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.story-t { font: 500 0.72rem/1.2 var(--font-display); text-align: center; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-appli .hors-appli { display: none !important; }
+.en-appli .hero { grid-template-columns: 1fr; padding-block: 4px 16px; }
+.en-appli .hero-side { max-width: none; justify-self: stretch; }
+.barre-appli a, .barre-appli a[aria-current="page"] { box-shadow: none; padding-block: 6px 4px; }
+.en-appli .barre-appli { margin: 0; }
+
+/* Appli : titres de page compacts, comme un écran d'appli (pas de phrase d'intro) */
+.en-appli .page-head { padding-block: 14px 12px; margin-bottom: 4px; }
+.en-appli .page-head .label,
+.en-appli .page-head .intro { display: none; }
+.en-appli .page-head h1 { font-size: 1.7rem; margin-top: 0; max-width: none; }
