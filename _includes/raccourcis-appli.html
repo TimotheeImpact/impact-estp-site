@@ -1,0 +1,17 @@
+{%- comment -%}
+  Rangée de raccourcis ronds en haut de l'accueil, façon « stories » d'Instagram. Seulement dans l'appli installée.
+{%- endcomment -%}
+{%- assign _ra = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign ra = _ra.barre_appli -%}
+{%- assign p = page.prefixe | default: "" -%}
+<nav class="stories-appli" aria-label="{{ ra.raccourcis }}">
+  <a href="{{ p | append: '/mon-profil/' | relative_url }}#agenda"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="story-t">{{ ra.agenda }}</span></a>
+  <a href="{{ p | append: '/reels/' | relative_url }}"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9.5v5l4.3-2.5z"/></svg></span><span class="story-t">{{ ra.reels }}</span></a>
+  <a href="{{ p | append: '/interviews/' | relative_url }}"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span><span class="story-t">{{ ra.interviews }}</span></a>
+  <a href="{{ p | append: '/stages/' | relative_url }}"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/></svg></span><span class="story-t">{{ ra.offres }}</span></a>
+  <a href="{{ p | append: '/mon-profil/' | relative_url }}#assos"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.6 2.7-5.8 6-5.8s6 2.2 6 5.8M15.5 14.6c3 0 5.5 1.8 5.5 5.4"/></svg></span><span class="story-t">{{ ra.assos }}</span></a>
+  <a href="{{ p | append: '/jeux/' | relative_url }}"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg></span><span class="story-t">{{ ra.jeux }}</span></a>
+  <a href="{{ p | append: '/podcast/' | relative_url }}"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg></span><span class="story-t">{{ ra.podcast }}</span></a>
+  <a href="{{ p | append: '/forum/' | relative_url }}"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="story-t">{{ ra.forum }}</span></a>
+  <a href="{{ p | append: '/entreprises/' | relative_url }}"><span class="story-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l6-3v17M10 21V9l10 3v9M3 21h18M13.5 14h3M13.5 17.5h3"/></svg></span><span class="story-t">{{ ra.entreprises }}</span></a>
+</nav>

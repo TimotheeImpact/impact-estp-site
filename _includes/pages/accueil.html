@@ -6,6 +6,7 @@
 {%- assign tournages = interviews | where: "a_venir", true -%}
 {%- assign articles = site.posts -%}
 
+{% include raccourcis-appli.html %}
 {%- assign an = site.annonce_accueil -%}
 {%- if an and an.actif %}
 {%- comment -%} Annonce en haut de l'accueil (réglages dans _config.yml, annonce_accueil). Partenariat Contech France, 23 octobre 2026. {%- endcomment %}
@@ -22,7 +23,7 @@
 {% include aujourdhui-eleve.html %}
 
 <div class="hero{% if publiees.size > 0 %} with-teaser{% endif %}">
-  <div class="hero-text">
+  <div class="hero-text hors-appli">
     <p class="label rise">{{ t.accueil.label }}</p>
     <h1 class="rise d-1">{{ t.accueil.titre }}</h1>
     <p class="lede rise d-2">{{ t.accueil.lede }}</p>
@@ -113,9 +114,9 @@
   </div>
 </aside>
 
-{% include chiffres.html liste=site.chiffres aria=t.accueil.chiffres_aria %}
+<div class="hors-appli">{% include chiffres.html liste=site.chiffres aria=t.accueil.chiffres_aria %}</div>
 
-{% include invites-logos.html label=t.accueil.micro %}
+<div class="hors-appli">{% include invites-logos.html label=t.accueil.micro %}</div>
 
 <section class="block reveal" aria-labelledby="t-interviews">
   <div class="head">
@@ -204,10 +205,10 @@
 </section>
 {%- endif %}
 
-{% include amis.html %}
+<div class="hors-appli">{% include amis.html %}</div>
 
 {%- unless site.rubriques_masquees contains "presse" %}
-<section class="block reveal" aria-labelledby="t-presse">
+<section class="block reveal hors-appli" aria-labelledby="t-presse">
   <div class="head">
     <div>
       <p class="label">{{ t.accueil.presse_label }}</p>
@@ -249,7 +250,7 @@
 </section>
 {%- endunless %}
 
-<section class="block reveal" aria-labelledby="t-portes">
+<section class="block reveal hors-appli" aria-labelledby="t-portes">
   <div class="head">
     <div>
       <p class="label">{{ t.accueil.portes_label }}</p>

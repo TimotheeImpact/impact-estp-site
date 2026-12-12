@@ -24,6 +24,12 @@
   // Appli installée sur le téléphone : écran d'ouverture avec le logo et le slogan, une fois par session.
   // Pas sur le site web, où les pages doivent s'afficher tout de suite (et Google le mesure).
   var appli = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  // Aperçu de l'appli dans un navigateur : ?appli=1 (gardé pour la session), ?appli=0 pour revenir au site.
+  try {
+    var qa = /[?&]appli=([01])/.exec(window.location.search);
+    if (qa) window.sessionStorage.setItem('apercu-appli', qa[1]);
+    if (window.sessionStorage.getItem('apercu-appli') === '1') appli = true;
+  } catch (e) {}
   if (appli) racine.className += ' en-appli';
   if (appli) {
     try {

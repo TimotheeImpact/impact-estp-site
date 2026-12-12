@@ -105,11 +105,18 @@ Deno.serve(async (req) => {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(10000), redirect: 'follow', headers: { Accept: 'text/calendar' } });
     if (!HOTES.includes(new URL(r.url).hostname)) return new Response(JSON.stringify({ erreur: 'hote' }), { status: 400, headers: h });
-    if (!r.ok) return new Response(JSON.stringify({ erreur: 'ecole', statut: r.status }), { status: 502, headers: h });
+    if (!r.ok) {
+      console.warn('agenda : MyESTP a répondu', r.status);
+      // 401, 403, 404, 410 : le lien exporté n'est plus valable (il faut le refaire dans MyESTP).
+      const perime = [401, 403, 404, 410].includes(r.status);
+      return new Response(JSON.stringify({ erreur: perime ? 'lien_perime' : 'ecole', statut: r.status }), { status: 502, headers: h });
+    }
     ics = (await r.text()).slice(0, 5_000_000);
-  } catch {
+  } catch (e) {
+    console.warn('agenda : MyESTP injoignable', String(e).slice(0, 120));
     return new Response(JSON.stringify({ erreur: 'ecole' }), { status: 502, headers: h });
   }
+  if (!ics.includes('BEGIN:VCALENDAR')) console.warn('agenda : réponse sans VCALENDAR', ics.length);
   if (!ics.includes('BEGIN:VCALENDAR')) return new Response(JSON.stringify({ erreur: 'format' }), { status: 502, headers: h });
 
   const maintenant = new Date();

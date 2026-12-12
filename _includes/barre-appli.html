@@ -1,0 +1,22 @@
+{%- comment -%}
+  Barre d'onglets en bas de l'écran, façon Instagram : visible seulement dans l'appli installée (classe en-appli posée par debut.js).
+  Accueil, Réels, Stages, Évènements, Profil. L'onglet actif est rempli. Script : assets/js/appli.js.
+{%- endcomment -%}
+{%- assign _ba = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign ba = _ba.barre_appli -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign _u = page.url -%}
+{%- assign _acc = p | append: '/' -%}
+{%- assign _ong = "" -%}
+{%- if _u == _acc %}{% assign _ong = "accueil" %}{% endif -%}
+{%- if _u contains '/reels/' %}{% assign _ong = "reels" %}{% endif -%}
+{%- if _u contains '/stages/' %}{% assign _ong = "stages" %}{% endif -%}
+{%- if _u contains '/evenements/' %}{% assign _ong = "evenements" %}{% endif -%}
+{%- if _u contains '/mon-profil/' %}{% assign _ong = "profil" %}{% endif -%}
+<nav class="barre-appli" aria-label="{{ ba.aria }}">
+  <a href="{{ _acc | relative_url }}" data-onglet="accueil"{% if _ong == "accueil" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>{{ ba.accueil }}</span></a>
+  <a href="{{ p | append: '/reels/' | relative_url }}" data-onglet="reels"{% if _ong == "reels" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path class="trait" d="M3 8.5h18M8.5 3.2 11 8.5M14 3.2l2.5 5.3"/><path class="plein-inv" d="M10 12.2v5.1l4.4-2.55z"/></svg><span>{{ ba.reels }}</span></a>
+  <a href="{{ p | append: '/stages/' | relative_url }}" data-onglet="stages"{% if _ong == "stages" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path class="trait" d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3 12.5h18"/></svg><span>{{ ba.stages }}</span></a>
+  <a href="{{ p | append: '/evenements/' | relative_url }}" data-onglet="evenements"{% if _ong == "evenements" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path class="trait" d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>{{ ba.evenements }}</span></a>
+  <a href="{{ p | append: '/mon-profil/' | relative_url }}" data-onglet="profil"{% if _ong == "profil" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><span>{{ ba.profil }}</span></a>
+</nav>
