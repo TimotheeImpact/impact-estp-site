@@ -1,15 +1,13 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign te = site.data.textes_etudiants[page.lang] | default: site.data.textes_etudiants.fr -%}
-<div class="page-head">
-  <p class="label">{{ t.entreprises.label }}</p>
-  <h1>{{ t.entreprises.titre }}</h1>
-  <p class="intro">{{ t.entreprises.intro }}</p>
+<div class="page-head ent-tete">
+  <h1>{{ t.entreprises.annuaire_titre }}</h1>
+  <a class="ent-compte" href="{{ p | append: '/espace-entreprise/' | relative_url }}?essai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t.entreprises.creer_compte }}</a>
 </div>
 
-<div class="contact-box entreprises-bandeau">
-  <p>{{ t.entreprises.bandeau }}</p>
-  <a class="btn primary" href="{{ p | append: '/partenaires/' | relative_url }}">{{ t.entreprises.bandeau_btn }}</a>
+<div class="ent-liste">
+  {% include entreprises-grille.html %}
 </div>
 
 <div class="folds">
@@ -22,10 +20,6 @@
   </div>
 </div></details>
 
-{% include fold-ouvre.html id="annuaire" label=t.entreprises.annuaire_label titre=t.entreprises.annuaire_titre compte=site.entreprises.size %}
-  <p class="fold-intro">{{ t.entreprises.annuaire_intro }}</p>
-  {% include entreprises-grille.html %}
-</div></details>
 
 </div>
 

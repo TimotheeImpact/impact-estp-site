@@ -14,7 +14,6 @@
   // Thème : sombre par défaut (Timo, 2026-12-06). Le choix « Clair » des Paramètres est retenu dans ce navigateur.
   var choix = null;
   try { choix = window.localStorage.getItem('theme'); } catch (e) {}
-  try { if (window.localStorage.getItem('autoplay') === 'non') racine.className += ' sans-autoplay'; } catch (e) {}
   if (choix !== 'clair') {
     racine.setAttribute('data-theme', 'sombre');
     var meta = document.querySelector('meta[name="theme-color"]');

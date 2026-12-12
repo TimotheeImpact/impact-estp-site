@@ -8,7 +8,16 @@ commun:
   theme: "Thème"
   sombre: "Sombre"
   clair: "Clair"
-  lecture_auto: "Lecture auto des vidéos"
+  reglages:
+    notifs: "Notifications"
+    oui: "Activées"
+    non: "Désactivées"
+    compte: "Mon compte"
+    connexion: "Se connecter"
+    installer: "Installer l'appli"
+    guide: "Revoir le guide"
+    contact: "Contact"
+    confidentialite: "Confidentialité"
   reglages_compte: "Paramètres du compte"
   aller_contenu: "Aller au contenu"
   accueil_alt: "Impact ESTP, accueil"
@@ -81,6 +90,20 @@ fil_reels:
   copie: "Lien copié"
   glisse: "Glisse vers le haut pour la suite"
   tout_voir: "Voir tous les réels"
+  jaime: "J'aime"
+  commentaires: "Commentaires"
+  enregistrer: "Enregistrer"
+  ecrire: "Ajouter un commentaire…"
+  publier: "Publier"
+  aucun: "Aucun commentaire"
+  attente: "En attente"
+  connexion: "Connecte-toi pour réagir"
+  se_connecter: "Se connecter"
+  supprimer: "Supprimer"
+  signaler: "Signaler"
+  signale: "Signalé"
+  fermer: "Fermer"
+  erreur: "Réessaie plus tard"
 
 accueil:
   reels:
@@ -262,6 +285,9 @@ stages:
   toutes_regions: "Toutes les régions"
   f_types: { tous: "Tout", stage: "Stage", alternance: "Alternance", emploi: "Emploi" }
   f_zones: { tous: "Partout", idf: "Île-de-France", regions: "Régions", etranger: "À l'étranger" }
+  tri: "Trier"
+  tri_pertinence: "Pertinence"
+  tri_recentes: "Plus récentes"
   filtre_duree: "Durée"
   f_durees: { tous: "Toutes", court: "Moins de 6 mois", six: "6 mois", long: "Plus long" }
   details: "Détails"
@@ -458,6 +484,7 @@ article:
   video: "L'interview vidéo"
 
 entreprises:
+  creer_compte: "Créer un compte entreprise"
   label: "Entreprises"
   titre: "Les entreprises du BTP et de l'énergie sur Impact"
   intro: "Celles qui sont passées au micro, nos partenaires et celles dont nous relayons les offres, avec les étudiants qui cherchent un stage."
@@ -1547,6 +1574,10 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  cal_cours: "Cours"
+  cal_secteur: "Secteur"
+  cal_assos: "Assos"
+  cals_aria: "Calendriers"
   zone_titre: "Évènements près de"
   reglages: "Réglages de l'agenda"
   lien_titre: "Lien MyESTP"
@@ -1599,6 +1630,10 @@ agenda:
     cours_du: "Cours affichés : version du {date}."
     erreur_lecture: "Tes cours n'ont pas pu être lus. Vérifie ton lien."
 jeux:
+  niveau: "Niveau"
+  facile: "Facile"
+  moyen: "Moyen"
+  difficile: "Difficile"
   titre: "Jeux"
   label: "Jeux du jour"
   jouer: "Jouer"
@@ -1656,6 +1691,10 @@ blocs_perso:
   monter: "Monter"
   descendre: "Descendre"
 assos:
+  page_titre: "Associations"
+  creer_compte: "Créer un compte asso"
+  connexion: "Connecte-toi pour suivre tes assos."
+  se_connecter: "Se connecter"
   titre: "Mes assos"
   aide: "Suis tes assos : leurs évènements s'ajoutent à ton agenda."
   vide: "Aucune asso pour l'instant. Tu en gères une ? Ajoute-la ci-dessous."

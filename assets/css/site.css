@@ -457,7 +457,8 @@ section.block { padding-block: 64px 24px; }
 .co-nav-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .co-nav-suiv .co-nav-txt { text-align: right; }
 .co-nav-lab { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-.co-nav-nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co-nav-nom, .co-nav-lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .co-nav-lab { display: none; } .co-nav a { font-size: 0.88rem; padding: 7px 14px 7px 8px; } .co-nav .co-nav-suiv { padding: 7px 8px 7px 14px; } }
 @media (min-width: 1320px) {
   .co-nav { margin: 0; }
   .co-nav a, .co-nav .co-nav-suiv { position: fixed; top: 50%; z-index: 4; width: 54px; height: 54px; max-width: none; padding: 0; justify-content: center; box-shadow: var(--shadow); transform: translateY(-50%); }
@@ -1072,7 +1073,8 @@ footer { padding-block: 72px 40px; }
   .co-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evt-selects select { padding-inline: 10px; font-size: 0.95rem; }
   /* Filtres en une ligne qu'on fait glisser du doigt */
-  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px; }
+  /* position: relative : sinon un <select> dans la ligne élargit toute la page sur Android (vu le 12 déc.) */
+  .filters { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px; }
   /* Fondu à droite tant qu'il reste des filtres cachés (site.js ajoute « au-bout » quand on a tout vu) */
   .filters:not(.au-bout) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
   .evt-filters .filters { margin-inline: -14px; padding-inline: 14px; }
@@ -2423,9 +2425,120 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 
 /* Appli : onglet Agenda = l'agenda de l'élève d'abord ; filtres des offres sur une ligne qui défile ; cartes plus serrées */
 .en-appli.a-compte main:has(.evts-agenda .agenda:not([hidden])) .page-head { display: none; }
-.en-appli .off-filtres { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+.en-appli .off-filtres { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
+.en-appli .off-barre { overflow: hidden; min-width: 0; }
+.en-appli, .en-appli body { overflow-x: clip; }
 .en-appli .off-filtres::-webkit-scrollbar { display: none; }
 .en-appli .off-filtres > * { flex: none; }
 .en-appli .jobs-compacts .job { padding: 12px; gap: 8px 12px; }
 .en-appli .jobs-compacts .job-main h3 { font-size: 0.95rem; }
 .en-appli .jobs-compacts .job-go .btn { padding: 8px 16px; font-size: 0.88rem; }
+
+/* Offres : nombre + tri sur une ligne */
+.off-tri-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.off-tri select { font: inherit; font-size: 0.88rem; padding: 6px 28px 6px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--sheet); color: var(--ink); }
+
+/* Paramètres : liste façon réglages de téléphone */
+.reglages-site .regl-liste { position: static; min-width: 0; box-shadow: none; background: none; border: 0; border-radius: 0; list-style: none; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.reglages-site .regl-liste a, .reglages-site .regl-liste button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+.reglages-site .regl-liste a:hover, .reglages-site .regl-liste button:hover { background: var(--paper); }
+.regl-liste a:focus-visible, .regl-liste button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.regl-liste a > span:first-child, .regl-liste button > span:first-child { flex: 1; }
+.regl-etat { font-family: var(--font-body, inherit); font-weight: 400; font-size: 0.82rem; color: var(--ink-soft); }
+.regl-etat.regl-oui { color: var(--brand); }
+.regl-chev { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--ink-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.reglages-site .regl-liste .reglages-compte, .a-compte .reglages-site .regl-liste .reglages-compte { display: flex; margin: 0; padding: 9px 4px; border: 0; color: var(--ink); }
+.regl-compte-seul, .regl-appli-seul { display: none; }
+.a-compte .regl-compte-seul { display: block; }
+.a-compte .regl-sans-compte { display: none; }
+.en-appli .regl-appli-seul { display: block; }
+.en-appli .regl-site-seul { display: none; }
+.en-appli .reglages-site-panneau { width: min(300px, calc(100vw - 24px)); max-height: calc(100vh - 160px); overflow-y: auto; }
+html:not(.a-compte) .off-tri { display: none; }
+
+/* Réels façon Instagram (Timo 12 déc) : j'aime, commentaires, partager, enregistrer à droite ; son en haut */
+.fil-haut { position: absolute; z-index: 2; top: 14px; right: max(12px, calc(50% - 100svh * 9 / 32 + 12px)); }
+.fil-cote { top: auto; bottom: 34%; gap: 14px; align-items: center; }
+.fil-action { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.fil-cote .fil-rond { width: 44px; height: 40px; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.fil-cote .fil-ico { width: 30px; height: 30px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+.fil-n { min-height: 1em; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.fil-jaime .fil-ico { --ico: url("../img/ico/coeur.svg"); }
+.fil-jaime.actif .fil-ico { --ico: url("../img/ico/coeur-plein.svg"); background: #ff3040; }
+.fil-com-btn .fil-ico { --ico: url("../img/ico/commentaire.svg"); }
+.fil-cote .fil-partage .fil-ico { --ico: url("../img/ico/avion.svg"); }
+.fil-cote .fil-partage.ok { background: none; }
+.fil-cote .fil-partage.ok .fil-ico { background: var(--leaf); }
+.fil-enreg .fil-ico { --ico: url("../img/ico/enregistrer.svg"); }
+.fil-enreg.actif .fil-ico { --ico: url("../img/ico/enregistrer-plein.svg"); }
+.fil-jaime.actif .fil-ico { animation: fil-pop 0.3s ease; }
+@keyframes fil-pop { 50% { transform: scale(1.25); } }
+.fil-coeur-vol { position: absolute; z-index: 3; left: 50%; top: 42%; width: 96px; height: 96px; margin: -48px 0 0 -48px; background: #fff; -webkit-mask: url("../img/ico/coeur-plein.svg") center / contain no-repeat; mask: url("../img/ico/coeur-plein.svg") center / contain no-repeat; pointer-events: none; animation: fil-vol 0.9s ease forwards; }
+@keyframes fil-vol { 0% { transform: scale(0.3); opacity: 0; } 20% { transform: scale(1.1); opacity: 0.95; } 60% { transform: scale(1); opacity: 0.95; } 100% { transform: scale(1) translateY(-40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fil-coeur-vol, .fil-jaime.actif .fil-ico { animation: none; } }
+.fil-bulle { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: #fff; color: #111; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+.fil-bulle[hidden] { display: none; }
+.fil-bulle a { color: #0b6b3a; font-weight: 700; white-space: nowrap; }
+/* Feuille des commentaires */
+.fil-feuille { position: fixed; inset: 0; z-index: 40; }
+.fil-feuille[hidden] { display: none; }
+.fil-feuille-fond { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
+.fil-feuille-boite { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 560px); height: min(70svh, 620px); display: flex; flex-direction: column; background: var(--sheet); color: var(--ink); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35); padding-bottom: env(safe-area-inset-bottom); animation: fil-monte 0.22s ease; }
+@keyframes fil-monte { from { transform: translate(-50%, 30%); opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .fil-feuille-boite { animation: none; } }
+.fil-feuille-tete { position: relative; padding: 14px 48px 10px; text-align: center; border-bottom: 1px solid var(--line); }
+.fil-feuille-tete::before { content: ""; position: absolute; top: 6px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--line); }
+.fil-feuille-t { margin: 0; font-family: var(--font-display); font-weight: 700; }
+.fil-feuille-x { all: unset; cursor: pointer; position: absolute; right: 10px; top: 6px; width: 36px; height: 36px; display: grid; place-items: center; font-size: 1.6rem; line-height: 1; color: var(--ink-soft); border-radius: 50%; }
+.fil-feuille-x:focus-visible { outline: 2px solid var(--brand); }
+.fil-com-liste { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 8px 16px; }
+.fil-com { position: relative; padding: 10px 70px 10px 0; border-bottom: 1px solid var(--line); }
+.fil-com-attente { opacity: 0.7; }
+.fil-com-qui { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; display: flex; align-items: center; gap: 8px; }
+.fil-com-tag { font-family: var(--font-mono); font-weight: 400; font-size: 0.68rem; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); }
+.fil-com-txt { margin: 2px 0 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.fil-com-act { all: unset; cursor: pointer; position: absolute; right: 0; top: 12px; font-size: 0.78rem; color: var(--ink-soft); }
+.fil-com-act:focus-visible { outline: 2px solid var(--brand); }
+.fil-com-vide { padding: 30px 0; text-align: center; color: var(--ink-soft); }
+.fil-com-form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.fil-com-form[hidden], .fil-com-cx[hidden] { display: none; }
+.fil-com-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); }
+.fil-com-env { all: unset; cursor: pointer; padding: 0 8px; font-family: var(--font-display); font-weight: 700; color: var(--brand); }
+.fil-com-env:disabled { opacity: 0.5; }
+.fil-com-cx { align-self: center; margin: 12px; }
+.feuille-ouverte body { overflow: hidden; }
+
+/* Mon agenda : calendriers à cocher (Timo 12 déc) */
+.agenda-cals { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.agenda-cal { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; color: var(--ink-soft); cursor: pointer; user-select: none; }
+.agenda-cal input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.agenda-cal span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; border: 2px solid var(--c); vertical-align: -1px; }
+.agenda-cal:has(input:checked) { color: var(--ink); border-color: var(--c); }
+.agenda-cal input:checked + span::before { background: var(--c); }
+.agenda-cal:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+.agenda-cal-cours { --c: var(--brand); }
+.agenda-cal-secteur { --c: var(--leaf); }
+.agenda-cal-assos { --c: #d9822b; }
+
+/* Jeux : niveau de difficulté */
+.jeux-niveaux { display: inline-grid; grid-template-columns: repeat(3, auto); gap: 2px; margin: 10px auto 4px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.jeux-tete .jeux-niveaux, .jeux-barre + .jeux-niveaux { justify-self: center; }
+.jeux-barre + .jeux-niveaux { display: grid; width: max-content; margin: 0 auto 12px; }
+.jeux-niveaux button { all: unset; cursor: pointer; padding: 5px 14px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: var(--ink-soft); }
+.jeux-niveaux button[aria-pressed="true"] { background: var(--cta-bg); color: var(--cta-fg); }
+.jeux-niveaux button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Page Entreprises : la liste tout de suite, bulle « Créer un compte entreprise » dans le coin (Timo 12 déc) */
+.ent-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ent-tete h1 { font-size: clamp(1.4rem, 3.2vw, 2rem); margin: 0; }
+.ent-compte { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+.ent-compte:hover { border-color: var(--brand); }
+.ent-compte svg { width: 14px; height: 14px; fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
+.ent-liste { margin: 8px 0 28px; }
+
+/* Page Associations */
+.assos-page .compte-assos > summary { display: none; }
+.assos-page .compte-assos { border: 0; padding: 0; background: none; }
+.assos-connexion { display: none; }
+html:not(.a-compte) .assos-connexion { display: block; }
+html:not(.a-compte) .assos-creer { display: none; }

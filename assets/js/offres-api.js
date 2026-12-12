@@ -57,6 +57,7 @@
     a.setAttribute('data-region', String(o.region || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
     a.setAttribute('data-ent', o.entreprise_id);
     a.setAttribute('data-duree', o.duree || '');
+    a.setAttribute('data-date', String(o.cree_le || '').slice(0, 10));
     a.setAttribute('data-offre', 'api:' + o.ref);
 
     var plaque = el('span', 'plate job-plate' + (fiche && fiche.logo ? '' : ' plate-text'));
@@ -149,7 +150,7 @@
   liste.querySelectorAll('.job').forEach(suivre);
 
   // ---------- Les offres de l'API ----------
-  var champs = 'id,entreprise_id,entreprise,ref,titre,titre_en,type,lieu,zone,region,duree,debut,description,lien';
+  var champs = 'id,entreprise_id,entreprise,ref,titre,titre_en,type,lieu,zone,region,duree,debut,description,lien,cree_le';
   fetch(cfg.url + '/rest/v1/offres_api?select=' + champs + '&order=maj_le.desc&limit=300', { headers: entetes })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (offres) {

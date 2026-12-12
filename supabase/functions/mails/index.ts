@@ -270,8 +270,15 @@ async function moderation() {
   if (!(await reserver(`moderation:${heure}`, null as unknown as string))) return 'deja';
   const { count: a } = await sb.from('forum_sujets').select('id', { count: 'exact', head: true }).neq('statut', 'publie');
   const { count: b } = await sb.from('forum_reponses').select('id', { count: 'exact', head: true }).neq('statut', 'publie');
+  // Commentaires des réels (SQL 21) : la table peut ne pas encore exister.
+  const { count: c, error: ec } = await sb.from('reels_commentaires').select('id', { count: 'exact', head: true }).eq('statut', 'en_attente');
+  const nr = ec ? 0 : (c ?? 0);
   const n = (a ?? 0) + (b ?? 0);
-  if (!n) return 'rien';
+  if (!n && !nr) return 'rien';
+  if (nr) await envoyer('contact@impactestp.fr', `Réels : ${nr} commentaire(s) à valider`,
+    gabarit('fr', '', `<p style="margin:0 0 16px">${nr} commentaire(s) de réels attendent ta décision.</p><p style="margin:0 0 16px">Dans Supabase : Table Editor > <b>reels_commentaires</b> : mets <b>statut</b> sur <b>publie</b> pour publier, ou <b>masque</b>.</p>`,
+      { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
+  if (!n) return 'envoye';
   await envoyer('contact@impactestp.fr', `Forum : ${n} message(s) à regarder`,
     gabarit('fr', '', `<p style="margin:0 0 16px">${n} message(s) du forum attendent ta décision (à valider, ou masqués après 3 signalements).</p><p style="margin:0 0 16px">Dans Supabase : <b>SQL Editor</b> > <code>select * from forum_a_valider;</code>, puis Table Editor > <b>forum_sujets</b> ou <b>forum_reponses</b> : mets <b>statut</b> sur <b>publie</b> pour valider, ou laisse <b>masque</b>.</p>`,
       { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));

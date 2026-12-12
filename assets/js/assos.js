@@ -217,6 +217,17 @@
     }).catch(function () { b.disabled = false; message(txt('erreur'), 'erreur'); });
   });
 
+  // Page Associations : le bloc est toujours ouvert ; la bulle « Créer un compte asso » ouvre la demande.
+  var pageAssos = !!bloc.closest('.assos-page');
+  var ouvrirDemande = function () {
+    var d = $('as-demande');
+    if (d.hidden) { ($('as-attente').hidden ? $('as-gerer') : $('as-attente')).scrollIntoView({ block: 'center' }); return; }
+    d.open = true;
+    d.scrollIntoView({ block: 'center' });
+  };
+  document.querySelectorAll('.assos-creer').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); ouvrirDemande(); });
+  });
   /* ---------- Chargement ---------- */
   var charger = function () {
     Promise.all([
@@ -242,6 +253,10 @@
       $('as-attente').hidden = !attente;
       $('as-demande').hidden = attente || membre.length > 0;
       if (viaLien) { viaLien = false; bloc.open = true; bloc.scrollIntoView(); }
+      if (pageAssos) {
+        bloc.open = true;
+        if (window.location.hash === '#as-demande') ouvrirDemande();
+      }
     }).catch(function () { /* tables pas encore créées : le bloc reste caché */ });
   };
 
