@@ -1593,6 +1593,8 @@ agenda:
     retire_ok: "Link entfernt."
     erreur_bientot: "Deine Kurse erscheinen hier sehr bald. Bis dahin die Impact-Veranstaltungen."
     erreur_ecole: "MyESTP antwortet gerade nicht. Versuch es später."
+    erreur_lien_perime: "Dein MyESTP-Link funktioniert nicht mehr. Exportiere deinen Kalender in MyESTP neu und füge den neuen Link hier ein (Agenda-Einstellungen)."
+    cours_du: "Angezeigte Kurse: Stand vom {date}."
     erreur_lecture: "Deine Kurse konnten nicht gelesen werden. Prüfe deinen Link."
 jeux:
   titre: "Spiele"

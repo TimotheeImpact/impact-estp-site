@@ -310,6 +310,27 @@
     dessiner();
   });
 
+  /* ---------- Dernière version des cours (si MyESTP ne répond pas, on garde l'agenda affiché) ---------- */
+  var CLE_COURS = 'impact-agenda-cours';
+  var garder = function (d) {
+    try {
+      var s = lire();
+      window.localStorage.setItem(CLE_COURS, JSON.stringify({ u: s && s.user ? s.user.id : '', t: Date.now(), d: d }));
+    } catch (e) { /* stockage plein ou refusé : tant pis */ }
+  };
+  var secours = function (texte) {
+    try {
+      var s = lire();
+      var c = JSON.parse(window.localStorage.getItem(CLE_COURS) || 'null');
+      if (c && c.d && c.u === (s && s.user ? s.user.id : '')) {
+        var quand = new Date(c.t);
+        var jour = fJourLong ? fJourLong.format(quand) : quand.toLocaleDateString();
+        return { evenements: c.d.evenements || [], jusqu: c.d.jusqu, erreur: texte + ' ' + txt('cours_du').replace('{date}', jour + ', ' + heure(quand)) };
+      }
+    } catch (e) { /* rien */ }
+    return { erreur: texte };
+  };
+
   /* ---------- Chargement ---------- */
   var charger = function () {
     message('');
@@ -324,8 +345,12 @@
       var cours = aLien
         ? api('/functions/v1/agenda').then(function (r) {
             if (r.status === 404) return { erreur: txt('erreur_bientot') };
-            return r.json().then(function (d) { return r.ok ? d : { erreur: d && d.erreur === 'ecole' ? txt('erreur_ecole') : txt('erreur_lecture') }; });
-          }).catch(function () { return { erreur: txt('erreur_lecture') }; })
+            return r.json().then(function (d) {
+              if (r.ok) { garder(d); return d; }
+              var e = d && d.erreur;
+              return secours(e === 'lien_perime' ? txt('erreur_lien_perime') : e === 'ecole' ? txt('erreur_ecole') : txt('erreur_lecture'));
+            });
+          }).catch(function () { return secours(txt('erreur_ecole')); })
         : Promise.resolve({ evenements: [] });
       return Promise.all([cours, evtsTous()]).then(function (res) {
         limite = res[0].jusqu ? new Date(res[0].jusqu) : null;

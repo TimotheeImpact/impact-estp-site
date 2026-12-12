@@ -1582,6 +1582,8 @@ agenda:
     retire_ok: "Lien retiré."
     erreur_bientot: "L'affichage de tes cours arrive très bientôt. En attendant, voici les évènements Impact."
     erreur_ecole: "MyESTP ne répond pas pour l'instant. Réessaie plus tard."
+    erreur_lien_perime: "Ton lien MyESTP ne marche plus. Dans MyESTP, refais l'export de ton agenda et colle le nouveau lien ici (roue de l'agenda)."
+    cours_du: "Cours affichés : version du {date}."
     erreur_lecture: "Tes cours n'ont pas pu être lus. Vérifie ton lien."
 jeux:
   titre: "Jeux"
