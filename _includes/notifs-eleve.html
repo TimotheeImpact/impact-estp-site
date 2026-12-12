@@ -1,0 +1,18 @@
+{%- comment -%}
+  Notifications sur le téléphone (Mon profil) : rappels d'évènements, assos suivies, nouvelles offres.
+  Rempli par assets/js/notifs.js ; envoi par la fonction Supabase « notifs » (supabase/19-notifications.sql).
+{%- endcomment -%}
+{%- assign _tn = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign nt = _tn.notifs -%}
+<section class="sheet notifs" id="notifs" aria-labelledby="t-notifs" hidden>
+  <script type="application/json" id="notifs-textes">{{ nt.js | jsonify }}</script>
+  <h2 class="compte-bloc-t" id="t-notifs">{{ nt.titre }}</h2>
+  <p class="compte-aide" id="nt-etat">{{ nt.aide }}</p>
+  <p class="notifs-actions">
+    <button type="button" class="btn primary small" id="nt-activer" hidden>{{ nt.activer }}</button>
+    <button type="button" class="btn small" id="nt-tester" hidden>{{ nt.tester }}</button>
+    <button type="button" class="lien-btn" id="nt-couper" hidden>{{ nt.couper }}</button>
+    <a class="btn small" id="nt-installer" href="{{ page.prefixe | default: '' | append: '/appli/' | relative_url }}" hidden>{{ nt.installer }}</a>
+  </p>
+  <p class="compte-msg" id="nt-msg" role="status" aria-live="polite" hidden></p>
+</section>

@@ -135,3 +135,9 @@ LeaderPlanning ne partage pas ses évènements : les assos publient donc elles-m
 2. **Valider une asso** : un membre (BDE, BDS…) demande l'accès depuis Mon profil, tu reçois un mail « Asso : demande d'accès ». Table Editor > `assos_demandes` : `statut = valide` (ou `refuse`). L'asso et l'accès sont créés tout seuls et le membre reçoit un mail.
 3. **Retirer un évènement** : Table Editor > `assos_evenements` > `statut = retire`. **Cacher une asso** : `assos` > `active = false`. **Retirer un accès** : supprimer la ligne dans `assos_membres`.
 4. Ajouter une asso à la liste sans demande (pour que les élèves la suivent dès le départ) : `insert into public.assos (id, nom) values ('bde-estp', 'BDE ESTP');`
+
+## Notifications sur le téléphone (SQL 19, 2026-12-12)
+
+1. **SQL** : coller `supabase/19-notifications.sql` dans SQL Editor > New query > Run, **après** 17 et 18. La fonction `notifs` est déployée par Claude (« Verify JWT » décoché). Les clés de chiffrement sont créées toutes seules au premier usage.
+2. L'élève clique « Activer les notifications » dans Mon profil (sur iPhone : depuis l'appli installée sur l'écran d'accueil).
+3. Envois automatiques : nouvel évènement d'une asso suivie (tout de suite), rappels du lendemain (« J'y vais » et assos suivies) et nouvelles offres (au plus une par jour), chaque jour à 18 h.

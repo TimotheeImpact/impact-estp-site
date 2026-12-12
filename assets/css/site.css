@@ -2257,3 +2257,10 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .assos-demande > summary { cursor: pointer; color: var(--brand); font-weight: 600; }
 #as-attente { margin-top: 14px; }
 @media (max-width: 560px) { .assos-form { grid-template-columns: 1fr; } }
+
+/* ---------- Notifications (Mon profil, _includes/notifs-eleve.html, assets/js/notifs.js) ---------- */
+.notifs[hidden] { display: none; }
+.notifs .compte-bloc-t { margin: 0 0 6px; }
+.notifs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
+.notifs-actions [hidden] { display: none; }
+.notifs.notifs-ok { padding-block: 14px; }
