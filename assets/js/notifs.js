@@ -58,10 +58,11 @@
   var installee = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   var possible = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
-  var politique = null;
+  // Politique Trusted Types partagée avec appli.js (une seule politique « impact-sw » par page).
+  var politique = window.impactPolitiqueSw || null;
   try {
-    if (window.trustedTypes && window.trustedTypes.createPolicy) {
-      politique = window.trustedTypes.createPolicy('impact-sw', {
+    if (!politique && window.trustedTypes && window.trustedTypes.createPolicy) {
+      politique = window.impactPolitiqueSw = window.trustedTypes.createPolicy('impact-sw', {
         createScriptURL: function (u) { if (u !== '/sw.js') throw new Error('adresse refusée'); return u; }
       });
     }

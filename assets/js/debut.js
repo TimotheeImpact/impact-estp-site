@@ -33,6 +33,15 @@
   if (appli) racine.className += ' en-appli';
   if (appli) {
     try {
+      // Au lancement, un élève connecté arrive sur son agenda (onglet Agenda), pas sur l'accueil (Timo, 12 déc. 2026).
+      if (!window.sessionStorage.getItem('lance')) {
+        window.sessionStorage.setItem('lance', '1');
+        var accueil = /^\/(en\/|it\/|de\/)?$/.exec(window.location.pathname);
+        if (accueil && racine.className.indexOf('a-compte') !== -1 && !window.location.hash) {
+          window.location.replace('/' + (accueil[1] || '') + 'evenements/');
+          return;
+        }
+      }
       if (!window.sessionStorage.getItem('ouverture')) {
         racine.className += ' ouverture';
         window.sessionStorage.setItem('ouverture', '1');

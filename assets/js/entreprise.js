@@ -175,6 +175,34 @@
     });
   };
 
+  /* ---------- Clé API (onglet Ma page) : créée une fois, affichée une seule fois ---------- */
+  if ($('e-api-creer')) {
+    $('e-api-creer').addEventListener('click', function () {
+      var b = this;
+      var msg = $('e-api-msg');
+      b.disabled = true;
+      msg.hidden = true;
+      sb.rpc('ma_cle_api').then(function (r) {
+        b.disabled = false;
+        if (r.error || !r.data) {
+          msg.textContent = r.error && /trop/.test(r.error.message || '') ? txt('api_trop') : txt('api_erreur');
+          msg.hidden = false;
+          return;
+        }
+        $('e-api-valeur').value = r.data;
+        $('e-api-cle').hidden = false;
+        b.hidden = true;
+        $('e-api-valeur').select();
+      });
+    });
+    $('e-api-copier').addEventListener('click', function () {
+      var v = $('e-api-valeur').value;
+      var ok = function () { $('e-api-msg').textContent = txt('api_copiee'); $('e-api-msg').hidden = false; };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, function () { $('e-api-valeur').select(); });
+      else { $('e-api-valeur').select(); }
+    });
+  }
+
   /* ---------- 4. L'espace client ---------- */
   var libelle = function (liste, v) {
     var o = (L[liste] || []).filter(function (x) { return x.v === v; })[0];

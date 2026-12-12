@@ -56,6 +56,7 @@
     a.setAttribute('data-zone', o.zone || '');
     a.setAttribute('data-region', String(o.region || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
     a.setAttribute('data-ent', o.entreprise_id);
+    a.setAttribute('data-duree', o.duree || '');
     a.setAttribute('data-offre', 'api:' + o.ref);
 
     var plaque = el('span', 'plate job-plate' + (fiche && fiche.logo ? '' : ' plate-text'));
@@ -87,7 +88,7 @@
     tags.appendChild(el('span', 'tag tag-impact', T.badge || ''));
     tags.appendChild(el('span', 'tag', o.type === 'vie' ? 'VIE' : (types[cle] || cle)));
     if (o.duree) tags.appendChild(el('span', 'tag tag-gris', o.duree));
-    if (o.debut) tags.appendChild(el('span', 'tag tag-gris', (T.debut || '') + ' ' + o.debut));
+    if (o.debut) tags.appendChild(el('span', 'tag tag-gris tag-debut', (T.debut || '') + ' ' + o.debut));
     main.appendChild(tags);
     a.appendChild(main);
 

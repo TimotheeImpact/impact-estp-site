@@ -72,9 +72,9 @@ carte:
 
 fil_reels:
   aria: "Reels feed"
-  voir_interview: "Watch the interview"
+  voir_interview: "Interview"
   voir: "Watch"
-  postuler: "Apply to %e"
+  postuler: "Apply"
   son_on: "Turn sound on"
   son_off: "Mute"
   partager: "Share"
@@ -254,7 +254,7 @@ offre:
 
 stages:
   label: "Internships and first jobs"
-  titre: "Your internship in construction and energy"
+  titre: "Internships and jobs in construction and energy"
   intro: "Internships, work-study and first jobs in construction and energy. Filter, click, apply."
   filtre_type: "Type"
   filtre_lieu: "Location"
@@ -262,6 +262,10 @@ stages:
   toutes_regions: "All French regions"
   f_types: { tous: "All", stage: "Internship", alternance: "Work-study", emploi: "Job" }
   f_zones: { tous: "Anywhere", idf: "Paris region", regions: "Rest of France", etranger: "Abroad" }
+  filtre_duree: "Length"
+  f_durees: { tous: "All", court: "Under 6 months", six: "6 months", long: "Longer" }
+  details: "Details"
+  moins: "Less"
   recherche_offres: "A job, a company, a city…"
   recherche_offres_aria: "Search the offers"
   offres_aria: "Internship and job offers"
@@ -1168,6 +1172,12 @@ postuler:
 
 # Company area (/en/espace-entreprise/, assets/js/entreprise.js)
 espace_entreprise:
+  api_titre: "API key"
+  api_texte: "Your offers reach Impact on their own."
+  api_doc: "How it works"
+  api_creer: "Create my API key"
+  api_copier: "Copy"
+  api_une_fois: "Keep it safe: it won't be shown again."
   label: "Company area"
   titre: "Find your future interns and engineers"
   intro: "Profiles of the students in the Impact talent pool, their CVs and the applications they send you, all in one place."
@@ -1220,6 +1230,9 @@ espace_entreprise:
   page_questions_texte: "Questions students ask on your page, after review by the Impact team. Your answer appears right under the question."
   page_questions_vide: "No published questions yet."
   js:
+    api_copiee: "Copied."
+    api_trop: "You already have 5 active keys. Write to us to remove one."
+    api_erreur: "The key could not be created. Try again."
     verifie: "Verified by Impact"
     lien_expire: "This sign-in link has expired. Request a new one below."
     lien_invalide: "This sign-in link no longer works. Request a new one below."
@@ -1626,6 +1639,9 @@ jeux:
   clavier: "Keyboard"
 
 aujourdhui:
+  profil_t: "Complete your profile"
+  profil_reste_1: "Just %n more detail to apply in one click."
+  profil_reste_n: "Just %n more details to apply in one click."
   titre: "Today"
   voir: "My calendar"
   en_cours: "Now, until %h"
@@ -1709,6 +1725,7 @@ notifs:
     test_rien: "No device found. Turn notifications off and on again."
     erreur: "That didn't work. Try again in a moment."
 barre_appli:
+  hors_ligne: "Offline: you're seeing the last saved version."
   aria: "App navigation"
   accueil: "Home"
   reels: "Reels"
@@ -1724,3 +1741,22 @@ barre_appli:
   podcast: "Podcast"
   forum: "Forum"
   entreprises: "Companies"
+  guide:
+    g_passer: "Skip"
+    g_suivant: "Next"
+    g_plus_tard: "Later"
+    g_fin: "Let's go"
+    g1_t: "Hi, I'm Bâti!"
+    g1_d: "Let me show you around in 30 seconds."
+    g2_t: "Your calendar"
+    g2_d: "Your MyESTP classes, trade fairs and student society nights."
+    g2_b: "Link MyESTP"
+    g3_t: "Your societies"
+    g3_d: "Follow them, their events land in your calendar."
+    g3_b: "Choose my societies"
+    g4_t: "Notifications"
+    g4_d: "One reminder the day before, nothing more."
+    g4_b: "Turn on"
+    g0_t: "Create your account"
+    g0_d: "Free, in one minute. Offers, calendar and societies."
+    g0_b: "Create my account"

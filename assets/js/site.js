@@ -86,7 +86,52 @@
     var textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
     var compteOffres = document.getElementById('off-compte');
     var champOffres = document.getElementById('off-q');
-    var etatOffres = { type: 'all', zone: 'all', region: 'all' };
+    var etatOffres = { type: 'all', zone: 'all', region: 'all', duree: 'all' };
+    // Durée d'une offre : « court » (moins de 6 mois), « six » (6 mois, souvent le TFE), « long » (plus, ou emploi sans durée).
+    var classeDuree = function (j) {
+      var txtD = j.getAttribute('data-duree') || '';
+      var nums = txtD.match(/\d+/g);
+      if (!nums) return j.getAttribute('data-type') === 'emploi' ? 'long' : '';
+      nums = nums.map(Number);
+      if (/\b(an|ans|year|years|jahr|jahre|anno|anni)\b/i.test(txtD)) nums = nums.map(function (n) { return n * 12; });
+      var min = Math.min.apply(null, nums), max = Math.max.apply(null, nums);
+      // Une offre « 4 à 6 mois » répond à « Moins de 6 mois » et à « 6 mois ».
+      var c = [];
+      if (min < 6) c.push('court');
+      if (min <= 6 && max >= 6) c.push('six');
+      if (max > 6) c.push('long');
+      return c.join(' ');
+    };
+    // Offres repliées : logo, titre, type, durée, Postuler et favori ; le bouton « Détails » déplie le reste.
+    var replier = function (j) {
+      if (j.querySelector('.job-deplier')) return;
+      j.setAttribute('data-duree-classe', classeDuree(j));
+      var go = j.querySelector('.job-go');
+      if (!go) return;
+      j.classList.add('job-replie');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'job-deplier';
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = listeOffres.getAttribute('data-details') || '+';
+      b.addEventListener('click', function () {
+        var ouvert = j.classList.toggle('job-replie') === false;
+        b.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        b.textContent = listeOffres.getAttribute(ouvert ? 'data-moins' : 'data-details') || (ouvert ? '−' : '+');
+      });
+      go.appendChild(b);
+    };
+    offresJobs.forEach(replier);
+    var compterDurees = function () {
+      var groupe = barreOffres.querySelector('[data-off="duree"]');
+      if (!groupe) return;
+      groupe.querySelectorAll('button').forEach(function (b) {
+        var v = b.getAttribute('data-filter');
+        var s = b.querySelector('.off-n');
+        if (s) s.textContent = String(offresJobs.filter(function (j) { return v === 'all' || (' ' + j.getAttribute('data-duree-classe') + ' ').indexOf(' ' + v + ' ') !== -1; }).length);
+      });
+    };
+    compterDurees();
     var choixRegion = document.getElementById('off-region');
     var choisirOffres = function (g, v) {
       var groupe = barreOffres.querySelector('[data-off="' + g + '"]');
@@ -103,6 +148,7 @@
         var ok = (etatOffres.type === 'all' || j.getAttribute('data-type') === etatOffres.type) &&
           (etatOffres.zone === 'all' || j.getAttribute('data-zone') === etatOffres.zone) &&
           (etatOffres.region === 'all' || j.getAttribute('data-region') === etatOffres.region) &&
+          (etatOffres.duree === 'all' || (' ' + j.getAttribute('data-duree-classe') + ' ').indexOf(' ' + etatOffres.duree + ' ') !== -1) &&
           mots.every(function (m) { return textesOffres[i].indexOf(m) !== -1; });
         j.hidden = !ok;
         if (ok) n++;
@@ -120,6 +166,7 @@
       r.addEventListener('click', function () {
         choisirOffres('type', 'all');
         choisirOffres('zone', 'all');
+        choisirOffres('duree', 'all');
         etatOffres.region = 'all'; if (choixRegion) choixRegion.value = 'all';
         if (champOffres) champOffres.value = '';
         appliquerOffres();
@@ -136,9 +183,11 @@
     // Offres arrivées par l'API (offres-api.js) : on les ajoute aux filtres et aux compteurs des boutons.
     document.addEventListener('impact:offres', function () {
       offresJobs = Array.prototype.slice.call(listeOffres.querySelectorAll('.job'));
+      offresJobs.forEach(replier);
       textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
       barreOffres.querySelectorAll('[data-off]').forEach(function (groupe) {
         var g = groupe.getAttribute('data-off');
+        if (g === 'duree') return;
         groupe.querySelectorAll('button').forEach(function (b) {
           var v = b.getAttribute('data-filter');
           var n = offresJobs.filter(function (j) { return v === 'all' || j.getAttribute('data-' + g) === v; }).length;
@@ -146,6 +195,7 @@
           if (s) s.textContent = String(n);
         });
       });
+      compterDurees();
       appliquerOffres();
     });
     // Menu « Région » : choisir une région remet le lieu sur « Partout » (et inversement)
@@ -906,7 +956,7 @@
     appliquer(false);
     // Nombre d'évènements à venir dans le titre de la partie
     var nAVenir = agenda.querySelectorAll('.evt:not(.evt-passe)').length;
-    var pastille = document.querySelector('#agenda .fold-n');
+    var pastille = document.querySelector('#rdv-secteur .fold-n');
     if (pastille) pastille.textContent = nAVenir;
     if (cibleEvt && cibleEvt.classList.contains('evt')) cibleEvt.scrollIntoView({ block: 'center' });
   }

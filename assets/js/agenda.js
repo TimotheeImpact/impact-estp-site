@@ -296,6 +296,8 @@
     roue.setAttribute('aria-expanded', oui ? 'true' : 'false');
   };
   roue.addEventListener('click', function () { ouvrirReglages(reglages.hidden); });
+  // Lien direct depuis l'accueil guidé de l'appli : réglages ouverts pour coller le lien MyESTP.
+  if (window.location.hash === '#agenda-relier') { ouvrirReglages(true); bloc.scrollIntoView({ block: 'start' }); }
   // Applis : sur téléphone, ouvrir directement la fiche du store quand il n'y a pas de site web.
   var android = /Android/i.test(navigator.userAgent);
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
