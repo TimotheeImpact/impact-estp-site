@@ -1882,6 +1882,7 @@ assos_espace:
   camp_troyes: "Troyes"
   camp_dijon: "Dijon"
   camp_orleans: "Orléans"
+  camp_aix: "Aix"
   camp_tous: "Tous les campus"
   cat_bde: "BDE"
   cat_fete: "Festif"

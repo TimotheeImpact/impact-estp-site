@@ -73,7 +73,7 @@
     <form class="sheet" id="c-form-connexion" novalidate>
       <fieldset class="all">
         <legend class="visually-hidden">{{ c.connexion_titre }}</legend>
-        <div class="full types-compte" id="c-types" role="group" aria-label="{{ t.types_compte.aria }}" data-asso="{{ p | append: '/assos/gerer/' | relative_url }}">
+        <div class="full types-compte" id="c-types" role="group" aria-label="{{ t.types_compte.aria }}">
           <button type="button" data-type="eleve" aria-pressed="true">{{ t.types_compte.eleve }}</button>
           <button type="button" data-type="asso" aria-pressed="false">{{ t.types_compte.asso }}</button>
           <a href="{{ p | append: '/espace-entreprise/' | relative_url }}?essai">{{ t.types_compte.entreprise }}</a>

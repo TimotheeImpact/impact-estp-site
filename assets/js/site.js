@@ -1152,7 +1152,7 @@
         choisirType(type);
         try {
           if (type === 'asso') {
-            apres = { u: types.getAttribute('data-asso'), t: Date.now() };
+            apres = { u: (({ fr: '', en: '/en', it: '/it', de: '/de' })[langue] || '') + '/assos/gerer/', t: Date.now() };
             window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
           } else {
             apres = null;
@@ -1172,9 +1172,11 @@
     if (!apres || !document.getElementById('c-form-connexion')) return;
     var aller = function () {
       clearInterval(minuteurApres);
-      var u = apres.u;
+      // Seulement une page interne connue (pas d'adresse lue telle quelle).
+      var m = /^\/((?:en|it|de)\/)?assos\/(gerer|fiche|rejoindre)\/(\?(?:id|c)=[A-Za-z0-9-]{1,60})?$/.exec(apres.u);
       try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
-      window.location.replace(u);
+      if (!m) return;
+      window.location.replace('/' + ({ 'en/': 'en/', 'it/': 'it/', 'de/': 'de/' }[m[1]] || '') + 'assos/' + ({ gerer: 'gerer', fiche: 'fiche', rejoindre: 'rejoindre' })[m[2]] + '/' + (m[3] ? m[3].replace(/[^?=A-Za-z0-9-]/g, '') : ''));
     };
     if (connecte()) { aller(); return; }
     var n = 0;

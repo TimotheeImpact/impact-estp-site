@@ -17,6 +17,8 @@ alter table public.assos add column if not exists instagram text not null defaul
 alter table public.assos add column if not exists site_web text not null default '' check (site_web = '' or (site_web ~ '^https://[^\s<>"]+$' and char_length(site_web) <= 300));
 alter table public.assos add column if not exists lien_inscription text not null default '' check (lien_inscription = '' or (lien_inscription ~ '^https://[^\s<>"]+$' and char_length(lien_inscription) <= 400));
 alter table public.assos add column if not exists modifie_le timestamptz not null default now();
+alter table public.assos drop constraint if exists assos_campus_check;
+alter table public.assos add constraint assos_campus_check check (campus in ('cachan', 'troyes', 'dijon', 'orleans', 'aix', 'tous'));
 alter table public.assos drop constraint if exists assos_categorie_check;
 alter table public.assos add constraint assos_categorie_check check (categorie in ('bde', 'fete', 'sport', 'culture', 'cuisine', 'pro', 'solidarite', 'international', 'autre'));
 comment on column public.assos.lien_inscription is 'Lien par défaut pour s''inscrire aux évènements (ex. la page LeaderPlanning de l''asso).';

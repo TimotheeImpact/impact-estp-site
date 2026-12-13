@@ -29,6 +29,7 @@
       <button type="button" data-campus="troyes" aria-pressed="false">{{ a.camp_troyes }}</button>
       <button type="button" data-campus="dijon" aria-pressed="false">{{ a.camp_dijon }}</button>
       <button type="button" data-campus="orleans" aria-pressed="false">{{ a.camp_orleans }}</button>
+      <button type="button" data-campus="aix" aria-pressed="false">{{ a.camp_aix }}</button>
     </div>
   </div>
   <ul class="ae-grille" id="ae-grille" aria-live="polite"></ul>
@@ -81,7 +82,7 @@
         </div>
         <label class="full">{{ a.nom }}<input type="text" id="ae-p-nom" maxlength="80" required></label>
         <label class="full">{{ a.description }}<textarea id="ae-p-desc" maxlength="1500" rows="5"></textarea></label>
-        <label>{{ a.campus }}<select id="ae-p-campus"><option value="cachan">{{ a.camp_cachan }}</option><option value="troyes">{{ a.camp_troyes }}</option><option value="dijon">{{ a.camp_dijon }}</option><option value="orleans">{{ a.camp_orleans }}</option><option value="tous">{{ a.camp_tous }}</option></select></label>
+        <label>{{ a.campus }}<select id="ae-p-campus"><option value="cachan">{{ a.camp_cachan }}</option><option value="troyes">{{ a.camp_troyes }}</option><option value="dijon">{{ a.camp_dijon }}</option><option value="orleans">{{ a.camp_orleans }}</option><option value="aix">{{ a.camp_aix }}</option><option value="tous">{{ a.camp_tous }}</option></select></label>
         <label>{{ a.categorie }}<select id="ae-p-cat"><option value="bde">{{ a.cat_bde }}</option><option value="fete">{{ a.cat_fete }}</option><option value="sport">{{ a.cat_sport }}</option><option value="culture">{{ a.cat_culture }}</option><option value="cuisine">{{ a.cat_cuisine }}</option><option value="pro">{{ a.cat_pro }}</option><option value="solidarite">{{ a.cat_solidarite }}</option><option value="international">{{ a.cat_international }}</option><option value="autre">{{ a.cat_autre }}</option></select></label>
         <label>{{ a.instagram }}<input type="url" id="ae-p-insta" maxlength="300" placeholder="https://instagram.com/…"></label>
         <label>{{ a.site_web }}<input type="url" id="ae-p-site" maxlength="300" placeholder="https://"></label>

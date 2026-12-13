@@ -12,6 +12,11 @@
   if (!cfg.url || !cfg.cle) return;
   var mode = racine.getAttribute('data-mode');
   var langue = racine.getAttribute('data-langue') || 'fr';
+  // Adresses internes construites ici (et non lues dans la page) : préfixe de langue pris dans une liste fixe.
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de' })[langue] || '';
+  var URL_COMPTE = PREFIXE + '/mon-profil/';
+  var URL_FICHE = PREFIXE + '/assos/fiche/';
+  var URL_REJOINDRE = 'https://impactestp.fr' + PREFIXE + '/assos/rejoindre/';
   var txt = function (k) { return T[k] || k; };
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, texte) {
@@ -76,7 +81,9 @@
   var erreur = function (e) { message(e && /limite/.test(e.message || '') ? txt('limite') : txt('erreur'), 'erreur'); };
   var connexion = function () {
     $('ae-connexion').hidden = false;
-    try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); } catch (e) { /* rien */ }
+    var q = new URLSearchParams(window.location.search);
+    var suite = q.get('c') ? '?c=' + q.get('c') : q.get('id') ? '?id=' + q.get('id') : '';
+    try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + suite, t: Date.now() })); } catch (e) { /* rien */ }
   };
 
   /* ---------- Petits outils d'affichage ---------- */
@@ -110,8 +117,11 @@
   } catch (e) { /* rien */ }
   var jour = function (d) { return fJour ? fJour.format(d) : d.toLocaleDateString(); };
   var heure = function (d) { return fHeure ? fHeure.format(d) : d.toLocaleTimeString(); };
-  var lienSur = function (u) { return /^https:\/\/[^\s<>"]+$/.test(u || '') ? u : ''; };
-  var urlFiche = function (id) { return racine.getAttribute('data-fiche') + '?id=' + encodeURIComponent(id); };
+  var lienSur = function (u) {
+    if (typeof u !== 'string' || !/^https:\/\/[^\s<>"]+$/.test(u)) return '';
+    try { var x = new URL(u); return x.protocol === 'https:' ? 'https://' + x.host + x.pathname + x.search + x.hash : ''; } catch (e) { return ''; }
+  };
+  var urlFiche = function (id) { return URL_FICHE + '?id=' + encodeURIComponent(id); };
   var normal = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
 
   /* Évènement (page de l'asso et gestion) */
@@ -168,7 +178,7 @@
     bloc.appendChild(el('p', 'ae-petit', pied));
     if (!peutVoter && !gestion && !session() && !s.ferme) {
       var c = el('a', 'ae-petit-lien', txt('se_connecter'));
-      c.href = racine.getAttribute('data-compte');
+      c.href = URL_COMPTE;
       c.addEventListener('click', connexion);
       bloc.appendChild(c);
     }
@@ -178,7 +188,7 @@
   /* Suivre / ne plus suivre */
   var suivre = function (id, oui) {
     var s = session();
-    if (!s) { connexion(); window.location.href = racine.getAttribute('data-compte'); return Promise.reject(new Error('session')); }
+    if (!s) { connexion(); window.location.href = URL_COMPTE; return Promise.reject(new Error('session')); }
     return oui
       ? api('/rest/v1/assos_abonnes', { method: 'POST', body: { asso_id: id }, prefer: 'return=minimal,resolution=ignore-duplicates' })
       : api('/rest/v1/assos_abonnes?asso_id=eq.' + encodeURIComponent(id) + '&etudiant_id=eq.' + s.user.id, { method: 'DELETE' });
@@ -405,7 +415,8 @@
     };
     var b = ev.target.querySelector('[type="submit"]'); b.disabled = true;
     api('/rest/v1/assos?id=eq.' + encodeURIComponent(courante), { method: 'PATCH', body: corps, prefer: 'return=minimal' }).then(function () {
-      Object.assign(asso, corps); remplirPage(); message(txt('enregistre'), 'ok');
+      message(txt('enregistre'), 'ok');
+      api('/rest/v1/assos?select=*&id=eq.' + encodeURIComponent(courante)).then(function (l) { if (l && l[0]) { asso = l[0]; remplirPage(); } }).catch(function () { /* rien */ });
       var o = choix.querySelector('option[value="' + courante + '"]'); if (o) o.textContent = nom;
     }).catch(erreur).then(function () { b.disabled = false; });
   });
@@ -585,7 +596,7 @@
   $('ae-inviter').addEventListener('click', function () {
     var b = this; b.disabled = true;
     rpc('asso_inviter', { p_asso: courante }).then(function (code) {
-      var url = racine.getAttribute('data-rejoindre') + '?c=' + code;
+      var url = URL_REJOINDRE + '?c=' + encodeURIComponent(code);
       var texte = txt('invite_texte').replace('%a', asso.nom);
       var boite = $('ae-invite-lien'); boite.textContent = url; boite.hidden = false;
       if (navigator.share) return navigator.share({ title: asso.nom, text: texte, url: url }).catch(function () { /* annulé */ });

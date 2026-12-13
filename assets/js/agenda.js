@@ -308,7 +308,7 @@
     if (x.description) boite.appendChild(el('p', 'agenda-fiche-d', x.description));
     var actions = el('p', 'agenda-fiche-actions');
     if (x.lien) { var a = el('a', 'btn primary small', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
-    var base = bloc.getAttribute('data-fiche-asso');
+    var base = (({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
     if (base && x.assoId) { var v = el('a', 'btn small', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
     boite.appendChild(actions);
     feuille.appendChild(boite);

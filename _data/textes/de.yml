@@ -1893,6 +1893,7 @@ assos_espace:
   camp_troyes: "Troyes"
   camp_dijon: "Dijon"
   camp_orleans: "Orléans"
+  camp_aix: "Aix"
   camp_tous: "Alle Standorte"
   cat_bde: "Studierendenrat"
   cat_fete: "Party"

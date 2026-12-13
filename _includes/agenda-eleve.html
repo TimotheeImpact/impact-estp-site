@@ -8,7 +8,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign ag = t.agenda -%}
-<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" data-fiche-asso="{{ p | append: '/assos/fiche/' | relative_url }}" hidden>
+<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
   <script type="application/json" id="agenda-textes">{{ ag.js | jsonify }}</script>
   <header class="agenda-tete">
     <h2 class="agenda-titre" id="t-agenda">{{ ag.titre }}</h2>
