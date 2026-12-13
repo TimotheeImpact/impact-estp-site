@@ -8,13 +8,12 @@ layout: default
 {%- endcomment -%}
 <aside class="fun-fact" aria-label="Aperçu">
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-  <p><span class="fun-fact-lab">Aperçu privé</span> Voici comment les évènements {{ page.nom }} apparaîtraient dans l'agenda des élèves sur Impact ESTP. Cette page n'est pas publique.</p>
+  <p><span class="fun-fact-lab">Aperçu privé</span> Vos évènements dans l'agenda des élèves.</p>
 </aside>
 
 <div class="page-head">
   <p class="label">Agenda des élèves</p>
   <h1>{{ page.nom }}, dans la poche de chaque élève</h1>
-  <p class="intro">Cours, assos et évènements {{ page.nom }} au même endroit. Un clic, et l'élève s'inscrit sur votre site.</p>
 </div>
 
 <div class="split">
@@ -46,22 +45,13 @@ layout: default
 
   <aside>
     <div class="sheet apercu-groupes">
-      <h2 class="sheet-title">Les groupes que l'élève suit</h2>
+      <h2 class="sheet-title">Groupes suivis</h2>
       <ul class="apercu-chips">
         {%- for g in page.groupes %}
         <li><span class="apercu-chip{% if forloop.index <= 2 %} on{% endif %}">{% if forloop.index <= 2 %}✓ {% endif %}{{ g }}</span></li>
         {%- endfor %}
       </ul>
-      <p class="compte-petit">Plus de 80 groupes {{ page.nom }}. Chaque élève suit sa région et ses clubs, et ne voit que leurs évènements.</p>
-    </div>
-    <div class="sheet apercu-groupes mt-14">
-      <h2 class="sheet-title">Comment ça marche</h2>
-      <ol class="apercu-etapes">
-        <li>{{ page.nom }} partage son agenda (flux iCal ou API).</li>
-        <li>Les évènements arrivent seuls dans l'appli Impact.</li>
-        <li>L'élève s'inscrit sur le site {{ page.nom }}.</li>
-      </ol>
-      <a class="btn primary mt-14" href="{{ page.lien_groupes }}" target="_blank" rel="noopener">Voir les groupes {{ page.nom }}</a>
+      <a class="btn primary" href="{{ page.lien_groupes }}" target="_blank" rel="noopener">Voir les groupes</a>
     </div>
   </aside>
 </div>
