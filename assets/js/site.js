@@ -1129,4 +1129,61 @@
     };
     stuSelects.forEach(function (sel) { sel.addEventListener('change', stuMaj); });
   }
+
+  // Connexion : choix Élève / Asso / Entreprise (Mon profil). « Asso » : après la connexion, on ouvre la gestion de l'asso.
+  // La page voulue est gardée 30 minutes (le temps de recevoir le mail ou le code).
+  var CLE_APRES = 'impact-apres-connexion';
+  var apres = null;
+  try { apres = JSON.parse(window.localStorage.getItem(CLE_APRES) || 'null'); } catch (e) { apres = null; }
+  if (apres && (typeof apres.u !== 'string' || !/^\/[^\/\\]/.test(apres.u) || !(Date.now() - (apres.t || 0) < 1800000))) {
+    try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
+    apres = null;
+  }
+  var types = document.getElementById('c-types');
+  if (types) {
+    var boutonsTypes = types.querySelectorAll('button[data-type]');
+    var choisirType = function (type) {
+      boutonsTypes.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-type') === type ? 'true' : 'false'); });
+    };
+    if (apres && apres.u.indexOf('/assos/') !== -1) choisirType('asso');
+    boutonsTypes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var type = b.getAttribute('data-type');
+        choisirType(type);
+        try {
+          if (type === 'asso') {
+            apres = { u: (({ fr: '', en: '/en', it: '/it', de: '/de' })[langue] || '') + '/assos/gerer/', t: Date.now() };
+            window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
+          } else {
+            apres = null;
+            window.localStorage.removeItem(CLE_APRES);
+          }
+        } catch (e) { /* rien */ }
+        surveiller();
+      });
+    });
+  }
+  var connecte = function () {
+    try { var s = JSON.parse(window.localStorage.getItem('sb-unongkmijrgveiwumrmt-auth-token') || 'null'); return !!(s && s.access_token); } catch (e) { return false; }
+  };
+  var minuteurApres = null;
+  var surveiller = function () {
+    clearInterval(minuteurApres);
+    if (!apres || !document.getElementById('c-form-connexion')) return;
+    var aller = function () {
+      clearInterval(minuteurApres);
+      // Seulement une page interne connue (pas d'adresse lue telle quelle).
+      var m = /^\/((?:en|it|de)\/)?assos\/(gerer|fiche|rejoindre)\/(\?(?:id|c)=[A-Za-z0-9-]{1,60})?$/.exec(apres.u);
+      try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
+      if (!m) return;
+      window.location.replace('/' + ({ 'en/': 'en/', 'it/': 'it/', 'de/': 'de/' }[m[1]] || '') + 'assos/' + ({ gerer: 'gerer', fiche: 'fiche', rejoindre: 'rejoindre' })[m[2]] + '/' + (m[3] ? m[3].replace(/[^?=A-Za-z0-9-]/g, '') : ''));
+    };
+    if (connecte()) { aller(); return; }
+    var n = 0;
+    minuteurApres = setInterval(function () {
+      if (connecte()) aller();
+      else if (++n > 600) clearInterval(minuteurApres);
+    }, 1000);
+  };
+  surveiller();
 })();

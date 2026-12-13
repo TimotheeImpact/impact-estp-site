@@ -305,10 +305,10 @@ async function assoDemande(id: number) {
 }
 
 const PA: Record<string, { s: string; c: string; b: string }> = {
-  fr: { s: 'Ton accès asso est prêt', c: 'Tu peux maintenant publier les évènements de <b>%a</b> sur Impact. Ils apparaissent dans « Mon agenda » des élèves qui suivent ton asso.', b: 'Publier un évènement' },
-  en: { s: 'Your club access is ready', c: 'You can now publish <b>%a</b> events on Impact. They show up in the “My calendar” of every student who follows your club.', b: 'Publish an event' },
-  it: { s: 'Il tuo accesso associazione è pronto', c: 'Ora puoi pubblicare gli eventi di <b>%a</b> su Impact. Compaiono nell’agenda degli studenti che seguono la tua associazione.', b: 'Pubblica un evento' },
-  de: { s: 'Dein Vereinszugang ist bereit', c: 'Du kannst jetzt die Veranstaltungen von <b>%a</b> auf Impact veröffentlichen. Sie erscheinen im Kalender aller Studierenden, die deinem Verein folgen.', b: 'Veranstaltung veröffentlichen' },
+  fr: { s: 'Ton accès asso est prêt', c: 'Tu gères maintenant la page de <b>%a</b> sur Impact.', b: 'Gérer mon asso' },
+  en: { s: 'Your club access is ready', c: 'You now manage the <b>%a</b> page on Impact.', b: 'Manage my club' },
+  it: { s: 'Il tuo accesso associazione è pronto', c: 'Ora gestisci la pagina di <b>%a</b> su Impact.', b: 'Gestisci la mia associazione' },
+  de: { s: 'Dein Vereinszugang ist bereit', c: 'Du verwaltest jetzt die Seite von <b>%a</b> auf Impact.', b: 'Meinen Verein verwalten' },
 };
 async function assoValide(id: number) {
   if (!(await reserver(`asso_valide:${id}`, null as unknown as string))) return 'deja';
@@ -321,7 +321,7 @@ async function assoValide(id: number) {
   const l = langueDe(e?.langue);
   const t = PA[l] ?? PA.fr;
   await envoyer(mail, t.s, gabarit(l, e?.prenom ?? '', `<p style="margin:0 0 16px">${t.c.replace('%a', echap(a?.nom || d.nom_asso || ''))}</p>`,
-    { url: `${SITE}${prefixe(l)}/mon-profil/#assos`, texte: t.b }));
+    { url: `${SITE}${prefixe(l)}/assos/gerer/`, texte: t.b }));
   return 'envoye';
 }
 

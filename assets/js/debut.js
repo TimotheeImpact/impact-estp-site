@@ -25,6 +25,12 @@
   var appli = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   // Aperçu de l'appli dans un navigateur : ?appli=1 (gardé pour la session), ?appli=0 pour revenir au site.
   try {
+    // Appli Android : si la vérification du domaine tarde, Android ouvre le site avec la barre d'adresse
+    // (mode navigateur). On garde quand même la mise en page de l'appli : lancement par l'icône (?source=app)
+    // ou page ouverte par l'appli (référent android-app://).
+    if (/[?&]source=app\b/.test(window.location.search) || /^android-app:\/\//.test(document.referrer || '')) {
+      window.sessionStorage.setItem('apercu-appli', '1');
+    }
     var qa = /[?&]appli=([01])/.exec(window.location.search);
     if (qa) window.sessionStorage.setItem('apercu-appli', qa[1]);
     if (window.sessionStorage.getItem('apercu-appli') === '1') appli = true;

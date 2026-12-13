@@ -141,6 +141,13 @@
     </div>
 
     <section class="entreprise-panneau" id="e-p-page" role="tabpanel" aria-labelledby="e-tab-page" hidden>
+      <div class="e-stats" id="e-stats" hidden>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-vues">0</span><span class="e-stat-l">{{ e.stats_vues }}</span><span class="e-stat-d" id="e-st-vues-d"></span></p>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-clics">0</span><span class="e-stat-l">{{ e.stats_clics }}</span><span class="e-stat-d" id="e-st-clics-d"></span></p>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-cand">0</span><span class="e-stat-l">{{ e.stats_cand }}</span><span class="e-stat-d" id="e-st-cand-d"></span></p>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-abonnes">0</span><span class="e-stat-l">{{ e.stats_abonnes }}</span><span class="e-stat-d" id="e-st-abonnes-d"></span></p>
+        <p class="e-stats-note">{{ e.stats_periode }}</p>
+      </div>
       <p class="compte-aide">{{ e.page_texte }}</p>
       <p class="e-page-haut"><a class="btn small" id="e-voir-page" href="#" target="_blank" rel="noopener">{{ e.page_voir }}</a> <span class="compte-petit" id="e-page-stats"></span></p>
       <div class="e-encarts" id="e-encarts"></div>

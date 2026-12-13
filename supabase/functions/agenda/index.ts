@@ -106,7 +106,9 @@ Deno.serve(async (req) => {
     const r = await fetch(url, { signal: AbortSignal.timeout(10000), redirect: 'follow', headers: { Accept: 'text/calendar' } });
     if (!HOTES.includes(new URL(r.url).hostname)) return new Response(JSON.stringify({ erreur: 'hote' }), { status: 400, headers: h });
     if (!r.ok) {
-      console.warn('agenda : MyESTP a répondu', r.status);
+      // Diagnostic (sans le lien de l'élève) : serveur qui répond et début de la page d'erreur.
+      const debut = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
+      console.warn('agenda : MyESTP a répondu', r.status, '| server', r.headers.get('server') ?? '-', '| retry-after', r.headers.get('retry-after') ?? '-', '| type', r.headers.get('content-type') ?? '-', '|', debut);
       // 401, 403, 404, 410 : le lien exporté n'est plus valable (il faut le refaire dans MyESTP).
       const perime = [401, 403, 404, 410].includes(r.status);
       return new Response(JSON.stringify({ erreur: perime ? 'lien_perime' : 'ecole', statut: r.status }), { status: 502, headers: h });

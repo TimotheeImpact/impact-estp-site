@@ -68,17 +68,16 @@
             {%- endfor %}
           </ul>
         </div>
-        <div class="profile-card">
-          <p class="label">{{ t.profil.entreprise_label }}</p>
-          <h2>{{ c.entreprises_titre }}</h2>
-          <p>{{ c.entreprises_texte }}</p>
-          <a class="btn small ghost" href="{{ p | append: '/espace-entreprise/' | relative_url }}">{{ c.entreprises_btn }}</a>
-        </div>
       </div>
     </div>
     <form class="sheet" id="c-form-connexion" novalidate>
       <fieldset class="all">
         <legend class="visually-hidden">{{ c.connexion_titre }}</legend>
+        <div class="full types-compte" id="c-types" role="group" aria-label="{{ t.types_compte.aria }}">
+          <button type="button" data-type="eleve" aria-pressed="true">{{ t.types_compte.eleve }}</button>
+          <button type="button" data-type="asso" aria-pressed="false">{{ t.types_compte.asso }}</button>
+          <a href="{{ p | append: '/espace-entreprise/' | relative_url }}?essai">{{ t.types_compte.entreprise }}</a>
+        </div>
         <h2 class="full sheet-title">{{ c.connexion_titre }}</h2>
         <p class="full compte-aide">{{ c.connexion_texte }}</p>
         <div class="full compte-google" id="c-google-bloc"{% unless site.connexion_google %} hidden{% endunless %}>
