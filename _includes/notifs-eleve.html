@@ -14,5 +14,13 @@
     <button type="button" class="lien-btn" id="nt-couper" hidden>{{ nt.couper }}</button>
     <a class="btn small" id="nt-installer" href="{{ page.prefixe | default: '' | append: '/appli/' | relative_url }}" hidden>{{ nt.installer }}</a>
   </p>
+  {%- comment -%} Ce que l'élève veut recevoir (notifs_reglages, supabase/24-suivre-notifs.sql). {%- endcomment %}
+  <fieldset class="notifs-choix" id="nt-choix" hidden>
+    <legend>{{ nt.recevoir }}</legend>
+    <label><input type="checkbox" data-sujet="assos" checked> {{ nt.c_assos }}</label>
+    <label><input type="checkbox" data-sujet="entreprises" checked> {{ nt.c_entreprises }}</label>
+    <label><input type="checkbox" data-sujet="offres" checked> {{ nt.c_offres }}</label>
+    <label><input type="checkbox" data-sujet="rappels" checked> {{ nt.c_rappels }}</label>
+  </fieldset>
   <p class="compte-msg" id="nt-msg" role="status" aria-live="polite" hidden></p>
 </section>

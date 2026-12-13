@@ -127,6 +127,7 @@
     {% include agenda-eleve.html %}
     </aside>
     <div class="compte-principal">
+    <div class="demarrage" data-demarrage hidden></div>
 
     {%- comment -%} Message de bienvenue au retour : nouveautés depuis la dernière visite (rempli par compte.js) {%- endcomment %}
     {%- assign _bv_itws = site.interviews | where_exp: "i", "i.youtube != ''" | sort: "numero" | reverse %}

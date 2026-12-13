@@ -1139,13 +1139,19 @@
     try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
     apres = null;
   }
+  // Un lien « Se connecter » marqué data-retour ramène ensuite sur la page où l'on était (ex. fiche entreprise, Suivre).
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('[data-retour]') : null;
+    if (!a) return;
+    try { window.localStorage.setItem(CLE_APRES, JSON.stringify({ u: window.location.pathname + (a.getAttribute('data-retour') === 'agenda' ? '#agenda-relier' : ''), t: Date.now() })); } catch (e) { /* rien */ }
+  });
   var types = document.getElementById('c-types');
   if (types) {
     var boutonsTypes = types.querySelectorAll('button[data-type]');
     var choisirType = function (type) {
       boutonsTypes.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-type') === type ? 'true' : 'false'); });
     };
-    if (apres && apres.u.indexOf('/assos/') !== -1) choisirType('asso');
+    if (apres && /\/assos\/(gerer|rejoindre)\//.test(apres.u)) choisirType('asso');
     boutonsTypes.forEach(function (b) {
       b.addEventListener('click', function () {
         var type = b.getAttribute('data-type');
@@ -1173,10 +1179,11 @@
     var aller = function () {
       clearInterval(minuteurApres);
       // Seulement une page interne connue (pas d'adresse lue telle quelle).
-      var m = /^\/((?:en|it|de)\/)?assos\/(gerer|fiche|rejoindre)\/(\?(?:id|c)=[A-Za-z0-9-]{1,60})?$/.exec(apres.u);
+      // Pages permises : gestion ou fiche d'une asso, liste des assos, agenda, fiche d'une entreprise.
+      var m = /^\/((?:en|it|de)\/)?(assos\/(?:gerer|fiche|rejoindre)\/|assos\/|evenements\/|entreprises\/[a-z0-9-]{1,80}\/)(\?(?:id|c)=[A-Za-z0-9-]{1,60})?(#agenda-relier)?$/.exec(apres.u);
       try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
       if (!m) return;
-      window.location.replace('/' + ({ 'en/': 'en/', 'it/': 'it/', 'de/': 'de/' }[m[1]] || '') + 'assos/' + ({ gerer: 'gerer', fiche: 'fiche', rejoindre: 'rejoindre' })[m[2]] + '/' + (m[3] ? m[3].replace(/[^?=A-Za-z0-9-]/g, '') : ''));
+      window.location.replace('/' + ({ 'en/': 'en/', 'it/': 'it/', 'de/': 'de/' }[m[1]] || '') + m[2].replace(/[^a-z0-9\/-]/g, '') + (m[3] ? m[3].replace(/[^?=A-Za-z0-9-]/g, '') : '') + (m[4] ? '#agenda-relier' : ''));
     };
     if (connecte()) { aller(); return; }
     var n = 0;

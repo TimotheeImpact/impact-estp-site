@@ -108,6 +108,10 @@
         <label for="e-fonction">{{ e.champ_fonction }}</label>
         <input type="text" id="e-fonction" name="fonction" maxlength="120" autocomplete="organization-title" placeholder="{{ e.champ_fonction_exemple }}" required>
       </div>
+      <div class="field">
+        <label for="e-tel">{{ e.champ_tel }}</label>
+        <input type="tel" id="e-tel" name="telephone" maxlength="30" autocomplete="tel" inputmode="tel" required>
+      </div>
       <div class="field full">
         <label for="e-besoin">{{ e.champ_besoin }}</label>
         <textarea id="e-besoin" name="message" maxlength="1000" placeholder="{{ e.champ_besoin_exemple }}"></textarea>
@@ -151,6 +155,23 @@
       <p class="compte-aide">{{ e.page_texte }}</p>
       <p class="e-page-haut"><a class="btn small" id="e-voir-page" href="#" target="_blank" rel="noopener">{{ e.page_voir }}</a> <span class="compte-petit" id="e-page-stats"></span></p>
       <div class="e-encarts" id="e-encarts"></div>
+      {%- comment -%} Évènements de l'entreprise (supabase/24-suivre-notifs.sql) : agenda et notification des élèves qui la suivent. {%- endcomment %}
+      {%- assign ae = t.assos_espace -%}
+      <div class="e-evts" id="e-evts" hidden>
+        <h3 class="e-q-titre">{{ e.evts_titre }}</h3>
+        <form class="assos-form ae-form" id="e-f-evt" novalidate>
+          <label class="full">{{ ae.e_titre }}<input type="text" id="e-ev-titre" maxlength="120" required></label>
+          <label>{{ ae.e_date }}<input type="date" id="e-ev-date" required></label>
+          <label>{{ ae.e_lieu }}<input type="text" id="e-ev-lieu" maxlength="120"></label>
+          <label>{{ ae.e_debut }}<input type="time" id="e-ev-h1" required></label>
+          <label>{{ ae.e_fin }}<input type="time" id="e-ev-h2" required></label>
+          <label class="full">{{ ae.e_lien }}<input type="url" id="e-ev-lien" maxlength="400" placeholder="https://"></label>
+          <label class="full">{{ ae.e_desc }}<textarea id="e-ev-desc" maxlength="600" rows="3"></textarea></label>
+          <p class="full"><button type="submit" class="btn primary small">{{ ae.publier }}</button></p>
+        </form>
+        <p class="compte-msg" id="e-ev-msg" role="status" aria-live="polite" hidden></p>
+        <ul class="ae-g-liste" id="e-ev-liste"></ul>
+      </div>
       <h3 class="e-q-titre">{{ e.page_questions }}</h3>
       <p class="compte-aide">{{ e.page_questions_texte }}</p>
       <ul class="e-q-liste" id="e-q-liste"></ul>

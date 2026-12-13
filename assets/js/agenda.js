@@ -168,8 +168,32 @@
       }).filter(Boolean);
     }).catch(function () { return []; });
   };
+  // Évènements des entreprises suivies (supabase/24-suivre-notifs.sql) : en grand, comme les assos suivies.
+  var evtsEntreprises = function () {
+    var json = function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+    return api('/rest/v1/entreprises_abonnes?select=entreprise_id').then(json).then(function (abos) {
+      var ids = (abos || []).map(function (x) { return x.entreprise_id; }).filter(function (x) { return /^[a-z0-9-]{1,120}$/.test(x); });
+      if (!ids.length) return [];
+      var depuis = new Date(Date.now() - 86400000).toISOString();
+      return Promise.all([
+        api('/rest/v1/entreprises_evenements?select=id,titre,debut,fin,lieu,lien,description,entreprise_id&statut=eq.publie&fin=gte.' + depuis + '&entreprise_id=in.(' + ids.join(',') + ')&order=debut.asc&limit=200').then(json),
+        fetch('/entreprises.json').then(json).catch(function () { return {}; })
+      ]).then(function (res) {
+        var noms = res[1] || {};
+        return (res[0] || []).map(function (e) {
+          var d = new Date(e.debut), f = new Date(e.fin);
+          if (isNaN(d) || isNaN(f)) return null;
+          return {
+            debut: d, fin: f, journee: false, asso: true, suivie: true, entreprise: e.entreprise_id, assoNom: noms[e.entreprise_id] || e.entreprise_id,
+            titre: e.titre, lieu: e.lieu || '', ville: '', description: e.description || '',
+            lien: /^https:\/\/[^\s<>"]+$/.test(e.lien || '') ? e.lien : ''
+          };
+        }).filter(Boolean);
+      });
+    }).catch(function () { return []; });
+  };
   var evtsTous = function () {
-    return Promise.all([evtsImpact(), evtsAssos()]).then(function (r) { return r[0].concat(r[1]); });
+    return Promise.all([evtsImpact(), evtsAssos(), evtsEntreprises()]).then(function (r) { return r[0].concat(r[1], r[2]); });
   };
 
   // Calendriers affichés (cases à cocher) : cours MyESTP, évènements du secteur, assos suivies.
@@ -310,6 +334,7 @@
     if (x.lien) { var a = el('a', 'btn primary small', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
     var base = (({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
     if (base && x.assoId) { var v = el('a', 'btn small', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
+    if (x.entreprise && /^[a-z0-9-]{1,120}$/.test(x.entreprise)) { var w = el('a', 'btn small', txt('voir_page')); w.href = base.replace('/assos/fiche/', '/entreprises/') + x.entreprise.replace(/[^a-z0-9-]/g, '') + '/'; actions.appendChild(w); }
     boite.appendChild(actions);
     feuille.appendChild(boite);
     if (feuille.showModal) feuille.showModal(); else feuille.setAttribute('open', '');

@@ -7,6 +7,7 @@
 {%- assign articles = site.posts -%}
 
 {% include raccourcis-appli.html %}
+<div class="demarrage" data-demarrage hidden></div>
 {%- assign an = site.annonce_accueil -%}
 {%- if an and an.actif %}
 {%- comment -%} Annonce en haut de l'accueil (réglages dans _config.yml, annonce_accueil). Partenariat Contech France, 23 octobre 2026. {%- endcomment %}

@@ -32,6 +32,11 @@
   titre_it: "Aziende"
   titre_de: "Unternehmen"
   lien: /entreprises/
+- titre: Associations
+  titre_en: "Clubs"
+  titre_it: "Associazioni"
+  titre_de: "Vereine"
+  lien: /assos/
 - titre: À propos
   titre_en: "About"
   titre_it: "Chi siamo"
