@@ -127,11 +127,12 @@
     if (f) f.focus();
   };
 
-  // 2. En haut de l'accueil et de Mon profil, tant que tout n'est pas fait (dans l'appli, ou une fois connecté)
+  // 2. En haut de l'accueil et de Mon profil, une fois connecté, tant que tout n'est pas fait
   var enPlace = function (e) {
     var zones = document.querySelectorAll('[data-demarrage]');
     if (!zones.length || toutFait(e) || lireLs('impact-demarrage') === 'ferme') return;
-    if (!appli && !e.compte) return;
+    // Sans compte, l'accueil a déjà son invitation à créer un compte.
+    if (!e.compte) return;
     zones.forEach(function (z) {
       z.replaceChildren(carte(e, false, function (parLien) {
         if (parLien) return;

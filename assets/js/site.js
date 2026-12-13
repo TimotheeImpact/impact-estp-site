@@ -246,6 +246,15 @@
     });
   });
 
+  // Extraits vidéo de l'accueil et des interviews : lecture automatique sans le son, sauf sur le site ouvert dans un téléphone (l'image reste).
+  if (!document.documentElement.classList.contains('tel-site')) {
+    document.querySelectorAll('video[data-auto]').forEach(function (v) {
+      v.preload = 'auto';
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { /* lecture refusée : l'image reste */ });
+    });
+  }
+
   // Cartes d'interview : l'extrait vidéo s'anime au survol de la souris (ou au clavier), sans le son.
   if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     document.querySelectorAll('.card .thumb-apercu').forEach(function (v) {

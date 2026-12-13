@@ -180,8 +180,9 @@
   </div>
 </div></details>
 
-{%- if site.entreprises.size > 0 %}
-{% include fold-ouvre.html id="entreprises" label=t.stages.entreprises_label titre=t.stages.entreprises_titre compte=site.entreprises.size %}
+{%- include entreprises-visibles.html -%}
+{%- if ent_nb > 0 %}
+{% include fold-ouvre.html id="entreprises" label=t.stages.entreprises_label titre=t.stages.entreprises_titre compte=ent_nb %}
   <p class="fold-intro">{{ t.stages.entreprises_intro }}</p>
   {% include entreprises-grille.html %}
 </div></details>
