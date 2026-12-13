@@ -56,11 +56,15 @@
     });
   };
 
+  // Adresses internes calculées ici (pas lues dans la page).
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(racine.getAttribute('lang') || 'fr').slice(0, 2)] || '';
+  var LIENS = { compte: PREFIXE + '/mon-profil/', myestp: PREFIXE + '/evenements/#agenda-relier', assos: PREFIXE + '/assos/' };
+  var BATI = '/assets/img/bati.svg';
   var mk = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
   var ETAPES = [
-    { k: 'compte', t: T.d_e1, lien: cfg.compte },
-    { k: 'myestp', t: T.d_e2, lien: cfg.agenda },
-    { k: 'assos', t: T.d_e3, lien: cfg.assos }
+    { k: 'compte', t: T.d_e1 },
+    { k: 'myestp', t: T.d_e2 },
+    { k: 'assos', t: T.d_e3 }
   ];
   var toutFait = function (e) { return e.compte && e.myestp && e.assos; };
 
@@ -69,7 +73,7 @@
     var c = mk('div', 'demarrage-carte' + (flottante ? ' guide-carte' : ''));
     if (flottante) {
       var img = mk('img', 'guide-bati');
-      img.src = cfg.bati; img.alt = ''; img.width = 110; img.height = 128;
+      img.src = BATI; img.alt = ''; img.width = 110; img.height = 128;
       c.appendChild(img);
     }
     var h = mk('h2', 'demarrage-t', flottante ? T.g1_t : T.d_titre);
@@ -84,7 +88,7 @@
       var li = mk('li');
       var a = mk(fait || bloque ? 'span' : 'a', 'demarrage-etape' + (fait ? ' fait' : '') + (bloque ? ' bloque' : ''));
       if (!fait && !bloque) {
-        a.href = x.lien;
+        a.href = LIENS[x.k];
         if (!suivante) { suivante = a; a.classList.add('suivante'); }
         a.addEventListener('click', function () { if (fermer) fermer(true); });
       }
