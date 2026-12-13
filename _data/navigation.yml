@@ -17,10 +17,10 @@
   titre_de: "Presse"
   lien: /presse/
   rubrique: presse
-- titre: Stages
-  titre_en: "Internships"
-  titre_it: "Stage"
-  titre_de: "Praktika"
+- titre: Offres
+  titre_en: "Jobs"
+  titre_it: "Offerte"
+  titre_de: "Jobs"
   lien: /stages/
 - titre: Évènements
   titre_en: "Events"
