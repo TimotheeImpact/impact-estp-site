@@ -48,6 +48,14 @@ layout: default
     {%- if presentation != "" %}
     <p class="intro">{{ presentation }}</p>
     {%- endif %}
+    {%- if site.supabase_url != "" %}
+    {%- comment -%} Suivre : ses offres, évènements et actualités arrivent dans l'agenda et en notification (assets/js/fiche-entreprise.js). {%- endcomment %}
+    <p class="co-suivre">
+      <button type="button" class="btn primary co-suivre-btn" aria-pressed="false" hidden>{{ t.page_entreprise.suivre }}</button>
+      <a class="btn primary co-suivre-lien" href="{{ p | append: '/mon-profil/' | relative_url }}" data-retour>{{ t.page_entreprise.suivre }}</a>
+      <span class="co-suivre-n" hidden></span>
+    </p>
+    {%- endif %}
   </div>
   <span class="plate big co-plate{% if src.logo == "" %} plate-text{% endif %}">
     {%- if src.logo != "" %}<img src="{{ '/assets/img/logos/' | append: src.logo | relative_url }}" alt="{{ src.nom }}">{% else %}{{ src.nom }}{% endif -%}

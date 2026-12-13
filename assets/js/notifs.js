@@ -153,6 +153,35 @@
     }).catch(function () { b.disabled = false; message(txt('erreur'), 'erreur'); });
   };
 
+  // Ce que l'élève reçoit (SQL 24). Pas de ligne = tout est coché.
+  var SUJETS = ['assos', 'entreprises', 'offres', 'rappels'];
+  var choix = $('nt-choix');
+  var cases = choix ? choix.querySelectorAll('input[data-sujet]') : [];
+  var reglages = function () {
+    if (!choix) return;
+    api('/rest/v1/notifs_reglages?select=' + SUJETS.join(',')).then(function (r) {
+      if (!r.ok) return null; // SQL 24 pas encore collé
+      return r.json();
+    }).then(function (rows) {
+      if (!rows) return;
+      var x = rows[0] || {};
+      cases.forEach(function (c) { c.checked = x[c.getAttribute('data-sujet')] !== false; });
+      choix.hidden = false;
+    }).catch(function () { /* rien */ });
+  };
+  cases.forEach(function (c) {
+    c.addEventListener('change', function () {
+      var s = lire();
+      if (!s) return;
+      var corps = { etudiant_id: s.user.id };
+      cases.forEach(function (k) { corps[k.getAttribute('data-sujet')] = k.checked; });
+      api('/rest/v1/notifs_reglages?on_conflict=etudiant_id', {
+        method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(corps)
+      }).then(function (r) { if (!r.ok) throw new Error('reglages'); message(txt('reglage_ok'), 'ok'); })
+        .catch(function () { c.checked = !c.checked; message(txt('erreur'), 'erreur'); });
+    });
+  });
+
   $('nt-activer').addEventListener('click', activer);
   $('nt-couper').addEventListener('click', couper);
   $('nt-tester').addEventListener('click', tester);
@@ -178,7 +207,7 @@
     if (role === 'entreprise') return;
     if (lire()) {
       // On n'affiche le bloc que si la base est prête (SQL 19 collé).
-      api('/rest/v1/notifs_abonnements?select=id&limit=1').then(function (r) { if (r.ok) demarrer(); }).catch(function () { /* rien */ });
+      api('/rest/v1/notifs_abonnements?select=id&limit=1').then(function (r) { if (r.ok) { demarrer(); reglages(); } }).catch(function () { /* rien */ });
       return;
     }
     if (++essais < 20) window.setTimeout(attendre, 500);

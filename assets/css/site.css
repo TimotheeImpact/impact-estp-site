@@ -1947,9 +1947,9 @@ body.plein-ecran > footer, body.plein-ecran footer { display: none; }
 .co-chiffres dd { color: var(--ink-soft); }
 .co-perso-pro { margin: 14px 0 0; font-size: 0.9rem; }
 .co-perso-pro a { color: var(--ink-soft); }
-.co-suivre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 22px; }
-.co-suivre-txt { flex: 1 1 260px; margin: 0; }
-.co-suivre-n { font-weight: 700; }
+.co-suivre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 18px 0 0; }
+.co-suivre[hidden] { display: none; }
+.co-suivre-n { color: var(--ink-soft); font-size: .92rem; }
 .co-suivre-btn[aria-pressed="true"] { border-color: var(--leaf); color: var(--leaf-ink); }
 .co-q-titre { font-size: var(--step-1); font-weight: 800; margin: 26px 0 12px; }
 .co-q-liste { list-style: none; padding: 0; display: grid; gap: 12px; }
@@ -2291,6 +2291,10 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .notifs .compte-bloc-t { margin: 0 0 6px; }
 .notifs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
 .notifs-actions [hidden] { display: none; }
+.notifs-choix { border: 0; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.notifs-choix legend { font-weight: 600; margin: 0 0 8px; padding: 0; width: 100%; }
+.notifs-choix label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.notifs-choix input { accent-color: var(--leaf); margin: 0; }
 .notifs.notifs-ok { padding-block: 14px; }
 
 /* ---------- Appli installée : barre d'onglets en bas façon Instagram (_includes/barre-appli.html, assets/js/appli.js) ----------
@@ -2679,6 +2683,21 @@ html:not(.a-compte) .assos-creer { display: none; }
 .e-stat-bas { color: #d9534f; }
 .e-stats-note { grid-column: 1 / -1; margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
 
+/* Bien démarrer en 3 touches (assets/js/demarrage.js) : en haut de l'accueil et de Mon profil, et au premier lancement de l'appli */
+.demarrage { margin: 0 0 22px; }
+.demarrage-carte:not(.guide-carte) { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px 12px; }
+.demarrage-t { font-size: 1.15rem; margin: 0 0 12px; }
+.guide-carte .demarrage-t { margin: 4px 0 6px; }
+.demarrage-etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.demarrage-etape { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; text-align: left; }
+a.demarrage-etape:hover { border-color: var(--leaf); }
+.demarrage-etape.suivante { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg); }
+.demarrage-etape.fait { color: var(--ink-soft); font-weight: 500; }
+.demarrage-etape.bloque { opacity: .5; }
+.demarrage-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .9rem; border: 1.5px solid currentColor; }
+.demarrage-etape.fait .demarrage-n { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+.demarrage-plus-tard { margin-top: 6px; }
+.demarrage-carte:not(.guide-carte) .demarrage-plus-tard { display: block; margin: 8px 0 0 auto; }
 /* Accueil : invitation à créer un compte (visiteurs sans compte) */
 .accueil-compte { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin: 4px 0 28px; padding: 22px 26px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
 .accueil-compte-txt { font-size: 1.15rem; line-height: 1.35; }
