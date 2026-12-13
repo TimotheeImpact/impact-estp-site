@@ -677,6 +677,8 @@ compte:
   connexion_titre: Anmelden oder Konto erstellen
   connexion_texte: 'Kein Passwort: E-Mail eingeben, Link erhalten, klicken, angemeldet. Wenn du noch kein Konto hast, wird es automatisch erstellt.'
   envoyer_lien: Anmeldelink zusenden
+  code_label: "Oder gib den Code aus der E-Mail ein"
+  code_bouton: "Code bestätigen"
   google: "Weiter mit Google"
   ou_mail: "oder mit deiner E-Mail"
   connexion_note: Mit dem Erstellen eines Kontos bist du einverstanden, dass der Verein Impact ESTP deine E-Mail und dein Profil speichert, wie in der <a href="%lien%">Datenschutzerklärung</a> beschrieben.
@@ -789,13 +791,15 @@ compte:
     bv_vote: "Deine Stimme zur Frage der Woche wurde gezählt. Danke!"
     bv_annee: "Dein Impact-Jahr ist fertig: Teile es in deiner Story."
     bv_avec: "mit"
-    lien_expire: Dieser Anmeldelink ist abgelaufen. Fordere unten einen neuen an.
-    lien_invalide: Dieser Anmeldelink funktioniert nicht mehr. Fordere unten einen neuen an.
+    lien_expire: "Dieser Link ist abgelaufen: Hochschul-Postfächer öffnen ihn manchmal vor dir, um ihn zu prüfen. Gib stattdessen den Code aus derselben E-Mail ein oder fordere einen neuen Link an."
+    lien_invalide: "Dieser Link funktioniert nicht mehr: Hochschul-Postfächer öffnen ihn manchmal vor dir, um ihn zu prüfen. Gib stattdessen den Code aus derselben E-Mail ein oder fordere einen neuen Link an."
     mail_invalide: Gib eine gültige E-Mail-Adresse ein.
     envoi_en_cours: Wird gesendet…
     trop_de_demandes: Zu viele Anfragen auf einmal. Warte eine Minute und versuche es erneut.
     erreur_envoi: Der Link konnte nicht gesendet werden. Prüfe deine Adresse und versuche es erneut.
-    lien_envoye: 'Erledigt: Schau in dein Postfach (%mail%) und klicke auf den Link. Prüfe auch den Spam-Ordner.'
+    lien_envoye: "Erledigt: Schau in dein Postfach (%mail%). Klicke auf den Link oder gib den Code unten ein. Prüfe auch den Spam-Ordner."
+    code_faux: "Dieser Code funktioniert nicht oder ist abgelaufen. Prüfe die E-Mail-Adresse oder fordere einen neuen Link an."
+    code_court: "Gib den 6-stelligen Code aus der E-Mail ein."
     erreur_reseau: Gerade keine Verbindung möglich. Prüfe dein Netzwerk und versuche es erneut.
     erreur_chargement: Dein Profil konnte nicht geladen werden. Lade die Seite neu.
     prenom_requis: Gib deinen Vornamen ein.

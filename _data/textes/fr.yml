@@ -666,6 +666,8 @@ compte:
   connexion_titre: Se connecter ou créer son compte
   connexion_texte: 'Pas de mot de passe : indique ton e-mail, tu reçois un lien, tu cliques, tu es connecté. Si tu n''as pas encore de compte, il se crée tout seul.'
   envoyer_lien: Recevoir mon lien de connexion
+  code_label: "Ou saisis le code reçu dans le mail"
+  code_bouton: "Valider le code"
   google: "Continuer avec Google"
   ou_mail: "ou avec ton e-mail"
   connexion_note: En créant un compte, tu acceptes que l'association Impact ESTP conserve ton e-mail et ton profil, comme expliqué dans la <a href="%lien%">politique de confidentialité</a>.
@@ -778,13 +780,15 @@ compte:
     bv_vote: "Ton vote à la question de la semaine est compté. Merci !"
     bv_annee: "Ton année Impact est prête : partage-la en story."
     bv_avec: "avec"
-    lien_expire: Ce lien de connexion a expiré. Demande-en un nouveau ci-dessous.
-    lien_invalide: Ce lien de connexion ne fonctionne plus. Demande-en un nouveau ci-dessous.
+    lien_expire: "Ce lien a expiré : les messageries d'école l'ouvrent parfois avant toi pour le vérifier. Saisis plutôt le code reçu dans le même mail, ou demande un nouveau lien."
+    lien_invalide: "Ce lien ne fonctionne plus : les messageries d'école l'ouvrent parfois avant toi pour le vérifier. Saisis plutôt le code reçu dans le même mail, ou demande un nouveau lien."
     mail_invalide: Indique une adresse e-mail valide.
     envoi_en_cours: Envoi en cours…
     trop_de_demandes: Trop de demandes d'un coup. Attends une minute et réessaie.
     erreur_envoi: Le lien n'a pas pu être envoyé. Vérifie ton adresse et réessaie.
-    lien_envoye: 'C''est parti : regarde ta boîte mail (%mail%) et clique sur le lien. Pense à vérifier les spams.'
+    lien_envoye: "C'est parti : regarde ta boîte mail (%mail%). Clique sur le lien ou saisis le code ci-dessous. Pense à vérifier les spams."
+    code_faux: "Ce code ne marche pas ou a expiré. Vérifie l'adresse mail, ou demande un nouveau lien."
+    code_court: "Saisis le code à 6 chiffres du mail."
     erreur_reseau: Connexion impossible pour l'instant. Vérifie ton réseau et réessaie.
     erreur_chargement: Ton profil n'a pas pu être chargé. Recharge la page.
     prenom_requis: Indique ton prénom.

@@ -93,6 +93,13 @@
           <button type="submit" class="btn primary">{{ c.envoyer_lien }}</button>
         </div>
         <p class="full compte-msg" id="c-msg-connexion" role="status" aria-live="polite" hidden></p>
+        <div class="full compte-code" id="c-code-bloc" hidden>
+          <div class="field">
+            <label for="c-code">{{ c.code_label }}</label>
+            <input type="text" id="c-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
+          </div>
+          <div class="actions"><button type="button" class="btn" id="c-code-ok">{{ c.code_bouton }}</button></div>
+        </div>
         <p class="full compte-petit">{{ c.connexion_note | replace: "%lien%", lien_conf }}</p>
       </fieldset>
     </form>

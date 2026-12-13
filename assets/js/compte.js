@@ -65,10 +65,39 @@
   var msgConnexion = $('c-msg-connexion');
   var champMail = $('c-mail');
 
+  // Connexion par code : les messageries d'école (Outlook / Microsoft 365) ouvrent le lien avant l'élève
+  // pour le vérifier, ce qui le « consomme ». Le même mail contient un code à saisir ici.
+  var blocCode = $('c-code-bloc');
+  var champCode = $('c-code');
+  var memoMail = function (m) { try { if (m) window.localStorage.setItem('impact-mail-connexion', m); return window.localStorage.getItem('impact-mail-connexion') || ''; } catch (e) { return m || ''; } };
+  var montrerCode = function () { if (blocCode) blocCode.hidden = false; };
+  var verifierCode = function () {
+    var mail = (champMail.value || '').trim() || memoMail();
+    var code = (champCode.value || '').replace(/\D/g, '');
+    if (!mail || !champMail.checkValidity()) { message(msgConnexion, txt('mail_invalide'), 'erreur'); champMail.focus(); return; }
+    if (code.length < 6) { message(msgConnexion, txt('code_court'), 'erreur'); champCode.focus(); return; }
+    var b = $('c-code-ok');
+    b.disabled = true;
+    message(msgConnexion, txt('envoi_en_cours'));
+    sb.auth.verifyOtp({ email: mail, token: code, type: 'email' })
+      .then(function (r) {
+        b.disabled = false;
+        if (r.error) { message(msgConnexion, txt('code_faux'), 'erreur'); return; }
+        message(msgConnexion, '');
+      })
+      .catch(function () { b.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+  };
+  if (champCode) {
+    $('c-code-ok').addEventListener('click', verifierCode);
+    champCode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verifierCode(); } });
+  }
+
   // Erreur renvoyée par le lien magique (lien expiré, déjà utilisé…)
   if (hash.has('error')) {
     var code = hash.get('error_code') || '';
     message(msgConnexion, code === 'otp_expired' ? txt('lien_expire') : txt('lien_invalide'), 'erreur');
+    if (champMail && !champMail.value) champMail.value = memoMail();
+    montrerCode();
     if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
@@ -88,6 +117,8 @@
             message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
             return;
           }
+          memoMail(mail);
+          montrerCode();
           message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
         })
         .catch(function () { bouton.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });

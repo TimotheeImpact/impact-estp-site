@@ -676,6 +676,8 @@ compte:
   connexion_titre: Accedi o crea il tuo account
   connexion_texte: 'Nessuna password: inserisci la tua e-mail, ricevi un link, clicchi e sei dentro. Se non hai ancora un account, viene creato in automatico.'
   envoyer_lien: Ricevi il link di accesso
+  code_label: "Oppure inserisci il codice ricevuto per e-mail"
+  code_bouton: "Conferma il codice"
   google: "Continua con Google"
   ou_mail: "oppure con la tua e-mail"
   connexion_note: Creando un account, accetti che l'associazione Impact ESTP conservi la tua e-mail e il tuo profilo, come spiegato nell'<a href="%lien%">informativa sulla privacy</a>.
@@ -788,13 +790,15 @@ compte:
     bv_vote: "Il tuo voto alla domanda della settimana è stato contato. Grazie!"
     bv_annee: "Il tuo anno Impact è pronto: condividilo in una storia."
     bv_avec: "con"
-    lien_expire: Questo link di accesso è scaduto. Richiedine uno nuovo qui sotto.
-    lien_invalide: Questo link di accesso non funziona più. Richiedine uno nuovo qui sotto.
+    lien_expire: "Questo link è scaduto: le caselle della scuola a volte lo aprono prima di te per controllarlo. Inserisci invece il codice ricevuto nella stessa e-mail, o richiedi un nuovo link."
+    lien_invalide: "Questo link non funziona più: le caselle della scuola a volte lo aprono prima di te per controllarlo. Inserisci invece il codice ricevuto nella stessa e-mail, o richiedi un nuovo link."
     mail_invalide: Inserisci un indirizzo e-mail valido.
     envoi_en_cours: Invio in corso…
     trop_de_demandes: Troppe richieste in una volta. Aspetta un minuto e riprova.
     erreur_envoi: Non è stato possibile inviare il link. Controlla l'indirizzo e riprova.
-    lien_envoye: 'Fatto: controlla la tua casella (%mail%) e clicca sul link. Guarda anche nello spam.'
+    lien_envoye: "Fatto: controlla la tua casella (%mail%). Clicca sul link o inserisci il codice qui sotto. Guarda anche nello spam."
+    code_faux: "Questo codice non funziona o è scaduto. Controlla l'indirizzo e-mail, o richiedi un nuovo link."
+    code_court: "Inserisci il codice a 6 cifre dell'e-mail."
     erreur_reseau: Connessione impossibile al momento. Controlla la rete e riprova.
     erreur_chargement: Non è stato possibile caricare il profilo. Ricarica la pagina.
     prenom_requis: Inserisci il tuo nome.

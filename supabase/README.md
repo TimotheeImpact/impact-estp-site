@@ -47,8 +47,11 @@ Sujet : Ton lien de connexion Impact ESTP
 <h2>Ton lien de connexion</h2>
 <p>Clique sur ce lien pour te connecter à ton compte Impact ESTP :</p>
 <p><a href="{{ .ConfirmationURL }}">Me connecter</a></p>
-<p>Ce lien est valable une heure. Si tu n'as rien demandé, ignore ce mail.</p>
+<p>Ou saisis ce code sur la page Mon profil : <b style="font-size:22px;letter-spacing:4px">{{ .Token }}</b></p>
+<p>Ce lien et ce code sont valables une heure. Si tu n'as rien demandé, ignore ce mail.</p>
 ```
+
+Le code `{{ .Token }}` est indispensable (12 déc. 2026) : les messageries d'école (Outlook / Microsoft 365, dont @estp.fr) ouvrent le lien avant l'élève pour le vérifier, ce qui le rend « expiré ». L'élève saisit alors le code dans Mon profil.
 
 Fais la même chose pour le modèle **Confirm signup** (premier mail d'un nouvel élève).
 
