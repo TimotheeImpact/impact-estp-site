@@ -579,6 +579,25 @@
       $('e-page-stats').textContent = stats.join(' · ');
       afficherQuestions(d.questions);
     }).catch(function () { message(msg, txt('erreur_reseau'), 'erreur'); });
+    // Tableau de bord privé (supabase/22-assos-comptes.sql, mes_stats_entreprise) : 30 jours, tendance sur les 30 jours d'avant.
+    sb.rpc('mes_stats_entreprise').then(function (r) {
+      var x = (r.data || [])[0];
+      if (r.error || !x) return;
+      var poser = function (id, n, avant, ajout) {
+        $(id).textContent = Number(n || 0).toLocaleString(document.documentElement.lang || 'fr');
+        var d = $(id + '-d'), texte = '';
+        if (ajout != null) { if (Number(ajout) > 0) texte = '+' + ajout; }
+        else if (Number(avant) > 0) { var pc = Math.round((Number(n) - Number(avant)) * 100 / Number(avant)); texte = (pc > 0 ? '+' : '') + pc + ' %'; }
+        else if (Number(n) > 0) texte = '';
+        d.textContent = texte;
+        d.className = 'e-stat-d' + (texte.charAt(0) === '+' ? ' e-stat-haut' : texte.charAt(0) === '-' ? ' e-stat-bas' : '');
+      };
+      poser('e-st-vues', x.vues, x.vues_avant);
+      poser('e-st-clics', x.clics, x.clics_avant);
+      poser('e-st-cand', x.candidatures, x.candidatures_avant);
+      poser('e-st-abonnes', x.abonnes, null, x.abonnes_30j);
+      $('e-stats').hidden = false;
+    }).catch(function () { /* SQL 22 pas encore collé */ });
   };
 
   var chargerTout = function () {

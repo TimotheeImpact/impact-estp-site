@@ -8,7 +8,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign ag = t.agenda -%}
-<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
+<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" data-fiche-asso="{{ p | append: '/assos/fiche/' | relative_url }}" hidden>
   <script type="application/json" id="agenda-textes">{{ ag.js | jsonify }}</script>
   <header class="agenda-tete">
     <h2 class="agenda-titre" id="t-agenda">{{ ag.titre }}</h2>
@@ -24,6 +24,7 @@
     <label class="agenda-cal agenda-cal-cours"><input type="checkbox" value="cours" checked><span>{{ ag.cal_cours }}</span></label>
     <label class="agenda-cal agenda-cal-secteur"><input type="checkbox" value="secteur" checked><span>{{ ag.cal_secteur }}</span></label>
     <label class="agenda-cal agenda-cal-assos"><input type="checkbox" value="assos" checked><span>{{ ag.cal_assos }}</span></label>
+    <label class="agenda-cal agenda-cal-autres"><input type="checkbox" value="autres" checked><span>{{ ag.cal_autres }}</span></label>
   </div>
 
   <p class="agenda-prochain" id="agenda-prochain" hidden></p>
@@ -32,6 +33,7 @@
 
   <div class="agenda-journee" id="agenda-journee" role="tabpanel" aria-live="polite">
     <ol class="agenda-liste" id="agenda-liste"></ol>
+    <ul class="agenda-autres" id="agenda-autres" hidden></ul>
     <p class="agenda-rien" id="agenda-rien" hidden></p>
   </div>
 

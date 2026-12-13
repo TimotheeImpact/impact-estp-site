@@ -1,0 +1,148 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign a = t.assos_espace -%}
+{%- assign mode = page.assos_espace -%}
+{%- comment -%}
+  Espace des assos (Timo 13 déc. 2026) : liste publique, page de chaque asso, gestion par l'équipe, liens de revendication.
+  Tout est rempli par assets/js/assos-espace.js (aucun HTML écrit depuis le script). Base : supabase/18-assos.sql + 22-assos-comptes.sql.
+  Modes : liste (/assos/), fiche (/assos/fiche/?id=…), gerer (/assos/gerer/), rejoindre (/assos/rejoindre/?c=…).
+{%- endcomment -%}
+<div class="ae" id="ae" data-mode="{{ mode }}"
+  data-fiche="{{ p | append: '/assos/fiche/' | relative_url }}"
+  data-gerer="{{ p | append: '/assos/gerer/' | relative_url }}"
+  data-rejoindre="{{ p | append: '/assos/rejoindre/' | relative_url | absolute_url }}"
+  data-compte="{{ p | append: '/mon-profil/' | relative_url }}"
+  data-langue="{{ page.lang | default: 'fr' }}">
+  <script type="application/json" id="ae-textes">{{ a | jsonify }}</script>
+
+{%- if mode == "liste" %}
+  <div class="page-head ent-tete">
+    <h1>{{ page.title }}</h1>
+    <a class="ent-compte" href="{{ p | append: '/assos/gerer/' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ a.gerer }}</a>
+  </div>
+  <div class="ae-filtres">
+    <label class="visually-hidden" for="ae-cherche">{{ a.chercher }}</label>
+    <input type="search" id="ae-cherche" placeholder="{{ a.chercher }}" autocomplete="off">
+    <div class="ae-puces" id="ae-campus" role="group" aria-label="{{ a.campus }}">
+      <button type="button" data-campus="" aria-pressed="true">{{ a.toutes }}</button>
+      <button type="button" data-campus="cachan" aria-pressed="false">{{ a.camp_cachan }}</button>
+      <button type="button" data-campus="troyes" aria-pressed="false">{{ a.camp_troyes }}</button>
+      <button type="button" data-campus="dijon" aria-pressed="false">{{ a.camp_dijon }}</button>
+      <button type="button" data-campus="orleans" aria-pressed="false">{{ a.camp_orleans }}</button>
+    </div>
+  </div>
+  <ul class="ae-grille" id="ae-grille" aria-live="polite"></ul>
+  <p class="ae-vide" id="ae-vide" hidden>{{ a.aucune }}</p>
+
+{%- elsif mode == "fiche" %}
+  <article class="ae-fiche" id="ae-fiche" hidden>
+    <header class="ae-tete">
+      <span class="ae-logo ae-logo-grand" id="ae-logo" aria-hidden="true"></span>
+      <div class="ae-tete-txt">
+        <h1 class="ae-nom" id="ae-nom"></h1>
+        <p class="ae-meta" id="ae-meta"></p>
+        <p class="ae-chiffres" id="ae-chiffres"></p>
+      </div>
+      <div class="ae-tete-actions">
+        <button type="button" class="btn primary small ae-suivre" id="ae-suivre" aria-pressed="false">{{ a.suivre }}</button>
+        <a class="btn small" id="ae-gerer" href="{{ p | append: '/assos/gerer/' | relative_url }}" hidden>{{ a.titre_gerer }}</a>
+      </div>
+    </header>
+    <p class="ae-desc" id="ae-desc"></p>
+    <p class="ae-liens" id="ae-liens"></p>
+    <section class="ae-bloc" aria-labelledby="ae-t-evts"><h2 class="ae-bloc-t" id="ae-t-evts">{{ a.a_venir }}</h2><ul class="ae-evts" id="ae-evts"></ul></section>
+    <section class="ae-bloc" aria-labelledby="ae-t-sond" id="ae-b-sond" hidden><h2 class="ae-bloc-t" id="ae-t-sond">{{ a.sondages }}</h2><div id="ae-sondages"></div></section>
+    <section class="ae-bloc" aria-labelledby="ae-t-ann"><h2 class="ae-bloc-t" id="ae-t-ann">{{ a.annonces }}</h2><ul class="ae-annonces" id="ae-annonces"></ul></section>
+  </article>
+  <p class="ae-vide" id="ae-vide" hidden>{{ a.introuvable }}</p>
+
+{%- elsif mode == "gerer" %}
+  <div class="page-head ent-tete">
+    <h1 id="ae-g-titre">{{ a.titre_gerer }}</h1>
+    <a class="ent-compte" id="ae-g-voir" href="#" hidden>{{ a.voir_page }}</a>
+  </div>
+  <div class="ae-g" id="ae-g" hidden>
+    <label class="visually-hidden" for="ae-g-choix">{{ a.titre_gerer }}</label>
+    <select class="ae-g-choix" id="ae-g-choix" hidden></select>
+    <div class="ae-onglets" role="tablist" id="ae-onglets">
+      <button type="button" role="tab" data-onglet="page" aria-selected="true">{{ a.page }}</button>
+      <button type="button" role="tab" data-onglet="evts" aria-selected="false">{{ a.evenements }}</button>
+      <button type="button" role="tab" data-onglet="ann" aria-selected="false">{{ a.annonces }}</button>
+      <button type="button" role="tab" data-onglet="sond" aria-selected="false">{{ a.sondages }}</button>
+      <button type="button" role="tab" data-onglet="equipe" aria-selected="false">{{ a.equipe }}</button>
+    </div>
+
+    <section class="ae-panneau" data-panneau="page" role="tabpanel">
+      <form class="assos-form ae-form" id="ae-f-page" novalidate>
+        <div class="full ae-logo-ligne">
+          <span class="ae-logo ae-logo-grand" id="ae-g-logo" aria-hidden="true"></span>
+          <label class="btn small ae-logo-btn">{{ a.logo }}<input type="file" id="ae-g-fichier" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <p class="ae-chiffres" id="ae-g-abonnes"></p>
+        </div>
+        <label class="full">{{ a.nom }}<input type="text" id="ae-p-nom" maxlength="80" required></label>
+        <label class="full">{{ a.description }}<textarea id="ae-p-desc" maxlength="1500" rows="5"></textarea></label>
+        <label>{{ a.campus }}<select id="ae-p-campus"><option value="cachan">{{ a.camp_cachan }}</option><option value="troyes">{{ a.camp_troyes }}</option><option value="dijon">{{ a.camp_dijon }}</option><option value="orleans">{{ a.camp_orleans }}</option><option value="tous">{{ a.camp_tous }}</option></select></label>
+        <label>{{ a.categorie }}<select id="ae-p-cat"><option value="bde">{{ a.cat_bde }}</option><option value="fete">{{ a.cat_fete }}</option><option value="sport">{{ a.cat_sport }}</option><option value="culture">{{ a.cat_culture }}</option><option value="cuisine">{{ a.cat_cuisine }}</option><option value="pro">{{ a.cat_pro }}</option><option value="solidarite">{{ a.cat_solidarite }}</option><option value="international">{{ a.cat_international }}</option><option value="autre">{{ a.cat_autre }}</option></select></label>
+        <label>{{ a.instagram }}<input type="url" id="ae-p-insta" maxlength="300" placeholder="https://instagram.com/…"></label>
+        <label>{{ a.site_web }}<input type="url" id="ae-p-site" maxlength="300" placeholder="https://"></label>
+        <label class="full">{{ a.lien_inscription }}<input type="url" id="ae-p-inscr" maxlength="400" placeholder="https://"></label>
+        <p class="full"><button type="submit" class="btn primary small">{{ a.enregistrer }}</button></p>
+      </form>
+    </section>
+
+    <section class="ae-panneau" data-panneau="evts" role="tabpanel" hidden>
+      <form class="assos-form ae-form" id="ae-f-evt" novalidate>
+        <label class="full">{{ a.e_titre }}<input type="text" id="ae-e-titre" maxlength="120" required></label>
+        <label>{{ a.e_date }}<input type="date" id="ae-e-date" required></label>
+        <label>{{ a.e_lieu }}<input type="text" id="ae-e-lieu" maxlength="120"></label>
+        <label>{{ a.e_debut }}<input type="time" id="ae-e-h1" required></label>
+        <label>{{ a.e_fin }}<input type="time" id="ae-e-h2" required></label>
+        <label class="full">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://"></label>
+        <label class="full">{{ a.e_desc }}<textarea id="ae-e-desc" maxlength="1500" rows="3"></textarea></label>
+        <p class="full"><button type="submit" class="btn primary small">{{ a.publier }}</button></p>
+      </form>
+      <ul class="ae-g-liste" id="ae-g-evts"></ul>
+    </section>
+
+    <section class="ae-panneau" data-panneau="ann" role="tabpanel" hidden>
+      <form class="assos-form ae-form" id="ae-f-ann" novalidate>
+        <label class="full">{{ a.a_texte }}<textarea id="ae-a-texte" maxlength="1000" rows="3" required></textarea></label>
+        <label class="full">{{ a.a_lien }}<input type="url" id="ae-a-lien" maxlength="400" placeholder="https://"></label>
+        <p class="full"><button type="submit" class="btn primary small">{{ a.publier }}</button></p>
+      </form>
+      <ul class="ae-g-liste" id="ae-g-ann"></ul>
+    </section>
+
+    <section class="ae-panneau" data-panneau="sond" role="tabpanel" hidden>
+      <form class="assos-form ae-form" id="ae-f-sond" novalidate>
+        <label class="full">{{ a.s_question }}<input type="text" id="ae-s-q" maxlength="200" required></label>
+        <div class="full ae-s-options" id="ae-s-options"></div>
+        <p class="full ae-s-actions"><button type="button" class="btn small" id="ae-s-plus">{{ a.s_ajouter }}</button><button type="submit" class="btn primary small">{{ a.publier }}</button></p>
+      </form>
+      <ul class="ae-g-liste" id="ae-g-sond"></ul>
+    </section>
+
+    <section class="ae-panneau" data-panneau="equipe" role="tabpanel" hidden>
+      <ul class="ae-g-liste" id="ae-g-equipe"></ul>
+      <p class="ae-s-actions"><button type="button" class="btn primary small" id="ae-inviter" hidden>{{ a.inviter }}</button><button type="button" class="btn small" id="ae-quitter">{{ a.quitter }}</button></p>
+      <p class="ae-petit" id="ae-invite-lien" hidden></p>
+    </section>
+  </div>
+  <div class="contact-box ae-g-vide" id="ae-g-vide" hidden>
+    <p><b>{{ a.aucune_asso }}</b> {{ a.aucune_aide }}</p>
+  </div>
+
+{%- elsif mode == "rejoindre" %}
+  <div class="page-head"><h1 id="ae-r-titre">{{ page.title }}</h1></div>
+  <div class="contact-box ae-r" id="ae-r">
+    <p id="ae-r-msg" role="status" aria-live="polite"></p>
+    <a class="btn primary" id="ae-r-btn" href="{{ p | append: '/assos/gerer/' | relative_url }}" hidden>{{ a.ouvrir }}</a>
+  </div>
+{%- endif %}
+
+  <div class="contact-box ae-connexion" id="ae-connexion" hidden>
+    <p id="ae-connexion-txt">{% if mode == "gerer" %}{{ a.connexion_gerer }}{% elsif mode == "rejoindre" %}{{ a.r_connexion }}{% else %}{{ a.connexion }}{% endif %}</p>
+    <a class="btn primary" id="ae-connexion-btn" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ a.se_connecter }}</a>
+  </div>
+  <p class="compte-msg" id="ae-msg" role="status" aria-live="polite" hidden></p>
+</div>
