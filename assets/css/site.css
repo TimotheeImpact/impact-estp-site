@@ -2542,3 +2542,16 @@ html:not(.a-compte) .off-tri { display: none; }
 .assos-connexion { display: none; }
 html:not(.a-compte) .assos-connexion { display: block; }
 html:not(.a-compte) .assos-creer { display: none; }
+
+/* Aperçu privé « agenda partenaire » (_layouts/apercu-agenda.html) */
+.agenda-alumni { --ag: #3c8f7c; }
+.agenda-cal-alumni { --c: #3c8f7c; }
+.apercu-agenda .agenda-cal { cursor: default; color: var(--ink); border-color: var(--c); }
+.apercu-agenda .agenda-cal span::before { background: var(--c); }
+.apercu-jour { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin: 16px 0 8px; }
+.apercu-inscr { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--ag); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ag) 45%, transparent); white-space: nowrap; }
+.apercu-inscr:hover { background: color-mix(in srgb, var(--ag) 14%, transparent); }
+.apercu-chips { list-style: none; padding: 0; margin: 10px 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.apercu-chip { display: inline-block; font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); }
+.apercu-chip.on { border-color: #3c8f7c; background: color-mix(in srgb, #3c8f7c 16%, transparent); color: var(--ink); }
+.apercu-etapes { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--ink-soft); }
