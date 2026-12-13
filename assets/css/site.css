@@ -2678,3 +2678,10 @@ html:not(.a-compte) .assos-creer { display: none; }
 .e-stat-haut { color: var(--leaf); }
 .e-stat-bas { color: #d9534f; }
 .e-stats-note { grid-column: 1 / -1; margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
+
+/* Accueil : invitation à créer un compte (visiteurs sans compte) */
+.accueil-compte { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin: 4px 0 28px; padding: 22px 26px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.accueil-compte-txt { font-size: 1.15rem; line-height: 1.35; }
+.accueil-compte-txt b { font-weight: 700; }
+.a-compte .accueil-compte { display: none; }
+@media (max-width: 600px) { .accueil-compte { padding: 18px; } .accueil-compte .btn { width: 100%; justify-content: center; } }

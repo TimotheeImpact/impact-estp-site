@@ -8,6 +8,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign ta = t.annuaire -%}
 {%- assign tst = site.data.textes_etudiants[page.lang].annuaire | default: site.data.textes_etudiants.fr.annuaire -%}
+{%- include entreprises-visibles.html -%}
 {%- assign fiches = site.entreprises | sort_natural: "nom" -%}
 {%- assign zones_presentes = fiches | map: "zone" | compact | uniq -%}
 {%- assign avec_offre = site.data.offres_stage | map: "entreprise_id" | compact | uniq -%}
@@ -16,6 +17,8 @@
 {%- assign nb_reseau = 0 -%}{%- assign nb_part = 0 -%}{%- assign nb_relais = 0 -%}
 {%- capture cartes -%}
   {%- for e in fiches %}
+  {%- assign e_cle = "|" | append: e.slug | append: "|" %}
+  {%- unless ent_visibles contains e_cle %}{% continue %}{% endunless %}
   {%- include trad.html doc=e %}
   {%- assign e_secteur = tr.secteur | default: e.secteur %}
   {%- assign e_itv = site.interviews | where: "entreprise_id", e.slug %}
@@ -47,7 +50,7 @@
   </a></li>
   {%- endfor %}
 {%- endcapture -%}
-{%- if fiches.size > 3 %}
+{%- if ent_nb > 3 %}
 <div class="evt-filters co-filtres" id="co-filtres" role="group" aria-label="{{ ta.filtres_aria }}">
   {%- if nb_offre > 0 %}
   <div class="filters" data-co="stage" role="group" aria-label="{{ tst.stage }}">
@@ -95,7 +98,7 @@
     </div>
   </div>
 </div>
-<p class="count" id="co-count" aria-live="polite" data-un="{{ ta.un }}" data-plusieurs="{{ ta.n }}" data-aucun="{{ ta.aucune }}" data-reset="{{ ta.reinitialiser }}">{{ fiches.size }} {{ ta.n }}</p>
+<p class="count" id="co-count" aria-live="polite" data-un="{{ ta.un }}" data-plusieurs="{{ ta.n }}" data-aucun="{{ ta.aucune }}" data-reset="{{ ta.reinitialiser }}">{{ ent_nb }} {{ ta.n }}</p>
 {%- endif %}
 <ul class="co-grid" id="co-grille">
   {{- cartes }}

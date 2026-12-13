@@ -1,0 +1,15 @@
+{%- comment -%}
+  Entreprises montrées dans l'annuaire : au moins une interview (en ligne ou prévue), une offre en cours,
+  des offres annoncées (offres_bientot) ou un partenariat. Les autres fiches restent en ligne, sans apparaître dans la liste.
+  Résultat : ent_visibles = « |slug1|slug2| », ent_nb = nombre d'entreprises montrées.
+{%- endcomment -%}
+{%- assign _ev_offre = site.data.offres_stage | map: "entreprise_id" | compact | uniq -%}
+{%- assign ent_visibles = "|" -%}{%- assign ent_nb = 0 -%}
+{%- for _e in site.entreprises %}
+  {%- assign _ev_ok = false %}
+  {%- assign _ev_itv = site.interviews | where: "entreprise_id", _e.slug %}
+  {%- if _ev_itv.size > 0 or _e.partenaire %}{% assign _ev_ok = true %}{% endif %}
+  {%- if _ev_offre contains _e.slug %}{% assign _ev_ok = true %}{% endif %}
+  {%- if _e.offres_bientot and _e.offres_bientot != "" %}{% assign _ev_ok = true %}{% endif %}
+  {%- if _ev_ok %}{% assign ent_visibles = ent_visibles | append: _e.slug | append: "|" %}{% assign ent_nb = ent_nb | plus: 1 %}{% endif %}
+{%- endfor -%}

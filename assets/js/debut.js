@@ -36,6 +36,8 @@
     if (window.sessionStorage.getItem('apercu-appli') === '1') appli = true;
   } catch (e) {}
   if (appli) racine.className += ' en-appli';
+  // Site ouvert dans le navigateur d'un téléphone (pas l'appli) : pas de lecture automatique des vidéos (Timo, 13 déc. 2026).
+  if (!appli && window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 900px)').matches) racine.className += ' tel-site';
   if (appli) {
     try {
       // Au lancement, un élève connecté arrive sur son agenda (onglet Agenda), pas sur l'accueil (Timo, 12 déc. 2026).

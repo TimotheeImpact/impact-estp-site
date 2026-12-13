@@ -4,7 +4,7 @@
   'use strict';
   var videos = Array.prototype.slice.call(document.querySelectorAll('.reel-video'));
   if (!videos.length) return;
-  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calme = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('tel-site');
   var jouer = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () { /* lecture refusée : l'image reste */ }); };
 
   if (!calme && 'IntersectionObserver' in window) {

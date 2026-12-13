@@ -335,6 +335,8 @@
 
   var obs = null;
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Site dans le navigateur d'un téléphone : rien ne démarre tout seul, un appui lance la vidéo.
+  var tel = document.documentElement.classList.contains('tel-site');
   if ('IntersectionObserver' in window) {
     obs = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) {
@@ -343,7 +345,7 @@
         var i = cartes.indexOf(c);
         if (e.isIntersecting && e.intersectionRatio > 0.6) {
           c.classList.remove('en-pause');
-          if (!calme) jouer(v); else if (!v.src) v.src = v.getAttribute('data-src');
+          if (!calme && !tel) jouer(v); else { if (!v.src) v.src = v.getAttribute('data-src'); if (tel && v.paused) c.classList.add('en-pause'); }
           // Préparer le suivant ; recharger un tour quand on approche de la fin.
           var suiv = cartes[i + 1];
           if (suiv) { var vs = suiv.querySelector('video'); if (!vs.src) { vs.src = vs.getAttribute('data-src'); vs.preload = 'auto'; } }

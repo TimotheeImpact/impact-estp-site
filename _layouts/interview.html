@@ -56,9 +56,9 @@ layout: default
     <div class="player{% if src.apercu %} player-avec-apercu{% elsif reel_f %} player-avec-reel{% endif %}" data-youtube="{{ ytid }}" data-titre="{{ page.title | escape }}">
       <button type="button" aria-label="{{ t.interview.lire }} {{ page.title | escape }}">
         {%- if src.apercu %}
-        <video class="player-apercu" id="player-apercu" src="{{ '/assets/video/' | append: src.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: src.apercu | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
+        <video class="player-apercu" id="player-apercu" src="{{ '/assets/video/' | append: src.apercu | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: src.apercu | append: '.jpg' | relative_url }}" data-auto muted loop playsinline preload="none" width="640" height="360" aria-hidden="true"></video>
         {%- elsif reel_f %}
-        <video class="player-reel" src="{{ '/assets/video/' | append: reel_f | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: reel_f | append: '.jpg' | relative_url }}" autoplay muted loop playsinline preload="auto" width="540" height="960" aria-hidden="true"></video>
+        <video class="player-reel" src="{{ '/assets/video/' | append: reel_f | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: reel_f | append: '.jpg' | relative_url }}" data-auto muted loop playsinline preload="none" width="540" height="960" aria-hidden="true"></video>
         {%- else %}
         <img src="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" width="480" height="360">
         {%- endif %}
