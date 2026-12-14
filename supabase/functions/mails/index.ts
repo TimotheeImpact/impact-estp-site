@@ -137,7 +137,7 @@ async function statut(id: number) {
 }
 
 type Offre = { id: string; cle: string; entreprise: string; titre: Record<Langue, string>; lieu: string };
-const CLES: Record<string, string> = { Stage: 'stage', Alternance: 'alternance', 'Premier emploi': 'emploi' };
+const CLES: Record<string, string> = { Stage: 'stage', 'Stage 1A': 'stage', 'Stage 2A': 'stage', TFE: 'stage', Alternance: 'alternance', 'Premier emploi': 'emploi' };
 
 async function hebdo() {
   const r = await fetch(`${SITE}/offres.json`, { headers: { 'Cache-Control': 'no-cache' } });

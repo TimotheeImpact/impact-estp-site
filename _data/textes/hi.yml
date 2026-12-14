@@ -69,7 +69,7 @@ pied:
   mentions: कानूनी सूचना
   confidentialite: गोपनीयता
   qr_alt: Instagram खाते impact.estp का QR कोड
-  qr_texte: हमें मैसेज करना है? स्कैन करो, हम सुबह 4 बजे भी जवाब देते हैं।
+  qr_texte: "Instagram पर Impact ESTP को फ़ॉलो करने के लिए स्कैन करें।"
   pour_entreprises: कंपनियों के लिए
 carte:
   a_venir: शूटिंग जल्द
@@ -387,6 +387,8 @@ formulaire:
     l: गैप ईयर
   - v: Jeune diplômé
     l: नया ग्रेजुएट
+  - v: "Alumni"
+    l: "पूर्व छात्र (ESTP ग्रेजुएट)"
   annees_equipe:
   - v: 1re année
     l: पहला वर्ष
@@ -418,8 +420,12 @@ formulaire:
     l: अन्य
   je_cherche: मैं ढूँढ रहा हूँ
   recherches:
-  - v: Stage
-    l: इंटर्नशिप
+  - v: "Stage 1A"
+    l: "पहले वर्ष की इंटर्नशिप (6 सप्ताह)"
+  - v: "Stage 2A"
+    l: "दूसरे वर्ष की इंटर्नशिप (9 सप्ताह)"
+  - v: "TFE"
+    l: "अंतिम वर्ष प्रोजेक्ट (TFE)"
   - v: Alternance
     l: वर्क-स्टडी
   - v: Premier emploi
@@ -694,7 +700,7 @@ contact:
   choisis_objet: विषय चुनो ताकि तुम्हारा संदेश सीधे टीम के सही व्यक्ति तक पहुँचे।
   email_texte: ईमेल पसंद है? यहाँ लिखो
   reseaux_titre: हमें मैसेज करना है?
-  reseaux_texte: 'यह रहा हमारा Insta: हम सुबह 4 बजे भी मैसेज पढ़ते हैं। सूट-टाई वाले हो? हम LinkedIn पर भी हैं।'
+  reseaux_texte: "आप हमें Instagram या LinkedIn पर भी लिख सकते हैं।"
 profil:
   label: सदस्य क्षेत्र · जल्द
   titre: तुम्हारा Impact क्षेत्र जल्द आ रहा है
@@ -1838,6 +1844,11 @@ agenda:
     annule: रद्द
     vue_mois: महीना देखो
     toutes_assos: सभी क्लब
+    tes_assos: "आपके क्लब"
+    autres_assos_t: "बाकी सभी"
+    chercher_asso: "क्लब खोजें"
+    n_a_venir: "%n आने वाले"
+    aucune_asso: "कोई क्लब नहीं मिला"
     plus: "+%n"
     en_cours: अभी, %h तक
     dans_min: "%n मिनट में"
@@ -1983,6 +1994,7 @@ notifs:
   c_entreprises: कंपनियाँ
   c_offres: ऑफ़र
   c_rappels: रिमाइंडर
+  c_cours: "कक्षाएँ"
   activer: सूचनाएँ चालू करो
   tester: टेस्ट भेजो
   couper: बंद करो
@@ -2148,6 +2160,7 @@ assos_espace:
   cat_autre: अन्य
   maintenant: मेरी टीम
   partager: शेयर करो
+  copier_lien: "लिंक कॉपी करें"
   membre_dire: मैं सदस्य हूँ
   membre_attente: अनुरोध क्लब को भेजा गया
   membre_oui: सदस्य
@@ -2175,6 +2188,7 @@ assos_espace:
 types_compte:
   eleve: छात्र
   asso: क्लब
+  alumni: "पूर्व छात्र"
   entreprise: कंपनी
   aria: खाते का प्रकार
 billets:

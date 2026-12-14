@@ -271,7 +271,14 @@
         t = ok ? txt('pli_reponses').replace('%n', rempli) : txt('pli_facultatif');
         if (!ok) etat.classList.add('neutre');
       } else if (vis) { ok = vis.checked; t = ok ? txt('pli_visible') : txt('pli_invisible'); }
-      else {
+      else if (d.id === 'c-g-presenter') {
+        // Partie sans champ obligatoire (LinkedIn, un mot sur toi, CV) : jamais « Complet » tant qu'elle est vide.
+        var cvOk = (form.elements.cv && form.elements.cv.files && form.elements.cv.files.length) || ($('c-cv-actuel') && !$('c-cv-actuel').hidden);
+        var faits = [form.elements.linkedin && form.elements.linkedin.value.trim(), form.elements.presentation && form.elements.presentation.value.trim(), cvOk].filter(Boolean).length;
+        ok = faits === 3;
+        t = ok ? txt('pli_complet') : faits ? txt('pli_reponses').replace('%n', faits) : txt('pli_facultatif');
+        if (!faits) etat.classList.add('neutre');
+      } else {
         var n = manquantsDans(d);
         ok = n === 0;
         t = ok ? txt('pli_complet') : (n === 1 ? txt('pli_reste_un') : txt('pli_reste').replace('%n', n));
@@ -311,6 +318,13 @@
     choisirValeur(form.elements.dispo_mois, dispo ? dispo[2] : '');
     choisirValeur(form.elements.dispo_annee, dispo ? dispo[1] : '');
     choisirValeur(selEcole, d.ecole || '');
+    // Nouveau compte créé avec le bouton « Alumni » : année et école préremplies.
+    try {
+      if (!d.annee && window.localStorage.getItem('impact-type-compte') === 'alumni') {
+        choisirValeur(form.elements.annee, 'Alumni');
+        if (!d.ecole) choisirValeur(selEcole, 'ESTP (Cachan, Dijon, Orléans, Troyes)');
+      }
+    } catch (e) { /* rien */ }
     if (ecoleAutre) ecoleAutre.value = d.ecole_autre || '';
     var cherche = d.recherche || [];
     form.querySelectorAll('input[name="recherche"]').forEach(function (c) { c.checked = cherche.indexOf(c.value) !== -1; });

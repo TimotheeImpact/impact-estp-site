@@ -69,7 +69,7 @@ pied:
   mentions: Yasal bilgiler
   confidentialite: Gizlilik
   qr_alt: impact.estp Instagram hesabının QR kodu
-  qr_texte: Mesaj atmak ister misin? Tara, gece 4'te bile cevap veriyoruz.
+  qr_texte: "Impact ESTP'yi Instagram'da takip etmek için tara."
   pour_entreprises: Şirketler için
 carte:
   a_venir: Çekim yakında
@@ -387,6 +387,8 @@ formulaire:
     l: Ara yıl
   - v: Jeune diplômé
     l: Yeni mezun
+  - v: "Alumni"
+    l: "Mezun (ESTP)"
   annees_equipe:
   - v: 1re année
     l: 1. sınıf
@@ -418,8 +420,12 @@ formulaire:
     l: Diğer
   je_cherche: Aradığım
   recherches:
-  - v: Stage
-    l: Bir staj
+  - v: "Stage 1A"
+    l: "1. yıl stajı (6 hafta)"
+  - v: "Stage 2A"
+    l: "2. yıl stajı (9 hafta)"
+  - v: "TFE"
+    l: "Bitirme projesi (TFE)"
   - v: Alternance
     l: Bir çıraklık
   - v: Premier emploi
@@ -694,7 +700,7 @@ contact:
   choisis_objet: Mesajın doğrudan ekipteki doğru kişiye ulaşsın diye konusunu seç.
   email_texte: 'E-postayı mı tercih edersin? Şu adrese yaz:'
   reseaux_titre: Bize mesaj atar mısın?
-  reseaux_texte: 'İşte Insta''mız: mesajları gece 4''te bile okuyoruz. Daha takım elbise kravat tarzı mısın? LinkedIn''de de varız.'
+  reseaux_texte: "Bize Instagram veya LinkedIn üzerinden de yazabilirsin."
 profil:
   label: Üye alanı · Yakında
   titre: Impact alanın yakında geliyor
@@ -1838,6 +1844,11 @@ agenda:
     annule: İptal edildi
     vue_mois: Ayı gör
     toutes_assos: Tüm kulüpler
+    tes_assos: "Kulüplerin"
+    autres_assos_t: "Diğerleri"
+    chercher_asso: "Kulüp ara"
+    n_a_venir: "%n yaklaşan"
+    aucune_asso: "Kulüp bulunamadı"
     plus: "+%n"
     en_cours: Şu an, %h saatine kadar
     dans_min: "%n dk içinde"
@@ -1983,6 +1994,7 @@ notifs:
   c_entreprises: Şirketler
   c_offres: İlanlar
   c_rappels: Hatırlatmalar
+  c_cours: "Dersler"
   activer: Bildirimleri aç
   tester: Test gönder
   couper: Kapat
@@ -2148,6 +2160,7 @@ assos_espace:
   cat_autre: Diğer
   maintenant: Ekibim
   partager: Paylaş
+  copier_lien: "Bağlantıyı kopyala"
   membre_dire: Üyeyim
   membre_attente: Talep kulübe gönderildi
   membre_oui: Üye
@@ -2175,6 +2188,7 @@ assos_espace:
 types_compte:
   eleve: Öğrenci
   asso: Kulüp
+  alumni: "Mezun"
   entreprise: Şirket
   aria: Hesap türü
 billets:

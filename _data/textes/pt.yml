@@ -69,7 +69,7 @@ pied:
   mentions: Aviso legal
   confidentialite: Privacidade
   qr_alt: Código QR da conta de Instagram impact.estp
-  qr_texte: Mandas mensagem? Digitaliza, respondemos até às 4 da manhã.
+  qr_texte: "Digitaliza para seguir a Impact ESTP no Instagram."
   pour_entreprises: Para empresas
 carte:
   a_venir: Gravação em breve
@@ -387,6 +387,8 @@ formulaire:
     l: Ano sabático
   - v: Jeune diplômé
     l: Recém-diplomado
+  - v: "Alumni"
+    l: "Alumni (diplomado ESTP)"
   annees_equipe:
   - v: 1re année
     l: 1.º ano
@@ -418,8 +420,12 @@ formulaire:
     l: Outro
   je_cherche: Procuro
   recherches:
-  - v: Stage
-    l: Um estágio
+  - v: "Stage 1A"
+    l: "Estágio do 1.º ano (6 semanas)"
+  - v: "Stage 2A"
+    l: "Estágio do 2.º ano (9 semanas)"
+  - v: "TFE"
+    l: "Projeto final de curso (TFE)"
   - v: Alternance
     l: Uma alternância
   - v: Premier emploi
@@ -694,7 +700,7 @@ contact:
   choisis_objet: Escolhe o assunto da tua mensagem para que chegue diretamente à pessoa certa da equipa.
   email_texte: Preferes e-mail? Escreve para
   reseaux_titre: Mandas-nos mensagem?
-  reseaux_texte: 'Aqui está o nosso Insta: lemos as mensagens até às 4 da manhã. Mais de fato e gravata? Também estamos no LinkedIn.'
+  reseaux_texte: "Também podes escrever-nos no Instagram ou no LinkedIn."
 profil:
   label: Área de membros · Brevemente
   titre: O teu espaço Impact chega em breve
@@ -1838,6 +1844,11 @@ agenda:
     annule: Cancelado
     vue_mois: Ver o mês
     toutes_assos: Todas as associações
+    tes_assos: "As tuas associações"
+    autres_assos_t: "Todas as outras"
+    chercher_asso: "Procurar uma associação"
+    n_a_venir: "%n a seguir"
+    aucune_asso: "Nenhuma associação encontrada"
     plus: "+%n"
     en_cours: Agora, até às %h
     dans_min: Daqui a %n min
@@ -1983,6 +1994,7 @@ notifs:
   c_entreprises: Empresas
   c_offres: Ofertas
   c_rappels: Lembretes
+  c_cours: "Aulas"
   activer: Ativar as notificações
   tester: Enviar um teste
   couper: Desativar
@@ -2148,6 +2160,7 @@ assos_espace:
   cat_autre: Outro
   maintenant: A minha equipa
   partager: Partilhar
+  copier_lien: "Copiar a ligação"
   membre_dire: Sou membro
   membre_attente: Pedido enviado à associação
   membre_oui: Membro
@@ -2175,6 +2188,7 @@ assos_espace:
 types_compte:
   eleve: Estudante
   asso: Associação
+  alumni: "Alumni"
   entreprise: Empresa
   aria: Tipo de conta
 billets:

@@ -69,7 +69,7 @@ pied:
   mentions: Aviso legal
   confidentialite: Privacidad
   qr_alt: Código QR de la cuenta de Instagram impact.estp
-  qr_texte: "¿Un mensaje? Escanéalo, respondemos hasta a las 4 de la mañana."
+  qr_texte: "Escanea para seguir a Impact ESTP en Instagram."
   pour_entreprises: Para empresas
 carte:
   a_venir: Rodaje próximo
@@ -387,6 +387,8 @@ formulaire:
     l: Año sabático
   - v: Jeune diplômé
     l: Recién titulado
+  - v: "Alumni"
+    l: "Alumni (titulado ESTP)"
   annees_equipe:
   - v: 1re année
     l: 1.er curso
@@ -418,8 +420,12 @@ formulaire:
     l: Otro
   je_cherche: Busco
   recherches:
-  - v: Stage
-    l: Unas prácticas
+  - v: "Stage 1A"
+    l: "Prácticas de 1.er año (6 semanas)"
+  - v: "Stage 2A"
+    l: "Prácticas de 2.º año (9 semanas)"
+  - v: "TFE"
+    l: "Proyecto de fin de estudios (TFE)"
   - v: Alternance
     l: Una formación dual
   - v: Premier emploi
@@ -694,7 +700,7 @@ contact:
   choisis_objet: Elige el asunto de tu mensaje para que llegue directamente a la persona adecuada del equipo.
   email_texte: "¿Prefieres el correo? Escribe a"
   reseaux_titre: "¿Nos escribes por privado?"
-  reseaux_texte: 'Aquí tienes nuestro Insta: leemos los mensajes incluso a las 4 de la mañana. ¿Más de traje y corbata? También estamos en LinkedIn.'
+  reseaux_texte: "También puedes escribirnos por Instagram o LinkedIn."
 profil:
   label: Espacio de miembros · Próximamente
   titre: Tu espacio Impact llega pronto
@@ -1838,6 +1844,11 @@ agenda:
     annule: Anulado
     vue_mois: Ver el mes
     toutes_assos: Todas las asociaciones
+    tes_assos: "Tus asociaciones"
+    autres_assos_t: "Todas las demás"
+    chercher_asso: "Buscar una asociación"
+    n_a_venir: "%n próximos"
+    aucune_asso: "Ninguna asociación encontrada"
     plus: "+%n"
     en_cours: Ahora, hasta las %h
     dans_min: En %n min
@@ -1983,6 +1994,7 @@ notifs:
   c_entreprises: Empresas
   c_offres: Ofertas
   c_rappels: Recordatorios
+  c_cours: "Clases"
   activer: Activar las notificaciones
   tester: Enviar una prueba
   couper: Desactivar
@@ -2148,6 +2160,7 @@ assos_espace:
   cat_autre: Otro
   maintenant: Mi equipo
   partager: Compartir
+  copier_lien: "Copiar el enlace"
   membre_dire: Soy miembro
   membre_attente: Solicitud enviada a la asociación
   membre_oui: Miembro
@@ -2175,6 +2188,7 @@ assos_espace:
 types_compte:
   eleve: Estudiante
   asso: Asociación
+  alumni: "Alumni"
   entreprise: Empresa
   aria: Tipo de cuenta
 billets:

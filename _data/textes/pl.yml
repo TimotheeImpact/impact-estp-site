@@ -69,7 +69,7 @@ pied:
   mentions: Nota prawna
   confidentialite: Prywatność
   qr_alt: Kod QR konta Instagram impact.estp
-  qr_texte: Chcesz do nas napisać? Zeskanuj, odpisujemy nawet o 4 rano.
+  qr_texte: "Zeskanuj, aby obserwować Impact ESTP na Instagramie."
   pour_entreprises: Dla firm
 carte:
   a_venir: Nagranie wkrótce
@@ -387,6 +387,8 @@ formulaire:
     l: Rok przerwy
   - v: Jeune diplômé
     l: Absolwent
+  - v: "Alumni"
+    l: "Absolwent ESTP (alumni)"
   annees_equipe:
   - v: 1re année
     l: 1. rok
@@ -418,8 +420,12 @@ formulaire:
     l: Inne
   je_cherche: Szukam
   recherches:
-  - v: Stage
-    l: Stażu
+  - v: "Stage 1A"
+    l: "Stażu na 1. roku (6 tygodni)"
+  - v: "Stage 2A"
+    l: "Stażu na 2. roku (9 tygodni)"
+  - v: "TFE"
+    l: "Pracy dyplomowej (TFE)"
   - v: Alternance
     l: Studiów dualnych
   - v: Premier emploi
@@ -694,7 +700,7 @@ contact:
   choisis_objet: Wybierz temat, by twoja wiadomość trafiła prosto do właściwej osoby w zespole.
   email_texte: Wolisz e-mail? Napisz na
   reseaux_titre: Chcesz do nas napisać?
-  reseaux_texte: 'Oto nasz Insta: czytamy wiadomości nawet o 4 rano. Wolisz garnitur i krawat? Jesteśmy też na LinkedIn.'
+  reseaux_texte: "Możesz też napisać do nas na Instagramie lub LinkedIn."
 profil:
   label: Strefa członków · Wkrótce
   titre: Twoja strefa Impact już wkrótce
@@ -1838,6 +1844,11 @@ agenda:
     annule: Odwołane
     vue_mois: Zobacz miesiąc
     toutes_assos: Wszystkie koła
+    tes_assos: "Twoje koła"
+    autres_assos_t: "Wszystkie pozostałe"
+    chercher_asso: "Szukaj koła"
+    n_a_venir: "%n nadchodzące"
+    aucune_asso: "Nie znaleziono koła"
     plus: "+%n"
     en_cours: Teraz, do %h
     dans_min: Za %n min
@@ -1983,6 +1994,7 @@ notifs:
   c_entreprises: Firmy
   c_offres: Oferty
   c_rappels: Przypomnienia
+  c_cours: "Zajęcia"
   activer: Włącz powiadomienia
   tester: Wyślij test
   couper: Wyłącz
@@ -2148,6 +2160,7 @@ assos_espace:
   cat_autre: Inne
   maintenant: Mój zespół
   partager: Udostępnij
+  copier_lien: "Kopiuj link"
   membre_dire: Jestem członkiem
   membre_attente: Prośba wysłana do koła
   membre_oui: Członek
@@ -2175,6 +2188,7 @@ assos_espace:
 types_compte:
   eleve: Student
   asso: Koło
+  alumni: "Absolwent"
   entreprise: Firma
   aria: Typ konta
 billets:

@@ -4,7 +4,8 @@
 //   POST {mode:"asso_evt", id}       : nouvel évènement d'une asso, à ses abonnés (déclencheur SQL)
 //   POST {mode:"ent_evt", id}        : nouvel évènement d'une entreprise, à ses abonnés (SQL 24)
 //   POST {mode:"ent_actu", id}       : actualité ou recrutement d'une entreprise suivie (SQL 24)
-//   POST {mode:"quotidien"}          : rappels du lendemain + nouvelles offres (pg_cron, 18 h à Paris)
+//   POST {mode:"quotidien"}          : rappels du lendemain + nouvelles offres + cours (pg_cron, 18 h à Paris)
+//                                      cours (SQL 30) : premier cours du lendemain matin, et emploi du temps modifié 2 jours avant
 // Chaque élève choisit ce qu'il reçoit (notifs_reglages, SQL 24 ; pas de ligne = tout).
 // Les appels de la base portent le jeton secret x-impact-jeton (le même que la fonction « mails »).
 // À déployer avec « Verify JWT » décoché (la fonction vérifie elle-même le jeton ou la session).
@@ -26,10 +27,10 @@ const repondre = (corps: unknown, statut = 200) =>
 type Langue = 'fr' | 'en' | 'it' | 'de';
 const prefixe = (l: string) => (l === 'fr' ? '' : '/' + l);
 const T: Record<Langue, Record<string, string>> = {
-  fr: { test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute', annule: '%a : évènement annulé' },
-  en: { test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring', annule: '%a: event cancelled' },
-  it: { test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume', annule: '%a: evento annullato' },
-  de: { test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein', annule: '%a: Veranstaltung abgesagt' },
+  fr: { cours_t: 'Demain %h : %c', salle: 'Salle %s', change_t: 'Emploi du temps modifié : %j', annule_c: 'annulé', ajoute_c: 'nouveau', test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute', annule: '%a : évènement annulé' },
+  en: { cours_t: 'Tomorrow %h: %c', salle: 'Room %s', change_t: 'Timetable changed: %j', annule_c: 'cancelled', ajoute_c: 'new', test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring', annule: '%a: event cancelled' },
+  it: { cours_t: 'Domani %h: %c', salle: 'Aula %s', change_t: 'Orario modificato: %j', annule_c: 'annullato', ajoute_c: 'nuovo', test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume', annule: '%a: evento annullato' },
+  de: { cours_t: 'Morgen %h: %c', salle: 'Raum %s', change_t: 'Stundenplan geändert: %j', annule_c: 'entfällt', ajoute_c: 'neu', test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein', annule: '%a: Veranstaltung abgesagt' },
 };
 const tx = (l: string) => T[(['fr', 'en', 'it', 'de'].includes(l) ? l : 'fr') as Langue];
 
@@ -77,7 +78,7 @@ async function pousser(a: Abo, titre: string, corps: string, url: string, tag: s
   }
 }
 // Réglages des élèves (SQL 24). Pas de ligne, ou table absente : tout est activé.
-type Sujet = 'assos' | 'entreprises' | 'offres' | 'rappels';
+type Sujet = 'assos' | 'entreprises' | 'offres' | 'rappels' | 'cours';
 const coupes = async (ids: string[], sujet: Sujet) => {
   const non = new Set<string>();
   for (let i = 0; i < ids.length; i += 200) {
@@ -246,8 +247,157 @@ async function rappels() {
   return n;
 }
 
+// ---------- Cours MyESTP (SQL 30) ----------
+// Même lecture du calendrier que la fonction « agenda » (lien privé de l'élève, table agendas_eleves).
+const HOTES_ICS = ['connecteur.alcuin.com'];
+const decalageParis = (utc: number) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Paris', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }).formatToParts(new Date(utc)).map((x) => [x.type, x.value]));
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - utc;
+};
+const parisVersUtc = (y: number, mo: number, d: number, h: number, mi: number, s: number) => {
+  const naif = Date.UTC(y, mo - 1, d, h, mi, s);
+  let t = naif - decalageParis(naif);
+  t = naif - decalageParis(t);
+  return t;
+};
+const lireDateIcs = (v: string): { t: number; journee: boolean } | null => {
+  const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/.exec(v.trim());
+  if (!m) return null;
+  if (!m[4]) return { t: parisVersUtc(+m[1], +m[2], +m[3], 0, 0, 0), journee: true };
+  if (m[7]) return { t: Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)), journee: false };
+  return { t: parisVersUtc(+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0)), journee: false };
+};
+const texteIcs = (v: string) => v.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
+type Cours = { d: string; f: string; t: string; l: string };
+const jourDeIso = (t: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date(t));
+// Cours (hors journées entières et cours annulés) rangés par jour de Paris, entre deux dates AAAA-MM-JJ incluses.
+const coursParJour = (ics: string, de: string, a: string) => {
+  const parJour: Record<string, Cours[]> = {};
+  const lignes = ics.replace(/\r\n/g, '\n').replace(/\n[ \t]/g, '').split('\n');
+  let cur: Record<string, string> | null = null;
+  for (const l of lignes) {
+    if (l === 'BEGIN:VEVENT') { cur = {}; continue; }
+    if (l === 'END:VEVENT') {
+      if (cur && cur.DTSTART && (cur.STATUS || '').toUpperCase() !== 'CANCELLED') {
+        const d = lireDateIcs(cur.DTSTART), f = cur.DTEND ? lireDateIcs(cur.DTEND) : null;
+        if (d && !d.journee) {
+          const j = jourDeIso(d.t);
+          if (j >= de && j <= a) {
+            const fin = f ? f.t : d.t + 3600000;
+            (parJour[j] ??= []).push({ d: heureParis(new Date(d.t).toISOString()), f: heureParis(new Date(fin).toISOString()), t: texteIcs(cur.SUMMARY || '').slice(0, 120), l: texteIcs(cur.LOCATION || '').slice(0, 80) });
+          }
+        }
+      }
+      cur = null;
+      continue;
+    }
+    if (!cur) continue;
+    const i = l.indexOf(':');
+    if (i < 0) continue;
+    const cle = l.slice(0, i).split(';')[0].toUpperCase();
+    if (['DTSTART', 'DTEND', 'SUMMARY', 'LOCATION', 'STATUS'].includes(cle)) cur[cle] = l.slice(i + 1);
+  }
+  for (const k of Object.keys(parJour)) parJour[k].sort((x, y) => x.d.localeCompare(y.d) || x.t.localeCompare(y.t));
+  return parJour;
+};
+const lireIcs = async (lien: string) => {
+  let url: URL;
+  try { url = new URL(lien); } catch (_) { return null; }
+  if (url.protocol !== 'https:' || !HOTES_ICS.includes(url.hostname)) return null;
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(10000), redirect: 'follow', headers: { Accept: 'text/calendar' } });
+    if (!r.ok || !HOTES_ICS.includes(new URL(r.url).hostname)) return null;
+    const ics = (await r.text()).slice(0, 5_000_000);
+    return ics.includes('BEGIN:VCALENDAR') ? ics : null;
+  } catch (_) { return null; }
+};
+// Ce qui a changé dans une journée, en une ligne : « Maths 08:30 → 10:15 · Physique 14:00 annulé · nouveau : Anglais 16:00 ».
+const resumeChangement = (avant: Cours[], apres: Cours[], t: Record<string, string>) => {
+  const parts: string[] = [];
+  const reste = [...apres];
+  const ailleurs: Cours[] = [];
+  for (const x of avant) {
+    const i = reste.findIndex((y) => y.t === x.t && y.d === x.d && y.f === x.f && y.l === x.l);
+    if (i >= 0) reste.splice(i, 1); else ailleurs.push(x);
+  }
+  for (const x of ailleurs) {
+    const j = reste.findIndex((y) => y.t === x.t);
+    if (j < 0) { parts.push(`${x.t} ${x.d} ${t.annule_c}`); continue; }
+    const y = reste.splice(j, 1)[0];
+    if (y.d !== x.d || y.f !== x.f) parts.push(`${x.t} ${x.d} → ${y.d}`);
+    if (y.l !== x.l && y.l) parts.push(`${x.t} : ${t.salle.replace('%s', y.l)}`);
+  }
+  for (const y of reste) parts.push(`${t.ajoute_c} : ${y.t} ${y.d}`);
+  return parts.join(' · ');
+};
+const jourLong = (jour: string, l: string) => {
+  const [y, m, d] = jour.split('-').map(Number);
+  try { return new Intl.DateTimeFormat(l, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.UTC(y, m - 1, d, 12))); } catch (_) { return jour; }
+};
+async function coursEleve(etu: string, lien: string, abos: Abo[]) {
+  const ics = await lireIcs(lien);
+  if (!ics) return 0;
+  const j1 = jourParis(1), j2 = jourParis(2), j14 = jourParis(14);
+  const parJour = coursParJour(ics, j1, j14);
+  let n = 0;
+  // 1. La veille : le premier cours du lendemain matin (avant 13 h).
+  const premier = (parJour[j1] ?? [])[0];
+  if (premier && premier.d < '13:00' && (await reserver(`cours_veille:${etu}:${j1}`))) {
+    for (const a of abos) {
+      const t = tx(a.langue);
+      if (await pousser(a, t.cours_t.replace('%h', premier.d).replace('%c', premier.t), premier.l ? t.salle.replace('%s', premier.l) : '', `${SITE}${prefixe(a.langue)}/evenements/`, 'cours-veille')) n++;
+    }
+  }
+  // 2. Changements : chaque jour garde l'emploi du temps que l'élève connaît (cours_reference).
+  //    Un changement est annoncé quand le jour est dans 2 jours ou moins, puis la référence est mise à jour.
+  //    Calendrier vide sur 2 semaines (vacances, panne de l'école) : on ne compare rien.
+  if (!Object.keys(parJour).length) return n;
+  const { data: refs, error } = await sb.from('cours_reference').select('jour, cours').eq('etudiant_id', etu).gte('jour', j1);
+  if (error) return n; // SQL 30 pas encore collé
+  const connu: Record<string, Cours[]> = {};
+  for (const r of refs ?? []) connu[r.jour] = r.cours as Cours[];
+  const aEcrire: { etudiant_id: string; jour: string; cours: Cours[]; maj: string }[] = [];
+  for (let k = 1; k <= 14; k++) {
+    const jour = jourParis(k);
+    const maintenant = parJour[jour] ?? [];
+    const avant = connu[jour];
+    if (!avant) { aEcrire.push({ etudiant_id: etu, jour, cours: maintenant, maj: new Date().toISOString() }); continue; }
+    if (jour > j2 || JSON.stringify(avant) === JSON.stringify(maintenant)) continue;
+    aEcrire.push({ etudiant_id: etu, jour, cours: maintenant, maj: new Date().toISOString() });
+    if (!(await reserver(`cours_change:${etu}:${jour}:${JSON.stringify(maintenant).length}:${maintenant.map((c) => c.d + c.l).join('')}`.slice(0, 200)))) continue;
+    for (const a of abos) {
+      const t = tx(a.langue);
+      const resume = resumeChangement(avant, maintenant, t);
+      if (!resume) continue;
+      if (await pousser(a, t.change_t.replace('%j', jourLong(jour, a.langue)), resume, `${SITE}${prefixe(a.langue)}/evenements/`, `cours-${jour}`)) n++;
+    }
+  }
+  if (aEcrire.length) await sb.from('cours_reference').upsert(aEcrire, { onConflict: 'etudiant_id,jour' });
+  await sb.from('cours_reference').delete().eq('etudiant_id', etu).lt('jour', j1);
+  return n;
+}
+async function cours() {
+  const { data: liens } = await sb.from('agendas_eleves').select('etudiant_id, url');
+  if (!liens?.length) return 0;
+  const abos = await abosDe(liens.map((l) => l.etudiant_id), 'cours');
+  const parEleve: Record<string, Abo[]> = {};
+  for (const a of abos) (parEleve[a.etudiant_id] ??= []).push(a);
+  const file = liens.filter((l) => parEleve[l.etudiant_id]);
+  let n = 0;
+  // Quatre calendriers à la fois, pour ne pas surcharger le serveur de l'école.
+  const travail = async () => {
+    for (let x = file.shift(); x; x = file.shift()) {
+      try { n += await coursEleve(x.etudiant_id, x.url, parEleve[x.etudiant_id]); } catch (e) { console.error('cours', String(e).slice(0, 160)); }
+    }
+  };
+  await Promise.all([travail(), travail(), travail(), travail()]);
+  return n;
+}
+
 type Offre = { id: string; cle: string; entreprise: string; entreprise_id?: string; titre: Record<string, string> };
-const CLES: Record<string, string> = { Stage: 'stage', Alternance: 'alternance', 'Premier emploi': 'emploi' };
+const CLES: Record<string, string> = { Stage: 'stage', 'Stage 1A': 'stage', 'Stage 2A': 'stage', TFE: 'stage', Alternance: 'alternance', 'Premier emploi': 'emploi' };
 async function offres() {
   let liste: Offre[] = [];
   try {
@@ -321,7 +471,8 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'asso_annule' && corps.id) r = await assoAnnule(String(corps.id));
     else if (corps.mode === 'ent_evt' && corps.id) r = await entEvt(String(corps.id));
     else if (corps.mode === 'ent_actu' && corps.id) r = await entActu(String(corps.id));
-    else if (corps.mode === 'quotidien') r = { rappels: await rappels(), offres: await offres() };
+    else if (corps.mode === 'quotidien') r = { rappels: await rappels(), offres: await offres(), cours: await cours() };
+    else if (corps.mode === 'cours') r = { cours: await cours() };
     return repondre({ ok: true, r });
   } catch (err) {
     console.error(err);

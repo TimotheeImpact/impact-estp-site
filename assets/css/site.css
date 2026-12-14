@@ -2,6 +2,8 @@
    filets plutôt qu'ombres, encadrés arrondis aux couleurs du logo.
    Polices hébergées sur le site (aucun appel à Google Fonts). */
 
+/* Drapeaux en emoji (🇲🇦, 🇫🇷…) : Windows ne les dessine pas, on les fournit (Twemoji, CC BY 4.0 ; assets/fonts/LICENSE-twemoji-country-flags.md). */
+@font-face { font-family: "Drapeaux"; font-display: swap; src: url("../fonts/twemoji-country-flags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F; }
 @font-face {
   font-family: "Archivo"; font-style: normal; font-display: swap;
   font-weight: 100 900; font-stretch: 62% 125%;
@@ -45,9 +47,9 @@
   --cta-bg: #0b3e4a;
   --cta-fg: #ffffff;
   --danger: #b42318;
-  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
-  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: "Drapeaux", "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-text: "Drapeaux", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "Drapeaux", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --step--1: 0.8125rem;
   --step-0: 1.0625rem;
   --step-1: 1.3rem;
@@ -2294,6 +2296,17 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .regl-ligne { display: flex; align-items: center; gap: 10px; padding: 9px 4px; cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; color: var(--ink); }
 .regl-ligne > span { flex: 1; }
 .regl-sujets { padding-left: 12px; }
+/* Notifications : sujets repliés tant qu'on n'ouvre pas la flèche. */
+.regl-notifs:not(.ouvert) .regl-sujets { display: none; }
+.regl-notifs-tete { cursor: default; }
+.reglages-site .regl-liste button.regl-plier { flex: 1; width: auto; padding: 0; gap: 6px; }
+.reglages-site .regl-liste button.regl-plier:hover { background: none; }
+.reglages-site .regl-liste button.regl-plier:disabled { cursor: default; }
+.regl-plier:disabled .regl-chev { visibility: hidden; }
+.regl-plier .regl-chev { transition: transform .2s ease; }
+.regl-notifs.ouvert .regl-plier .regl-chev { transform: rotate(90deg); }
+/* La roue ne dépasse jamais de l'écran : on fait défiler son contenu. */
+.reglages-site-panneau { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; }
 .regl-sujets .regl-ligne { padding-block: 6px; font-weight: 500; font-size: 0.86rem; color: var(--ink-soft); }
 .interrupteur { appearance: none; -webkit-appearance: none; flex: none; width: 42px; height: 24px; margin: 0; border-radius: 999px; cursor: pointer; background: radial-gradient(circle at 12px 50%, #fff 8px, transparent 9px), color-mix(in srgb, var(--ink) 28%, transparent); transition: background 0.2s; }
 .interrupteur:checked { background: radial-gradient(circle at 30px 50%, #fff 8px, transparent 9px), var(--leaf); }
@@ -2673,7 +2686,7 @@ html:not(.a-compte) .assos-creer { display: none; }
 .ae-toast[hidden] { display: none; }
 
 /* Connexion : Élève / Asso / Entreprise */
-.types-compte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 6px; }
+.types-compte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 6px; }
 .types-compte button, .types-compte a { all: unset; cursor: pointer; text-align: center; padding: 8px 6px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); }
 .types-compte [aria-pressed="true"] { background: var(--cta-bg); color: var(--cta-fg); }
 .types-compte button:focus-visible, .types-compte a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -2925,3 +2938,61 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 
 /* Hindi : pas d'espacement des lettres (il casse les ligatures du devanagari). */
 html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important; }
+
+/* Mon profil, cartes « Pour toi » (Timo 14 déc) : même taille, tout centré, une icône, l'action en bas. */
+.compte-cote-pli .compte-cote { grid-auto-rows: 1fr; align-items: stretch; }
+.compte-cote-pli .cote-carte { align-items: center; text-align: center; gap: 12px; padding: 22px 20px 20px; min-height: 210px; border-radius: 20px; transition: border-color .2s ease, box-shadow .2s ease; }
+.compte-cote-pli .cote-carte:hover { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+.compte-cote-pli .cote-carte[hidden] { display: none; }
+.cote-ico { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--brand-tint); color: var(--brand); }
+.cote-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.compte-cote-pli .cote-t { font-family: var(--font-display); font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.3; }
+.compte-cote-pli .cote-action { margin-top: auto; align-self: center; min-width: 170px; justify-content: center; }
+.compte-cote-pli .cote-outils { width: 100%; gap: 8px; }
+.compte-cote-pli .cote-outils a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--ink); text-decoration: none; }
+.compte-cote-pli .cote-outils a:hover { border-color: var(--brand); color: var(--brand); }
+.compte-cote-pli .cote-evts, .compte-cote-pli .cote-forum-liste, .compte-cote-pli .cote-questions { width: 100%; text-align: left; }
+.compte-cote-pli .cote-badges-liste { justify-content: center; }
+.compte-cote-pli .cote-form { width: 100%; flex: 1; }
+.compte-cote-pli .cote-form .btn { align-self: center; }
+.compte-cote-pli .cote-form textarea { flex: 1; min-height: 5.5em; }
+.compte-cote-pli .cote-parrain input { text-align: center; }
+.compte-cote-pli .cote-jeu { gap: 12px; }
+.compte-cote-pli .cote-jeu .bati-scene { width: 50px; height: 58px; }
+.compte-cote-pli .cote-jeu .bati-bulle { width: 20px; height: 20px; font-size: 0.75rem; right: -8px; }
+.compte-cote-pli .cote-itw { align-items: center; }
+@media (max-width: 640px) { .compte-cote-pli .compte-cote { grid-auto-rows: auto; } .compte-cote-pli .cote-carte { min-height: 0; } }
+
+/* Fiche d'une asso : bouton Partager (WhatsApp, copier le lien) */
+.ae-partage { position: relative; display: inline-flex; }
+.ae-partager svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ae-partage-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: flex; flex-direction: column; min-width: 170px; padding: 6px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-hover); }
+.ae-partage-menu[hidden] { display: none; }
+.ae-partage-menu a, .ae-partage-menu button { all: unset; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+.ae-partage-menu a:hover, .ae-partage-menu button:hover, .ae-partage-menu a:focus-visible, .ae-partage-menu button:focus-visible { background: var(--paper); }
+
+/* Agenda : choix d'une asso (remplace la liste déroulante) */
+.agenda-asso-choix { position: relative; margin-left: auto; }
+.agenda-asso-btn { display: inline-flex; align-items: center; gap: 8px; max-width: 240px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.agenda-asso-btn:hover, .agenda-asso-btn[aria-expanded="true"] { border-color: var(--brand); }
+.agenda-filtre-actif .agenda-asso-btn { border-color: #d9822b; background: color-mix(in srgb, #d9822b 10%, var(--sheet)); }
+.agenda-asso-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda-asso-chev { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--ink-soft); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.agenda-asso-logo { --aa: var(--brand); display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; overflow: hidden; background: var(--aa); color: #fff; font: 700 0.66rem/1 var(--font-display); letter-spacing: 0.02em; }
+.agenda-asso-logo-img { background: #fff; }
+.agenda-asso-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.agenda-asso-logo-tout { background: var(--brand-tint); }
+.agenda-asso-logo-tout::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: conic-gradient(var(--brand) 0 25%, transparent 0 50%, var(--brand) 0 75%, transparent 0); }
+.agenda-asso-panneau { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(320px, calc(100vw - 32px)); padding: 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-hover); display: flex; flex-direction: column; gap: 6px; }
+.agenda-asso-panneau[hidden] { display: none; }
+.agenda-asso-q { width: 100%; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 0.9rem; }
+.agenda-asso-liste { list-style: none; margin: 0; padding: 0; max-height: min(360px, 55vh); overflow-y: auto; overscroll-behavior: contain; }
+.agenda-asso-sep { padding: 10px 10px 4px; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+.agenda-asso-vide { padding: 12px 10px; font-size: 0.88rem; color: var(--ink-soft); }
+.agenda-asso-opt { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 12px; cursor: pointer; color: var(--ink); }
+.agenda-asso-opt:hover, .agenda-asso-opt:focus-visible { background: var(--paper); }
+.agenda-asso-opt[aria-selected="true"] { background: var(--brand-tint); }
+.agenda-asso-opt .agenda-asso-logo { width: 32px; height: 32px; font-size: 0.72rem; }
+.agenda-asso-opt-t { display: grid; min-width: 0; }
+.agenda-asso-opt-n { font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda-asso-opt-s { font-size: 0.78rem; color: #d9822b; font-weight: 600; }
