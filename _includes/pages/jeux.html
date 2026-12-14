@@ -60,15 +60,35 @@
   <p class="quiz-bref" id="quiz-bref" hidden></p>
   <button type="button" class="jeu-go quiz-suivant" id="quiz-suivant" hidden data-suivant="{{ j.suivant }}" data-fin="{{ j.resultat }}">{{ j.suivant }}</button>
   {%- endif %}
-  <section class="jeux-fin" id="jeux-fin" hidden>
-    <p class="jeux-verdict" id="jeux-verdict" tabindex="-1"></p>
-    <p class="jeux-detail" id="jeux-detail"></p>
-    <div class="jeu-actions">
-      <button type="button" class="jeu-go" id="jeux-partager">{{ j.partager }}</button>
-      <a class="btn" href="{{ p | append: '/jeux/' | relative_url }}">{{ j.autres }}</a>
+  {%- comment -%} Écran de fin plein écran (Timo 14 déc., inspiré des jeux LinkedIn, aux couleurs d'Impact). {%- endcomment %}
+  <button type="button" class="jeu-go jf-rouvrir" id="jeux-rouvrir" hidden>{{ j.resultat }}</button>
+  <section class="jeux-fin" id="jeux-fin" hidden role="dialog" aria-modal="true" aria-labelledby="jeux-verdict">
+    <div class="jf-haut">
+      <a class="jf-fermer" href="{{ p | append: '/jeux/' | relative_url }}" aria-label="{{ j.fermer }}">×</a>
+      <button type="button" class="jf-voir" id="jeux-voir">{{ j.voir_jeu }}</button>
     </div>
-    <p class="jeu-msg" id="jeux-msg" role="status"></p>
+    <p class="jf-num">{{ j[type] }} <span class="jeux-num"></span></p>
+    <p class="jeux-verdict" id="jeux-verdict" tabindex="-1">{{ j.a_demain }}</p>
     <p class="jeu-demain">{{ j.demain }} <b id="jeux-compte"></b></p>
+    <div class="jf-carte">
+      <span class="jf-avatar"><img src="{{ '/assets/img/bati.svg' | relative_url }}" alt="" width="64" height="74"></span>
+      <span class="jf-temps" id="jeux-temps"></span>
+      <p class="jf-titre" id="jeux-titre"></p>
+      <p class="jeux-detail" id="jeux-detail"></p>
+      <p class="jf-serie" id="jeux-serie" hidden></p>
+    </div>
+    <button type="button" class="jf-envoyer" id="jeux-partager"><img src="{{ '/assets/img/ico/avion.svg' | relative_url }}" alt="" width="20" height="20">{{ j.partager }}</button>
+    <p class="jeu-msg" id="jeux-msg" role="status"></p>
+    <div class="jf-autres">
+      <p class="jf-sous">{{ j.du_jour }}</p>
+      <ul>
+      {%- assign liste = "sudoku,mot,quiz,metier" | split: "," -%}
+      {%- for k in liste %}{% if k != type %}
+      {%- if k == "metier" %}{% capture lien %}{{ p | append: '/jeu/' | relative_url }}{% endcapture %}{% else %}{% capture lien %}{{ p | append: '/jeux/' | append: k | append: '/' | relative_url }}{% endcapture %}{% endif %}
+        <li><a href="{{ lien | strip }}" data-tuile="{{ k }}"><img src="{{ '/assets/img/ico/jeu-' | append: k | append: '.svg' | relative_url }}" alt="" width="32" height="32"><span class="jeux-nom">{{ j[k] }}</span><span class="jeux-etat" data-etat-libre="{{ j.jouer }}" data-etat-fait="✓ {{ j.fait }}">{{ j.jouer }}</span></a></li>
+      {%- endif %}{% endfor %}
+      </ul>
+    </div>
   </section>
 {%- endif %}
 </div>

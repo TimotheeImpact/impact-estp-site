@@ -1905,6 +1905,11 @@ jeux:
   chrono: टाइमर
   grille: ग्रिड
   clavier: कीबोर्ड
+  a_demain: "कल मिलते हैं!"
+  fermer: "बंद करें"
+  voir_jeu: "खेल देखें"
+  du_jour: "आज के अन्य खेल"
+  serie: "लगातार {k} दिन"
 aujourdhui:
   profil_t: अपनी प्रोफ़ाइल पूरी करो
   profil_reste_1: एक क्लिक में आवेदन के लिए बस %n जानकारी और।

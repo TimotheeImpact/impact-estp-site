@@ -1708,6 +1708,11 @@ jeux:
   chrono: "Chrono"
   grille: "Grille"
   clavier: "Clavier"
+  a_demain: "À demain !"
+  fermer: "Fermer"
+  voir_jeu: "Voir le jeu"
+  du_jour: "Les autres jeux du jour"
+  serie: "{k} jours de suite"
 
 aujourdhui:
   profil_t: "Complète ton profil"

@@ -65,24 +65,27 @@
     });
   });
 
-  /* ---------- Accueil des jeux ---------- */
-  if (type === 'hub') {
+  /* Tuiles des jeux du jour (accueil et écran de fin) : « Fait » quand la partie du jour est finie */
+  var marquer = function () {
     var metierFini = false;
     try {
       var mj = JSON.parse(window.localStorage.getItem('impact-jeu') || '{}') || {};
       metierFini = !!(mj.jours && mj.jours[n] && mj.jours[n].fini);
     } catch (e) { /* rien */ }
-    var sousMot = document.querySelector('[data-tuile="mot"] .jeux-sous');
-    if (sousMot) sousMot.textContent = sousMot.textContent.replace(/\d+/, String({ facile: 8, moyen: 6, difficile: 4 }[niveau]));
     Array.prototype.forEach.call(document.querySelectorAll('[data-tuile]'), function (a) {
       var k = a.getAttribute('data-tuile');
       var fini = k === 'metier' ? metierFini : !!(memo[k + ':' + n + suffixe] && memo[k + ':' + n + suffixe].fini);
-      if (fini) {
-        a.classList.add('fait');
-        var et = a.querySelector('.jeux-etat');
-        if (et) et.textContent = et.getAttribute('data-etat-fait');
-      }
+      a.classList.toggle('fait', fini);
+      var et = a.querySelector('.jeux-etat');
+      if (et) et.textContent = et.getAttribute(fini ? 'data-etat-fait' : 'data-etat-libre');
     });
+  };
+
+  /* ---------- Accueil des jeux ---------- */
+  if (type === 'hub') {
+    var sousMot = document.querySelector('[data-tuile="mot"] .jeux-sous');
+    if (sousMot) sousMot.textContent = sousMot.textContent.replace(/\d+/, String({ facile: 8, moyen: 6, difficile: 4 }[niveau]));
+    marquer();
     return;
   }
 
@@ -113,24 +116,59 @@
     };
     maj(); setInterval(maj, 1000);
   };
-  var texteVerdict = '', texteDetail = '', textePartage = '';
+  var textePartage = '';
+  // Série : jours de suite où ce jeu (à ce niveau) a été fini ; gardée à part car memo ne garde que 15 jours.
+  var CLE_SERIE = 'impact-jeux-series', idSerie = type + suffixe;
+  var lireSeries = function () {
+    try { return JSON.parse(window.localStorage.getItem(CLE_SERIE) || '{}') || {}; } catch (e) { return {}; }
+  };
+  var compterSerie = function () {
+    var tout = lireSeries(), s = tout[idSerie] || { n: 0, k: 0 };
+    if (s.n === n) return;
+    s.k = s.n === n - 1 ? s.k + 1 : 1;
+    s.n = n;
+    tout[idSerie] = s;
+    try { window.localStorage.setItem(CLE_SERIE, JSON.stringify(tout)); } catch (e) { /* navigation privée */ }
+  };
   var finir = function (gagne, detail, partage) {
     arreter();
     etat.fini = true; etat.gagne = gagne;
     sauver();
+    compterSerie();
     montrerFin(detail, partage);
   };
-  var montrerFin = function (detail, partage) {
-    texteVerdict = etat.gagne ? T.bravo : T.perdu;
-    texteDetail = detail; textePartage = partage;
-    $('jeux-verdict').textContent = texteVerdict;
-    $('jeux-detail').textContent = texteDetail;
-    var f = $('jeux-fin');
-    f.hidden = false;
-    racine.classList.add('termine');
-    compte();
-    setTimeout(function () { f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 250);
+  var fin = $('jeux-fin'), rouvrir = $('jeux-rouvrir');
+  var ouvrirFin = function () {
+    fin.hidden = false;
+    if (rouvrir) rouvrir.hidden = true;
+    document.documentElement.classList.add('jf-ouvert');
+    $('jeux-verdict').focus({ preventScroll: true });
   };
+  var fermerFin = function () {
+    fin.hidden = true;
+    document.documentElement.classList.remove('jf-ouvert');
+    if (rouvrir) rouvrir.hidden = false;
+  };
+  var montrerFin = function (detail, partage) {
+    textePartage = partage;
+    var temps = etat.duree ? mmss(etat.duree) : '';
+    $('jeux-titre').textContent = etat.gagne ? T.bravo : T.perdu;
+    $('jeux-temps').textContent = temps ? '⏱ ' + temps : '';
+    $('jeux-temps').hidden = !temps;
+    $('jeux-detail').textContent = detail === temps ? '' : detail;
+    var s = lireSeries()[idSerie];
+    var serie = $('jeux-serie');
+    var k = s && s.n === n ? s.k : 0;
+    serie.hidden = k < 2;
+    if (k >= 2) serie.textContent = '🔥 ' + String(T.serie || '{k}').replace('{k}', k);
+    racine.classList.add('termine');
+    marquer();
+    compte();
+    ouvrirFin();
+  };
+  $('jeux-voir').addEventListener('click', fermerFin);
+  if (rouvrir) rouvrir.addEventListener('click', ouvrirFin);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fin.hidden) fermerFin(); });
   var bp = $('jeux-partager');
   if (bp) bp.addEventListener('click', function () {
     var adresse = location.origin + location.pathname;

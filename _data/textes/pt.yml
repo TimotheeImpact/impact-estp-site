@@ -1905,6 +1905,11 @@ jeux:
   chrono: Cronómetro
   grille: Grelha
   clavier: Teclado
+  a_demain: "Até amanhã!"
+  fermer: "Fechar"
+  voir_jeu: "Ver o jogo"
+  du_jour: "Os outros jogos do dia"
+  serie: "{k} dias seguidos"
 aujourdhui:
   profil_t: Completa o teu perfil
   profil_reste_1: Só falta %n informação para te candidatares num clique.

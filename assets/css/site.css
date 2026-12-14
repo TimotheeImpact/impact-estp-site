@@ -2132,11 +2132,48 @@ a.agenda-t:hover { text-decoration: underline; }
 .jeux-retour { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: 1.6rem; line-height: 1; }
 .jeux-titre { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; }
 .jeux-num { font-family: var(--font-mono); font-size: .8rem; font-weight: 500; color: var(--ink-soft); }
-.jeux-fin { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); }
+/* Écran de fin plein écran (Timo 14 déc., inspiré des jeux LinkedIn) */
+html.jf-ouvert { overflow: hidden; }
+.jeux-fin { position: fixed; inset: 0; z-index: 400; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: calc(14px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); background: radial-gradient(120% 70% at 50% 0%, #17606f 0%, #0b3e4a 55%, #082f38 100%); color: #fff; animation: jf-monte .38s cubic-bezier(.2, .8, .2, 1) both; }
 .jeux-fin[hidden] { display: none; }
-.jeux-verdict { margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; }
+.jeux-fin > * { width: min(100%, 440px); }
+@keyframes jf-monte { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .jeux-fin { animation: none; } }
+.jf-haut { display: flex; justify-content: space-between; align-items: center; }
+.jf-fermer { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: #fff; text-decoration: none; font-size: 1.9rem; line-height: 1; }
+.jf-fermer:hover { background: rgba(255, 255, 255, .1); }
+.jf-voir { border: 0; background: transparent; color: #fff; font: 700 .95rem/1 var(--font-display); padding: 10px 4px; cursor: pointer; }
+.jf-num { margin: 18px 0 0; font: 600 .95rem/1.2 var(--font-display); color: rgba(255, 255, 255, .8); }
+.jf-num .jeux-num { color: inherit; font-size: inherit; }
+.jeux-verdict { margin: 0; font-family: var(--font-display); font-size: clamp(2.4rem, 11vw, 3.2rem); font-weight: 900; line-height: 1.05; }
 .jeux-verdict:focus { outline: none; }
+.jeux-fin .jeu-demain { color: rgba(255, 255, 255, .82); font-family: var(--font-display); font-weight: 600; }
+.jeux-fin .jeu-demain b { color: #fff; }
+.jf-carte { position: relative; display: grid; justify-items: center; gap: 8px; margin-top: 46px; padding: 52px 22px 22px; border-radius: 22px; background: #fbf8f1; color: #10262e; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .55); }
+.jf-avatar { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 80px; height: 80px; border-radius: 999px; background: #e9f3e2; border: 4px solid #fbf8f1; overflow: hidden; }
+.jf-avatar img { width: 58px; height: auto; margin-top: 12px; }
+.jf-temps { font: 700 .9rem/1 var(--font-mono); padding: 7px 14px; border-radius: 999px; background: #e9f3e2; color: #3f7a27; }
+.jf-temps[hidden] { display: none; }
+.jf-titre { margin: 4px 0 0; font: 800 1.45rem/1.15 var(--font-display); }
 .jeux-detail { margin: 0; font-family: var(--font-mono); font-size: 1.05rem; letter-spacing: .04em; }
+.jeux-detail:empty { display: none; }
+.jf-serie { margin: 0; font: 700 .95rem/1.2 var(--font-display); color: #b3541e; }
+.jf-serie[hidden] { display: none; }
+.jf-envoyer { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: auto; min-width: 180px; align-self: center; padding: 15px 34px; border: 0; border-radius: 999px; background: #fff; color: #0b3e4a; font: 800 1.05rem/1 var(--font-display); cursor: pointer; box-shadow: 0 5px 0 rgba(0, 0, 0, .25); transition: transform .08s, box-shadow .08s; }
+.jf-envoyer:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.jf-envoyer img { width: 20px; height: 20px; }
+.jeux-fin .jeu-msg { margin: 0; min-height: 1.2em; color: #fff; }
+.jf-autres { display: grid; gap: 10px; margin-top: 8px; text-align: left; }
+.jf-sous { margin: 0; font: 700 .85rem/1 var(--font-display); color: rgba(255, 255, 255, .7); text-transform: uppercase; letter-spacing: .06em; }
+.jf-autres ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.jf-autres a { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, .08); color: #fff; text-decoration: none; }
+.jf-autres a:hover { background: rgba(255, 255, 255, .14); }
+.jf-autres img { width: 32px; height: 32px; border-radius: 8px; background: #fff; padding: 3px; }
+.jf-autres .jeux-nom { font-size: 1rem; }
+.jf-autres .jeux-etat { margin: 0; }
+.jf-autres a.fait .jeux-etat { background: rgba(255, 255, 255, .16); color: #fff; }
+.jf-rouvrir { display: block; margin: 8px auto 0; }
+.jf-rouvrir[hidden] { display: none; }
 
 /* Sudoku */
 .sdk-grille { display: grid; grid-template-columns: repeat(6, 1fr); width: min(100%, 420px); margin: 0 auto; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--sheet); }

@@ -1905,6 +1905,11 @@ jeux:
   chrono: Süre
   grille: Tablo
   clavier: Klavye
+  a_demain: "Yarın görüşürüz!"
+  fermer: "Kapat"
+  voir_jeu: "Oyunu gör"
+  du_jour: "Günün diğer oyunları"
+  serie: "Üst üste {k} gün"
 aujourdhui:
   profil_t: Profilini tamamla
   profil_reste_1: Tek tıkla başvurmak için sadece %n bilgi daha.

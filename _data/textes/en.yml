@@ -1718,6 +1718,11 @@ jeux:
   chrono: "Timer"
   grille: "Grid"
   clavier: "Keyboard"
+  a_demain: "See you tomorrow!"
+  fermer: "Close"
+  voir_jeu: "See the game"
+  du_jour: "Today's other games"
+  serie: "{k} days in a row"
 
 aujourdhui:
   profil_t: "Complete your profile"
