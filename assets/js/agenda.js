@@ -148,7 +148,9 @@
     var depuis = new Date(Date.now() - 86400000).toISOString();
     return Promise.all([
       api('/rest/v1/assos_abonnes?select=asso_id').then(json).catch(function () { return []; }),
-      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description,asso_id&statut=eq.publie&fin=gte.' + depuis + '&order=debut.asc&limit=400').then(json),
+      // places et prix (billetterie) arrivent avec le SQL 25 : sans eux, on relit sans ces colonnes.
+      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description,asso_id,places,prix&statut=eq.publie&fin=gte.' + depuis + '&order=debut.asc&limit=400').then(json)
+        .catch(function () { return api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description,asso_id&statut=eq.publie&fin=gte.' + depuis + '&order=debut.asc&limit=400').then(json); }),
       // lien_inscription arrive avec le SQL 22 : sans lui, on se contente du nom.
       api('/rest/v1/assos?select=id,nom,lien_inscription').then(json).catch(function () { return api('/rest/v1/assos?select=id,nom').then(json); })
     ]).then(function (res) {
@@ -163,7 +165,8 @@
         return {
           debut: d, fin: f, journee: false, asso: true, suivie: !!suivies[e.asso_id], assoId: e.asso_id, assoNom: a.nom || '',
           titre: e.titre, lieu: e.lieu || '', ville: '', description: e.description || '',
-          lien: sur(e.lien) || sur(a.lien_inscription)
+          lien: sur(e.lien) || sur(a.lien_inscription),
+          evtId: e.id, places: e.places == null ? null : e.places, prix: e.prix || null, lienEvt: sur(e.lien)
         };
       }).filter(Boolean);
     }).catch(function () { return []; });
@@ -331,7 +334,10 @@
     boite.appendChild(el('p', 'agenda-fiche-q', cap(fJourLong ? fJourLong.format(x.debut) : '') + ' · ' + heure(x.debut) + ' – ' + heure(x.fin) + (x.lieu ? ' · ' + x.lieu : '')));
     if (x.description) boite.appendChild(el('p', 'agenda-fiche-d', x.description));
     var actions = el('p', 'agenda-fiche-actions');
-    if (x.lien) { var a = el('a', 'btn primary small', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
+    // Billetterie des assos (assets/js/billets.js) : billet QR gratuit ou lien HelloAsso ; sinon le lien d'inscription.
+    var B = window.ImpactBillets;
+    var billet = B && x.evtId && B.boutons({ id: x.evtId, titre: x.titre, debut: x.debut, lieu: x.lieu, places: x.places, prix: x.prix, lien: x.lienEvt, asso_nom: x.assoNom }, actions);
+    if (!billet && x.lien) { var a = el('a', 'btn primary small', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
     var base = (({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
     if (base && x.assoId) { var v = el('a', 'btn small', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
     if (x.entreprise && /^[a-z0-9-]{1,120}$/.test(x.entreprise)) { var w = el('a', 'btn small', txt('voir_page')); w.href = base.replace('/assos/fiche/', '/entreprises/') + x.entreprise.replace(/[^a-z0-9-]/g, '') + '/'; actions.appendChild(w); }
