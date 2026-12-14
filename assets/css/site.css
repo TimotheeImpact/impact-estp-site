@@ -2453,6 +2453,8 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .reglages-site .regl-liste a:hover, .reglages-site .regl-liste button:hover { background: var(--paper); }
 .regl-liste a:focus-visible, .regl-liste button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .regl-liste a > span:first-child, .regl-liste button > span:first-child { flex: 1; }
+.reglages-site .regl-liste .regl-sortie { color: #d9534f; margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0; padding-top: 12px; }
+.regl-sortie svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .regl-etat { font-family: var(--font-body, inherit); font-weight: 400; font-size: 0.82rem; color: var(--ink-soft); }
 .regl-etat.regl-oui { color: var(--brand); }
 .regl-chev { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--ink-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -2715,3 +2717,11 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .ico-suivre { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .ico-suivre .i-ok, [aria-pressed="true"] > .ico-suivre .i-plus { display: none; }
 [aria-pressed="true"] > .ico-suivre .i-ok { display: inline; }
+
+/* Page Associations : + Ajouter une asso, Gérer (pictogrammes), demandes en attente (14 déc. 2026) */
+.ae-tete-icos { display: inline-flex; gap: 8px; align-items: center; }
+.ico-trait { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ae-attente { margin: -6px 0 14px; font-size: 0.85rem; color: var(--muted); }
+.ae-dlg { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--sheet); color: var(--ink); width: min(440px, calc(100vw - 24px)); }
+.ae-dlg::backdrop { background: rgba(0, 0, 0, 0.5); }
+.ae-dlg .ae-bloc-t { margin: 0 0 4px; }

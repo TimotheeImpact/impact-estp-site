@@ -18,13 +18,29 @@
 {%- if mode == "liste" %}
   <div class="page-head ent-tete">
     <h1>{{ page.title }}</h1>
-    <a class="ent-compte" href="{{ p | append: '/assos/gerer/' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ a.gerer }}</a>
+    <span class="ae-tete-icos">
+      <a class="btn btn-ico" id="ae-l-gerer" href="{{ p | append: '/assos/gerer/' | relative_url }}" aria-label="{{ a.gerer }}" title="{{ a.gerer }}" hidden><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></a>
+      <button type="button" class="btn primary btn-ico" id="ae-ajouter" aria-label="{{ a.ajouter }}" title="{{ a.ajouter }}"><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </span>
   </div>
+  <p class="ae-attente" id="ae-attente" hidden></p>
+  <dialog class="billet-dlg ae-dlg" id="ae-dlg-ajout" aria-labelledby="ae-ajout-t">
+    <form class="assos-form ae-form" id="ae-f-ajout" method="dialog" novalidate>
+      <h2 class="full ae-bloc-t" id="ae-ajout-t">{{ a.ajouter }}</h2>
+      <label class="full">{{ a.nom }}<input type="text" id="ae-n-nom" maxlength="80" required autocomplete="off"></label>
+      <p class="full ae-petit" id="ae-n-existe" hidden></p>
+      <label>{{ a.campus }}<select id="ae-n-campus"><option value="cachan">{{ a.camp_cachan }}</option><option value="troyes">{{ a.camp_troyes }}</option><option value="dijon">{{ a.camp_dijon }}</option><option value="orleans">{{ a.camp_orleans }}</option><option value="aix">{{ a.camp_aix }}</option><option value="tous">{{ a.camp_tous }}</option></select></label>
+      <label>{{ a.categorie }}<select id="ae-n-cat"><option value="bde">{{ a.cat_bde }}</option><option value="fete">{{ a.cat_fete }}</option><option value="sport">{{ a.cat_sport }}</option><option value="culture">{{ a.cat_culture }}</option><option value="cuisine">{{ a.cat_cuisine }}</option><option value="pro">{{ a.cat_pro }}</option><option value="solidarite">{{ a.cat_solidarite }}</option><option value="international">{{ a.cat_international }}</option><option value="autre" selected>{{ a.cat_autre }}</option></select></label>
+      <label class="full">{{ a.ton_role }}<input type="text" id="ae-n-role" maxlength="40" placeholder="{{ a.ton_role_ex }}"></label>
+      <p class="full ae-s-actions"><button type="button" class="btn small" id="ae-n-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small" id="ae-n-envoyer">{{ a.envoyer }}</button></p>
+    </form>
+  </dialog>
   <div class="ae-filtres">
     <label class="visually-hidden" for="ae-cherche">{{ a.chercher }}</label>
     <input type="search" id="ae-cherche" placeholder="{{ a.chercher }}" autocomplete="off">
     <div class="ae-puces" id="ae-campus" role="group" aria-label="{{ a.campus }}">
       <button type="button" data-campus="" aria-pressed="true">{{ a.toutes }}</button>
+      <button type="button" data-campus="suivies" aria-pressed="false" id="ae-p-suivies" hidden>{{ a.suivies }}</button>
       <button type="button" data-campus="cachan" aria-pressed="false">{{ a.camp_cachan }}</button>
       <button type="button" data-campus="troyes" aria-pressed="false">{{ a.camp_troyes }}</button>
       <button type="button" data-campus="dijon" aria-pressed="false">{{ a.camp_dijon }}</button>

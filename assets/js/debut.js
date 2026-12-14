@@ -9,6 +9,12 @@
   try {
     var _s = JSON.parse(window.localStorage.getItem('sb-unongkmijrgveiwumrmt-auth-token') || 'null');
     if (_s && _s.access_token) racine.className += ' a-compte';
+    // Un compte élève qui a ouvert l'espace entreprise ne doit pas perdre son agenda ni ses assos (14 déc. 2026) :
+    // le rôle « entreprise » n'est gardé que pour un compte créé depuis l'espace entreprise.
+    var _r = window.localStorage.getItem('impact-role');
+    if (_r === 'entreprise' && (!_s || !_s.user || ((_s.user.user_metadata || {}).role !== 'entreprise' && window.localStorage.getItem('impact-entreprise-ok') !== _s.user.id))) {
+      window.localStorage.removeItem('impact-role');
+    }
   } catch (e) {}
 
   // Thème : sombre par défaut (Timo, 2026-12-06). Le choix « Clair » des Paramètres est retenu dans ce navigateur.

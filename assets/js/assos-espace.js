@@ -241,7 +241,8 @@
       vider(grille);
       var q = normal($('ae-cherche').value.trim());
       var l = tout.filter(function (a) {
-        if (campus && a.campus && a.campus !== campus && a.campus !== 'tous') return false;
+        if (campus === 'suivies') { if (!a.suivie) return false; }
+        else if (campus && a.campus && a.campus !== campus && a.campus !== 'tous') return false;
         return !q || normal(a.nom + ' ' + (a.description || '') + ' ' + txt('cat_' + a.categorie)).indexOf(q) !== -1;
       });
       l.forEach(function (a) {
@@ -275,10 +276,63 @@
         dessiner();
       });
     });
+    var choisirPuce = function (valeur) {
+      campus = valeur;
+      $('ae-campus').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-campus') === valeur ? 'true' : 'false'); });
+    };
+    // Paramètres > Mes assos : /assos/?suivies
+    if (session()) {
+      $('ae-p-suivies').hidden = false;
+      if (/[?&]suivies\b/.test(window.location.search)) choisirPuce('suivies');
+      rpc('mes_assos_gerees').then(function (m) { if ((m || []).length) $('ae-l-gerer').hidden = false; }).catch(function () { /* rien */ });
+    }
     listeAssos().then(function (l) {
       tout = (l || []).slice().sort(function (x, y) { return (y.suivie ? 1 : 0) - (x.suivie ? 1 : 0) || (Number(y.abonnes) || 0) - (Number(x.abonnes) || 0) || String(x.nom).localeCompare(String(y.nom), langue); });
       dessiner();
     }).catch(function () { $('ae-vide').hidden = false; });
+
+    /* Bouton + : un président propose une asso absente de la liste ; Impact valide (Table Editor > assos_demandes). */
+    var dlg = $('ae-dlg-ajout');
+    var attente = function () {
+      if (!session()) return;
+      rpc('mes_demandes_assos').then(function (l) {
+        var b = $('ae-attente');
+        b.textContent = (l || []).length ? txt('en_attente').replace('%a', l.map(function (x) { return x.nom; }).join(', ')) : '';
+        b.hidden = !(l || []).length;
+      }).catch(function () { /* SQL 26 pas encore collé */ });
+    };
+    attente();
+    var existante = function (nom) {
+      var n = normal(nom).replace(/[^a-z0-9]+/g, ' ').trim();
+      if (n.length < 3) return null;
+      return tout.filter(function (a) { return normal(a.nom).replace(/[^a-z0-9]+/g, ' ').trim() === n; })[0] || null;
+    };
+    $('ae-ajouter').addEventListener('click', function () {
+      if (!session()) { connexion(); window.location.href = URL_COMPTE; return; }
+      $('ae-f-ajout').reset(); $('ae-n-existe').hidden = true;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      $('ae-n-nom').focus();
+    });
+    $('ae-n-annuler').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+    $('ae-n-nom').addEventListener('input', function () {
+      var a = existante(this.value);
+      $('ae-n-existe').textContent = a ? txt('existe').replace('%a', a.nom) : '';
+      $('ae-n-existe').hidden = !a;
+    });
+    $('ae-f-ajout').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nom = $('ae-n-nom').value.trim().replace(/\s+/g, ' ');
+      if (nom.length < 2) { $('ae-n-nom').focus(); return; }
+      if (existante(nom)) { $('ae-n-nom').focus(); return; }
+      var b = $('ae-n-envoyer'); b.disabled = true;
+      api('/rest/v1/assos_demandes', { method: 'POST', prefer: 'return=minimal', body: {
+        nom_asso: nom, role: $('ae-n-role').value.trim().slice(0, 40), campus: $('ae-n-campus').value, categorie: $('ae-n-cat').value
+      } }).then(function () {
+        dlg.close ? dlg.close() : dlg.removeAttribute('open');
+        message(txt('demande_ok'), 'ok');
+        attente();
+      }).catch(erreur).then(function () { b.disabled = false; });
+    });
     return;
   }
 
