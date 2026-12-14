@@ -1890,7 +1890,10 @@ assos_espace:
   e_debut: "Start"
   e_fin: "End"
   e_lieu: "Place"
-  e_lien: "Sign-up link"
+  e_lien: "HelloAsso or sign-up link"
+  e_places: "Free spots (ticket in the app)"
+  e_prix: "Price (€)"
+  helloasso: "Create my HelloAsso ticketing"
   e_desc: "Description"
   publier: "Publish"
   retirer: "Remove"
@@ -1946,3 +1949,4 @@ types_compte:
   asso: "Club"
   entreprise: "Company"
   aria: "Account type"
+billets: {"prendre": "Get my spot", "mon_billet": "My ticket", "complet": "Full", "reste": "%n spots", "reste1": "1 spot", "payer": "Tickets", "rendre": "Give back my spot", "mes_billets": "My tickets", "scanner": "Scan tickets", "inscrits": "Attendees", "entres": "%e / %n in", "ok": "Welcome", "deja": "Already scanned", "inconnu": "Unknown ticket", "autre": "Ticket for another event", "code": "Ticket code", "valider": "Check", "camera_ko": "Camera unavailable: type the code under the QR.", "connexion": "Log in to get your spot.", "erreur": "That didn't work. Try again.", "fermer": "Close", "aucun": "Nobody yet.", "montrer": "Show this QR code at the entrance."}

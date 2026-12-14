@@ -1880,7 +1880,10 @@ assos_espace:
   e_debut: "Début"
   e_fin: "Fin"
   e_lieu: "Lieu"
-  e_lien: "Lien d'inscription"
+  e_lien: "Lien HelloAsso ou d'inscription"
+  e_places: "Places gratuites (billet dans l'appli)"
+  e_prix: "Prix (€)"
+  helloasso: "Créer ma billetterie HelloAsso"
   e_desc: "Description"
   publier: "Publier"
   retirer: "Retirer"
@@ -1936,3 +1939,4 @@ types_compte:
   asso: "Asso"
   entreprise: "Entreprise"
   aria: "Type de compte"
+billets: {"prendre": "Prendre ma place", "mon_billet": "Mon billet", "complet": "Complet", "reste": "%n places", "reste1": "1 place", "payer": "Billetterie", "rendre": "Rendre ma place", "mes_billets": "Mes billets", "scanner": "Scanner les billets", "inscrits": "Inscrits", "entres": "%e / %n entrés", "ok": "Bienvenue", "deja": "Déjà scanné", "inconnu": "Billet inconnu", "autre": "Billet d'un autre évènement", "code": "Code du billet", "valider": "Valider", "camera_ko": "Caméra indisponible : tape le code sous le QR.", "connexion": "Connecte-toi pour prendre ta place.", "erreur": "Ça n'a pas marché. Réessaie.", "fermer": "Fermer", "aucun": "Personne pour l'instant.", "montrer": "Montre ce QR code à l'entrée."}
