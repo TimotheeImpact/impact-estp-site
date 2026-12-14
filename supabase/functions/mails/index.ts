@@ -294,7 +294,7 @@ async function moderation() {
 // Assos (SQL 18) : alerte à Impact pour chaque demande d'accès, puis mail au membre une fois validé.
 async function assoDemande(id: number) {
   if (!(await reserver(`asso_demande:${id}`, null as unknown as string))) return 'deja';
-  const { data: d } = await sb.from('assos_demandes').select('id, membre_id, asso_id, nom_asso, role').eq('id', id).maybeSingle();
+  const { data: d } = await sb.from('assos_demandes').select('*').eq('id', id).maybeSingle();
   if (!d) return 'introuvable';
   const { data: e } = await sb.from('etudiants').select('prenom, nom').eq('id', d.membre_id).maybeSingle();
   const mail = await mailDe(d.membre_id);
@@ -305,7 +305,7 @@ async function assoDemande(id: number) {
     asso = a?.nom || d.asso_id;
   }
   await envoyer('contact@impactestp.fr', `Asso : demande d'accès (${asso})`,
-    gabarit('fr', '', `<p style="margin:0 0 16px">${qui} (${echap(mail)}) demande à publier les évènements de <b>${echap(asso)}</b>${d.role ? ` (rôle : ${echap(d.role)})` : ''}.</p><p style="margin:0 0 16px">Pour valider : Supabase > Table Editor > <b>assos_demandes</b>, ligne ${d.id} : <b>statut</b> = <b>valide</b> (ou <b>refuse</b>). L'asso et l'accès sont créés tout seuls, et la personne reçoit un mail.</p>`,
+    gabarit('fr', '', `<p style="margin:0 0 16px">${qui} (${echap(mail)}) demande à publier les évènements de <b>${echap(asso)}</b>${d.role ? ` (rôle : ${echap(d.role)})` : ''}.</p>${d.email_asso ? `<p style="margin:0 0 16px">Mail de l'asso : <b>${echap(d.email_asso)}</b></p>` : `<p style="margin:0 0 16px"><b>Pas de mail d'asso indiqué.</b></p>`}<p style="margin:0 0 16px">Pour valider : Supabase > Table Editor > <b>assos_demandes</b>, ligne ${d.id} : <b>statut</b> = <b>valide</b> (ou <b>refuse</b>). L'asso et l'accès sont créés tout seuls, et la personne reçoit un mail.</p>`,
       { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
   return 'envoye';
 }

@@ -1991,7 +1991,7 @@ body.plein-ecran > footer, body.plein-ecran footer { display: none; }
 .agenda-c3 { --ag: #9b6fd6; } .agenda-c4 { --ag: #d6577a; } .agenda-c5 { --ag: #2aa198; }
 .agenda-impact { --ag: var(--leaf); }
 .agenda-asso { --ag: #d9822b; }
-.agenda-tete { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; margin-bottom: 12px; }
+.agenda-tete { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px; margin-bottom: 12px; }
 .agenda-titre { font-size: var(--step-1); font-weight: 800; line-height: 1.1; }
 .agenda-nav { display: flex; align-items: center; gap: 2px; }
 .agenda-mois { font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); min-width: 8.5em; text-align: center; }
@@ -2072,7 +2072,7 @@ a.agenda-t:hover { text-decoration: underline; }
 
 /* Bandeau étroit (colonne de gauche) */
 @container (max-width: 340px) {
-  .agenda-tete { grid-template-columns: 1fr auto; }
+  .agenda-tete { grid-template-columns: 1fr auto auto; }
   .agenda-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
   .agenda-semaine { gap: 0; }
   .agenda-jour-nom { font-size: 0.6rem; }
@@ -2817,3 +2817,29 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .rt-filtres.ae-form select, .rt-filtres.ae-form input { font-size: 15px; padding: 7px 10px; width: 100%; box-sizing: border-box; }
 .assos-form label.rt-switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .assos-form label.rt-switch input { width: auto; padding: 0; }
+
+/* Agenda : toute la semaine en colonne (vue par défaut) et évènements réservés aux membres */
+.agenda-vue[aria-pressed="true"] { background: var(--brand-tint); }
+.agenda-colonne { display: grid; gap: 14px; }
+.agenda-colonne[hidden], .agenda-liste[hidden] { display: none; }
+.agenda-sjour { scroll-margin-top: 80px; }
+.agenda-sjour-t { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ink-soft); margin: 0 0 6px; }
+.agenda-sjour-auj .agenda-sjour-t { color: var(--brand); }
+.agenda-sjour-vide .agenda-sjour-t { opacity: 0.5; margin: 0; }
+.agenda-sjour-passe { opacity: 0.6; }
+.agenda-badge-membres::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 4px; vertical-align: -0.05em; background: currentColor; -webkit-mask: url("../img/cadenas.svg") center / contain no-repeat; mask: url("../img/cadenas.svg") center / contain no-repeat; }
+/* Membres d'une asso (supabase/28) */
+.ico-membre { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico-membre .i-ok, .ico-membre .i-att { display: none; }
+.ae-membre-btn[data-etat="valide"] .i-plus, .ae-membre-btn[data-etat="en_attente"] .i-plus { display: none; }
+.ae-membre-btn[data-etat="valide"] .i-ok, .ae-membre-btn[data-etat="en_attente"] .i-att { display: inline; }
+.ae-membre-btn[data-etat="valide"] { background: var(--brand); color: var(--on-brand, #fff); border-color: var(--brand); }
+.ae-membre-btn[data-etat="en_attente"] { opacity: 0.75; }
+.ae-membre-btn[hidden] { display: none; }
+.ae-cadenas { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 6px; vertical-align: -0.05em; background: currentColor; -webkit-mask: url("../img/cadenas.svg") center / contain no-repeat; mask: url("../img/cadenas.svg") center / contain no-repeat; }
+.ae-pastille { display: inline-grid; place-items: center; min-width: 1.4em; height: 1.4em; margin-left: 6px; padding: 0 4px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 0.7rem; font-weight: 700; }
+.ae-pastille[hidden] { display: none; }
+.ae-adh .btn-ico { width: 32px; height: 32px; font-size: 0.9rem; }
+.ae-adh .ae-danger { background: #c0392b; color: #fff; border-color: #c0392b; }
+#ae-adh-bloc { margin-top: 22px; }
+#ae-adh-bloc[hidden] { display: none; }
