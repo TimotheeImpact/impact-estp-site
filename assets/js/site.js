@@ -564,7 +564,9 @@
     try {
       [cle, 'impact-role', 'impact-entreprise-ok', 'impact-asso-geree'].forEach(function (k) { window.localStorage.removeItem(k); });
     } catch (e) {}
-    var fin = function () { window.location.href = btnSortie.getAttribute('data-accueil') || '/'; };
+    // Accueil de la langue de la page, pris dans une liste fixe (jamais une adresse lue dans la page).
+    var accueil = ({ fr: '/', en: '/en/', it: '/it/', de: '/de/' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '/';
+    var fin = function () { window.location.href = accueil; };
     if (!jeton || !cfg.url) { fin(); return; }
     var minuteur = window.setTimeout(fin, 2500);
     fetch(cfg.url + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: cfg.cle, Authorization: 'Bearer ' + jeton } })
