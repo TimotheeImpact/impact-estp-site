@@ -31,5 +31,9 @@ Disallow: /apercu/
 Disallow: /mon-profil/
 Disallow: /espace-entreprise/
 Disallow: /forum/
+Disallow: /retours/
+Disallow: /en/retours/
+Disallow: /it/retours/
+Disallow: /de/retours/
 
 Sitemap: {{ site.url }}/sitemap.xml
