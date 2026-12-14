@@ -2090,3 +2090,10 @@ retours:
   fe_n1: "1 student review"
   entreprise: "Company"
   effacer_entreprise: "All companies"
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "Reserved for ESTP students"
+  texte: "Confirm your @estp.fr address to see the calendar, student clubs and internship reviews."
+  btn: "Confirm my ESTP address"
+  connexion: "Log in"

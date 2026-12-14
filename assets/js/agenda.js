@@ -206,23 +206,22 @@
       });
     }).catch(function () { return []; });
   };
-  // Évènements ESTP Alumni (_data/alumni_evenements.yml, recopiés de leur agenda public ; heure de Paris).
+  // Évènements ESTP Alumni (table alumni_evenements, SQL 31 : élèves ESTP vérifiés seulement).
   var evtsAlumni = function () {
-    return fetch('/alumni.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
-      var hier = Date.now() - 86400000;
-      return (l || []).map(function (e) {
-        var re = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/;
-        var a = re.exec(e.debut || ''), b = re.exec(e.fin || '') || a;
-        if (!a) return null;
-        var d = new Date(+a[1], +a[2] - 1, +a[3], +a[4], +a[5]), f = new Date(+b[1], +b[2] - 1, +b[3], +b[4], +b[5]);
-        if (f < d) f = new Date(d.getTime() + 3600000);
-        return {
-          debut: d, fin: f, journee: false, asso: true, suivie: true, alumni: true, assoNom: 'ESTP Alumni',
-          titre: String(e.titre || '').slice(0, 200), lieu: String(e.lieu || '').slice(0, 200), ville: '', description: String(e.groupe || '').slice(0, 120),
-          lien: /^https:\/\/www\.estp-alumni\.org\/[^\s<>"]*$/.test(e.lien || '') ? e.lien : ''
-        };
-      }).filter(function (x) { return x && x.fin.getTime() > hier; });
-    }).catch(function () { return []; });
+    var depuis = new Date(Date.now() - 86400000).toISOString();
+    return api('/rest/v1/alumni_evenements?select=debut,fin,titre,lieu,groupe,lien&order=debut.asc&limit=200&fin=gt.' + encodeURIComponent(depuis))
+      .then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+        return (l || []).map(function (e) {
+          var d = new Date(e.debut), f = new Date(e.fin);
+          if (isNaN(d.getTime())) return null;
+          if (isNaN(f.getTime()) || f < d) f = new Date(d.getTime() + 3600000);
+          return {
+            debut: d, fin: f, journee: false, asso: true, suivie: true, alumni: true, assoNom: 'ESTP Alumni',
+            titre: String(e.titre || '').slice(0, 200), lieu: String(e.lieu || '').slice(0, 200), ville: '', description: String(e.groupe || '').slice(0, 120),
+            lien: /^https:\/\/www\.estp-alumni\.org\/[^\s<>"]*$/.test(e.lien || '') ? e.lien : ''
+          };
+        }).filter(Boolean);
+      }).catch(function () { return []; });
   };
   var evtsTous = function () {
     return Promise.all([evtsImpact(), evtsAssos(), evtsEntreprises(), evtsAlumni()]).then(function (r) { return r[0].concat(r[1], r[2], r[3]); });
@@ -811,7 +810,23 @@
   var demarrer = function () {
     var role = '';
     try { role = window.localStorage.getItem('impact-role') || ''; } catch (e) { /* rien */ }
-    if (lire() && role !== 'entreprise') { bloc.hidden = false; charger(); return; }
+    if (lire() && role !== 'entreprise') {
+      // Réservé aux élèves ESTP vérifiés (SQL 31). Le serveur ne renvoie rien aux autres ; ici on affiche l'encart.
+      var deja = false;
+      try { deja = window.localStorage.getItem('impact-eleve') === '1'; } catch (e) { /* rien */ }
+      if (deja) { bloc.hidden = false; charger(); }
+      api('/rest/v1/rpc/est_eleve', { method: 'POST', body: '{}' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (ok) {
+        if (ok === null) return;
+        try {
+          if (ok === true) window.localStorage.setItem('impact-eleve', '1');
+          else ['impact-eleve', 'impact-agenda-cours', 'impact-agenda-evts'].forEach(function (k) { window.localStorage.removeItem(k); });
+        } catch (e) { /* rien */ }
+        if (ok === true) { if (!deja) { bloc.hidden = false; charger(); } return; }
+        bloc.hidden = true;
+        if ($('agenda-verrou')) $('agenda-verrou').hidden = false;
+      }).catch(function () { /* hors connexion : on garde l'état connu */ });
+      return;
+    }
     if (role === 'entreprise') return;
     if (++essais < 20) window.setTimeout(demarrer, 500);
   };

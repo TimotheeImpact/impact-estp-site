@@ -2996,3 +2996,10 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .agenda-asso-opt-t { display: grid; min-width: 0; }
 .agenda-asso-opt-n { font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .agenda-asso-opt-s { font-size: 0.78rem; color: #d9822b; font-weight: 600; }
+
+/* Réservé aux élèves ESTP vérifiés (SQL 31) : encart à la place de l'agenda, des assos et des retours de stage. */
+.verrou-estp { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; max-width: 760px; margin: 24px auto; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 26px; }
+.verrou-estp[hidden] { display: none; }
+.verrou-estp p { margin: 0; max-width: 62ch; color: var(--ink-soft); }
+.verrou-ico { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--accent, currentColor); }
+.ae.ae-reserve > :not(.verrou-estp):not(script) { display: none !important; }

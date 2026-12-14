@@ -2304,3 +2304,10 @@ retours:
   fe_n1: 1 vlerësim studenti
   entreprise: Kompani
   effacer_entreprise: Të gjitha kompanitë
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "Vetëm për studentët e ESTP"
+  texte: "Konfirmo adresën tënde @estp.fr për të parë kalendarin, shoqatat dhe vlerësimet e praktikave."
+  btn: "Konfirmo adresën time ESTP"
+  connexion: "Hyr"

@@ -2304,3 +2304,10 @@ retours:
   fe_n1: 1 opinia studenta
   entreprise: Firma
   effacer_entreprise: Wszystkie firmy
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "Tylko dla studentów ESTP"
+  texte: "Potwierdź swój adres @estp.fr, aby zobaczyć kalendarz, stowarzyszenia i opinie o stażach."
+  btn: "Potwierdź mój adres ESTP"
+  connexion: "Zaloguj się"

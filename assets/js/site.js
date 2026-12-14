@@ -562,7 +562,7 @@
     try { cfg = JSON.parse((document.getElementById('postuler-config') || {}).textContent || '{}'); } catch (e) {}
     try { jeton = (JSON.parse(window.localStorage.getItem(cle) || 'null') || {}).access_token; } catch (e) {}
     try {
-      [cle, 'impact-role', 'impact-entreprise-ok', 'impact-asso-geree'].forEach(function (k) { window.localStorage.removeItem(k); });
+      [cle, 'impact-role', 'impact-entreprise-ok', 'impact-asso-geree', 'impact-eleve', 'impact-agenda-cours', 'impact-agenda-evts'].forEach(function (k) { window.localStorage.removeItem(k); });
     } catch (e) {}
     // Accueil de la langue de la page, pris dans une liste fixe (jamais une adresse lue dans la page).
     var accueil = ({ fr: '/', en: '/en/', it: '/it/', de: '/de/', es: '/es/', pt: '/pt/', tr: '/tr/', sq: '/sq/', hi: '/hi/', pl: '/pl/' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '/';

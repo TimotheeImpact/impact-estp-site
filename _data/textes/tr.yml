@@ -2304,3 +2304,10 @@ retours:
   fe_n1: 1 öğrenci yorumu
   entreprise: Şirket
   effacer_entreprise: Tüm şirketler
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "ESTP öğrencilerine özel"
+  texte: "Takvimi, kulüpleri ve staj yorumlarını görmek için @estp.fr adresini doğrula."
+  btn: "ESTP adresimi doğrula"
+  connexion: "Giriş yap"
