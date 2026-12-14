@@ -565,7 +565,7 @@
       [cle, 'impact-role', 'impact-entreprise-ok', 'impact-asso-geree'].forEach(function (k) { window.localStorage.removeItem(k); });
     } catch (e) {}
     // Accueil de la langue de la page, pris dans une liste fixe (jamais une adresse lue dans la page).
-    var accueil = ({ fr: '/', en: '/en/', it: '/it/', de: '/de/' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '/';
+    var accueil = ({ fr: '/', en: '/en/', it: '/it/', de: '/de/', es: '/es/', pt: '/pt/', tr: '/tr/', sq: '/sq/', hi: '/hi/', pl: '/pl/' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '/';
     var fin = function () { window.location.href = accueil; };
     if (!jeton || !cfg.url) { fin(); return; }
     var minuteur = window.setTimeout(fin, 2500);
@@ -1180,7 +1180,7 @@
         choisirType(type);
         try {
           if (type === 'asso') {
-            apres = { u: (({ fr: '', en: '/en', it: '/it', de: '/de' })[langue] || '') + '/assos/gerer/', t: Date.now() };
+            apres = { u: (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[langue] || '') + '/assos/gerer/', t: Date.now() };
             window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
           } else {
             apres = null;

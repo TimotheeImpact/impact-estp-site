@@ -57,7 +57,8 @@
     msg.classList.toggle('ok', type === 'ok');
   };
   var langue = (document.documentElement.lang || 'fr').slice(0, 2);
-  if (['fr', 'en', 'it', 'de'].indexOf(langue) === -1) langue = 'fr';
+  // Notifications écrites en fr, en, it, de : les autres langues de l'appli reçoivent l'anglais.
+  if (['fr', 'en', 'it', 'de'].indexOf(langue) === -1) langue = 'en';
 
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   var installee = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;

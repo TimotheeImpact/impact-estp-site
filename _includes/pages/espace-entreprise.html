@@ -1,5 +1,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
+{%- comment -%} Fiches entreprise : en fr, en, it, de seulement ; les autres langues pointent vers l’anglais. {%- endcomment -%}
+{%- assign p_fiches = p -%}{%- if site.langues_interface contains page.lang -%}{%- assign p_fiches = "/en" -%}{%- endif -%}
 {%- assign e = t.espace_entreprise -%}
 {%- assign f = t.formulaire -%}
 {%- capture lien_conf %}{{ p | append: '/confidentialite/' | relative_url }}{% endcapture %}
@@ -18,7 +20,7 @@
   <p class="intro">{{ e.intro }}</p>
 </div>
 
-<div id="espace-entreprise" class="compte entreprise" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-ouvert="{{ site.comptes_entreprises_ouverts }}" data-langue="{{ page.lang | default: 'fr' }}" data-retour="{{ page.url | absolute_url }}" data-alerte="{{ _alerte | strip }}" data-fiches="{{ p | append: '/entreprises/' | relative_url }}">
+<div id="espace-entreprise" class="compte entreprise" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-ouvert="{{ site.comptes_entreprises_ouverts }}" data-langue="{{ page.lang | default: 'fr' }}" data-retour="{{ page.url | absolute_url }}" data-alerte="{{ _alerte | strip }}" data-fiches="{{ p_fiches | append: '/entreprises/' | relative_url }}">
   <script type="application/json" id="entreprise-textes">{{ e.js | jsonify }}</script>
   <script type="application/json" id="entreprise-listes">{"mois": {{ t.commun.mois | split: "," | jsonify }}, "specialites": {{ f.specialites | jsonify }}, "annees": {{ f.annees | jsonify }}, "recherches": {{ f.recherches | jsonify }}}</script>
 

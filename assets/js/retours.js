@@ -84,7 +84,10 @@
   var txt = function (k) { return T[k] || k; };
   var langue = racine.getAttribute('data-langue') || 'fr';
   // Adresses internes construites ici (jamais lues dans la page) : préfixe de langue pris dans une liste fixe.
-  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '';
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '';
+  // Fiches entreprise : seulement en fr, en, it, de (les autres langues renvoient vers l’anglais).
+  var FICHES = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)];
+  if (FICHES === undefined) FICHES = '/en';
   var nf;
   try { nf = new Intl.NumberFormat(langue); } catch (e) { nf = { format: String }; }
   var fMois;
@@ -131,7 +134,7 @@
     var ent = el('p', 'rt-entreprise');
     if (r.entreprise_id && /^[a-z0-9-]{1,120}$/.test(r.entreprise_id)) {
       var a = el('a', '', noms[r.entreprise_id] || r.entreprise_nom);
-      a.href = PREFIXE + '/entreprises/' + r.entreprise_id.replace(/[^a-z0-9-]/g, '') + '/';
+      a.href = FICHES + '/entreprises/' + r.entreprise_id.replace(/[^a-z0-9-]/g, '') + '/';
       a.addEventListener('click', function (ev) { ev.stopPropagation(); });
       ent.appendChild(a);
     } else ent.textContent = r.entreprise_nom;

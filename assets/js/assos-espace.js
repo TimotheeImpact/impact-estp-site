@@ -13,7 +13,7 @@
   var mode = racine.getAttribute('data-mode');
   var langue = racine.getAttribute('data-langue') || 'fr';
   // Adresses internes construites ici (et non lues dans la page) : préfixe de langue pris dans une liste fixe.
-  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de' })[langue] || '';
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[langue] || '';
   var URL_COMPTE = PREFIXE + '/mon-profil/';
   var URL_FICHE = PREFIXE + '/assos/fiche/';
   var URL_REJOINDRE = 'https://impactestp.fr' + PREFIXE + '/assos/rejoindre/';

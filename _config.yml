@@ -302,6 +302,11 @@ collections:
     permalink: /de/entreprises/etudiants/:name/
 
 # Langue de chaque page : français par défaut, anglais dans le dossier en/, italien dans it/, allemand dans de/.
+# Espagnol, portugais, turc, albanais, hindi et polonais (es/, pt/, tr/, sq/, hi/, pl/) : interface et pages seulement ;
+# les interviews, articles et données sans traduction s'affichent en anglais (repli), puis en français.
+langues_site: [fr, en, it, de, es, pt, tr, sq, hi, pl]
+langues_interface: [es, pt, tr, sq, hi, pl]
+noms_langues: { fr: "Français", en: "English", it: "Italiano", de: "Deutsch", es: "Español", pt: "Português", tr: "Türkçe", sq: "Shqip", hi: "हिन्दी", pl: "Polski" }
 defaults:
   - scope: { path: "", type: posts }
     values: { rubrique: presse }
@@ -313,6 +318,18 @@ defaults:
     values: { lang: it, prefixe: "/it", locale: it_IT }
   - scope: { path: "de" }
     values: { lang: de, prefixe: "/de", locale: de_DE }
+  - scope: { path: "es" }
+    values: { lang: es, prefixe: "/es", locale: es_ES }
+  - scope: { path: "pt" }
+    values: { lang: pt, prefixe: "/pt", locale: pt_PT }
+  - scope: { path: "tr" }
+    values: { lang: tr, prefixe: "/tr", locale: tr_TR }
+  - scope: { path: "sq" }
+    values: { lang: sq, prefixe: "/sq", locale: sq_AL }
+  - scope: { path: "hi" }
+    values: { lang: hi, prefixe: "/hi", locale: hi_IN }
+  - scope: { path: "pl" }
+    values: { lang: pl, prefixe: "/pl", locale: pl_PL }
   - scope: { path: "", type: posts }
     values: { layout: article, sans_traduction: true }
   - scope: { path: "", type: interviews }

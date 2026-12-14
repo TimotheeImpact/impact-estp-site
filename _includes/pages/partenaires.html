@@ -1,3 +1,5 @@
+{%- comment -%} Langue des données : les langues d’interface (es, pt, tr, sq, hi, pl) prennent les champs anglais. {%- endcomment -%}
+{%- assign _ld = page.lang -%}{%- if site.langues_interface contains page.lang -%}{%- assign _ld = "en" -%}{%- endif -%}
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign c = t.partenaires -%}
@@ -60,7 +62,7 @@
   </div>
   <div class="offers offers-4">
     {%- for o in site.data.offres %}
-    {%- assign _kp = "points_" | append: page.lang %}
+    {%- assign _kp = "points_" | append: _ld %}
     {%- assign points = o[_kp] | default: o.points %}
     <div class="offer">
       <p class="label">{% include tr.html o=o k="etiquette" %}</p>
@@ -97,7 +99,7 @@
   {%- if site.data.temoignages.size > 0 %}
   <div class="quotes mt-28">
     {%- for q in site.data.temoignages %}
-    {%- assign _kc = "citation_" | append: page.lang %}
+    {%- assign _kc = "citation_" | append: _ld %}
     <figure class="quote">
       <blockquote><p>{% include tr.html o=q k="citation" %}</p></blockquote>
       <figcaption>

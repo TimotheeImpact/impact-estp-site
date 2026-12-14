@@ -13,7 +13,7 @@
   if (!cfg.url || !cfg.cle) return;
   var txt = function (k) { return T[k] || k; };
   var langue = (document.documentElement.lang || 'fr').slice(0, 2);
-  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de' })[langue] || '';
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[langue] || '';
   var el = function (tag, cls, texte) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
