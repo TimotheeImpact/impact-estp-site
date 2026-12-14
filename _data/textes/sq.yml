@@ -1,0 +1,2292 @@
+# Textes d'interface en Shqip (traduits depuis l'anglais, mêmes clés que fr.yml).
+commun:
+  parametres: Cilësimet
+  langue: Gjuha
+  theme: Tema
+  sombre: E errët
+  clair: E çelët
+  reglages:
+    notifs: Njoftimet
+    mes_assos: Klubet e mia
+    deconnexion: Dil
+    oui: Aktiv
+    non: Joaktiv
+    compte: Llogaria ime
+    connexion: Hyr
+    installer: Instalo aplikacionin
+    guide: Shiko sërish turin
+    contact: Kontakt
+    confidentialite: Privatësia
+  reglages_compte: Cilësimet e llogarisë
+  aller_contenu: Kalo te përmbajtja
+  accueil_alt: Impact ESTP, faqja kryesore
+  nav_principale: Menuja kryesore
+  groupe_impact: Groupe Impact
+  mon_profil: Profili im
+  menu: Menuja
+  menu_fermer: Mbyll menunë
+  langue_choisir: Ndrysho gjuhën
+  mode_sombre: Modaliteti i errët
+  langues:
+    fr: Français
+    en: English
+    it: Italiano
+    de: Deutsch
+    es: Español
+    pt: Português
+    tr: Türkçe
+    sq: Shqip
+    hi: हिन्दी
+    pl: Polski
+  voir_interviews: Shiko intervistat
+  toutes_interviews: Të gjitha intervistat
+  retour_accueil: Kthehu në faqen kryesore
+  rejoindre_vivier: Bashkohu me grupin e talenteve
+  rejoins_vivier: Bashkohu me grupin e talenteve Impact
+  tu_cherches_stage: Kërkon praktikë?
+  bientot: Së shpejti
+  bientot_majuscules: SË SHPEJTI
+  afficher_masquer: Shfaq ose fshih këtë seksion
+  et: dhe
+  par: Nga
+  la_redaction: redaksia
+  min_lecture: min lexim
+  nos_regles: "<b>Rregullat tona.</b> Çdo shifër ka burim, çdo citim kontrollohet nga personi i intervistuar dhe çdo përmbajtje e financuar nga një kompani shënohet si e tillë."
+  articles_en_francais: Artikujt tanë shkruhen në frëngjisht.
+  mois: janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
+  premier_du_mois: '1'
+  mois_courts: jan,shk,mar,pri,maj,qer,korr,gush,sht,tet,nën,dhj
+pied:
+  cartouche: Kolofoni
+  ecole: Shkolla
+  ecole_v: ESTP Paris
+  format: Formati
+  format_v: Intervista video
+  indice: Rishikimi
+  maj: Përditësuar më
+  contact: Kontakt
+  flux: Burimi RSS
+  mentions: Njoftimi ligjor
+  confidentialite: Privatësia
+  qr_alt: Kodi QR i llogarisë Instagram impact.estp
+  qr_texte: Do të na shkruash? Skano, përgjigjemi edhe në 4 të mëngjesit.
+  pour_entreprises: Për kompanitë
+carte:
+  a_venir: Xhirim së shpejti
+  nouveau: E re
+  post_prod: Në montim
+  duree: 'Kohëzgjatja:'
+  en_studio: Në studio
+  partenaire: Bashkëpunim me pagesë
+  francais: Frëngjisht
+  italien: Italisht
+fil_reels:
+  aria: Rrjedha e reels
+  voir_interview: Intervistë
+  voir: Shiko
+  postuler: Apliko
+  son_on: Ndiz zërin
+  son_off: Fik zërin
+  partager: Ndaj
+  copie: Lidhja u kopjua
+  glisse: Rrëshqit lart për më shumë
+  tout_voir: Shiko të gjitha reels
+  jaime: Pëlqej
+  commentaires: Komentet
+  enregistrer: Ruaj
+  ecrire: Shto një koment…
+  publier: Shpërndaj
+  aucun: Ende pa komente
+  attente: Në pritje
+  connexion: Hyr për të reaguar
+  se_connecter: Hyr
+  supprimer: Fshi
+  signaler: Raporto
+  signale: U raportua
+  fermer: Mbyll
+  erreur: Provo sërish më vonë
+accueil:
+  reels:
+    label: Në video
+    titre: Impact në pak sekonda
+    son_on: Ndiz zërin
+    son_off: Fik zërin
+    liste:
+    - fichier: reel-pascale-commun
+      lien: "/interviews/pascale-commun-aecon/"
+      titre: Pascale Commun, 35 vjet projekte të mëdha
+    - fichier: reel-dunkerque
+      lien: "/interviews/s3d-spad-directeur-general/"
+      titre: Guximi i Dunkerque
+    - fichier: reel-podcast
+      lien: "/podcast/"
+      titre: Podcasti është online
+  sondage:
+    label: Pyetja e javës
+    connexion: Voto me llogarinë tënde studentore →
+    forum: Diskuto në forum →
+    reponses: "%n përgjigje"
+    une: 1 përgjigje
+    premiers: Bëhu ndër të parët që përgjigjen.
+    merci: Faleminderit, vota jote u numërua! Mund ta ndryshosh.
+    erreur: Vota jote nuk u regjistrua. Provo sërish pas pak.
+  label: Media studentore e ndërtimit dhe energjisë
+  titre: Inxhinieria, <em>nga ata që e bëjnë.</em>
+  lede: Intervista video me drejtues, inxhinierë dhe sipërmarrës nga ndërtimi dhe energjia. Që ta zgjedhësh praktikën dhe karrierën duke ditur si është realisht.
+  btn_stage: Gjej një praktikë
+  compte_titre: Orari yt, klubet e tua, ofertat e tua.
+  compte_sous: Të gjitha në një vend.
+  compte_btn: Krijo llogarinë
+  info_tag: Lajm i fundit
+  info_titre: Po sikur intervistën ta bëje ti?
+  info_texte: Në Impact ESTP nuk të intervistojnë. <b>Intervistën e bën ti.</b>
+  info_roles: "<b>Po rekrutojmë:</b> xhirim dhe montim, rrjete sociale, partneritete… ose krijo rolin tënd ;)"
+  info_btn: Bashkohu me ekipin
+  nouvelle: Intervistë e re
+  prochain_evt: Eventi i radhës
+  voir_agenda: Shiko në kalendar
+  regarder: Shiko
+  chiffres_aria: Impact ESTP në shifra
+  micro: Ishin para mikrofonit tonë
+  micro_aria: Kompanitë e të ftuarve tanë
+  dernieres_label: Intervista video
+  dernieres_titre: Intervistat e fundit
+  dernieres_texte: '25 deri në 50 minuta bisedë pa filtra: rruga e të ftuarit, projektet reale dhe çfarë do t''i thoshte një studenti që heziton.'
+  youtube_texte: Të gjitha intervistat tona të publikuara, në kanalin Impact ESTP.
+  youtube_go: Hap kanalin
+  bientot_label: Së shpejti në Impact
+  bientot_prod_1: intervistë në montim
+  bientot_prod_n: intervista në montim
+  bientot_venir_1: xhirim i ardhshëm
+  bientot_venir_n: xhirime të ardhshme
+  voir_montage: Shiko intervistat në montim
+  voir_venir: Shiko xhirimet e ardhshme
+  presse_label: Shtypi i shkruar
+  presse_titre: Kupto sektorin
+  presse_texte: një artikull për të kuptuar kantieret dhe energjinë që ndërtojnë të nesërmen, shkruar nga studentë inxhinierie.
+  presse_tous: Të gjithë artikujt
+  presse_decouvrir: Zbulo artikujt tanë
+  presse_bientot: 'Artikulli i parë më %date%: shpjegime, profesione, debate dhe vazhdimi i intervistave tona.'
+  presse_bientot_sans_date: 'Redaksia po përgatit artikullin e parë: shpjegime, profesione, debate dhe vazhdimi i intervistave tona.'
+  portes_label: Me Impact
+  portes_titre: Tre mënyra për t'u bashkuar
+  porte1_label: Student ose i diplomuar së fundmi
+  porte1_titre: Bashkohu me grupin e praktikave
+  porte1_texte: Kompanitë që intervistojmë po punësojnë. Lër profilin, të dërgojmë ofertat që të përshtaten.
+  porte1_go: Lë profilin tim
+  porte2_label: Kompani
+  porte2_titre: Fol me inxhinierët e së nesërmes
+  porte2_texte: 'Intervista, seri të xhiruara në kantieret tuaja, praktikantë të përzgjedhur: le të punojmë bashkë.'
+  porte2_go: Puno me Impact
+  porte3_label: Student i ESTP
+  porte3_titre: Bashkohu me ekipin
+  porte3_texte: 'Montim, xhirim, shkrim, rrjete sociale, zhvillim biznesi: kërkojmë studentë të vitit të parë me motivim.'
+  porte3_go: Apliko
+interviews:
+  label: Intervista video
+  titre: Ata që e bëjnë ndërtimin dhe energjinë
+  intro: '25 deri në 50 minuta bisedë pa filtra: rruga e të ftuarit, projektet reale dhe çfarë do t''i thoshte një studenti që heziton.'
+  micro_lien: Do të intervistohesh?
+  liste_aria: Lista e intervistave
+  statut: Statusi
+  statut_aria: Filtro sipas statusit
+  toutes: Të gjitha
+  publiees: Publikuar
+  langue: Gjuha
+  langue_aria: Filtro sipas gjuhës
+  theme: Tema
+  theme_aria: Filtro sipas temës
+  tous: Të gjitha
+  interview_1: intervistë
+  interview_n: intervista
+  aucune: Asnjë intervistë për këtë zgjedhje
+  tous_statuts: Shfaq edhe intervistat e ardhshme
+  youtube_btn: Të gjitha videot dhe Shorts në YouTube
+  signaler: Diçka për të sinjalizuar? Montim, të drejta imazhi, një gabim në video… na shkruaj <a href="%lien%">këtu</a>.
+interview:
+  postuler_label: Karriera
+  postuler_titre: Do të punosh në %entreprise%?
+  postuler_texte: 'Na dërgo CV-në dhe dy fjalë për veten: ia përcjellim aplikimin tënd %entreprise%.'
+  postuler_btn: Apliko në %entreprise%
+  postuler_offres: Shiko ofertat e tyre (%n%)
+  label: Intervistë video
+  partenaire: "<b>Bashkëpunim me pagesë.</b> Kjo përmbajtje u realizua në kuadër të një bashkëpunimi me pagesë me %entreprise%."
+  une_entreprise: një kompani
+  lire: 'Luaj videon:'
+  note_lecteur: Videoja ngarkohet nga YouTube kur shtyp luaj.
+  voir_youtube: Shiko në YouTube
+  chapitres: Kapitujt
+  bientot_en_ligne: Së shpejti online
+  a_lire: Për më shumë
+  fiche_aria: Detajet e intervistës
+  invite: I ftuari
+  linkedin: Profili LinkedIn
+  poste: Pozicioni
+  entreprise: Kompani
+  theme: Tema
+  format: Formati
+  langue: Gjuha
+  duree: Kohëzgjatja
+  publiee_le: Data e publikimit
+  l_entreprise: Kompania
+  voir_fiche: Shiko faqen
+  autres_label: Në vijim
+  autres_titre: Intervista të tjera
+  article_label: Artikull
+  article_lecture: "%n% min lexim"
+  bref_label: Shkurtimisht
+  bref_titre: Profesioni shkurtimisht
+  bref_metier: Profesioni
+  bref_parcours: Rruga
+  bref_conseils: Këshilla
+entreprise:
+  label: Kompani
+  fun_fact: A e dije?
+  fun_fact_source: Burimi
+  l_interview: Intervistë
+  les_interviews: Intervista
+  a_lire: Për më shumë
+  stages: Praktika dhe punë
+  pas_offre: "%nom% nuk ka asnjë ofertë online për momentin. Bashkohu me grupin e talenteve Impact: ta dërgojmë të parit kur të dalë një ofertë që përputhet me atë që kërkon."
+  bientot: "%nom% hap së shpejti oferta %type% (VIE: programi francez i vullnetarizmit ndërkombëtar për të diplomuarit e rinj). Bashkohu me grupin e talenteve Impact që të jesh i pari që merr vesh."
+  fiche_aria: Detajet e kompanisë
+  secteur: Sektori
+  ou: Ku
+  site_web: Faqja e internetit
+  wikipedia: Wikipedia
+  lire_wikipedia: Lexo faqen në Wikipedia
+  invites_linkedin: Të ftuarit tanë në LinkedIn
+  sur_impact: Në Impact
+  interview_1: intervistë
+  interview_n: intervista
+  article_1: artikull
+  article_n: artikuj
+  offre_1: ofertë
+  offre_n: oferta
+  precedente: Kompania e mëparshme
+  suivante: Kompania tjetër
+  nav_aria: Shfleto kompanitë
+offre:
+  postuler: Apliko
+  voir: Shiko ofertën
+  voir_jobteaser: Shiko në JobTeaser
+  postuler_vivier: Apliko përmes grupit të talenteve
+  pdf: Oferta e plotë (PDF)
+  debut: 'Fillimi:'
+stages:
+  label: Praktika dhe punët e para
+  titre: Praktika dhe punë në ndërtim dhe energji
+  intro: Praktika, punë-studim dhe punët e para në ndërtim dhe energji. Filtro, kliko, apliko.
+  filtre_type: Lloji
+  filtre_lieu: Vendndodhja
+  filtre_region: Rajoni
+  toutes_regions: Të gjitha rajonet e Francës
+  f_types:
+    tous: Të gjitha
+    stage: Praktikë
+    alternance: Punë-studim
+    emploi: Punë
+  f_zones:
+    tous: Kudo
+    idf: Rajoni i Parisit
+    regions: Pjesa tjetër e Francës
+    etranger: Jashtë vendit
+  tri: Rendit
+  tri_pertinence: Rëndësia
+  tri_recentes: Më të rejat
+  filtre_duree: Kohëzgjatja
+  f_durees:
+    tous: Të gjitha
+    court: Më pak se 6 muaj
+    six: 6 muaj
+    long: Më gjatë
+  details: Detaje
+  moins: Më pak
+  recherche_offres: Një profesion, një kompani, një qytet…
+  recherche_offres_aria: Kërko në oferta
+  offres_aria: Oferta praktikash dhe pune
+  n_1: ofertë
+  n_n: oferta
+  aucune: Asnjë ofertë nuk përputhet me këtë zgjedhje.
+  reinit: Shfaq të gjitha
+  badge_impact: Ofertë Impact
+  badge_direct: Direkt nga kompania
+  jt_badges:
+    ciblee: Ekskluzive ESTP
+    partenaire: Partner i ESTP
+    reseau: Rrjeti i shkollës
+  jt_note: Ofertat JobTeaser hapen me llogarinë tënde ESTP. Numëruar më %date%.
+  jt_tout: Shiko të gjitha në JobTeaser
+  vivier_label: Grupi i talenteve
+  vivier_titre: Bashkohu me grupin e talenteve Impact
+  vivier_intro: 'Kompanitë që intervistojmë kërkojnë praktikantë dhe inxhinierë të rinj. Na lër profilin: kur të dalë një ofertë që të përshtatet, ta dërgojmë të parit.'
+  etape1: Formulari plotësohet brenda një minute. Është falas.
+  etape2: Të kontaktojmë kur një ofertë praktike, punë-studimi ose pune përputhet me atë që kërkon.
+  etape3: Ti vendos nëse profili yt i tregohet kompanisë. Asgjë nuk ndahet pa pëlqimin tënd.
+  bientot_espace: Përvoja praktikash dhe vlerësime anonime të kompanive, të ndara nga studentët në një hapësirë vetëm për anëtarët.
+  ouverture: Regjistrimet hapen shumë shpejt.
+  offres_label: Ofertat e kompanive
+  offres_titre: Oferta praktikash
+  offres_intro: 'Praktika, punë-studim dhe punët e para në ndërtim dhe energji: fillimisht ofertat që gjen Impact, pastaj ato që ESTP publikon në JobTeaser.'
+  offres_vide: Ofertat e para do të publikohen këtu. Për t'i marrë të parat, bashkohu me grupin e talenteve
+  offres_vide_date: ''
+  offres_impact_titre: Ofertat Impact
+  offres_impact_intro: Oferta që i gjejmë vetë, shpesh te kompanitë që kanë qenë para mikrofonit tonë.
+  jt_titre: Ofertat e ESTP në JobTeaser
+  jt_intro: Shkolla i publikon ofertat në JobTeaser në tre kategori.
+  jt_nombre: oferta
+  jt_btn: Shiko ofertat në JobTeaser
+  jt_acces: Hyr me llogarinë tënde ESTP.
+  jt_releve: Shifrat u kontrolluan më %date%.
+  jt_vide: 'Asnjë nga këto oferta nuk është ende online këtu: po presim miratimin e kompanive.'
+  jt_cats:
+    ciblee:
+      titre: Oferta të synuara
+      texte: Kompania kërkon posaçërisht një profil ESTP.
+    partenaire:
+      titre: Oferta të partnerëve
+      texte: Publikuar nga një prej kompanive partnere të shkollës.
+    reseau:
+      titre: Oferta nga rrjeti i shkollës
+      texte: Publikuar nga ish-studentë dhe studentë të ESTP.
+  recrutez: "<b>Po punëson?</b> Na dërgo ofertën tënde të praktikës, punë-studimit ose punës: e publikojmë këtu dhe ua përcjellim profileve të përshtatshme në grupin e talenteve."
+  proposer_offre: Propozo një ofertë
+  entreprises_label: Para se të aplikosh
+  entreprises_titre: Zbulo kompanitë
+  entreprises_intro: 'Çdo faqe bashkon intervistat tona, artikujt dhe ofertat e kompanisë: gjithçka që të duhet për të shkuar në intervistë duke ditur për çfarë flet.'
+  faq_label: Pyetje
+  faq_titre: Pyetjet e shpeshta
+  faq:
+  - q: A paguhet?
+    r: Jo. Grupi i talenteve është falas për studentët dhe të diplomuarit e rinj, dhe do të mbetet i tillë.
+  - q: Kush i sheh të dhënat e mia?
+    r: Vetëm ekipi i Impact ESTP. Një kompani e merr profilin tënd vetëm nëse ke thënë po për atë ofertë.
+  - q: Nuk jam në ESTP. A mund të regjistrohem?
+    r: Po. Grupi i talenteve është i hapur për të gjithë studentët që synojnë ndërtimin, infrastrukturën ose energjinë, cilado qoftë shkolla e tyre.
+  - q: Si ta fshij regjistrimin?
+    r: Shkruaj në %email% dhe i fshijmë të dhënat e tua.
+formulaire:
+  ton_profil: Profili yt
+  ecole: Shkolla
+  choisis_ecole: Zgjidh shkollën tënde
+  si_autre: Nëse është shkollë tjetër, cila?
+  annee: Viti
+  choisis: Zgjidh
+  annees:
+  - v: 1re année
+    l: Viti i 1-rë
+  - v: 2e année
+    l: Viti i 2-të
+  - v: 3e année
+    l: Viti i 3-të
+  - v: 4e année
+    l: Viti i 4-t
+  - v: 5e année
+    l: Viti i 5-të
+  - v: Césure
+    l: Vit pushimi
+  - v: Jeune diplômé
+    l: I diplomuar së fundmi
+  annees_equipe:
+  - v: 1re année
+    l: Viti i 1-rë
+  - v: 2e année
+    l: Viti i 2-të
+  - v: 3e année
+    l: Viti i 3-të
+  - v: 4e année ou plus
+    l: Viti i 4-t ose më lart
+  specialite: Specializimi
+  specialites:
+  - v: Bâtiment
+    l: Ndërtesa
+  - v: Travaux publics
+    l: Infrastruktura
+  - v: Génie civil
+    l: Inxhinieri civile
+  - v: Énergie
+    l: Energjia
+  - v: Génie mécanique et électrique
+    l: Inxhinieri mekanike dhe elektrike
+  - v: Topographie et géomatique
+    l: Topografi dhe gjeomatikë
+  - v: Arkitekturë
+    l: Arkitekturë
+  - v: Urbanisme et aménagement
+    l: Planifikim urban
+  - v: Autre
+    l: Tjetër
+  je_cherche: Kërkoj
+  recherches:
+  - v: Stage
+    l: Një praktikë
+  - v: Alternance
+    l: Punë-studim
+  - v: Premier emploi
+    l: Një punë të parë
+  - v: Être informé
+    l: Thjesht të informohem
+  dispo: I disponueshëm nga
+  dispo_exemple: Qershor 2027
+  email: Email
+  email_exemple: emer.mbiemer@shkolla.edu
+  consent_vivier: Pranoj që Impact ESTP t'i ruajë këto të dhëna për të më dërguar oferta, siç shpjegohet në <a href="%lien%">politikën e privatësisë</a>. Mund të kërkoj fshirjen e tyre në çdo kohë.
+  nom: Emri dhe mbiemri
+  ta_candidature: Aplikimi yt
+  envies: Më interesojnë
+  envies_liste:
+  - v: Montage vidéo
+    l: Montim video
+  - v: Tournage
+    l: Xhirim
+  - v: Écriture
+    l: Shkrim
+  - v: Réseaux sociaux
+    l: Rrjete sociale
+  - v: Partenariats
+    l: Partneritete
+  un_mot: Dy fjalë për veten
+  cv: CV (opsionale)
+  lettre: Letër motivimi (opsionale)
+  fichiers: PDF ose Word, maksimumi 5 MB për skedar.
+  consent_equipe: Pranoj që Impact ESTP t'i përdorë këto të dhëna për t'iu përgjigjur aplikimit tim (<a href="%lien%">privatësia</a>).
+  envoyer_candidature: Dërgo aplikimin
+  candidatures_bientot: Aplikimet hapen shumë shpejt.
+  fichier_trop_gros: Një skedar kalon 5 MB. Ruaje si PDF më të vogël dhe provo sërish.
+  piece_1: Shtojca 1 (opsionale)
+  piece_2: Shtojca 2 (opsionale)
+  pieces_jointes: PDF, Word, PowerPoint, Excel ose imazh, maksimumi 5 MB për skedar.
+  ton_message: Mesazhi yt
+  objet: Tema
+  objets:
+  - rubrique: presse
+    v: Presse écrite - proposition de sujets
+    l: Shtypi i shkruar - ide për tema
+  - v: Lancer Impact dans mon école
+    l: Të nis Impact në shkollën time
+  - v: Partenariat entreprise
+    l: Partneritet me kompani
+  - v: Stage
+    l: Praktikë
+  - v: Candidature spontanée
+    l: Aplikim spontan
+  - v: Proposer une offre de stage
+    l: Të propozoj një ofertë praktike
+  - v: Mentorat
+    l: Të propozoj një mentor
+  - v: Proposer un invité pour une interview
+    l: Të propozoj një të ftuar për intervistë
+  - v: Être interviewé
+    l: Të intervistohem
+  - v: Proposer un évènement
+    l: Të propozoj një event për kalendarin
+  - v: Organiser un évènement avec Impact
+    l: Të organizoj një event me Impact
+  - v: Signaler un problème
+    l: Të sinjalizoj një problem (video, montim, të drejta)
+  - v: Autre demande
+    l: Kërkesë tjetër
+  structure: Shkolla ose kompania
+  consent_contact: Pranoj që Impact ESTP t'i përdorë këto të dhëna për t'iu përgjigjur mesazhit tim (<a href="%lien%">privatësia</a>).
+  envoyer: Dërgo
+  contact_ferme: Formulari hapet shumë shpejt. Ndërkohë na shkruaj me email.
+  ecoles_libelles:
+    Autre INSA: INSA tjetër
+    Université de technologie (UTC, UTT, UTBM): Universitet teknologjik (UTC, UTT, UTBM)
+    Université (licence, master): Universitet (bachelor, master)
+    École à l'étranger: Shkollë jashtë vendit
+    Autre école: Shkollë tjetër
+  ecoles_groupes:
+    Construction, génie civil et architecture: Ndërtim, inxhinieri civile dhe arkitekturë
+    Énergie et environnement: Energji dhe mjedis
+    Écoles d'ingénieurs généralistes: Shkolla të përgjithshme inxhinierie
+    Université et formations techniques: Universitet dhe programe teknike
+    Autres: Tjetër
+presse:
+  label: Shtypi i shkruar
+  titre: Të kuptosh kantieret dhe energjinë që ndërtojnë të nesërmen
+  intro: 'Shkruar nga studentë inxhinierie. Përtej intervistave, e shpjegojmë dhe e vëmë në pikëpyetje sektorin: projekte të mëdha, energji, ndërtim i qëndrueshëm, inovacion dhe profesione.'
+  bref_aria: Shtypi ynë i shkruar me një shikim
+  rendezvous: Shpeshtësia
+  premier: Artikulli i parë
+  format: Formati
+  format_v: 600 deri në 1 000 fjalë
+  rubriques: Rubrikat
+  rubriques_v: "%n% tema, 4 formate"
+  articles_label: Lexo
+  articles_titre: Artikujt
+  rubrique: Section
+  rubrique_aria: Filtro sipas rubrikës
+  toutes: Të gjitha
+  vide: Artikulli i parë del më %date%.
+  vide_sans_date: 'Redaksia po përgatit artikullin e parë, me një qëllim: një artikull i ri çdo muaj.'
+  formats_label: Artikujt tanë
+  formats_titre: Katër lloje artikujsh
+  formats_intro: 'Redaksia shkruan katër lloje artikujsh që publikohen me radhë: një në muaj, pra çdo lloj rikthehet çdo katër muaj.'
+  semaine: Lloji
+  rubriques_label: Temat tona
+  rubriques_titre: Pesë rubrika
+  redaction_label: Redaksia
+  redaction_titre: Studentë që shkruajnë për studentët
+  ecris: "<b>Shkruaj për Impact.</b> Student, ish-student apo mësues: propozo një opinion ose rrëfimin e praktikës tënde në Francë apo jashtë."
+  proposer: Propozo një temë
+  charte: Karta jonë
+  charte_points:
+  - "<b>Çdo shifër ka burim</b>, me lidhje te burimi."
+  - "<b>Çdo citim</b> kontrollohet nga personi që e tha para publikimit."
+  - "<b>Gjuhë e qartë</b>, pedagogjike dhe pa zhargon të pashpjeguar."
+  - "<b>Asnjë përmbajtje e paguar e fshehur</b>: një artikull i financuar nga partner mban etiketën «Bashkëpunim»."
+  - "<b>Imazhe pa të drejta autori</b> ose të dhëna nga kompania, gjithmonë me burim."
+article:
+  partenaire: "<b>Bashkëpunim.</b> Ky artikull u realizua në kuadër të një bashkëpunimi me pagesë"
+  avec: me
+  vivier: "<b>Kërkon praktikë në këtë sektor?</b> Lër profilin në grupin e talenteve Impact: të dërgojmë ofertat që të përshtaten."
+  vivier_aria: Grupi i praktikave
+  video: Intervistë video
+entreprises:
+  creer_compte: Krijo llogari kompanie
+  label: Kompanitë
+  titre: Kompanitë e ndërtimit dhe energjisë në Impact
+  intro: Kompanitë që kanë qenë para mikrofonit tonë, partnerët tanë dhe ato ofertat e të cilave i ndajmë me studentët që kërkojnë praktikë.
+  annuaire_label: Janë në Impact
+  annuaire_titre: Kompanitë në Impact
+  annuaire_intro: Kompanitë me të cilat kemi xhiruar, partnerët tanë dhe ato ofertat e të cilave i ndajmë. Secila ka faqen e vet me intervistat dhe ofertat.
+  offres_label: Ofertat tona
+  offres_titre: Të punosh me Impact
+  confiance: "<b>Na besojnë.</b> Kaufman &amp; Broad na besoi një Pack Chantier me 3 video të xhiruara në një nga kantieret e tyre në tetor dhe nëntor 2026. Eiffage Route na besoi një intervistë në studio me drejtorin e tyre teknik në fillim të nëntorit."
+  avis_label: Dëshmi
+  avis_titre: Çfarë thonë të ftuarit tanë
+  voir_son_interview: Shiko intervistën
+  citation_traduite: Dëshmi e përkthyer nga frëngjishtja.
+  methode_label: Metoda
+  methode_titre: Si funksionon
+  etapes:
+  - t: Telefonata e parë
+    p: 15 minuta për të kuptuar çfarë do të tregosh dhe kë do të punësosh.
+  - t: Një propozim i qartë
+    p: Format, kalendar dhe çmim të përshtatur për nevojën tënde.
+  - t: Xhirim dhe publikim
+    p: Xhirojmë, montojmë dhe publikojmë në YouTube, LinkedIn dhe në faqe.
+  parlons: "<b>Le të flasim për projektin tënd.</b> Na trego çfarë kërkon, të kthejmë përgjigje shpejt."
+  ecrire: Na shkruaj
+  proposer_offre: Të propozoj një ofertë praktike
+  bandeau: "<b>Je kompani?</b> Zbulo si t'u tregosh profesionet e tua studentëve të inxhinierisë dhe si të punësosh me Impact."
+  bandeau_btn: Puno me Impact
+groupe:
+  label: Groupe Impact · Rrjet kombëtar
+  titre: Impact vjen në shkollën tënde
+  intro: I lindur në ESTP Paris, Impact synon të bëhet rrjet kombëtar. Me Groupe Impact e çojmë konceptin në shkolla dhe universitete të tjera dhe ndihmojmë çdo ekip të nisë intervistat dhe podcastet e veta.
+  projet_aria: Projekti yt
+  hook_label: Po sikur të ishe ti?
+  hook_q: Do të intervistosh shefin tënd të ardhshëm, por nuk di si ta bësh?
+  hook_texte: 'Na kontakto dhe le të ngremë së bashku rrjetin Impact në shkollën tënde: të japim metodën, mjetet dhe rrjetin për të nisur median tënde studentore.'
+  lancer: Të nis Impact në shkollën time
+  instagram: Na shkruaj në Instagram
+  apport_label: Çfarë të ofrojmë
+  apport_titre: Gjithçka për të nisur median tënde
+  apports:
+  - l: Metoda
+    t: Gjej dhe bind të ftuarit
+    p: Të gjesh profilet e duhura, t'u shkruash, të përgatitësh pyetjet dhe të drejtosh një intervistë të sinqertë.
+  - l: Video dhe podcast
+    t: Nis podcastet e tua
+    p: 'Pajisje, xhirim, zë dhe montim: të ndihmojmë të krijosh podcastin ose kanalin e shkollës pa buxhet fillestar.'
+  - l: Rrjeti
+    t: Një markë dhe një rrjet kombëtar
+    p: Marka Impact, publikim i përbashkët dhe të ftuar e kompani partnere të ndara mes shkollave.
+  etapes_label: Si funksionon
+  etapes_titre: Tre hapa për të nisur
+  etapes:
+  - t: Bisedojmë
+    p: Një telefonatë e parë video 15 minuta për të njohur shkollën dhe projektin tënd.
+  - t: Ngre ekipin tënd
+    p: Mjaftojnë dy-tre studentë me motivim. Ju mësojmë metodën Impact.
+  - t: Intervista e parë
+    p: E përgatisim dhe e publikojmë bashkë episodin e parë, pastaj vazhdon me forcat e tua.
+  reseau_label: Brenda Groupe Impact
+  reseau_titre: Rrjeti sot
+  estp_lieu: ESTP Paris, kampusi i Cachan
+  drapeau_italien: Flamuri italian
+  italia_texte: Intervista në italisht, Liqeni Maggiore
+  italia_go: Shiko intervistat në italisht
+  ton_ecole: Shkolla jote?
+  ton_ecole_texte: Na shkruaj për të nisur Impact në shkollën tënde
+apropos:
+  label: Rreth nesh
+  titre: Ta tregojmë sektorin siç është, përmes atyre që e bëjnë
+  intro: Impact ESTP është media e parë studentore kushtuar ndërtimit dhe energjisë.
+  pourquoi_titre: Pse Impact
+  pourquoi:
+  - Studentëve u kërkohet të angazhohen në një sektor që e njohin pak, dhe u tregohet vetëm një fytyrë e tij. Megjithatë profesionet e ndërtimit dhe energjisë janë jashtëzakonisht të larmishme.
+  - 'Në mars 2026, studentë të ESTP Paris krijuan Impact për ta ndryshuar këtë: intervista video 25 deri në 50 minuta, pa filtra, me drejtuesit, inxhinierët dhe sipërmarrësit që e bëjnë sektorin. Jo një broshurë, por një bisedë e vërtetë, me pyetjet që studentët bëjnë realisht.'
+  - Që atëherë, të ftuar nga kompani si NGE, VNF, Autodesk apo Aecon kanë ardhur para mikrofonit tonë, në Francë dhe jashtë, me intervista në frëngjisht dhe italisht.
+  estp_label: Shkolla jonë
+  estp_titre: ESTP shkurtimisht
+  estp:
+  - 'ESTP është shkolla kryesore franceze e inxhinierisë për ndërtimin. E themeluar në 1891 nga Léon Eyrolles dhe e njohur nga shteti që nga 1921, ajo formon inxhinierë dhe drejtues në ndërtesa, infrastrukturë dhe energji në gjashtë kampuse: Cachan, Paris, Dijon, Troyes, Orléans dhe Aix-en-Provence.'
+  - Sot mbi 50 000 ish-studentë punojnë në sektor, të bashkuar në shoqatën ESTP Alumni.
+  estp_site: https://www.estp.fr/en/home-page/
+  estp_site_btn: Faqja e ESTP
+  estp_alumni_btn: ESTP Alumni, rrjeti i ish-studentëve
+  vision_titre: Vizioni ynë
+  vision_intro: Impact synon të jetë vendi ku një brez inxhinierësh krijon pikëpamjen e vet për ndërtimin dhe energjinë.
+  vision:
+  - "<b>Të tregojmë të gjitha fytyrat e sektorit</b>: nga kantieri te zyra e projektimit, nga startup-et te grupet e mëdha, në Francë dhe jashtë."
+  - "<b>Të ndihmojmë çdo student të zgjedhë me vetëdije</b> praktikën dhe karrierën, pastaj ta arrijë falë grupit të talenteve Impact."
+  - "<b>T'u japim fjalën studentëve</b>: ata shkruajnë artikujt, marrin mikrofonin dhe na thonë kë të ftojmë."
+  - "<b>Të rritemi me shkolla të tjera</b>: një rrjet mediash studentore, me podcaste dhe konferenca në shkollat e inxhinierisë."
+  bref_aria: Impact ESTP me një shikim
+  cree_en: Themelimi
+  cree_en_v: Mars 2026
+  structure: Statusi ligjor
+  structure_v: Shoqatë jofitimprurëse (ligji francez i 1901)
+  ecole: Shkolla
+  ecole_v: ESTP Paris, kampusi i Cachan
+  fondateur: Themeluesi
+  suivre: Na ndiq
+  equipe_label: Po rekrutojmë
+  equipe_titre: Bashkohu me ekipin
+  equipe_intro: Studion në ESTP dhe do të mësosh duke bërë? Bashkohu me redaksinë. Nuk duhet përvojë, vetëm motivim dhe pak kohë çdo javë.
+  equipe_faire: 'Në Impact mund të bësh:'
+  equipe_roles:
+  - "<b>Montim video</b> të intervistave dhe Shorts."
+  - "<b>Xhirim</b> në studio dhe në kantier."
+  - "<b>Shkrimin</b> e artikujve që shoqërojnë çdo intervistë."
+  - "<b>Rrjete sociale</b>: LinkedIn, Instagram, YouTube."
+  - "<b>Partneritete</b>: gjetjen e të ftuarve dhe kompanive partnere."
+  crew_label: Ekipi
+  crew_titre: Fytyrat pas mikrofonit
+  crew_intro: Studentët që xhirojnë, montojnë, shkruajnë dhe publikojnë Impact, mes dy provimeve.
+  crew_toi: Po ti?
+  crew_toi_role: Rol për t'u krijuar
+  crew_toi_phrase: 'Ka ende një karrige bosh në tavolinë. E kontrolluam: është e rehatshme.'
+  crew_toi_lien: Apliko
+newsletter:
+  label: Buletini mujor
+  titre: Ndërtimi dhe energjia në kutinë tënde postare
+  intro: 'Një herë në muaj zgjedhim për ty: gjithçka që s''duhet humbur në Impact, në një email të vetëm.'
+  dedans: 'Në çdo numër:'
+  points:
+  - "<b>Intervistat e reja</b> të muajit."
+  - "<b>Artikujt</b> e redaksisë."
+  - "<b>Ofertat e praktikave</b> dhe kompanitë që punësojnë."
+  - "<b>Eventet</b> për t'i shënuar në kalendar."
+  promesse: Vetëm një email në muaj. Kemi shumë montim për të shkruar më shpesh.
+  ferme: Regjistrimet hapen shumë shpejt.
+  legende: Regjistrimi yt në buletin
+  prenom: Emri (opsional)
+  profil: Ti je
+  profils:
+  - v: Étudiant
+    l: Student
+  - v: Entreprise
+    l: Në një kompani
+  - v: École
+    l: Në një shkollë
+  - v: Autre
+    l: Tjetër
+  bouton: Abonohu
+  consent: Pranoj të marr buletinin e Impact ESTP një herë në muaj dhe mund të çabonohem në çdo kohë (<a href="%lien%">privatësia</a>).
+contact:
+  label: Kontakt
+  titre: Na shkruaj
+  intro: 'Një ide artikulli, dëshira për të nisur Impact në shkollën tënde, një partneritet ose një ofertë praktike: i lexojmë të gjitha dhe përgjigjemi shpejt.'
+  choisis_objet: Zgjidh temën që mesazhi yt të shkojë direkt te personi i duhur në ekip.
+  email_texte: Preferon email? Shkruaj në
+  reseaux_titre: Do të na shkruash?
+  reseaux_texte: 'Ja Insta-ja jonë: i lexojmë mesazhet edhe në 4 të mëngjesit. Je më shumë tip kostum e kravatë? Jemi edhe në LinkedIn.'
+profil:
+  label: Hapësira e anëtarëve · Së shpejti
+  titre: Hapësira jote Impact po vjen
+  intro: Çdo student dhe çdo kompani do të mund të krijojë llogari për të gjetur profilin, aplikimet dhe përmbajtjet në një vend.
+  etudiant_label: Student
+  etudiant_titre: Profili yt studentor
+  etudiant:
+  - 'Profili yt në grupin e talenteve: shkolla, viti, specializimi, CV.'
+  - Ofertat e praktikave dhe punës që të përshtaten.
+  - Vlerësimi yt anonim për kompanitë ku ke punuar.
+  entreprise_label: Kompani
+  entreprise_titre: Hapësira jote e kompanisë
+  entreprise:
+  - Ofertat e tua të praktikave dhe punës, të shpërndara te studentët.
+  - Profile të përzgjedhura nga grupi i talenteve Impact.
+  - Intervistat dhe përmbajtjet e realizuara me Impact.
+  pas_ouverts: Llogaritë ende nuk janë hapur.
+  connexion: Hyrja
+  se_connecter: Hyr
+  mot_de_passe: Fjalëkalimi
+  creer: Krijo një llogari
+  attente: "<b>Ndërkohë</b>, lër profilin në grupin e talenteve: do të kalojë në llogarinë tënde të ardhshme."
+compte:
+  bv_fermer: Mbyll
+  label: Hapësira e anëtarëve
+  titre: Llogaria jote Impact
+  intro: 'Krijo llogarinë në dhjetë sekonda me email-in tënd: profili dhe CV-ja në një vend, gati për ofertat e praktikave dhe punës.'
+  pourquoi_label: Student
+  pourquoi_titre: Çfarë të jep llogaria
+  pourquoi:
+  - 'Profili yt në grupin e talenteve: shkolla, viti, specializimi, çfarë kërkon.'
+  - 'CV-ja jote e sigurt: vetëm ti dhe ekipi Impact mund ta hapni.'
+  - Apliko me një klik në ofertat Impact dhe te kompanitë e intervistave tona, pastaj ndiq çdo aplikim hap pas hapi.
+  entreprises_titre: Po punëson?
+  entreprises_texte: Hapësira e kompanisë bashkon profilet e grupit të talenteve, CV-të e tyre dhe aplikimet që të dërgohen. E rezervuar për kompanitë partnere.
+  entreprises_btn: Hapësira e kompanisë
+  connexion_titre: Hyr ose krijo llogarinë
+  connexion_texte: 'Pa fjalëkalim: shkruaj email-in, merr një lidhje, kliko dhe je brenda. Nëse s''ke ende llogari, krijohet automatikisht.'
+  envoyer_lien: Më dërgo lidhjen e hyrjes
+  code_label: Ose shkruaj kodin nga email-i
+  code_bouton: Konfirmo kodin
+  google: Vazhdo me Google
+  ou_mail: ose me email-in tënd
+  connexion_note: Duke krijuar llogari, pranon që shoqata Impact ESTP të ruajë email-in dhe profilin tënd, siç shpjegohet në <a href="%lien%">politikën e privatësisë</a>.
+  connecte_en_tant_que: Je brenda
+  deconnexion: Dil
+  profil_titre: Profili yt
+  profil_texte: Këto të dhëna i sheh vetëm ti dhe ekipi Impact. Asgjë nuk publikohet në faqe pa pëlqimin tënd me shkrim.
+  prenom: Emri
+  nom: Mbiemri
+  zone: Ku? (qytet, rajon, vend)
+  zone_exemple: Lyon, rajoni i Parisit, jashtë vendit…
+  linkedin: Profili LinkedIn (opsional)
+  presentation: Dy fjalë për veten (opsionale)
+  presentation_exemple: Çfarë kërkon, çfarë të motivon, përvojat e tua…
+  cv: CV (PDF, opsionale)
+  cv_actuel: 'CV e ruajtur:'
+  cv_voir: Shiko
+  cv_retirer: Hiq
+  cv_aide: 'Vetëm PDF, maksimumi 5 MB. Mund ta shtosh më vonë: duhet vetëm për të aplikuar.'
+  consent_visible: Pranoj që Impact ESTP t'ua tregojë profilin dhe CV-në time kompanive që kërkojnë një profil si timin. Mund ta tërheq këtë pëlqim në çdo kohë (<a href="%lien%">privatësia</a>).
+  enregistrer: Ruaj profilin
+  supprimer_titre: Fshi llogarinë
+  supprimer_texte: Llogaria, profili dhe CV-ja jote fshihen menjëherë dhe përgjithmonë.
+  supprimer_btn: Fshi llogarinë
+  retour_accueil: Kthehu në faqen kryesore
+  sans_js: 'Shfletuesi yt bllokon JavaScript: aktivizoje për të hyrë në llogari.'
+  dispo_mois: Muaj
+  dispo_annee: Viti
+  duree: Për sa kohë?
+  durees:
+  - v: 1 à 2 mois
+    l: 1 deri në 2 muaj
+  - v: 3 à 4 mois
+    l: 3 deri në 4 muaj
+  - v: 5 à 6 mois
+    l: 5 deri në 6 muaj
+  - v: Plus de 6 mois
+    l: Më shumë se 6 muaj
+  - v: Alternance
+    l: Punë-studim (1 deri në 3 vjet)
+  - v: Emploi
+    l: Punë (e përhershme ose me afat)
+  cand_titre: Aplikimet e mia
+  cand_vide: Ende nuk ke aplikuar.
+  bord_titre: Paneli yt
+  jauge_label: Profili yt është i plotë në
+  complet: 'Profili yt është i plotë: mund të aplikosh me një klik nën intervistat dhe ofertat Impact.'
+  manque_titre: 'Për ta plotësuar, shto:'
+  tuile_cand: Aplikimet
+  tuile_cv: CV
+  tuile_visible: E dukshme për kompanitë
+  voir_offres: Shiko ofertat e praktikave
+  voir_interviews: Shiko intervistat
+  nav_aria: Seksionet e hapësirës tënde
+  nav_profil: Profili im
+  nav_compte: Llogaria ime
+  reglages: Cilësimet
+  groupe_qui: Kush je?
+  groupe_recherche: Çfarë kërkon
+  groupe_presenter: Prezantohu
+  groupe_visibilite: Dukshmëria
+  groupe_plus: Dallohu
+  plus_texte: Opsionale, por shpesh është ajo që kompanitë lexojnë menjëherë pas CV-së. Mjaftojnë disa fjali.
+  facultatif: "(opsionale)"
+  questions:
+  - k: q_pourquoi
+    l: Pse duhet të të zgjedhë një kompani?
+    ex: 'Çfarë të bën ndryshe: një përvojë, një projekt, një cilësi…'
+  - k: q_specialite
+    l: Në çfarë do të specializoheshe?
+    ex: P.sh. gjeoteknikë, rinovim energjetik, drejtim kantieri…
+  - k: q_apprendre
+    l: Si mendon të mësosh dhe të rritesh?
+    ex: P.sh. në terren me ekipet, një certifikim, një diplomë e dyfishtë…
+  pli_suite: 'Në vijim:'
+  fav_titre: Të preferuarat e mia
+  fav_vide: Prek zemrën ♡ në një ofertë ose intervistë për ta gjetur këtu.
+  alerte_offres: Merr me email çdo të hënë ofertat e reja që përputhen me kërkimin tim.
+  cote_aria: Për ty
+  cote_evts: Eventet e ardhshme
+  cote_tous_evts: Kalendari i plotë
+  cote_interview: Intervista e fundit
+  q_titre: Pyetja jote për të ftuarit e ardhshëm
+  q_texte: Çfarë do t'i kërkoje një profesionisti të ndërtimit apo energjisë? Pyetjet më të mira bëhen në intervistat tona.
+  q_exemple: 'P.sh.: si e zgjodhe punën e parë?'
+  q_envoyer: Propozo pyetjen time
+  parrain_titre: Fto shokët e kursit
+  parrain_texte: 'Ndaj lidhjen tënde: çdo shok që regjistrohet falë teje numërohet këtu.'
+  parrain_compteur: shok(ë) të regjistruar falë teje
+  parrain_copier: Kopjo lidhjen
+  cote_forum: Forumi i studentëve
+  cote_forum_vide: Nis diskutimin e parë.
+  cote_forum_lien: Shko te forumi
+  badges_titre: Distinktivët e mi
+  cv_choisir: Zgjidh një PDF
+  cv_aucun: Asnjë skedar i zgjedhur
+  modifie: Ndryshimet ende pa u ruajtur
+  js:
+    bv_retour: Mirë se u ktheve, %prenom%
+    bv_retour_sans: Mirë se u ktheve
+    bv_premiere: Mirë se vjen në hapësirën tënde, %prenom%
+    bv_depuis: Që nga vizita jote e fundit
+    bv_nouveautes: Çfarë ka të re në Impact
+    bv_k_interview: Intervistë
+    bv_k_nouveau: E re
+    bv_k_article: Artikull
+    bv_k_evt: Event
+    bv_k_commu: Komuniteti
+    bv_k_jeu: Loja e ditës
+    bv_k_forum: Forumi
+    bv_k_vote: Pyetja e javës
+    bv_k_annee: Përmbledhja 2026
+    bv_commu: "%n studentë kanë tashmë llogari Impact, %s prej tyre këtë javë."
+    bv_forum: "%n diskutime të reja në forum këtë javë."
+    bv_jeu: 'Profesioni misterioz i ditës të pret: 2 minuta, 5 të dhëna.'
+    bv_vote: Vota jote për pyetjen e javës u numërua. Faleminderit!
+    bv_annee: 'Viti yt Impact është gati: ndaje në një story.'
+    bv_avec: me
+    lien_expire: 'Kjo lidhje ka skaduar: kutitë postare të shkollave ndonjëherë e hapin para teje për ta kontrolluar. Në vend të saj shkruaj kodin nga i njëjti email, ose kërko një lidhje të re.'
+    lien_invalide: 'Kjo lidhje nuk funksionon më: kutitë postare të shkollave ndonjëherë e hapin para teje për ta kontrolluar. Në vend të saj shkruaj kodin nga i njëjti email, ose kërko një lidhje të re.'
+    mail_invalide: Shkruaj një adresë email të vlefshme.
+    envoi_en_cours: Po dërgohet…
+    trop_de_demandes: Shumë kërkesa njëherësh. Prit një minutë dhe provo sërish.
+    erreur_envoi: Lidhja nuk u dërgua. Kontrollo adresën dhe provo sërish.
+    lien_envoye: 'U bë: shiko kutinë postare (%mail%). Kliko lidhjen ose shkruaj kodin më poshtë. Mos harro të shikosh te spam.'
+    code_faux: Ky kod nuk funksionon ose ka skaduar. Kontrollo adresën email, ose kërko një lidhje të re.
+    code_court: Shkruaj kodin 6-shifror nga email-i.
+    erreur_reseau: Lidhja nuk është e mundur tani. Kontrollo rrjetin dhe provo sërish.
+    erreur_chargement: Profili yt nuk u ngarkua. Rifresko faqen.
+    prenom_requis: Shkruaj emrin.
+    ecole_requise: Zgjidh shkollën.
+    annee_requise: Zgjidh vitin.
+    linkedin_invalide: Lidhja LinkedIn duhet të fillojë me https://www.linkedin.com/
+    cv_pas_pdf: CV-ja duhet të jetë skedar PDF.
+    cv_trop_gros: CV-ja kalon 5 MB. Ruaj një PDF më të lehtë dhe provo sërish.
+    enregistrement: Po ruhet…
+    erreur_cv: CV-ja nuk u ruajt. Provo sërish pas pak.
+    erreur_enregistrement: Profili nuk u ruajt. Provo sërish pas pak.
+    enregistre: U ruajt.
+    erreur_cv_ouvrir: CV-ja nuk u hap. Provo sërish pas pak.
+    cv_retire: CV-ja u hoq.
+    deconnecte: Ke dalë. Shihemi së shpejti!
+    supprimer_confirmer: Po, fshi gjithçka
+    supprimer_attention: Kliko edhe një herë për të konfirmuar. Kjo nuk mund të zhbëhet.
+    supprimer_btn: Fshi llogarinë
+    suppression_en_cours: Po fshihet…
+    compte_supprime: Llogaria, profili dhe CV-ja jote u fshinë. Mund të krijosh llogari të re kur të duash.
+    erreur_suppression: Fshirja nuk funksionoi. Provo sërish, ose na shkruaj dhe e rregullojmë ne.
+    champ_manquant: 'Mungon: %champ%. Të gjitha fushat janë të detyrueshme përveç LinkedIn.'
+    cv_requis: Shto CV-në si PDF.
+    cand_retirer: Tërhiq
+    cand_retirer_ok: Aplikimi u tërhoq.
+    cand_erreur: Aplikimet nuk u ngarkuan. Rifresko faqen.
+    cand_le: më
+    cand_statuts:
+      envoyee: Dërguar te Impact
+      transmise: Përcjellë te kompania
+      entretien: Intervistë e planifikuar
+      retenue: Pranuar
+      non_retenue: Jo i përzgjedhur
+    tete_label: Hapësira e anëtarëve
+    tete_bonjour: Përshëndetje %prenom%
+    tete_titre: Hapësira jote Impact
+    tete_intro: Profili, CV-ja dhe aplikimet e tua, të gjitha në një vend.
+    cv_choisir: Zgjidh një PDF
+    cv_remplacer: Zëvendëso me një PDF tjetër
+    cv_aucun: Asnjë skedar i zgjedhur
+    cv_ok: U ruajt
+    cv_manque: Mungon
+    pli_complet: I plotë
+    pli_reste: "%n për t'u plotësuar"
+    pli_reste_un: 1 për t'u plotësuar
+    pli_visible: E dukshme për kompanitë
+    pli_invisible: Ende jo i dukshëm
+    pli_facultatif: Opsionale
+    pli_reponses: "%n/3 të përgjigjura"
+    google_erreur: Hyrja me Google nuk nisi. Provo sërish ose përdor email-in.
+    fav_retirer: Hiq
+    q_ok: Faleminderit! Pyetja jote u mor.
+    q_erreur: Pyetja nuk u dërgua. Provo sërish pas pak.
+    q_court: Pyetja jote është pak e shkurtër.
+    q_nouvelle: U mor
+    q_retenue: Përzgjedhur për një intervistë
+    q_posee: Bërë në një intervistë
+    q_retirer: Hiq
+    parrain_copie: Lidhja u kopjua!
+    b_premier: Mesazhi i parë
+    b_parrain: Ftues
+    b_utile: 10 përgjigje të dobishme
+    b_ambassadeur: Ambasador
+    b_equipe: Ekipi Impact
+    b_a_gagner: Distinktiv për t'u fituar
+    b_verifie: Profil i verifikuar
+    reponses_forum: përgjigje
+    oui: Po
+    non: Jo
+    cand_suivi: Ecuria
+    cand_etapes:
+    - Dërguar
+    - Përcjellë
+    - Intervistë
+    - Përgjigje
+masquee:
+  label: Së shpejti
+  titre: Ky seksion rikthehet së shpejti
+  intro: Po punojmë prapa skenës. Ndërkohë shiko të gjitha intervistat tona video.
+merci:
+  label: Dërguar
+  titre: Faleminderit, e morëm mesazhin tënd
+  intro: Ekipi i Impact ESTP do të të kthejë përgjigje shumë shpejt.
+  vivier: Mirë se vjen në grupin e talenteve Impact. Të kontaktojmë sapo një ofertë të përputhet me atë që kërkon.
+  newsletter: 'U bë: buletini i radhës do të vijë direkt në kutinë tënde postare.'
+  equipe: Aplikimi yt arriti. Do të të kontaktojmë shumë shpejt për të folur.
+  contact: Mesazhi yt arriti. Do të përgjigjemi shumë shpejt në adresën që na dhe.
+  question: Pyetja jote arriti. Do të të kthejmë përgjigje shpejt, me email nëse e ke lënë adresën.
+erreur:
+  label: Gabimi 404
+  titre: Kjo faqe është zhvendosur në një kantier tjetër
+  intro: 'Kërkuam kudo, edhe nën pllakë. Lidhja ndoshta është e vjetër: me siguri do të gjesh diçka që të pëlqen mes intervistave tona.'
+evenements:
+  label: Kalendari
+  titre: Evente të ndërtimit dhe energjisë
+  intro: 'Panaire, forume studentësh, konferenca: datat kryesore të sektorit në Francë për të takuar rekrutues, për të parë nga afër inovacionet dhe për të gjetur praktikën.'
+  agenda_label: Kalendari i sektorit
+  agenda_titre: Eventet e ardhshme
+  impact_label: Organizuar nga Impact
+  impact_titre: Eventet tona
+  impact_vide: 'Eventet tona të para po vijnë: biseda për karrierën, shfaqje intervistash dhe takime me të ftuarit tanë.'
+  impact_proposer: Organizo një event me ne
+  impact_cta: Do të organizosh me ne një bisedë, një shfaqje apo një vizitë kantieri?
+  ajouter_label: Mungon një event?
+  ajouter_titre: Organizon një event?
+  ajouter_texte: 'Forum, panair, konferencë, vizitë kantieri: nëse ka të bëjë me ndërtimin ose energjinë, na shkruaj dhe e shtojmë në kalendar.'
+  ajouter_bouton: Propozo një event
+  filtres_aria: Filtro eventet
+  filtre_type: Lloji
+  filtre_theme: Tema
+  filtre_ville: Qyteti
+  filtre_periode: Kur
+  filtre_recherche: Kërko
+  recherche_placeholder: Emri, qyteti, organizatori…
+  tous: Të gjitha
+  tous_themes: Të gjitha temat
+  toutes_villes: Të gjitha qytetet
+  toute_periode: Çdo datë
+  periode_30: Në 30 ditët e ardhshme
+  periode_90: Në 3 muajt e ardhshëm
+  etudiants_seulement: I hapur për studentët
+  gratuit_seulement: Hyrje falas
+  organises_impact: Organizuar nga Impact
+  types:
+    salon: Panair
+    conference: Konferencë
+    forum-etudiant: Forum studentësh
+    concours: Konkurs
+    job-dating: Job dating
+    portes-ouvertes: Ditë e hapur
+  types_pluriel:
+    salon: Panaire
+    conference: Konferenca
+    forum-etudiant: Forume studentësh
+    concours: Konkurse
+    job-dating: Job dating
+    portes-ouvertes: Ditë të hapura
+  themes:
+    construction: Ndërtim
+    travaux-publics: Infrastruktura
+    energie: Energjia
+    immobilier: Pasuri të paluajtshme
+    ville-durable: Qytet i qëndrueshëm
+    architecture: Arkitekturë
+  publics:
+    etudiants: Për studentët
+    professionnels: Profesionistë
+    tous: I hapur për të gjithë
+  entrees:
+    gratuit: Falas
+    payant: Me pagesë
+    sur-inscription: Falas me regjistrim
+    variable: Çmimi sipas profilit
+    reserve-ecole: Vetëm studentët e shkollës
+  evt_1: event i ardhshëm
+  evt_n: evente të ardhshme
+  aucun: Asnjë event nuk përputhet me këtë zgjedhje.
+  reinitialiser: Pastro filtrat
+  site_officiel: Faqja zyrtare
+  ajouter_agenda: Shto në kalendarin tim
+  google_agenda: Google Calendar
+  ics: Apple, Outlook (.ics)
+  pour_toi: 'Për ty:'
+  organise_par: Organizuar nga
+  passes_voir: Shfaq edhe eventet e kaluara
+  passe: I kaluar
+  en_cours: Tani
+  impact_badge: Impact
+  avertissement: Kalendari u kontrollua më %date%.
+  du_au: nga %debut% deri më %fin%
+  le: më %date%
+  accueil_label: Kalendari
+  accueil_titre: Eventet e ardhshme
+  accueil_intro: Panaire, forume dhe konferenca të ndërtimit dhe energjisë, për të takuar rekrutuesit ballë për ballë.
+  accueil_tout: Kalendari i plotë
+annuaire:
+  filtres_aria: Rendit dhe filtro kompanitë
+  trier: Rendit
+  tri_az: A deri Z
+  tri_za: Z deri A
+  relation: Marrëdhënia
+  reseau: Rrjeti Impact
+  reseau_aide: Kompani me të cilat kemi xhiruar ose do të xhirojmë
+  partenaire: Partnerët
+  partenaire_aide: Kompani që mbështesin Impact
+  relais: Të pranishme në faqe
+  relais_aide: Kompani ofertat e të cilave i ndajmë
+  partenaire_tag: Partner
+  bientot_tag: "%type% së shpejti"
+  interview: Intervistë
+  toutes: Të gjitha
+  publiee: Intervista online
+  post_prod: Në montim
+  a_venir: Xhirim së shpejti
+  zone: Selia
+  toutes_zones: Të gjitha zonat
+  siege: 'Selia:'
+  un: kompani
+  "n": kompani
+  aucune: Asnjë kompani nuk përputhet me këtë zgjedhje.
+  reinitialiser: Shfaq të gjitha
+  zones:
+    ile-de-france: Île-de-France
+    hauts-de-france: Hauts-de-France
+    grand-est: Grand Est
+    normandie: Normandia
+    bretagne: Bretania
+    pays-de-la-loire: Pays de la Loire
+    centre-val-de-loire: Centre-Val de Loire
+    bourgogne-franche-comte: Bourgogne-Franche-Comté
+    nouvelle-aquitaine: Nouvelle-Aquitaine
+    occitanie: Occitanie
+    auvergne-rhone-alpes: Auvergne-Rhône-Alpes
+    provence-alpes-cote-d-azur: Provence-Alpes-Côte d'Azur
+    corse: Korsika
+    outre-mer: Territoret franceze përtej detit
+    italie: Italia
+    suisse: Zvicra
+    allemagne: Gjermania
+    espagne: Spanja
+    belgique: Belgjika
+    royaume-uni: Mbretëria e Bashkuar
+    canada: Kanadaja
+    etats-unis: Shtetet e Bashkuara
+podcast:
+  label: Podcast audio
+  titre: Intervistat, kudo që dëgjon
+  intro: 'Intervistat tona po dalin në audio në Spotify, Deezer dhe Amazon Music: për metronë, kantierin ose mes dy provimeve.'
+  bientot: së shpejti
+  note: Përdor një aplikacion tjetër?
+  rss: Burimi RSS
+  pochette_alt: 'Kopertina e podcastit Impact ESTP: logoja e Impact ESTP dhe Bâti, maskota, me helmetë'
+  carte_label: Në Spotify, Deezer dhe Amazon Music
+  carte_titre: Impact ESTP, podcasti
+  carte_texte: Intervistat tona në audio. Episode të reja ndërsa xhirojmë.
+  dernier: Episodi i fundit
+  rythme: Dy episode të reja në javë, të martën dhe të premten.
+  lecteur_btn: Dëgjo në faqe
+  lecteur_note: Lexuesi i Spotify ngarkohet vetëm nëse klikon (Spotify mund të vendosë cookies).
+  lecteur_titre: Lexuesi i podcastit Impact ESTP
+  spotify_btn: Dëgjo në Spotify
+  bande_titre: Impact ESTP, edhe si podcast
+  bande_texte: Intervistat tona në audio, në Spotify, Deezer dhe Amazon Music.
+  bande_ep_titre: Kjo intervistë është edhe podcast
+  bande_ep_texte: 'E gjithë biseda, pa ekran: ideale për metronë ose kantierin.'
+  bande_co_titre: "%nom% në podcast"
+  bande_co_texte: Intervista në audio, në Spotify, Deezer dhe Amazon Music.
+  tous_episodes: Të gjitha episodet
+  episodes_label: Intervistat në audio
+  episodes_titre: Çdo intervistë, si podcast
+  episodes_intro: 'E gjithë biseda, pa figurë: rruga e të ftuarit, projektet dhe këshillat për studentët.'
+  episodes_vide: Episodet e para audio vijnë së shpejti. Ndërkohë të gjitha intervistat janë në video.
+  voir_videos: Shiko intervistat video
+  ecouter_btn: Dëgjo
+  chroniques_label: Rubrikë audio
+  chroniques_titre: Rubrika e Éric
+  chroniques_intro: 'Impact ESTP të sjell një rubrikë të shpejtë si një grusht nokaut: pak minuta, një temë nga ndërtimi ose energjia, zero zhargon.'
+  chroniques_vide: Rubrikat audio po përgatiten. Ndërkohë të gjitha intervistat tona janë në video.
+  par: nga
+  chroniquer: "<b>Ke edhe ti grusht?</b> Propozo temën tënde: të ndihmojmë ta shkruash dhe ta regjistrosh. Dorezat nuk përfshihen."
+  chroniquer_btn: Propozo një rubrikë
+appli:
+  bouton: Instalo aplikacionin
+  label: Aplikacioni
+  titre: Impact ESTP në xhepin tënd
+  intro: 'Nuk duhet dyqan aplikacionesh: faqja instalohet si aplikacion, me ikonën e saj në ekranin kryesor. Falas, pa llogari.'
+  direct: Instalo tani
+  deja: Aplikacioni është i instaluar në këtë pajisje. Shijoje!
+  comment: Si ta instalosh
+  note: Aplikacioni shfaq të njëjtën përmbajtje si faqja, gjithmonë të përditësuar.
+  appareils:
+  - t: iPhone dhe iPad
+    etapes:
+    - Hap impactestp.fr në Safari.
+    - Prek butonin Ndaj (katrori me shigjetë lart), ndonjëherë në menunë “⋯”.
+    - Zgjidh “Shto në ekranin kryesor”, pastaj “Shto”.
+  - t: Android
+    etapes:
+    - Hap impactestp.fr në Chrome.
+    - Prek menunë ⋮ lart djathtas.
+    - Zgjidh “Instalo aplikacionin” ose “Shto në ekranin kryesor”.
+  - t: Kompjuter
+    etapes:
+    - Hap impactestp.fr në Chrome ose Edge.
+    - Kliko ikonën e instalimit në të djathtë të shiritit të adresës.
+    - Konfirmo me “Instalo”.
+recherche:
+  bouton: Kërko
+  titre: Kërko në faqe
+  placeholder: Një intervistë, një kompani, një profesion, një qytet…
+  fermer: Mbyll
+  aucun: Asnjë rezultat për
+  proches: Asnjë rezultat me të gjitha këto fjalë, ja më të afërtit
+  guillemets:
+  - "“"
+  - "”"
+  un: rezultat
+  plusieurs: rezultate
+  chargement: Po ngarkohet…
+  erreur: Kërkimi nuk u ngarkua. Kontrollo lidhjen dhe provo sërish.
+  annuler: Anulo
+  rapide: Qasje e shpejtë
+  meilleur: Rezultati kryesor
+  groupes:
+    interview: Intervista
+    venir: Së shpejti
+    entreprise: Kompanitë
+    offre: Oferta praktikash dhe pune
+    evenement: Evente
+    article: Artikujt
+    page: Faqet e sajtit
+    profil: Studentë që kërkojnë praktikë
+  touches:
+    naviguer: lëviz
+    ouvrir: hap
+    fermer: mbyll
+  types:
+    page: Faqe
+    interview: Intervistë
+    interview_venir: Intervistë e ardhshme
+    interview_montage: Në montim
+    entreprise: Kompani
+    offre: Ofertë
+    evenement: Event
+    article: Artikull
+    profil: Profil studenti
+amis:
+  label: Klube partnere
+  titre: Klubet tona partnere
+  intro: E lëvizin ndërtimin në ESTP. Shkoni t'i përshëndetni nga ana jonë.
+  decouvrir: Zbulo %nom%
+  pied: 'Klub partner:'
+  pied_n: 'Klube partnere:'
+partenaires:
+  label: Për kompanitë
+  titre: Tregoju profesionet e tua inxhinierëve të ardhshëm dhe punësoji
+  intro: Impact ESTP është media video e studentëve të ESTP, shkolla kryesore franceze e inxhinierisë për ndërtimin dhe energjinë. I tregojmë profesionet tuaja në intervista dhe i vendosim ofertat tuaja para studentëve që do t'i plotësojnë.
+  rdv: Cakto një telefonatë
+  voir_interview: Shiko një intervistë
+  pourquoi_label: Pse Impact
+  pourquoi_titre: Çfarë fiton
+  pourquoi:
+  - l: Dukshmëri e synuar
+    t: Bëhu i dukshëm për ata që do të punësosh
+    p: 'Shikuesit tanë janë studentë inxhinierie dhe të diplomuar të rinj në ndërtim dhe energji: praktikantët dhe inxhinierët e tu të ardhshëm, jo një audiencë e rastësishme.'
+  - l: Përmbajtje e qëndrueshme
+    t: Një video që punon gjithë vitin
+    p: Një forum zgjat një ditë. Një intervistë mbetet online, ndahet në LinkedIn dhe del në Google. Mund ta ripërdorësh edhe në kanalet e tua.
+  - l: Rekrutimi
+    t: Qasje direkte te talentet
+    p: Ofertat e tua ndahen fillimisht me grupin e talenteve Impact dhe të prezantojmë kandidatë të motivuar, gjithmonë me pëlqimin e studentëve.
+  chiffres_label: Në shifra
+  chiffres_titre: Një audiencë që rritet shpejt
+  chiffres_aria: Impact ESTP në shifra
+  formats_label: Formatet tona
+  formats_titre: Katër mënyra për të punuar bashkë
+  formats_texte: Çdo propozim ka ofertë individuale, sipas asaj që do të tregosh dhe profileve që kërkon.
+  confiance_label: Referencat
+  confiance_titre: Punojnë me ne
+  confiance: "<b>Na besojnë.</b> MAF (Mutuelle des Architectes Français) është partneri ynë vjetor. Kaufman &amp; Broad porositi një seri videosh, Eiffage Route një intervistë në studio me drejtorin e tyre teknik, dhe Contech France është partner i Impact ESTP."
+  micro: Ishin para mikrofonit tonë
+  exemples_label: Shembuj
+  exemples_titre: Intervistat tona të fundit
+  exemples_tout: Të gjitha intervistat
+  fin: "<b>Le të flasim për projektin tënd.</b> Mjafton një telefonatë video 15 minuta për të parë çfarë mund të bëjmë bashkë."
+  annuaire: Shiko listën e kompanive
+postuler:
+  un_clic: Apliko me një klik
+  evt_y_aller: Do të marr pjesë
+  evt_y_vais: "✓ Do të marr pjesë"
+  evt_rappel: Do të marrësh një kujtesë me email një ditë më parë.
+  forum_titre: Çfarë thonë studentët
+  forum_texte: E dukshme vetëm për studentët e hyrë, kurrë për kompaninë. Mesazhe anonime, të kontrolluara nga Impact.
+  forum_vide: Asnjë student nuk ka folur ende për %nom%. Ke bërë praktikë atje? Ndaj përvojën tënde.
+  forum_partager: Ndaj përvojën time
+  forum_reponses: përgjigje
+  fav_ajouter: Shto te të preferuarat
+  fav_enleve: Hiq nga të preferuarat
+  panneau_titre: Aplikimi yt për %cible%
+  panneau_texte: Dërgojmë profilin tënd Impact dhe CV-në. Impact ia përcjell kompanisë dhe të mban të informuar te Profili im.
+  message: Pse kjo kompani? (opsionale)
+  message_exemple: Çfarë të tërheq, pozicioni që synon…
+  idee: Ideja jote për ta përmirësuar kompaninë (opsionale)
+  idee_exemple: Një proces, një mjet, një shërbim… edhe një ide e vogël vlen.
+  envoyer: Dërgo aplikimin
+  annuler: Anulo
+  envoi: Po dërgohet…
+  ok: U dërgua! Ndiq aplikimin te Profili im.
+  deja: Aplikimi u dërgua
+  profil_incomplet: 'Fillimisht plotëso profilin (emri, shkolla, CV): kjo shkon bashkë me aplikimin tënd.'
+  completer: Plotëso profilin
+  voir_mes: Shiko aplikimet e mia
+  fait_titre: Aplikimi u dërgua ✓
+  fait_texte: 'Profili dhe CV-ja jote janë në rrugë për te %cible%. Çfarë ndodh më pas:'
+  fait_e1: Impact e shqyrton aplikimin brenda 2 ditëve pune.
+  fait_e2: Nëse përputhet, ia përcjellim %cible% dhe merr një email.
+  fait_e3: E ndjek çdo hap te Profili im, derisa kompania të përgjigjet.
+  autres_offres: Shiko më shumë oferta
+  erreur: Aplikimi nuk u dërgua. Provo sërish pas pak.
+  session: Sesioni yt ka skaduar. Hyr sërish te Profili im, pastaj kthehu këtu.
+  creer_compte: 'Për të aplikuar, krijo llogarinë studentore: është falas dhe zgjat një minutë.'
+  creer_compte_lien: Krijo llogarinë
+  se_reconnecter: Hyr sërish
+espace_entreprise:
+  api_titre: Çelësi API
+  api_texte: Ofertat e tua mbërrijnë vetë në Impact.
+  api_doc: Si funksionon
+  api_creer: Krijo çelësin tim API
+  api_copier: Kopjo
+  api_une_fois: 'Ruaje në vend të sigurt: nuk do të shfaqet më.'
+  label: Hapësira e kompanisë
+  titre: Gjej praktikantët dhe inxhinierët e tu të ardhshëm
+  intro: Profilet e studentëve në grupin e talenteve Impact, CV-të e tyre dhe aplikimet që të dërgojnë, të gjitha në një vend.
+  contenu_label: Kompani
+  contenu_titre: Çfarë përfshin hapësira
+  contenu:
+  - 'Profilet e studentëve që pranojnë t''u prezantohen kompanive: shkolla, viti, specializimi, disponueshmëria, vendndodhja.'
+  - CV-ja e tyre me një klik, me filtra sipas specializimit, vitit dhe llojit të kontratës.
+  - Aplikimet me një klik që të dërgojnë nga intervistat tona dhe ofertat e tua, me ndjekje të statusit.
+  - 'Një buton “Më intereson”: ekipi Impact organizon prezantimin.'
+  reserve: Qasja është e rezervuar për kompanitë partnere të Impact ESTP.
+  bientot: Hapësira e kompanisë hapet shumë shpejt. Ndërkohë, le të flasim për nevojat e tua të punësimit.
+  rdv: Cakto një takim
+  voir_offres: Shiko ofertat tona
+  connexion_titre: Hyr ose krijo llogari
+  connexion_texte: 'Pa fjalëkalim: shkruaj email-in e punës, merr një lidhje, kliko dhe je brenda.'
+  mail_pro: Email pune
+  mail_exemple: emer.mbiemer@kompania.com
+  envoyer_lien: Merr lidhjen e hyrjes
+  connexion_note: Duke krijuar llogari, pranon që shoqata Impact ESTP të ruajë të dhënat e tua të kontaktit, siç shpjegohet në <a href="%lien%">politikën e privatësisë</a>.
+  connecte: Je brenda
+  deconnexion: Dil
+  demande_titre: Kërko qasje
+  demande_texte: Prezantohu në disa rreshta. Ekipi Impact e miraton çdo llogari me dorë, zakonisht brenda 48 orëve.
+  champ_entreprise: Kompani
+  champ_site: Faqja e internetit (opsionale)
+  champ_contact: Emri yt
+  champ_fonction: Funksioni yt
+  champ_fonction_exemple: Rekrutues, drejtues kantieri…
+  champ_tel: Telefoni
+  evts_titre: Eventet e tua
+  champ_besoin: Nevojat e tua (opsionale)
+  champ_besoin_exemple: Praktika të vitit të fundit në punime publike, studentë punë-studimi në zyra projektimi, rajone…
+  demander: Dërgo kërkesën
+  onglets_aria: Hapësira jote
+  onglet_vivier: Grupi i talenteve
+  onglet_cand: Aplikime të marra
+  onglet_interets: Profile të shënuara
+  f_texte: Kërko
+  f_texte_exemple: Qytet, shkollë, fjalë kyçe…
+  f_toutes: Të gjitha
+  f_tout: Të gjitha
+  vivier_vide: Ende asnjë profil nuk përputhet me këta filtra. Grupi i talenteve rritet çdo javë.
+  cand_texte: 'Aplikimet me një klik që ekipi Impact të ka përcjellë. Përditëso statusin: studenti e sheh në hapësirën e vet.'
+  cand_vide: Ende asnjë aplikim i përcjellë.
+  interets_texte: Profilet ku ke klikuar “Më intereson”. Ekipi Impact ju vë në kontakt.
+  interets_vide: Ende nuk ke shënuar asnjë profil.
+  onglet_page: Faqja ime
+  page_texte: 'Faqja jote në Impact ESTP: shtojmë logon dhe një përshkrim të shkurtër. Pjesën tjetër e plotëson ti, seksion pas seksioni. Një seksion bosh nuk shfaqet në faqe.'
+  page_voir: Shiko faqen time
+  stats_vues: Shikime
+  stats_clics: Klikime
+  stats_cand: Aplikimet
+  stats_abonnes: Ndjekës
+  stats_periode: 30 ditët e fundit · e sheh vetëm ti
+  page_questions: Pyetjet e studentëve
+  page_questions_texte: Pyetjet që studentët bëjnë në faqen tënde, pas kontrollit të ekipit Impact. Përgjigjja jote shfaqet menjëherë poshtë pyetjes.
+  page_questions_vide: Ende asnjë pyetje e publikuar.
+  js:
+    tel_invalide: Shkruaj një numër telefoni të vlefshëm.
+    evt_retirer: Hiq
+    evt_confirmer: Konfirmo
+    evt_ok: U publikua.
+    evt_erreur: Nuk funksionoi. Provo sërish.
+    api_copiee: U kopjua.
+    api_trop: Ke tashmë 5 çelësa aktivë. Na shkruaj për të hequr një.
+    api_erreur: Çelësi nuk u krijua. Provo sërish.
+    verifie: Verifikuar nga Impact
+    lien_expire: Kjo lidhje hyrjeje ka skaduar. Kërko një të re më poshtë.
+    lien_invalide: Kjo lidhje hyrjeje nuk funksionon më. Kërko një të re më poshtë.
+    mail_invalide: Shkruaj një adresë email të vlefshme.
+    envoi_en_cours: Po dërgohet…
+    trop_de_demandes: Shumë kërkesa njëherësh. Prit një minutë dhe provo sërish.
+    erreur_envoi: Lidhja nuk u dërgua. Kontrollo adresën dhe provo sërish.
+    lien_envoye: 'U bë: shiko kutinë postare (%mail%) dhe kliko lidhjen. Mos harro te spam.'
+    erreur_reseau: Lidhja nuk është e mundur tani. Kontrollo rrjetin dhe provo sërish.
+    erreur_chargement: Grupi i talenteve nuk u ngarkua. Rifresko faqen.
+    erreur_enregistrement: Kërkesa nuk u dërgua. Provo sërish pas pak.
+    erreur_action: Nuk funksionoi. Provo sërish pas pak.
+    erreur_cv: CV-ja nuk u hap. Provo sërish pas pak.
+    champ_manquant: 'Mungon: %champ%.'
+    site_invalide: Faqja duhet të fillojë me https://
+    deconnecte: Ke dalë. Shihemi së shpejti!
+    bonjour: Hapësira %entreprise%
+    eleve_label: Llogari studentore
+    eleve_titre: Kjo është llogari studentore
+    eleve_texte: Për një kompani, hyr me një adresë tjetër email.
+    attente_label: Kërkesa u mor
+    attente_titre: Kërkesa jote po shqyrtohet
+    attente_texte: Ekipi Impact e miraton çdo llogari me dorë, zakonisht brenda 48 orëve. Do të marrësh email sapo të bëhet.
+    refuse_label: Kërkesa u refuzua
+    refuse_titre: Nuk mundëm ta miratojmë këtë llogari
+    refuse_texte: Nëse mendon se është gabim, na shkruaj dhe e shohim bashkë.
+    sans_acces_label: Llogaria u miratua
+    sans_acces_titre: Qasja në grupin e talenteve përfshihet në ofertat tona
+    sans_acces_texte: Llogaria jote është gati. Profilet, CV-të dhe aplikimet janë të hapura për kompanitë partnere të Impact ESTP. Le të flasim.
+    fin_label: Qasja përfundoi
+    fin_titre: Qasja jote në grupin e talenteve ka përfunduar
+    fin_texte: Qasja jote përfundoi më %date%. Për ta zgjatur, mjafton të rinovosh partneritetin.
+    erreur_label: Oops
+    erreur_titre: Llogaria jote nuk u ngarkua
+    erreur_texte: Rifresko faqen. Nëse problemi vazhdon, na shkruaj.
+    acces_ok: Qasja në grupin e talenteve është e hapur.
+    acces_jusqu: Qasja në grupin e talenteve është e hapur deri më %date%.
+    n_profil: "%n% profil"
+    n_profils: "%n% profile"
+    des: Nga %date%
+    lire_plus: Lexo më shumë
+    q_pourquoi: Pikat e forta
+    q_specialite: Specializimi i dëshiruar
+    q_apprendre: Si do të rritet
+    cand_message: Pse ti
+    cand_idee: Ideja për kompaninë tënde
+    lire_moins: Shfaq më pak
+    voir_cv: Shiko CV-në
+    interesse: Më intereson
+    interesse_fait: Prezantimi u kërkua
+    interesse_ok: 'U shënua: ekipi Impact do të të vërë në kontakt me %prenom%.'
+    signale_le: Shënuar më %date%
+    cand_pour: Aplikim për %cible%, më %date%
+    statut: Statusi
+    statut_ok: 'Statusi u përditësua: %prenom% e sheh në hapësirën e vet.'
+    ecrire: Shkruaj
+    statuts:
+      transmise: U mor
+      entretien: Intervistë e planifikuar
+      retenue: Pranuar
+      non_retenue: Jo i përzgjedhur
+    page_sans_vivier: 'Faqja jote është e jotja: plotësoje më poshtë. Qasja në grupin e talenteve është pjesë e ofertave tona për partnerët.'
+    page_vivier_fini: Qasja jote në grupin e talenteve përfundoi më %date%. Mund ta ndryshosh ende faqen.
+    page_rempli: Online
+    page_vide: Bosh
+    page_champ_titre: Titulli (opsional)
+    page_champ_titre_aide: Lëre bosh për të mbajtur titullin e propozuar.
+    page_champ_texte: Teksti
+    page_aide_texte: Lër një rresht bosh mes paragrafëve. Për listë, fillo çdo rresht me “-”.
+    page_aide_chiffres: Një shifër për rresht, si “2 500 — punonjës”.
+    page_champ_lien: Lidhja (opsionale)
+    page_champ_lien_texte: Teksti i butonit
+    page_champ_lien_texte_ex: Zbulo profesionet tona
+    page_enregistrer: Ruaj
+    page_vider: Pastro seksionin
+    page_enregistre: 'U ruajt: është online në faqen tënde.'
+    page_vide_ok: 'Seksioni u pastrua: nuk shfaqet më në faqen tënde.'
+    page_lien_invalide: Lidhja duhet të fillojë me https://
+    page_q_le: Pyetur më %date%
+    page_q_reponse: Përgjigjja jote
+    page_q_publier: Publiko përgjigjen
+    page_q_modifier: Ndrysho përgjigjen
+    page_q_ok: Përgjigjja u publikua poshtë pyetjes.
+    page_q_retiree: Përgjigjja u hoq.
+    page_abonne: "%n% student ndjek kompaninë tënde"
+    page_abonnes: "%n% studentë ndjekin kompaninë tënde"
+    page_en_relecture: "%n% pyetje në shqyrtim nga Impact"
+    page_pas_prete: Së shpejti do të mund ta ndryshosh faqen.
+    page_types:
+      actu:
+        titre: Lajmet tona
+        aide: 'Diçka për të ndarë: një projekt që nis, një çmim, një fushatë rekrutimi. Data e përditësimit shfaqet.'
+        exemple: Po hapim 15 praktika të vitit të fundit për shtator.
+      journee:
+        titre: Një ditë me ne
+        aide: Përshkruaj jetën e përditshme të një inxhinieri të ri ose praktikanti.
+        exemple: 7:30, briefing sigurie në kantier…
+      metiers:
+        titre: Profesionet tona
+        aide: Profesionet që ushtrohen në kompaninë tënde, në disa rreshta.
+        exemple: |-
+          - Drejtues kantieri
+          - Inxhinier metodash
+          - Menaxher projekti
+      projets:
+        titre: Projektet tona kryesore
+        aide: Dy ose tre projekte për të cilat jeni krenarë.
+        exemple: Rinovimi i stacionit …
+      profils:
+        titre: Kë kërkojmë
+        aide: 'Shkolla, specializime, cilësi: çfarë bën diferencën për ju.'
+        exemple: Studentë kureshtarë që e duan terrenin…
+      recrutement:
+        titre: Si rekrutojmë
+        aide: Hapat, afatet, periudhat e rekrutimit, këshilla për kandidatët.
+        exemple: |-
+          1. Aplikim online
+          2. Intervistë me BNJ…
+      chiffres:
+        titre: Shifrat kryesore
+        aide: Shifrat tuaja kryesore.
+        exemple: |-
+          2 500 — punonjës
+          120 — praktikantë në vit
+      rencontrer:
+        titre: Ku të na takosh
+        aide: Forume, vizita kantieri, biseda, ditë të hapura.
+        exemple: Forumi ESTP, 12 shkurt, stendi 24
+      liens:
+        titre: Më shumë
+        aide: Faqja e karrierës, një video, një broshurë.
+        exemple: Të gjitha vendet tona të lira janë në faqen tonë të karrierës.
+forum:
+  label: Forumi i studentëve
+  titre: Forumi i studentëve
+  intro: 'Këshilla për praktikat, intervistat dhe jetën në shkollë: studentë që ndihmojnë studentët. Anonim dhe i padukshëm për kompanitë.'
+  ferme_titre: Vetëm studentët
+  ferme_texte: Forumi është i hapur për studentët me llogari Impact.
+  ferme_btn: Krijo llogarinë ose hyr
+  nouveau: Temë e re
+  tout: Të gjitha
+  rubriques:
+    bons-plans: "\U0001F4A1 Këshilla për praktikat"
+    entretiens: "\U0001F3A4 Intervista dhe këshilla"
+    vie-ecole: "\U0001F393 Jeta në shkollë"
+    questions-pros: "\U0001F477 Pyetje për profesionistët"
+    entreprises: "\U0001F3E2 Kompanitë"
+  f_rubrique: Kategoria
+  f_entreprise: Kompania përkatëse
+  f_entreprise_aucune: Asnjë në veçanti
+  f_titre: Titulli
+  f_titre_ex: 'P.sh.: praktikë e vitit të 2-të te një ndërtues, ndonjë këshillë?'
+  f_texte: Mesazhi yt
+  f_texte_ex: Trego historinë, bëj pyetjen, ndaj këshillën…
+  f_publier: Shpërndaj
+  f_annuler: Anulo
+  f_attente_note: Mesazhet për një kompani kontrollohen nga Impact para se të shfaqen (zakonisht brenda 48 orëve).
+  charte_titre: Rregullat e forumit
+  charte:
+  - 'Ji i sjellshëm: kritiko situatat, kurrë njerëzit.'
+  - Pa emra kolegësh, mentorësh apo studentësh, dhe pa informacione konfidenciale të kompanisë.
+  - Pa reklama, pa spam, pa përmbajtje të paligjshme.
+  - Një mesazh i raportuar nga 3 studentë fshihet, pastaj shqyrtohet nga Impact.
+  - 'Anonimiteti yt mbrohet: shfaqen vetëm viti dhe fusha nga profili yt.'
+  js:
+    eleve: Student
+    toi: Ti
+    auteur_sujet: Autori i temës
+    badge_equipe: Ekipi Impact
+    badge_ambassadeur: Ambasador
+    badge_parrain: Ftues
+    badge_utile: 10 përgjigje të dobishme
+    reponses: përgjigje
+    repondre: Përgjigju
+    reponse_ex: Përgjigjja jote…
+    envoyer: Dërgo
+    signaler: Raporto
+    signale: U raportua, faleminderit
+    utile: E dobishme
+    retour: "← Të gjitha temat"
+    en_attente: Në pritje të kontrollit të Impact
+    masque: Fshehur pas raportimeve
+    vide: Ende asnjë temë këtu. Kantieri është i qetë… shumë i qetë. Nis bisedën!
+    plus: Shiko më shumë tema
+    erreur: Diçka shkoi keq. Provo sërish pas pak.
+    trop: 'Ke postuar shumë kohët e fundit: provo sërish pas një ore.'
+    titre_court: Titulli është shumë i shkurtër (minimumi 5 karaktere).
+    texte_court: Mesazhi është shumë i shkurtër (minimumi 10 karaktere).
+    publie: U publikua!
+    publie_attente: Faleminderit! Mesazhi yt do të shfaqet pasi Impact ta ketë kontrolluar.
+    reponse_pro: Përgjigjja e një profesionisti
+    introuvable: Kjo temë nuk ekziston ose nuk është më e dukshme.
+    il_y_a: ''
+    min: min më parë
+    h: orë më parë
+    j: ditë më parë
+    maintenant: tani
+    avec_entreprise: Rreth nesh
+jeu:
+  pitch: Pas 5 të dhënave fshihet një profesion i ndërtimit ose energjisë. Gjeje sa më shpejt.
+  regle_indices: të dhëna maksimumi
+  regle_choix: përgjigje
+  regle_minutes: minuta
+  commencer: Luaj
+  chrono: Kohëmatësi
+  c_etait: Profesioni i ditës
+  temps: 'Koha: {t}'
+  serie: "Seria: {n} ditë \U0001F525"
+  cote_texte: Gjej profesionin në 5 të dhëna. 2 minuta, çdo ditë.
+  label: Loja e ditës
+  titre: Profesioni misterioz
+  intro: 'Çdo ditë një profesion i ndërtimit ose energjisë. Një e dhënë në një kohë: gjeje me sa më pak të dhëna.'
+  consigne: Zgjidh një profesion. Çdo përgjigje e gabuar zbulon një të dhënë të re.
+  choix_aria: Përgjigjet e mundshme
+  indice: E dhëna
+  gagne_1: Në provën e parë! Ke humbur karrierën si rekrutues.
+  gagne: Bravo, e gjete në {k} prova.
+  perdu: 'Jo sot. Edhe më të mirët ndonjëherë e prishin betonin. Ishte:'
+  partager: Ndaj rezultatin
+  voir_itw: Shiko intervistën për këtë profesion
+  copie: 'Rezultati u kopjua: ngjite në një story, në LinkedIn ose te shokët.'
+  partage_gagne: gjetur në {k}/5
+  partage_perdu: nuk u gjet
+  demain: Profesioni tjetër pas
+  stats_titre: Statistikat e tua
+  st_joues: "\U0001F3AE Të luajtura"
+  st_gagnes: "\U0001F3AF Përqindja e fitores"
+  st_serie: "\U0001F525 Seria aktuale"
+  st_record: "\U0001F3C6 Seria më e mirë"
+  stats_note: Rezultatet mbeten në këtë pajisje. Kthehu çdo ditë për të rritur serinë.
+  sans_js: Loja ka nevojë për JavaScript për të funksionuar.
+  cote_titre: Profesioni misterioz i ditës
+  cote_btn: Luaj
+annee:
+  cote_texte: 'Përmbledhja jote 2026 në një imazh për ta ndarë, plus sfida #MyImpactYear.'
+  cote_btn: Shiko vitin tim
+  label: Përmbledhja 2026
+  titre: Viti yt Impact
+  intro: 'Aplikimet, postimet, shokët që ftove: viti yt në një imazh, gati për ta ndarë në story ose në LinkedIn.'
+  ferme_titre: Hyr për të parë vitin tënd
+  ferme_texte: Përmbledhja ndërtohet nga llogaria jote studentore.
+  ferme_btn: Hyr
+  image_aria: Viti yt Impact si imazh
+  partager_titre: Imazhi yt është gati
+  partager_texte: Ndaje si story në Instagram ose në LinkedIn. Në kompjuter, shkarkoje dhe pastaj postoje.
+  partager: Ndaj imazhin
+  telecharger: Shkarko
+  telecharge: 'Imazhi u shkarkua: është te shkarkimet.'
+  partage_texte: 'Viti im me Impact ESTP #MyImpactYear'
+  challenge_label: Sfida
+  challenge_titre: "#MyImpactYear"
+  challenge_etapes:
+  - Ndaj imazhin në story ose në LinkedIn para 31 dhjetorit.
+  - 'Shëno @impact.estp dhe shto #MyImpactYear.'
+  - Fto shokët e kursit me lidhjen tënde të ftesës (te Profili im).
+  challenge_note: Do të rindajmë imazhet më të mira, dhe tre ftuesit më të mirë do të dalin në pah në janar.
+  jeu_texte: Çdo profesion misterioz që gjen numërohet në përmbledhjen tënde.
+  img_titre: Viti im Impact
+  img_titre_prenom: Viti i {prenom}
+  img_mot: Viti im me një fjalë
+  mot_audace: Guxim
+  mot_entraide: Ekip
+  mot_reseau: Rrjet
+  mot_terrain: Terren
+  mot_curiosite: Kureshtje
+  mot_ambition: Ambicie
+  phrase_audace: 'Aplikime të dërguara, dyer që hapen: këtë vit u hodha.'
+  phrase_entraide: Ndava këshilla dhe ndihmova studentë të tjerë në forum.
+  phrase_reseau: I mora shokët e kursit me vete në aventurën Impact.
+  phrase_terrain: 'Panaire, forume, takime: këtë vit dola në terren.'
+  phrase_curiosite: Eksplorova profesionet e ndërtimit dhe energjisë nga çdo kënd.
+  phrase_ambition: Rruga ime me Impact po nis. 2027 do të jetë viti im.
+  t_candidatures: aplikime të dërguara
+  t_messages: postime në forum
+  t_utiles: përgjigje të shënuara si të dobishme
+  t_filleuls: shokë të ftuar
+  t_evenements: evente të planifikuara
+  t_favoris: të preferuara të ruajtura
+  t_questions: pyetje për të ftuarit
+  t_trouves: profesione misterioze të gjetura
+  t_record: ditë seri në lojë
+  t_interviews: intervista të publikuara nga Impact
+  t_entreprises: kompani në faqe
+  t_evts_impact: evente në kalendar
+  hashtag: MyImpactYear
+verrou:
+  label: Vetëm për anëtarët
+  titre: "%n% oferta të presin"
+  texte: Ofertat e praktikave dhe punës janë të rezervuara për studentët e regjistruar. Llogaria është falas dhe krijohet në një minutë, me email ose Google.
+  btn: Krijo llogarinë falas
+  connexion: Je regjistruar tashmë? Hyr
+outils:
+  compte_titre: Vetëm për studentët e regjistruar
+  compte_texte: 'Krijo llogarinë falas (një minutë, me email ose Google) për të marrë pjesë: do të mund të zgjedhësh mes të gjitha kompanive të regjistruara në Francë.'
+  compte_btn: Krijo llogarinë falas
+  connexion: Je regjistruar tashmë? Hyr
+  erreur: Nuk funksionoi. Provo sërish pas pak.
+  erreur_eleve: Fillimisht plotëso profilin studentor (emri, shkolla) te Profili im.
+  envoye: U ruajt, faleminderit!
+  pilote: Pilot
+  c_label: Renditja Impact
+  c_titre: Punëdhënësit e preferuar të studentëve
+  c_intro: Çdo student zgjedh 3 kompanitë ku ëndërron të bëjë praktikë ose të nisë karrierën, mes të gjitha kompanive të regjistruara në Francë. Renditja është anonime dhe rinis nga zero çdo vit.
+  c_vote: Top 3 yt
+  c_rangs:
+  - Zgjedhja e 1-rë
+  - Zgjedhja e 2-të
+  - Zgjedhja e 3-të
+  c_choisir: Shkruaj emrin e një kompanie
+  c_btn: Ruaj top 3
+  c_deja: Top 3 yt u ruajt. Mund ta ndryshosh deri më 31 dhjetor.
+  c_doublon: Zgjidh tre kompani të ndryshme.
+  c_votants: Deri tani kanë votuar %n% studentë
+  c_seuil: Renditja shfaqet nga 20 votues, që të ketë vërtet kuptim. Mungojnë %n% vota!
+  c_pts: pikë
+  c_methode: 3 pikë për zgjedhjen e 1-rë, 2 për të 2-tën, 1 për të 3-tën. Një votë për student në vit.
+  c_resultats: Renditja
+  g_label: Barometri i pagave të praktikave dhe punës
+  g_titre: Sa paguhen praktikat dhe punët e para në ndërtim dhe energji?
+  g_intro: 'Një barometër i besueshëm: vetëm paga të raportuara në mënyrë anonime nga studentë të regjistruar. Mesatarja publikohet vetëm nga 3 raportime, që askush të mos identifikohet.'
+  g_types:
+    ouvrier: Praktikë punëtori
+    assistant: Praktikë asistenti (kantier ose zyrë projektimi)
+    ingenieur: Praktikë inxhinierie / e vitit të fundit
+    cesure: Vit pushimi
+    alternance: Punë-studim
+    emploi: Punë e parë (e përhershme / me afat)
+    vie: VIE (vullnetarizëm ndërkombëtar)
+  g_par_type: Sipas llojit të praktikës ose punës
+  g_par_ent: Sipas kompanisë
+  g_col_type: Lloji
+  g_col_ent: Kompani
+  g_col_n: Raportime
+  g_col_moy: Mesatarja
+  g_col_med: Mediana
+  g_total: "%n% raportime gjithsej"
+  g_vide: Ende jo mjaftueshëm raportime për të publikuar mesataren. Ndaj tënden, është anonime.
+  g_mois_unite: "€ bruto / muaj"
+  g_f_titre: Raporto pagën time
+  g_f_entreprise: Kompani
+  g_f_type: Praktikë ose punë
+  g_f_metier: Pozicioni
+  g_f_ville: Qyteti
+  g_f_annee: Viti
+  g_f_mois: Kohëzgjatja (muaj, 24 për punë të përhershme)
+  g_f_montant: Paga bruto mujore (€)
+  g_f_avantages: 'Përfitime (opsionale): strehim, kupona ushqimi, bonus…'
+  g_f_btn: Dërgo në mënyrë anonime
+  g_mes: Raportimet e mia
+  g_retirer: Hiq
+  g_note: 'Emri yt nuk shfaqet kurrë: publikohen vetëm mesataret e 3 ose më shumë raportimeve. Mund ta heqësh një raportim në çdo kohë.'
+  m_label: Mentorimi
+  m_titre: Fol me një profesionist të ndërtimit
+  m_intro: 'Gjatë këtij piloti, Impact të vë në kontakt me një profesionist nga rrjeti i vet për një telefonatë video 20 minuta: orientim, zgjedhja e praktikës, zbulimi i një profesioni. Çdo kërkesë lexohet nga ekipi.'
+  m_etapes:
+  - Dërgon kërkesën
+  - Impact gjen profesionistin e duhur
+  - Flisni 20 minuta me video
+  m_domaines:
+  - Kantier dhe ndërtim
+  - Zyrë projektimi dhe struktura
+  - Energji dhe mjedis
+  - Pasuri të paluajtshme dhe zhvillim
+  - Inovacion dhe dixhital
+  - Sipërmarrje
+  - Tjetër
+  m_f_titre: Bëj një kërkesë
+  m_f_domaine: Terren
+  m_f_btn: Dërgo kërkesën
+  m_mes: Kërkesat e mia
+  m_statuts:
+    nouvelle: U mor
+    transmise: Po çiftëzohet
+    faite: Telefonata u bë
+    refusee: Jo e mundur për momentin
+  m_note: 'Ky është pilot: vendet janë të kufizuara dhe nuk mund të premtojmë telefonatë për çdo kërkesë. Maksimumi 3 kërkesa në pritje.'
+  m_trop: 'Ke tashmë 3 kërkesa në pritje: prit përgjigjen tonë para se të dërgosh një tjetër.'
+  liens_titre: Mjete për studentët
+  recherche: Shkruaj emrin e një kompanie
+  recherche_aide: Të gjitha kompanitë e regjistruara në Francë janë në listë.
+  recherche_aucune: 'Asnjë kompani nuk u gjet: kontrollo drejtshkrimin.'
+  recherche_choisir: Zgjidh një kompani nga lista.
+  m_f_autre: Specifiko fushën
+  m_questions:
+  - Ku je në studime (shkolla, viti, specializimi)?
+  - Cilin profesion ose sektor do të doje ta njihje më mirë?
+  - Çfarë pret nga kjo bisedë 20-minutëshe?
+  m_f_libre: Diçka tjetër për të shtuar? (opsionale)
+  m_ent_titre: Je kompani?
+  m_ent_texte: 'Inxhinierët dhe menaxherët e tu mund të bëhen mentorë: 20 minuta me video me një student të motivuar, kur t''u përshtatet. Është edhe një mënyrë e shkëlqyer për të treguar profesionet tuaja.'
+  m_ent_btn: Propozo një mentor
+ecole:
+  titre: Konfirmo email-in e shkollës
+  texte: 'Forumi dhe barometri janë të rezervuara për studentët që kanë konfirmuar adresën email të shkollës: kështu sigurohemi që asnjë kompani të mos futet.'
+  btn: Konfirmo email-in e shkollës
+  p_titre: "\U0001F393 Email-i yt i shkollës"
+  p_texte: Për të hyrë në forum dhe barometër, dhe për të votuar në renditje, konfirmo adresën email të shkollës (për shembull emer.mbiemer@estp.fr). Nuk shfaqet kurrë.
+  p_label: Adresa jote email e shkollës
+  p_btn: Merr lidhjen e konfirmimit
+  envoye: U dërgua! Hap email-in e marrë në adresën e shkollës dhe kliko lidhjen (e vlefshme 3 ditë).
+  domaine: Kjo adresë nuk njihet si adresë shkolle. Përdor atë të shkollës tënde, ose na shkruaj nëse shkolla jote nuk është ende në listë.
+  format: Kjo adresë nuk duket e vlefshme.
+  attends: 'Sapo u dërgua një email: prit 2 minuta para se të kërkosh një tjetër.'
+  deja: Kjo adresë është tashmë e konfirmuar.
+  confirme: "✅ Email-i i shkollës u konfirmua"
+  en_attente: "⏳ Në pritje: kliko lidhjen e dërguar në %email%."
+  ok_lien: "✅ Email-i yt i shkollës u konfirmua. Mirë se vjen në forum dhe barometër!"
+  ko_lien: Kjo lidhje nuk funksionon më (e përdorur ose e skaduar). Kërko një lidhje të re më poshtë.
+  connecte_toi: Hyr me të njëjtën llogari, pastaj hap sërish lidhjen nga email-i.
+  erreur: Nuk funksionoi. Provo sërish pas pak.
+  pastille_non: Për t'u konfirmuar
+  pastille_attente: Në pritje të klikimit tënd
+  pastille_ok: Konfirmuar
+page_entreprise:
+  titre: "%nom% me fjalët e veta"
+  note: Këto seksione shkruhen nga %nom%.
+  communaute_titre: Komuniteti
+  suivre_texte: Ndiq %nom% për të marrë vesh lajmet dhe vendet e lira.
+  suivre: Ndiq
+  question_label: Pyetja jote për %nom%
+  question_exemple: P.sh. Çfarë detyrash i jepni një praktikanti të vitit të 2-të?
+  question_note: Pyetjet kontrollohen nga Impact para se të shfaqen (zakonisht brenda 48 orëve). Emri yt nuk shfaqet kurrë.
+  question_envoyer: Dërgo pyetjen
+  question_connexion: Hyr për të ndjekur këtë kompani dhe për të bërë pyetje
+  questions_titre: Pyetjet e studentëve
+  questions_vide: Ende pa pyetje. Bëhu i pari që pyet %nom%!
+  vous_etes: Përfaqëson %nom%? Plotëso këtë faqe nga hapësira e kompanisë
+  js:
+    en_savoir_plus: Më shumë
+    mis_a_jour: Përditësuar më %date%
+    suivre: Ndiq
+    suivi: Po ndiqet ✓
+    n_abonne: "%n% ndjekës"
+    n_abonnes: "%n% ndjekës"
+    posee_le: Pyetur më %date%
+    reponse_de: Përgjigjja e %nom%
+    pas_encore_repondu: Në pritje të përgjigjes së kompanisë.
+    question_courte: Pyetja jote është pak e shkurtër (minimumi 10 karaktere).
+    question_limite: Ke bërë tashmë 5 pyetje sot. Provo sërish nesër.
+    question_ok: Faleminderit! Pyetja jote do të shfaqet pas kontrollit të Impact.
+    erreur: Nuk funksionoi. Provo sërish pas pak.
+    types:
+      actu: Lajmet tona
+      journee: Një ditë me ne
+      metiers: Profesionet tona
+      projets: Projektet tona kryesore
+      profils: Kë kërkojmë
+      recrutement: Si rekrutojmë
+      chiffres: Shifrat kryesore
+      rencontrer: Ku të na takosh
+      liens: Më shumë
+agenda:
+  cal_cours: Mësimet
+  cal_secteur: Sektori
+  cal_assos: Të ndjekura
+  cal_autres: Klube të tjera
+  cals_aria: Kalendarët
+  zone_titre: Evente afër
+  reglages: Cilësimet e kalendarit
+  lien_titre: Lidhja MyESTP
+  titre: Kalendari im
+  relier_texte: 'Shiko mësimet dhe eventet Impact në një vend, për dy javë. Zgjat 30 sekonda:'
+  etapes:
+  - Hap aplikacionin MyESTP dhe shko te orari.
+  - 'Prek “Eksporto”: lidhja e kalendarit kopjohet.'
+  - Ngjite këtu dhe konfirmo.
+  champ: Lidhja jote e kalendarit MyESTP
+  relier: Lidh
+  prive: 'Kjo lidhje është personale: ruhet në llogarinë tënde, askush tjetër nuk e sheh dhe mund ta heqësh në çdo kohë.'
+  vide: Asgjë e planifikuar për dy javët e ardhshme.
+  changer: Ndrysho lidhjen
+  retirer: Hiq lidhjen
+  abonner_titre: Eventet Impact në kalendarin tënd
+  abonner_texte: Panairet, forumet dhe bisedat e ndërtimit dhe energjisë shtohen automatikisht në kalendarin e telefonit, pranë mësimeve.
+  abonner_btn: Shto në kalendarin tim
+  abonner_google: Google Calendar
+  applis_titre: Aplikacionet e shkollës
+  applis_note: 'Impact nuk i zëvendëson këto aplikacione: të çon te ato.'
+  ouvrir: Hap
+  js:
+    inscrire: Regjistrohu
+    voir_asso: Shiko klubin
+    voir_page: Shiko faqen
+    fermer: Mbyll
+    asso: Klubi
+    semaine_prec: Java e mëparshme
+    semaine_suiv: Java tjetër
+    jours_aria: Ditët e javës
+    rien_jour: Asgjë e planifikuar atë ditë.
+    rien_sans_lien: Lidh MyESTP për të parë mësimet këtu.
+    rien_semaine: Asgjë e planifikuar këtë javë.
+    vue_jour: Shfaq një ditë
+    vue_semaine: Shfaq gjithë javën
+    membres: Vetëm për anëtarët
+    nouveau: E re
+    annule: Anuluar
+    vue_mois: Shiko muajin
+    toutes_assos: Të gjitha klubet
+    plus: "+%n"
+    en_cours: Tani, deri në %h
+    dans_min: Pas %n min
+    aujourdhui_a: Sot në %h
+    maintenant: Tani
+    aujourdhui: sot
+    demain: nesër
+    journee: Gjithë ditën
+    jy_vais: Do të marr pjesë
+    prochain: 'Në vijim: %h, %t'
+    demain_a: Nesër nga %h
+    relie: Lidhur me MyESTP
+    a_relier: Jo i lidhur
+    lien_invalide: Kjo lidhje nuk vjen nga MyESTP. Duhet të fillojë me https://connecteur.alcuin.com/
+    enregistrement: Po ruhet…
+    erreur_enregistrement: Nuk funksionoi. Provo sërish pas pak.
+    relie_ok: 'U lidh: mësimet shfaqen më poshtë.'
+    retire_ok: Lidhja u hoq.
+    erreur_bientot: Mësimet do të shfaqen këtu shumë shpejt. Ndërkohë, ja eventet Impact.
+    erreur_ecole: MyESTP nuk përgjigjet tani. Provo sërish më vonë.
+    erreur_lien_perime: Lidhja jote MyESTP nuk funksionon më. Eksporto sërish kalendarin në MyESTP dhe ngjit lidhjen e re këtu (cilësimet e kalendarit).
+    cours_du: 'Mësimet e shfaqura: versioni i {date}.'
+    erreur_lecture: Mësimet nuk u lexuan. Kontrollo lidhjen.
+jeux:
+  niveau: Niveli
+  facile: I lehtë
+  moyen: Mesatar
+  difficile: I vështirë
+  titre: Lojëra
+  label: Lojërat e ditës
+  jouer: Luaj
+  fait: Kryer
+  sudoku: Sudoku i kantierit
+  mot: Fjala e kantierit
+  quiz: Pyetja misterioze
+  metier: Profesioni misterioz
+  sudoku_s: 6 × 6
+  mot_s: 6 prova
+  quiz_s: 3 pyetje
+  metier_s: 5 të dhëna
+  effacer: Fshi
+  entrer: Hyr
+  suivant: Tjetra
+  resultat: Shiko rezultatin
+  bravo: Bravo!
+  perdu: Jo këtë herë.
+  c_etait: Ishte
+  score: "{k}/3"
+  partager: Ndaj
+  copie: U kopjua.
+  autres: Më shumë lojëra
+  demain: Lojë e re pas
+  trop_court: Shumë e shkurtër
+  chrono: Kohëmatësi
+  grille: Rrjeta
+  clavier: Tastiera
+aujourdhui:
+  profil_t: Plotëso profilin
+  profil_reste_1: Edhe %n e dhënë për të aplikuar me një klik.
+  profil_reste_n: Edhe %n të dhëna për të aplikuar me një klik.
+  titre: Sot
+  voir: Kalendari im
+  en_cours: Tani, deri në %h
+  dans_min: Pas %n min
+  a: Sot në %h
+  cours_jour: Mësimet e sotme
+  n_restants: "%n nga %t të mbetura"
+  fini: Dita mbaroi
+  fin_a: Mbaron në %h
+  aucun: Pa mësim
+  relier: Lidh orarin
+  relier_bas: 30 sekonda, nga MyESTP
+  evenement: Eventi i radhës
+question:
+  bouton: Një pyetje?
+  ouvrir: Bëji një pyetje ekipit
+  titre: Një pyetje?
+  intro: Shkruaje këtu dhe ekipi përgjigjet shpejt. Lër email-in nëse do përgjigje.
+  message: Pyetja jote
+  email: Email-i yt (që të përgjigjemi)
+  envoyer: Dërgo
+  ok: U dërgua, faleminderit! Do të të kthejmë përgjigje shpejt.
+  ko: Nuk funksionoi. Provo sërish, ose shkruaj në contact@impactestp.fr.
+  envoi: Po dërgohet…
+blocs_perso:
+  organiser: Rregullo
+  termine: Kryer
+  aide: Tërhiq blloqet ose përdor shigjetat.
+  reinit: Rendi i paracaktuar
+  deplacer: Tërhiq për ta lëvizur
+  monter: Lëviz lart
+  descendre: Lëviz poshtë
+assos:
+  page_titre: Klubet e studentëve
+  creer_compte: Krijo llogari klubi
+  connexion: Hyr për të ndjekur klubet e tua.
+  se_connecter: Hyr
+  titre: Klubet e mia
+  aide: 'Ndiq klubet e studentëve: eventet e tyre shtohen në kalendarin tënd.'
+  vide: Ende pa klube. Drejton një? Shtoje më poshtë.
+  f_titre: Titulli i eventit
+  f_date: Data
+  f_debut: Fillimi
+  f_fin: Mbarimi
+  f_lieu: Vendi
+  f_lien: Lidhja e regjistrimit (opsionale)
+  f_desc: Përshkrimi (opsional)
+  publier: Publiko
+  a_venir: Eventet e ardhshme
+  aucun_evt: Asnjë event i ardhshëm.
+  demande_titre: Drejton një klub? Publiko eventet e tij
+  demande_aide: Impact e miraton qasjen tënde, pastaj publikon eventet publike të klubit.
+  d_asso: Klubi yt
+  d_autre: Tjetër (jo në listë)
+  d_nom: Emri i klubit
+  d_role: Funksioni yt
+  d_role_ex: Presidenti, përgjegjësi i eventeve…
+  demander: Kërko qasje
+  attente: 'Kërkesa u dërgua: Impact do të përgjigjet me email së shpejti.'
+  js:
+    suivre: Ndiq
+    ne_plus_suivre: Mos ndiq më
+    erreur: Nuk funksionoi. Provo sërish pas pak.
+    retirer: Hiq
+    retire_ok: Eventi u fshi.
+    abonnes_1: 1 student ndjek klubin tënd.
+    abonnes_n: "%n studentë ndjekin klubin tënd."
+    choisir_asso: Zgjidh klubin
+    publier_pour: Publiko për
+    manque_titre: Jepi një titull eventit.
+    manque_date: Shkruaj datën, orën e fillimit dhe të mbarimit.
+    lien_invalide: Lidhja duhet të fillojë me https://
+    envoi: Po publikohet…
+    limite: Klubi yt ka tashmë 30 evente të ardhshme.
+    publie_ok: 'U publikua: eventi është në kalendarët e ndjekësve.'
+    manque_nom: Shkruaj emrin e klubit.
+    demande_ok: Kërkesa u dërgua.
+notifs:
+  titre: Njoftimet
+  aide: Klubet, kompanitë, ofertat dhe kujtesat e tua.
+  recevoir: Merr
+  c_assos: Klubet
+  c_entreprises: Kompanitë
+  c_offres: Ofertat
+  c_rappels: Kujtesat
+  activer: Aktivizo njoftimet
+  tester: Dërgo një provë
+  couper: Çaktivizo
+  installer: Instalo aplikacionin
+  js:
+    reglage_ok: U ruajt.
+    etat_activer: Kujtesa eventesh, klubet që ndjek dhe ofertat e reja, direkt në telefon.
+    etat_actives: Aktive për këtë pajisje.
+    etat_bloquees: Njoftimet janë bllokuar për Impact. Lejoji në cilësimet e shfletuesit ose të telefonit.
+    etat_installer: Në iPhone, fillimisht instalo aplikacionin Impact (Ndaj > Shto në ekranin kryesor), pastaj hape për të aktivizuar njoftimet.
+    patience: Po aktivizohet…
+    active_ok: U bë.
+    coupe_ok: Njoftimet u çaktivizuan në këtë pajisje.
+    test_ok: 'Prova u dërgua: do të vijë pas pak sekondash.'
+    test_rien: Asnjë pajisje nuk u gjet. Çaktivizo dhe riaktivizo njoftimet.
+    erreur: Nuk funksionoi. Provo sërish pas pak.
+barre_appli:
+  retours: Vlerësime
+  hors_ligne: 'Offline: po sheh versionin e fundit të ruajtur.'
+  aria: Navigimi i aplikacionit
+  accueil: Kryefaqja
+  reels: Reels
+  stages: Ofertat
+  evenements: Evente
+  profil: Profili
+  raccourcis: Shkurtore
+  agenda: Kalendari
+  interviews: Intervista
+  offres: Ofertat
+  assos: Klubet
+  jeux: Lojëra
+  podcast: Podcast
+  forum: Forumi
+  entreprises: Kompanitë
+  guide:
+    d_titre: Fillo
+    d_e1: Hyr
+    d_e2: Lidh MyESTP
+    d_e3: Ndiq klubet e mia
+    g_passer: Kapërce
+    g_suivant: Tjetra
+    g_plus_tard: Më vonë
+    g_fin: Ec
+    g1_t: Përshëndetje, jam Bâti!
+    g1_d: Të tregoj përreth në 30 sekonda.
+    g2_t: Kalendari yt
+    g2_d: Mësimet MyESTP, panairet dhe mbrëmjet e klubeve.
+    g2_b: Lidh MyESTP
+    g3_t: Klubet e tua
+    g3_d: Ndiqi, eventet e tyre bien në kalendarin tënd.
+    g3_b: Zgjidh klubet e mia
+    g4_t: Njoftimet
+    g4_d: Një kujtesë një ditë më parë, asgjë më shumë.
+    g4_b: Aktivizo
+    g0_t: Krijo llogarinë
+    g0_d: Falas, në një minutë. Oferta, kalendar dhe klube.
+    g0_b: Krijo llogarinë
+assos_espace:
+  reclamer: Unë e drejtoj këtë klub
+  reclamer_t: Merr këtë faqe
+  reclamer_aide: Impact e kontrollon dhe ta dorëzon brenda 48 orëve.
+  reclamer_attente: 'Kërkesa u dërgua: në pritje të miratimit.'
+  ajouter: Shto një klub
+  suivies: Të ndjekura
+  ton_role: Funksioni yt
+  ton_role_ex: President
+  annuler: Anulo
+  envoyer: Dërgo
+  existe: "%a është tashmë në Impact: hap faqen e tij dhe prek “Unë e drejtoj këtë klub”."
+  demande_ok: U dërgua. Impact e miraton brenda 48 orëve.
+  en_attente: 'Në pritje të miratimit: %a'
+  chercher: Kërko klube
+  toutes: Të gjitha
+  suivre: Ndiq
+  suivie: Të ndjekura
+  abonnes: "%n ndjekës"
+  abonne1: 1 ndjekës
+  gerer: Menaxho klubin tim
+  aucune: Klubet vijnë së shpejti.
+  a_venir_n: "%n të ardhshme"
+  a_venir: Të ardhshme
+  annonces: Postime
+  sondages: Sondazhe
+  inscrire: Regjistrohu
+  votes: "%n vota"
+  vote1: 1 votë
+  termine: Mbyllur
+  introuvable: Klubi nuk u gjet.
+  rien: Ende asgjë.
+  connexion: Hyr për të ndjekur klubet e tua.
+  se_connecter: Hyr
+  site: Faqja e internetit
+  titre_gerer: Klubi im
+  page: Faqe
+  evenements: Evente
+  equipe: Ekipi
+  logo: Ndrysho logon
+  nom: Emri
+  description: Përshkrimi
+  campus: Kampusi
+  categorie: Kategoria
+  instagram: Instagram
+  site_web: Faqja e internetit
+  lien_inscription: Lidhja e paracaktuar e regjistrimit
+  enregistrer: Ruaj
+  enregistre: U ruajt
+  voir_page: Shiko faqen
+  e_titre: Titulli
+  e_date: Data
+  e_debut: Fillimi
+  e_fin: Mbarimi
+  e_lieu: Vendi
+  e_lien: HelloAsso ose lidhje regjistrimi
+  e_places: Vende falas (biletë në aplikacion)
+  e_prix: Çmimi (€)
+  helloasso: Krijo biletarinë time HelloAsso
+  e_desc: Përshkrimi
+  publier: Publiko
+  retirer: Hiq
+  a_texte: Postimi yt
+  a_lien: Lidhja (opsionale)
+  s_question: Pyetja
+  s_option: Opsioni
+  s_ajouter: Shto një opsion
+  clore: Mbyll
+  supprimer: Fshi
+  inviter: Fto
+  lien_copie: Lidhja u kopjua
+  invite_texte: 'Bashkohu me ekipin %a në Impact:'
+  admin: Admin
+  role: Roli
+  rendre_admin: Bëje admin
+  retirer_admin: Hiq adminin
+  retirer_membre: Hiq
+  quitter: Largohu nga klubi
+  confirmer: Konfirmon?
+  aucune_asso: Nuk menaxhon asnjë klub.
+  aucune_aide: Hap lidhjen nga Impact ose nga klubi yt.
+  connexion_gerer: Hyr me llogarinë studentore.
+  erreur: Provo sërish më vonë.
+  limite: 'Kufiri u arrit: 30 evente të ardhshme.'
+  r_attente: Kërkesa u dërgua. Impact do ta miratojë së shpejti.
+  r_membre: Mirë se vjen në ekipin %a!
+  r_deja: Je tashmë pjesë e %a.
+  r_expire: Kjo lidhje ka skaduar. Kërko një të re.
+  r_inconnu: Lidhje e panjohur.
+  r_connexion: Hyr për të vazhduar.
+  ouvrir: Hap klubin tim
+  camp_cachan: Cachan
+  camp_troyes: Troyes
+  camp_dijon: Dijon
+  camp_orleans: Orléans
+  camp_aix: Aix
+  camp_tous: Të gjitha kampuset
+  cat_bde: Bashkimi i studentëve
+  cat_fete: Festë
+  cat_sport: Sport
+  cat_culture: Kulturë
+  cat_cuisine: Kuzhinë
+  cat_pro: Karrierë
+  cat_solidarite: Solidaritet
+  cat_international: Ndërkombëtar
+  cat_autre: Tjetër
+  maintenant: Ekipi im
+  partager: Ndaj
+  membre_dire: Jam anëtar
+  membre_attente: Kërkesa iu dërgua klubit
+  membre_oui: Anëtar
+  membre_envoye: Kërkesa u dërgua. Klubi do ta konfirmojë.
+  membre_quitter: Prek sërish për të anuluar kërkesën.
+  membres_seuls: Vetëm për anëtarët
+  membres_titre: Anëtarët
+  a_valider: Për t'u konfirmuar
+  valider_membre: Konfirmo
+  e_vis: Për kë?
+  e_vis_public: Të gjithë
+  e_vis_membres: Vetëm për anëtarët
+  mail_asso: Email-i i klubit
+  pas_de_mail: Pa email klubi? Na shkruaj
+  membres_n: "%n anëtarë"
+  prochain_le: 'tjetri: %d'
+  trier: Rendit
+  tri_prochain: Eventi i radhës
+  tri_membres: Anëtarët
+  tri_domaine: Terren
+  tri_nom: A → Z
+  annuler_evt: Anulo
+  annule: Anuluar
+  affiche: Posteri
+types_compte:
+  eleve: Student
+  asso: Klubi
+  entreprise: Kompani
+  aria: Lloji i llogarisë
+billets:
+  prendre: Merr vendin tim
+  mon_billet: Bileta ime
+  complet: Plot
+  reste: "%n vende"
+  reste1: 1 vend
+  payer: Biletat
+  rendre: Liro vendin tim
+  mes_billets: Biletat e mia
+  scanner: Skano biletat
+  inscrits: Pjesëmarrësit
+  entres: "%e / %n brenda"
+  ok: Mirë se erdhe
+  deja: Tashmë e skanuar
+  inconnu: Biletë e panjohur
+  autre: Biletë për një event tjetër
+  code: Kodi i biletës
+  valider: Kontrollo
+  camera_ko: 'Kamera nuk disponohet: shkruaj kodin nën QR.'
+  connexion: Hyr për të marrë vendin.
+  erreur: Nuk funksionoi. Provo sërish.
+  fermer: Mbyll
+  aucun: Ende askush.
+  montrer: Trego këtë kod QR në hyrje.
+retours:
+  titre: Vlerësime praktikash
+  ecrire: Shkruaj vlerësimin tim
+  connexion_t: Për studentët e hyrë
+  se_connecter: Hyr
+  chercher: Kompania, pozicioni, qyteti
+  tous: Të gjitha
+  t_ouvrier: Punëtor
+  t_assistant: Asistent
+  t_ingenieur: Inxhinier
+  t_cesure: Vit pushimi
+  t_alternance: Punë-studim
+  t_emploi: Punë e parë
+  filtres: Filtrat
+  ville: Qyteti
+  toutes: Të gjitha
+  duree: Kohëzgjatja
+  d_court: 1-2 muaj
+  d_moyen: 3-5 muaj
+  d_long: 6 muaj +
+  teletravail: Punë nga distanca
+  tt_non: Jo
+  tt_parfois: Ndonjëherë
+  tt_souvent: Shpesh
+  tt_oui: E mundur
+  note_min: Vlerësimi
+  note_3: 3★ +
+  note_4: 4★ +
+  annee: Viti
+  recommande: E rekomanduar
+  grat_min: Paga min. (€/muaj)
+  trier: Rendit
+  tri_recent: Më të rejat
+  tri_grat_desc: Paga ↓
+  tri_grat_asc: Paga ↑
+  tri_note: Më të vlerësuarat
+  tri_duree: Më të gjatat
+  reinit: Fshi
+  "n": "%n vlerësime"
+  n1: 1 vlerësim
+  aucun: Ende pa vlerësime.
+  aucun_filtre: Asnjë vlerësim nuk përputhet me këta filtra.
+  ecole_t: Konfirmo email-in e shkollës për të parë pagat.
+  ecole_btn: Konfirmo
+  mois: muaj
+  par_mois: "€/muaj"
+  h_sem: orë/javë
+  encadrement: Mbikëqyrja
+  ambiance: Atmosfera
+  missions: Detyrat
+  avantages: Përfitime
+  conseil: Këshilla
+  anonyme: Anonim
+  recommande_oui: E rekomandon
+  recommande_non: Nuk e rekomandon
+  retirer: Hiq
+  confirmer: I sigurt?
+  f_entreprise: Kompani
+  f_poste: Roli
+  f_type: Lloji
+  f_ville: Qyteti
+  f_annee: Viti
+  f_mois: Muaji i fillimit
+  f_duree: Kohëzgjatja (muaj)
+  f_missions: Detyrat e tua
+  f_missions_ph: Çfarë bëje çdo ditë
+  f_encadrement: Mbikëqyrja
+  f_ambiance: Atmosfera
+  f_note: Vlerësimi i përgjithshëm
+  f_grat: Paga bruto (€/muaj)
+  f_heures: Orë në javë
+  f_tt: Punë nga distanca
+  f_avantages: Përfitime
+  f_avantages_ph: Kupona ushqimi, strehim, transport…
+  f_conseil: Një këshillë për praktikantin e ardhshëm
+  f_recommande: E rekomandoj
+  f_anonyme: Publiko në mënyrë anonime
+  envoyer: Dërgo
+  annuler: Anulo
+  envoye: Faleminderit! Impact e kontrollon postimin para se të dalë online.
+  erreur: Oops, provo sërish.
+  ecole_requise: Fillimisht konfirmo email-in e shkollës.
+  trop: Kufiri mujor u arrit.
+  champ: 'Plotëso: %c'
+  en_attente: "%n në shqyrtim"
+  fe_n: "%n vlerësime studentësh"
+  fe_n1: 1 vlerësim studenti
+  entreprise: Kompani
+  effacer_entreprise: Të gjitha kompanitë
