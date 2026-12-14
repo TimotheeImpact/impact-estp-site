@@ -157,6 +157,14 @@
     sb.from('entreprises_comptes').select('*').eq('id', utilisateur.id).maybeSingle().then(function (r) {
       if (r.error) { etat('erreur'); return; }
       compte = r.data;
+      // Compte élève (créé depuis Mon profil) : pas de demande entreprise dessus, sinon l'élève perd son agenda et ses assos.
+      var eleve = ((utilisateur.user_metadata || {}).role !== 'entreprise') && (!compte || compte.statut !== 'valide');
+      try {
+        if (eleve) window.localStorage.removeItem('impact-role');
+        else window.localStorage.setItem('impact-role', 'entreprise');
+        if (compte && compte.statut === 'valide') window.localStorage.setItem('impact-entreprise-ok', utilisateur.id);
+      } catch (e) { /* rien */ }
+      if (eleve) { $('e-tete-titre').textContent = titreOrigine; etat('eleve'); return; }
       if (!compte) { $('e-tete-titre').textContent = titreOrigine; montrer('demande'); return; }
       $('e-tete-titre').textContent = txt('bonjour').replace('%entreprise%', compte.nom_entreprise || '');
       if (compte.statut === 'refuse') { etat('refuse'); return; }
@@ -705,7 +713,6 @@
   var entrer = function (session) {
     if (utilisateur && utilisateur.id === session.user.id) return;
     utilisateur = session.user;
-    try { window.localStorage.setItem('impact-role', 'entreprise'); } catch (e) { /* rien */ }
     $('e-qui').textContent = utilisateur.email || '';
     charger();
   };

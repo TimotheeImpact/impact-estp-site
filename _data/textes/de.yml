@@ -11,6 +11,8 @@ commun:
   clair: "Hell"
   reglages:
     notifs: "Benachrichtigungen"
+    mes_assos: "Meine Vereine"
+    deconnexion: "Abmelden"
     oui: "An"
     non: "Aus"
     compte: "Mein Konto"
@@ -1297,6 +1299,9 @@ espace_entreprise:
     site_invalide: "Die Website muss mit https:// beginnen"
     deconnecte: "Sie sind abgemeldet. Bis bald!"
     bonjour: "Bereich %entreprise%"
+    eleve_label: "Studierendenkonto"
+    eleve_titre: "Dies ist ein Studierendenkonto"
+    eleve_texte: "Für ein Unternehmen melden Sie sich bitte mit einer anderen E-Mail-Adresse an."
     attente_label: "Anfrage erhalten"
     attente_titre: "Ihre Anfrage wird geprüft"
     attente_texte: "Das Impact-Team prüft jedes Konto von Hand, meist innerhalb von 48 Stunden. Sie erhalten eine E-Mail, sobald es erledigt ist."
@@ -1837,6 +1842,15 @@ barre_appli:
     g0_b: "Konto erstellen"
 
 assos_espace:
+  ajouter: "Verein hinzufügen"
+  suivies: "Gefolgt"
+  ton_role: "Deine Rolle"
+  ton_role_ex: "Präsident(in)"
+  annuler: "Abbrechen"
+  envoyer: "Senden"
+  existe: "%a ist schon auf Impact. Frag Impact nach deinem Link, um ihn zu verwalten."
+  demande_ok: "Gesendet. Impact bestätigt innerhalb von 48 Std."
+  en_attente: "Wartet auf Bestätigung: %a"
   chercher: "Verein suchen"
   toutes: "Alle"
   suivre: "Folgen"
@@ -1878,7 +1892,10 @@ assos_espace:
   e_debut: "Beginn"
   e_fin: "Ende"
   e_lieu: "Ort"
-  e_lien: "Anmeldelink"
+  e_lien: "HelloAsso- oder Anmeldelink"
+  e_places: "Kostenlose Plätze (Ticket in der App)"
+  e_prix: "Preis (€)"
+  helloasso: "Mein HelloAsso-Ticketing erstellen"
   e_desc: "Beschreibung"
   publier: "Veröffentlichen"
   retirer: "Entfernen"
@@ -1934,6 +1951,7 @@ types_compte:
   asso: "Verein"
   entreprise: "Unternehmen"
   aria: "Kontotyp"
+billets: {"prendre": "Platz sichern", "mon_billet": "Mein Ticket", "complet": "Ausgebucht", "reste": "%n Plätze", "reste1": "1 Platz", "payer": "Tickets", "rendre": "Platz zurückgeben", "mes_billets": "Meine Tickets", "scanner": "Tickets scannen", "inscrits": "Angemeldet", "entres": "%e / %n drin", "ok": "Willkommen", "deja": "Schon gescannt", "inconnu": "Unbekanntes Ticket", "autre": "Ticket für ein anderes Event", "code": "Ticketcode", "valider": "Prüfen", "camera_ko": "Kamera nicht verfügbar: Code unter dem QR eingeben.", "connexion": "Melde dich an, um deinen Platz zu sichern.", "erreur": "Das hat nicht geklappt. Versuch es nochmal.", "fermer": "Schließen", "aucun": "Noch niemand.", "montrer": "Zeig diesen QR-Code am Eingang."}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

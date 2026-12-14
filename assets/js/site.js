@@ -554,6 +554,25 @@
     window.location.href = btnGuide.closest('header').querySelector('.brand, a[rel="home"], a').getAttribute('href') || '/';
   });
 
+  // Paramètres : se déconnecter en un geste (Timo, 14 déc. 2026). Session effacée sur l'appareil, puis fin de session côté Supabase (au mieux).
+  var btnSortie = document.getElementById('regl-sortie');
+  if (btnSortie) btnSortie.addEventListener('click', function () {
+    btnSortie.disabled = true;
+    var cfg = {}, jeton = null, cle = 'sb-unongkmijrgveiwumrmt-auth-token';
+    try { cfg = JSON.parse((document.getElementById('postuler-config') || {}).textContent || '{}'); } catch (e) {}
+    try { jeton = (JSON.parse(window.localStorage.getItem(cle) || 'null') || {}).access_token; } catch (e) {}
+    try {
+      [cle, 'impact-role', 'impact-entreprise-ok', 'impact-asso-geree'].forEach(function (k) { window.localStorage.removeItem(k); });
+    } catch (e) {}
+    // Accueil de la langue de la page, pris dans une liste fixe (jamais une adresse lue dans la page).
+    var accueil = ({ fr: '/', en: '/en/', it: '/it/', de: '/de/' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '/';
+    var fin = function () { window.location.href = accueil; };
+    if (!jeton || !cfg.url) { fin(); return; }
+    var minuteur = window.setTimeout(fin, 2500);
+    fetch(cfg.url + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: cfg.cle, Authorization: 'Bearer ' + jeton } })
+      .catch(function () {}).then(function () { window.clearTimeout(minuteur); fin(); });
+  });
+
   // Menu du téléphone : bouton « Menu » qui ouvre et ferme la liste des pages
   var boutonMenu = document.querySelector('.menu-toggle');
   var navPrincipale = document.getElementById('nav-principale');

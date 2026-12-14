@@ -10,6 +10,8 @@ commun:
   clair: "Clair"
   reglages:
     notifs: "Notifications"
+    mes_assos: "Mes assos"
+    deconnexion: "Se déconnecter"
     oui: "Activées"
     non: "Désactivées"
     compte: "Mon compte"
@@ -1286,6 +1288,9 @@ espace_entreprise:
     site_invalide: "Le site doit commencer par https://"
     deconnecte: "Vous êtes déconnecté. À bientôt !"
     bonjour: "Espace %entreprise%"
+    eleve_label: "Compte élève"
+    eleve_titre: "Ce compte est un compte élève"
+    eleve_texte: "Pour une entreprise, connectez-vous avec une autre adresse e-mail."
     attente_label: "Demande reçue"
     attente_titre: "Votre demande est en cours de validation"
     attente_texte: "L'équipe Impact valide chaque compte à la main, en général sous 48 heures. Vous recevrez un e-mail dès que c'est fait."
@@ -1826,6 +1831,15 @@ barre_appli:
     g0_b: "Créer mon compte"
 
 assos_espace:
+  ajouter: "Ajouter une asso"
+  suivies: "Suivies"
+  ton_role: "Ton rôle"
+  ton_role_ex: "Président(e)"
+  annuler: "Annuler"
+  envoyer: "Envoyer"
+  existe: "%a est déjà sur Impact. Demande ton lien à Impact pour la gérer."
+  demande_ok: "Envoyé. Impact valide sous 48 h."
+  en_attente: "En attente de validation : %a"
   chercher: "Chercher une asso"
   toutes: "Toutes"
   suivre: "Suivre"
@@ -1867,7 +1881,10 @@ assos_espace:
   e_debut: "Début"
   e_fin: "Fin"
   e_lieu: "Lieu"
-  e_lien: "Lien d'inscription"
+  e_lien: "Lien HelloAsso ou d'inscription"
+  e_places: "Places gratuites (billet dans l'appli)"
+  e_prix: "Prix (€)"
+  helloasso: "Créer ma billetterie HelloAsso"
   e_desc: "Description"
   publier: "Publier"
   retirer: "Retirer"
@@ -1923,6 +1940,7 @@ types_compte:
   asso: "Asso"
   entreprise: "Entreprise"
   aria: "Type de compte"
+billets: {"prendre": "Prendre ma place", "mon_billet": "Mon billet", "complet": "Complet", "reste": "%n places", "reste1": "1 place", "payer": "Billetterie", "rendre": "Rendre ma place", "mes_billets": "Mes billets", "scanner": "Scanner les billets", "inscrits": "Inscrits", "entres": "%e / %n entrés", "ok": "Bienvenue", "deja": "Déjà scanné", "inconnu": "Billet inconnu", "autre": "Billet d'un autre évènement", "code": "Code du billet", "valider": "Valider", "camera_ko": "Caméra indisponible : tape le code sous le QR.", "connexion": "Connecte-toi pour prendre ta place.", "erreur": "Ça n'a pas marché. Réessaie.", "fermer": "Fermer", "aucun": "Personne pour l'instant.", "montrer": "Montre ce QR code à l'entrée."}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

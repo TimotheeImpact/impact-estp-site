@@ -72,12 +72,14 @@
             <p class="regl-msg" id="nt-msg" role="status" aria-live="polite" hidden></p>
           </li>
           <li class="regl-compte-seul"><a href="{{ p | append: '/evenements/' | relative_url }}#agenda-relier"><span>MyESTP</span>{{ chev }}</a></li>
+          <li class="regl-compte-seul"><a href="{{ p | append: '/assos/' | relative_url }}?suivies"><span>{{ rg.mes_assos }}</span>{{ chev }}</a></li>
           <li class="regl-compte-seul"><a class="reglages-compte" href="{{ p | append: '/mon-profil/' | relative_url }}?reglages"><span>{{ rg.compte }}</span>{{ chev }}</a></li>
           <li class="regl-sans-compte"><a href="{{ p | append: '/mon-profil/' | relative_url }}"><span>{{ rg.connexion }}</span>{{ chev }}</a></li>
           <li class="regl-site-seul"><a href="{{ p | append: '/appli/' | relative_url }}"><span>{{ rg.installer }}</span>{{ chev }}</a></li>
           <li class="regl-appli-seul"><button type="button" id="regl-guide"><span>{{ rg.guide }}</span>{{ chev }}</button></li>
           <li><a href="{{ p | append: '/contact/' | relative_url }}"><span>{{ rg.contact }}</span>{{ chev }}</a></li>
           <li><a href="{{ p | append: '/confidentialite/' | relative_url }}"><span>{{ rg.confidentialite }}</span>{{ chev }}</a></li>
+          <li class="regl-compte-seul"><button type="button" class="regl-sortie" id="regl-sortie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 16l-4-4 4-4M5 12h11"/></svg><span>{{ rg.deconnexion }}</span></button></li>
         </ul>
       </div>
     </details>

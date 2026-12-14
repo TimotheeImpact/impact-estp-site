@@ -124,6 +124,15 @@
   var urlFiche = function (id) { return URL_FICHE + '?id=' + encodeURIComponent(id); };
   var normal = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
 
+  // Évènements : places et prix arrivent avec le SQL 25 ; sans lui, on relit sans ces colonnes.
+  var evts = function (filtre) {
+    var base = '/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description';
+    return api(base + ',places,prix&' + filtre).catch(function (er) {
+      if (er.statut === 400) return api(base + '&' + filtre);
+      throw er;
+    });
+  };
+
   /* Évènement (page de l'asso et gestion) */
   var carteEvt = function (e, asso, gestion) {
     var li = el('li', 'ae-evt');
@@ -137,8 +146,13 @@
     corps.appendChild(el('p', 'ae-evt-q', heure(d) + ' – ' + heure(f) + (e.lieu ? ' · ' + e.lieu : '')));
     if (e.description) corps.appendChild(el('p', 'ae-evt-d', e.description));
     li.appendChild(corps);
+    // Billetterie (supabase/25) : billet QR gratuit ou lien HelloAsso payant ; sinon le lien d'inscription habituel.
+    var B = window.ImpactBillets;
+    var ev = { id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: e.prix, lien: e.lien, asso_nom: asso && asso.nom };
+    if (gestion) { if (B) B.gestion(ev, li); return li; }
+    if (B && B.boutons(ev, li)) return li;
     var lien = lienSur(e.lien) || lienSur(asso && asso.lien_inscription);
-    if (!gestion && lien) {
+    if (lien) {
       var a = el('a', 'btn small primary ae-evt-btn', txt('inscrire'));
       a.href = lien; a.target = '_blank'; a.rel = 'noopener';
       li.appendChild(a);
@@ -241,7 +255,8 @@
       vider(grille);
       var q = normal($('ae-cherche').value.trim());
       var l = tout.filter(function (a) {
-        if (campus && a.campus && a.campus !== campus && a.campus !== 'tous') return false;
+        if (campus === 'suivies') { if (!a.suivie) return false; }
+        else if (campus && a.campus && a.campus !== campus && a.campus !== 'tous') return false;
         return !q || normal(a.nom + ' ' + (a.description || '') + ' ' + txt('cat_' + a.categorie)).indexOf(q) !== -1;
       });
       l.forEach(function (a) {
@@ -275,10 +290,63 @@
         dessiner();
       });
     });
+    var choisirPuce = function (valeur) {
+      campus = valeur;
+      $('ae-campus').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-campus') === valeur ? 'true' : 'false'); });
+    };
+    // Paramètres > Mes assos : /assos/?suivies
+    if (session()) {
+      $('ae-p-suivies').hidden = false;
+      if (/[?&]suivies\b/.test(window.location.search)) choisirPuce('suivies');
+      rpc('mes_assos_gerees').then(function (m) { if ((m || []).length) $('ae-l-gerer').hidden = false; }).catch(function () { /* rien */ });
+    }
     listeAssos().then(function (l) {
       tout = (l || []).slice().sort(function (x, y) { return (y.suivie ? 1 : 0) - (x.suivie ? 1 : 0) || (Number(y.abonnes) || 0) - (Number(x.abonnes) || 0) || String(x.nom).localeCompare(String(y.nom), langue); });
       dessiner();
     }).catch(function () { $('ae-vide').hidden = false; });
+
+    /* Bouton + : un président propose une asso absente de la liste ; Impact valide (Table Editor > assos_demandes). */
+    var dlg = $('ae-dlg-ajout');
+    var attente = function () {
+      if (!session()) return;
+      rpc('mes_demandes_assos').then(function (l) {
+        var b = $('ae-attente');
+        b.textContent = (l || []).length ? txt('en_attente').replace('%a', l.map(function (x) { return x.nom; }).join(', ')) : '';
+        b.hidden = !(l || []).length;
+      }).catch(function () { /* SQL 26 pas encore collé */ });
+    };
+    attente();
+    var existante = function (nom) {
+      var n = normal(nom).replace(/[^a-z0-9]+/g, ' ').trim();
+      if (n.length < 3) return null;
+      return tout.filter(function (a) { return normal(a.nom).replace(/[^a-z0-9]+/g, ' ').trim() === n; })[0] || null;
+    };
+    $('ae-ajouter').addEventListener('click', function () {
+      if (!session()) { connexion(); window.location.href = URL_COMPTE; return; }
+      $('ae-f-ajout').reset(); $('ae-n-existe').hidden = true;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      $('ae-n-nom').focus();
+    });
+    $('ae-n-annuler').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+    $('ae-n-nom').addEventListener('input', function () {
+      var a = existante(this.value);
+      $('ae-n-existe').textContent = a ? txt('existe').replace('%a', a.nom) : '';
+      $('ae-n-existe').hidden = !a;
+    });
+    $('ae-f-ajout').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nom = $('ae-n-nom').value.trim().replace(/\s+/g, ' ');
+      if (nom.length < 2) { $('ae-n-nom').focus(); return; }
+      if (existante(nom)) { $('ae-n-nom').focus(); return; }
+      var b = $('ae-n-envoyer'); b.disabled = true;
+      api('/rest/v1/assos_demandes', { method: 'POST', prefer: 'return=minimal', body: {
+        nom_asso: nom, role: $('ae-n-role').value.trim().slice(0, 40), campus: $('ae-n-campus').value, categorie: $('ae-n-cat').value
+      } }).then(function () {
+        dlg.close ? dlg.close() : dlg.removeAttribute('open');
+        message(txt('demande_ok'), 'ok');
+        attente();
+      }).catch(erreur).then(function () { b.disabled = false; });
+    });
     return;
   }
 
@@ -325,7 +393,7 @@
       liens.hidden = !liens.children.length;
       $('ae-fiche').hidden = false;
       // Évènements à venir
-      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description&asso_id=eq.' + idF + '&statut=eq.publie&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=30').then(function (l) {
+      evts('asso_id=eq.' + idF + '&statut=eq.publie&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=30').then(function (l) {
         var ul = $('ae-evts'); vider(ul);
         (l || []).forEach(function (e) { ul.appendChild(carteEvt(e, a, false)); });
         if (!ul.children.length) ul.appendChild(el('li', 'ae-petit', txt('rien')));
@@ -457,7 +525,7 @@
 
   // Évènements
   var chargerEvts = function () {
-    api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description&asso_id=eq.' + encodeURIComponent(courante) + '&statut=eq.publie&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=40').then(function (l) {
+    evts('asso_id=eq.' + encodeURIComponent(courante) + '&statut=eq.publie&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=40').then(function (l) {
       var ul = $('ae-g-evts'); vider(ul);
       (l || []).forEach(function (e) {
         var li = carteEvt(e, asso, true);
@@ -480,6 +548,13 @@
     var d = new Date(date + 'T' + h1), f = new Date(date + 'T' + h2);
     if (f <= d) f = new Date(f.getTime() + 864e5);
     var corps = { asso_id: courante, titre: titre, debut: d.toISOString(), fin: f.toISOString(), lieu: $('ae-e-lieu').value.trim(), lien: verifLien('ae-e-lien'), description: $('ae-e-desc').value.trim() };
+    // Billetterie : places gratuites (billet QR) et prix affiché (payant = lien HelloAsso obligatoire).
+    var places = parseInt($('ae-e-places').value, 10), prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
+    if (places > 0) corps.places = Math.min(places, 5000);
+    if (prix > 0) {
+      if (!corps.lien) { $('ae-e-lien').focus(); return; }
+      corps.prix = Math.min(Math.round(prix * 100) / 100, 1000);
+    }
     var b = ev.target.querySelector('[type="submit"]'); b.disabled = true;
     api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' }).then(function () {
       ev.target.reset(); message(txt('enregistre'), 'ok'); chargerEvts();
