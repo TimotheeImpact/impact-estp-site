@@ -1,7 +1,7 @@
 /* Service worker d'Impact ESTP (enregistré par assets/js/appli.js et assets/js/notifs.js).
    1. Notifications envoyées par la fonction Supabase « notifs ».
    2. Hors connexion (Timo, 12 déc. 2026) : les pages et fichiers du site déjà vus sont gardés sur le téléphone.
-      Pages : réseau d'abord, copie gardée si pas de réseau. Fichiers (CSS, JS, images) : copie d'abord, mise à jour en fond.
+      Pages : réseau d'abord, copie gardée si pas de réseau ou réseau trop lent (1,5 s). Fichiers (CSS, JS, images) : copie d'abord, mise à jour en fond.
       Les vidéos et tout ce qui vient d'un autre site (Supabase, YouTube…) ne sont jamais gardés. */
 var CACHE = 'impact-v1';
 var PREMIERES = ['/', '/evenements/', '/stages/', '/mon-profil/'];
@@ -42,10 +42,21 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
   if (/\.(mp4|webm|mov|m4a|mp3|pdf)$/i.test(url.pathname) || req.headers.has('range')) return;
 
+  // Pages : réseau d'abord, mais si le réseau traîne plus de 1,5 s (métro, amphi), la copie gardée s'affiche
+  // tout de suite ; la page fraîche est quand même enregistrée pour la prochaine fois.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(function (rep) { garder(req, rep); return rep; }).catch(function () {
-      return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || pageHorsLigne(); });
+    var reseau = fetch(req).then(function (rep) { garder(req, rep); return rep; });
+    var copie = function () { return caches.match(req, { ignoreSearch: true }); };
+    e.respondWith(new Promise(function (ok) {
+      var fini = false;
+      var finir = function (r) { if (!fini && r) { fini = true; ok(r); } };
+      var minuteur = setTimeout(function () { copie().then(finir); }, 1500);
+      reseau.then(function (rep) { clearTimeout(minuteur); finir(rep); }).catch(function () {
+        clearTimeout(minuteur);
+        copie().then(function (r) { finir(r || pageHorsLigne()); });
+      });
     }));
+    e.waitUntil(reseau.catch(function () { /* hors ligne */ }));
     return;
   }
   e.respondWith(caches.match(req).then(function (enCache) {

@@ -82,7 +82,14 @@
     var relie = res[0] && res[0].length;
     var evts = res[1] || [];
     var cours = relie
-      ? api('/functions/v1/agenda').then(function (r) { return r.ok ? r.json() : { evenements: [] }; }).catch(function () { return { evenements: [] }; })
+      ? api('/functions/v1/agenda').then(function (r) {
+          if (!r.ok) return { evenements: [] };
+          return r.json().then(function (d) {
+            // Même copie que l'agenda (assets/js/agenda.js) : il s'ouvrira instantanément.
+            try { var s = lire(); window.localStorage.setItem('impact-agenda-cours', JSON.stringify({ u: s && s.user ? s.user.id : '', t: Date.now(), d: d })); } catch (e) { /* rien */ }
+            return d;
+          });
+        }).catch(function () { return { evenements: [] }; })
       : Promise.resolve(null);
     return cours.then(function (d) {
       if (d) {
