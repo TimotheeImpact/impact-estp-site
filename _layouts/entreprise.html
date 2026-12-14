@@ -124,6 +124,14 @@ layout: default
       {%- endif %}
     </section>
 
+    {%- if site.comptes_ouverts %}
+    {%- comment -%} Retours de stage des élèves (supabase/27-retours-stage.sql) : nombre et note, rempli par assets/js/retours.js. {%- endcomment %}
+    <section class="co-section co-retours" data-retours-entreprise="{{ src.slug }}" data-n="{{ t.retours.fe_n }}" data-n1="{{ t.retours.fe_n1 }}" aria-labelledby="t-co-retours" hidden>
+      <h2 id="t-co-retours">{{ t.retours.titre }}</h2>
+      <a class="co-retours-lien" href="{{ p | append: '/retours/' | relative_url }}?e={{ src.slug }}"><span class="co-retours-n"></span><span class="co-retours-note"></span><svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </section>
+    {%- endif %}
+
     {% include entreprise-page-perso.html slug=src.slug nom=src.nom partie="communaute" %}
 
     {%- if site.comptes_ouverts %}
