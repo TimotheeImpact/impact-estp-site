@@ -1,0 +1,11 @@
+---
+layout: default
+title: "लिखित प्रेस"
+description: "Impact ESTP के लेख: हर मंगलवार, कल का निर्माण करने वाली साइटों और ऊर्जा को समझने के लिए इंजीनियरिंग छात्रों का लिखा एक लेख।"
+rubrique: presse
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/presse.html %}
+{%- endif %}
