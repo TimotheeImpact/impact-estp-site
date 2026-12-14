@@ -23,6 +23,8 @@
     <a class="btn primary" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ r.se_connecter }}</a>
   </div>
 
+  {% include verrou-estp.html id="rt-verrou" %}
+
   <div id="rt-zone" hidden>
     <p class="rt-ecole" id="rt-ecole" hidden>{{ r.ecole_t }} <a href="{{ p | append: '/mon-profil/' | relative_url }}#ecole">{{ r.ecole_btn }}</a></p>
     <p class="ae-attente" id="rt-attente" hidden></p>

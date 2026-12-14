@@ -69,6 +69,27 @@
   var rpc = function (nom, args) { return api('/rest/v1/rpc/' + nom, { method: 'POST', body: args || {} }); };
   var moi = function () { var s = session(); return s ? s.user.id : null; };
 
+  /* ---------- Réservé aux élèves ESTP vérifiés (SQL 31) ----------
+     Le serveur ne renvoie rien aux autres ; ici on montre l'encart à la place de la page.
+     La gestion (/assos/gerer/) reste ouverte à l'équipe d'une asso. */
+  if (mode !== 'gerer' && $('ae-verrou')) {
+    var verrou = $('ae-verrou');
+    var reserver = function (oui) { racine.classList.toggle('ae-reserve', oui); verrou.hidden = !oui; };
+    var deja = false;
+    try { deja = window.localStorage.getItem('impact-eleve') === '1'; } catch (e) { /* rien */ }
+    if (!session()) {
+      var bv = verrou.querySelector('[data-verrou-btn]');
+      bv.textContent = bv.getAttribute('data-connexion');
+      reserver(true);
+    } else {
+      if (!deja) reserver(true);
+      rpc('est_eleve').then(function (ok) {
+        try { if (ok === true) window.localStorage.setItem('impact-eleve', '1'); else window.localStorage.removeItem('impact-eleve'); } catch (e) { /* rien */ }
+        reserver(ok !== true);
+      }).catch(function () { /* hors connexion : on garde l'état connu */ });
+    }
+  }
+
   var boiteMsg = $('ae-msg');
   var minuteurMsg = null;
   var message = function (texte, type) {

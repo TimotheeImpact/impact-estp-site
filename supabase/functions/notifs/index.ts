@@ -100,6 +100,19 @@ const abosDe = async (ids: string[], sujet?: Sujet) => {
   return tous;
 };
 
+// Agenda, assos, cours et évènements : seulement les élèves ESTP vérifiés (SQL 31, fonction eleves_parmi).
+const eleves = async (ids: string[]) => {
+  ids = [...new Set(ids.filter(Boolean))];
+  if (!ids.length) return [] as string[];
+  const ok = new Set<string>();
+  for (let i = 0; i < ids.length; i += 500) {
+    const { data, error } = await sb.rpc('eleves_parmi', { p_ids: ids.slice(i, i + 500) });
+    if (error) return [] as string[];
+    for (const x of (data ?? []) as unknown[]) ok.add(typeof x === 'string' ? x : String(Object.values(x as Record<string, unknown>)[0]));
+  }
+  return ids.filter((x) => ok.has(x));
+};
+
 // Nom affiché d'une entreprise (flux du site), et adresse de sa fiche.
 let noms: Record<string, string> | null = null;
 const nomEntreprise = async (slug: string) => {
@@ -148,7 +161,7 @@ async function assoEvt(id: string) {
   const ab = await destinatairesAsso(e);
   const quand = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(e.debut));
   let n = 0;
-  for (const x of await abosDe([...new Set(ab.map((r) => r.etudiant_id))], 'assos')) {
+  for (const x of await abosDe(await eleves(ab.map((r) => r.etudiant_id)), 'assos')) {
     if (!(await reserver(`asso_evt:${e.id}:${x.id}`))) continue;
     const t = tx(x.langue);
     if (await pousser(x, t.nouvel_asso.replace('%a', a?.nom ?? ''), `${e.titre} · ${quand}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
@@ -164,7 +177,7 @@ async function assoAnnule(id: string) {
   const { data: b } = await sb.from('assos_billets').select('etudiant_id').eq('evenement_id', e.id);
   const ids = [...(await destinatairesAsso(e)).map((r) => r.etudiant_id), ...(b ?? []).map((r) => r.etudiant_id as string)];
   let n = 0;
-  for (const x of await abosDe([...new Set(ids)], 'assos')) {
+  for (const x of await abosDe(await eleves(ids), 'assos')) {
     if (!(await reserver(`asso_annule:${e.id}:${x.id}`))) continue;
     const t = tx(x.langue);
     if (await pousser(x, t.annule.replace('%a', a?.nom ?? ''), `${e.titre} · ${quandFr(e.debut)}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
@@ -177,7 +190,7 @@ async function entEvt(id: string) {
   if (!e || e.statut !== 'publie') return 'rien';
   const nom = await nomEntreprise(e.entreprise_id);
   let n = 0;
-  for (const x of await abosDe(await suiveurs(e.entreprise_id), 'entreprises')) {
+  for (const x of await abosDe(await eleves(await suiveurs(e.entreprise_id)), 'entreprises')) {
     if (!(await reserver(`ent_evt:${e.id}:${x.id}`))) continue;
     const t = tx(x.langue);
     if (await pousser(x, t.nouvel_asso.replace('%a', nom), `${e.titre} · ${quandFr(e.debut)}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/evenements/`, `ent-${e.id}`)) n++;
@@ -227,7 +240,7 @@ async function rappels() {
   for (const e of (ae ?? []).filter((x) => jourDe(x.debut) === demain)) {
     const { data: a } = await sb.from('assos').select('nom').eq('id', e.asso_id).maybeSingle();
     const ab = await destinatairesAsso(e);
-    for (const x of await abosDe([...new Set(ab.map((r) => r.etudiant_id))], 'rappels')) {
+    for (const x of await abosDe(await eleves(ab.map((r) => r.etudiant_id)), 'rappels')) {
       if (!(await reserver(`rappel_asso:${e.id}:${x.id}`))) continue;
       const t = tx(x.langue);
       if (await pousser(x, t.demain_asso.replace('%a', a?.nom ?? '').replace('%e', e.titre), `${heureParis(e.debut)}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
@@ -238,7 +251,7 @@ async function rappels() {
     .gte('debut', new Date(Date.now()).toISOString()).lt('debut', new Date(Date.now() + 3 * 86400000).toISOString());
   for (const e of (ee ?? []).filter((x) => jourDe(x.debut) === demain)) {
     const nom = await nomEntreprise(e.entreprise_id);
-    for (const x of await abosDe(await suiveurs(e.entreprise_id), 'rappels')) {
+    for (const x of await abosDe(await eleves(await suiveurs(e.entreprise_id)), 'rappels')) {
       if (!(await reserver(`rappel_ent:${e.id}:${x.id}`))) continue;
       const t = tx(x.langue);
       if (await pousser(x, t.demain_asso.replace('%a', nom).replace('%e', e.titre), `${heureParis(e.debut)}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/evenements/`, `ent-${e.id}`)) n++;
@@ -381,7 +394,7 @@ async function coursEleve(etu: string, lien: string, abos: Abo[]) {
 async function cours() {
   const { data: liens } = await sb.from('agendas_eleves').select('etudiant_id, url');
   if (!liens?.length) return 0;
-  const abos = await abosDe(liens.map((l) => l.etudiant_id), 'cours');
+  const abos = await abosDe(await eleves(liens.map((l) => l.etudiant_id)), 'cours');
   const parEleve: Record<string, Abo[]> = {};
   for (const a of abos) (parEleve[a.etudiant_id] ??= []).push(a);
   const file = liens.filter((l) => parEleve[l.etudiant_id]);

@@ -2091,3 +2091,10 @@ retours:
   fe_n1: "1 Bericht von Studierenden"
   entreprise: "Unternehmen"
   effacer_entreprise: "Alle Unternehmen"
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "Nur für ESTP-Studierende"
+  texte: "Bestätige deine @estp.fr-Adresse, um Kalender, Vereine und Praktikumsberichte zu sehen."
+  btn: "Meine ESTP-Adresse bestätigen"
+  connexion: "Anmelden"

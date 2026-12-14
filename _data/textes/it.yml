@@ -2090,3 +2090,10 @@ retours:
   fe_n1: "1 recensione di studente"
   entreprise: "Azienda"
   effacer_entreprise: "Tutte le aziende"
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "Riservato agli studenti ESTP"
+  texte: "Conferma il tuo indirizzo @estp.fr per vedere l'agenda, le associazioni e le recensioni degli stage."
+  btn: "Conferma il mio indirizzo ESTP"
+  connexion: "Accedi"

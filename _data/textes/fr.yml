@@ -2080,3 +2080,10 @@ retours:
   fe_n1: "1 retour d'élève"
   entreprise: "Entreprise"
   effacer_entreprise: "Toutes les entreprises"
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "Réservé aux élèves ESTP"
+  texte: "Confirme ton adresse @estp.fr pour voir l'agenda, les assos et les retours de stage."
+  btn: "Confirmer mon adresse ESTP"
+  connexion: "Se connecter"

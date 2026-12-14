@@ -248,6 +248,7 @@
       dessiner();
     }).catch(function (e) {
       if (e && e.statut === 401) { $('rt-zone').hidden = true; $('rt-connexion').hidden = false; return; }
+      if (e && e.statut === 403) { verrouiller(); return; }
       $('rt-vide').textContent = txt('aucun'); $('rt-vide').hidden = false;
     });
     api('/rest/v1/retours_stage?select=id&statut=eq.en_attente').then(function (l) {
@@ -293,7 +294,17 @@
     $('rt-tri').querySelectorAll('[data-grat]').forEach(function (o) { o.hidden = !eleve; o.disabled = !eleve; });
   };
   reglerEleve();
-  rpc('est_eleve', {}).then(function (ok) { eleve = !!ok; reglerEleve(); dessiner(); }).catch(function () { /* rien */ });
+  // Retours de stage réservés aux élèves ESTP vérifiés (SQL 31) : sinon l'encart « Réservé aux élèves ESTP ».
+  var verrouiller = function () {
+    $('rt-zone').hidden = true; $('rt-btn-filtres').hidden = true;
+    if ($('rt-ecrire')) $('rt-ecrire').hidden = true;
+    if ($('rt-verrou')) $('rt-verrou').hidden = false;
+  };
+  rpc('est_eleve', {}).then(function (ok) {
+    eleve = ok === true;
+    if (!eleve) { verrouiller(); return; }
+    reglerEleve(); dessiner();
+  }).catch(function () { /* rien */ });
 
   // Noms des fiches entreprises (liste de suggestions du formulaire, liens vers les fiches).
   fetch('/entreprises.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {

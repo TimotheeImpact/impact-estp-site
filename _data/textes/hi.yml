@@ -2304,3 +2304,10 @@ retours:
   fe_n1: 1 छात्र समीक्षा
   entreprise: कंपनी
   effacer_entreprise: सभी कंपनियाँ
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "केवल ESTP छात्रों के लिए"
+  texte: "कैलेंडर, क्लब और इंटर्नशिप समीक्षाएँ देखने के लिए अपना @estp.fr पता पुष्टि करें।"
+  btn: "मेरा ESTP पता पुष्टि करें"
+  connexion: "लॉग इन करें"
