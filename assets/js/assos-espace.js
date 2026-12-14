@@ -450,6 +450,7 @@
     var idF = new URLSearchParams(window.location.search).get('id') || '';
     if (!/^[a-z0-9][a-z0-9-]{1,59}$/.test(idF)) { $('ae-vide').hidden = false; return; }
     var assoF = null;
+    var attenteRecl = function () { $('ae-reclamer').hidden = true; $('ae-reclamer-att').hidden = false; };
     var chargerSondages = function () {
       Promise.all([
         api('/rest/v1/assos_sondages?select=id,question,options,ferme&asso_id=eq.' + idF + '&order=cree_le.desc&limit=10'),
@@ -507,11 +508,46 @@
         if (!ul.children.length) ul.appendChild(el('li', 'ae-petit', txt('rien')));
       }).catch(function () { $('ae-annonces').appendChild(el('li', 'ae-petit', txt('rien'))); });
       chargerSondages();
-      // Lien « Mon asso » pour l'équipe
+      // Lien « Mon asso » pour l'équipe ; sinon bouton « Je préside cette asso » (demande validée par Impact).
+      var reclamer = function (geree) {
+        if (geree) return;
+        $('ae-reclamer-b').hidden = false;
+        if (session()) rpc('mes_demandes_assos').then(function (l) {
+          if ((l || []).some(function (x) { return x.asso_id === idF; })) attenteRecl();
+        }).catch(function () { /* rien */ });
+      };
       if (session()) rpc('mes_assos_gerees').then(function (m) {
-        if ((m || []).some(function (x) { return x.asso_id === idF; })) { var g = $('ae-gerer'); g.href = g.getAttribute('href') + '?id=' + idF; g.hidden = false; }
-      }).catch(function () { /* rien */ });
+        var geree = (m || []).some(function (x) { return x.asso_id === idF; });
+        if (geree) { var g = $('ae-gerer'); g.href = g.getAttribute('href') + '?id=' + idF; g.hidden = false; }
+        reclamer(geree);
+      }).catch(function () { reclamer(false); });
+      else reclamer(false);
     }).catch(function () { $('ae-vide').hidden = false; });
+    var dlgR = $('ae-dlg-recl');
+    var fermerR = function () { if (dlgR.close) dlgR.close(); else dlgR.removeAttribute('open'); };
+    $('ae-reclamer').addEventListener('click', function () {
+      if (!session()) { connexion(); window.location.href = URL_COMPTE; return; }
+      $('ae-f-recl').reset();
+      if (dlgR.showModal) dlgR.showModal(); else dlgR.setAttribute('open', '');
+      $('ae-r-mail').focus();
+    });
+    $('ae-r-annuler').addEventListener('click', fermerR);
+    $('ae-f-recl').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var mail = $('ae-r-mail').value.trim().toLowerCase();
+      if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail) || mail.length > 160) { $('ae-r-mail').setAttribute('aria-invalid', 'true'); $('ae-r-mail').focus(); return; }
+      $('ae-r-mail').removeAttribute('aria-invalid');
+      var b = $('ae-r-envoyer'); b.disabled = true;
+      api('/rest/v1/assos_demandes', { method: 'POST', prefer: 'return=minimal', body: {
+        asso_id: idF, role: $('ae-r-role').value.trim().slice(0, 40) || 'Président', email_asso: mail
+      } }).then(function () {
+        fermerR(); attenteRecl(); message(txt('demande_ok'), 'ok');
+      }).catch(function (e) {
+        // Déjà une demande en attente pour cette asso (index unique) : on l'affiche comme telle.
+        if (e && e.statut === 409) { fermerR(); attenteRecl(); return; }
+        erreur(e);
+      }).then(function () { b.disabled = false; });
+    });
     return;
   }
 

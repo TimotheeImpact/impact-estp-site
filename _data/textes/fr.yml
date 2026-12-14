@@ -1840,13 +1840,17 @@ barre_appli:
     g0_b: "Créer mon compte"
 
 assos_espace:
+  reclamer: "Je préside cette asso"
+  reclamer_t: "Récupérer la page"
+  reclamer_aide: "Impact vérifie et te donne la main sous 48 h."
+  reclamer_attente: "Demande envoyée : en attente de validation."
   ajouter: "Ajouter une asso"
   suivies: "Suivies"
   ton_role: "Ton rôle"
   ton_role_ex: "Président(e)"
   annuler: "Annuler"
   envoyer: "Envoyer"
-  existe: "%a est déjà sur Impact. Demande ton lien à Impact pour la gérer."
+  existe: "%a est déjà sur Impact : ouvre sa page et touche « Je préside cette asso »."
   demande_ok: "Envoyé. Impact valide sous 48 h."
   en_attente: "En attente de validation : %a"
   chercher: "Chercher une asso"

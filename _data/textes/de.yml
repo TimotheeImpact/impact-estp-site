@@ -1851,13 +1851,17 @@ barre_appli:
     g0_b: "Konto erstellen"
 
 assos_espace:
+  reclamer: "Ich leite diesen Verein"
+  reclamer_t: "Seite übernehmen"
+  reclamer_aide: "Impact prüft und gibt sie dir innerhalb von 48 h."
+  reclamer_attente: "Anfrage gesendet: wartet auf Freigabe."
   ajouter: "Verein hinzufügen"
   suivies: "Gefolgt"
   ton_role: "Deine Rolle"
   ton_role_ex: "Präsident(in)"
   annuler: "Abbrechen"
   envoyer: "Senden"
-  existe: "%a ist schon auf Impact. Frag Impact nach deinem Link, um ihn zu verwalten."
+  existe: "%a ist schon auf Impact: Öffne die Seite und tippe auf „Ich leite diesen Verein“."
   demande_ok: "Gesendet. Impact bestätigt innerhalb von 48 Std."
   en_attente: "Wartet auf Bestätigung: %a"
   chercher: "Verein suchen"

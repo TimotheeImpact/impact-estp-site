@@ -1850,13 +1850,17 @@ barre_appli:
     g0_b: "Crea il mio account"
 
 assos_espace:
+  reclamer: "Guido questa associazione"
+  reclamer_t: "Rivendica la pagina"
+  reclamer_aide: "Impact verifica e te la affida entro 48 h."
+  reclamer_attente: "Richiesta inviata: in attesa di convalida."
   ajouter: "Aggiungi un'associazione"
   suivies: "Seguite"
   ton_role: "Il tuo ruolo"
   ton_role_ex: "Presidente"
   annuler: "Annulla"
   envoyer: "Invia"
-  existe: "%a è già su Impact. Chiedi a Impact il tuo link per gestirla."
+  existe: "%a è già su Impact: apri la sua pagina e tocca «Guido questa associazione»."
   demande_ok: "Inviato. Impact convalida entro 48 h."
   en_attente: "In attesa di convalida: %a"
   chercher: "Cerca un'associazione"
