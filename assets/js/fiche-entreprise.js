@@ -137,7 +137,9 @@
   var lienSuivre = zoneSuivre && zoneSuivre.querySelector('.co-suivre-lien');
   var suivi = false;
   var etatSuivre = function () {
-    btn.textContent = suivi ? txt('suivi') : txt('suivre');
+    // Pictogramme seul : + pour suivre, coche une fois suivi (Timo, 14 déc. 2026). Le mot reste pour les lecteurs d'écran.
+    btn.setAttribute('aria-label', suivi ? txt('suivi').replace(' ✓', '') : txt('suivre'));
+    btn.title = btn.getAttribute('aria-label');
     btn.setAttribute('aria-pressed', suivi ? 'true' : 'false');
     btn.classList.toggle('primary', !suivi);
   };

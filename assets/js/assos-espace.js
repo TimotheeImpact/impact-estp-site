@@ -194,8 +194,20 @@
       : api('/rest/v1/assos_abonnes?asso_id=eq.' + encodeURIComponent(id) + '&etudiant_id=eq.' + s.user.id, { method: 'DELETE' });
   };
   var boutonSuivre = function (b, a, apres) {
+    // Pictogramme seul : + pour suivre, coche une fois abonné (Timo, 14 déc. 2026).
+    if (!b.querySelector('svg')) {
+      var ns = 'http://www.w3.org/2000/svg';
+      var ic = document.createElementNS(ns, 'svg');
+      ic.setAttribute('class', 'ico-suivre'); ic.setAttribute('viewBox', '0 0 24 24'); ic.setAttribute('aria-hidden', 'true');
+      [['i-plus', 'M12 5v14M5 12h14'], ['i-ok', 'M5 12.5l4.5 4.5L19 7.5']].forEach(function (x) {
+        var pa = document.createElementNS(ns, 'path'); pa.setAttribute('class', x[0]); pa.setAttribute('d', x[1]); ic.appendChild(pa);
+      });
+      b.appendChild(ic);
+    }
+    b.classList.add('btn-ico');
     var peindre = function () {
-      b.textContent = a.suivie ? txt('suivie') : txt('suivre');
+      b.setAttribute('aria-label', a.suivie ? txt('suivie') : txt('suivre'));
+      b.title = b.getAttribute('aria-label');
       b.setAttribute('aria-pressed', a.suivie ? 'true' : 'false');
       b.classList.toggle('primary', !a.suivie);
     };
@@ -247,7 +259,7 @@
         tx.appendChild(ch);
         lien.appendChild(tx);
         li.appendChild(lien);
-        var b = el('button', 'btn small ae-carte-suivre');
+        var b = el('button', 'btn ae-carte-suivre');
         b.type = 'button';
         boutonSuivre(b, a, majCh);
         li.appendChild(b);

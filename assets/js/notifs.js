@@ -1,13 +1,15 @@
-/* Notifications sur le téléphone (Mon profil) : l'élève les active, le téléphone s'abonne (Web Push),
+/* Notifications sur le téléphone : un interrupteur dans Paramètres (roue en haut, _includes/header.html).
+   L'élève les active, le téléphone s'abonne (Web Push),
    l'abonnement est rangé dans notifs_abonnements (supabase/19-notifications.sql), la fonction « notifs » envoie.
    Le service worker /sw.js affiche les notifications. Sur iPhone : seulement depuis l'appli installée (iOS 16.4+).
    Trusted Types : l'adresse du service worker passe par la politique « impact-sw », qui n'accepte que /sw.js.
    Aucun HTML écrit depuis ce script : uniquement textContent. */
 (function () {
   'use strict';
-  var bloc = document.getElementById('notifs');
+  var bloc = document.getElementById('nt-bloc');
+  var inter = document.getElementById('nt-switch');
   var cfgEl = document.getElementById('postuler-config');
-  if (!bloc || !cfgEl) return;
+  if (!bloc || !inter || !cfgEl) return;
   var cfg = {}, T = {};
   try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
   try { T = JSON.parse(document.getElementById('notifs-textes').textContent) || {}; } catch (e) { T = {}; }
@@ -45,6 +47,9 @@
   };
   var $ = function (id) { return document.getElementById(id); };
   var msg = $('nt-msg');
+  var choix = $('nt-choix');
+  var cases = choix ? choix.querySelectorAll('input[data-sujet]') : [];
+  var choixPret = false;
   var message = function (texte, type) {
     msg.textContent = texte || '';
     msg.hidden = !texte;
@@ -81,12 +86,9 @@
 
   var montrer = function (etat) {
     // etat : activer | actives | bloquees | installer
-    $('nt-activer').hidden = etat !== 'activer';
-    $('nt-tester').hidden = etat !== 'actives';
-    $('nt-couper').hidden = etat !== 'actives';
-    $('nt-installer').hidden = etat !== 'installer';
-    $('nt-etat').textContent = txt('etat_' + etat);
-    bloc.classList.toggle('notifs-ok', etat === 'actives');
+    inter.checked = etat === 'actives';
+    if (choix) choix.hidden = !(etat === 'actives' && choixPret);
+    if (etat === 'bloquees' || etat === 'installer') message(txt('etat_' + etat), 'erreur');
     bloc.hidden = false;
   };
 
@@ -97,11 +99,9 @@
   };
 
   var activer = function () {
-    var b = $('nt-activer');
-    b.disabled = true;
-    message(txt('patience'));
+    inter.disabled = true;
     Notification.requestPermission().then(function (p) {
-      if (p !== 'granted') { b.disabled = false; message(''); montrer(p === 'denied' ? 'bloquees' : 'activer'); throw new Error('refus'); }
+      if (p !== 'granted') { inter.disabled = false; message(''); montrer(p === 'denied' ? 'bloquees' : 'activer'); throw new Error('refus'); }
       return Promise.all([
         enregistrer().then(function () { return navigator.serviceWorker.ready; }),
         fetch(cfg.url + '/functions/v1/notifs?cle', { headers: { apikey: cfg.cle } }).then(function (r) { if (!r.ok) throw new Error('cle'); return r.json(); })
@@ -120,12 +120,14 @@
         body: JSON.stringify({ etudiant_id: s.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: langue })
       });
     }).then(function (r) {
-      b.disabled = false;
+      inter.disabled = false;
       if (!r.ok && r.status !== 409) throw new Error('enregistrement');
-      message(txt('active_ok'), 'ok');
+      message('');
       montrer('actives');
+      reglages();
     }).catch(function (e) {
-      b.disabled = false;
+      inter.disabled = false;
+      inter.checked = false;
       if (e && e.message === 'refus') return;
       message(txt('erreur'), 'erreur');
     });
@@ -138,25 +140,12 @@
       return abo.unsubscribe().then(function () {
         return api('/rest/v1/notifs_abonnements?endpoint=eq.' + encodeURIComponent(fin), { method: 'DELETE' });
       });
-    }).then(function () { message(txt('coupe_ok'), 'ok'); montrer('activer'); })
-      .catch(function () { message(txt('erreur'), 'erreur'); });
-  };
-
-  var tester = function () {
-    var b = $('nt-tester');
-    b.disabled = true;
-    api('/functions/v1/notifs', { method: 'POST', body: JSON.stringify({ mode: 'test' }) }).then(function (r) {
-      return r.ok ? r.json() : { n: 0 };
-    }).then(function (d) {
-      b.disabled = false;
-      message(d && d.n ? txt('test_ok') : txt('test_rien'), d && d.n ? 'ok' : 'erreur');
-    }).catch(function () { b.disabled = false; message(txt('erreur'), 'erreur'); });
+    }).then(function () { message(''); montrer('activer'); })
+      .catch(function () { inter.checked = true; message(txt('erreur'), 'erreur'); });
   };
 
   // Ce que l'élève reçoit (SQL 24). Pas de ligne = tout est coché.
   var SUJETS = ['assos', 'entreprises', 'offres', 'rappels'];
-  var choix = $('nt-choix');
-  var cases = choix ? choix.querySelectorAll('input[data-sujet]') : [];
   var reglages = function () {
     if (!choix) return;
     api('/rest/v1/notifs_reglages?select=' + SUJETS.join(',')).then(function (r) {
@@ -166,7 +155,8 @@
       if (!rows) return;
       var x = rows[0] || {};
       cases.forEach(function (c) { c.checked = x[c.getAttribute('data-sujet')] !== false; });
-      choix.hidden = false;
+      choixPret = true;
+      choix.hidden = !inter.checked;
     }).catch(function () { /* rien */ });
   };
   cases.forEach(function (c) {
@@ -177,23 +167,24 @@
       cases.forEach(function (k) { corps[k.getAttribute('data-sujet')] = k.checked; });
       api('/rest/v1/notifs_reglages?on_conflict=etudiant_id', {
         method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(corps)
-      }).then(function (r) { if (!r.ok) throw new Error('reglages'); message(txt('reglage_ok'), 'ok'); })
+      }).then(function (r) { if (!r.ok) throw new Error('reglages'); message(''); })
         .catch(function () { c.checked = !c.checked; message(txt('erreur'), 'erreur'); });
     });
   });
 
-  $('nt-activer').addEventListener('click', activer);
-  $('nt-couper').addEventListener('click', couper);
-  $('nt-tester').addEventListener('click', tester);
+  inter.addEventListener('change', function () {
+    message('');
+    if (!possible) { inter.checked = false; montrer(ios && !installee ? 'installer' : 'bloquees'); return; }
+    if (inter.checked) activer(); else couper();
+  });
 
   var demarrer = function () {
-    if (!possible) { if (ios && !installee) montrer('installer'); return; }
-    if (Notification.permission === 'denied') { montrer('bloquees'); return; }
+    if (!possible || Notification.permission === 'denied') { inter.checked = false; bloc.hidden = false; return; }
     abonnementActuel().then(function (abo) {
       if (!abo || Notification.permission !== 'granted') { montrer('activer'); return; }
       // Abonnement présent sur le téléphone : on vérifie qu'il est bien rangé côté Impact.
       return api('/rest/v1/notifs_abonnements?select=id&endpoint=eq.' + encodeURIComponent(abo.endpoint)).then(function (r) {
-        if (!r.ok) return; // table pas encore créée : le bloc reste caché
+        if (!r.ok) return; // table pas encore créée : l'interrupteur reste caché
         return r.json().then(function (rows) { montrer(rows.length ? 'actives' : 'activer'); });
       });
     }).catch(function () { /* rien */ });

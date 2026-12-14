@@ -51,8 +51,8 @@ layout: default
     {%- if site.supabase_url != "" %}
     {%- comment -%} Suivre : ses offres, évènements et actualités arrivent dans l'agenda et en notification (assets/js/fiche-entreprise.js). {%- endcomment %}
     <p class="co-suivre">
-      <button type="button" class="btn primary co-suivre-btn" aria-pressed="false" hidden>{{ t.page_entreprise.suivre }}</button>
-      <a class="btn primary co-suivre-lien" href="{{ p | append: '/mon-profil/' | relative_url }}" data-retour>{{ t.page_entreprise.suivre }}</a>
+      <button type="button" class="btn primary btn-ico co-suivre-btn" aria-pressed="false" aria-label="{{ t.page_entreprise.suivre }}" title="{{ t.page_entreprise.suivre }}" hidden>{% include ico-suivre.html %}</button>
+      <a class="btn primary btn-ico co-suivre-lien" href="{{ p | append: '/mon-profil/' | relative_url }}" aria-label="{{ t.page_entreprise.suivre }}" title="{{ t.page_entreprise.suivre }}" data-retour>{% include ico-suivre.html %}</a>
       <span class="co-suivre-n" hidden></span>
     </p>
     {%- endif %}

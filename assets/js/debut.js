@@ -45,6 +45,8 @@
         window.sessionStorage.setItem('lance', '1');
         var accueil = /^\/(en\/|it\/|de\/)?$/.exec(window.location.pathname);
         if (accueil && racine.className.indexOf('a-compte') !== -1 && !window.location.hash) {
+          // Rien ne s'affiche pendant la redirection (sinon la barre du haut apparaît une fraction de seconde).
+          racine.className += ' redirige';
           window.location.replace('/' + (accueil[1] || '') + 'evenements/');
           return;
         }
