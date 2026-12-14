@@ -2041,13 +2041,17 @@ barre_appli:
     g0_d: Gratis, en un minuto. Ofertas, agenda y asociaciones.
     g0_b: Crear mi cuenta
 assos_espace:
+  reclamer: Presido esta asociación
+  reclamer_t: Recuperar la página
+  reclamer_aide: Impact lo comprueba y te da el acceso en 48 h.
+  reclamer_attente: 'Solicitud enviada: pendiente de validación.'
   ajouter: Añadir una asociación
   suivies: Siguiendo
   ton_role: Tu puesto
   ton_role_ex: Presidente
   annuler: Cancelar
   envoyer: Enviar
-  existe: "%a ya está en Impact. Pide a Impact tu enlace para gestionarla."
+  existe: "%a ya está en Impact: abre su página y pulsa «Presido esta asociación»."
   demande_ok: Enviado. Impact valida en 48 h.
   en_attente: 'Pendiente de validación: %a'
   chercher: Buscar una asociación
