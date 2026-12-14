@@ -68,7 +68,7 @@ pied:
   mentions: "Legal notice"
   confidentialite: "Privacy"
   qr_alt: "QR code for the impact.estp Instagram account"
-  qr_texte: "Fancy a DM? Scan it, we reply even at 4 a.m."
+  qr_texte: "Scan to follow Impact ESTP on Instagram."
   pour_entreprises: "For companies"
 
 carte:
@@ -373,6 +373,7 @@ formulaire:
     - { v: "5e année", l: "5th year" }
     - { v: "Césure", l: "Gap year" }
     - { v: "Jeune diplômé", l: "Recent graduate" }
+    - { v: "Alumni", l: "Alumni (ESTP graduate)" }
   annees_equipe:
     - { v: "1re année", l: "1st year" }
     - { v: "2e année", l: "2nd year" }
@@ -391,7 +392,9 @@ formulaire:
     - { v: "Autre", l: "Other" }
   je_cherche: "I'm looking for"
   recherches:
-    - { v: "Stage", l: "An internship" }
+    - { v: "Stage 1A", l: "1st-year internship (6 weeks)" }
+    - { v: "Stage 2A", l: "2nd-year internship (9 weeks)" }
+    - { v: "TFE", l: "Final-year project (TFE)" }
     - { v: "Alternance", l: "A work-study placement" }
     - { v: "Premier emploi", l: "A first job" }
     - { v: "Être informé", l: "Just to be kept informed" }
@@ -637,7 +640,7 @@ contact:
   choisis_objet: "Choose the subject of your message so it goes straight to the right person on the team."
   email_texte: "Prefer email? Write to"
   reseaux_titre: "Fancy sliding into our DMs?"
-  reseaux_texte: "Here's our Insta: we read our messages even at 4 a.m. More of a suit-and-tie person? We're on LinkedIn too."
+  reseaux_texte: "You can also message us on Instagram or LinkedIn."
 
 profil:
   label: "Members' area · Coming soon"
@@ -1654,6 +1657,11 @@ agenda:
     annule: "Cancelled"
     vue_mois: "See the month"
     toutes_assos: "All clubs"
+    tes_assos: "Your clubs"
+    autres_assos_t: "All the others"
+    chercher_asso: "Search for a club"
+    n_a_venir: "%n upcoming"
+    aucune_asso: "No club found"
     plus: "+%n"
     en_cours: "Now, until %h"
     dans_min: "In %n min"
@@ -1791,6 +1799,7 @@ notifs:
   c_entreprises: "Companies"
   c_offres: "Offers"
   c_rappels: "Reminders"
+  c_cours: "Classes"
   activer: "Turn on notifications"
   tester: "Send a test"
   couper: "Turn off"
@@ -1957,6 +1966,7 @@ assos_espace:
   cat_autre: "Other"
   maintenant: "My team"
   partager: "Share"
+  copier_lien: "Copy link"
   membre_dire: "I'm a member"
   membre_attente: "Request sent to the club"
   membre_oui: "Member"
@@ -1985,6 +1995,7 @@ assos_espace:
 types_compte:
   eleve: "Student"
   asso: "Club"
+  alumni: "Alumni"
   entreprise: "Company"
   aria: "Account type"
 billets: {"prendre": "Get my spot", "mon_billet": "My ticket", "complet": "Full", "reste": "%n spots", "reste1": "1 spot", "payer": "Tickets", "rendre": "Give back my spot", "mes_billets": "My tickets", "scanner": "Scan tickets", "inscrits": "Attendees", "entres": "%e / %n in", "ok": "Welcome", "deja": "Already scanned", "inconnu": "Unknown ticket", "autre": "Ticket for another event", "code": "Ticket code", "valider": "Check", "camera_ko": "Camera unavailable: type the code under the QR.", "connexion": "Log in to get your spot.", "erreur": "That didn't work. Try again.", "fermer": "Close", "aucun": "Nobody yet.", "montrer": "Show this QR code at the entrance."}

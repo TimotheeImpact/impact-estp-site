@@ -68,7 +68,7 @@ pied:
   mentions: "Mentions légales"
   confidentialite: "Confidentialité"
   qr_alt: "QR code du compte Instagram impact.estp"
-  qr_texte: "Un petit DM ? Scanne, on répond même à 4h du mat'."
+  qr_texte: "Scanne pour suivre Impact ESTP sur Instagram."
   pour_entreprises: "Pour les entreprises"
 
 carte:
@@ -373,6 +373,7 @@ formulaire:
     - { v: "5e année", l: "5e année" }
     - { v: "Césure", l: "Césure" }
     - { v: "Jeune diplômé", l: "Jeune diplômé" }
+    - { v: "Alumni", l: "Alumni (diplômé ESTP)" }
   annees_equipe:
     - { v: "1re année", l: "1re année" }
     - { v: "2e année", l: "2e année" }
@@ -391,7 +392,9 @@ formulaire:
     - { v: "Autre", l: "Autre" }
   je_cherche: "Je cherche"
   recherches:
-    - { v: "Stage", l: "Un stage" }
+    - { v: "Stage 1A", l: "Stage 1A (6 semaines)" }
+    - { v: "Stage 2A", l: "Stage 2A (9 semaines)" }
+    - { v: "TFE", l: "TFE" }
     - { v: "Alternance", l: "Une alternance" }
     - { v: "Premier emploi", l: "Un premier emploi" }
     - { v: "Être informé", l: "Juste être informé" }
@@ -627,7 +630,7 @@ contact:
   choisis_objet: "Choisis l'objet de ton message pour qu'il arrive directement à la bonne personne de l'équipe."
   email_texte: "Tu préfères un e-mail ? Écris à"
   reseaux_titre: "Envie d'un petit DM ?"
-  reseaux_texte: "On te laisse notre Insta : on lit nos messages même à 4h du mat'. Plutôt costard-cravate ? On est aussi sur LinkedIn."
+  reseaux_texte: "Tu peux aussi nous écrire sur Instagram ou LinkedIn."
 
 profil:
   label: "Espace membre · Bientôt"
@@ -1644,6 +1647,11 @@ agenda:
     annule: "Annulé"
     vue_mois: "Voir le mois"
     toutes_assos: "Toutes les assos"
+    tes_assos: "Tes assos"
+    autres_assos_t: "Toutes les autres"
+    chercher_asso: "Chercher une asso"
+    n_a_venir: "%n à venir"
+    aucune_asso: "Aucune asso trouvée"
     plus: "+%n"
     en_cours: "En cours, jusqu'à %h"
     dans_min: "Dans %n min"
@@ -1781,6 +1789,7 @@ notifs:
   c_entreprises: "Entreprises"
   c_offres: "Offres"
   c_rappels: "Rappels"
+  c_cours: "Cours"
   activer: "Activer les notifications"
   tester: "Envoyer un essai"
   couper: "Désactiver"
@@ -1947,6 +1956,7 @@ assos_espace:
   cat_autre: "Autre"
   maintenant: "Mon équipe"
   partager: "Partager"
+  copier_lien: "Copier le lien"
   membre_dire: "Je suis membre"
   membre_attente: "Demande envoyée à l'asso"
   membre_oui: "Membre"
@@ -1975,6 +1985,7 @@ assos_espace:
 types_compte:
   eleve: "Élève"
   asso: "Asso"
+  alumni: "Alumni"
   entreprise: "Entreprise"
   aria: "Type de compte"
 billets: {"prendre": "Prendre ma place", "mon_billet": "Mon billet", "complet": "Complet", "reste": "%n places", "reste1": "1 place", "payer": "Billetterie", "rendre": "Rendre ma place", "mes_billets": "Mes billets", "scanner": "Scanner les billets", "inscrits": "Inscrits", "entres": "%e / %n entrés", "ok": "Bienvenue", "deja": "Déjà scanné", "inconnu": "Billet inconnu", "autre": "Billet d'un autre évènement", "code": "Code du billet", "valider": "Valider", "camera_ko": "Caméra indisponible : tape le code sous le QR.", "connexion": "Connecte-toi pour prendre ta place.", "erreur": "Ça n'a pas marché. Réessaie.", "fermer": "Fermer", "aucun": "Personne pour l'instant.", "montrer": "Montre ce QR code à l'entrée."}

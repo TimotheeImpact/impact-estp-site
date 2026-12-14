@@ -61,8 +61,9 @@
           {%- assign nt = t.notifs %}
           <li class="regl-compte-seul regl-notifs" id="nt-bloc" hidden>
             <script type="application/json" id="notifs-textes">{{ nt.js | jsonify }}</script>
-            <label class="regl-ligne"><span>{{ rg.notifs }}</span><input type="checkbox" role="switch" class="interrupteur" id="nt-switch"></label>
+            <div class="regl-ligne regl-notifs-tete"><button type="button" class="regl-plier" id="nt-plier" aria-expanded="false" aria-controls="nt-choix" disabled><span>{{ rg.notifs }}</span><svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><input type="checkbox" role="switch" class="interrupteur" id="nt-switch" aria-label="{{ rg.notifs }}"></div>
             <div class="regl-sujets" id="nt-choix" hidden>
+              <label class="regl-ligne"><span>{{ nt.c_cours }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="cours" checked></label>
               <label class="regl-ligne"><span>{{ nt.c_assos }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="assos" checked></label>
               <label class="regl-ligne"><span>{{ nt.c_entreprises }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="entreprises" checked></label>
               <label class="regl-ligne"><span>{{ nt.c_offres }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="offres" checked></label>

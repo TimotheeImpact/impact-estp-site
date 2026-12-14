@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /alumni.json
+sitemap: false
+---
+{%- comment -%} Évènements ESTP Alumni pour l'agenda de l'appli (_data/alumni_evenements.yml, heure de Paris). {%- endcomment -%}
+[{%- for e in site.data.alumni_evenements -%}
+{"debut":{{ e.debut | jsonify }},"fin":{{ e.fin | jsonify }},"titre":{{ e.titre | jsonify }},"lieu":{{ e.lieu | default: "" | jsonify }},"groupe":{{ e.groupe | default: "" | jsonify }},"lien":{{ e.lien | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]

@@ -511,6 +511,13 @@
       // Lien « Mon asso » pour l'équipe ; sinon bouton « Je préside cette asso » (demande validée par Impact).
       var reclamer = function (geree) {
         if (geree) return;
+        // Président déjà validé par Impact (SQL 30) : plus de bouton. Sans le SQL 30, on l'affiche comme avant.
+        rpc('asso_a_responsable', { p_asso: idF }).catch(function () { return false; }).then(function (deja) {
+          if (deja === true) return;
+          montrerReclamer();
+        });
+      };
+      var montrerReclamer = function () {
         $('ae-reclamer-b').hidden = false;
         if (session()) rpc('mes_demandes_assos').then(function (l) {
           if ((l || []).some(function (x) { return x.asso_id === idF; })) attenteRecl();
@@ -523,6 +530,25 @@
       }).catch(function () { reclamer(false); });
       else reclamer(false);
     }).catch(function () { $('ae-vide').hidden = false; });
+    // Partager la page de l'asso : feuille de partage du téléphone, sinon WhatsApp ou copier le lien.
+    var menuP = $('ae-partage-menu'), boutonP = $('ae-partager');
+    var adresseFiche = function () { return window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(idF); };
+    var ouvrirP = function (oui) { menuP.hidden = !oui; boutonP.setAttribute('aria-expanded', oui ? 'true' : 'false'); };
+    boutonP.addEventListener('click', function () {
+      var nom = $('ae-nom').textContent || '';
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: nom, url: adresseFiche() }).catch(function () { /* annulé */ });
+        return;
+      }
+      $('ae-partage-wa').href = 'https://wa.me/?text=' + encodeURIComponent((nom ? nom + ' : ' : '') + adresseFiche());
+      ouvrirP(menuP.hidden);
+    });
+    $('ae-partage-wa').addEventListener('click', function () { ouvrirP(false); });
+    $('ae-partage-copier').addEventListener('click', function () {
+      ouvrirP(false);
+      if (navigator.clipboard) navigator.clipboard.writeText(adresseFiche()).then(function () { message(txt('lien_copie'), 'ok'); }).catch(function () { /* rien */ });
+    });
+    document.addEventListener('click', function (ev) { if (!menuP.hidden && !ev.target.closest('.ae-partage')) ouvrirP(false); });
     var dlgR = $('ae-dlg-recl');
     var fermerR = function () { if (dlgR.close) dlgR.close(); else dlgR.removeAttribute('open'); };
     $('ae-reclamer').addEventListener('click', function () {

@@ -69,7 +69,7 @@ pied:
   mentions: Njoftimi ligjor
   confidentialite: Privatësia
   qr_alt: Kodi QR i llogarisë Instagram impact.estp
-  qr_texte: Do të na shkruash? Skano, përgjigjemi edhe në 4 të mëngjesit.
+  qr_texte: "Skano për të ndjekur Impact ESTP në Instagram."
   pour_entreprises: Për kompanitë
 carte:
   a_venir: Xhirim së shpejti
@@ -387,6 +387,8 @@ formulaire:
     l: Vit pushimi
   - v: Jeune diplômé
     l: I diplomuar së fundmi
+  - v: "Alumni"
+    l: "Alumni (i diplomuar ESTP)"
   annees_equipe:
   - v: 1re année
     l: Viti i 1-rë
@@ -418,8 +420,12 @@ formulaire:
     l: Tjetër
   je_cherche: Kërkoj
   recherches:
-  - v: Stage
-    l: Një praktikë
+  - v: "Stage 1A"
+    l: "Praktikë e vitit 1 (6 javë)"
+  - v: "Stage 2A"
+    l: "Praktikë e vitit 2 (9 javë)"
+  - v: "TFE"
+    l: "Projekt diplome (TFE)"
   - v: Alternance
     l: Punë-studim
   - v: Premier emploi
@@ -694,7 +700,7 @@ contact:
   choisis_objet: Zgjidh temën që mesazhi yt të shkojë direkt te personi i duhur në ekip.
   email_texte: Preferon email? Shkruaj në
   reseaux_titre: Do të na shkruash?
-  reseaux_texte: 'Ja Insta-ja jonë: i lexojmë mesazhet edhe në 4 të mëngjesit. Je më shumë tip kostum e kravatë? Jemi edhe në LinkedIn.'
+  reseaux_texte: "Mund të na shkruash edhe në Instagram ose LinkedIn."
 profil:
   label: Hapësira e anëtarëve · Së shpejti
   titre: Hapësira jote Impact po vjen
@@ -1838,6 +1844,11 @@ agenda:
     annule: Anuluar
     vue_mois: Shiko muajin
     toutes_assos: Të gjitha klubet
+    tes_assos: "Klubet e tua"
+    autres_assos_t: "Të gjitha të tjerat"
+    chercher_asso: "Kërko një klub"
+    n_a_venir: "%n së shpejti"
+    aucune_asso: "Nuk u gjet asnjë klub"
     plus: "+%n"
     en_cours: Tani, deri në %h
     dans_min: Pas %n min
@@ -1983,6 +1994,7 @@ notifs:
   c_entreprises: Kompanitë
   c_offres: Ofertat
   c_rappels: Kujtesat
+  c_cours: "Mësimet"
   activer: Aktivizo njoftimet
   tester: Dërgo një provë
   couper: Çaktivizo
@@ -2148,6 +2160,7 @@ assos_espace:
   cat_autre: Tjetër
   maintenant: Ekipi im
   partager: Ndaj
+  copier_lien: "Kopjo lidhjen"
   membre_dire: Jam anëtar
   membre_attente: Kërkesa iu dërgua klubit
   membre_oui: Anëtar
@@ -2175,6 +2188,7 @@ assos_espace:
 types_compte:
   eleve: Student
   asso: Klubi
+  alumni: "Alumni"
   entreprise: Kompani
   aria: Lloji i llogarisë
 billets:

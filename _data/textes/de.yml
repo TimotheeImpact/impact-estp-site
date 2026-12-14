@@ -69,7 +69,7 @@ pied:
   mentions: "Impressum"
   confidentialite: "Datenschutz"
   qr_alt: "QR-Code des Instagram-Accounts impact.estp"
-  qr_texte: "Lust auf 'ne DM? Scannen, wir antworten sogar nachts um vier."
+  qr_texte: "Scannen und Impact ESTP auf Instagram folgen."
   pour_entreprises: "Für Unternehmen"
 
 carte:
@@ -374,6 +374,7 @@ formulaire:
     - { v: "5e année", l: "5. Jahr" }
     - { v: "Césure", l: "Urlaubssemester" }
     - { v: "Jeune diplômé", l: "Absolvent/in" }
+    - { v: "Alumni", l: "Alumni (ESTP-Absolvent/in)" }
   annees_equipe:
     - { v: "1re année", l: "1. Jahr" }
     - { v: "2e année", l: "2. Jahr" }
@@ -392,7 +393,9 @@ formulaire:
     - { v: "Autre", l: "Andere" }
   je_cherche: "Ich suche"
   recherches:
-    - { v: "Stage", l: "Ein Praktikum" }
+    - { v: "Stage 1A", l: "Praktikum im 1. Jahr (6 Wochen)" }
+    - { v: "Stage 2A", l: "Praktikum im 2. Jahr (9 Wochen)" }
+    - { v: "TFE", l: "Abschlussarbeit (TFE)" }
     - { v: "Alternance", l: "Ein Werkstudium oder duales Studium" }
     - { v: "Premier emploi", l: "Eine erste Stelle" }
     - { v: "Être informé", l: "Nur auf dem Laufenden bleiben" }
@@ -638,7 +641,7 @@ contact:
   choisis_objet: "Wähle den Betreff deiner Nachricht, damit sie direkt bei der richtigen Person im Team landet."
   email_texte: "Lieber per E-Mail? Schreib an"
   reseaux_titre: "Lust auf 'ne DM?"
-  reseaux_texte: "Hier ist unser Insta: Wir lesen unsere Nachrichten sogar nachts um vier. Eher Typ Anzug und Krawatte? Dann findest du uns auch auf LinkedIn."
+  reseaux_texte: "Du kannst uns auch auf Instagram oder LinkedIn schreiben."
 
 profil:
   label: "Mitgliederbereich · Demnächst"
@@ -1655,6 +1658,11 @@ agenda:
     annule: "Abgesagt"
     vue_mois: "Monat anzeigen"
     toutes_assos: "Alle Vereine"
+    tes_assos: "Deine Vereine"
+    autres_assos_t: "Alle anderen"
+    chercher_asso: "Verein suchen"
+    n_a_venir: "%n geplant"
+    aucune_asso: "Kein Verein gefunden"
     plus: "+%n"
     en_cours: "Läuft, bis %h"
     dans_min: "In %n Min."
@@ -1792,6 +1800,7 @@ notifs:
   c_entreprises: "Unternehmen"
   c_offres: "Angebote"
   c_rappels: "Erinnerungen"
+  c_cours: "Kurse"
   activer: "Benachrichtigungen aktivieren"
   tester: "Test senden"
   couper: "Deaktivieren"
@@ -1958,6 +1967,7 @@ assos_espace:
   cat_autre: "Sonstiges"
   maintenant: "Mein Team"
   partager: "Teilen"
+  copier_lien: "Link kopieren"
   membre_dire: "Ich bin Mitglied"
   membre_attente: "Anfrage an den Verein gesendet"
   membre_oui: "Mitglied"
@@ -1986,6 +1996,7 @@ assos_espace:
 types_compte:
   eleve: "Studierende"
   asso: "Verein"
+  alumni: "Alumni"
   entreprise: "Unternehmen"
   aria: "Kontotyp"
 billets: {"prendre": "Platz sichern", "mon_billet": "Mein Ticket", "complet": "Ausgebucht", "reste": "%n Plätze", "reste1": "1 Platz", "payer": "Tickets", "rendre": "Platz zurückgeben", "mes_billets": "Meine Tickets", "scanner": "Tickets scannen", "inscrits": "Angemeldet", "entres": "%e / %n drin", "ok": "Willkommen", "deja": "Schon gescannt", "inconnu": "Unbekanntes Ticket", "autre": "Ticket für ein anderes Event", "code": "Ticketcode", "valider": "Prüfen", "camera_ko": "Kamera nicht verfügbar: Code unter dem QR eingeben.", "connexion": "Melde dich an, um deinen Platz zu sichern.", "erreur": "Das hat nicht geklappt. Versuch es nochmal.", "fermer": "Schließen", "aucun": "Noch niemand.", "montrer": "Zeig diesen QR-Code am Eingang."}

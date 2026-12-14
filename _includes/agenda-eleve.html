@@ -10,7 +10,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign ag = t.agenda -%}
-<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
+<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-alumni="{{ '/alumni.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
   <script type="application/json" id="agenda-textes">{{ ag.js | jsonify }}</script>
   <header class="agenda-tete">
     <h2 class="agenda-titre" id="t-agenda">{{ ag.titre }}</h2>
@@ -28,7 +28,15 @@
     <label class="agenda-cal agenda-cal-secteur"><input type="checkbox" value="secteur" checked><span>{{ ag.cal_secteur }}</span></label>
     <label class="agenda-cal agenda-cal-assos"><input type="checkbox" value="assos" checked><span>{{ ag.cal_assos }}</span></label>
     <label class="agenda-cal agenda-cal-autres"><input type="checkbox" value="autres" checked><span>{{ ag.cal_autres }}</span></label>
-    <select class="agenda-filtre-asso" id="agenda-asso" aria-label="{{ ag.js.toutes_assos }}" hidden></select>
+    <label class="agenda-cal agenda-cal-alumni"><input type="checkbox" value="alumni" checked><span>ESTP Alumni</span></label>
+    {%- comment -%} Choix d'une asso (assets/js/agenda.js) : les siennes d'abord, avec logo et recherche. {%- endcomment %}
+    <div class="agenda-asso-choix" id="agenda-asso-bloc" hidden>
+      <button type="button" class="agenda-asso-btn" id="agenda-asso-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="agenda-asso-panneau"><span class="agenda-asso-logo" id="agenda-asso-logo" aria-hidden="true"></span><span class="agenda-asso-nom" id="agenda-asso-nom">{{ ag.js.toutes_assos }}</span><svg class="agenda-asso-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="agenda-asso-panneau" id="agenda-asso-panneau" hidden>
+        <input type="search" class="agenda-asso-q" id="agenda-asso-q" placeholder="{{ ag.js.chercher_asso }}" aria-label="{{ ag.js.chercher_asso }}" autocomplete="off" enterkeyhint="search">
+        <ul class="agenda-asso-liste" id="agenda-asso-liste" role="listbox" aria-label="{{ ag.js.toutes_assos }}"></ul>
+      </div>
+    </div>
   </div>
 
   <p class="agenda-prochain" id="agenda-prochain" hidden></p>

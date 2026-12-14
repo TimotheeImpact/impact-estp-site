@@ -50,6 +50,19 @@
   var choix = $('nt-choix');
   var cases = choix ? choix.querySelectorAll('input[data-sujet]') : [];
   var choixPret = false;
+  // Sujets repliés par défaut : la roue reste courte et « Se déconnecter » reste visible.
+  var plier = $('nt-plier');
+  var montrerChoix = function (oui) {
+    if (!choix) return;
+    choix.hidden = !oui;
+    if (plier) plier.disabled = !oui;
+    if (!oui) { bloc.classList.remove('ouvert'); if (plier) plier.setAttribute('aria-expanded', 'false'); }
+  };
+  if (plier) plier.addEventListener('click', function () {
+    var ouvert = !bloc.classList.contains('ouvert');
+    bloc.classList.toggle('ouvert', ouvert);
+    plier.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
   var message = function (texte, type) {
     msg.textContent = texte || '';
     msg.hidden = !texte;
@@ -88,7 +101,7 @@
   var montrer = function (etat) {
     // etat : activer | actives | bloquees | installer
     inter.checked = etat === 'actives';
-    if (choix) choix.hidden = !(etat === 'actives' && choixPret);
+    montrerChoix(etat === 'actives' && choixPret);
     if (etat === 'bloquees' || etat === 'installer') message(txt('etat_' + etat), 'erreur');
     bloc.hidden = false;
   };
@@ -145,27 +158,37 @@
       .catch(function () { inter.checked = true; message(txt('erreur'), 'erreur'); });
   };
 
-  // Ce que l'élève reçoit (SQL 24). Pas de ligne = tout est coché.
-  var SUJETS = ['assos', 'entreprises', 'offres', 'rappels'];
+  // Ce que l'élève reçoit (SQL 24 ; « cours » arrive avec le SQL 30). Pas de ligne = tout est coché.
+  var SUJETS = ['assos', 'entreprises', 'offres', 'rappels', 'cours'];
   var reglages = function () {
     if (!choix) return;
-    api('/rest/v1/notifs_reglages?select=' + SUJETS.join(',')).then(function (r) {
-      if (!r.ok) return null; // SQL 24 pas encore collé
-      return r.json();
+    var lireSujets = function (liste) {
+      return api('/rest/v1/notifs_reglages?select=' + liste.join(',')).then(function (r) { return r.ok ? r.json() : null; });
+    };
+    lireSujets(SUJETS).then(function (rows) {
+      if (rows) return rows;
+      // SQL 30 pas encore collé : pas de case « Cours ».
+      SUJETS = SUJETS.filter(function (k) { return k !== 'cours'; });
+      cases = Array.prototype.filter.call(cases, function (c) {
+        if (c.getAttribute('data-sujet') !== 'cours') return true;
+        c.closest('label').hidden = true;
+        return false;
+      });
+      return lireSujets(SUJETS);
     }).then(function (rows) {
       if (!rows) return;
       var x = rows[0] || {};
-      cases.forEach(function (c) { c.checked = x[c.getAttribute('data-sujet')] !== false; });
+      Array.prototype.forEach.call(cases, function (c) { c.checked = x[c.getAttribute('data-sujet')] !== false; });
       choixPret = true;
-      choix.hidden = !inter.checked;
+      montrerChoix(inter.checked);
     }).catch(function () { /* rien */ });
   };
-  cases.forEach(function (c) {
+  Array.prototype.forEach.call(cases, function (c) {
     c.addEventListener('change', function () {
       var s = lire();
       if (!s) return;
       var corps = { etudiant_id: s.user.id };
-      cases.forEach(function (k) { corps[k.getAttribute('data-sujet')] = k.checked; });
+      Array.prototype.forEach.call(cases, function (k) { corps[k.getAttribute('data-sujet')] = k.checked; });
       api('/rest/v1/notifs_reglages?on_conflict=etudiant_id', {
         method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(corps)
       }).then(function (r) { if (!r.ok) throw new Error('reglages'); message(''); })
