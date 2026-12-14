@@ -2725,3 +2725,53 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .ae-dlg { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--sheet); color: var(--ink); width: min(440px, calc(100vw - 24px)); }
 .ae-dlg::backdrop { background: rgba(0, 0, 0, 0.5); }
 .ae-dlg .ae-bloc-t { margin: 0 0 4px; }
+
+/* ---------- Billetterie des assos (assets/js/billets.js, supabase/25-billetterie.sql) ---------- */
+.ico-billet { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.billet-zone { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.billet-reste { font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
+.billet-complet { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--ink-soft); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.btn.btn-billet { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.btn.btn-billet .ico-billet { width: 18px; height: 18px; }
+.ae-helloasso { margin: -4px 0 0; font-size: 0.85rem; }
+.ae-helloasso a { color: var(--brand); }
+.billet-dlg { border: 0; padding: 0; margin: auto auto 0; width: min(440px, 100%); max-height: 92vh; border-radius: 22px 22px 0 0; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow); }
+@media (min-width: 700px) { .billet-dlg { margin: auto; border-radius: 22px; } }
+.billet-dlg::backdrop { background: rgba(0, 0, 0, 0.55); }
+.billet-boite { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 26px 20px calc(22px + env(safe-area-inset-bottom)); }
+.billet-x { all: unset; cursor: pointer; position: absolute; top: 10px; right: 14px; font-size: 1.6rem; line-height: 1; color: var(--ink-soft); padding: 4px 8px; }
+.billet-asso { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: #d9822b; }
+.billet-t { margin: 0; font-size: 1.3rem; padding-inline: 28px; }
+.billet-q { margin: 0 0 6px; color: var(--ink-soft); font-size: 0.9rem; }
+.billet-qr { width: min(280px, 78vw); height: auto; aspect-ratio: 1; border-radius: 14px; image-rendering: pixelated; background: #fff; }
+.billet-code { margin: 4px 0 0; font-family: var(--font-mono, ui-monospace, monospace); letter-spacing: 0.18em; font-size: 1rem; color: var(--ink-soft); }
+.billet-rendre { margin-top: 8px; font-size: 0.85rem; color: var(--ink-soft); }
+.billets-miens { margin: 0 0 14px; }
+.billets-miens[hidden] { display: none; }
+.billets-miens-t { margin: 0 0 8px; font-size: 1rem; }
+.billets-liste { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+.billet-ligne-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; min-width: 210px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+.billet-ligne-btn .ico-billet { color: var(--leaf-ink, var(--brand)); flex: none; }
+.billet-ligne-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.billet-ligne-tx { display: flex; flex-direction: column; min-width: 0; }
+.billet-ligne-t { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.billet-ligne-q { font-size: 0.8rem; color: var(--ink-soft); }
+.billet-dlg-large .billet-boite { align-items: stretch; text-align: left; }
+.billets-inscrits { list-style: none; margin: 0; padding: 0; max-height: 55vh; overflow-y: auto; }
+.billets-inscrits li { display: flex; justify-content: space-between; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.billets-inscrits li.entre { color: var(--ink-soft); }
+.billet-ok-mini { color: var(--leaf); font-weight: 700; }
+.billet-video { width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #000; }
+.billet-video[hidden] { display: none; }
+.billet-res { margin: 6px 0 0; width: 100%; padding: 12px; border-radius: 12px; font-family: var(--font-display); font-weight: 700; background: var(--paper); }
+.billet-res[hidden] { display: none; }
+.billet-res-ok { background: #2e8b57; color: #fff; }
+.billet-res-deja { background: #f2a93b; color: #10262e; }
+.billet-res-inconnu, .billet-res-autre { background: #c0392b; color: #fff; }
+.billet-manuel { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
+.billet-manuel input { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; text-transform: uppercase; letter-spacing: 0.1em; }
+.ae-evt > .billet-zone, .ae-evt > .btn-billet { align-self: center; }
+.ae-g-liste .ae-evt { flex-wrap: wrap; }
+.ae-g-liste .ae-evt-corps { flex: 1 1 160px; }
+.billet-gestion { margin-left: auto; }
+.billet-gestion > .ico-billet { width: 18px; height: 18px; color: var(--ink-soft); }

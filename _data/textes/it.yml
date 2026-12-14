@@ -1890,7 +1890,10 @@ assos_espace:
   e_debut: "Inizio"
   e_fin: "Fine"
   e_lieu: "Luogo"
-  e_lien: "Link di iscrizione"
+  e_lien: "Link HelloAsso o di iscrizione"
+  e_places: "Posti gratuiti (biglietto nell'app)"
+  e_prix: "Prezzo (€)"
+  helloasso: "Crea la mia biglietteria HelloAsso"
   e_desc: "Descrizione"
   publier: "Pubblica"
   retirer: "Ritira"
@@ -1946,3 +1949,4 @@ types_compte:
   asso: "Associazione"
   entreprise: "Azienda"
   aria: "Tipo di account"
+billets: {"prendre": "Prendi il tuo posto", "mon_billet": "Il mio biglietto", "complet": "Completo", "reste": "%n posti", "reste1": "1 posto", "payer": "Biglietti", "rendre": "Restituisci il posto", "mes_billets": "I miei biglietti", "scanner": "Scansiona i biglietti", "inscrits": "Iscritti", "entres": "%e / %n entrati", "ok": "Benvenuto", "deja": "Già scansionato", "inconnu": "Biglietto sconosciuto", "autre": "Biglietto di un altro evento", "code": "Codice del biglietto", "valider": "Verifica", "camera_ko": "Fotocamera non disponibile: digita il codice sotto il QR.", "connexion": "Accedi per prendere il tuo posto.", "erreur": "Non ha funzionato. Riprova.", "fermer": "Chiudi", "aucun": "Ancora nessuno.", "montrer": "Mostra questo QR code all'ingresso."}

@@ -1891,7 +1891,10 @@ assos_espace:
   e_debut: "Beginn"
   e_fin: "Ende"
   e_lieu: "Ort"
-  e_lien: "Anmeldelink"
+  e_lien: "HelloAsso- oder Anmeldelink"
+  e_places: "Kostenlose Plätze (Ticket in der App)"
+  e_prix: "Preis (€)"
+  helloasso: "Mein HelloAsso-Ticketing erstellen"
   e_desc: "Beschreibung"
   publier: "Veröffentlichen"
   retirer: "Entfernen"
@@ -1947,3 +1950,4 @@ types_compte:
   asso: "Verein"
   entreprise: "Unternehmen"
   aria: "Kontotyp"
+billets: {"prendre": "Platz sichern", "mon_billet": "Mein Ticket", "complet": "Ausgebucht", "reste": "%n Plätze", "reste1": "1 Platz", "payer": "Tickets", "rendre": "Platz zurückgeben", "mes_billets": "Meine Tickets", "scanner": "Tickets scannen", "inscrits": "Angemeldet", "entres": "%e / %n drin", "ok": "Willkommen", "deja": "Schon gescannt", "inconnu": "Unbekanntes Ticket", "autre": "Ticket für ein anderes Event", "code": "Ticketcode", "valider": "Prüfen", "camera_ko": "Kamera nicht verfügbar: Code unter dem QR eingeben.", "connexion": "Melde dich an, um deinen Platz zu sichern.", "erreur": "Das hat nicht geklappt. Versuch es nochmal.", "fermer": "Schließen", "aucun": "Noch niemand.", "montrer": "Zeig diesen QR-Code am Eingang."}
