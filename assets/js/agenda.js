@@ -148,8 +148,9 @@
     var depuis = new Date(Date.now() - 86400000).toISOString();
     return Promise.all([
       api('/rest/v1/assos_abonnes?select=asso_id').then(json).catch(function () { return []; }),
-      // places et prix (billetterie) arrivent avec le SQL 25 : sans eux, on relit sans ces colonnes.
-      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description,asso_id,places,prix&statut=eq.publie&fin=gte.' + depuis + '&order=debut.asc&limit=400').then(json)
+      // places et prix (SQL 25), visibilite (SQL 28) : sans elles, on relit sans ces colonnes.
+      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description,asso_id,places,prix,visibilite&statut=eq.publie&fin=gte.' + depuis + '&order=debut.asc&limit=400').then(json)
+        .catch(function () { return api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description,asso_id,places,prix&statut=eq.publie&fin=gte.' + depuis + '&order=debut.asc&limit=400').then(json); })
         .catch(function () { return api('/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description,asso_id&statut=eq.publie&fin=gte.' + depuis + '&order=debut.asc&limit=400').then(json); }),
       // lien_inscription arrive avec le SQL 22 : sans lui, on se contente du nom.
       api('/rest/v1/assos?select=id,nom,lien_inscription').then(json).catch(function () { return api('/rest/v1/assos?select=id,nom').then(json); })
@@ -163,7 +164,7 @@
         if (isNaN(d) || isNaN(f)) return null;
         var a = assos[e.asso_id] || {};
         return {
-          debut: d, fin: f, journee: false, asso: true, suivie: !!suivies[e.asso_id], assoId: e.asso_id, assoNom: a.nom || '',
+          debut: d, fin: f, journee: false, asso: true, suivie: !!suivies[e.asso_id] || e.visibilite === 'membres', membres: e.visibilite === 'membres', assoId: e.asso_id, assoNom: a.nom || '',
           titre: e.titre, lieu: e.lieu || '', ville: '', description: e.description || '',
           lien: sur(e.lien) || sur(a.lien_inscription),
           evtId: e.id, places: e.places == null ? null : e.places, prix: e.prix || null, lienEvt: sur(e.lien)
@@ -246,7 +247,11 @@
         if (items.some(function (x) { return x.asso && x.suivie; })) points.appendChild(el('span', 'agenda-point agenda-point-asso'));
         if (items.some(function (x) { return x.impact; })) points.appendChild(el('span', 'agenda-point agenda-point-impact'));
         b.appendChild(points);
-        b.addEventListener('click', function () { choisi = d; dessiner(); });
+        b.addEventListener('click', function () {
+          choisi = d;
+          dessiner();
+          if (vue === 'semaine') { var j = $('agenda-j-' + cleJour(d)); if (j && j.scrollIntoView) j.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        });
         b.addEventListener('keydown', function (ev) {
           var dx = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
           if (!dx) return;
@@ -263,53 +268,98 @@
     $('agenda-suiv').disabled = ajoute(semaineAffichee(), 7) >= (limite || ajoute(debutSemaine, 7 * 20));
   };
 
-  var dessinerJournee = function () {
-    var liste = $('agenda-liste');
-    vider(liste);
-    var maintenant = new Date();
-    var tousJour = parJour[cleJour(choisi)] || [];
-    var items = tousJour.filter(function (x) { return !x.asso || x.suivie; });
-    var petits = tousJour.filter(function (x) { return x.asso && !x.suivie; });
-    items.forEach(function (x) {
-      var li = el('li', 'agenda-item ' + (x.impact ? 'agenda-impact' : x.asso ? 'agenda-asso' : teinte(x.titre)));
-      if (!x.journee && x.fin <= maintenant) li.classList.add('agenda-fini');
-      if (!x.journee && x.debut <= maintenant && x.fin > maintenant) li.classList.add('agenda-encours');
-      var h = el('span', 'agenda-heures');
-      if (x.journee) h.appendChild(el('span', 'agenda-h1', txt('journee')));
-      else { h.appendChild(el('span', 'agenda-h1', heure(x.debut))); h.appendChild(el('span', 'agenda-h2', heure(x.fin))); }
-      li.appendChild(h);
-      var corps = el('span', 'agenda-corps');
-      if (x.impact && x.lien) { var a = el('a', 'agenda-t', x.titre); a.href = x.lien; corps.appendChild(a); }
-      else if (x.asso) { var ax = el('button', 'agenda-t agenda-t-btn', x.titre); ax.type = 'button'; ax.addEventListener('click', function () { fiche(x); }); corps.appendChild(ax); }
-      else corps.appendChild(el('span', 'agenda-t', x.titre));
-      var meta = [];
-      if (x.lieu) meta.push(x.lieu);
-      if (meta.length) corps.appendChild(el('span', 'agenda-l', meta.join(' · ')));
-      li.appendChild(corps);
-      if (x.impact) li.appendChild(el('span', 'agenda-badge' + (x.vais ? ' agenda-badge-vais' : ''), x.vais ? txt('jy_vais') : 'Impact'));
-      else if (x.asso) li.appendChild(el('span', 'agenda-badge agenda-badge-asso', x.assoNom || txt('asso')));
-      else if (li.classList.contains('agenda-encours')) li.appendChild(el('span', 'agenda-badge agenda-badge-live', txt('maintenant')));
-      liste.appendChild(li);
-    });
-    var boitePetits = $('agenda-autres');
-    if (boitePetits) {
-      vider(boitePetits);
-      petits.forEach(function (x) {
-        var li = el('li', 'agenda-petit');
-        var b = el('button', 'agenda-petit-btn');
-        b.type = 'button';
-        b.appendChild(el('span', 'agenda-petit-h', heure(x.debut)));
-        b.appendChild(el('span', 'agenda-petit-t', x.titre));
-        b.appendChild(el('span', 'agenda-petit-a', x.assoNom));
-        b.addEventListener('click', function () { fiche(x); });
-        li.appendChild(b);
-        boitePetits.appendChild(li);
-      });
-      boitePetits.hidden = !petits.length;
+  // Vue : « semaine » (toute la semaine en colonne, par défaut) ou « jour ».
+  var CLE_VUE = 'impact-agenda-vue';
+  var vue = 'semaine';
+  try { if (window.localStorage.getItem(CLE_VUE) === 'jour') vue = 'jour'; } catch (e) { /* rien */ }
+
+  var ligne = function (x, maintenant) {
+    var li = el('li', 'agenda-item ' + (x.impact ? 'agenda-impact' : x.asso ? 'agenda-asso' : teinte(x.titre)));
+    if (!x.journee && x.fin <= maintenant) li.classList.add('agenda-fini');
+    if (!x.journee && x.debut <= maintenant && x.fin > maintenant) li.classList.add('agenda-encours');
+    var h = el('span', 'agenda-heures');
+    if (x.journee) h.appendChild(el('span', 'agenda-h1', txt('journee')));
+    else { h.appendChild(el('span', 'agenda-h1', heure(x.debut))); h.appendChild(el('span', 'agenda-h2', heure(x.fin))); }
+    li.appendChild(h);
+    var corps = el('span', 'agenda-corps');
+    if (x.impact && x.lien) { var a = el('a', 'agenda-t', x.titre); a.href = x.lien; corps.appendChild(a); }
+    else if (x.asso) { var ax = el('button', 'agenda-t agenda-t-btn', x.titre); ax.type = 'button'; ax.addEventListener('click', function () { fiche(x); }); corps.appendChild(ax); }
+    else corps.appendChild(el('span', 'agenda-t', x.titre));
+    if (x.lieu) corps.appendChild(el('span', 'agenda-l', x.lieu));
+    li.appendChild(corps);
+    if (x.impact) li.appendChild(el('span', 'agenda-badge' + (x.vais ? ' agenda-badge-vais' : ''), x.vais ? txt('jy_vais') : 'Impact'));
+    else if (x.asso) {
+      var bx = el('span', 'agenda-badge agenda-badge-asso', x.assoNom || txt('asso'));
+      if (x.membres) { bx.classList.add('agenda-badge-membres'); bx.title = txt('membres'); bx.setAttribute('aria-label', (x.assoNom || txt('asso')) + ' · ' + txt('membres')); }
+      li.appendChild(bx);
     }
+    else if (li.classList.contains('agenda-encours')) li.appendChild(el('span', 'agenda-badge agenda-badge-live', txt('maintenant')));
+    return li;
+  };
+
+  var petit = function (x) {
+    var li = el('li', 'agenda-petit');
+    var b = el('button', 'agenda-petit-btn');
+    b.type = 'button';
+    b.appendChild(el('span', 'agenda-petit-h', heure(x.debut)));
+    b.appendChild(el('span', 'agenda-petit-t', x.titre));
+    b.appendChild(el('span', 'agenda-petit-a', x.assoNom));
+    b.addEventListener('click', function () { fiche(x); });
+    li.appendChild(b);
+    return li;
+  };
+
+  var remplir = function (liste, boitePetits, tousJour, maintenant) {
+    tousJour.filter(function (x) { return !x.asso || x.suivie; }).forEach(function (x) { liste.appendChild(ligne(x, maintenant)); });
+    var petits = tousJour.filter(function (x) { return x.asso && !x.suivie; });
+    petits.forEach(function (x) { boitePetits.appendChild(petit(x)); });
+    boitePetits.hidden = !petits.length;
+  };
+
+  var dessinerColonne = function (maintenant) {
+    var col = $('agenda-colonne');
+    vider(col);
+    var l = semaineAffichee(), n = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = ajoute(l, i), k = cleJour(d), tousJour = parJour[k] || [];
+      n += tousJour.length;
+      var bloc2 = el('section', 'agenda-sjour');
+      bloc2.id = 'agenda-j-' + k;
+      if (k === cleJour(auj)) bloc2.classList.add('agenda-sjour-auj');
+      if (d < auj) bloc2.classList.add('agenda-sjour-passe');
+      if (!tousJour.length) bloc2.classList.add('agenda-sjour-vide');
+      bloc2.appendChild(el('h3', 'agenda-sjour-t', cap(fJourLong ? fJourLong.format(d) : k)));
+      if (tousJour.length) {
+        var ol = el('ol', 'agenda-liste'), ul = el('ul', 'agenda-autres');
+        remplir(ol, ul, tousJour, maintenant);
+        bloc2.appendChild(ol);
+        bloc2.appendChild(ul);
+      }
+      col.appendChild(bloc2);
+    }
+    return n;
+  };
+
+  var dessinerJournee = function () {
+    var liste = $('agenda-liste'), boitePetits = $('agenda-autres'), col = $('agenda-colonne');
+    vider(liste);
+    vider(boitePetits);
+    var maintenant = new Date();
+    var n;
+    var semaine = vue === 'semaine' && col;
+    if (col) col.hidden = !semaine;
+    liste.hidden = !!semaine;
+    if (semaine) { boitePetits.hidden = true; n = dessinerColonne(maintenant); }
+    else { var tousJour = parJour[cleJour(choisi)] || []; n = tousJour.length; remplir(liste, boitePetits, tousJour, maintenant); }
     var rien = $('agenda-rien');
-    rien.hidden = tousJour.length > 0;
-    rien.textContent = aLien ? txt('rien_jour') : txt('rien_sans_lien');
+    rien.hidden = n > 0;
+    rien.textContent = aLien ? txt(semaine ? 'rien_semaine' : 'rien_jour') : txt('rien_sans_lien');
+    var bv = $('agenda-vue');
+    if (bv) {
+      bv.setAttribute('aria-pressed', semaine ? 'true' : 'false');
+      bv.setAttribute('aria-label', txt(semaine ? 'vue_jour' : 'vue_semaine'));
+      bv.title = bv.getAttribute('aria-label');
+    }
   };
 
   // Fiche d'un évènement d'asso : description, lieu, lien d'inscription (LeaderPlanning ou autre) et page de l'asso.
@@ -377,6 +427,11 @@
 
   $('agenda-prec').addEventListener('click', function () { choisi = ajoute(semaineAffichee(), -7); if (choisi < auj && semaineAffichee() <= lundi(auj)) choisi = auj; dessiner(); });
   $('agenda-suiv').addEventListener('click', function () { choisi = ajoute(semaineAffichee(), 7); dessiner(); });
+  if ($('agenda-vue')) $('agenda-vue').addEventListener('click', function () {
+    vue = vue === 'semaine' ? 'jour' : 'semaine';
+    try { window.localStorage.setItem(CLE_VUE, vue); } catch (e) { /* rien */ }
+    dessiner();
+  });
 
   /* ---------- Réglages (roue) ---------- */
   var roue = $('agenda-roue');

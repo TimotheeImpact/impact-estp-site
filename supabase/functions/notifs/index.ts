@@ -129,14 +129,25 @@ async function test(etudiant: string) {
   return n;
 }
 
+// Évènement ouvert : les abonnés de l'asso. Réservé aux membres (SQL 28) : les membres validés et l'équipe seulement.
+async function destinatairesAsso(e: { asso_id: string; visibilite?: string }) {
+  if (e.visibilite === 'membres') {
+    const { data: m1 } = await sb.from('assos_adherents').select('etudiant_id').eq('asso_id', e.asso_id).eq('statut', 'valide');
+    const { data: m2 } = await sb.from('assos_membres').select('membre_id').eq('asso_id', e.asso_id);
+    return [...(m1 ?? []).map((r) => ({ etudiant_id: r.etudiant_id })), ...(m2 ?? []).map((r) => ({ etudiant_id: r.membre_id }))];
+  }
+  const { data } = await sb.from('assos_abonnes').select('etudiant_id').eq('asso_id', e.asso_id);
+  return data ?? [];
+}
+
 async function assoEvt(id: string) {
-  const { data: e } = await sb.from('assos_evenements').select('id, asso_id, titre, debut, lieu, statut').eq('id', id).maybeSingle();
+  const { data: e } = await sb.from('assos_evenements').select('*').eq('id', id).maybeSingle();
   if (!e || e.statut !== 'publie') return 'rien';
   const { data: a } = await sb.from('assos').select('nom').eq('id', e.asso_id).maybeSingle();
-  const { data: ab } = await sb.from('assos_abonnes').select('etudiant_id').eq('asso_id', e.asso_id);
+  const ab = await destinatairesAsso(e);
   const quand = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(e.debut));
   let n = 0;
-  for (const x of await abosDe((ab ?? []).map((r) => r.etudiant_id), 'assos')) {
+  for (const x of await abosDe([...new Set(ab.map((r) => r.etudiant_id))], 'assos')) {
     if (!(await reserver(`asso_evt:${e.id}:${x.id}`))) continue;
     const t = tx(x.langue);
     if (await pousser(x, t.nouvel_asso.replace('%a', a?.nom ?? ''), `${e.titre} · ${quand}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
@@ -193,13 +204,13 @@ async function rappels() {
     }
   } catch (_) { /* site indisponible : on passe */ }
   // Évènements des assos suivies
-  const { data: ae } = await sb.from('assos_evenements').select('id, asso_id, titre, debut, lieu').eq('statut', 'publie')
+  const { data: ae } = await sb.from('assos_evenements').select('*').eq('statut', 'publie')
     .gte('debut', new Date(Date.now()).toISOString()).lt('debut', new Date(Date.now() + 3 * 86400000).toISOString());
   const jourDe = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date(iso));
   for (const e of (ae ?? []).filter((x) => jourDe(x.debut) === demain)) {
     const { data: a } = await sb.from('assos').select('nom').eq('id', e.asso_id).maybeSingle();
-    const { data: ab } = await sb.from('assos_abonnes').select('etudiant_id').eq('asso_id', e.asso_id);
-    for (const x of await abosDe((ab ?? []).map((r) => r.etudiant_id), 'rappels')) {
+    const ab = await destinatairesAsso(e);
+    for (const x of await abosDe([...new Set(ab.map((r) => r.etudiant_id))], 'rappels')) {
       if (!(await reserver(`rappel_asso:${e.id}:${x.id}`))) continue;
       const t = tx(x.langue);
       if (await pousser(x, t.demain_asso.replace('%a', a?.nom ?? '').replace('%e', e.titre), `${heureParis(e.debut)}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;

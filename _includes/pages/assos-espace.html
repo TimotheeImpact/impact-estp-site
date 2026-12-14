@@ -31,6 +31,8 @@
       <p class="full ae-petit" id="ae-n-existe" hidden></p>
       <label>{{ a.campus }}<select id="ae-n-campus"><option value="cachan">{{ a.camp_cachan }}</option><option value="troyes">{{ a.camp_troyes }}</option><option value="dijon">{{ a.camp_dijon }}</option><option value="orleans">{{ a.camp_orleans }}</option><option value="aix">{{ a.camp_aix }}</option><option value="tous">{{ a.camp_tous }}</option></select></label>
       <label>{{ a.categorie }}<select id="ae-n-cat"><option value="bde">{{ a.cat_bde }}</option><option value="fete">{{ a.cat_fete }}</option><option value="sport">{{ a.cat_sport }}</option><option value="culture">{{ a.cat_culture }}</option><option value="cuisine">{{ a.cat_cuisine }}</option><option value="pro">{{ a.cat_pro }}</option><option value="solidarite">{{ a.cat_solidarite }}</option><option value="international">{{ a.cat_international }}</option><option value="autre" selected>{{ a.cat_autre }}</option></select></label>
+      <label class="full">{{ a.mail_asso }}<input type="email" id="ae-n-mail" maxlength="160" required autocomplete="email" placeholder="bureau@…"></label>
+      <p class="full ae-petit"><a href="{{ p | append: '/contact/' | relative_url }}">{{ a.pas_de_mail }}</a></p>
       <label class="full">{{ a.ton_role }}<input type="text" id="ae-n-role" maxlength="40" placeholder="{{ a.ton_role_ex }}"></label>
       <p class="full ae-s-actions"><button type="button" class="btn small" id="ae-n-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small" id="ae-n-envoyer">{{ a.envoyer }}</button></p>
     </form>
@@ -62,6 +64,7 @@
       </div>
       <div class="ae-tete-actions">
         <button type="button" class="btn primary btn-ico ae-suivre" id="ae-suivre" aria-pressed="false" aria-label="{{ a.suivre }}" title="{{ a.suivre }}">{% include ico-suivre.html %}</button>
+        <button type="button" class="btn btn-ico ae-membre-btn" id="ae-membre" aria-pressed="false" aria-label="{{ a.membre_dire }}" title="{{ a.membre_dire }}" hidden><svg class="ico-membre" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.3-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path class="i-plus" d="M18 14v6M15 17h6"/><path class="i-ok" d="M15 17.5l2 2 4-4.5"/><path class="i-att" d="M18 14.5v3l2 1"/></svg></button>
         <a class="btn small" id="ae-gerer" href="{{ p | append: '/assos/gerer/' | relative_url }}" hidden>{{ a.titre_gerer }}</a>
       </div>
     </header>
@@ -86,7 +89,7 @@
       <button type="button" role="tab" data-onglet="evts" aria-selected="false">{{ a.evenements }}</button>
       <button type="button" role="tab" data-onglet="ann" aria-selected="false">{{ a.annonces }}</button>
       <button type="button" role="tab" data-onglet="sond" aria-selected="false">{{ a.sondages }}</button>
-      <button type="button" role="tab" data-onglet="equipe" aria-selected="false">{{ a.equipe }}</button>
+      <button type="button" role="tab" data-onglet="equipe" aria-selected="false">{{ a.equipe }}<span class="ae-pastille" hidden></span></button>
     </div>
 
     <section class="ae-panneau" data-panneau="page" role="tabpanel">
@@ -116,6 +119,7 @@
         <label>{{ a.e_fin }}<input type="time" id="ae-e-h2" required></label>
         <label>{{ a.e_places }}<input type="number" id="ae-e-places" min="1" max="5000" inputmode="numeric"></label>
         <label>{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal"></label>
+        <label>{{ a.e_vis }}<select id="ae-e-vis"><option value="public">{{ a.e_vis_public }}</option><option value="membres">{{ a.e_vis_membres }}</option></select></label>
         <label class="full">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
         <p class="full ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>
         <label class="full">{{ a.e_desc }}<textarea id="ae-e-desc" maxlength="1500" rows="3"></textarea></label>
@@ -146,6 +150,10 @@
       <ul class="ae-g-liste" id="ae-g-equipe"></ul>
       <p class="ae-s-actions"><button type="button" class="btn primary small" id="ae-inviter" hidden>{{ a.inviter }}</button><button type="button" class="btn small" id="ae-quitter">{{ a.quitter }}</button></p>
       <p class="ae-petit" id="ae-invite-lien" hidden></p>
+      <div id="ae-adh-bloc" hidden>
+        <h3 class="ae-bloc-t">{{ a.membres_titre }}</h3>
+        <ul class="ae-g-liste" id="ae-g-adh"></ul>
+      </div>
     </section>
   </div>
   <div class="contact-box ae-g-vide" id="ae-g-vide" hidden>

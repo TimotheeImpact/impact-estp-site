@@ -127,10 +127,10 @@
   // Évènements : places et prix arrivent avec le SQL 25 ; sans lui, on relit sans ces colonnes.
   var evts = function (filtre) {
     var base = '/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description';
-    return api(base + ',places,prix&' + filtre).catch(function (er) {
-      if (er.statut === 400) return api(base + '&' + filtre);
-      throw er;
-    });
+    var repli = function (er) { if (er.statut !== 400) throw er; };
+    return api(base + ',places,prix,visibilite&' + filtre)
+      .catch(function (er) { repli(er); return api(base + ',places,prix&' + filtre); })
+      .catch(function (er) { repli(er); return api(base + '&' + filtre); });
   };
 
   /* Évènement (page de l'asso et gestion) */
@@ -142,7 +142,9 @@
     date.appendChild(el('span', 'ae-evt-m', jour(d).replace(String(d.getDate()), '').replace(/[.,]/g, ' ').trim()));
     li.appendChild(date);
     var corps = el('div', 'ae-evt-corps');
-    corps.appendChild(el('p', 'ae-evt-t', e.titre));
+    var t = el('p', 'ae-evt-t', e.titre);
+    if (e.visibilite === 'membres') { var cad = el('span', 'ae-cadenas'); cad.setAttribute('role', 'img'); cad.setAttribute('aria-label', txt('membres_seuls')); cad.title = txt('membres_seuls'); t.insertBefore(cad, t.firstChild); }
+    corps.appendChild(t);
     corps.appendChild(el('p', 'ae-evt-q', heure(d) + ' – ' + heure(f) + (e.lieu ? ' · ' + e.lieu : '')));
     if (e.description) corps.appendChild(el('p', 'ae-evt-d', e.description));
     li.appendChild(corps);
@@ -236,6 +238,41 @@
         peindre(); if (apres) apres();
         if (e.message !== 'session') erreur(e);
       });
+    });
+  };
+
+  // Membre d'une asso (supabase/28) : l'élève se déclare, l'équipe valide. Pictogramme seul, 3 états.
+  var boutonMembre = function (b, id) {
+    if (!b) return;
+    var etat = '';
+    var peindre = function () {
+      b.setAttribute('data-etat', etat || 'non');
+      b.setAttribute('aria-pressed', etat === 'valide' ? 'true' : 'false');
+      var l = etat === 'valide' ? txt('membre_oui') : etat === 'en_attente' ? txt('membre_attente') : txt('membre_dire');
+      b.setAttribute('aria-label', l); b.title = l;
+    };
+    var montrer = function () { peindre(); b.hidden = false; };
+    if (!session()) { montrer(); b.addEventListener('click', function () { connexion(); window.location.href = URL_COMPTE; }); return; }
+    Promise.all([
+      api('/rest/v1/assos_adherents?select=statut&asso_id=eq.' + id),
+      rpc('mes_assos_gerees').catch(function () { return []; })
+    ]).then(function (r) {
+      if ((r[1] || []).some(function (x) { return x.asso_id === id; })) return; // l'équipe est déjà membre
+      etat = ((r[0] || [])[0] || {}).statut || '';
+      montrer();
+    }).catch(function () { /* SQL 28 pas encore collé : pas de bouton */ });
+    b.addEventListener('click', function () {
+      b.disabled = true;
+      var fin = function () { b.disabled = false; peindre(); };
+      if (!etat) {
+        api('/rest/v1/assos_adherents', { method: 'POST', body: { asso_id: id }, prefer: 'return=minimal' })
+          .then(function () { etat = 'en_attente'; message(txt('membre_envoye'), 'ok'); }).catch(erreur).then(fin);
+      } else {
+        if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); message(txt('membre_quitter'), 'info'); b.disabled = false; return; }
+        b.removeAttribute('data-ok');
+        api('/rest/v1/assos_adherents?asso_id=eq.' + id, { method: 'DELETE' })
+          .then(function () { etat = ''; }).catch(erreur).then(fin);
+      }
     });
   };
 
@@ -338,9 +375,12 @@
       var nom = $('ae-n-nom').value.trim().replace(/\s+/g, ' ');
       if (nom.length < 2) { $('ae-n-nom').focus(); return; }
       if (existante(nom)) { $('ae-n-nom').focus(); return; }
+      var mail = $('ae-n-mail').value.trim().toLowerCase();
+      if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail) || mail.length > 160) { $('ae-n-mail').focus(); $('ae-n-mail').setAttribute('aria-invalid', 'true'); return; }
+      $('ae-n-mail').removeAttribute('aria-invalid');
       var b = $('ae-n-envoyer'); b.disabled = true;
       api('/rest/v1/assos_demandes', { method: 'POST', prefer: 'return=minimal', body: {
-        nom_asso: nom, role: $('ae-n-role').value.trim().slice(0, 40), campus: $('ae-n-campus').value, categorie: $('ae-n-cat').value
+        nom_asso: nom, role: $('ae-n-role').value.trim().slice(0, 40), campus: $('ae-n-campus').value, categorie: $('ae-n-cat').value, email_asso: mail
       } }).then(function () {
         dlg.close ? dlg.close() : dlg.removeAttribute('open');
         message(txt('demande_ok'), 'ok');
@@ -381,6 +421,7 @@
       var majCh = function () { $('ae-chiffres').textContent = abonnesTxt(assoF.abonnes); };
       majCh();
       boutonSuivre($('ae-suivre'), assoF, majCh);
+      boutonMembre($('ae-membre'), idF);
       $('ae-desc').textContent = a.description || '';
       $('ae-desc').hidden = !a.description;
       var liens = $('ae-liens');
@@ -449,7 +490,7 @@
     if (nom === 'evts') chargerEvts();
     if (nom === 'ann') chargerAnn();
     if (nom === 'sond') chargerSond();
-    if (nom === 'equipe') chargerEquipe();
+    if (nom === 'equipe') { chargerEquipe(); chargerAdherents(); }
   };
   $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) {
     b.addEventListener('click', function () { onglet(b.getAttribute('data-onglet')); });
@@ -478,7 +519,7 @@
       if (!asso) return;
       remplirPage();
       $('ae-g').hidden = false;
-      onglet('page');
+      onglet('page'); chargerAdherents();
     }).catch(erreur);
   };
   choix.addEventListener('change', function () { ouvrir(choix.value); });
@@ -548,6 +589,7 @@
     var d = new Date(date + 'T' + h1), f = new Date(date + 'T' + h2);
     if (f <= d) f = new Date(f.getTime() + 864e5);
     var corps = { asso_id: courante, titre: titre, debut: d.toISOString(), fin: f.toISOString(), lieu: $('ae-e-lieu').value.trim(), lien: verifLien('ae-e-lien'), description: $('ae-e-desc').value.trim() };
+    if ($('ae-e-vis') && $('ae-e-vis').value === 'membres') corps.visibilite = 'membres';
     // Billetterie : places gratuites (billet QR) et prix affiché (payant = lien HelloAsso obligatoire).
     var places = parseInt($('ae-e-places').value, 10), prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
     if (places > 0) corps.places = Math.min(places, 5000);
@@ -680,6 +722,42 @@
       });
     }).catch(erreur);
   };
+  // Membres (supabase/28) : demandes à valider, puis membres validés.
+  var chargerAdherents = function () {
+    var ul = $('ae-g-adh');
+    if (!ul) return;
+    rpc('asso_adherents', { p_asso: courante }).then(function (l) {
+      vider(ul);
+      var n = 0;
+      (l || []).forEach(function (x) {
+        var li = el('li', 'ae-membre ae-adh' + (x.statut === 'en_attente' ? ' ae-adh-attente' : ''));
+        var tete = el('div', 'ae-membre-tete');
+        tete.appendChild(el('span', 'ae-membre-nom', x.nom));
+        if (x.statut === 'en_attente') { n++; tete.appendChild(el('span', 'ae-tag', txt('a_valider'))); }
+        li.appendChild(tete);
+        var act = el('span', 'ae-membre-act');
+        var bouton = function (cls, label, ok) {
+          var b = el('button', 'btn btn-ico small ' + cls); b.type = 'button';
+          b.setAttribute('aria-label', label + ' · ' + x.nom); b.title = label;
+          b.textContent = ok ? '✓' : '✕';
+          b.addEventListener('click', function () {
+            if (!ok && b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.classList.add('ae-danger'); return; }
+            b.disabled = true;
+            rpc('asso_adherent', { p_asso: courante, p_etudiant: x.etudiant_id, p_ok: ok }).then(chargerAdherents).catch(erreur);
+          });
+          act.appendChild(b);
+        };
+        if (x.statut === 'en_attente') bouton('primary', txt('valider_membre'), true);
+        bouton('', txt('retirer_membre'), false);
+        li.appendChild(act);
+        ul.appendChild(li);
+      });
+      $('ae-adh-bloc').hidden = !ul.children.length;
+      var pastille = document.querySelector('[data-onglet="equipe"] .ae-pastille');
+      if (pastille) { pastille.textContent = n ? String(n) : ''; pastille.hidden = !n; }
+    }).catch(function () { var b = $('ae-adh-bloc'); if (b) b.hidden = true; });
+  };
+
   $('ae-inviter').addEventListener('click', function () {
     var b = this; b.disabled = true;
     rpc('asso_inviter', { p_asso: courante }).then(function (code) {
