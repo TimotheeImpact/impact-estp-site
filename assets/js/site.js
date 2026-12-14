@@ -547,13 +547,7 @@
     a.addEventListener('click', function (e) { if (ouvrirCompte()) e.preventDefault(); });
   });
   if (/[?&]reglages\b/.test(window.location.search)) window.setTimeout(ouvrirCompte, 600);
-  // Paramètres : état des notifications, « Revoir le guide » (appli)
-  var etatNotifs = document.getElementById('regl-notifs');
-  if (etatNotifs) {
-    var permis = ('Notification' in window) && window.Notification.permission === 'granted';
-    etatNotifs.textContent = etatNotifs.getAttribute(permis ? 'data-oui' : 'data-non');
-    etatNotifs.classList.toggle('regl-oui', permis);
-  }
+  // Paramètres : « Revoir le guide » (appli). L'interrupteur des notifications est géré par notifs.js.
   var btnGuide = document.getElementById('regl-guide');
   if (btnGuide) btnGuide.addEventListener('click', function () {
     try { window.localStorage.removeItem('impact-guide'); window.localStorage.removeItem('autoplay'); } catch (e) {}

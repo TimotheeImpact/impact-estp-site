@@ -169,6 +169,8 @@ nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--leaf); }
 
 /* Ouverture avec Bâti (appli seulement, une fois par session : classe « ouverture » posée par debut.js) */
 .intro-bati { display: none; }
+/* Appli : redirection de l'accueil vers l'agenda au lancement, rien ne s'affiche entre les deux (debut.js) */
+.redirige body { visibility: hidden; }
 .ouverture .intro-bati { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--paper); animation: ib-fin 0.4s ease 1.9s forwards; }
 .ib-scene { position: relative; width: 150px; height: 176px; animation: ib-chute 0.5s cubic-bezier(.55, 0, 1, .45) both; }
 .ib-bati { position: absolute; inset: 0; width: 150px; height: 176px; transform-origin: 50% 100%; animation: ib-atterrit 0.7s ease-out 0.5s both; }
@@ -2241,14 +2243,15 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .agenda-zone { font: inherit; font-size: 0.9rem; padding: 5px 30px 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); }
 
 /* ---------- Mon profil : ranger ses blocs (assets/js/blocs-perso.js) ---------- */
-.blocs-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font: inherit; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; cursor: pointer; margin-right: 8px; }
+.blocs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font: inherit; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; cursor: pointer; margin-right: 8px; }
 .blocs-btn:hover { background: var(--brand-tint); }
-.blocs-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.blocs-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .blocs-btn-actif { background: var(--brand); border-color: var(--brand); color: var(--sheet); }
 .blocs-btn-actif:hover { background: var(--brand); }
-.blocs-aide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--radius); background: var(--brand-tint); font-size: 0.9rem; color: var(--ink-soft); }
+.blocs-aide { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 12px; margin: 0 0 8px; padding: 0; font-size: 0.9rem; color: var(--ink-soft); }
 .blocs-aide[hidden] { display: none; }
-.blocs-reinit { border: 0; background: none; padding: 0; color: var(--brand); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.blocs-reinit { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 999px; background: none; padding: 0; color: var(--brand); cursor: pointer; }
+.blocs-reinit svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .blocs-edition > :not(script):not(.blocs-aide):not(.blocs-liste):not(.visually-hidden) { display: none !important; }
 .blocs-liste { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
 .blocs-ligne { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--radius); background: var(--sheet); border: 1px solid var(--line); }
@@ -2286,16 +2289,18 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 #as-attente { margin-top: 14px; }
 @media (max-width: 560px) { .assos-form { grid-template-columns: 1fr; } }
 
-/* ---------- Notifications (Mon profil, _includes/notifs-eleve.html, assets/js/notifs.js) ---------- */
-.notifs[hidden] { display: none; }
-.notifs .compte-bloc-t { margin: 0 0 6px; }
-.notifs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
-.notifs-actions [hidden] { display: none; }
-.notifs-choix { border: 0; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.notifs-choix legend { font-weight: 600; margin: 0 0 8px; padding: 0; width: 100%; }
-.notifs-choix label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-.notifs-choix input { accent-color: var(--leaf); margin: 0; }
-.notifs.notifs-ok { padding-block: 14px; }
+/* ---------- Notifications : interrupteurs dans Paramètres (_includes/header.html, assets/js/notifs.js) ---------- */
+.a-compte .regl-notifs[hidden], .regl-sujets[hidden], .regl-msg[hidden] { display: none; }
+.regl-ligne { display: flex; align-items: center; gap: 10px; padding: 9px 4px; cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+.regl-ligne > span { flex: 1; }
+.regl-sujets { padding-left: 12px; }
+.regl-sujets .regl-ligne { padding-block: 6px; font-weight: 500; font-size: 0.86rem; color: var(--ink-soft); }
+.interrupteur { appearance: none; -webkit-appearance: none; flex: none; width: 42px; height: 24px; margin: 0; border-radius: 999px; cursor: pointer; background: radial-gradient(circle at 12px 50%, #fff 8px, transparent 9px), color-mix(in srgb, var(--ink) 28%, transparent); transition: background 0.2s; }
+.interrupteur:checked { background: radial-gradient(circle at 30px 50%, #fff 8px, transparent 9px), var(--leaf); }
+.interrupteur:disabled { opacity: 0.5; }
+.interrupteur:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.regl-msg { margin: 2px 4px 8px; font-size: 0.8rem; color: var(--ink-soft); }
+.regl-msg.erreur { color: #c0392b; }
 
 /* ---------- Appli installée : barre d'onglets en bas façon Instagram (_includes/barre-appli.html, assets/js/appli.js) ----------
    Tout ce bloc ne s'applique qu'avec la classe en-appli (appli installée, ou aperçu ?appli=1). Le site web ne change pas. */
@@ -2704,3 +2709,9 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .accueil-compte-txt b { font-weight: 700; }
 .a-compte .accueil-compte { display: none; }
 @media (max-width: 600px) { .accueil-compte { padding: 18px; } .accueil-compte .btn { width: 100%; justify-content: center; } }
+
+/* Boutons pictogramme (Timo, 14 déc. 2026 : comme Spotify ou Instagram, pas de mot) : + pour suivre, coche une fois suivi */
+.btn.btn-ico { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 0; padding: 0; border-radius: 999px; }
+.ico-suivre { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ico-suivre .i-ok, [aria-pressed="true"] > .ico-suivre .i-plus { display: none; }
+[aria-pressed="true"] > .ico-suivre .i-ok { display: inline; }

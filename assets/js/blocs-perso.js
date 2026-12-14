@@ -71,16 +71,21 @@
   var bouton = el('button', 'blocs-btn');
   bouton.type = 'button';
   bouton.setAttribute('aria-pressed', 'false');
-  bouton.appendChild(svg('M4 7h16M4 12h16M4 17h16'));
-  var lib = el('span', '', txt('organiser'));
-  bouton.appendChild(lib);
+  // Pictogramme seul (Timo, 14 déc. 2026) : trois traits = organiser, coche = terminé.
+  var ICO_ORG = 'M4 7h16M4 12h16M4 17h16', ICO_OK = 'M5 12.5l4.5 4.5L19 7.5';
+  var ico = svg(ICO_ORG);
+  bouton.appendChild(ico);
+  bouton.setAttribute('aria-label', txt('organiser'));
+  bouton.title = txt('organiser');
   barre.prepend(bouton);
 
   var aide = el('div', 'blocs-aide');
   aide.hidden = true;
-  aide.appendChild(el('span', '', txt('aide')));
-  var reinit = el('button', 'blocs-reinit', txt('reinit'));
+  var reinit = el('button', 'blocs-reinit');
   reinit.type = 'button';
+  reinit.setAttribute('aria-label', txt('reinit'));
+  reinit.title = txt('reinit');
+  reinit.appendChild(svg('M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5'));
   aide.appendChild(reinit);
   col.prepend(aide);
   var annonce = el('p', 'visually-hidden');
@@ -153,7 +158,9 @@
     col.classList.toggle('blocs-edition', oui);
     bouton.setAttribute('aria-pressed', oui ? 'true' : 'false');
     bouton.classList.toggle('blocs-btn-actif', oui);
-    lib.textContent = oui ? txt('termine') : txt('organiser');
+    ico.firstChild.setAttribute('d', oui ? ICO_OK : ICO_ORG);
+    bouton.setAttribute('aria-label', oui ? txt('termine') : txt('organiser'));
+    bouton.title = bouton.getAttribute('aria-label');
     aide.hidden = !oui;
     if (liste) { liste.remove(); liste = null; }
     if (!oui) return;

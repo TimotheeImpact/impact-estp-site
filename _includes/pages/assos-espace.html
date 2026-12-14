@@ -45,7 +45,7 @@
         <p class="ae-chiffres" id="ae-chiffres"></p>
       </div>
       <div class="ae-tete-actions">
-        <button type="button" class="btn primary small ae-suivre" id="ae-suivre" aria-pressed="false">{{ a.suivre }}</button>
+        <button type="button" class="btn primary btn-ico ae-suivre" id="ae-suivre" aria-pressed="false" aria-label="{{ a.suivre }}" title="{{ a.suivre }}">{% include ico-suivre.html %}</button>
         <a class="btn small" id="ae-gerer" href="{{ p | append: '/assos/gerer/' | relative_url }}" hidden>{{ a.titre_gerer }}</a>
       </div>
     </header>
