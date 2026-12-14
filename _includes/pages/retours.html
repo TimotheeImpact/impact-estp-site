@@ -8,7 +8,7 @@
   Retours de stage (Timo, 14 déc. 2026). Lecture : élèves connectés ; gratification et tri par gratification : adresse d'école confirmée.
   Rempli par assets/js/retours.js (aucun HTML écrit depuis le script). Base : supabase/27-retours-stage.sql.
 {%- endcomment -%}
-<div class="rt" id="rt" data-langue="{{ page.lang | default: 'fr' }}" data-profil="{{ p | append: '/mon-profil/' | relative_url }}" data-entreprises="{{ p | append: '/entreprises/' | relative_url }}">
+<div class="rt" id="rt" data-langue="{{ page.lang | default: 'fr' }}">
   <script type="application/json" id="rt-textes">{{ r | jsonify }}</script>
   <div class="page-head ent-tete">
     <h1>{{ r.titre }}</h1>

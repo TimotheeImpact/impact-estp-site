@@ -83,6 +83,8 @@
   try { T = JSON.parse($('rt-textes').textContent) || {}; } catch (e) { T = {}; }
   var txt = function (k) { return T[k] || k; };
   var langue = racine.getAttribute('data-langue') || 'fr';
+  // Adresses internes construites ici (jamais lues dans la page) : préfixe de langue pris dans une liste fixe.
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '';
   var nf;
   try { nf = new Intl.NumberFormat(langue); } catch (e) { nf = { format: String }; }
   var fMois;
@@ -98,7 +100,7 @@
   };
   var allerConnexion = function () {
     try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); } catch (e) { /* rien */ }
-    window.location.href = racine.getAttribute('data-profil');
+    window.location.href = PREFIXE + '/mon-profil/';
   };
 
   if (!session()) {
@@ -127,9 +129,9 @@
     var titre = el('p', 'rt-poste', r.poste);
     tete.appendChild(titre);
     var ent = el('p', 'rt-entreprise');
-    if (r.entreprise_id) {
+    if (r.entreprise_id && /^[a-z0-9-]{1,120}$/.test(r.entreprise_id)) {
       var a = el('a', '', noms[r.entreprise_id] || r.entreprise_nom);
-      a.href = racine.getAttribute('data-entreprises') + r.entreprise_id + '/';
+      a.href = PREFIXE + '/entreprises/' + r.entreprise_id.replace(/[^a-z0-9-]/g, '') + '/';
       a.addEventListener('click', function (ev) { ev.stopPropagation(); });
       ent.appendChild(a);
     } else ent.textContent = r.entreprise_nom;
