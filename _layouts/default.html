@@ -24,10 +24,9 @@
   <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
   <meta name="apple-mobile-web-app-title" content="Impact">
   {%- if traduit %}
-  <link rel="alternate" hreflang="fr" href="{{ alt_fr | absolute_url }}">
-  <link rel="alternate" hreflang="en" href="{{ alt_en | absolute_url }}">
-  <link rel="alternate" hreflang="it" href="{{ alt_it | absolute_url }}">
-  <link rel="alternate" hreflang="de" href="{{ alt_de | absolute_url }}">
+  {%- for _lg in site.langues_site %}{% if alt_mode != "page" and site.langues_interface contains _lg %}{% continue %}{% endif %}{% include alt-url.html code=_lg %}
+  <link rel="alternate" hreflang="{{ _lg }}" href="{{ alt_url | absolute_url }}">
+  {%- endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ alt_fr | absolute_url }}">
   {%- endif %}
   {%- if site.cloudflare_analytics != "" and jekyll.environment == "production" %}

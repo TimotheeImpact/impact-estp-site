@@ -1,10 +1,12 @@
 {%- comment -%}
   Cherche la traduction d'une fiche (interview ou entreprise) dans la langue de la page.
   Usage : {% include trad.html doc=i %} puis utiliser « tr » (la fiche traduite, ou la fiche française s'il n'y a pas de traduction).
+  Langues d'interface (es, pt, tr, sq, hi, pl) : pas de fiches traduites, on prend la version anglaise.
 {%- endcomment -%}
 {%- assign tr = include.doc -%}
 {%- if page.lang and page.lang != "fr" -%}
-  {%- assign _col = include.doc.collection | append: "_" | append: page.lang -%}
+  {%- assign _lt = page.lang -%}{%- if site.langues_interface contains page.lang -%}{%- assign _lt = "en" -%}{%- endif -%}
+  {%- assign _col = include.doc.collection | append: "_" | append: _lt -%}
   {%- assign _t = site[_col] | where: "slug", include.doc.slug | first -%}
   {%- if _t -%}{%- assign tr = _t -%}{%- endif -%}
 {%- endif -%}

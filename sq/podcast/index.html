@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Podcast: intervistat e Impact ESTP dhe rubrika e Éric, në Spotify"
+description: "Të gjitha intervistat e Impact ESTP në audio në Spotify, plus rubrika e Éric: pak minuta për ndërtimin dhe energjinë, të shpejta si një grusht nokaut."
+rubrique: podcast
+image: /assets/img/podcast-600.jpg
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/podcast.html %}
+{%- endif %}

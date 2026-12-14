@@ -1,0 +1,11 @@
+---
+layout: default
+title: "Yazılı basın"
+description: "Impact ESTP makaleleri: her salı, yarını inşa eden şantiyeleri ve enerjiyi anlamak için mühendislik öğrencilerinin yazdığı bir makale."
+rubrique: presse
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/presse.html %}
+{%- endif %}

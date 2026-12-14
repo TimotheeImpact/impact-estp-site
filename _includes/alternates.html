@@ -1,5 +1,6 @@
 {%- comment -%}
   Adresses de la page courante dans les quatre langues : alt_fr, alt_en, alt_it, alt_de (utilisées par le menu des langues et pour Google).
+  Pour les autres langues (es, pt, tr, sq, hi, pl : interface seulement), alt-url.html construit l’adresse à partir de alt_mode.
 {%- endcomment -%}
 {%- assign base_url = page.url | replace: "index.html", "" -%}
 {%- if page.prefixe and page.prefixe != "" -%}{%- assign base_url = base_url | remove_first: page.prefixe -%}{%- endif -%}
@@ -8,14 +9,17 @@
 {%- assign alt_it = "/it" | append: base_url -%}
 {%- assign alt_de = "/de" | append: base_url -%}
 {%- assign traduit = true -%}
+{%- assign alt_mode = "page" -%}
 {%- if page.sans_traduction -%}
   {%- assign traduit = false -%}
+  {%- if page.collection == "posts" -%}{%- assign alt_mode = "presse" -%}{%- else -%}{%- assign alt_mode = "racine" -%}{%- endif -%}
   {%- if page.collection == "posts" -%}{%- assign alt_en = "/en/presse/" -%}{%- assign alt_it = "/it/presse/" -%}{%- assign alt_de = "/de/presse/" -%}{%- else -%}{%- assign alt_en = "/en/" -%}{%- assign alt_it = "/it/" -%}{%- assign alt_de = "/de/" -%}{%- endif -%}
 {%- endif -%}
 {%- assign _coll = page.collection | default: "" | split: "_" | first -%}
 {%- comment -%} Sans traduction, une fiche renvoie vers la liste de sa rubrique (les profils d'étudiants sont dans la page Entreprises). {%- endcomment -%}
 {%- assign _liste = _coll -%}{%- if _coll == "etudiants" -%}{%- assign _liste = "entreprises" -%}{%- endif -%}
 {%- if _coll == "interviews" or _coll == "entreprises" or _coll == "etudiants" -%}
+  {%- assign alt_mode = "liste" -%}
   {%- assign _src = site[_coll] | where: "slug", page.slug | first -%}
   {%- if _src -%}{%- assign alt_fr = _src.url -%}{%- endif -%}
   {%- assign _col_en = _coll | append: "_en" -%}{%- assign _col_it = _coll | append: "_it" -%}{%- assign _col_de = _coll | append: "_de" -%}

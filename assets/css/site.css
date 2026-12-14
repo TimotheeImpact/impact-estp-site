@@ -2922,3 +2922,6 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .ae-domaine { list-style: none; grid-column: 1 / -1; margin: 10px 0 -2px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
 .ae-tri { flex: none; }
 @media (max-width: 560px) { .ae-tri select { max-width: 92px; text-overflow: ellipsis; } }
+
+/* Hindi : pas d'espacement des lettres (il casse les ligatures du devanagari). */
+html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important; }

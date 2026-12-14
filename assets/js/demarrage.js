@@ -57,7 +57,7 @@
   };
 
   // Adresses internes calculées ici (pas lues dans la page).
-  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(racine.getAttribute('lang') || 'fr').slice(0, 2)] || '';
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[(racine.getAttribute('lang') || 'fr').slice(0, 2)] || '';
   var LIENS = { compte: PREFIXE + '/mon-profil/', myestp: PREFIXE + '/evenements/#agenda-relier', assos: PREFIXE + '/assos/' };
   var BATI = '/assets/img/bati.svg';
   var mk = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };

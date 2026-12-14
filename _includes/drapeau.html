@@ -1,10 +1,22 @@
-{%- comment -%} Petit drapeau : code="fr", "en", "it" ou "de" ; uid = identifiant unique dans la page (pour le drapeau anglais). {%- endcomment -%}
+{%- comment -%} Petit drapeau : code="fr", "en", "it", "de", "es", "pt", "tr", "sq", "hi" ou "pl" (dessins simplifiés) ; uid = identifiant unique dans la page (pour le drapeau anglais). {%- endcomment -%}
 {%- if include.code == "fr" -%}
 <svg class="drapeau" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg>
 {%- elsif include.code == "de" -%}
 <svg class="drapeau" viewBox="0 0 5 3" width="21" height="14" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>
 {%- elsif include.code == "it" -%}
 <svg class="drapeau" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>
+{%- elsif include.code == "es" -%}
+<svg class="drapeau" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="3" height="2" fill="#c60b1e"/><rect y="0.5" width="3" height="1" fill="#ffc400"/></svg>
+{%- elsif include.code == "pt" -%}
+<svg class="drapeau" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="3" height="2" fill="#ff0000"/><rect width="1.2" height="2" fill="#006600"/><circle cx="1.2" cy="1" r="0.42" fill="#ffcc00"/><circle cx="1.2" cy="1" r="0.24" fill="#ff0000"/></svg>
+{%- elsif include.code == "tr" -%}
+<svg class="drapeau" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="3" height="2" fill="#e30a17"/><circle cx="0.95" cy="1" r="0.5" fill="#ffffff"/><circle cx="1.075" cy="1" r="0.4" fill="#e30a17"/><polygon points="1.150,1.000 1.335,0.938 1.337,0.743 1.452,0.900 1.638,0.841 1.525,1.000 1.638,1.159 1.452,1.100 1.337,1.257 1.335,1.062" fill="#ffffff"/></svg>
+{%- elsif include.code == "sq" -%}
+<svg class="drapeau" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="3" height="2" fill="#e41e20"/><path d="M1.5 0.45 L1.62 0.7 L2.05 0.5 L1.85 0.95 L2.1 1.05 L1.7 1.15 L1.6 1.55 L1.5 1.35 L1.4 1.55 L1.3 1.15 L0.9 1.05 L1.15 0.95 L0.95 0.5 L1.38 0.7 Z" fill="#000000"/></svg>
+{%- elsif include.code == "hi" -%}
+<svg class="drapeau" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="3" height="2" fill="#ffffff"/><rect width="3" height="0.667" fill="#ff9933"/><rect y="1.333" width="3" height="0.667" fill="#138808"/><circle cx="1.5" cy="1" r="0.26" fill="none" stroke="#000080" stroke-width="0.06"/></svg>
+{%- elsif include.code == "pl" -%}
+<svg class="drapeau" viewBox="0 0 8 5" width="21" height="14" preserveAspectRatio="none" aria-hidden="true"><rect width="8" height="5" fill="#ffffff"/><rect y="2.5" width="8" height="2.5" fill="#dc143c"/></svg>
 {%- else -%}
 <svg class="drapeau" viewBox="0 0 60 40" width="21" height="14" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t-{{ include.uid }}"><path d="M30,20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z"/></clipPath><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" clip-path="url(#uk-t-{{ include.uid }})" stroke="#c8102e" stroke-width="5"/><path d="M30,0 v40 M0,20 h60" stroke="#ffffff" stroke-width="12"/><path d="M30,0 v40 M0,20 h60" stroke="#c8102e" stroke-width="7"/></svg>
 {%- endif -%}

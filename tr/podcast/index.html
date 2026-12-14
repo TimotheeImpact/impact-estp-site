@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Podcast: Impact ESTP röportajları ve Éric'in köşesi, Spotify'da"
+description: "Tüm Impact ESTP röportajları Spotify'da sesli olarak, artı Éric'in köşesi: inşaat ve enerji üzerine birkaç dakika, nakavt yumruğu kadar hızlı."
+rubrique: podcast
+image: /assets/img/podcast-600.jpg
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/podcast.html %}
+{%- endif %}
