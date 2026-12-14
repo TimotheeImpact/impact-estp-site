@@ -1,0 +1,2292 @@
+# Textes d'interface en Polski (traduits depuis l'anglais, mêmes clés que fr.yml).
+commun:
+  parametres: Ustawienia
+  langue: Język
+  theme: Motyw
+  sombre: Ciemny
+  clair: Jasny
+  reglages:
+    notifs: Powiadomienia
+    mes_assos: Moje koła
+    deconnexion: Wyloguj się
+    oui: Włączone
+    non: Wyłączone
+    compte: Moje konto
+    connexion: Zaloguj się
+    installer: Zainstaluj aplikację
+    guide: Obejrzyj ponownie przewodnik
+    contact: Kontakt
+    confidentialite: Prywatność
+  reglages_compte: Ustawienia konta
+  aller_contenu: Przejdź do treści
+  accueil_alt: Impact ESTP, strona główna
+  nav_principale: Menu główne
+  groupe_impact: Groupe Impact
+  mon_profil: Mój profil
+  menu: Menu
+  menu_fermer: Zamknij menu
+  langue_choisir: Zmień język
+  mode_sombre: Tryb ciemny
+  langues:
+    fr: Français
+    en: English
+    it: Italiano
+    de: Deutsch
+    es: Español
+    pt: Português
+    tr: Türkçe
+    sq: Shqip
+    hi: हिन्दी
+    pl: Polski
+  voir_interviews: Oglądaj wywiady
+  toutes_interviews: Wszystkie wywiady
+  retour_accueil: Wróć na stronę główną
+  rejoindre_vivier: Dołącz do puli talentów
+  rejoins_vivier: Dołącz do puli talentów Impact
+  tu_cherches_stage: Szukasz stażu?
+  bientot: Wkrótce
+  bientot_majuscules: WKRÓTCE
+  afficher_masquer: Pokaż lub ukryj tę sekcję
+  et: i
+  par: 'Autor:'
+  la_redaction: redakcja
+  min_lecture: min czytania
+  nos_regles: "<b>Nasze zasady.</b> Każda liczba ma źródło, każdy cytat sprawdza osoba, z którą rozmawialiśmy, a każda treść finansowana przez firmę jest tak oznaczona."
+  articles_en_francais: Nasze artykuły są pisane po francusku.
+  mois: stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
+  premier_du_mois: '1'
+  mois_courts: sty,lut,mar,kwi,maj,cze,lip,sie,wrz,paź,lis,gru
+pied:
+  cartouche: Stopka redakcyjna
+  ecole: Uczelnia
+  ecole_v: ESTP Paris
+  format: Format
+  format_v: Wywiady wideo
+  indice: Wersja
+  maj: Zaktualizowano
+  contact: Kontakt
+  flux: Kanał RSS
+  mentions: Nota prawna
+  confidentialite: Prywatność
+  qr_alt: Kod QR konta Instagram impact.estp
+  qr_texte: Chcesz do nas napisać? Zeskanuj, odpisujemy nawet o 4 rano.
+  pour_entreprises: Dla firm
+carte:
+  a_venir: Nagranie wkrótce
+  nouveau: Nowość
+  post_prod: W montażu
+  duree: 'Czas trwania:'
+  en_studio: W studiu
+  partenaire: Płatna współpraca
+  francais: Francuski
+  italien: Włoski
+fil_reels:
+  aria: Kanał rolek
+  voir_interview: Wywiad
+  voir: Oglądaj
+  postuler: Aplikuj
+  son_on: Włącz dźwięk
+  son_off: Wycisz
+  partager: Udostępnij
+  copie: Link skopiowany
+  glisse: Przesuń w górę, by zobaczyć więcej
+  tout_voir: Zobacz wszystkie rolki
+  jaime: Lubię to
+  commentaires: Komentarze
+  enregistrer: Zapisz
+  ecrire: Dodaj komentarz…
+  publier: Udostępnij
+  aucun: Brak komentarzy
+  attente: Oczekuje
+  connexion: Zaloguj się, aby zareagować
+  se_connecter: Zaloguj się
+  supprimer: Usuń
+  signaler: Zgłoś
+  signale: Zgłoszono
+  fermer: Zamknij
+  erreur: Spróbuj ponownie później
+accueil:
+  reels:
+    label: Na wideo
+    titre: Impact w kilka sekund
+    son_on: Włącz dźwięk
+    son_off: Wycisz
+    liste:
+    - fichier: reel-pascale-commun
+      lien: "/interviews/pascale-commun-aecon/"
+      titre: Pascale Commun, 35 lat wielkich projektów
+    - fichier: reel-dunkerque
+      lien: "/interviews/s3d-spad-directeur-general/"
+      titre: Odwaga Dunkierki
+    - fichier: reel-podcast
+      lien: "/podcast/"
+      titre: Podcast już dostępny
+  sondage:
+    label: Pytanie tygodnia
+    connexion: Głosuj kontem studenckim →
+    forum: Dyskutuj na forum →
+    reponses: "%n odpowiedzi"
+    une: 1 odpowiedź
+    premiers: Bądź jednym z pierwszych, którzy odpowiedzą.
+    merci: Dzięki, twój głos został policzony! Możesz go zmienić.
+    erreur: Nie udało się zapisać głosu. Spróbuj za chwilę.
+  label: Studenckie medium budownictwa i energetyki
+  titre: Inżynieria <em>z ust tych, którzy ją tworzą.</em>
+  lede: Wywiady wideo z liderami, inżynierami i przedsiębiorcami z budownictwa i energetyki. Żebyś wybierał staż i karierę, wiedząc, jak to wygląda naprawdę.
+  btn_stage: Znajdź staż
+  compte_titre: Twój plan zajęć, twoje koła, twoje oferty.
+  compte_sous: Wszystko w jednym miejscu.
+  compte_btn: Załóż konto
+  info_tag: Najnowsze
+  info_titre: A gdyby to ty prowadził wywiad?
+  info_texte: W Impact ESTP nikt cię nie przepytuje. <b>To ty prowadzisz wywiad.</b>
+  info_roles: "<b>Rekrutujemy:</b> zdjęcia i montaż, social media, partnerstwa… albo stwórz własną rolę ;)"
+  info_btn: Dołącz do zespołu
+  nouvelle: Nowy wywiad
+  prochain_evt: Najbliższe wydarzenie
+  voir_agenda: Zobacz w kalendarzu
+  regarder: Oglądaj
+  chiffres_aria: Impact ESTP w liczbach
+  micro: Byli przed naszym mikrofonem
+  micro_aria: Firmy naszych gości
+  dernieres_label: Wywiady wideo
+  dernieres_titre: Najnowsze wywiady
+  dernieres_texte: 'Od 25 do 50 minut rozmowy bez filtrów: droga zawodowa gościa, prawdziwe projekty i to, co powiedziałby niezdecydowanemu studentowi.'
+  youtube_texte: Wszystkie opublikowane wywiady na kanale Impact ESTP.
+  youtube_go: Otwórz kanał
+  bientot_label: Wkrótce w Impact
+  bientot_prod_1: wywiad w montażu
+  bientot_prod_n: wywiady w montażu
+  bientot_venir_1: nadchodzące nagranie
+  bientot_venir_n: nadchodzące nagrania
+  voir_montage: Zobacz wywiady w montażu
+  voir_venir: Zobacz nadchodzące nagrania
+  presse_label: Prasa
+  presse_titre: Zrozum branżę
+  presse_texte: artykuł pisany przez studentów inżynierii, by zrozumieć budowy i energię, które tworzą jutro.
+  presse_tous: Wszystkie artykuły
+  presse_decouvrir: Odkryj nasze artykuły
+  presse_bientot: 'Pierwszy artykuł %date%: wyjaśnienia, zawody, debaty i dalszy ciąg naszych wywiadów.'
+  presse_bientot_sans_date: 'Redakcja przygotowuje pierwszy artykuł: wyjaśnienia, zawody, debaty i dalszy ciąg naszych wywiadów.'
+  portes_label: Z Impact
+  portes_titre: Trzy sposoby, by do nas dołączyć
+  porte1_label: Student lub absolwent
+  porte1_titre: Dołącz do puli staży
+  porte1_texte: Firmy, z którymi rozmawiamy, rekrutują. Zostaw profil, a wyślemy ci pasujące oferty.
+  porte1_go: Zostaw mój profil
+  porte2_label: Firma
+  porte2_titre: Porozmawiaj z inżynierami jutra
+  porte2_texte: 'Wywiady, serie nagrywane na waszych budowach, wstępnie wybrani stażyści: pracujmy razem.'
+  porte2_go: Współpracuj z Impact
+  porte3_label: Student ESTP
+  porte3_titre: Dołącz do zespołu
+  porte3_texte: 'Montaż, zdjęcia, pisanie, social media, rozwój biznesu: szukamy zmotywowanych studentów pierwszego roku.'
+  porte3_go: Aplikuj
+interviews:
+  label: Wywiady wideo
+  titre: Ci, którzy tworzą budownictwo i energetykę
+  intro: 'Od 25 do 50 minut rozmowy bez filtrów: droga zawodowa gościa, prawdziwe projekty i to, co powiedziałby niezdecydowanemu studentowi.'
+  micro_lien: Chcesz udzielić wywiadu?
+  liste_aria: Lista wywiadów
+  statut: Status
+  statut_aria: Filtruj według statusu
+  toutes: Wszystkie
+  publiees: Opublikowane
+  langue: Język
+  langue_aria: Filtruj według języka
+  theme: Motyw
+  theme_aria: Filtruj według tematu
+  tous: Wszystkie
+  interview_1: wywiad
+  interview_n: wywiady
+  aucune: Brak wywiadów dla tego wyboru
+  tous_statuts: Pokaż też nadchodzące wywiady
+  youtube_btn: Wszystkie filmy i Shorts na YouTube
+  signaler: Coś do zgłoszenia? Montaż, prawa do wizerunku, błąd w filmie… daj nam znać <a href="%lien%">tutaj</a>.
+interview:
+  postuler_label: Kariera
+  postuler_titre: Chcesz pracować w %entreprise%?
+  postuler_texte: 'Wyślij nam CV i kilka słów o sobie: przekażemy twoją aplikację do %entreprise%.'
+  postuler_btn: Aplikuj do %entreprise%
+  postuler_offres: Zobacz ich oferty (%n%)
+  label: Wywiad wideo
+  partenaire: "<b>Płatna współpraca.</b> Ta treść powstała w ramach płatnej współpracy z %entreprise%."
+  une_entreprise: firma
+  lire: 'Odtwórz film:'
+  note_lecteur: Film ładuje się z YouTube po naciśnięciu odtwarzania.
+  voir_youtube: Oglądaj na YouTube
+  chapitres: Rozdziały
+  bientot_en_ligne: Wkrótce online
+  a_lire: Więcej
+  fiche_aria: Szczegóły wywiadu
+  invite: Gość
+  linkedin: Profil LinkedIn
+  poste: Stanowisko
+  entreprise: Firma
+  theme: Motyw
+  format: Format
+  langue: Język
+  duree: Czas trwania
+  publiee_le: Data publikacji
+  l_entreprise: Firma
+  voir_fiche: Zobacz stronę
+  autres_label: Dalej
+  autres_titre: Inne wywiady
+  article_label: Artykuł
+  article_lecture: "%n% min czytania"
+  bref_label: W skrócie
+  bref_titre: Zawód w skrócie
+  bref_metier: Zawód
+  bref_parcours: Droga zawodowa
+  bref_conseils: Rady
+entreprise:
+  label: Firma
+  fun_fact: Czy wiesz, że?
+  fun_fact_source: Źródło
+  l_interview: Wywiad
+  les_interviews: Wywiady
+  a_lire: Więcej
+  stages: Staże i praca
+  pas_offre: "%nom% nie ma teraz żadnej oferty online. Dołącz do puli talentów Impact: wyślemy ci ją jako pierwszemu, gdy pojawi się oferta pasująca do tego, czego szukasz."
+  bientot: "%nom% wkrótce otwiera oferty %type% (VIE: francuski program międzynarodowego wolontariatu dla młodych absolwentów). Dołącz do puli talentów Impact, by dowiedzieć się pierwszy."
+  fiche_aria: Szczegóły firmy
+  secteur: Branża
+  ou: Gdzie
+  site_web: Strona internetowa
+  wikipedia: Wikipedia
+  lire_wikipedia: Przeczytaj stronę w Wikipedii
+  invites_linkedin: Nasi goście na LinkedIn
+  sur_impact: W Impact
+  interview_1: wywiad
+  interview_n: wywiady
+  article_1: artykuł
+  article_n: artykuły
+  offre_1: oferta
+  offre_n: oferty
+  precedente: Poprzednia firma
+  suivante: Następna firma
+  nav_aria: Przeglądaj firmy
+offre:
+  postuler: Aplikuj
+  voir: Zobacz ofertę
+  voir_jobteaser: Zobacz w JobTeaser
+  postuler_vivier: Aplikuj przez pulę talentów
+  pdf: Pełna oferta (PDF)
+  debut: 'Początek:'
+stages:
+  label: Staże i pierwsza praca
+  titre: Staże i praca w budownictwie i energetyce
+  intro: Staże, praktyki dualne i pierwsza praca w budownictwie i energetyce. Filtruj, klikaj, aplikuj.
+  filtre_type: Typ
+  filtre_lieu: Lokalizacja
+  filtre_region: Region
+  toutes_regions: Wszystkie regiony Francji
+  f_types:
+    tous: Wszystkie
+    stage: Staż
+    alternance: Studia dualne
+    emploi: Praca
+  f_zones:
+    tous: Wszędzie
+    idf: Region paryski
+    regions: Reszta Francji
+    etranger: Za granicą
+  tri: Sortuj
+  tri_pertinence: Trafność
+  tri_recentes: Najnowsze
+  filtre_duree: Czas trwania
+  f_durees:
+    tous: Wszystkie
+    court: Krócej niż 6 miesięcy
+    six: 6 miesięcy
+    long: Dłużej
+  details: Szczegóły
+  moins: Mniej
+  recherche_offres: Zawód, firma, miasto…
+  recherche_offres_aria: Szukaj w ofertach
+  offres_aria: Oferty staży i pracy
+  n_1: oferta
+  n_n: oferty
+  aucune: Żadna oferta nie pasuje do tego wyboru.
+  reinit: Pokaż wszystko
+  badge_impact: Oferta Impact
+  badge_direct: Bezpośrednio od firmy
+  jt_badges:
+    ciblee: Tylko dla ESTP
+    partenaire: Partner ESTP
+    reseau: Sieć uczelni
+  jt_note: Oferty JobTeaser otwierają się po zalogowaniu kontem ESTP. Stan na %date%.
+  jt_tout: Zobacz wszystkie w JobTeaser
+  vivier_label: Pula talentów
+  vivier_titre: Dołącz do puli talentów Impact
+  vivier_intro: 'Firmy, z którymi rozmawiamy, szukają stażystów i młodych inżynierów. Zostaw nam profil: gdy pojawi się pasująca oferta, wyślemy ci ją jako pierwszemu.'
+  etape1: Formularz wypełnisz w minutę. To nic nie kosztuje.
+  etape2: Odezwiemy się, gdy oferta stażu, studiów dualnych lub pracy będzie pasować do tego, czego szukasz.
+  etape3: Ty decydujesz, czy twój profil zostanie pokazany firmie. Nic nie jest udostępniane bez twojej zgody.
+  bientot_espace: Doświadczenia ze staży i anonimowe opinie o firmach, dzielone przez studentów w strefie tylko dla członków.
+  ouverture: Zapisy ruszają już niedługo.
+  offres_label: Oferty firm
+  offres_titre: Oferty staży
+  offres_intro: 'Staże, studia dualne i pierwsza praca w budownictwie i energetyce: najpierw oferty znalezione przez Impact, potem te, które ESTP publikuje w JobTeaser.'
+  offres_vide: Pierwsze oferty pojawią się tutaj. By dostać je jako pierwszy, dołącz do puli talentów
+  offres_vide_date: ''
+  offres_impact_titre: Oferty Impact
+  offres_impact_intro: Oferty, które znajdujemy sami, często w firmach, które były przed naszym mikrofonem.
+  jt_titre: Oferty ESTP w JobTeaser
+  jt_intro: Uczelnia publikuje oferty w JobTeaser w trzech kategoriach.
+  jt_nombre: oferty
+  jt_btn: Zobacz oferty w JobTeaser
+  jt_acces: Zaloguj się kontem ESTP.
+  jt_releve: Liczby sprawdzone %date%.
+  jt_vide: 'Żadna z tych ofert nie jest jeszcze tu dostępna: czekamy na zgodę firm.'
+  jt_cats:
+    ciblee:
+      titre: Oferty kierowane
+      texte: Firma szuka konkretnie profilu z ESTP.
+    partenaire:
+      titre: Oferty partnerów
+      texte: Opublikowane przez jedną z firm partnerskich uczelni.
+    reseau:
+      titre: Oferty z sieci uczelni
+      texte: Opublikowane przez absolwentów i studentów ESTP.
+  recrutez: "<b>Rekrutujesz?</b> Wyślij nam ofertę stażu, studiów dualnych lub pracy: opublikujemy ją tutaj i przekażemy pasującym profilom z puli talentów."
+  proposer_offre: Zaproponuj ofertę
+  entreprises_label: Zanim zaaplikujesz
+  entreprises_titre: Odkryj firmy
+  entreprises_intro: 'Każda strona łączy nasze wywiady, artykuły i oferty firmy: wszystko, czego potrzebujesz, by iść na rozmowę, wiedząc, o czym mówisz.'
+  faq_label: Pytania
+  faq_titre: Najczęstsze pytania
+  faq:
+  - q: Czy to płatne?
+    r: Nie. Pula talentów jest bezpłatna dla studentów i absolwentów i taka pozostanie.
+  - q: Kto widzi moje dane?
+    r: Tylko zespół Impact ESTP. Firma dostaje twój profil tylko wtedy, gdy zgodziłeś się na tę ofertę.
+  - q: Nie studiuję w ESTP. Czy mogę się zapisać?
+    r: Tak. Pula talentów jest otwarta dla wszystkich studentów, którzy celują w budownictwo, infrastrukturę lub energetykę, niezależnie od uczelni.
+  - q: Jak usunąć zgłoszenie?
+    r: Napisz na %email%, a usuniemy twoje dane.
+formulaire:
+  ton_profil: Twój profil
+  ecole: Uczelnia
+  choisis_ecole: Wybierz uczelnię
+  si_autre: Jeśli inna uczelnia, to jaka?
+  annee: Rok
+  choisis: Wybierz
+  annees:
+  - v: 1re année
+    l: 1. rok
+  - v: 2e année
+    l: 2. rok
+  - v: 3e année
+    l: 3. rok
+  - v: 4e année
+    l: 4. rok
+  - v: 5e année
+    l: 5. rok
+  - v: Césure
+    l: Rok przerwy
+  - v: Jeune diplômé
+    l: Absolwent
+  annees_equipe:
+  - v: 1re année
+    l: 1. rok
+  - v: 2e année
+    l: 2. rok
+  - v: 3e année
+    l: 3. rok
+  - v: 4e année ou plus
+    l: 4. rok lub wyżej
+  specialite: Specjalizacja
+  specialites:
+  - v: Bâtiment
+    l: Budynki
+  - v: Travaux publics
+    l: Infrastruktura
+  - v: Génie civil
+    l: Inżynieria lądowa
+  - v: Énergie
+    l: Energetyka
+  - v: Génie mécanique et électrique
+    l: Inżynieria mechaniczna i elektryczna
+  - v: Topographie et géomatique
+    l: Geodezja i geomatyka
+  - v: Architektura
+    l: Architektura
+  - v: Urbanisme et aménagement
+    l: Planowanie przestrzenne
+  - v: Autre
+    l: Inne
+  je_cherche: Szukam
+  recherches:
+  - v: Stage
+    l: Stażu
+  - v: Alternance
+    l: Studiów dualnych
+  - v: Premier emploi
+    l: Pierwszej pracy
+  - v: Être informé
+    l: Chcę tylko być na bieżąco
+  dispo: Dostępny od
+  dispo_exemple: Czerwiec 2027
+  email: E-mail
+  email_exemple: imie.nazwisko@uczelnia.edu
+  consent_vivier: Zgadzam się, by Impact ESTP przechowywało te dane, aby wysyłać mi oferty, jak opisano w <a href="%lien%">polityce prywatności</a>. Mogę w każdej chwili poprosić o ich usunięcie.
+  nom: Imię i nazwisko
+  ta_candidature: Twoja aplikacja
+  envies: Interesuje mnie
+  envies_liste:
+  - v: Montage vidéo
+    l: Montaż wideo
+  - v: Tournage
+    l: Zdjęcia
+  - v: Écriture
+    l: Pisanie
+  - v: Réseaux sociaux
+    l: Social media
+  - v: Partenariats
+    l: Partnerstwa
+  un_mot: Kilka słów o sobie
+  cv: CV (opcjonalnie)
+  lettre: List motywacyjny (opcjonalnie)
+  fichiers: PDF lub Word, maks. 5 MB na plik.
+  consent_equipe: Zgadzam się, by Impact ESTP wykorzystało te dane do odpowiedzi na moją aplikację (<a href="%lien%">prywatność</a>).
+  envoyer_candidature: Wyślij aplikację
+  candidatures_bientot: Rekrutacja rusza już niedługo.
+  fichier_trop_gros: Plik przekracza 5 MB. Zapisz go jako mniejszy PDF i spróbuj ponownie.
+  piece_1: Załącznik 1 (opcjonalnie)
+  piece_2: Załącznik 2 (opcjonalnie)
+  pieces_jointes: PDF, Word, PowerPoint, Excel lub obraz, maks. 5 MB na plik.
+  ton_message: Twoja wiadomość
+  objet: Temat
+  objets:
+  - rubrique: presse
+    v: Presse écrite - proposition de sujets
+    l: Prasa - pomysły na tematy
+  - v: Lancer Impact dans mon école
+    l: Uruchomić Impact na mojej uczelni
+  - v: Partenariat entreprise
+    l: Partnerstwo z firmą
+  - v: Stage
+    l: Staż
+  - v: Candidature spontanée
+    l: Aplikacja spontaniczna
+  - v: Proposer une offre de stage
+    l: Zaproponować ofertę stażu
+  - v: Mentorat
+    l: Zaproponować mentora
+  - v: Proposer un invité pour une interview
+    l: Zaproponować gościa do wywiadu
+  - v: Être interviewé
+    l: Udzielić wywiadu
+  - v: Proposer un évènement
+    l: Zaproponować wydarzenie do kalendarza
+  - v: Organiser un évènement avec Impact
+    l: Zorganizować wydarzenie z Impact
+  - v: Signaler un problème
+    l: Zgłosić problem (wideo, montaż, prawa)
+  - v: Autre demande
+    l: Inna sprawa
+  structure: Uczelnia lub firma
+  consent_contact: Zgadzam się, by Impact ESTP wykorzystało te dane do odpowiedzi na moją wiadomość (<a href="%lien%">prywatność</a>).
+  envoyer: Wyślij
+  contact_ferme: Formularz ruszy już niedługo. Tymczasem napisz do nas e-mail.
+  ecoles_libelles:
+    Autre INSA: Inne INSA
+    Université de technologie (UTC, UTT, UTBM): Uniwersytet technologiczny (UTC, UTT, UTBM)
+    Université (licence, master): Uniwersytet (licencjat, magisterium)
+    École à l'étranger: Uczelnia za granicą
+    Autre école: Inna uczelnia
+  ecoles_groupes:
+    Construction, génie civil et architecture: Budownictwo, inżynieria lądowa i architektura
+    Énergie et environnement: Energia i środowisko
+    Écoles d'ingénieurs généralistes: Ogólne szkoły inżynierskie
+    Université et formations techniques: Uniwersytety i kierunki techniczne
+    Autres: Inne
+presse:
+  label: Prasa
+  titre: Zrozumieć budowy i energię, które tworzą jutro
+  intro: 'Pisane przez studentów inżynierii. Poza wywiadami wyjaśniamy i analizujemy branżę: wielkie projekty, energię, zrównoważone budownictwo, innowacje i zawody.'
+  bref_aria: Nasza prasa w skrócie
+  rendezvous: Częstotliwość
+  premier: Pierwszy artykuł
+  format: Format
+  format_v: 600 do 1000 słów
+  rubriques: Działy
+  rubriques_v: "%n% tematy, 4 formaty"
+  articles_label: Czytaj
+  articles_titre: Artykuły
+  rubrique: Section
+  rubrique_aria: Filtruj według działu
+  toutes: Wszystkie
+  vide: Pierwszy artykuł ukaże się %date%.
+  vide_sans_date: 'Redakcja przygotowuje pierwszy artykuł z jednym celem: nowy artykuł co miesiąc.'
+  formats_label: Nasze artykuły
+  formats_titre: Cztery rodzaje artykułów
+  formats_intro: 'Redakcja pisze cztery rodzaje artykułów publikowanych po kolei: jeden w miesiącu, więc każdy rodzaj wraca co cztery miesiące.'
+  semaine: Typ
+  rubriques_label: Nasze tematy
+  rubriques_titre: Pięć działów
+  redaction_label: Redakcja
+  redaction_titre: Studenci, którzy piszą dla studentów
+  ecris: "<b>Pisz dla Impact.</b> Student, absolwent czy wykładowca: zaproponuj felieton albo opowieść o swoim stażu we Francji lub za granicą."
+  proposer: Zaproponuj temat
+  charte: Nasza karta
+  charte_points:
+  - "<b>Każda liczba ma źródło</b>, z linkiem do niego."
+  - "<b>Każdy cytat</b> sprawdza przed publikacją osoba, która go wypowiedziała."
+  - "<b>Jasny język</b>, przystępny i bez niewyjaśnionego żargonu."
+  - "<b>Żadnych ukrytych treści sponsorowanych</b>: artykuł finansowany przez partnera ma etykietę «Współpraca»."
+  - "<b>Obrazy bez praw autorskich</b> lub dostarczone przez firmę, zawsze ze źródłem."
+article:
+  partenaire: "<b>Współpraca.</b> Ten artykuł powstał w ramach płatnej współpracy"
+  avec: z
+  vivier: "<b>Szukasz stażu w tej branży?</b> Zostaw profil w puli talentów Impact: wyślemy ci pasujące oferty."
+  vivier_aria: Pula staży
+  video: Wywiad wideo
+entreprises:
+  creer_compte: Załóż konto firmowe
+  label: Firmy
+  titre: Firmy z budownictwa i energetyki w Impact
+  intro: Firmy, które były przed naszym mikrofonem, nasi partnerzy i ci, których oferty udostępniamy studentom szukającym stażu.
+  annuaire_label: Są w Impact
+  annuaire_titre: Firmy w Impact
+  annuaire_intro: Firmy, z którymi nagrywaliśmy, nasi partnerzy i ci, których oferty udostępniamy. Każda ma własną stronę z wywiadami i ofertami.
+  offres_label: Nasza oferta
+  offres_titre: Współpraca z Impact
+  confiance: "<b>Zaufali nam.</b> Kaufman &amp; Broad powierzył nam Pack Chantier: 3 filmy nagrane na jednej z ich budów w październiku i listopadzie 2026. Eiffage Route powierzył nam wywiad studyjny ze swoim dyrektorem technicznym na początku listopada."
+  avis_label: Opinie
+  avis_titre: Co mówią nasi goście
+  voir_son_interview: Obejrzyj wywiad
+  citation_traduite: Opinia przetłumaczona z francuskiego.
+  methode_label: Metoda
+  methode_titre: Jak to działa
+  etapes:
+  - t: Pierwsza rozmowa
+    p: 15 minut, by zrozumieć, co chcesz pokazać i kogo chcesz zatrudnić.
+  - t: Jasna propozycja
+    p: Format, harmonogram i cena dopasowane do twoich potrzeb.
+  - t: Nagranie i publikacja
+    p: Nagrywamy, montujemy i publikujemy na YouTube, LinkedIn i stronie.
+  parlons: "<b>Porozmawiajmy o twoim projekcie.</b> Powiedz, czego szukasz, odpowiemy szybko."
+  ecrire: Napisz do nas
+  proposer_offre: Zaproponować ofertę stażu
+  bandeau: "<b>Jesteś firmą?</b> Zobacz, jak pokazać swoje zawody studentom inżynierii i rekrutować z Impact."
+  bandeau_btn: Współpracuj z Impact
+groupe:
+  label: Groupe Impact · Sieć krajowa
+  titre: Impact przychodzi na twoją uczelnię
+  intro: Impact, zrodzony w ESTP Paris, chce stać się siecią krajową. Z Groupe Impact przenosimy koncepcję na inne uczelnie i uniwersytety i pomagamy każdemu zespołowi uruchomić własne wywiady i podcasty.
+  projet_aria: Twój projekt
+  hook_label: A gdyby to byłeś ty?
+  hook_q: Chcesz przeprowadzić wywiad ze swoim przyszłym szefem, ale nie wiesz, jak się do tego zabrać?
+  hook_texte: 'Odezwij się i razem zbudujmy sieć Impact na twojej uczelni: dajemy ci metodę, narzędzia i sieć, by uruchomić twoje studenckie medium.'
+  lancer: Uruchomić Impact na mojej uczelni
+  instagram: Napisz do nas na Instagramie
+  apport_label: Co ci dajemy
+  apport_titre: Wszystko, by uruchomić twoje medium
+  apports:
+  - l: Metoda
+    t: Znajdź i przekonaj gości
+    p: Znaleźć właściwe profile, napisać do nich, przygotować pytania i poprowadzić szczery wywiad.
+  - l: Wideo i podcast
+    t: Uruchom swoje podcasty
+    p: 'Sprzęt, nagrywanie, dźwięk i montaż: pomagamy ci stworzyć podcast lub kanał uczelni bez budżetu na start.'
+  - l: Sieć
+    t: Marka i sieć krajowa
+    p: Marka Impact, wspólna publikacja oraz goście i firmy partnerskie dzieleni między uczelniami.
+  etapes_label: Jak to działa
+  etapes_titre: Trzy kroki na start
+  etapes:
+  - t: Rozmawiamy
+    p: Pierwsza 15-minutowa rozmowa wideo, by poznać twoją uczelnię i projekt.
+  - t: Budujesz zespół
+    p: Wystarczy dwóch, trzech zmotywowanych studentów. Uczymy was metody Impact.
+  - t: Pierwszy wywiad
+    p: Razem przygotowujemy i publikujemy pierwszy odcinek, potem działasz już sam.
+  reseau_label: W Groupe Impact
+  reseau_titre: Sieć dziś
+  estp_lieu: ESTP Paris, kampus Cachan
+  drapeau_italien: Flaga Włoch
+  italia_texte: Wywiady po włosku, Jezioro Maggiore
+  italia_go: Oglądaj wywiady po włosku
+  ton_ecole: Twoja uczelnia?
+  ton_ecole_texte: Napisz do nas, by uruchomić Impact na twojej uczelni
+apropos:
+  label: O nas
+  titre: Pokazać branżę taką, jaka jest, przez tych, którzy ją tworzą
+  intro: Impact ESTP to pierwsze studenckie medium poświęcone budownictwu i energetyce.
+  pourquoi_titre: Dlaczego Impact
+  pourquoi:
+  - Od studentów oczekuje się, że zwiążą się z branżą, którą słabo znają, i pokazuje się im tylko jedną jej twarz. A przecież zawody w budownictwie i energetyce są niezwykle różnorodne.
+  - 'W marcu 2026 studenci ESTP Paris założyli Impact, by to zmienić: wywiady wideo od 25 do 50 minut, bez filtrów, z liderami, inżynierami i przedsiębiorcami, którzy tworzą branżę. Nie broszura, tylko prawdziwa rozmowa, z pytaniami, które studenci naprawdę zadają.'
+  - Od tego czasu przed naszym mikrofonem byli goście z firm takich jak NGE, VNF, Autodesk czy Aecon, we Francji i za granicą, w wywiadach po francusku i po włosku.
+  estp_label: Nasza uczelnia
+  estp_titre: ESTP w skrócie
+  estp:
+  - 'ESTP to wiodąca francuska szkoła inżynierska w dziedzinie budownictwa. Założona w 1891 roku przez Léona Eyrollesa i uznana przez państwo od 1921 roku, kształci inżynierów i kadrę zarządzającą w dziedzinie budynków, infrastruktury i energetyki w sześciu kampusach: Cachan, Paryż, Dijon, Troyes, Orléans i Aix-en-Provence.'
+  - Dziś ponad 50 000 absolwentów pracuje w branży, zrzeszonych w stowarzyszeniu ESTP Alumni.
+  estp_site: https://www.estp.fr/en/home-page/
+  estp_site_btn: Strona ESTP
+  estp_alumni_btn: ESTP Alumni, sieć absolwentów
+  vision_titre: Nasza wizja
+  vision_intro: Impact chce być miejscem, w którym pokolenie inżynierów wyrabia sobie zdanie o budownictwie i energetyce.
+  vision:
+  - "<b>Pokazać wszystkie twarze branży</b>: od budowy po biuro projektowe, od startupów po wielkie grupy, we Francji i za granicą."
+  - "<b>Pomóc każdemu studentowi świadomie wybrać</b> staż i karierę, a potem je zdobyć dzięki puli talentów Impact."
+  - "<b>Dać głos studentom</b>: piszą nasze artykuły, biorą mikrofon i mówią nam, kogo zaprosić."
+  - "<b>Rosnąć z innymi uczelniami</b>: sieć mediów studenckich, z podcastami i konferencjami w szkołach inżynierskich."
+  bref_aria: Impact ESTP w skrócie
+  cree_en: Założenie
+  cree_en_v: Marzec 2026
+  structure: Forma prawna
+  structure_v: Stowarzyszenie non-profit (francuska ustawa z 1901)
+  ecole: Uczelnia
+  ecole_v: ESTP Paris, kampus Cachan
+  fondateur: Założyciel
+  suivre: Obserwuj nas
+  equipe_label: Rekrutujemy
+  equipe_titre: Dołącz do zespołu
+  equipe_intro: Studiujesz w ESTP i chcesz uczyć się w praktyce? Dołącz do redakcji. Doświadczenie niepotrzebne, wystarczy motywacja i trochę czasu co tydzień.
+  equipe_faire: 'W Impact możesz zajmować się:'
+  equipe_roles:
+  - "<b>Montażem wideo</b> wywiadów i Shorts."
+  - "<b>Nagrywaniem</b> w studiu i na budowie."
+  - "<b>Pisaniem</b> artykułów towarzyszących każdemu wywiadowi."
+  - "<b>Social mediami</b>: LinkedIn, Instagram, YouTube."
+  - "<b>Partnerstwami</b>: szukaniem gości i firm partnerskich."
+  crew_label: Zespół
+  crew_titre: Twarze za mikrofonem
+  crew_intro: Studenci, którzy nagrywają, montują, piszą i publikują Impact, między dwoma egzaminami.
+  crew_toi: A ty?
+  crew_toi_role: Rola do stworzenia
+  crew_toi_phrase: 'Przy stole wciąż jest wolne krzesło. Sprawdziliśmy: wygodne.'
+  crew_toi_lien: Aplikuj
+newsletter:
+  label: Newsletter miesięczny
+  titre: Budownictwo i energetyka w twojej skrzynce
+  intro: 'Raz w miesiącu wybieramy dla ciebie: wszystko, czego nie wolno przegapić w Impact, w jednym e-mailu.'
+  dedans: 'W każdym numerze:'
+  points:
+  - "<b>Nowe wywiady</b> miesiąca."
+  - "<b>Artykuły</b> redakcji."
+  - "<b>Oferty staży</b> i firmy, które rekrutują."
+  - "<b>Wydarzenia</b> do wpisania w kalendarz."
+  promesse: Tylko jeden e-mail w miesiącu. Mamy za dużo montażu, by pisać częściej.
+  ferme: Zapisy ruszają już niedługo.
+  legende: Twój zapis do newslettera
+  prenom: Imię (opcjonalnie)
+  profil: Jesteś
+  profils:
+  - v: Étudiant
+    l: Student
+  - v: Entreprise
+    l: W firmie
+  - v: École
+    l: Na uczelni
+  - v: Autre
+    l: Inne
+  bouton: Zapisz się
+  consent: Zgadzam się otrzymywać newsletter Impact ESTP raz w miesiącu i mogę się w każdej chwili wypisać (<a href="%lien%">prywatność</a>).
+contact:
+  label: Kontakt
+  titre: Napisz do nas
+  intro: 'Pomysł na artykuł, chęć uruchomienia Impact na twojej uczelni, partnerstwo czy oferta stażu: czytamy wszystko i szybko odpowiadamy.'
+  choisis_objet: Wybierz temat, by twoja wiadomość trafiła prosto do właściwej osoby w zespole.
+  email_texte: Wolisz e-mail? Napisz na
+  reseaux_titre: Chcesz do nas napisać?
+  reseaux_texte: 'Oto nasz Insta: czytamy wiadomości nawet o 4 rano. Wolisz garnitur i krawat? Jesteśmy też na LinkedIn.'
+profil:
+  label: Strefa członków · Wkrótce
+  titre: Twoja strefa Impact już wkrótce
+  intro: Każdy student i każda firma będą mogli założyć konto, by mieć profil, aplikacje i treści w jednym miejscu.
+  etudiant_label: Student
+  etudiant_titre: Twój profil studenta
+  etudiant:
+  - 'Twój profil w puli talentów: uczelnia, rok, specjalizacja, CV.'
+  - Oferty staży i pracy, które do ciebie pasują.
+  - Twoja anonimowa opinia o firmach, w których pracowałeś.
+  entreprise_label: Firma
+  entreprise_titre: Twoja strefa firmy
+  entreprise:
+  - Twoje oferty staży i pracy, rozsyłane do studentów.
+  - Profile wstępnie wybrane z puli talentów Impact.
+  - Wywiady i treści zrealizowane z Impact.
+  pas_ouverts: Konta nie są jeszcze otwarte.
+  connexion: Logowanie
+  se_connecter: Zaloguj się
+  mot_de_passe: Hasło
+  creer: Załóż konto
+  attente: "<b>Tymczasem</b> zostaw profil w puli talentów: zostanie przeniesiony do twojego przyszłego konta."
+compte:
+  bv_fermer: Zamknij
+  label: Strefa członków
+  titre: Twoje konto Impact
+  intro: 'Załóż konto w dziesięć sekund e-mailem: profil i CV w jednym miejscu, gotowe na oferty staży i pracy.'
+  pourquoi_label: Student
+  pourquoi_titre: Co daje ci konto
+  pourquoi:
+  - 'Twój profil w puli talentów: uczelnia, rok, specjalizacja, czego szukasz.'
+  - 'Twoje CV bezpieczne: otworzyć je możesz tylko ty i zespół Impact.'
+  - Aplikuj jednym kliknięciem na oferty Impact i do firm z naszych wywiadów, a potem śledź każdą aplikację krok po kroku.
+  entreprises_titre: Rekrutujesz?
+  entreprises_texte: Strefa firmy łączy profile z puli talentów, ich CV i przesłane ci aplikacje. Zarezerwowana dla firm partnerskich.
+  entreprises_btn: Strefa firmy
+  connexion_titre: Zaloguj się lub załóż konto
+  connexion_texte: 'Bez hasła: wpisz e-mail, dostaniesz link, klikasz i jesteś zalogowany. Jeśli nie masz jeszcze konta, zostanie utworzone automatycznie.'
+  envoyer_lien: Wyślij mi link logowania
+  code_label: Albo wpisz kod z e-maila
+  code_bouton: Potwierdź kod
+  google: Kontynuuj z Google
+  ou_mail: albo e-mailem
+  connexion_note: Zakładając konto, zgadzasz się, by stowarzyszenie Impact ESTP przechowywało twój e-mail i profil, jak opisano w <a href="%lien%">polityce prywatności</a>.
+  connecte_en_tant_que: Zalogowano
+  deconnexion: Wyloguj się
+  profil_titre: Twój profil
+  profil_texte: Te dane widzisz tylko ty i zespół Impact. Nic nie jest publikowane na stronie bez twojej pisemnej zgody.
+  prenom: Imię
+  nom: Nazwisko
+  zone: Gdzie? (miasto, region, kraj)
+  zone_exemple: Lyon, region paryski, za granicą…
+  linkedin: Profil LinkedIn (opcjonalnie)
+  presentation: Kilka słów o sobie (opcjonalnie)
+  presentation_exemple: Czego szukasz, co cię motywuje, twoje doświadczenia…
+  cv: CV (PDF, opcjonalnie)
+  cv_actuel: 'Zapisane CV:'
+  cv_voir: Zobacz
+  cv_retirer: Usuń
+  cv_aide: 'Tylko PDF, maks. 5 MB. Możesz dodać później: potrzebne tylko do aplikowania.'
+  consent_visible: Zgadzam się, by Impact ESTP pokazywało mój profil i CV firmom szukającym profilu takiego jak mój. Mogę w każdej chwili wycofać tę zgodę (<a href="%lien%">prywatność</a>).
+  enregistrer: Zapisz profil
+  supprimer_titre: Usuń konto
+  supprimer_texte: Twoje konto, profil i CV zostaną usunięte natychmiast i na zawsze.
+  supprimer_btn: Usuń konto
+  retour_accueil: Wróć na stronę główną
+  sans_js: 'Twoja przeglądarka blokuje JavaScript: włącz go, by zalogować się na konto.'
+  dispo_mois: Miesiąc
+  dispo_annee: Rok
+  duree: Na jak długo?
+  durees:
+  - v: 1 à 2 mois
+    l: 1 do 2 miesięcy
+  - v: 3 à 4 mois
+    l: 3 do 4 miesięcy
+  - v: 5 à 6 mois
+    l: 5 do 6 miesięcy
+  - v: Plus de 6 mois
+    l: Ponad 6 miesięcy
+  - v: Alternance
+    l: Studia dualne (1 do 3 lat)
+  - v: Emploi
+    l: Praca (na czas nieokreślony lub określony)
+  cand_titre: Moje aplikacje
+  cand_vide: Jeszcze nigdzie nie aplikowałeś.
+  bord_titre: Twój panel
+  jauge_label: Twój profil jest kompletny w
+  complet: 'Twój profil jest kompletny: możesz aplikować jednym kliknięciem pod wywiadami i ofertami Impact.'
+  manque_titre: 'Aby go uzupełnić, dodaj:'
+  tuile_cand: Aplikacje
+  tuile_cv: CV
+  tuile_visible: Widoczne dla firm
+  voir_offres: Zobacz oferty staży
+  voir_interviews: Zobacz wywiady
+  nav_aria: Sekcje twojej strefy
+  nav_profil: Mój profil
+  nav_compte: Moje konto
+  reglages: Ustawienia
+  groupe_qui: Kim jesteś?
+  groupe_recherche: Czego szukasz
+  groupe_presenter: Przedstaw się
+  groupe_visibilite: Widoczność
+  groupe_plus: Wyróżnij się
+  plus_texte: Opcjonalnie, ale firmy często czytają to zaraz po CV. Wystarczy kilka zdań.
+  facultatif: "(opcjonalnie)"
+  questions:
+  - k: q_pourquoi
+    l: Dlaczego firma powinna wybrać ciebie?
+    ex: 'Co cię wyróżnia: doświadczenie, projekt, cecha…'
+  - k: q_specialite
+    l: W czym chcesz się specjalizować?
+    ex: Np. geotechnika, termomodernizacja, kierowanie budową…
+  - k: q_apprendre
+    l: Jak zamierzasz się uczyć i rozwijać?
+    ex: Np. w terenie z zespołami, certyfikat, podwójny dyplom…
+  pli_suite: 'Dalej:'
+  fav_titre: Moje ulubione
+  fav_vide: Dotknij serca ♡ przy ofercie lub wywiadzie, by znaleźć je tutaj.
+  alerte_offres: Dostawaj co poniedziałek e-mailem nowe oferty pasujące do moich kryteriów.
+  cote_aria: Dla ciebie
+  cote_evts: Nadchodzące wydarzenia
+  cote_tous_evts: Pełny kalendarz
+  cote_interview: Najnowszy wywiad
+  q_titre: Twoje pytanie do naszych kolejnych gości
+  q_texte: O co chciałbyś zapytać profesjonalistę z budownictwa lub energetyki? Najlepsze pytania zadajemy w wywiadach.
+  q_exemple: 'Np.: jak wybrałeś pierwszą pracę?'
+  q_envoyer: Zaproponuj pytanie
+  parrain_titre: Zaproś znajomych z roku
+  parrain_texte: 'Udostępnij swój link: każdy znajomy, który zapisze się dzięki tobie, jest tu liczony.'
+  parrain_compteur: znajomych zapisanych dzięki tobie
+  parrain_copier: Kopiuj link
+  cote_forum: Forum studentów
+  cote_forum_vide: Rozpocznij pierwszą dyskusję.
+  cote_forum_lien: Przejdź na forum
+  badges_titre: Moje odznaki
+  cv_choisir: Wybierz PDF
+  cv_aucun: Nie wybrano pliku
+  modifie: Zmiany jeszcze niezapisane
+  js:
+    bv_retour: Witaj ponownie, %prenom%
+    bv_retour_sans: Witaj ponownie
+    bv_premiere: Witaj w swojej strefie, %prenom%
+    bv_depuis: Od twojej ostatniej wizyty
+    bv_nouveautes: Nowości w Impact
+    bv_k_interview: Wywiad
+    bv_k_nouveau: Nowość
+    bv_k_article: Artykuł
+    bv_k_evt: Wydarzenie
+    bv_k_commu: Społeczność
+    bv_k_jeu: Gra dnia
+    bv_k_forum: Forum
+    bv_k_vote: Pytanie tygodnia
+    bv_k_annee: Podsumowanie 2026
+    bv_commu: "%n studentów ma już konto Impact, w tym %s w tym tygodniu."
+    bv_forum: "%n nowych dyskusji na forum w tym tygodniu."
+    bv_jeu: 'Zawód dnia czeka na ciebie: 2 minuty, 5 wskazówek.'
+    bv_vote: Twój głos w pytaniu tygodnia został policzony. Dzięki!
+    bv_annee: 'Twój rok z Impact jest gotowy: udostępnij go w relacji.'
+    bv_avec: z
+    lien_expire: 'Ten link wygasł: skrzynki uczelniane czasem otwierają go przed tobą, by go sprawdzić. Wpisz zamiast tego kod z tego samego e-maila albo poproś o nowy link.'
+    lien_invalide: 'Ten link już nie działa: skrzynki uczelniane czasem otwierają go przed tobą, by go sprawdzić. Wpisz zamiast tego kod z tego samego e-maila albo poproś o nowy link.'
+    mail_invalide: Wpisz poprawny adres e-mail.
+    envoi_en_cours: Wysyłanie…
+    trop_de_demandes: Za dużo żądań naraz. Poczekaj minutę i spróbuj ponownie.
+    erreur_envoi: Nie udało się wysłać linku. Sprawdź adres i spróbuj ponownie.
+    lien_envoye: 'Gotowe: sprawdź skrzynkę (%mail%). Kliknij link lub wpisz kod poniżej. Zajrzyj też do spamu.'
+    code_faux: Ten kod nie działa lub wygasł. Sprawdź adres e-mail albo poproś o nowy link.
+    code_court: Wpisz 6-cyfrowy kod z e-maila.
+    erreur_reseau: Nie można się teraz połączyć. Sprawdź sieć i spróbuj ponownie.
+    erreur_chargement: Nie udało się wczytać profilu. Odśwież stronę.
+    prenom_requis: Wpisz imię.
+    ecole_requise: Wybierz uczelnię.
+    annee_requise: Wybierz rok.
+    linkedin_invalide: Link do LinkedIn musi zaczynać się od https://www.linkedin.com/
+    cv_pas_pdf: CV musi być plikiem PDF.
+    cv_trop_gros: CV przekracza 5 MB. Zapisz lżejszy PDF i spróbuj ponownie.
+    enregistrement: Zapisywanie…
+    erreur_cv: Nie udało się zapisać CV. Spróbuj za chwilę.
+    erreur_enregistrement: Nie udało się zapisać profilu. Spróbuj za chwilę.
+    enregistre: Zapisano.
+    erreur_cv_ouvrir: Nie udało się otworzyć CV. Spróbuj za chwilę.
+    cv_retire: CV zostało usunięte.
+    deconnecte: Wylogowano. Do zobaczenia!
+    supprimer_confirmer: Tak, usuń wszystko
+    supprimer_attention: Kliknij jeszcze raz, by potwierdzić. Tego nie da się cofnąć.
+    supprimer_btn: Usuń konto
+    suppression_en_cours: Usuwanie…
+    compte_supprime: Twoje konto, profil i CV zostały usunięte. Możesz założyć nowe konto, kiedy chcesz.
+    erreur_suppression: Usuwanie nie powiodło się. Spróbuj ponownie albo napisz do nas, a my się tym zajmiemy.
+    champ_manquant: 'Brakuje: %champ%. Wszystkie pola są wymagane oprócz LinkedIn.'
+    cv_requis: Dodaj CV w PDF.
+    cand_retirer: Wycofaj
+    cand_retirer_ok: Aplikacja wycofana.
+    cand_erreur: Nie udało się wczytać aplikacji. Odśwież stronę.
+    cand_le: dnia
+    cand_statuts:
+      envoyee: Wysłano do Impact
+      transmise: Przekazano firmie
+      entretien: Rozmowa zaplanowana
+      retenue: Przyjęto
+      non_retenue: Nie wybrano
+    tete_label: Strefa członków
+    tete_bonjour: Cześć %prenom%
+    tete_titre: Twoja strefa Impact
+    tete_intro: Profil, CV i aplikacje, wszystko w jednym miejscu.
+    cv_choisir: Wybierz PDF
+    cv_remplacer: Zastąp innym PDF
+    cv_aucun: Nie wybrano pliku
+    cv_ok: Zapisano
+    cv_manque: Brakuje
+    pli_complet: Kompletne
+    pli_reste: "%n do uzupełnienia"
+    pli_reste_un: 1 do uzupełnienia
+    pli_visible: Widoczne dla firm
+    pli_invisible: Jeszcze niewidoczne
+    pli_facultatif: Opcjonalnie
+    pli_reponses: "%n/3 odpowiedzi"
+    google_erreur: Nie udało się uruchomić logowania Google. Spróbuj ponownie lub użyj e-maila.
+    fav_retirer: Usuń
+    q_ok: Dzięki! Twoje pytanie dotarło.
+    q_erreur: Nie udało się wysłać pytania. Spróbuj za chwilę.
+    q_court: Twoje pytanie jest trochę za krótkie.
+    q_nouvelle: Otrzymano
+    q_retenue: Wybrane do wywiadu
+    q_posee: Zadane w wywiadzie
+    q_retirer: Usuń
+    parrain_copie: Link skopiowany!
+    b_premier: Pierwsza wiadomość
+    b_parrain: Polecający
+    b_utile: 10 pomocnych odpowiedzi
+    b_ambassadeur: Ambasador
+    b_equipe: Zespół Impact
+    b_a_gagner: Odznaka do zdobycia
+    b_verifie: Zweryfikowany profil
+    reponses_forum: odpowiedzi
+    oui: Tak
+    non: Nie
+    cand_suivi: Postęp
+    cand_etapes:
+    - Wysłano
+    - Przekazano
+    - Wywiad
+    - Odpowiedź
+masquee:
+  label: Wkrótce
+  titre: Ta sekcja wkrótce wróci
+  intro: Pracujemy nad tym za kulisami. Tymczasem obejrzyj wszystkie nasze wywiady wideo.
+merci:
+  label: Wysłano
+  titre: Dzięki, dostaliśmy twoją wiadomość
+  intro: Zespół Impact ESTP wkrótce się do ciebie odezwie.
+  vivier: Witaj w puli talentów Impact. Odezwiemy się, gdy tylko oferta będzie pasować do tego, czego szukasz.
+  newsletter: 'Gotowe: następny newsletter trafi prosto do twojej skrzynki.'
+  equipe: Twoja aplikacja dotarła. Wkrótce się odezwiemy, by o niej porozmawiać.
+  contact: Twoja wiadomość dotarła. Wkrótce odpowiemy na podany adres.
+  question: Twoje pytanie dotarło. Wkrótce się odezwiemy, e-mailem, jeśli zostawiłeś adres.
+erreur:
+  label: Błąd 404
+  titre: Ta strona przeniosła się na inną budowę
+  intro: 'Szukaliśmy wszędzie, nawet pod stropem. Link jest pewnie nieaktualny: wśród naszych wywiadów na pewno znajdziesz coś dla siebie.'
+evenements:
+  label: Kalendarz
+  titre: Wydarzenia budownictwa i energetyki
+  intro: 'Targi, studenckie targi pracy, konferencje: najważniejsze daty branży we Francji, by poznać rekruterów, zobaczyć innowacje z bliska i znaleźć staż.'
+  agenda_label: Kalendarz branży
+  agenda_titre: Nadchodzące wydarzenia
+  impact_label: Organizuje Impact
+  impact_titre: Nasze wydarzenia
+  impact_vide: 'Nasze pierwsze wydarzenia są w drodze: rozmowy o karierze, pokazy wywiadów i spotkania z naszymi gośćmi.'
+  impact_proposer: Zorganizuj z nami wydarzenie
+  impact_cta: Chcesz zorganizować z nami rozmowę, pokaz albo wizytę na budowie?
+  ajouter_label: Brakuje wydarzenia?
+  ajouter_titre: Organizujesz wydarzenie?
+  ajouter_texte: 'Targi pracy, targi branżowe, konferencja, wizyta na budowie: jeśli dotyczy budownictwa lub energetyki, napisz do nas, a dodamy je do kalendarza.'
+  ajouter_bouton: Zaproponuj wydarzenie
+  filtres_aria: Filtruj wydarzenia
+  filtre_type: Typ
+  filtre_theme: Temat
+  filtre_ville: Miasto
+  filtre_periode: Kiedy
+  filtre_recherche: Szukaj
+  recherche_placeholder: Nazwa, miasto, organizator…
+  tous: Wszystkie
+  tous_themes: Wszystkie tematy
+  toutes_villes: Wszystkie miasta
+  toute_periode: Dowolna data
+  periode_30: W ciągu 30 dni
+  periode_90: W ciągu 3 miesięcy
+  etudiants_seulement: Otwarte dla studentów
+  gratuit_seulement: Wstęp wolny
+  organises_impact: Organizuje Impact
+  types:
+    salon: Targi
+    conference: Konferencja
+    forum-etudiant: Targi pracy
+    concours: Konkurs
+    job-dating: Job dating
+    portes-ouvertes: Dzień otwarty
+  types_pluriel:
+    salon: Targi
+    conference: Konferencje
+    forum-etudiant: Targi pracy
+    concours: Konkursy
+    job-dating: Job datingi
+    portes-ouvertes: Dni otwarte
+  themes:
+    construction: Budownictwo
+    travaux-publics: Infrastruktura
+    energie: Energetyka
+    immobilier: Nieruchomości
+    ville-durable: Zrównoważone miasto
+    architecture: Architektura
+  publics:
+    etudiants: Dla studentów
+    professionnels: Profesjonaliści
+    tous: Otwarte dla wszystkich
+  entrees:
+    gratuit: Bezpłatne
+    payant: Płatne
+    sur-inscription: Bezpłatne z rejestracją
+    variable: Cena zależna od profilu
+    reserve-ecole: Tylko studenci uczelni
+  evt_1: nadchodzące wydarzenie
+  evt_n: nadchodzące wydarzenia
+  aucun: Żadne wydarzenie nie pasuje do tego wyboru.
+  reinitialiser: Wyczyść filtry
+  site_officiel: Oficjalna strona
+  ajouter_agenda: Dodaj do kalendarza
+  google_agenda: Google Calendar
+  ics: Apple, Outlook (.ics)
+  pour_toi: 'Dla ciebie:'
+  organise_par: Organizator
+  passes_voir: Pokaż też minione wydarzenia
+  passe: Minione
+  en_cours: Teraz
+  impact_badge: Impact
+  avertissement: Kalendarz sprawdzony %date%.
+  du_au: od %debut% do %fin%
+  le: "%date%"
+  accueil_label: Kalendarz
+  accueil_titre: Nadchodzące wydarzenia
+  accueil_intro: Targi, targi pracy i konferencje budownictwa i energetyki, by spotkać rekruterów osobiście.
+  accueil_tout: Pełny kalendarz
+annuaire:
+  filtres_aria: Sortuj i filtruj firmy
+  trier: Sortuj
+  tri_az: A do Z
+  tri_za: Z do A
+  relation: Relacja
+  reseau: Sieć Impact
+  reseau_aide: Firmy, z którymi nagrywaliśmy lub będziemy nagrywać
+  partenaire: Partnerzy
+  partenaire_aide: Firmy, które wspierają Impact
+  relais: Obecne na stronie
+  relais_aide: Firmy, których oferty udostępniamy
+  partenaire_tag: Partner
+  bientot_tag: "%type% wkrótce"
+  interview: Wywiad
+  toutes: Wszystkie
+  publiee: Wywiad online
+  post_prod: W montażu
+  a_venir: Nagranie wkrótce
+  zone: Siedziba
+  toutes_zones: Wszystkie obszary
+  siege: 'Siedziba:'
+  un: firma
+  "n": firmy
+  aucune: Żadna firma nie pasuje do tego wyboru.
+  reinitialiser: Pokaż wszystko
+  zones:
+    ile-de-france: Île-de-France
+    hauts-de-france: Hauts-de-France
+    grand-est: Grand Est
+    normandie: Normandia
+    bretagne: Bretania
+    pays-de-la-loire: Pays de la Loire
+    centre-val-de-loire: Centre-Val de Loire
+    bourgogne-franche-comte: Burgundia-Franche-Comté
+    nouvelle-aquitaine: Nowa Akwitania
+    occitanie: Oksytania
+    auvergne-rhone-alpes: Owernia-Rodan-Alpy
+    provence-alpes-cote-d-azur: Prowansja-Alpy-Lazurowe Wybrzeże
+    corse: Korsyka
+    outre-mer: Francuskie terytoria zamorskie
+    italie: Włochy
+    suisse: Szwajcaria
+    allemagne: Niemcy
+    espagne: Hiszpania
+    belgique: Belgia
+    royaume-uni: Wielka Brytania
+    canada: Kanada
+    etats-unis: Stany Zjednoczone
+podcast:
+  label: Podcast audio
+  titre: Wywiady, gdziekolwiek słuchasz
+  intro: 'Nasze wywiady ukazują się w wersji audio na Spotify, Deezer i Amazon Music: na metro, budowę albo między dwoma egzaminami.'
+  bientot: wkrótce
+  note: Używasz innej aplikacji?
+  rss: Kanał RSS
+  pochette_alt: 'Okładka podcastu Impact ESTP: logo Impact ESTP i Bâti, maskotka, w kasku'
+  carte_label: Na Spotify, Deezer i Amazon Music
+  carte_titre: Impact ESTP, podcast
+  carte_texte: Nasze wywiady w wersji audio. Nowe odcinki w miarę nagrywania.
+  dernier: Najnowszy odcinek
+  rythme: Dwa nowe odcinki w tygodniu, we wtorki i piątki.
+  lecteur_btn: Słuchaj na stronie
+  lecteur_note: Odtwarzacz Spotify ładuje się tylko po kliknięciu (Spotify może wtedy zapisać pliki cookie).
+  lecteur_titre: Odtwarzacz podcastu Impact ESTP
+  spotify_btn: Słuchaj na Spotify
+  bande_titre: Impact ESTP, także jako podcast
+  bande_texte: Nasze wywiady w wersji audio, na Spotify, Deezer i Amazon Music.
+  bande_ep_titre: Ten wywiad jest też podcastem
+  bande_ep_texte: 'Cała rozmowa, bez ekranu: idealna na metro albo budowę.'
+  bande_co_titre: "%nom% w podcaście"
+  bande_co_texte: Wywiad w wersji audio, na Spotify, Deezer i Amazon Music.
+  tous_episodes: Wszystkie odcinki
+  episodes_label: Wywiady w wersji audio
+  episodes_titre: Każdy wywiad jako podcast
+  episodes_intro: 'Cała rozmowa, bez obrazu: droga zawodowa gościa, projekty i rady dla studentów.'
+  episodes_vide: Pierwsze odcinki audio już wkrótce. Tymczasem wszystkie wywiady są na wideo.
+  voir_videos: Oglądaj wywiady wideo
+  ecouter_btn: Słuchaj
+  chroniques_label: Felieton audio
+  chroniques_titre: Felieton Érica
+  chroniques_intro: 'Impact ESTP przedstawia felieton szybki jak nokautujący cios: kilka minut, jeden temat z budownictwa lub energetyki, zero żargonu.'
+  chroniques_vide: Felietony audio są w przygotowaniu. Tymczasem wszystkie nasze wywiady są na wideo.
+  par: 'autor:'
+  chroniquer: "<b>Też masz mocny cios?</b> Zaproponuj temat: pomożemy ci go napisać i nagrać. Rękawice nie są w zestawie."
+  chroniquer_btn: Zaproponuj felieton
+appli:
+  bouton: Zainstaluj aplikację
+  label: Aplikacja
+  titre: Impact ESTP w twojej kieszeni
+  intro: 'Nie potrzeba sklepu z aplikacjami: strona instaluje się jak aplikacja, z ikoną na ekranie głównym. Za darmo, bez konta.'
+  direct: Zainstaluj teraz
+  deja: Aplikacja jest zainstalowana na tym urządzeniu. Miłego korzystania!
+  comment: Jak ją zainstalować
+  note: Aplikacja pokazuje te same treści co strona, zawsze aktualne.
+  appareils:
+  - t: iPhone i iPad
+    etapes:
+    - Otwórz impactestp.fr w Safari.
+    - Dotknij przycisku Udostępnij (kwadrat ze strzałką w górę), czasem w menu „⋯”.
+    - Wybierz „Do ekranu początkowego”, a potem „Dodaj”.
+  - t: Android
+    etapes:
+    - Otwórz impactestp.fr w Chrome.
+    - Dotknij menu ⋮ w prawym górnym rogu.
+    - Wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.
+  - t: Komputer
+    etapes:
+    - Otwórz impactestp.fr w Chrome lub Edge.
+    - Kliknij ikonę instalacji po prawej stronie paska adresu.
+    - Potwierdź przyciskiem „Zainstaluj”.
+recherche:
+  bouton: Szukaj
+  titre: Szukaj na stronie
+  placeholder: Wywiad, firma, zawód, miasto…
+  fermer: Zamknij
+  aucun: Brak wyników dla
+  proches: Brak wyników ze wszystkimi tymi słowami, oto najbliższe
+  guillemets:
+  - "„"
+  - "”"
+  un: wynik
+  plusieurs: wyniki
+  chargement: Ładowanie…
+  erreur: Nie udało się wczytać wyszukiwarki. Sprawdź połączenie i spróbuj ponownie.
+  annuler: Anuluj
+  rapide: Szybki dostęp
+  meilleur: Najlepszy wynik
+  groupes:
+    interview: Wywiady
+    venir: Wkrótce
+    entreprise: Firmy
+    offre: Oferty staży i pracy
+    evenement: Wydarzenia
+    article: Artykuły
+    page: Strony serwisu
+    profil: Studenci szukający stażu
+  touches:
+    naviguer: nawiguj
+    ouvrir: otwórz
+    fermer: zamknij
+  types:
+    page: Strona
+    interview: Wywiad
+    interview_venir: Nadchodzący wywiad
+    interview_montage: W montażu
+    entreprise: Firma
+    offre: Oferta
+    evenement: Wydarzenie
+    article: Artykuł
+    profil: Profil studenta
+amis:
+  label: Koła partnerskie
+  titre: Nasze koła partnerskie
+  intro: Rozkręcają budownictwo w ESTP. Pozdrów ich od nas.
+  decouvrir: Poznaj %nom%
+  pied: 'Koło partnerskie:'
+  pied_n: 'Koła partnerskie:'
+partenaires:
+  label: Dla firm
+  titre: Pokaż swoje zawody przyszłym inżynierom i zatrudniaj ich
+  intro: Impact ESTP to medium wideo studentów ESTP, wiodącej francuskiej szkoły inżynierskiej w dziedzinie budownictwa i energetyki. Opowiadamy o waszych zawodach w wywiadach i pokazujemy wasze oferty studentom, którzy je obsadzą.
+  rdv: Umów rozmowę
+  voir_interview: Obejrzyj wywiad
+  pourquoi_label: Dlaczego Impact
+  pourquoi_titre: Co zyskujesz
+  pourquoi:
+  - l: Ukierunkowana widoczność
+    t: Bądź widoczny dla tych, których chcesz zatrudnić
+    p: 'Nasi widzowie to studenci inżynierii i młodzi absolwenci z budownictwa i energetyki: twoi przyszli stażyści i inżynierowie, a nie przypadkowa publiczność.'
+  - l: Trwałe treści
+    t: Film, który działa przez cały rok
+    p: Targi pracy trwają jeden dzień. Wywiad zostaje online, jest udostępniany na LinkedIn i pojawia się w Google. Możesz też wykorzystać go we własnych kanałach.
+  - l: Rekrutacja
+    t: Bezpośredni dostęp do talentów
+    p: Twoje oferty trafiają najpierw do puli talentów Impact, a my przedstawiamy ci zmotywowanych kandydatów, zawsze za zgodą studentów.
+  chiffres_label: W liczbach
+  chiffres_titre: Szybko rosnąca publiczność
+  chiffres_aria: Impact ESTP w liczbach
+  formats_label: Nasze formaty
+  formats_titre: Cztery sposoby współpracy
+  formats_texte: Każda propozycja jest wyceniana indywidualnie, w zależności od tego, co chcesz pokazać i jakich profili szukasz.
+  confiance_label: Referencje
+  confiance_titre: Współpracują z nami
+  confiance: "<b>Zaufali nam.</b> MAF (Mutuelle des Architectes Français) jest naszym rocznym partnerem. Kaufman &amp; Broad zamówił serię filmów, Eiffage Route wywiad studyjny ze swoim dyrektorem technicznym, a Contech France jest partnerem Impact ESTP."
+  micro: Byli przed naszym mikrofonem
+  exemples_label: Przykłady
+  exemples_titre: Nasze najnowsze wywiady
+  exemples_tout: Wszystkie wywiady
+  fin: "<b>Porozmawiajmy o twoim projekcie.</b> Wystarczy 15-minutowa rozmowa wideo, by zobaczyć, co możemy zrobić razem."
+  annuaire: Zobacz katalog firm
+postuler:
+  un_clic: Aplikuj jednym kliknięciem
+  evt_y_aller: Będę
+  evt_y_vais: "✓ Będę"
+  evt_rappel: Dzień wcześniej dostaniesz przypomnienie e-mailem.
+  forum_titre: Co mówią studenci
+  forum_texte: Widoczne tylko dla zalogowanych studentów, nigdy dla firmy. Anonimowe wiadomości, sprawdzane przez Impact.
+  forum_vide: Żaden student nie pisał jeszcze o %nom%. Byłeś tam na stażu? Podziel się doświadczeniem.
+  forum_partager: Podziel się doświadczeniem
+  forum_reponses: odpowiedzi
+  fav_ajouter: Dodaj do ulubionych
+  fav_enleve: Usuń z ulubionych
+  panneau_titre: Twoja aplikacja do %cible%
+  panneau_texte: Wysyłamy twój profil Impact i CV. Impact przekazuje je firmie i informuje cię w Moim profilu.
+  message: Dlaczego ta firma? (opcjonalnie)
+  message_exemple: Co cię przyciąga, stanowisko, na które celujesz…
+  idee: Twój pomysł na ulepszenie firmy (opcjonalnie)
+  idee_exemple: Proces, narzędzie, usługa… nawet mały pomysł się liczy.
+  envoyer: Wyślij aplikację
+  annuler: Anuluj
+  envoi: Wysyłanie…
+  ok: Wysłano! Śledź swoją aplikację w Moim profilu.
+  deja: Aplikacja wysłana
+  profil_incomplet: 'Najpierw uzupełnij profil (imię, uczelnia, CV): to idzie razem z twoją aplikacją.'
+  completer: Uzupełnij profil
+  voir_mes: Zobacz moje aplikacje
+  fait_titre: Aplikacja wysłana ✓
+  fait_texte: 'Twój profil i CV są w drodze do %cible%. Co dalej:'
+  fait_e1: Impact sprawdza twoją aplikację w ciągu 2 dni roboczych.
+  fait_e2: Jeśli pasuje, przekazujemy ją do %cible%, a ty dostajesz e-mail.
+  fait_e3: Śledzisz każdy krok w Moim profilu, aż firma odpowie.
+  autres_offres: Zobacz więcej ofert
+  erreur: Nie udało się wysłać aplikacji. Spróbuj za chwilę.
+  session: Twoja sesja wygasła. Zaloguj się ponownie w Moim profilu i wróć tutaj.
+  creer_compte: 'By aplikować, załóż konto studenta: to nic nie kosztuje i zajmuje minutę.'
+  creer_compte_lien: Załóż konto
+  se_reconnecter: Zaloguj się ponownie
+espace_entreprise:
+  api_titre: Klucz API
+  api_texte: Twoje oferty trafiają do Impact same.
+  api_doc: Jak to działa
+  api_creer: Utwórz klucz API
+  api_copier: Kopiuj
+  api_une_fois: 'Zachowaj go w bezpiecznym miejscu: nie zostanie pokazany ponownie.'
+  label: Strefa firmy
+  titre: Znajdź przyszłych stażystów i inżynierów
+  intro: Profile studentów z puli talentów Impact, ich CV i aplikacje, które ci wysyłają, w jednym miejscu.
+  contenu_label: Firma
+  contenu_titre: Co zawiera strefa
+  contenu:
+  - 'Profile studentów, którzy zgadzają się być przedstawieni firmom: uczelnia, rok, specjalizacja, dostępność, lokalizacja.'
+  - Ich CV jednym kliknięciem, z filtrami według specjalizacji, roku i rodzaju umowy.
+  - Aplikacje jednym kliknięciem, które wysyłają ci z naszych wywiadów i twoich ofert, ze śledzeniem statusu.
+  - 'Przycisk „Interesuje mnie”: zespół Impact organizuje kontakt.'
+  reserve: Dostęp zarezerwowany dla firm partnerskich Impact ESTP.
+  bientot: Strefa firmy rusza już wkrótce. Tymczasem porozmawiajmy o twoich potrzebach rekrutacyjnych.
+  rdv: Umów spotkanie
+  voir_offres: Zobacz naszą ofertę
+  connexion_titre: Zaloguj się lub załóż konto
+  connexion_texte: 'Bez hasła: wpisz służbowy e-mail, dostaniesz link, klikasz i jesteś zalogowany.'
+  mail_pro: Służbowy e-mail
+  mail_exemple: imie.nazwisko@firma.com
+  envoyer_lien: Wyślij mi link logowania
+  connexion_note: Zakładając konto, zgadzasz się, by stowarzyszenie Impact ESTP przechowywało twoje dane kontaktowe, jak opisano w <a href="%lien%">polityce prywatności</a>.
+  connecte: Zalogowano
+  deconnexion: Wyloguj się
+  demande_titre: Poproś o dostęp
+  demande_texte: Przedstaw się w kilku zdaniach. Zespół Impact zatwierdza każde konto ręcznie, zwykle w ciągu 48 godzin.
+  champ_entreprise: Firma
+  champ_site: Strona internetowa (opcjonalnie)
+  champ_contact: Imię i nazwisko
+  champ_fonction: Stanowisko
+  champ_fonction_exemple: Rekruter, kierownik budowy…
+  champ_tel: Telefon
+  evts_titre: Twoje wydarzenia
+  champ_besoin: Twoje potrzeby (opcjonalnie)
+  champ_besoin_exemple: Staże dyplomowe w robotach publicznych, studenci dualni w biurach projektowych, regiony…
+  demander: Wyślij prośbę
+  onglets_aria: Twoja strefa
+  onglet_vivier: Pula talentów
+  onglet_cand: Otrzymane aplikacje
+  onglet_interets: Oznaczone profile
+  f_texte: Szukaj
+  f_texte_exemple: Miasto, uczelnia, słowo kluczowe…
+  f_toutes: Wszystkie
+  f_tout: Wszystkie
+  vivier_vide: Żaden profil nie pasuje jeszcze do tych filtrów. Pula talentów rośnie co tydzień.
+  cand_texte: 'Aplikacje jednym kliknięciem, które przekazał ci zespół Impact. Aktualizuj ich status: student widzi go w swojej strefie.'
+  cand_vide: Brak przekazanych aplikacji.
+  interets_texte: Profile, przy których kliknąłeś „Interesuje mnie”. Zespół Impact skontaktuje was ze sobą.
+  interets_vide: Nie oznaczyłeś jeszcze żadnego profilu.
+  onglet_page: Moja strona
+  page_texte: 'Twoja strona w Impact ESTP: dodajemy logo i krótki opis. Resztę uzupełniasz ty, sekcja po sekcji. Pusta sekcja nie pojawia się na stronie.'
+  page_voir: Zobacz moją stronę
+  stats_vues: Wyświetlenia
+  stats_clics: Kliknięcia
+  stats_cand: Aplikacje
+  stats_abonnes: Obserwujący
+  stats_periode: Ostatnie 30 dni · widzisz to tylko ty
+  page_questions: Pytania studentów
+  page_questions_texte: Pytania, które studenci zadają na twojej stronie, po sprawdzeniu przez zespół Impact. Twoja odpowiedź pojawia się zaraz pod pytaniem.
+  page_questions_vide: Brak opublikowanych pytań.
+  js:
+    tel_invalide: Wpisz poprawny numer telefonu.
+    evt_retirer: Usuń
+    evt_confirmer: Potwierdź
+    evt_ok: Opublikowano.
+    evt_erreur: Nie udało się. Spróbuj ponownie.
+    api_copiee: Skopiowano.
+    api_trop: Masz już 5 aktywnych kluczy. Napisz do nas, by usunąć jeden.
+    api_erreur: Nie udało się utworzyć klucza. Spróbuj ponownie.
+    verifie: Zweryfikowane przez Impact
+    lien_expire: Ten link logowania wygasł. Poproś o nowy poniżej.
+    lien_invalide: Ten link logowania już nie działa. Poproś o nowy poniżej.
+    mail_invalide: Wpisz poprawny adres e-mail.
+    envoi_en_cours: Wysyłanie…
+    trop_de_demandes: Za dużo żądań naraz. Poczekaj minutę i spróbuj ponownie.
+    erreur_envoi: Nie udało się wysłać linku. Sprawdź adres i spróbuj ponownie.
+    lien_envoye: 'Gotowe: sprawdź skrzynkę (%mail%) i kliknij link. Zajrzyj też do spamu.'
+    erreur_reseau: Nie można się teraz połączyć. Sprawdź sieć i spróbuj ponownie.
+    erreur_chargement: Nie udało się wczytać puli talentów. Odśwież stronę.
+    erreur_enregistrement: Nie udało się wysłać prośby. Spróbuj za chwilę.
+    erreur_action: Nie udało się. Spróbuj za chwilę.
+    erreur_cv: Nie udało się otworzyć CV. Spróbuj za chwilę.
+    champ_manquant: 'Brakuje: %champ%.'
+    site_invalide: Strona musi zaczynać się od https://
+    deconnecte: Wylogowano. Do zobaczenia!
+    bonjour: Strefa %entreprise%
+    eleve_label: Konto studenta
+    eleve_titre: To jest konto studenta
+    eleve_texte: Dla firmy zaloguj się innym adresem e-mail.
+    attente_label: Prośba otrzymana
+    attente_titre: Twoja prośba jest rozpatrywana
+    attente_texte: Zespół Impact zatwierdza każde konto ręcznie, zwykle w ciągu 48 godzin. Dostaniesz e-mail, gdy tylko będzie gotowe.
+    refuse_label: Prośba odrzucona
+    refuse_titre: Nie mogliśmy zatwierdzić tego konta
+    refuse_texte: Jeśli uważasz, że to pomyłka, napisz do nas, a wyjaśnimy to razem.
+    sans_acces_label: Konto zatwierdzone
+    sans_acces_titre: Dostęp do puli talentów jest częścią naszej oferty
+    sans_acces_texte: Twoje konto jest gotowe. Profile, CV i aplikacje są dostępne dla firm partnerskich Impact ESTP. Porozmawiajmy.
+    fin_label: Dostęp wygasł
+    fin_titre: Twój dostęp do puli talentów wygasł
+    fin_texte: Twój dostęp wygasł %date%. By go przedłużyć, wystarczy odnowić partnerstwo.
+    erreur_label: Ups
+    erreur_titre: Nie udało się wczytać konta
+    erreur_texte: Odśwież stronę. Jeśli problem się powtarza, napisz do nas.
+    acces_ok: Dostęp do puli talentów otwarty.
+    acces_jusqu: Dostęp do puli talentów otwarty do %date%.
+    n_profil: "%n% profil"
+    n_profils: "%n% profile"
+    des: Od %date%
+    lire_plus: Czytaj dalej
+    q_pourquoi: Mocne strony
+    q_specialite: Wymarzona specjalizacja
+    q_apprendre: Jak chce się rozwijać
+    cand_message: Dlaczego ty
+    cand_idee: Pomysł dla twojej firmy
+    lire_moins: Pokaż mniej
+    voir_cv: Zobacz CV
+    interesse: Interesuje mnie
+    interesse_fait: Prośba o kontakt wysłana
+    interesse_ok: 'Zanotowano: zespół Impact skontaktuje cię z %prenom%.'
+    signale_le: Oznaczono %date%
+    cand_pour: Aplikacja do %cible%, %date%
+    statut: Status
+    statut_ok: 'Status zaktualizowany: %prenom% widzi go w swojej strefie.'
+    ecrire: Napisz
+    statuts:
+      transmise: Otrzymano
+      entretien: Rozmowa zaplanowana
+      retenue: Przyjęto
+      non_retenue: Nie wybrano
+    page_sans_vivier: 'Twoja strona należy do ciebie: uzupełnij ją poniżej. Dostęp do puli talentów jest częścią naszej oferty partnerskiej.'
+    page_vivier_fini: Twój dostęp do puli talentów wygasł %date%. Nadal możesz edytować stronę.
+    page_rempli: Online
+    page_vide: Pusta
+    page_champ_titre: Tytuł (opcjonalnie)
+    page_champ_titre_aide: Zostaw puste, by zachować proponowany tytuł.
+    page_champ_texte: Tekst
+    page_aide_texte: Zostaw pustą linię między akapitami. Dla listy zaczynaj każdą linię od „-”.
+    page_aide_chiffres: Jedna liczba na linię, np. „2500 — pracowników”.
+    page_champ_lien: Link (opcjonalnie)
+    page_champ_lien_texte: Tekst przycisku
+    page_champ_lien_texte_ex: Poznaj nasze zawody
+    page_enregistrer: Zapisz
+    page_vider: Wyczyść sekcję
+    page_enregistre: 'Zapisano: jest już na twojej stronie.'
+    page_vide_ok: 'Sekcja wyczyszczona: nie pojawia się już na twojej stronie.'
+    page_lien_invalide: Link musi zaczynać się od https://
+    page_q_le: Zadane %date%
+    page_q_reponse: Twoja odpowiedź
+    page_q_publier: Opublikuj odpowiedź
+    page_q_modifier: Edytuj odpowiedź
+    page_q_ok: Odpowiedź opublikowana pod pytaniem.
+    page_q_retiree: Odpowiedź usunięta.
+    page_abonne: "%n% student obserwuje twoją firmę"
+    page_abonnes: "%n% studentów obserwuje twoją firmę"
+    page_en_relecture: "%n% pytań sprawdza Impact"
+    page_pas_prete: Wkrótce będziesz mógł edytować swoją stronę.
+    page_types:
+      actu:
+        titre: Nasze aktualności
+        aide: 'Coś do udostępnienia: startujący projekt, nagroda, kampania rekrutacyjna. Data aktualizacji jest widoczna.'
+        exemple: Otwieramy 15 staży dyplomowych na wrzesień.
+      journee:
+        titre: Dzień z nami
+        aide: Opisz codzienność młodego inżyniera lub stażysty.
+        exemple: 7:30, odprawa BHP na budowie…
+      metiers:
+        titre: Nasze zawody
+        aide: Zawody wykonywane w twojej firmie, w kilku linijkach.
+        exemple: |-
+          - Kierownik budowy
+          - Inżynier ds. metod
+          - Kierownik projektu
+      projets:
+        titre: Nasze sztandarowe projekty
+        aide: Dwa lub trzy projekty, z których jesteście dumni.
+        exemple: Renowacja dworca …
+      profils:
+        titre: Kogo szukamy
+        aide: 'Uczelnie, specjalizacje, cechy: co robi dla was różnicę.'
+        exemple: Ciekawi świata studenci, którzy lubią pracę w terenie…
+      recrutement:
+        titre: Jak rekrutujemy
+        aide: Etapy, terminy, okresy rekrutacji, wskazówki dla kandydatów.
+        exemple: |-
+          1. Aplikacja online
+          2. Rozmowa z HR…
+      chiffres:
+        titre: Kluczowe liczby
+        aide: Wasze kluczowe liczby.
+        exemple: |-
+          2500 — pracowników
+          120 — stażystów rocznie
+      rencontrer:
+        titre: Gdzie nas spotkać
+        aide: Targi pracy, wizyty na budowach, rozmowy, dni otwarte.
+        exemple: Targi pracy ESTP, 12 lutego, stoisko 24
+      liens:
+        titre: Więcej informacji
+        aide: Strona kariery, film, broszura.
+        exemple: Wszystkie nasze oferty są na naszej stronie kariery.
+forum:
+  label: Forum studentów
+  titre: Forum studentów
+  intro: 'Wskazówki o stażach, rady przed rozmową, życie na uczelni: studenci pomagają studentom. Anonimowo i niewidocznie dla firm.'
+  ferme_titre: Tylko dla studentów
+  ferme_texte: Forum jest otwarte dla studentów z kontem Impact.
+  ferme_btn: Załóż konto lub zaloguj się
+  nouveau: Nowy temat
+  tout: Wszystkie
+  rubriques:
+    bons-plans: "\U0001F4A1 Wskazówki o stażach"
+    entretiens: "\U0001F3A4 Rozmowy i rady"
+    vie-ecole: "\U0001F393 Życie na uczelni"
+    questions-pros: "\U0001F477 Pytania do profesjonalistów"
+    entreprises: "\U0001F3E2 Firmy"
+  f_rubrique: Kategoria
+  f_entreprise: Dotyczy firmy
+  f_entreprise_aucune: Żadnej konkretnej
+  f_titre: Tytuł
+  f_titre_ex: 'Np.: staż na 2. roku u wykonawcy, jakieś rady?'
+  f_texte: Twoja wiadomość
+  f_texte_ex: Opowiedz swoją historię, zadaj pytanie, podziel się wskazówką…
+  f_publier: Udostępnij
+  f_annuler: Anuluj
+  f_attente_note: Wiadomości o firmie są sprawdzane przez Impact przed publikacją (zwykle w ciągu 48 godzin).
+  charte_titre: Zasady forum
+  charte:
+  - 'Bądź życzliwy: krytykuj sytuacje, nigdy ludzi.'
+  - Żadnych nazwisk współpracowników, opiekunów czy studentów i żadnych poufnych informacji o firmie.
+  - Żadnych reklam, spamu ani nielegalnych treści.
+  - Wiadomość zgłoszona przez 3 studentów jest ukrywana, a potem sprawdzana przez Impact.
+  - 'Twoja anonimowość jest chroniona: widoczne są tylko rok i kierunek z twojego profilu.'
+  js:
+    eleve: Student
+    toi: Ty
+    auteur_sujet: Autor tematu
+    badge_equipe: Zespół Impact
+    badge_ambassadeur: Ambasador
+    badge_parrain: Polecający
+    badge_utile: 10 pomocnych odpowiedzi
+    reponses: odpowiedzi
+    repondre: Odpowiedz
+    reponse_ex: Twoja odpowiedź…
+    envoyer: Wyślij
+    signaler: Zgłoś
+    signale: Zgłoszono, dzięki
+    utile: Pomocne
+    retour: "← Wszystkie tematy"
+    en_attente: Czeka na sprawdzenie przez Impact
+    masque: Ukryte po zgłoszeniach
+    vide: Nie ma tu jeszcze tematów. Na budowie cisza… aż za cicho. Rozpocznij rozmowę!
+    plus: Zobacz więcej tematów
+    erreur: Coś poszło nie tak. Spróbuj za chwilę.
+    trop: 'Ostatnio dużo publikowałeś: spróbuj ponownie za godzinę.'
+    titre_court: Tytuł jest za krótki (minimum 5 znaków).
+    texte_court: Wiadomość jest za krótka (minimum 10 znaków).
+    publie: Opublikowano!
+    publie_attente: Dzięki! Twoja wiadomość pojawi się po sprawdzeniu przez Impact.
+    reponse_pro: Odpowiedź profesjonalisty
+    introuvable: Ten temat nie istnieje lub nie jest już widoczny.
+    il_y_a: ''
+    min: min temu
+    h: godz. temu
+    j: dni temu
+    maintenant: przed chwilą
+    avec_entreprise: O nas
+jeu:
+  pitch: Za 5 wskazówkami kryje się zawód z budownictwa lub energetyki. Odgadnij go jak najszybciej.
+  regle_indices: wskazówek maks.
+  regle_choix: odpowiedzi
+  regle_minutes: minuty
+  commencer: Graj
+  chrono: Czas
+  c_etait: Zawód dnia
+  temps: 'Czas: {t}'
+  serie: "Seria: {n} dni \U0001F525"
+  cote_texte: Odgadnij zawód w 5 wskazówkach. 2 minuty, codziennie.
+  label: Gra dnia
+  titre: Tajemniczy zawód
+  intro: 'Codziennie jeden zawód z budownictwa lub energetyki. Jedna wskazówka naraz: odgadnij go jak najmniejszą liczbą wskazówek.'
+  consigne: Wybierz zawód. Każda zła odpowiedź odsłania nową wskazówkę.
+  choix_aria: Możliwe odpowiedzi
+  indice: Wskazówka
+  gagne_1: Za pierwszym razem! Minąłeś się z powołaniem rekrutera.
+  gagne: Brawo, odgadnięte w {k} próbach.
+  perdu: 'Nie dziś. Nawet najlepszym zdarza się zepsuć betonowanie. To był:'
+  partager: Udostępnij wynik
+  voir_itw: Obejrzyj wywiad o tym zawodzie
+  copie: 'Wynik skopiowany: wklej go w relacji, na LinkedIn albo znajomym.'
+  partage_gagne: odgadnięte w {k}/5
+  partage_perdu: nieodgadnięte
+  demain: Następny zawód za
+  stats_titre: Twoje statystyki
+  st_joues: "\U0001F3AE Rozegrane"
+  st_gagnes: "\U0001F3AF Skuteczność"
+  st_serie: "\U0001F525 Obecna seria"
+  st_record: "\U0001F3C6 Najlepsza seria"
+  stats_note: Twoje wyniki zostają na tym urządzeniu. Wracaj codziennie, by wydłużać serię.
+  sans_js: Gra potrzebuje JavaScriptu, by działać.
+  cote_titre: Tajemniczy zawód dnia
+  cote_btn: Graj
+annee:
+  cote_texte: 'Twoje podsumowanie 2026 na jednym obrazku do udostępnienia, plus wyzwanie #MyImpactYear.'
+  cote_btn: Zobacz mój rok
+  label: Podsumowanie 2026
+  titre: Twój rok z Impact
+  intro: 'Twoje aplikacje, wpisy, zaproszeni znajomi: twój rok na jednym obrazku, gotowy do udostępnienia w relacji lub na LinkedIn.'
+  ferme_titre: Zaloguj się, by zobaczyć swój rok
+  ferme_texte: Podsumowanie powstaje na podstawie twojego konta studenta.
+  ferme_btn: Zaloguj się
+  image_aria: Twój rok z Impact jako obrazek
+  partager_titre: Twój obrazek jest gotowy
+  partager_texte: Udostępnij go jako relację na Instagramie lub na LinkedIn. Na komputerze pobierz go, a potem opublikuj.
+  partager: Udostępnij obrazek
+  telecharger: Pobierz
+  telecharge: 'Obrazek pobrany: jest w pobranych plikach.'
+  partage_texte: 'Mój rok z Impact ESTP #MyImpactYear'
+  challenge_label: Wyzwanie
+  challenge_titre: "#MyImpactYear"
+  challenge_etapes:
+  - Udostępnij obrazek w relacji lub na LinkedIn przed 31 grudnia.
+  - 'Oznacz @impact.estp i dodaj #MyImpactYear.'
+  - Zaproś znajomych z roku swoim linkiem polecającym (w Moim profilu).
+  challenge_note: Udostępnimy najlepsze obrazki, a trzech najlepszych polecających wyróżnimy w styczniu.
+  jeu_texte: Każdy odgadnięty tajemniczy zawód liczy się w twoim podsumowaniu.
+  img_titre: Mój rok z Impact
+  img_titre_prenom: 'Rok: {prenom}'
+  img_mot: Mój rok w jednym słowie
+  mot_audace: Odwaga
+  mot_entraide: Zespół
+  mot_reseau: Sieć
+  mot_terrain: Teren
+  mot_curiosite: Ciekawość
+  mot_ambition: Ambicja
+  phrase_audace: 'Wysłane aplikacje, otwierające się drzwi: w tym roku poszedłem na całość.'
+  phrase_entraide: Dzieliłem się wskazówkami i pomagałem innym studentom na forum.
+  phrase_reseau: Wciągnąłem znajomych z roku w przygodę z Impact.
+  phrase_terrain: 'Targi, fora, spotkania: w tym roku wyszedłem w teren.'
+  phrase_curiosite: Poznałem zawody budownictwa i energetyki z każdej strony.
+  phrase_ambition: Moja przygoda z Impact się zaczyna. 2027 będzie moim rokiem.
+  t_candidatures: wysłane aplikacje
+  t_messages: wpisy na forum
+  t_utiles: odpowiedzi oznaczone jako pomocne
+  t_filleuls: zaproszeni znajomi
+  t_evenements: zaplanowane wydarzenia
+  t_favoris: zapisane ulubione
+  t_questions: pytania do gości
+  t_trouves: odgadnięte tajemnicze zawody
+  t_record: dni serii w grze
+  t_interviews: wywiadów opublikowanych przez Impact
+  t_entreprises: firm na stronie
+  t_evts_impact: wydarzeń w kalendarzu
+  hashtag: MyImpactYear
+verrou:
+  label: Tylko dla członków
+  titre: Czeka na ciebie %n% ofert
+  texte: Oferty staży i pracy są zarezerwowane dla zarejestrowanych studentów. Konto jest bezpłatne i zakładasz je w minutę, e-mailem lub przez Google.
+  btn: Załóż bezpłatne konto
+  connexion: Masz już konto? Zaloguj się
+outils:
+  compte_titre: Tylko dla zarejestrowanych studentów
+  compte_texte: 'Załóż bezpłatne konto (minuta, e-mailem lub przez Google), by wziąć udział: wybierzesz spośród wszystkich firm zarejestrowanych we Francji.'
+  compte_btn: Załóż bezpłatne konto
+  connexion: Masz już konto? Zaloguj się
+  erreur: Nie udało się. Spróbuj za chwilę.
+  erreur_eleve: Najpierw uzupełnij profil studenta (imię, uczelnia) w Moim profilu.
+  envoye: Zapisano, dzięki!
+  pilote: Pilotaż
+  c_label: Ranking Impact
+  c_titre: Ulubieni pracodawcy studentów
+  c_intro: Każdy student wybiera 3 firmy, w których marzy o stażu lub starcie kariery, spośród wszystkich firm zarejestrowanych we Francji. Ranking jest anonimowy i co roku zaczyna się od zera.
+  c_vote: Twoja trójka
+  c_rangs:
+  - 1. wybór
+  - 2. wybór
+  - 3. wybór
+  c_choisir: Wpisz nazwę firmy
+  c_btn: Zapisz moją trójkę
+  c_deja: Twoja trójka jest zapisana. Możesz ją zmienić do 31 grudnia.
+  c_doublon: Wybierz trzy różne firmy.
+  c_votants: Dotąd zagłosowało %n% studentów
+  c_seuil: Ranking pojawi się od 20 głosujących, żeby naprawdę coś znaczył. Brakuje %n% głosów!
+  c_pts: pkt
+  c_methode: 3 punkty za 1. wybór, 2 za 2., 1 za 3. Jeden głos na studenta rocznie.
+  c_resultats: Ranking
+  g_label: Barometr wynagrodzeń staży i pracy
+  g_titre: Ile płacą staże i pierwsza praca w budownictwie i energetyce?
+  g_intro: 'Wiarygodny barometr: tylko wynagrodzenia zgłoszone anonimowo przez zarejestrowanych studentów. Średnia jest publikowana dopiero od 3 zgłoszeń, by nikogo nie dało się rozpoznać.'
+  g_types:
+    ouvrier: Staż robotniczy
+    assistant: Staż asystencki (budowa lub biuro projektowe)
+    ingenieur: Staż inżynierski / dyplomowy
+    cesure: Rok przerwy
+    alternance: Studia dualne
+    emploi: Pierwsza praca (stała / terminowa)
+    vie: VIE (wolontariat międzynarodowy)
+  g_par_type: Według rodzaju stażu lub pracy
+  g_par_ent: Według firmy
+  g_col_type: Typ
+  g_col_ent: Firma
+  g_col_n: Zgłoszenia
+  g_col_moy: Średnia
+  g_col_med: Mediana
+  g_total: Łącznie %n% zgłoszeń
+  g_vide: Za mało zgłoszeń, by opublikować średnią. Dodaj swoje, to anonimowe.
+  g_mois_unite: "€ brutto / miesiąc"
+  g_f_titre: Zgłoś moje wynagrodzenie
+  g_f_entreprise: Firma
+  g_f_type: Staż lub praca
+  g_f_metier: Stanowisko
+  g_f_ville: Miasto
+  g_f_annee: Rok
+  g_f_mois: Czas trwania (miesiące, 24 dla stałej pracy)
+  g_f_montant: Miesięczne wynagrodzenie brutto (€)
+  g_f_avantages: 'Benefity (opcjonalnie): mieszkanie, bony żywieniowe, premia…'
+  g_f_btn: Wyślij anonimowo
+  g_mes: Moje zgłoszenia
+  g_retirer: Usuń
+  g_note: 'Twoje imię nigdy się nie pojawia: publikujemy tylko średnie z 3 lub więcej zgłoszeń. Możesz usunąć zgłoszenie w każdej chwili.'
+  m_label: Mentoring
+  m_titre: Porozmawiaj z profesjonalistą z budownictwa
+  m_intro: 'W ramach pilotażu Impact łączy cię z profesjonalistą ze swojej sieci na 20-minutową rozmowę wideo: orientacja, wybór stażu, poznanie zawodu. Każdą prośbę czyta zespół.'
+  m_etapes:
+  - Wysyłasz prośbę
+  - Impact znajduje odpowiedniego profesjonalistę
+  - Rozmawiacie 20 minut przez wideo
+  m_domaines:
+  - Budowa i roboty
+  - Biuro projektowe i konstrukcje
+  - Energia i środowisko
+  - Nieruchomości i deweloperka
+  - Innowacje i cyfryzacja
+  - Przedsiębiorczość
+  - Inne
+  m_f_titre: Złóż prośbę
+  m_f_domaine: Teren
+  m_f_btn: Wyślij prośbę
+  m_mes: Moje prośby
+  m_statuts:
+    nouvelle: Otrzymano
+    transmise: Szukamy dopasowania
+    faite: Rozmowa odbyta
+    refusee: Na razie niemożliwe
+  m_note: 'To pilotaż: miejsca są ograniczone i nie możemy obiecać rozmowy przy każdej prośbie. Maksymalnie 3 oczekujące prośby.'
+  m_trop: 'Masz już 3 oczekujące prośby: poczekaj na naszą odpowiedź, zanim wyślesz kolejną.'
+  liens_titre: Narzędzia dla studentów
+  recherche: Wpisz nazwę firmy
+  recherche_aide: Wszystkie firmy zarejestrowane we Francji są na liście.
+  recherche_aucune: 'Nie znaleziono firmy: sprawdź pisownię.'
+  recherche_choisir: Wybierz firmę z listy.
+  m_f_autre: Doprecyzuj dziedzinę
+  m_questions:
+  - Na jakim etapie studiów jesteś (uczelnia, rok, specjalizacja)?
+  - Jaki zawód lub branżę chciałbyś lepiej poznać?
+  - Czego oczekujesz od tej 20-minutowej rozmowy?
+  m_f_libre: Coś jeszcze do dodania? (opcjonalnie)
+  m_ent_titre: Jesteś firmą?
+  m_ent_texte: 'Twoi inżynierowie i menedżerowie mogą zostać mentorami: 20 minut wideo ze zmotywowanym studentem, kiedy im pasuje. To też świetny sposób, by pokazać wasze zawody.'
+  m_ent_btn: Zaproponuj mentora
+ecole:
+  titre: Potwierdź uczelniany e-mail
+  texte: 'Forum i barometr są dla studentów, którzy potwierdzili uczelniany adres e-mail: tak upewniamy się, że nie wkradnie się żadna firma.'
+  btn: Potwierdź uczelniany e-mail
+  p_titre: "\U0001F393 Twój uczelniany e-mail"
+  p_texte: By wejść na forum i do barometru oraz głosować w rankingu, potwierdź uczelniany adres e-mail (np. imie.nazwisko@estp.fr). Nigdy nie jest wyświetlany.
+  p_label: Twój uczelniany adres e-mail
+  p_btn: Wyślij link potwierdzający
+  envoye: Wysłano! Otwórz e-mail na adresie uczelnianym i kliknij link (ważny 3 dni).
+  domaine: Ten adres nie jest rozpoznawany jako uczelniany. Użyj adresu swojej uczelni albo napisz do nas, jeśli twojej uczelni nie ma jeszcze na liście.
+  format: Ten adres nie wygląda na poprawny.
+  attends: 'E-mail właśnie został wysłany: poczekaj 2 minuty, zanim poprosisz o kolejny.'
+  deja: Ten adres jest już potwierdzony.
+  confirme: "✅ Uczelniany e-mail potwierdzony"
+  en_attente: "⏳ Oczekuje: kliknij link wysłany na %email%."
+  ok_lien: "✅ Twój uczelniany e-mail jest potwierdzony. Witaj na forum i w barometrze!"
+  ko_lien: Ten link już nie działa (użyty lub wygasły). Poproś o nowy link poniżej.
+  connecte_toi: Zaloguj się tym samym kontem i ponownie otwórz link z e-maila.
+  erreur: Nie udało się. Spróbuj za chwilę.
+  pastille_non: Do potwierdzenia
+  pastille_attente: Czeka na twoje kliknięcie
+  pastille_ok: Potwierdzony
+page_entreprise:
+  titre: "%nom% własnymi słowami"
+  note: Te sekcje pisze %nom%.
+  communaute_titre: Społeczność
+  suivre_texte: Obserwuj %nom%, by śledzić aktualności i oferty.
+  suivre: Obserwuj
+  question_label: Twoje pytanie do %nom%
+  question_exemple: Np. Jakie zadania dajecie stażyście z 2. roku?
+  question_note: Pytania są sprawdzane przez Impact przed publikacją (zwykle w ciągu 48 godzin). Twoje imię nigdy nie jest wyświetlane.
+  question_envoyer: Wyślij pytanie
+  question_connexion: Zaloguj się, by obserwować tę firmę i zadać pytanie
+  questions_titre: Pytania studentów
+  questions_vide: Brak pytań. Zapytaj %nom% jako pierwszy!
+  vous_etes: Reprezentujesz %nom%? Uzupełnij tę stronę w strefie firmy
+  js:
+    en_savoir_plus: Więcej informacji
+    mis_a_jour: Zaktualizowano %date%
+    suivre: Obserwuj
+    suivi: Obserwujesz ✓
+    n_abonne: "%n% obserwujący"
+    n_abonnes: "%n% obserwujących"
+    posee_le: Zadane %date%
+    reponse_de: Odpowiedź %nom%
+    pas_encore_repondu: Czekamy na odpowiedź firmy.
+    question_courte: Twoje pytanie jest trochę za krótkie (minimum 10 znaków).
+    question_limite: Zadałeś już dziś 5 pytań. Spróbuj jutro.
+    question_ok: Dzięki! Twoje pytanie pojawi się po sprawdzeniu przez Impact.
+    erreur: Nie udało się. Spróbuj za chwilę.
+    types:
+      actu: Nasze aktualności
+      journee: Dzień z nami
+      metiers: Nasze zawody
+      projets: Nasze sztandarowe projekty
+      profils: Kogo szukamy
+      recrutement: Jak rekrutujemy
+      chiffres: Kluczowe liczby
+      rencontrer: Gdzie nas spotkać
+      liens: Więcej informacji
+agenda:
+  cal_cours: Zajęcia
+  cal_secteur: Branża
+  cal_assos: Obserwowane
+  cal_autres: Inne koła
+  cals_aria: Kalendarze
+  zone_titre: Wydarzenia w pobliżu
+  reglages: Ustawienia kalendarza
+  lien_titre: Link MyESTP
+  titre: Mój kalendarz
+  relier_texte: 'Zobacz zajęcia i wydarzenia Impact w jednym miejscu, na dwa tygodnie. To zajmuje 30 sekund:'
+  etapes:
+  - Otwórz aplikację MyESTP i przejdź do planu zajęć.
+  - 'Dotknij „Eksportuj”: link do kalendarza zostanie skopiowany.'
+  - Wklej go tutaj i potwierdź.
+  champ: Twój link do kalendarza MyESTP
+  relier: Połącz
+  prive: 'Ten link jest prywatny: jest zapisany na twoim koncie, nikt inny go nie widzi i możesz go w każdej chwili usunąć.'
+  vide: Nic zaplanowanego na najbliższe dwa tygodnie.
+  changer: Zmień link
+  retirer: Usuń link
+  abonner_titre: Wydarzenia Impact w twoim kalendarzu
+  abonner_texte: Targi, fora i spotkania budownictwa i energetyki dodają się automatycznie do kalendarza w telefonie, obok zajęć.
+  abonner_btn: Dodaj do kalendarza
+  abonner_google: Google Calendar
+  applis_titre: Aplikacje twojej uczelni
+  applis_note: 'Impact nie zastępuje tych aplikacji: prowadzi cię do nich.'
+  ouvrir: Otwórz
+  js:
+    inscrire: Zapisz się
+    voir_asso: Zobacz koło
+    voir_page: Zobacz stronę
+    fermer: Zamknij
+    asso: Koło
+    semaine_prec: Poprzedni tydzień
+    semaine_suiv: Następny tydzień
+    jours_aria: Dni tygodnia
+    rien_jour: Nic zaplanowanego tego dnia.
+    rien_sans_lien: Połącz MyESTP, by widzieć tu zajęcia.
+    rien_semaine: Nic zaplanowanego w tym tygodniu.
+    vue_jour: Pokaż jeden dzień
+    vue_semaine: Pokaż cały tydzień
+    membres: Tylko dla członków
+    nouveau: Nowość
+    annule: Odwołane
+    vue_mois: Zobacz miesiąc
+    toutes_assos: Wszystkie koła
+    plus: "+%n"
+    en_cours: Teraz, do %h
+    dans_min: Za %n min
+    aujourdhui_a: Dziś o %h
+    maintenant: Teraz
+    aujourdhui: dziś
+    demain: jutro
+    journee: Cały dzień
+    jy_vais: Będę
+    prochain: 'Dalej: %h, %t'
+    demain_a: Jutro od %h
+    relie: Połączono z MyESTP
+    a_relier: Niepołączono
+    lien_invalide: Ten link nie pochodzi z MyESTP. Musi zaczynać się od https://connecteur.alcuin.com/
+    enregistrement: Zapisywanie…
+    erreur_enregistrement: Nie udało się. Spróbuj za chwilę.
+    relie_ok: 'Połączono: twoje zajęcia są widoczne poniżej.'
+    retire_ok: Link usunięty.
+    erreur_bientot: Twoje zajęcia wkrótce się tu pojawią. Tymczasem oto wydarzenia Impact.
+    erreur_ecole: MyESTP nie odpowiada. Spróbuj później.
+    erreur_lien_perime: Twój link MyESTP już nie działa. Wyeksportuj ponownie kalendarz w MyESTP i wklej tutaj nowy link (ustawienia kalendarza).
+    cours_du: 'Pokazane zajęcia: wersja z {date}.'
+    erreur_lecture: Nie udało się odczytać zajęć. Sprawdź link.
+jeux:
+  niveau: Poziom
+  facile: Łatwy
+  moyen: Średni
+  difficile: Trudny
+  titre: Gry
+  label: Gry dnia
+  jouer: Graj
+  fait: Zrobione
+  sudoku: Sudoku budowlane
+  mot: Słowo z budowy
+  quiz: Tajemnicze pytanie
+  metier: Tajemniczy zawód
+  sudoku_s: 6 × 6
+  mot_s: 6 prób
+  quiz_s: 3 pytania
+  metier_s: 5 wskazówek
+  effacer: Usuń
+  entrer: Enter
+  suivant: Dalej
+  resultat: Zobacz wynik
+  bravo: Brawo!
+  perdu: Tym razem nie.
+  c_etait: To było
+  score: "{k}/3"
+  partager: Udostępnij
+  copie: Skopiowano.
+  autres: Więcej gier
+  demain: Nowa gra za
+  trop_court: Za krótkie
+  chrono: Czas
+  grille: Siatka
+  clavier: Klawiatura
+aujourdhui:
+  profil_t: Uzupełnij profil
+  profil_reste_1: Jeszcze %n informacja, by aplikować jednym kliknięciem.
+  profil_reste_n: Jeszcze %n informacje, by aplikować jednym kliknięciem.
+  titre: Dziś
+  voir: Mój kalendarz
+  en_cours: Teraz, do %h
+  dans_min: Za %n min
+  a: Dziś o %h
+  cours_jour: Dzisiejsze zajęcia
+  n_restants: Zostało %n z %t
+  fini: Dzień zakończony
+  fin_a: Koniec o %h
+  aucun: Brak zajęć
+  relier: Połącz plan zajęć
+  relier_bas: 30 sekund, z MyESTP
+  evenement: Najbliższe wydarzenie
+question:
+  bouton: Masz pytanie?
+  ouvrir: Zadaj pytanie zespołowi
+  titre: Masz pytanie?
+  intro: Napisz je tutaj, a zespół szybko odpowie. Zostaw e-mail, jeśli chcesz odpowiedź.
+  message: Twoje pytanie
+  email: Twój e-mail (żebyśmy mogli odpowiedzieć)
+  envoyer: Wyślij
+  ok: Wysłano, dzięki! Wkrótce się odezwiemy.
+  ko: Nie udało się. Spróbuj ponownie lub napisz na contact@impactestp.fr.
+  envoi: Wysyłanie…
+blocs_perso:
+  organiser: Uporządkuj
+  termine: Zrobione
+  aide: Przeciągnij bloki lub użyj strzałek.
+  reinit: Domyślna kolejność
+  deplacer: Przeciągnij, by przesunąć
+  monter: W górę
+  descendre: W dół
+assos:
+  page_titre: Koła studenckie
+  creer_compte: Załóż konto koła
+  connexion: Zaloguj się, by obserwować swoje koła.
+  se_connecter: Zaloguj się
+  titre: Moje koła
+  aide: 'Obserwuj koła studenckie: ich wydarzenia trafiają do twojego kalendarza.'
+  vide: Brak kół. Prowadzisz jakieś? Dodaj je poniżej.
+  f_titre: Tytuł wydarzenia
+  f_date: Data
+  f_debut: Początek
+  f_fin: Koniec
+  f_lieu: Miejsce
+  f_lien: Link do zapisów (opcjonalnie)
+  f_desc: Opis (opcjonalnie)
+  publier: Opublikuj
+  a_venir: Nadchodzące wydarzenia
+  aucun_evt: Brak nadchodzących wydarzeń.
+  demande_titre: Prowadzisz koło? Publikuj jego wydarzenia
+  demande_aide: Impact zatwierdza twój dostęp, a potem publikujesz publiczne wydarzenia koła.
+  d_asso: Twoje koło
+  d_autre: Inne (spoza listy)
+  d_nom: Nazwa koła
+  d_role: Stanowisko
+  d_role_ex: Prezes, odpowiedzialny za wydarzenia…
+  demander: Poproś o dostęp
+  attente: 'Prośba wysłana: Impact wkrótce odpowie e-mailem.'
+  js:
+    suivre: Obserwuj
+    ne_plus_suivre: Przestań obserwować
+    erreur: Nie udało się. Spróbuj za chwilę.
+    retirer: Usuń
+    retire_ok: Wydarzenie usunięte.
+    abonnes_1: 1 student obserwuje twoje koło.
+    abonnes_n: "%n studentów obserwuje twoje koło."
+    choisir_asso: Wybierz koło
+    publier_pour: Publikuj dla
+    manque_titre: Nadaj wydarzeniu tytuł.
+    manque_date: Podaj datę, godzinę początku i końca.
+    lien_invalide: Link musi zaczynać się od https://
+    envoi: Publikowanie…
+    limite: Twoje koło ma już 30 nadchodzących wydarzeń.
+    publie_ok: 'Opublikowano: wydarzenie jest w kalendarzach obserwujących.'
+    manque_nom: Wpisz nazwę koła.
+    demande_ok: Prośba wysłana.
+notifs:
+  titre: Powiadomienia
+  aide: Twoje koła, firmy, oferty i przypomnienia.
+  recevoir: Otrzymuj
+  c_assos: Koła
+  c_entreprises: Firmy
+  c_offres: Oferty
+  c_rappels: Przypomnienia
+  activer: Włącz powiadomienia
+  tester: Wyślij test
+  couper: Wyłącz
+  installer: Zainstaluj aplikację
+  js:
+    reglage_ok: Zapisano.
+    etat_activer: Przypomnienia o wydarzeniach, obserwowane koła i nowe oferty, prosto na telefon.
+    etat_actives: Włączone na tym urządzeniu.
+    etat_bloquees: Powiadomienia z Impact są zablokowane. Zezwól na nie w ustawieniach przeglądarki lub telefonu.
+    etat_installer: Na iPhonie najpierw zainstaluj aplikację Impact (Udostępnij > Do ekranu początkowego), a potem otwórz ją, by włączyć powiadomienia.
+    patience: Włączanie…
+    active_ok: Gotowe.
+    coupe_ok: Powiadomienia wyłączone na tym urządzeniu.
+    test_ok: 'Test wysłany: dotrze za kilka sekund.'
+    test_rien: Nie znaleziono urządzenia. Wyłącz i ponownie włącz powiadomienia.
+    erreur: Nie udało się. Spróbuj za chwilę.
+barre_appli:
+  retours: Opinie
+  hors_ligne: 'Offline: widzisz ostatnią zapisaną wersję.'
+  aria: Nawigacja aplikacji
+  accueil: Start
+  reels: Rolki
+  stages: Oferty
+  evenements: Wydarzenia
+  profil: Profil
+  raccourcis: Skróty
+  agenda: Kalendarz
+  interviews: Wywiady
+  offres: Oferty
+  assos: Koła
+  jeux: Gry
+  podcast: Podcast
+  forum: Forum
+  entreprises: Firmy
+  guide:
+    d_titre: Zaczynamy
+    d_e1: Zaloguj się
+    d_e2: Połącz MyESTP
+    d_e3: Obserwuj moje koła
+    g_passer: Pomiń
+    g_suivant: Dalej
+    g_plus_tard: Później
+    g_fin: Jedziemy
+    g1_t: Cześć, jestem Bâti!
+    g1_d: Oprowadzę cię w 30 sekund.
+    g2_t: Twój kalendarz
+    g2_d: Zajęcia z MyESTP, targi i wieczory kół.
+    g2_b: Połącz MyESTP
+    g3_t: Twoje koła
+    g3_d: Obserwuj je, a ich wydarzenia trafią do twojego kalendarza.
+    g3_b: Wybierz moje koła
+    g4_t: Powiadomienia
+    g4_d: Jedno przypomnienie dzień wcześniej, nic więcej.
+    g4_b: Włącz
+    g0_t: Załóż konto
+    g0_d: Za darmo, w minutę. Oferty, kalendarz i koła.
+    g0_b: Załóż konto
+assos_espace:
+  reclamer: Prowadzę to koło
+  reclamer_t: Przejmij tę stronę
+  reclamer_aide: Impact sprawdza i przekazuje ci ją w ciągu 48 godz.
+  reclamer_attente: 'Prośba wysłana: czeka na zatwierdzenie.'
+  ajouter: Dodaj koło
+  suivies: Obserwowane
+  ton_role: Stanowisko
+  ton_role_ex: Prezes
+  annuler: Anuluj
+  envoyer: Wyślij
+  existe: "%a jest już w Impact: otwórz jego stronę i dotknij „Prowadzę to koło”."
+  demande_ok: Wysłano. Impact zatwierdza w ciągu 48 godz.
+  en_attente: 'Czeka na zatwierdzenie: %a'
+  chercher: Szukaj kół
+  toutes: Wszystkie
+  suivre: Obserwuj
+  suivie: Obserwowane
+  abonnes: "%n obserwujących"
+  abonne1: 1 obserwujący
+  gerer: Zarządzaj moim kołem
+  aucune: Koła już wkrótce.
+  a_venir_n: "%n nadchodzących"
+  a_venir: Nadchodzące
+  annonces: Posty
+  sondages: Ankiety
+  inscrire: Zapisz się
+  votes: "%n głosów"
+  vote1: 1 głos
+  termine: Zamknięta
+  introuvable: Nie znaleziono koła.
+  rien: Na razie nic.
+  connexion: Zaloguj się, by obserwować swoje koła.
+  se_connecter: Zaloguj się
+  site: Strona internetowa
+  titre_gerer: Moje koło
+  page: Strona
+  evenements: Wydarzenia
+  equipe: Zespół
+  logo: Zmień logo
+  nom: Nazwa
+  description: Opis
+  campus: Kampus
+  categorie: Kategoria
+  instagram: Instagram
+  site_web: Strona internetowa
+  lien_inscription: Domyślny link do zapisów
+  enregistrer: Zapisz
+  enregistre: Zapisano
+  voir_page: Zobacz stronę
+  e_titre: Tytuł
+  e_date: Data
+  e_debut: Początek
+  e_fin: Koniec
+  e_lieu: Miejsce
+  e_lien: HelloAsso lub link do zapisów
+  e_places: Bezpłatne miejsca (bilet w aplikacji)
+  e_prix: Cena (€)
+  helloasso: Utwórz moją bileterię HelloAsso
+  e_desc: Opis
+  publier: Opublikuj
+  retirer: Usuń
+  a_texte: Twój post
+  a_lien: Link (opcjonalnie)
+  s_question: Pytanie
+  s_option: Opcja
+  s_ajouter: Dodaj opcję
+  clore: Zamknij
+  supprimer: Usuń
+  inviter: Zaproś
+  lien_copie: Link skopiowany
+  invite_texte: 'Dołącz do zespołu %a w Impact:'
+  admin: Admin
+  role: Rola
+  rendre_admin: Nadaj admina
+  retirer_admin: Odbierz admina
+  retirer_membre: Usuń
+  quitter: Opuść koło
+  confirmer: Potwierdzasz?
+  aucune_asso: Nie zarządzasz żadnym kołem.
+  aucune_aide: Otwórz link od Impact lub od swojego koła.
+  connexion_gerer: Zaloguj się kontem studenta.
+  erreur: Spróbuj później.
+  limite: 'Limit osiągnięty: 30 nadchodzących wydarzeń.'
+  r_attente: Prośba wysłana. Impact wkrótce ją zatwierdzi.
+  r_membre: Witaj w zespole %a!
+  r_deja: Jesteś już w %a.
+  r_expire: Ten link wygasł. Poproś o nowy.
+  r_inconnu: Nieznany link.
+  r_connexion: Zaloguj się, by kontynuować.
+  ouvrir: Otwórz moje koło
+  camp_cachan: Cachan
+  camp_troyes: Troyes
+  camp_dijon: Dijon
+  camp_orleans: Orléans
+  camp_aix: Aix
+  camp_tous: Wszystkie kampusy
+  cat_bde: Samorząd studencki
+  cat_fete: Imprezy
+  cat_sport: Sport
+  cat_culture: Kultura
+  cat_cuisine: Kuchnia
+  cat_pro: Kariera
+  cat_solidarite: Wolontariat
+  cat_international: Międzynarodowe
+  cat_autre: Inne
+  maintenant: Mój zespół
+  partager: Udostępnij
+  membre_dire: Jestem członkiem
+  membre_attente: Prośba wysłana do koła
+  membre_oui: Członek
+  membre_envoye: Prośba wysłana. Koło potwierdzi.
+  membre_quitter: Dotknij ponownie, by anulować prośbę.
+  membres_seuls: Tylko dla członków
+  membres_titre: Członkowie
+  a_valider: Do potwierdzenia
+  valider_membre: Potwierdź
+  e_vis: Dla kogo?
+  e_vis_public: Wszyscy
+  e_vis_membres: Tylko dla członków
+  mail_asso: E-mail koła
+  pas_de_mail: Brak e-maila koła? Napisz do nas
+  membres_n: "%n członków"
+  prochain_le: 'najbliższe: %d'
+  trier: Sortuj
+  tri_prochain: Najbliższe wydarzenie
+  tri_membres: Członkowie
+  tri_domaine: Teren
+  tri_nom: A → Z
+  annuler_evt: Anuluj
+  annule: Odwołane
+  affiche: Plakat
+types_compte:
+  eleve: Student
+  asso: Koło
+  entreprise: Firma
+  aria: Typ konta
+billets:
+  prendre: Zarezerwuj miejsce
+  mon_billet: Mój bilet
+  complet: Brak miejsc
+  reste: "%n miejsc"
+  reste1: 1 miejsce
+  payer: Bilety
+  rendre: Zwolnij miejsce
+  mes_billets: Moje bilety
+  scanner: Skanuj bilety
+  inscrits: Uczestnicy
+  entres: "%e / %n weszło"
+  ok: Witamy
+  deja: Już zeskanowany
+  inconnu: Nieznany bilet
+  autre: Bilet na inne wydarzenie
+  code: Kod biletu
+  valider: Sprawdź
+  camera_ko: 'Kamera niedostępna: wpisz kod spod QR.'
+  connexion: Zaloguj się, by zarezerwować miejsce.
+  erreur: Nie udało się. Spróbuj ponownie.
+  fermer: Zamknij
+  aucun: Na razie nikogo.
+  montrer: Pokaż ten kod QR przy wejściu.
+retours:
+  titre: Opinie o stażach
+  ecrire: Napisz opinię
+  connexion_t: Dla zalogowanych studentów
+  se_connecter: Zaloguj się
+  chercher: Firma, stanowisko, miasto
+  tous: Wszystkie
+  t_ouvrier: Robotnik
+  t_assistant: Asystent
+  t_ingenieur: Inżynier
+  t_cesure: Rok przerwy
+  t_alternance: Studia dualne
+  t_emploi: Pierwsza praca
+  filtres: Filtry
+  ville: Miasto
+  toutes: Wszystkie
+  duree: Czas trwania
+  d_court: 1-2 miesiące
+  d_moyen: 3-5 miesięcy
+  d_long: 6 miesięcy +
+  teletravail: Praca zdalna
+  tt_non: Nie
+  tt_parfois: Czasem
+  tt_souvent: Często
+  tt_oui: Możliwa
+  note_min: Ocena
+  note_3: 3★ +
+  note_4: 4★ +
+  annee: Rok
+  recommande: Polecane
+  grat_min: Min. wynagrodzenie (€/mies.)
+  trier: Sortuj
+  tri_recent: Najnowsze
+  tri_grat_desc: Wynagrodzenie ↓
+  tri_grat_asc: Wynagrodzenie ↑
+  tri_note: Najlepiej oceniane
+  tri_duree: Najdłuższe
+  reinit: Usuń
+  "n": "%n opinii"
+  n1: 1 opinia
+  aucun: Brak opinii.
+  aucun_filtre: Żadna opinia nie pasuje do tych filtrów.
+  ecole_t: Potwierdź uczelniany e-mail, by zobaczyć wynagrodzenia.
+  ecole_btn: Potwierdź
+  mois: mies.
+  par_mois: "€/mies."
+  h_sem: godz./tydz.
+  encadrement: Opieka
+  ambiance: Atmosfera
+  missions: Zadania
+  avantages: Benefity
+  conseil: Rady
+  anonyme: Anonimowo
+  recommande_oui: Poleca
+  recommande_non: Nie poleca
+  retirer: Usuń
+  confirmer: Na pewno?
+  f_entreprise: Firma
+  f_poste: Rola
+  f_type: Typ
+  f_ville: Miasto
+  f_annee: Rok
+  f_mois: Miesiąc rozpoczęcia
+  f_duree: Czas trwania (miesiące)
+  f_missions: Twoje zadania
+  f_missions_ph: Co robiłeś na co dzień
+  f_encadrement: Opieka
+  f_ambiance: Atmosfera
+  f_note: Ocena ogólna
+  f_grat: Wynagrodzenie brutto (€/mies.)
+  f_heures: Godziny tygodniowo
+  f_tt: Praca zdalna
+  f_avantages: Benefity
+  f_avantages_ph: Bony żywieniowe, mieszkanie, dojazd…
+  f_conseil: Jedna rada dla następnego stażysty
+  f_recommande: Polecam
+  f_anonyme: Opublikuj anonimowo
+  envoyer: Wyślij
+  annuler: Anuluj
+  envoye: Dzięki! Impact sprawdza twój wpis przed publikacją.
+  erreur: Ups, spróbuj ponownie.
+  ecole_requise: Najpierw potwierdź uczelniany e-mail.
+  trop: Osiągnięto miesięczny limit.
+  champ: 'Uzupełnij: %c'
+  en_attente: "%n w weryfikacji"
+  fe_n: "%n opinii studentów"
+  fe_n1: 1 opinia studenta
+  entreprise: Firma
+  effacer_entreprise: Wszystkie firmy
