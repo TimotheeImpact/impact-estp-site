@@ -1850,13 +1850,17 @@ barre_appli:
     g0_b: "Create my account"
 
 assos_espace:
+  reclamer: "I run this club"
+  reclamer_t: "Claim this page"
+  reclamer_aide: "Impact checks and hands it over to you within 48 h."
+  reclamer_attente: "Request sent: waiting for validation."
   ajouter: "Add a club"
   suivies: "Following"
   ton_role: "Your role"
   ton_role_ex: "President"
   annuler: "Cancel"
   envoyer: "Send"
-  existe: "%a is already on Impact. Ask Impact for your link to manage it."
+  existe: "%a is already on Impact: open its page and tap “I run this club”."
   demande_ok: "Sent. Impact validates within 48 h."
   en_attente: "Waiting for validation: %a"
   chercher: "Search clubs"

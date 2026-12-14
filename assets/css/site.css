@@ -2722,6 +2722,8 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .ae-tete-icos { display: inline-flex; gap: 8px; align-items: center; }
 .ico-trait { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ae-attente { margin: -6px 0 14px; font-size: 0.85rem; color: var(--muted); }
+.ae-reclamer { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
+.ae-reclamer .ae-petit { display: block; }
 .ae-dlg { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--sheet); color: var(--ink); width: min(440px, calc(100vw - 24px)); }
 .ae-dlg::backdrop { background: rgba(0, 0, 0, 0.5); }
 .ae-dlg .ae-bloc-t { margin: 0 0 4px; }
