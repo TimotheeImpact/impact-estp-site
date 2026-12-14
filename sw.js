@@ -74,7 +74,10 @@ self.addEventListener('push', function (e) {
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { corps: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.titre || 'Impact ESTP', {
     body: d.corps || '',
-    icon: '/assets/img/icon-app-192.png',
+    // Android affiche déjà le logo de l'appli à gauche : pas de second logo à droite (Timo, 14 déc.).
+    // Petite icône de la barre d'état : l'immeuble et la feuille en blanc (au lieu de la cloche).
+    icon: /Android/i.test(self.navigator.userAgent) ? undefined : '/assets/img/icon-app-192.png',
+    badge: '/assets/img/badge-notif.png',
     tag: d.tag || undefined,
     data: { url: d.url || '/' }
   }));

@@ -1718,6 +1718,11 @@ jeux:
   chrono: "Tempo"
   grille: "Griglia"
   clavier: "Tastiera"
+  a_demain: "A domani!"
+  fermer: "Chiudi"
+  voir_jeu: "Vedi il gioco"
+  du_jour: "Gli altri giochi del giorno"
+  serie: "{k} giorni di fila"
 
 aujourdhui:
   profil_t: "Completa il tuo profilo"

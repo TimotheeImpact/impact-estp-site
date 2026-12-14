@@ -1905,6 +1905,11 @@ jeux:
   chrono: Czas
   grille: Siatka
   clavier: Klawiatura
+  a_demain: "Do jutra!"
+  fermer: "Zamknij"
+  voir_jeu: "Zobacz grę"
+  du_jour: "Pozostałe gry dnia"
+  serie: "{k} dni z rzędu"
 aujourdhui:
   profil_t: Uzupełnij profil
   profil_reste_1: Jeszcze %n informacja, by aplikować jednym kliknięciem.

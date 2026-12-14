@@ -1905,6 +1905,11 @@ jeux:
   chrono: Kohëmatësi
   grille: Rrjeta
   clavier: Tastiera
+  a_demain: "Shihemi nesër!"
+  fermer: "Mbyll"
+  voir_jeu: "Shiko lojën"
+  du_jour: "Lojërat e tjera të ditës"
+  serie: "{k} ditë radhazi"
 aujourdhui:
   profil_t: Plotëso profilin
   profil_reste_1: Edhe %n e dhënë për të aplikuar me një klik.

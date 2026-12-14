@@ -1719,6 +1719,11 @@ jeux:
   chrono: "Zeit"
   grille: "Gitter"
   clavier: "Tastatur"
+  a_demain: "Bis morgen!"
+  fermer: "Schließen"
+  voir_jeu: "Spiel ansehen"
+  du_jour: "Weitere Spiele des Tages"
+  serie: "{k} Tage in Folge"
 
 aujourdhui:
   profil_t: "Vervollständige dein Profil"
