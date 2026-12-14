@@ -26,10 +26,10 @@ const repondre = (corps: unknown, statut = 200) =>
 type Langue = 'fr' | 'en' | 'it' | 'de';
 const prefixe = (l: string) => (l === 'fr' ? '' : '/' + l);
 const T: Record<Langue, Record<string, string>> = {
-  fr: { test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute' },
-  en: { test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring' },
-  it: { test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume' },
-  de: { test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein' },
+  fr: { test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute', annule: '%a : évènement annulé' },
+  en: { test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring', annule: '%a: event cancelled' },
+  it: { test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume', annule: '%a: evento annullato' },
+  de: { test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein', annule: '%a: Veranstaltung abgesagt' },
 };
 const tx = (l: string) => T[(['fr', 'en', 'it', 'de'].includes(l) ? l : 'fr') as Langue];
 
@@ -151,6 +151,22 @@ async function assoEvt(id: string) {
     if (!(await reserver(`asso_evt:${e.id}:${x.id}`))) continue;
     const t = tx(x.langue);
     if (await pousser(x, t.nouvel_asso.replace('%a', a?.nom ?? ''), `${e.titre} · ${quand}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
+  }
+  return `${n} notif(s)`;
+}
+
+// Évènement annulé (SQL 29) : mêmes destinataires que l'annonce, plus les élèves qui avaient un billet.
+async function assoAnnule(id: string) {
+  const { data: e } = await sb.from('assos_evenements').select('*').eq('id', id).maybeSingle();
+  if (!e || e.statut !== 'annule') return 'rien';
+  const { data: a } = await sb.from('assos').select('nom').eq('id', e.asso_id).maybeSingle();
+  const { data: b } = await sb.from('assos_billets').select('etudiant_id').eq('evenement_id', e.id);
+  const ids = [...(await destinatairesAsso(e)).map((r) => r.etudiant_id), ...(b ?? []).map((r) => r.etudiant_id as string)];
+  let n = 0;
+  for (const x of await abosDe([...new Set(ids)], 'assos')) {
+    if (!(await reserver(`asso_annule:${e.id}:${x.id}`))) continue;
+    const t = tx(x.langue);
+    if (await pousser(x, t.annule.replace('%a', a?.nom ?? ''), `${e.titre} · ${quandFr(e.debut)}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`)) n++;
   }
   return `${n} notif(s)`;
 }
@@ -302,6 +318,7 @@ Deno.serve(async (req) => {
     if (!bon || req.headers.get('x-impact-jeton') !== bon) return repondre({ erreur: 'non autorisé' }, 401);
     let r: unknown = 'mode inconnu';
     if (corps.mode === 'asso_evt' && corps.id) r = await assoEvt(String(corps.id));
+    else if (corps.mode === 'asso_annule' && corps.id) r = await assoAnnule(String(corps.id));
     else if (corps.mode === 'ent_evt' && corps.id) r = await entEvt(String(corps.id));
     else if (corps.mode === 'ent_actu' && corps.id) r = await entActu(String(corps.id));
     else if (corps.mode === 'quotidien') r = { rappels: await rappels(), offres: await offres() };

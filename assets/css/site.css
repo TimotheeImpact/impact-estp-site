@@ -2819,7 +2819,8 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .assos-form label.rt-switch input { width: auto; padding: 0; }
 
 /* Agenda : toute la semaine en colonne (vue par défaut) et évènements réservés aux membres */
-.agenda-vue[aria-pressed="true"] { background: var(--brand-tint); }
+.agenda-vue svg { display: none; }
+.agenda-vue[data-vue="semaine"] .ico-vue-semaine, .agenda-vue[data-vue="mois"] .ico-vue-mois, .agenda-vue[data-vue="jour"] .ico-vue-jour { display: block; }
 .agenda-colonne { display: grid; gap: 14px; }
 .agenda-colonne[hidden], .agenda-liste[hidden] { display: none; }
 .agenda-sjour { scroll-margin-top: 80px; }
@@ -2843,3 +2844,79 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .ae-adh .ae-danger { background: #c0392b; color: #fff; border-color: #c0392b; }
 #ae-adh-bloc { margin-top: 22px; }
 #ae-adh-bloc[hidden] { display: none; }
+
+/* Agenda : vue du mois, filtre par asso, « Nouveau », « Annulé », affiche (14 déc. 2026) */
+.agenda-semaine[hidden], .agenda-grille[hidden] { display: none; }
+.agenda-filtre-asso { margin-left: auto; max-width: 46%; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; }
+.agenda-filtre-asso[hidden] { display: none; }
+.agenda-filtre-actif .agenda-filtre-asso { border-color: var(--brand); background: var(--brand-tint); }
+.agenda-filtre-actif .agenda-cal { opacity: 0.45; }
+.agenda-grille { display: grid; gap: 4px; }
+.agenda-g-tete, .agenda-g-corps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.agenda-g-tete span { text-align: center; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); text-transform: capitalize; }
+.agenda-g-case { all: unset; box-sizing: border-box; cursor: pointer; position: relative; min-height: 64px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+.agenda-g-case:hover, .agenda-g-case:focus-visible { border-color: var(--brand); }
+.agenda-g-hors { opacity: 0.35; }
+.agenda-g-case.agenda-passe { opacity: 0.55; }
+.agenda-g-auj { border-color: var(--brand); background: var(--brand-tint); }
+.agenda-g-num { font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; }
+.agenda-g-auj .agenda-g-num { color: var(--brand); }
+.agenda-g-evts { display: flex; flex-wrap: wrap; gap: 3px; }
+.agenda-g-evt { width: 7px; height: 7px; border-radius: 999px; background: var(--c, #d9822b); }
+.agenda-g-evt > span { display: none; }
+.agenda-g-asso { --c: #d9822b; } .agenda-g-autre { --c: #b9906a; } .agenda-g-impact { --c: var(--brand); }
+.agenda-g-plus { font-size: 0.66rem; line-height: 7px; color: var(--ink-soft); }
+.agenda-g-cours { position: absolute; top: 4px; right: 5px; font-size: 0.62rem; font-weight: 700; color: #4f8fd9; }
+@media (min-width: 720px) {
+  .agenda-g-case { min-height: 92px; }
+  .agenda-g-evts { flex-direction: column; flex-wrap: nowrap; }
+  .agenda-g-evt { width: auto; height: auto; padding: 1px 4px; border-radius: 5px; background: color-mix(in srgb, var(--c) 14%, transparent); border-left: 3px solid var(--c); font-size: 0.68rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .agenda-g-evt > span { display: inline; }
+  .agenda-g-h { font-weight: 700; margin-right: 3px; }
+  .agenda-g-plus { line-height: 1.2; }
+}
+.agenda-etiq { display: inline-block; align-self: start; justify-self: start; width: max-content; margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; }
+.agenda-etiq-nouveau { background: color-mix(in srgb, #e0457b 16%, transparent); color: #c2185b; }
+[data-theme="sombre"] .agenda-etiq-nouveau { color: #ff8fb8; }
+.agenda-etiq-annule { background: color-mix(in srgb, #d64545 16%, transparent); color: #d64545; }
+.agenda-petit-btn .agenda-etiq { margin: 0 0 0 auto; }
+.agenda-annule .agenda-t, .agenda-annule .agenda-petit-t, .agenda-annule.agenda-g-evt .agenda-g-t { text-decoration: line-through; opacity: 0.7; }
+.agenda-g-evt.agenda-annule { --c: #d64545; }
+.agenda-fiche-affiche { display: block; width: 100%; max-height: 52vh; object-fit: contain; border-radius: 12px; margin: 6px 0 14px; background: var(--brand-tint); }
+.agenda-fiche-annule { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, #d64545 16%, transparent); color: #d64545; font-weight: 700; font-size: 0.85rem; }
+.ae-e-envoi { display: flex; gap: 8px; align-items: center; }
+.ae-affiche-btn { display: inline-grid; place-items: center; padding: 6px 10px; cursor: pointer; }
+.ico-affiche { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico-affiche .i-ok { display: none; }
+.ae-affiche-ok { border-color: var(--brand); background: var(--brand-tint); }
+.ae-affiche-ok .ico-affiche circle, .ae-affiche-ok .ico-affiche path:not(.i-ok) { display: none; }
+.ae-affiche-ok .ico-affiche .i-ok { display: inline; }
+.ae-evt-affiche { display: block; width: 100%; max-width: 320px; max-height: 360px; object-fit: cover; border-radius: 10px; margin: 6px 0; }
+.ae-evt-annule .ae-evt-t { text-decoration: line-through; text-decoration-thickness: 1px; }
+.ae-evt-annule .ae-evt-t .agenda-etiq { text-decoration: none; margin-left: 6px; }
+.ae-evt-annule .ae-evt-date, .ae-evt-annule .ae-evt-q { opacity: 0.6; }
+
+/* Fenêtre « Ajouter une asso » (Timo 14 déc. : mise en page à reprendre) */
+.billet-dlg.ae-dlg { padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); width: min(460px, 100%); box-sizing: border-box; overflow-y: auto; }
+.billet-dlg.ae-dlg::before { content: ""; display: block; width: 38px; height: 4px; margin: 0 auto 12px; border-radius: 999px; background: var(--line); }
+@media (min-width: 700px) { .billet-dlg.ae-dlg { padding: 24px 26px; } .billet-dlg.ae-dlg::before { display: none; } }
+.ae-dlg .assos-form { margin-top: 0; gap: 14px 12px; }
+.ae-dlg .ae-bloc-t { font-size: 1.35rem; margin: 0 0 2px; }
+.ae-dlg .assos-form label { gap: 6px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em; color: var(--ink-soft); }
+.ae-dlg .assos-form input, .ae-dlg .assos-form select { width: 100%; box-sizing: border-box; min-height: 46px; font-family: var(--font-display); font-weight: 500; color: var(--ink); border-radius: 12px; }
+.ae-dlg .assos-form input:focus, .ae-dlg .assos-form select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }
+.ae-dlg .ae-s-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.ae-dlg .ae-s-actions .btn { min-width: 110px; justify-content: center; }
+@media (max-width: 560px) { .ae-dlg .assos-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ae-dlg .ae-s-actions .btn { flex: 1; } }
+
+/* Page Associations : tri et intertitres par domaine */
+.ae-cherche-ligne { display: flex; gap: 8px; align-items: center; }
+.ae-cherche-ligne input[type="search"] { flex: 1; min-width: 0; }
+.ae-tri { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 12px; height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); }
+.ae-tri .ico-trait { width: 18px; height: 18px; flex: none; }
+.ae-tri select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; padding: 0 2px; max-width: 150px; cursor: pointer; }
+.ae-tri select:focus { outline: none; }
+.ae-tri:focus-within { border-color: var(--brand); }
+.ae-domaine { list-style: none; grid-column: 1 / -1; margin: 10px 0 -2px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.ae-tri { flex: none; }
+@media (max-width: 560px) { .ae-tri select { max-width: 92px; text-overflow: ellipsis; } }

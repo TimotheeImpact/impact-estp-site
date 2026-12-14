@@ -17,7 +17,7 @@
       <span class="agenda-mois" id="agenda-mois" aria-live="polite"></span>
       <button type="button" class="agenda-fleche" id="agenda-suiv" aria-label="{{ ag.js.semaine_suiv }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <button type="button" class="agenda-roue agenda-vue" id="agenda-vue" aria-pressed="true" aria-label="{{ ag.js.vue_jour }}" title="{{ ag.js.vue_jour }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="16" width="16" height="4" rx="1.5"/></svg></button>
+    <button type="button" class="agenda-roue agenda-vue" id="agenda-vue" data-vue="semaine" aria-label="{{ ag.js.vue_mois }}" title="{{ ag.js.vue_mois }}"><svg class="ico-vue-semaine" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="16" width="16" height="4" rx="1.5"/></svg><svg class="ico-vue-mois" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M9.2 10v10M14.8 10v10M3.5 15h17M8 3v4M16 3v4"/></svg><svg class="ico-vue-jour" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><rect x="8" y="13" width="8" height="4" rx="1"/></svg></button>
     <button type="button" class="agenda-roue" id="agenda-roue" aria-expanded="false" aria-controls="agenda-reglages" aria-label="{{ ag.reglages }}" title="{{ ag.reglages }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
 
@@ -26,6 +26,7 @@
     <label class="agenda-cal agenda-cal-secteur"><input type="checkbox" value="secteur" checked><span>{{ ag.cal_secteur }}</span></label>
     <label class="agenda-cal agenda-cal-assos"><input type="checkbox" value="assos" checked><span>{{ ag.cal_assos }}</span></label>
     <label class="agenda-cal agenda-cal-autres"><input type="checkbox" value="autres" checked><span>{{ ag.cal_autres }}</span></label>
+    <select class="agenda-filtre-asso" id="agenda-asso" aria-label="{{ ag.js.toutes_assos }}" hidden></select>
   </div>
 
   <p class="agenda-prochain" id="agenda-prochain" hidden></p>
@@ -36,6 +37,7 @@
 
   <div class="agenda-journee" id="agenda-journee" role="tabpanel" aria-live="polite">
     <div class="agenda-colonne" id="agenda-colonne"></div>
+    <div class="agenda-grille" id="agenda-grille" hidden></div>
     <ol class="agenda-liste" id="agenda-liste"></ol>
     <ul class="agenda-autres" id="agenda-autres" hidden></ul>
     <p class="agenda-rien" id="agenda-rien" hidden></p>
