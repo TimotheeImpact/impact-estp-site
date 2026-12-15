@@ -100,6 +100,20 @@
     var def = Z.zones.filter(function (x) { return x.id === z; })[0];
     return !!def && def.villes.some(function (m) { return v.indexOf(m) !== -1; });
   };
+  // Assos, entreprises, ESTP Alumni (Timo, 15 déc.) : lieu en texte libre. Caché s'il nomme une ville d'une autre zone
+  // (ex. « Palais des Ducs de Bourgogne, Dijon » pour l'Île-de-France) ; gardé si aucune ville connue (amphi, en ligne…).
+  var zoneDuLieu = function (lieu) {
+    var v = norm(lieu);
+    if (!v || Z.partout.some(function (m) { return v.indexOf(m) !== -1; })) return '';
+    var t = Z.zones.filter(function (x) { return x.id !== 'france' && x.villes.some(function (m) { return v.indexOf(m) !== -1; }); })[0];
+    return t ? t.id : '';
+  };
+  var garderLieu = function (e) {
+    if (e.impact) return dansZone(e.ville);
+    if (filtreAsso || zone() === 'france') return true;
+    var z = zoneDuLieu(e.lieu);
+    return !z || z === zone();
+  };
   // Sans choix de l'élève : la ville de ses cours (Troyes, Dijon, Orléans), sinon l'Île-de-France.
   var deduireZone = function (cours) {
     var compte = {};
@@ -338,7 +352,7 @@
     var fin = limite || ajoute(debutSemaine, 7 * 20);
     tout = brutCours.map(function (c) {
       return { debut: new Date(c.debut), fin: new Date(c.fin), journee: c.journee, titre: c.titre, lieu: c.lieu };
-    }).concat(brutImpact.filter(function (e) { return e.debut >= debutSemaine && e.debut < fin && dansZone(e.ville); }));
+    }).concat(brutImpact.filter(function (e) { return e.debut >= debutSemaine && e.debut < fin && garderLieu(e); }));
     tout = tout.filter(montre);
     // Une asso choisie : tous ses évènements en grand, même sans la suivre.
     if (filtreAsso) tout = tout.map(function (x) { return x.suivie ? x : Object.assign({}, x, { suivie: true }); });
