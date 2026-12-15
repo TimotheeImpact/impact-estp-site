@@ -438,6 +438,31 @@
     });
   });
 
+  // Newsletter Brevo : inscription sans quitter le site (Brevo répond en JSON), puis page Merci « confirme ton inscription »
+  var nlForm = document.querySelector('form[data-brevo]');
+  if (nlForm && window.fetch) {
+    nlForm.addEventListener('submit', function (e) {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      var err = nlForm.querySelector('[data-err]');
+      var bouton = nlForm.querySelector('button[type="submit"]');
+      if (err) err.hidden = true;
+      if (bouton) bouton.disabled = true;
+      var donnees = new FormData(nlForm);
+      donnees.append('isAjax', '1');
+      fetch(nlForm.action, { method: 'POST', body: donnees, mode: 'cors' })
+        .then(function (r) { return r.json(); })
+        .then(function (rep) {
+          if (rep && rep.success) { window.location.href = nlForm.getAttribute('data-merci'); return; }
+          var msg = '';
+          if (rep && rep.errors) { for (var k in rep.errors) { if (rep.errors.hasOwnProperty(k)) { msg = String(rep.errors[k]); break; } } }
+          if (err) { err.textContent = msg || 'Oups, réessaie dans un instant.'; err.hidden = false; }
+          if (bouton) bouton.disabled = false;
+        })
+        .catch(function () { nlForm.submit(); });
+    });
+  }
+
   // Parties dépliables : un lien vers #offres (ou un titre à l'intérieur) ouvre la bonne partie
   var ouvrirDepuisAdresse = function () {
     var id = decodeURIComponent(window.location.hash.slice(1));
