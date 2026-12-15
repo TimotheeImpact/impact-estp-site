@@ -102,6 +102,7 @@
   }
 
   if (formConnexion) {
+    formConnexion.addEventListener('focusin', function () { if (window.ImpactTs) window.ImpactTs.preparer('c-ts'); });
     formConnexion.addEventListener('submit', function (e) {
       e.preventDefault();
       var mail = (champMail.value || '').trim();
@@ -109,9 +110,16 @@
       var bouton = formConnexion.querySelector('button[type="submit"]');
       bouton.disabled = true;
       message(msgConnexion, txt('envoi_en_cours'));
-      sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: (function () { var d = { langue: langue }; try { var src = window.localStorage.getItem('impact-src'); if (src) d.source = src; } catch (e) { /* rien */ } return d; })() } })
+      // Anti-robots Turnstile (assets/js/turnstile.js) : jeton vérifié par Supabase.
+      var ts = window.ImpactTs ? window.ImpactTs.jeton('c-ts') : Promise.resolve('');
+      ts.then(function (jt) {
+        var opts = { emailRedirectTo: retour, shouldCreateUser: true, data: (function () { var d = { langue: langue }; try { var src = window.localStorage.getItem('impact-src'); if (src) d.source = src; } catch (e) { /* rien */ } return d; })() };
+        if (jt) opts.captchaToken = jt;
+        return sb.auth.signInWithOtp({ email: mail, options: opts });
+      })
         .then(function (r) {
           bouton.disabled = false;
+          if (window.ImpactTs) window.ImpactTs.reset('c-ts');
           if (r.error) {
             var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
             message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
@@ -121,7 +129,7 @@
           montrerCode();
           message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
         })
-        .catch(function () { bouton.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+        .catch(function () { bouton.disabled = false; if (window.ImpactTs) window.ImpactTs.reset('c-ts'); message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
     });
   }
 

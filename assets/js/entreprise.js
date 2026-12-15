@@ -81,6 +81,7 @@
     message(msgConnexion, hash.get('error_code') === 'otp_expired' ? txt('lien_expire') : txt('lien_invalide'), 'erreur');
     if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
+  formConnexion.addEventListener('focusin', function () { if (window.ImpactTs) window.ImpactTs.preparer('e-ts'); });
   formConnexion.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var champ = $('e-mail');
@@ -89,9 +90,15 @@
     var bouton = formConnexion.querySelector('button[type="submit"]');
     bouton.disabled = true;
     message(msgConnexion, txt('envoi_en_cours'));
-    sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: { langue: langue, role: 'entreprise' } } })
+    var ts = window.ImpactTs ? window.ImpactTs.jeton('e-ts') : Promise.resolve('');
+    ts.then(function (jt) {
+      var opts = { emailRedirectTo: retour, shouldCreateUser: true, data: { langue: langue, role: 'entreprise' } };
+      if (jt) opts.captchaToken = jt;
+      return sb.auth.signInWithOtp({ email: mail, options: opts });
+    })
       .then(function (r) {
         bouton.disabled = false;
+        if (window.ImpactTs) window.ImpactTs.reset('e-ts');
         if (r.error) {
           var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
           message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
@@ -99,7 +106,7 @@
         }
         message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
       })
-      .catch(function () { bouton.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+      .catch(function () { bouton.disabled = false; if (window.ImpactTs) window.ImpactTs.reset('e-ts'); message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
   });
 
   /* ---------- 2. Demande d'accès ---------- */

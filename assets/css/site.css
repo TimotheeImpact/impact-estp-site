@@ -3040,3 +3040,5 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .verrou-estp p { margin: 0; max-width: 62ch; color: var(--ink-soft); }
 .verrou-ico { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--accent, currentColor); }
 .ae.ae-reserve > :not(.verrou-estp):not(script) { display: none !important; }
+.ts-boite { display: flex; justify-content: center; }
+.ts-boite:not(.ts-visible) { position: absolute; width: 0; height: 0; overflow: hidden; }
