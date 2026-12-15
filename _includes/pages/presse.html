@@ -70,7 +70,7 @@
       <p class="texte-doux">{{ t.newsletter.promesse }}</p>
     </div>
 
-    <form class="sheet js-form" id="form-newsletter" method="POST" accept-charset="UTF-8"{% if nl_action != "" %} action="{{ nl_action }}"{% endif %}{% unless nl_ouvert %} data-ouverture="{{ site.newsletter_ouverture }}"{% endunless %}{% if nl_brevo %} data-brevo="1" data-merci="{{ p | append: '/merci/' | relative_url }}?formulaire=inscription"{% endif %}>
+    <form class="sheet js-form" id="form-newsletter" method="POST" accept-charset="UTF-8"{% if nl_action != "" %} action="{{ nl_action }}"{% endif %}{% unless nl_ouvert %} data-ouverture="{{ site.newsletter_ouverture }}"{% endunless %}{% if nl_brevo %} data-brevo="1"{% endif %}>
       {%- unless nl_ouvert %}
       <p class="form-closed">{{ t.newsletter.ferme }}</p>
       {%- endunless %}
