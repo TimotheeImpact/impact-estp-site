@@ -1,0 +1,21 @@
+---
+title: "REI Habitat sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page REI Habitat sur Impact ESTP."
+nom: "REI Habitat"
+de_nom: "de REI Habitat"
+nom_complet: ""
+secteur: "Promotion immobilière bas carbone"
+ou: "Montreuil"
+site_web: "https://www.rei-habitat.fr/"
+logo: ""
+presentation: "Promoteur immobilier pionnier de la construction bois depuis 2009, labellisé Bois de France et certifié PEFC. Il a réalisé Wood Up, une tour en bois dans le 13e arrondissement de Paris."
+tag_lieu: "Chez REI Habitat"
+titre_episodes: "Le bois en ville, raconté par ceux qui le construisent"
+episodes:
+  - titre: "Construire une tour en bois en plein Paris"
+    poste: "Chef(fe) de programme"
+  - titre: "Promoteur bois, de l'idée à l'immeuble"
+    poste: "Développeur(se) foncier"
+  - titre: "Les métiers du bas carbone"
+    poste: "Ingénieur(e) bois et matériaux biosourcés"
+---
