@@ -767,6 +767,7 @@ footer { padding-block: 72px 40px; }
 .titleblock > div { padding: 14px 16px; border-right: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .titleblock > div:last-child { border-right: 0; }
 .titleblock .v { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-top: 2px; }
+.titleblock .v-chiffre { font-size: .88rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .titleblock .tb-logo { flex-direction: row; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
 .titleblock .tb-logo img { height: 56px; width: auto; }
 .tb-slogan { margin: 0; font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 1.15rem; line-height: 1.15; color: var(--leaf-ink); }

@@ -63,6 +63,7 @@ pied:
   format: Format
   format_v: Video röportajlar
   indice: Revizyon
+  chiffre: "Günün rakamı"
   maj: Güncelleme tarihi
   contact: İletişim
   flux: RSS akışı

@@ -1,0 +1,154 @@
+# « Le chiffre du jour » du pied de page (Timo, 15 déc. 2026) : un chiffre étonnant du BTP et de l'énergie, qui change chaque jour
+# (assets/js/site.js choisit d'après la date du jour ; sans JavaScript, celui du jour de la mise en ligne).
+# Court (environ 70 signes) et vérifié : la source est en commentaire. texte_en/it/de = traductions ;
+# es, pt, tr, sq, hi, pl affichent l'anglais.
+- texte: "La tour Eiffel grandit jusqu'à 15 cm en été avec la chaleur."
+  texte_en: "The Eiffel Tower grows up to 15 cm taller in summer heat."
+  texte_it: "La Torre Eiffel cresce fino a 15 cm d'estate con il caldo."
+  texte_de: "Der Eiffelturm wächst bei Sommerhitze um bis zu 15 cm."
+  # toureiffel.paris (dilatation du fer)
+- texte: "2,5 millions de rivets tiennent la tour Eiffel debout."
+  texte_en: "2.5 million rivets hold the Eiffel Tower together."
+  texte_it: "2,5 milioni di rivetti tengono in piedi la Torre Eiffel."
+  texte_de: "2,5 Millionen Nieten halten den Eiffelturm zusammen."
+  # toureiffel.paris
+- texte: "60 tonnes de peinture à chaque nouvelle couche de la tour Eiffel, tous les 7 ans."
+  texte_en: "60 tonnes of paint every time the Eiffel Tower is repainted, every 7 years."
+  texte_it: "60 tonnellate di vernice per ridipingere la Torre Eiffel, ogni 7 anni."
+  texte_de: "60 Tonnen Farbe bei jedem Neuanstrich des Eiffelturms, alle 7 Jahre."
+  # toureiffel.paris
+- texte: "Après l'eau, le béton est la matière la plus utilisée au monde."
+  texte_en: "After water, concrete is the most used material on Earth."
+  texte_it: "Dopo l'acqua, il calcestruzzo è il materiale più usato al mondo."
+  texte_de: "Nach Wasser ist Beton das meistgenutzte Material der Welt."
+  # Nature, 2021 ; Chatham House, 2018
+- texte: "Le ciment pèse environ 8 % des émissions mondiales de CO₂."
+  texte_en: "Cement accounts for about 8% of global CO₂ emissions."
+  texte_it: "Il cemento pesa circa l'8 % delle emissioni mondiali di CO₂."
+  texte_de: "Zement verursacht rund 8 % der weltweiten CO₂-Emissionen."
+  # Chatham House, « Making Concrete Change », 2018
+- texte: "Le viaduc de Millau culmine à 343 m : plus haut que la tour Eiffel."
+  texte_en: "The Millau Viaduct peaks at 343 m, taller than the Eiffel Tower."
+  texte_it: "Il viadotto di Millau arriva a 343 m: più alto della Torre Eiffel."
+  texte_de: "Das Viadukt von Millau ist 343 m hoch, höher als der Eiffelturm."
+  # Eiffage, viaduc de Millau
+- texte: "Le Burj Khalifa, à Dubaï, mesure 828 m."
+  texte_en: "Dubai's Burj Khalifa stands 828 m tall."
+  texte_it: "Il Burj Khalifa, a Dubai, è alto 828 m."
+  texte_de: "Der Burj Khalifa in Dubai ist 828 m hoch."
+  # burjkhalifa.ae
+- texte: "Sur les 50 km du tunnel sous la Manche, 38 km passent sous la mer."
+  texte_en: "Of the Channel Tunnel's 50 km, 38 km run under the sea."
+  texte_it: "Dei 50 km del tunnel sotto la Manica, 38 km sono sotto il mare."
+  texte_de: "Vom 50 km langen Eurotunnel verlaufen 38 km unter dem Meer."
+  # Getlink
+- texte: "57 km : le tunnel du Saint-Gothard est le plus long tunnel ferroviaire du monde."
+  texte_en: "57 km: the Gotthard Base Tunnel is the world's longest rail tunnel."
+  texte_it: "57 km: il tunnel di base del San Gottardo è il più lungo tunnel ferroviario."
+  texte_de: "57 km: Der Gotthard-Basistunnel ist der längste Eisenbahntunnel der Welt."
+  # AlpTransit Gotthard, CFF
+- texte: "Grand Paris Express : 200 km de métro automatique et 68 gares."
+  texte_en: "Grand Paris Express: 200 km of driverless metro and 68 stations."
+  texte_it: "Grand Paris Express: 200 km di metro automatica e 68 stazioni."
+  texte_de: "Grand Paris Express: 200 km fahrerlose Metro und 68 Bahnhöfe."
+  # Société des grands projets
+- texte: "La coupole du Panthéon de Rome (43 m), sans armature, tient depuis 1 900 ans."
+  texte_en: "Rome's Pantheon dome (43 m), with no rebar, has stood for 1,900 years."
+  texte_it: "La cupola del Pantheon (43 m), senza armatura, regge da 1.900 anni."
+  texte_de: "Die Kuppel des Pantheons in Rom (43 m), ohne Bewehrung, steht seit 1.900 Jahren."
+  # Pantheon, achevé vers 125 apr. J.-C.
+- texte: "Le pont de 1915 Çanakkale, en Turquie, franchit 2 023 m d'un seul tenant."
+  texte_en: "Turkey's 1915 Çanakkale Bridge spans 2,023 m in a single span."
+  texte_it: "Il ponte 1915 Çanakkale, in Turchia, ha una campata unica di 2.023 m."
+  texte_de: "Die 1915-Çanakkale-Brücke in der Türkei überspannt 2.023 m am Stück."
+  # record de portée de pont suspendu, ouvert en 2022
+- texte: "La pyramide de Khéops est restée la plus haute construction du monde 3 800 ans."
+  texte_en: "The Great Pyramid was the world's tallest structure for 3,800 years."
+  texte_it: "La piramide di Cheope è stata la costruzione più alta del mondo per 3.800 anni."
+  texte_de: "Die Cheops-Pyramide war 3.800 Jahre lang das höchste Bauwerk der Welt."
+  # jusqu'à la cathédrale de Lincoln (vers 1311)
+- texte: "Le métal de la tour Eiffel pèse 7 300 tonnes."
+  texte_en: "The Eiffel Tower's iron structure weighs 7,300 tonnes."
+  texte_it: "La struttura metallica della Torre Eiffel pesa 7.300 tonnellate."
+  texte_de: "Das Eisengerüst des Eiffelturms wiegt 7.300 Tonnen."
+  # toureiffel.paris
+- texte: "Le béton romain des ports résiste à l'eau de mer depuis 2 000 ans."
+  texte_en: "Roman harbour concrete has resisted seawater for 2,000 years."
+  texte_it: "Il calcestruzzo romano dei porti resiste all'acqua di mare da 2.000 anni."
+  texte_de: "Römischer Hafenbeton trotzt dem Meerwasser seit 2.000 Jahren."
+  # American Mineralogist, 2017
+- texte: "Au canal de Panama, les écluses hissent les navires à 26 m au-dessus de la mer."
+  texte_en: "Panama Canal locks lift ships 26 m above sea level."
+  texte_it: "Le chiuse del canale di Panama sollevano le navi di 26 m sul mare."
+  texte_de: "Die Schleusen des Panamakanals heben Schiffe 26 m über den Meeresspiegel."
+  # Autorité du canal de Panama (lac Gatún)
+- texte: "Le barrage des Trois-Gorges : 22,5 GW, la plus grande centrale du monde."
+  texte_en: "Three Gorges Dam: 22.5 GW, the world's largest power plant."
+  texte_it: "La diga delle Tre Gole: 22,5 GW, la centrale più grande del mondo."
+  texte_de: "Drei-Schluchten-Damm: 22,5 GW, das größte Kraftwerk der Welt."
+  # China Three Gorges Corporation
+- texte: "Les câbles du Golden Gate contiennent 129 000 km de fils d'acier."
+  texte_en: "The Golden Gate Bridge's cables hold 129,000 km of steel wire."
+  texte_it: "I cavi del Golden Gate contengono 129.000 km di fili d'acciaio."
+  texte_de: "Die Kabel der Golden Gate Bridge enthalten 129.000 km Stahldraht."
+  # goldengate.org (80 000 miles)
+- texte: "Le pont du Gard descend d'à peine 25 cm par kilomètre."
+  texte_en: "The Pont du Gard aqueduct drops barely 25 cm per kilometre."
+  texte_it: "L'acquedotto del Pont du Gard scende di appena 25 cm al chilometro."
+  texte_de: "Der Pont du Gard fällt nur rund 25 cm pro Kilometer ab."
+  # pente moyenne de l'aqueduc de Nîmes, 12,6 m sur 50 km
+- texte: "Un tour de pales d'une éolienne en mer de 12 MW alimente un foyer 2 jours."
+  texte_en: "One turn of a 12 MW offshore turbine powers a home for 2 days."
+  texte_it: "Un giro di pale di una turbina offshore da 12 MW alimenta una casa per 2 giorni."
+  texte_de: "Eine Umdrehung einer 12-MW-Offshore-Anlage versorgt einen Haushalt 2 Tage."
+  # GE, Haliade-X 12 MW
+- texte: "La Sagrada Família, à Barcelone, est en chantier depuis 1882."
+  texte_en: "Barcelona's Sagrada Família has been under construction since 1882."
+  texte_it: "La Sagrada Família, a Barcellona, è in cantiere dal 1882."
+  texte_de: "Die Sagrada Família in Barcelona ist seit 1882 eine Baustelle."
+  # sagradafamilia.org
+- texte: "673 losanges et triangles de verre forment la pyramide du Louvre."
+  texte_en: "673 glass diamonds and triangles make up the Louvre Pyramid."
+  texte_it: "673 rombi e triangoli di vetro formano la piramide del Louvre."
+  texte_de: "673 Glasrauten und -dreiecke bilden die Louvre-Pyramide."
+  # louvre.fr
+- texte: "La Jeddah Tower, en chantier, doit dépasser 1 000 m de haut."
+  texte_en: "Jeddah Tower, under construction, is set to top 1,000 m."
+  texte_it: "La Jeddah Tower, in costruzione, supererà i 1.000 m."
+  texte_de: "Der Jeddah Tower im Bau soll über 1.000 m hoch werden."
+  # Jeddah Economic Company
+- texte: "Taipei 101 tient le vent grâce à une boule d'acier de 660 tonnes."
+  texte_en: "Taipei 101 resists wind with a 660-tonne steel ball."
+  texte_it: "Il Taipei 101 resiste al vento grazie a una sfera d'acciaio di 660 tonnellate."
+  texte_de: "Taipei 101 trotzt dem Wind mit einer 660 Tonnen schweren Stahlkugel."
+  # amortisseur harmonique, taipei-101.com.tw
+- texte: "Le béton armé a été breveté en 1867 par un jardinier, Joseph Monier, pour ses bacs à fleurs."
+  texte_en: "Reinforced concrete was patented in 1867 by a gardener, Joseph Monier, for flower tubs."
+  texte_it: "Il cemento armato fu brevettato nel 1867 da un giardiniere, Joseph Monier, per i vasi da fiori."
+  texte_de: "Stahlbeton wurde 1867 von einem Gärtner, Joseph Monier, für Blumenkübel patentiert."
+  # brevet Monier, 1867
+- texte: "Sans tuyaux de refroidissement, le béton du barrage Hoover aurait mis 125 ans à refroidir."
+  texte_en: "Without cooling pipes, Hoover Dam's concrete would have taken 125 years to cool."
+  texte_it: "Senza tubi di raffreddamento, il calcestruzzo della diga Hoover avrebbe impiegato 125 anni a raffreddarsi."
+  texte_de: "Ohne Kühlrohre hätte der Beton des Hoover-Damms 125 Jahre zum Abkühlen gebraucht."
+  # US Bureau of Reclamation
+- texte: "L'Empire State Building a été construit en 410 jours."
+  texte_en: "The Empire State Building was built in 410 days."
+  texte_it: "L'Empire State Building è stato costruito in 410 giorni."
+  texte_de: "Das Empire State Building wurde in 410 Tagen gebaut."
+  # esbnyc.com
+- texte: "La tour Eiffel mesure 330 m depuis sa nouvelle antenne de 2022."
+  texte_en: "The Eiffel Tower has stood 330 m tall since its new antenna in 2022."
+  texte_it: "La Torre Eiffel è alta 330 m dalla nuova antenna del 2022."
+  texte_de: "Der Eiffelturm ist seit seiner neuen Antenne 2022 330 m hoch."
+  # toureiffel.paris
+- texte: "Le viaduc de Millau a été construit en 3 ans, de 2001 à 2004."
+  texte_en: "The Millau Viaduct was built in 3 years, from 2001 to 2004."
+  texte_it: "Il viadotto di Millau è stato costruito in 3 anni, dal 2001 al 2004."
+  texte_de: "Das Viadukt von Millau wurde in 3 Jahren gebaut, von 2001 bis 2004."
+  # Eiffage
+- texte: "Le pont de Normandie (856 m de portée) était un record du monde en 1995."
+  texte_en: "The Pont de Normandie (856 m span) was a world record in 1995."
+  texte_it: "Il ponte di Normandia (856 m di campata) era un record mondiale nel 1995."
+  texte_de: "Die Pont de Normandie (856 m Spannweite) war 1995 Weltrekord."
+  # record des ponts à haubans à son ouverture

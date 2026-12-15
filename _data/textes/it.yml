@@ -62,6 +62,7 @@ pied:
   format: "Formato"
   format_v: "Interviste video"
   indice: "Revisione"
+  chiffre: "Il numero del giorno"
   maj: "Aggiornato il"
   contact: "Contatti"
   flux: "Feed RSS"
