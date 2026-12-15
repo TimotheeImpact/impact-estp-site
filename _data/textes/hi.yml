@@ -2114,7 +2114,7 @@ assos_espace:
   e_fin: अंत
   e_lieu: जगह
   e_lien: HelloAsso या रजिस्ट्रेशन लिंक
-  e_places: मुफ़्त सीटें (ऐप में टिकट)
+  e_places: "सीटें"
   e_prix: कीमत (€)
   helloasso: मेरी HelloAsso टिकटिंग बनाओ
   e_desc: विवरण
@@ -2206,6 +2206,7 @@ assos_espace:
   as_retour: "वापस"
   membre_lien_cnx: "क्लब से जुड़ने के लिए अपने @estp.fr पते से खाता बनाएँ।"
   membre_lien_btn: "मेरा खाता बनाएँ"
+  modifier: "बदलें"
 
 types_compte:
   eleve: छात्र

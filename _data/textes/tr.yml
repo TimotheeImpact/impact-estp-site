@@ -2114,7 +2114,7 @@ assos_espace:
   e_fin: Bitiş
   e_lieu: Yer
   e_lien: HelloAsso veya kayıt bağlantısı
-  e_places: Ücretsiz yerler (uygulamada bilet)
+  e_places: "Kontenjan"
   e_prix: Fiyat (€)
   helloasso: HelloAsso biletimi oluştur
   e_desc: Açıklama
@@ -2206,6 +2206,7 @@ assos_espace:
   as_retour: "Geri"
   membre_lien_cnx: "Kulübe katılmak için @estp.fr adresinle hesabını oluştur."
   membre_lien_btn: "Hesabımı oluştur"
+  modifier: "Düzenle"
 
 types_compte:
   eleve: Öğrenci

@@ -1910,7 +1910,7 @@ assos_espace:
   e_fin: "Fin"
   e_lieu: "Lieu"
   e_lien: "Lien HelloAsso ou d'inscription"
-  e_places: "Places gratuites (billet dans l'appli)"
+  e_places: "Places"
   e_prix: "Prix (€)"
   helloasso: "Créer ma billetterie HelloAsso"
   e_desc: "Description"
@@ -2002,6 +2002,7 @@ assos_espace:
   as_retour: "Retour"
   membre_lien_cnx: "Crée ton compte avec ton adresse @estp.fr pour rejoindre l'asso."
   membre_lien_btn: "Créer mon compte"
+  modifier: "Modifier"
 
 types_compte:
   eleve: "Élève"
