@@ -1804,6 +1804,7 @@ agenda:
   cal_secteur: Sektori
   cal_assos: Të ndjekura
   cal_autres: Klube të tjera
+  cal_sport: "Sport"
   cals_aria: Kalendarët
   zone_titre: Evente afër
   reglages: Cilësimet e kalendarit
@@ -1828,6 +1829,9 @@ agenda:
   applis_note: 'Impact nuk i zëvendëson këto aplikacione: të çon te ato.'
   ouvrir: Hap
   js:
+    entrainement: "Stërvitje"
+    match: "Ndeshje"
+    contre: "kundër"
     inscrire: Regjistrohu
     voir_asso: Shiko klubin
     voir_page: Shiko faqen
@@ -2108,6 +2112,26 @@ assos_espace:
   lien_inscription: Lidhja e paracaktuar e regjistrimit
   whatsapp: "Grupi në WhatsApp"
   wa_rejoindre: "Bashkohu në grupin e WhatsApp"
+  sports: "Sporte"
+  sp_nouveau: "Sport i ri"
+  sp_nouveau_ex: "Futboll, regbi, volejboll…"
+  sp_ajouter: "Shto"
+  sp_entrainements: "Stërvitje"
+  sp_matchs: "Ndeshje"
+  sp_jour: "Dita"
+  sp_debut: "Fillimi"
+  sp_fin: "Mbarimi"
+  sp_lieu: "Vendi"
+  sp_date: "Data"
+  sp_heure: "Ora"
+  sp_adversaire: "Kundërshtari"
+  sp_domicile: "Në shtëpi"
+  sp_exterieur: "Jashtë"
+  sp_suivre: "Ndiq këtë sport"
+  sp_suivi: "Sport i ndjekur"
+  sp_aucun: "Ende asnjë sport."
+  sp_supprimer: "Fshi këtë sport"
+  sport: "Sport"
   enregistrer: Ruaj
   enregistre: U ruajt
   voir_page: Shiko faqen

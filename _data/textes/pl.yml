@@ -1804,6 +1804,7 @@ agenda:
   cal_secteur: Branża
   cal_assos: Obserwowane
   cal_autres: Inne koła
+  cal_sport: "Sport"
   cals_aria: Kalendarze
   zone_titre: Wydarzenia w pobliżu
   reglages: Ustawienia kalendarza
@@ -1828,6 +1829,9 @@ agenda:
   applis_note: 'Impact nie zastępuje tych aplikacji: prowadzi cię do nich.'
   ouvrir: Otwórz
   js:
+    entrainement: "Trening"
+    match: "Mecz"
+    contre: "vs"
     inscrire: Zapisz się
     voir_asso: Zobacz koło
     voir_page: Zobacz stronę
@@ -2108,6 +2112,26 @@ assos_espace:
   lien_inscription: Domyślny link do zapisów
   whatsapp: "Grupa na WhatsAppie"
   wa_rejoindre: "Dołącz do grupy na WhatsAppie"
+  sports: "Sporty"
+  sp_nouveau: "Nowy sport"
+  sp_nouveau_ex: "Piłka nożna, rugby, siatkówka…"
+  sp_ajouter: "Dodaj"
+  sp_entrainements: "Treningi"
+  sp_matchs: "Mecze"
+  sp_jour: "Dzień"
+  sp_debut: "Początek"
+  sp_fin: "Koniec"
+  sp_lieu: "Miejsce"
+  sp_date: "Data"
+  sp_heure: "Godzina"
+  sp_adversaire: "Przeciwnik"
+  sp_domicile: "U siebie"
+  sp_exterieur: "Na wyjeździe"
+  sp_suivre: "Obserwuj ten sport"
+  sp_suivi: "Obserwowany"
+  sp_aucun: "Brak sportów."
+  sp_supprimer: "Usuń ten sport"
+  sport: "Sport"
   enregistrer: Zapisz
   enregistre: Zapisano
   voir_page: Zobacz stronę

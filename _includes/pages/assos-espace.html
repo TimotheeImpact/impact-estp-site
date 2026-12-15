@@ -83,6 +83,7 @@
     <p class="ae-liens" id="ae-liens"></p>
     <div class="ae-site-boite" id="ae-site" hidden></div>
     <section class="ae-bloc" aria-labelledby="ae-t-evts"><h2 class="ae-bloc-t" id="ae-t-evts">{{ a.a_venir }}</h2><ul class="ae-evts" id="ae-evts"></ul></section>
+    <section class="ae-bloc" aria-labelledby="ae-t-sport" id="ae-b-sport" hidden><h2 class="ae-bloc-t" id="ae-t-sport">{{ a.sports }}</h2><ul class="ae-sports" id="ae-sports"></ul></section>
     <section class="ae-bloc" aria-labelledby="ae-t-sond" id="ae-b-sond" hidden><h2 class="ae-bloc-t" id="ae-t-sond">{{ a.sondages }}</h2><div id="ae-sondages"></div></section>
     <section class="ae-bloc" aria-labelledby="ae-t-ann"><h2 class="ae-bloc-t" id="ae-t-ann">{{ a.annonces }}</h2><ul class="ae-annonces" id="ae-annonces"></ul></section>
     {%- comment -%} Réclamer la page : le président se déclare, Impact valide (Table Editor > assos_demandes > statut = valide). {%- endcomment %}
@@ -113,6 +114,7 @@
       <button type="button" role="tab" data-onglet="evts" aria-selected="false">{{ a.evenements }}</button>
       <button type="button" role="tab" data-onglet="ann" aria-selected="false">{{ a.annonces }}</button>
       <button type="button" role="tab" data-onglet="sond" aria-selected="false">{{ a.sondages }}</button>
+      <button type="button" role="tab" data-onglet="sport" aria-selected="false" id="ae-onglet-sport" hidden>{{ a.sport }}</button>
       <button type="button" role="tab" data-onglet="equipe" aria-selected="false">{{ a.equipe }}<span class="ae-pastille" hidden></span></button>
     </div>
 
@@ -217,6 +219,15 @@
         <p class="full ae-s-actions"><button type="button" class="btn small" id="ae-s-plus">{{ a.s_ajouter }}</button><button type="submit" class="btn primary small">{{ a.publier }}</button></p>
       </form>
       <ul class="ae-g-liste" id="ae-g-sond"></ul>
+    </section>
+
+    {%- comment -%} Sport (SQL 33, Timo 15 déc.) : sports de l'asso, créneaux de la semaine, matchs. {%- endcomment %}
+    <section class="ae-panneau" data-panneau="sport" role="tabpanel" hidden>
+      <form class="assos-form ae-form" id="ae-f-sport" novalidate>
+        <label class="full">{{ a.sp_nouveau }}<input type="text" id="ae-sp-nom" maxlength="40" required placeholder="{{ a.sp_nouveau_ex }}"></label>
+        <p class="full"><button type="submit" class="btn primary small">{{ a.sp_ajouter }}</button></p>
+      </form>
+      <ul class="ae-g-liste ae-sp-liste" id="ae-g-sports"></ul>
     </section>
 
     <section class="ae-panneau" data-panneau="equipe" role="tabpanel" hidden>
