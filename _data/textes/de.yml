@@ -63,6 +63,7 @@ pied:
   format: "Format"
   format_v: "Videointerviews"
   indice: "Index"
+  chiffre: "Zahl des Tages"
   maj: "Aktualisiert am"
   contact: "Kontakt"
   flux: "RSS-Feed"

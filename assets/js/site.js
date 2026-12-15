@@ -1245,3 +1245,12 @@
   };
   surveiller();
 })();
+
+// Le chiffre du jour du pied de page (Timo, 15 déc. 2026) : un par jour, d'après la date de l'appareil.
+(function () {
+  var b = document.getElementById('chiffre-jour');
+  if (!b || !b.children.length) return;
+  var d = new Date();
+  var j = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % b.children.length;
+  for (var i = 0; i < b.children.length; i++) b.children[i].hidden = i !== j;
+})();

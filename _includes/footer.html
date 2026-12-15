@@ -9,7 +9,10 @@
       </div>
       <div><p class="label">{{ t.pied.ecole }}</p><div class="v">{{ t.pied.ecole_v }}</div></div>
       <div><p class="label">{{ t.pied.format }}</p><div class="v">{{ t.pied.format_v }}</div></div>
-      <div><p class="label">{{ t.pied.indice }}</p><div class="v">{{ t.pied.maj }} {% include date-fr.html date=site.time %}</div></div>
+      {%- comment -%} Le chiffre du jour (_data/chiffres_du_jour.yml) : celui du jour de la mise en ligne, puis site.js prend celui du jour. {%- endcomment %}
+      {%- assign _cj = site.data.chiffres_du_jour %}
+      {%- assign _cjn = site.time | date: '%s' | divided_by: 86400 | modulo: _cj.size %}
+      <div><p class="label">{{ t.pied.chiffre }}</p><div class="v v-chiffre" id="chiffre-jour">{% for c in _cj %}<span{% unless forloop.index0 == _cjn %} hidden{% endunless %}>{% include tr.html o=c k="texte" %}</span>{% endfor %}</div></div>
     </div>
     <div class="foot">
       <div class="foot-links">
