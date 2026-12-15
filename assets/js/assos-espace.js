@@ -202,6 +202,32 @@
     return li;
   };
 
+  // Aperçu du site internet de l'asso (Timo, 15 déc.) : titre, description et image lus par la fonction apercu-site.
+  // Texte à gauche, image à droite ; toute la carte ouvre le site. Rien si le site ne donne rien.
+  var apercuSite = function (boite, a, apres) {
+    vider(boite); boite.hidden = true;
+    var lien = lienSur(a && a.site_web);
+    if (!lien || !/^[a-z0-9-]{1,60}$/.test(a.id || '')) return;
+    var base = cfg.url + '/functions/v1/apercu-site?asso=' + encodeURIComponent(a.id);
+    fetch(base, { headers: { apikey: cfg.cle } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) {
+      if (!x || (!x.titre && !x.image)) return;
+      var c = el('a', 'ae-site'); c.href = lien; c.target = '_blank'; c.rel = 'noopener';
+      var t = el('span', 'ae-site-txt');
+      t.appendChild(el('span', 'ae-site-t', x.titre || x.site));
+      if (x.description) t.appendChild(el('span', 'ae-site-d', x.description));
+      t.appendChild(el('span', 'ae-site-u', String(x.site || '') + ' ↗'));
+      c.appendChild(t);
+      if (x.image) {
+        var im = el('img', 'ae-site-img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+        im.addEventListener('error', function () { if (im.parentNode) im.parentNode.removeChild(im); });
+        im.src = base + '&img=1';
+        c.appendChild(im);
+      }
+      boite.appendChild(c); boite.hidden = false;
+      if (apres) apres();
+    }).catch(function () { /* site injoignable : le lien simple reste */ });
+  };
+
   /* Sondage (page de l'asso et gestion) */
   var carteSondage = function (s, res, gestion, apres) {
     var bloc = el('div', 'ae-sondage');
@@ -522,8 +548,11 @@
         var u = lienSur(a[x[0]]);
         if (!u) return;
         var l = el('a', 'ae-lien', x[1]); l.href = u; l.target = '_blank'; l.rel = 'noopener';
+        if (x[0] === 'site_web') l.id = 'ae-lien-site';
         liens.appendChild(l);
       });
+      // La carte d'aperçu remplace le simple lien « Site ».
+      apercuSite($('ae-site'), a, function () { var ls = $('ae-lien-site'); if (ls) ls.parentNode.removeChild(ls); });
       liens.hidden = !liens.children.length;
       $('ae-fiche').hidden = false;
       // Évènements à venir
@@ -660,6 +689,7 @@
     $('ae-p-site').value = asso.site_web || '';
     if ($('ae-p-linkedin')) $('ae-p-linkedin').value = asso.linkedin || '';
     $('ae-p-inscr').value = asso.lien_inscription || '';
+    apercuSite($('ae-p-site-apercu'), asso);
     var v = $('ae-g-voir'); v.href = urlFiche(asso.id); v.hidden = false;
     $('ae-g-titre').textContent = asso.nom;
     $('ae-g-abonnes').textContent = '';
@@ -747,28 +777,79 @@
     });
   };
   // Évènements
+  // Carte d'un évènement dans la gestion (Timo, 15 déc.) : affiche en vignette, infos sur deux lignes, actions en pictogrammes.
+  var SVG = 'http://www.w3.org/2000/svg';
+  var ICO_G = {
+    modifier: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
+    annuler: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM6 6l12 12',
+    retirer: 'M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6'
+  };
+  var boutonG = function (nom, aria, cls) {
+    var b = el('button', 'btn btn-ico ae-g-act ' + (cls || '')); b.type = 'button';
+    b.setAttribute('aria-label', aria); b.title = aria;
+    var sv = document.createElementNS(SVG, 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true');
+    var pa = document.createElementNS(SVG, 'path'); pa.setAttribute('d', ICO_G[nom]); sv.appendChild(pa); b.appendChild(sv);
+    return b;
+  };
+  // Deux touches pour les actions définitives : la première arme le bouton (rouge), la seconde confirme.
+  var confirmer = function (b, faire) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-ok') !== '1') {
+        b.setAttribute('data-ok', '1'); b.setAttribute('aria-label', txt('confirmer')); b.title = txt('confirmer');
+        setTimeout(function () { b.removeAttribute('data-ok'); }, 4000);
+        return;
+      }
+      faire();
+    });
+  };
+  var carteGestion = function (e) {
+    var li = el('li', 'ae-gc');
+    var d = new Date(e.debut), f = new Date(e.fin), annule = e.statut === 'annule';
+    if (annule) li.classList.add('ae-gc-annule');
+    var vis = el('div', 'ae-gc-vis');
+    if (AFFICHE.test(e.affiche || '')) {
+      var img = el('img'); img.src = e.affiche; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; vis.appendChild(img);
+    } else {
+      vis.classList.add('ae-gc-date');
+      vis.appendChild(el('span', 'ae-evt-j', String(d.getDate())));
+      vis.appendChild(el('span', 'ae-evt-m', new Intl.DateTimeFormat(langue, { month: 'short' }).format(d).replace('.', '')));
+    }
+    li.appendChild(vis);
+    var corps = el('div', 'ae-gc-corps');
+    var t = el('p', 'ae-gc-t', e.titre);
+    corps.appendChild(t);
+    corps.appendChild(el('p', 'ae-gc-q', jour(d) + ' · ' + heure(d) + '–' + heure(f)));
+    if (e.lieu) corps.appendChild(el('p', 'ae-gc-q', e.lieu));
+    var tags = el('p', 'ae-gc-tags');
+    if (annule) tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-rouge', txt('annule')));
+    if (e.visibilite === 'membres') tags.appendChild(el('span', 'ae-gc-tag', txt('e_vis_membres')));
+    if (Number(e.prix) > 0) tags.appendChild(el('span', 'ae-gc-tag', String(e.prix).replace('.', ',') + ' €'));
+    else if (e.places != null) tags.appendChild(el('span', 'ae-gc-tag', '0 €'));
+    if (tags.children.length) corps.appendChild(tags);
+    li.appendChild(corps);
+    var bas = el('div', 'ae-gc-bas');
+    var B = window.ImpactBillets;
+    if (B && !annule && e.places != null) B.gestion({ id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: null, lien: e.lien, asso_nom: asso && asso.nom }, bas);
+    var acts = el('span', 'ae-gc-acts');
+    if (!annule) {
+      var m = boutonG('modifier', txt('modifier'), 'ae-g-modifier');
+      m.addEventListener('click', function () { ouvrirAs(e); });
+      acts.appendChild(m);
+      var an = boutonG('annuler', txt('annuler_evt'));
+      confirmer(an, function () { api('/rest/v1/assos_evenements?id=eq.' + e.id, { method: 'PATCH', body: { statut: 'annule' }, prefer: 'return=minimal' }).then(chargerEvts).catch(erreur); });
+      acts.appendChild(an);
+    }
+    var r = boutonG('retirer', txt('retirer'));
+    confirmer(r, function () { api('/rest/v1/assos_evenements?id=eq.' + e.id, { method: 'PATCH', body: { statut: 'retire' }, prefer: 'return=minimal' }).then(chargerEvts).catch(erreur); });
+    acts.appendChild(r);
+    bas.appendChild(acts);
+    li.appendChild(bas);
+    return li;
+  };
   var chargerEvts = function () {
     evts('asso_id=eq.' + encodeURIComponent(courante) + '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=40').then(function (l) {
       var ul = $('ae-g-evts'); vider(ul);
-      (l || []).forEach(function (e) {
-        var li = carteEvt(e, asso, true);
-        // Annuler : l'évènement reste affiché, barré, et les inscrits sont prévenus (SQL 29).
-        if (e.statut === 'publie') {
-          var an = el('button', 'ae-petit-btn', txt('annuler_evt')); an.type = 'button';
-          an.addEventListener('click', function () {
-            if (an.getAttribute('data-ok') !== '1') { an.setAttribute('data-ok', '1'); an.textContent = txt('confirmer'); return; }
-            api('/rest/v1/assos_evenements?id=eq.' + e.id, { method: 'PATCH', body: { statut: 'annule' }, prefer: 'return=minimal' }).then(chargerEvts).catch(erreur);
-          });
-          li.appendChild(an);
-        }
-        var r = el('button', 'ae-petit-btn', txt('retirer')); r.type = 'button';
-        r.addEventListener('click', function () {
-          if (r.getAttribute('data-ok') !== '1') { r.setAttribute('data-ok', '1'); r.textContent = txt('confirmer'); return; }
-          api('/rest/v1/assos_evenements?id=eq.' + e.id, { method: 'PATCH', body: { statut: 'retire' }, prefer: 'return=minimal' }).then(chargerEvts).catch(erreur);
-        });
-        li.appendChild(r);
-        ul.appendChild(li);
-      });
+      (l || []).forEach(function (e) { ul.appendChild(carteGestion(e)); });
       if (!ul.children.length) ul.appendChild(el('li', 'ae-petit', txt('rien')));
     }).catch(erreur);
   };
@@ -776,7 +857,7 @@
   var dlgAs = $('ae-as'), formEvt = $('ae-f-evt');
   var ETAPES = ['titre', 'quand', 'lieu', 'affiche', 'desc', 'billets', 'recap'];
   var FACULTATIVES = { lieu: 'ae-e-lieu', desc: 'ae-e-desc' };
-  var etapeAs = 0, imageAs = null;
+  var etapeAs = 0, imageAs = null, edition = null;
   var champsEtape = function (nom) { return formEvt.querySelector('[data-etape="' + nom + '"]'); };
   // Valeurs saisies -> évènement (null si une valeur obligatoire manque ; focus sur le champ concerné).
   var lireEvt = function (focus) {
@@ -810,7 +891,7 @@
   };
   var vide = function (nom) {
     if (FACULTATIVES[nom]) return !$(FACULTATIVES[nom]).value.trim();
-    if (nom === 'affiche') return !imageAs;
+    if (nom === 'affiche') return !imageAs && !(edition && edition.affiche);
     if (nom === 'billets') return !$('ae-e-places').value && !$('ae-e-prix').value && !$('ae-e-lien').value && $('ae-e-vis').value === 'public';
     return false;
   };
@@ -823,13 +904,14 @@
     $('ae-as-num').textContent = (etapeAs + 1) + '/' + ETAPES.length;
     $('ae-as-retour').hidden = etapeAs === 0;
     var b = $('ae-as-suivant');
-    b.textContent = nom === 'recap' ? txt('publier') : vide(nom) ? txt('as_passer') : txt('as_suivant');
+    b.textContent = nom === 'recap' ? (edition ? txt('enregistrer') : txt('publier')) : vide(nom) ? txt('as_passer') : txt('as_suivant');
     b.classList.toggle('ae-as-passer', nom !== 'recap' && vide(nom));
     if (nom === 'recap') {
       var ul = $('ae-as-recap'); vider(ul);
       var e = lireEvt(false);
       if (e) {
         var li = carteEvt(Object.assign({ statut: 'publie' }, e), asso, false, true);
+        if (!imageAs && edition && AFFICHE.test(edition.affiche || '')) { var im = el('img', 'ae-evt-affiche'); im.src = edition.affiche; im.alt = ''; li.querySelector('.ae-evt-corps').insertBefore(im, li.querySelector('.ae-evt-q')); }
         if (imageAs) { var c = el('canvas', 'ae-evt-affiche'); c.width = imageAs.width; c.height = imageAs.height; c.getContext('2d').drawImage(imageAs, 0, 0); li.querySelector('.ae-evt-corps').insertBefore(c, li.querySelector('.ae-evt-q')); }
         ul.appendChild(li);
       }
@@ -838,13 +920,34 @@
     if (champ && window.matchMedia('(pointer: fine)').matches) champ.focus();
   };
   var reinitAs = function () {
-    formEvt.reset(); imageAs = null;
+    formEvt.reset(); imageAs = null; edition = null;
     $('ae-as-apercu').hidden = true; $('ae-as-image').classList.remove('ae-as-image-ok');
+    $('ae-as-img').hidden = true; $('ae-as-img').removeAttribute('src');
   };
-  var ouvrirAs = function () { reinitAs(); montrerEtape(0); dlgAs.showModal(); document.documentElement.classList.add('ae-as-ouvert'); };
+  var deux = function (n) { return (n < 10 ? '0' : '') + n; };
+  var dateLocale = function (d) { return d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate()); };
+  var heureLocale = function (d) { return deux(d.getHours()) + ':' + deux(d.getMinutes()); };
+  // Sans argument : nouvel évènement. Avec un évènement : modification, champs préremplis.
+  var ouvrirAs = function (e) {
+    reinitAs();
+    if (e && e.id) {
+      edition = e;
+      var d = new Date(e.debut), f = new Date(e.fin);
+      $('ae-e-titre').value = e.titre || '';
+      $('ae-e-date').value = dateLocale(d); $('ae-e-h1').value = heureLocale(d); $('ae-e-h2').value = heureLocale(f);
+      $('ae-e-lieu').value = e.lieu || ''; $('ae-e-desc').value = e.description || '';
+      $('ae-e-vis').value = e.visibilite === 'membres' ? 'membres' : 'public';
+      $('ae-e-places').value = e.places != null ? e.places : '';
+      $('ae-e-prix').value = Number(e.prix) > 0 ? e.prix : '';
+      $('ae-e-lien').value = e.lien || '';
+      if (AFFICHE.test(e.affiche || '')) { $('ae-as-img').src = e.affiche; $('ae-as-img').hidden = false; $('ae-as-image').classList.add('ae-as-image-ok'); }
+    }
+    $('ae-as-titre').textContent = edition ? txt('modifier') : txt('nouvel_evt');
+    montrerEtape(0); dlgAs.showModal(); document.documentElement.classList.add('ae-as-ouvert');
+  };
   var fermerAs = function () { if (dlgAs.open) dlgAs.close(); };
   dlgAs.addEventListener('close', function () { document.documentElement.classList.remove('ae-as-ouvert'); });
-  $('ae-e-ouvrir').addEventListener('click', ouvrirAs);
+  $('ae-e-ouvrir').addEventListener('click', function () { ouvrirAs(); });
   $('ae-as-fermer').addEventListener('click', fermerAs);
   $('ae-as-retour').addEventListener('click', function () { montrerEtape(etapeAs - 1); });
   // Le bouton change entre « Suivant » et « Passer » pendant la saisie.
@@ -862,7 +965,7 @@
       var cv = $('ae-as-apercu'), k = Math.min(1, 1080 / Math.max(bmp.width, bmp.height));
       cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
       cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
-      imageAs = cv; cv.hidden = false; $('ae-as-image').classList.add('ae-as-image-ok');
+      imageAs = cv; cv.hidden = false; $('ae-as-img').hidden = true; $('ae-as-image').classList.add('ae-as-image-ok');
       montrerEtape(etapeAs);
     }).catch(function () { /* image illisible : pas d'aperçu */ });
   });
@@ -875,7 +978,10 @@
     var b = $('ae-as-suivant'); b.disabled = true;
     var fAff = $('ae-e-affiche').files && $('ae-e-affiche').files[0];
     (fAff ? envoyerAffiche(fAff).then(function (url) { corps.affiche = url; }) : Promise.resolve()).then(function () {
-      return api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' });
+      if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; }
+      return edition
+        ? api('/rest/v1/assos_evenements?id=eq.' + edition.id, { method: 'PATCH', body: corps, prefer: 'return=minimal' })
+        : api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' });
     }).then(function () {
       fermerAs(); reinitAs(); message(txt('enregistre'), 'ok'); chargerEvts();
     }).catch(function (e) { erreur(e); $('ae-as-msg').textContent = $('ae-msg').textContent; }).then(function () { b.disabled = false; });

@@ -3084,3 +3084,36 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .ae-as-retour { display: inline-grid; place-items: center; width: 54px; padding: 0; }
 .ae-as-suivant { flex: 1; justify-content: center; padding: 15px 18px; font-size: 1.05rem; }
 .ae-as-suivant.ae-as-passer { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* Gestion des évènements d'une asso (Timo, 15 déc.) : cartes compactes, vignette, actions en pictogrammes. */
+.ae-g-liste { gap: 12px; }
+.ae-gc { display: grid; grid-template-columns: 64px 1fr; gap: 4px 14px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--sheet); }
+.ae-gc-vis { grid-row: span 1; width: 64px; height: 80px; border-radius: 12px; overflow: hidden; background: var(--paper); }
+.ae-gc-vis img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ae-gc-date { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 64px; }
+.ae-gc-corps { min-width: 0; align-self: center; }
+.ae-gc-t { margin: 0 0 4px; font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.ae-gc-q { margin: 0; font-size: .85rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ae-gc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.ae-gc-tag { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; color: var(--ink-soft); }
+.ae-gc-tag-rouge { border-color: var(--danger); color: var(--danger); }
+.ae-gc-bas { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ae-gc-bas .billet-gestion { margin-left: 0; }
+.ae-gc-acts { display: inline-flex; gap: 8px; margin-left: auto; }
+.ae-g-act { width: 38px; height: 38px; }
+.ae-g-act svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ae-g-act[data-ok="1"] { border-color: var(--danger); color: var(--danger); }
+.ae-gc-annule .ae-gc-t { text-decoration: line-through; text-decoration-thickness: 1px; opacity: .7; }
+.ae-gc-annule .ae-gc-vis { opacity: .5; }
+.ae-as-image img { display: block; max-width: 100%; max-height: 52dvh; }
+
+/* Aperçu du site internet d'une asso (Timo, 15 déc.) : texte à gauche, image à droite. */
+.ae-site-boite { margin: 0 0 18px; }
+.ae-site { display: flex; align-items: stretch; gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--sheet); color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.ae-site:hover { border-color: var(--brand); }
+.ae-site-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; }
+.ae-site-t { font-family: var(--font-display); font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ae-site-d { font-size: .85rem; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ae-site-u { margin-top: auto; font-family: var(--font-mono); font-size: .72rem; color: var(--brand); }
+.ae-site-img { flex: none; width: 34%; max-width: 220px; min-height: 104px; object-fit: cover; background: var(--paper); }
+.assos-form .ae-site-boite { margin: -4px 0 0; }

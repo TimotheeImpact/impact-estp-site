@@ -81,6 +81,7 @@
     </header>
     <p class="ae-desc" id="ae-desc"></p>
     <p class="ae-liens" id="ae-liens"></p>
+    <div class="ae-site-boite" id="ae-site" hidden></div>
     <section class="ae-bloc" aria-labelledby="ae-t-evts"><h2 class="ae-bloc-t" id="ae-t-evts">{{ a.a_venir }}</h2><ul class="ae-evts" id="ae-evts"></ul></section>
     <section class="ae-bloc" aria-labelledby="ae-t-sond" id="ae-b-sond" hidden><h2 class="ae-bloc-t" id="ae-t-sond">{{ a.sondages }}</h2><div id="ae-sondages"></div></section>
     <section class="ae-bloc" aria-labelledby="ae-t-ann"><h2 class="ae-bloc-t" id="ae-t-ann">{{ a.annonces }}</h2><ul class="ae-annonces" id="ae-annonces"></ul></section>
@@ -129,6 +130,7 @@
         <label>{{ a.instagram }}<input type="url" id="ae-p-insta" maxlength="300" placeholder="https://instagram.com/…"></label>
         <label>LinkedIn<input type="url" id="ae-p-linkedin" maxlength="300" placeholder="https://www.linkedin.com/company/…"></label>
         <label>{{ a.site_web }}<input type="url" id="ae-p-site" maxlength="300" placeholder="https://"></label>
+        <div class="full ae-site-boite" id="ae-p-site-apercu" hidden></div>
         <label class="full">{{ a.lien_inscription }}<input type="url" id="ae-p-inscr" maxlength="400" placeholder="https://"></label>
         <p class="full"><button type="submit" class="btn primary small">{{ a.enregistrer }}</button></p>
       </form>
@@ -165,6 +167,7 @@
             <p class="ae-as-q">{{ a.as_affiche }}</p>
             <label class="ae-as-image" id="ae-as-image">
               <canvas id="ae-as-apercu" width="540" height="675" hidden></canvas>
+              <img id="ae-as-img" alt="" hidden>
               <span class="ae-as-image-vide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5-9 9"/></svg><span>{{ a.affiche }}</span></span>
               <input type="file" id="ae-e-affiche" accept="image/png,image/jpeg,image/webp" hidden>
             </label>
@@ -178,7 +181,7 @@
             <label class="ae-as-champ">{{ a.e_vis }}<select id="ae-e-vis"><option value="public">{{ a.e_vis_public }}</option><option value="membres">{{ a.e_vis_membres }}</option></select></label>
             <div class="ae-as-deux">
               <label class="ae-as-champ">{{ a.e_places }}<input type="number" id="ae-e-places" min="1" max="5000" inputmode="numeric"></label>
-              <label class="ae-as-champ">{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal"></label>
+              <label class="ae-as-champ">{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="0 €"></label>
             </div>
             <label class="ae-as-champ">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
             <p class="ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>

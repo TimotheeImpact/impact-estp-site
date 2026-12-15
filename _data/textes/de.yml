@@ -1921,7 +1921,7 @@ assos_espace:
   e_fin: "Ende"
   e_lieu: "Ort"
   e_lien: "HelloAsso- oder Anmeldelink"
-  e_places: "Kostenlose Plätze (Ticket in der App)"
+  e_places: "Plätze"
   e_prix: "Preis (€)"
   helloasso: "Mein HelloAsso-Ticketing erstellen"
   e_desc: "Beschreibung"
@@ -2013,6 +2013,7 @@ assos_espace:
   as_retour: "Zurück"
   membre_lien_cnx: "Erstelle dein Konto mit deiner @estp.fr-Adresse, um dem Verein beizutreten."
   membre_lien_btn: "Konto erstellen"
+  modifier: "Bearbeiten"
 
 types_compte:
   eleve: "Studierende"

@@ -2114,7 +2114,7 @@ assos_espace:
   e_fin: Mbarimi
   e_lieu: Vendi
   e_lien: HelloAsso ose lidhje regjistrimi
-  e_places: Vende falas (biletë në aplikacion)
+  e_places: "Vende"
   e_prix: Çmimi (€)
   helloasso: Krijo biletarinë time HelloAsso
   e_desc: Përshkrimi
@@ -2206,6 +2206,7 @@ assos_espace:
   as_retour: "Prapa"
   membre_lien_cnx: "Krijo llogarinë me adresën tënde @estp.fr për t'u bashkuar me shoqatën."
   membre_lien_btn: "Krijo llogarinë time"
+  modifier: "Ndrysho"
 
 types_compte:
   eleve: Student

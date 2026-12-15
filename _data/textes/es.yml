@@ -2114,7 +2114,7 @@ assos_espace:
   e_fin: Fin
   e_lieu: Lugar
   e_lien: Enlace de HelloAsso o de inscripción
-  e_places: Plazas gratuitas (entrada en la app)
+  e_places: "Plazas"
   e_prix: Precio (€)
   helloasso: Crear mi venta de entradas en HelloAsso
   e_desc: Descripción
@@ -2206,6 +2206,7 @@ assos_espace:
   as_retour: "Atrás"
   membre_lien_cnx: "Crea tu cuenta con tu dirección @estp.fr para unirte a la asociación."
   membre_lien_btn: "Crear mi cuenta"
+  modifier: "Editar"
 
 types_compte:
   eleve: Estudiante

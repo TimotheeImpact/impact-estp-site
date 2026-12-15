@@ -1920,7 +1920,7 @@ assos_espace:
   e_fin: "End"
   e_lieu: "Place"
   e_lien: "HelloAsso or sign-up link"
-  e_places: "Free spots (ticket in the app)"
+  e_places: "Seats"
   e_prix: "Price (€)"
   helloasso: "Create my HelloAsso ticketing"
   e_desc: "Description"
@@ -2012,6 +2012,7 @@ assos_espace:
   as_retour: "Back"
   membre_lien_cnx: "Create your account with your @estp.fr address to join the club."
   membre_lien_btn: "Create my account"
+  modifier: "Edit"
 
 types_compte:
   eleve: "Student"

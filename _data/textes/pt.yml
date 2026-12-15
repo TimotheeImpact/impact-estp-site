@@ -2114,7 +2114,7 @@ assos_espace:
   e_fin: Fim
   e_lieu: Local
   e_lien: Ligação HelloAsso ou de inscrição
-  e_places: Lugares gratuitos (bilhete na app)
+  e_places: "Lugares"
   e_prix: Preço (€)
   helloasso: Criar a minha bilheteira HelloAsso
   e_desc: Descrição
@@ -2206,6 +2206,7 @@ assos_espace:
   as_retour: "Voltar"
   membre_lien_cnx: "Cria a tua conta com o teu endereço @estp.fr para te juntares à associação."
   membre_lien_btn: "Criar a minha conta"
+  modifier: "Editar"
 
 types_compte:
   eleve: Estudante
