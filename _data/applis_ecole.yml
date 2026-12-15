@@ -18,12 +18,3 @@
   ios: "https://apps.apple.com/fr/app/estp-alumni/id1110825075"
   android: "https://play.google.com/store/search?q=ESTP%20Alumni&c=apps"
   web: "https://www.estp-alumni.org/"
-- id: careercenter
-  nom: "Career Center"
-  texte: "Les offres de l'école sur JobTeaser"
-  texte_en: "The school's offers on JobTeaser"
-  texte_it: "Le offerte della scuola su JobTeaser"
-  texte_de: "Die Angebote der Schule auf JobTeaser"
-  ios: ""
-  android: ""
-  web: "https://estp.jobteaser.com/fr/job-offers"
