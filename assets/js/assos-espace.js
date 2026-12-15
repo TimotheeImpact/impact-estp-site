@@ -84,6 +84,10 @@
       verrou.querySelector('[data-verrou-btn]').setAttribute('data-connexion', txt('membre_lien_btn'));
       try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + '?id=' + encodeURIComponent(new URLSearchParams(window.location.search).get('id') || '') + '&membre=1', t: Date.now() })); } catch (e) { /* rien */ }
     }
+    // Lien direct vers un campus (/assos/?campus=dijon) : retour sur ce campus après la connexion.
+    if (!lienMembre && /^(cachan|troyes|dijon|orleans|aix)$/.test(new URLSearchParams(window.location.search).get('campus') || '')) {
+      try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); } catch (e) { /* rien */ }
+    }
     if (!session()) {
       var bv = verrou.querySelector('[data-verrou-btn]');
       bv.textContent = bv.getAttribute('data-connexion');
@@ -424,6 +428,9 @@
       campus = valeur;
       $('ae-campus').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-campus') === valeur ? 'true' : 'false'); });
     };
+    // Lien direct vers un campus : /assos/?campus=dijon (mails aux directeurs de campus)
+    var campusLien = new URLSearchParams(window.location.search).get('campus');
+    if (/^(cachan|troyes|dijon|orleans|aix)$/.test(campusLien || '')) choisirPuce(campusLien);
     // Paramètres > Mes assos : /assos/?suivies
     if (session()) {
       $('ae-p-suivies').hidden = false;
