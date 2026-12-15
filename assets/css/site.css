@@ -2666,8 +2666,10 @@ html:not(.a-compte) .assos-creer { display: none; }
 .ae-chiffres { margin: 4px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; }
 .ae-tete-actions { display: flex; gap: 8px; }
 .ae-desc { white-space: pre-line; margin: 0 0 10px; max-width: 70ch; }
-.ae-liens { display: flex; gap: 14px; margin: 0 0 18px; }
+.ae-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 18px; }
 .ae-lien { font-family: var(--font-display); font-weight: 600; color: var(--brand); }
+.ae-lien-wa { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: #25d366; color: #06301a; text-decoration: none; }
+.ae-lien-wa:hover { background: #1fbe5b; }
 .ae-bloc { margin: 18px 0; }
 .ae-bloc-t { font-size: 1.15rem; margin: 0 0 10px; }
 .ae-evts, .ae-annonces, .ae-g-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

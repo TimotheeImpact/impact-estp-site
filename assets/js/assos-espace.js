@@ -356,12 +356,17 @@
     });
   };
 
-  // Une asso : colonnes publiques seulement (le mail de l'asso reste privé, SQL 29). LinkedIn arrive avec le SQL 29.
+  // Une asso : colonnes publiques seulement (le mail de l'asso reste privé, SQL 29). LinkedIn arrive avec le SQL 29,
+  // le groupe WhatsApp avec le SQL 32 (lisible par les comptes connectés seulement) : sans eux, on relit sans.
   var COLS_ASSO = 'id,nom,description,logo,campus,categorie,instagram,site_web,lien_inscription';
   var uneAsso = function (id) {
     var u = '/rest/v1/assos?id=eq.' + encodeURIComponent(id) + '&select=';
-    return api(u + COLS_ASSO + ',linkedin').catch(function (er) { if (er.statut !== 400) throw er; return api(u + COLS_ASSO); });
+    var refus = function (er) { return er && er.statut >= 400 && er.statut < 500; };
+    return api(u + COLS_ASSO + ',linkedin,whatsapp')
+      .catch(function (er) { if (!refus(er)) throw er; return api(u + COLS_ASSO + ',linkedin'); })
+      .catch(function (er) { if (!refus(er)) throw er; return api(u + COLS_ASSO); });
   };
+  var WA = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{8,64}$/;
 
   var listeAssos = function () {
     return rpc('assos_liste').catch(function () {
@@ -562,6 +567,12 @@
       });
       // La carte d'aperçu remplace le simple lien « Site ».
       apercuSite($('ae-site'), a, function () { var ls = $('ae-lien-site'); if (ls) ls.parentNode.removeChild(ls); });
+      // Groupe WhatsApp de l'asso (Timo, 15 déc.) : pour rejoindre la communauté sans connaître personne.
+      if (WA.test(a.whatsapp || '')) {
+        var wa = el('a', 'ae-lien ae-lien-wa', txt('wa_rejoindre'));
+        wa.href = 'https://chat.whatsapp.com/' + a.whatsapp.slice(26); wa.target = '_blank'; wa.rel = 'noopener';
+        liens.insertBefore(wa, liens.firstChild);
+      }
       liens.hidden = !liens.children.length;
       $('ae-fiche').hidden = false;
       // Évènements à venir
@@ -698,6 +709,8 @@
     $('ae-p-site').value = asso.site_web || '';
     if ($('ae-p-linkedin')) $('ae-p-linkedin').value = asso.linkedin || '';
     $('ae-p-inscr').value = asso.lien_inscription || '';
+    $('ae-p-wa').value = asso.whatsapp || '';
+    $('ae-p-wa').closest('label').hidden = !('whatsapp' in asso);
     apercuSite($('ae-p-site-apercu'), asso);
     var v = $('ae-g-voir'); v.href = urlFiche(asso.id); v.hidden = false;
     $('ae-g-titre').textContent = asso.nom;
@@ -732,6 +745,11 @@
       var li = verifLien('ae-p-linkedin');
       if (li && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//.test(li)) { $('ae-p-linkedin').focus(); return; }
       corps.linkedin = li;
+    }
+    if ('whatsapp' in asso) {
+      var wa = verifLien('ae-p-wa');
+      if (wa && !WA.test(wa)) { $('ae-p-wa').focus(); return; }
+      corps.whatsapp = wa;
     }
     var b = ev.target.querySelector('[type="submit"]'); b.disabled = true;
     api('/rest/v1/assos?id=eq.' + encodeURIComponent(courante), { method: 'PATCH', body: corps, prefer: 'return=minimal' }).then(function () {
