@@ -677,6 +677,8 @@ compte:
   envoyer_lien: Recevoir mon lien de connexion
   code_label: "Ou saisis le code reçu dans le mail"
   code_bouton: "Valider le code"
+  lien_bouton: "Me connecter"
+  lien_titre: "Dernière étape : touche le bouton pour te connecter."
   google: "Continuer avec Google"
   ou_mail: "ou avec ton e-mail"
   connexion_note: En créant un compte, tu acceptes que l'association Impact ESTP conserve ton e-mail et ton profil, comme expliqué dans la <a href="%lien%">politique de confidentialité</a>.
@@ -1228,6 +1230,8 @@ espace_entreprise:
   mail_pro: "E-mail professionnel"
   mail_exemple: "prenom.nom@entreprise.fr"
   envoyer_lien: "Recevoir mon lien de connexion"
+  lien_bouton: "Me connecter"
+  lien_titre: "Dernière étape : cliquez pour vous connecter."
   connexion_note: "En créant un compte, vous acceptez que l'association Impact ESTP conserve vos coordonnées, comme expliqué dans la <a href=\"%lien%\">politique de confidentialité</a>."
   connecte: "Connecté"
   deconnexion: "Se déconnecter"

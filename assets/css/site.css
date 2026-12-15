@@ -3143,3 +3143,6 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .ae-sp-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 6px 0 4px; }
 .ae-sp-form label { display: grid; gap: 2px; font-size: .78rem; color: var(--ink-soft); }
 .ae-sp-form input, .ae-sp-form select { min-width: 0; max-width: 170px; }
+/* Lien du mail : bouton « Me connecter » (connexion au clic seulement) */
+.compte-lien { display: grid; gap: 12px; justify-items: start; padding: 16px 18px; border-radius: 16px; background: var(--brand-tint); border: 1px solid var(--line); }
+.compte-lien-t { margin: 0; font-weight: 600; }

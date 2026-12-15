@@ -743,6 +743,8 @@ compte:
   envoyer_lien: Giriş bağlantımı gönder
   code_label: Ya da e-postadaki kodu gir
   code_bouton: Kodu onayla
+  lien_bouton: "Giriş yap"
+  lien_titre: "Son adım: giriş yapmak için düğmeye dokun."
   google: Google ile devam et
   ou_mail: ya da e-postanla
   connexion_note: Hesap oluşturarak Impact ESTP derneğinin e-postanı ve profilini <a href="%lien%">gizlilik politikasında</a> açıklandığı şekilde saklamasını kabul edersin.
@@ -1300,6 +1302,8 @@ espace_entreprise:
   mail_pro: İş e-postası
   mail_exemple: ad.soyad@sirket.com
   envoyer_lien: Giriş bağlantımı al
+  lien_bouton: "Giriş yap"
+  lien_titre: "Son adım: giriş yapmak için tıklayın."
   connexion_note: Hesap oluşturarak Impact ESTP derneğinin iletişim bilgilerini <a href="%lien%">gizlilik politikasında</a> açıklandığı şekilde saklamasını kabul edersin.
   connecte: Giriş yapıldı
   deconnexion: Çıkış yap

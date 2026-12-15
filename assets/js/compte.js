@@ -22,7 +22,7 @@
     try { window.localStorage.setItem('impact-src', params.get('src')); } catch (e) { /* rien */ }
   }
   var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') ||
-    hash.has('access_token') || hash.has('error');
+    hash.has('access_token') || hash.has('error') || hash.has('token_hash');
   // Déjà connecté sur cet appareil (par exemple après un test avec ?essai) : on montre directement le compte.
   if (!ouvert) {
     try {
@@ -99,6 +99,34 @@
     if (champMail && !champMail.value) champMail.value = memoMail();
     montrerCode();
     if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
+  // Lien du mail (modèle Supabase : {{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email).
+  // La connexion n'a lieu qu'au clic sur « Me connecter » : Outlook / Microsoft Defender ouvre les liens
+  // pour les analyser, et sans ce bouton il « consommait » la connexion avant l'élève (15 déc. 2026).
+  var jetonMail = hash.get('token_hash') || '';
+  if (window.history.replaceState && jetonMail) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  if (/^[A-Za-z0-9_-]{20,200}$/.test(jetonMail) && $('c-lien-bloc')) {
+    var blocLien = $('c-lien-bloc');
+    blocLien.hidden = false;
+    window.setTimeout(function () { blocLien.scrollIntoView({ block: 'center' }); }, 300);
+    $('c-lien-ok').addEventListener('click', function () {
+      var b = $('c-lien-ok');
+      b.disabled = true;
+      sb.auth.verifyOtp({ token_hash: jetonMail, type: 'email' })
+        .then(function (r) {
+          b.disabled = false;
+          blocLien.hidden = true;
+          if (r.error) {
+            message(msgConnexion, txt('lien_expire'), 'erreur');
+            if (champMail && !champMail.value) champMail.value = memoMail();
+            montrerCode();
+            return;
+          }
+          message(msgConnexion, '');
+        })
+        .catch(function () { b.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+    });
   }
 
   if (formConnexion) {

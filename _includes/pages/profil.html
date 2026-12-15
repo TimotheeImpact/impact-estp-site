@@ -73,6 +73,11 @@
     <form class="sheet" id="c-form-connexion" novalidate>
       <fieldset class="all">
         <legend class="visually-hidden">{{ c.connexion_titre }}</legend>
+        {%- comment -%} Lien du mail : la connexion attend ce clic (les messageries d'école ouvrent les liens avant l'élève). {%- endcomment %}
+        <div class="full compte-lien" id="c-lien-bloc" hidden>
+          <p class="compte-lien-t">{{ c.lien_titre }}</p>
+          <button type="button" class="btn primary" id="c-lien-ok">{{ c.lien_bouton }}</button>
+        </div>
         <div class="full types-compte" id="c-types" role="group" aria-label="{{ t.types_compte.aria }}">
           <button type="button" data-type="eleve" aria-pressed="true">{{ t.types_compte.eleve }}</button>
           <button type="button" data-type="asso" aria-pressed="false">{{ t.types_compte.asso }}</button>

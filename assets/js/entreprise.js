@@ -17,7 +17,7 @@
 
   var params = new URLSearchParams(window.location.search);
   var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-  var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') || hash.has('access_token') || hash.has('error');
+  var ouvert = racine.getAttribute('data-ouvert') === 'true' || params.has('essai') || hash.has('access_token') || hash.has('error') || hash.has('token_hash');
   if (!ouvert) {
     try {
       for (var i = 0; i < window.localStorage.length; i++) {
@@ -80,6 +80,24 @@
   if (hash.has('error')) {
     message(msgConnexion, hash.get('error_code') === 'otp_expired' ? txt('lien_expire') : txt('lien_invalide'), 'erreur');
     if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  // Lien du mail : connexion au clic seulement (les messageries d'entreprise ouvrent les liens pour les analyser).
+  var jetonMail = hash.get('token_hash') || '';
+  if (window.history.replaceState && jetonMail) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  if (/^[A-Za-z0-9_-]{20,200}$/.test(jetonMail) && $('e-lien-bloc')) {
+    $('e-lien-bloc').hidden = false;
+    window.setTimeout(function () { $('e-lien-bloc').scrollIntoView({ block: 'center' }); }, 300);
+    $('e-lien-ok').addEventListener('click', function () {
+      var b = $('e-lien-ok');
+      b.disabled = true;
+      sb.auth.verifyOtp({ token_hash: jetonMail, type: 'email' })
+        .then(function (r) {
+          b.disabled = false;
+          $('e-lien-bloc').hidden = true;
+          message(msgConnexion, r.error ? txt('lien_expire') : '', r.error ? 'erreur' : '');
+        })
+        .catch(function () { b.disabled = false; message(msgConnexion, txt('lien_invalide'), 'erreur'); });
+    });
   }
   formConnexion.addEventListener('focusin', function () { if (window.ImpactTs) window.ImpactTs.preparer('e-ts'); });
   formConnexion.addEventListener('submit', function (ev) {
