@@ -2191,6 +2191,22 @@ assos_espace:
   annuler_evt: Anuluj
   annule: Odwołane
   affiche: Plakat
+  nouvel_evt: "Nowe wydarzenie"
+  as_nom: "Nazwa wydarzenia"
+  as_nom_ex: "Afterwork na start roku"
+  as_quand: "Kiedy?"
+  as_ou: "Gdzie?"
+  as_ou_ex: "Maison ESTP, Cachan…"
+  as_affiche: "Plakat?"
+  as_desc: "Kilka słów?"
+  as_billets: "Bilety"
+  as_recap: "Wszystko gra?"
+  as_suivant: "Dalej"
+  as_passer: "Pomiń"
+  as_retour: "Wstecz"
+  membre_lien_cnx: "Załóż konto z adresem @estp.fr, aby dołączyć do stowarzyszenia."
+  membre_lien_btn: "Załóż konto"
+
 types_compte:
   eleve: Student
   asso: Koło
