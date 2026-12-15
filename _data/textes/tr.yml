@@ -2191,6 +2191,22 @@ assos_espace:
   annuler_evt: İptal
   annule: İptal edildi
   affiche: Afiş
+  nouvel_evt: "Yeni etkinlik"
+  as_nom: "Etkinlik adı"
+  as_nom_ex: "Dönem başı afterwork"
+  as_quand: "Ne zaman?"
+  as_ou: "Nerede?"
+  as_ou_ex: "Maison ESTP, Cachan…"
+  as_affiche: "Afiş var mı?"
+  as_desc: "Birkaç kelime?"
+  as_billets: "Biletler"
+  as_recap: "Her şey tamam mı?"
+  as_suivant: "İleri"
+  as_passer: "Atla"
+  as_retour: "Geri"
+  membre_lien_cnx: "Kulübe katılmak için @estp.fr adresinle hesabını oluştur."
+  membre_lien_btn: "Hesabımı oluştur"
+
 types_compte:
   eleve: Öğrenci
   asso: Kulüp

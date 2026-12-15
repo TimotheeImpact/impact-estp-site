@@ -69,6 +69,7 @@ self.addEventListener('fetch', function (e) {
   }));
 });
 
+var STOCKAGE_ASSOS = 'https://unongkmijrgveiwumrmt.supabase.co/storage/v1/object/public/assos/';
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { corps: e.data ? e.data.text() : '' }; }
@@ -76,7 +77,9 @@ self.addEventListener('push', function (e) {
     body: d.corps || '',
     // Android affiche déjà le logo de l'appli à gauche : pas de second logo à droite (Timo, 14 déc.).
     // Petite icône de la barre d'état : l'immeuble et la feuille en blanc (au lieu de la cloche).
-    icon: /Android/i.test(self.navigator.userAgent) ? undefined : '/assets/img/icon-app-192.png',
+    // Notification d'une asso : son logo à droite (Timo, 15 déc.), seulement depuis notre stockage Supabase.
+    icon: (typeof d.icone === 'string' && d.icone.indexOf(STOCKAGE_ASSOS) === 0) ? d.icone
+      : /Android/i.test(self.navigator.userAgent) ? undefined : '/assets/img/icon-app-192.png',
     badge: '/assets/img/badge-notif.png',
     tag: d.tag || undefined,
     data: { url: d.url || '/' }

@@ -135,20 +135,65 @@
     </section>
 
     <section class="ae-panneau" data-panneau="evts" role="tabpanel" hidden>
-      <form class="assos-form ae-form" id="ae-f-evt" novalidate>
-        <label class="full">{{ a.e_titre }}<input type="text" id="ae-e-titre" maxlength="120" required></label>
-        <label>{{ a.e_date }}<input type="date" id="ae-e-date" required></label>
-        <label>{{ a.e_lieu }}<input type="text" id="ae-e-lieu" maxlength="120"></label>
-        <label>{{ a.e_debut }}<input type="time" id="ae-e-h1" required></label>
-        <label>{{ a.e_fin }}<input type="time" id="ae-e-h2" required></label>
-        <label>{{ a.e_places }}<input type="number" id="ae-e-places" min="1" max="5000" inputmode="numeric"></label>
-        <label>{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal"></label>
-        <label>{{ a.e_vis }}<select id="ae-e-vis"><option value="public">{{ a.e_vis_public }}</option><option value="membres">{{ a.e_vis_membres }}</option></select></label>
-        <label class="full">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
-        <p class="full ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>
-        <label class="full">{{ a.e_desc }}<textarea id="ae-e-desc" maxlength="1500" rows="3"></textarea></label>
-        <p class="full ae-e-envoi"><label class="btn small ae-affiche-btn" title="{{ a.affiche }}"><svg class="ico-affiche" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5-9 9"/><path class="i-ok" d="M8 12.5l3 3 5-6"/></svg><span class="visually-hidden">{{ a.affiche }}</span><input type="file" id="ae-e-affiche" accept="image/png,image/jpeg,image/webp" hidden></label><button type="submit" class="btn primary small">{{ a.publier }}</button></p>
-      </form>
+      {%- comment -%} Nouvel évènement : assistant plein écran, une question par écran (Timo, 15 déc.). {%- endcomment %}
+      <p class="ae-e-ouvrir"><button type="button" class="btn primary" id="ae-e-ouvrir"><span aria-hidden="true">+</span> {{ a.nouvel_evt }}</button></p>
+      <dialog class="ae-as" id="ae-as" aria-labelledby="ae-as-titre">
+        <form class="ae-as-form" id="ae-f-evt" novalidate>
+          <div class="ae-as-haut">
+            <button type="button" class="ae-as-x" id="ae-as-fermer" aria-label="{{ a.annuler }}" title="{{ a.annuler }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <span class="ae-as-barre" aria-hidden="true"><span id="ae-as-prog"></span></span>
+            <span class="ae-as-num" id="ae-as-num"></span>
+          </div>
+          <h2 class="visually-hidden" id="ae-as-titre">{{ a.nouvel_evt }}</h2>
+          <div class="ae-as-etape" data-etape="titre">
+            <label class="ae-as-q" for="ae-e-titre">{{ a.as_nom }}</label>
+            <input class="ae-as-grand" type="text" id="ae-e-titre" maxlength="120" required autocomplete="off" placeholder="{{ a.as_nom_ex }}">
+          </div>
+          <div class="ae-as-etape" data-etape="quand" hidden>
+            <p class="ae-as-q">{{ a.as_quand }}</p>
+            <label class="ae-as-champ">{{ a.e_date }}<input type="date" id="ae-e-date" required></label>
+            <div class="ae-as-deux">
+              <label class="ae-as-champ">{{ a.e_debut }}<input type="time" id="ae-e-h1" required></label>
+              <label class="ae-as-champ">{{ a.e_fin }}<input type="time" id="ae-e-h2" required></label>
+            </div>
+          </div>
+          <div class="ae-as-etape" data-etape="lieu" hidden>
+            <label class="ae-as-q" for="ae-e-lieu">{{ a.as_ou }}</label>
+            <input class="ae-as-grand" type="text" id="ae-e-lieu" maxlength="120" autocomplete="off" placeholder="{{ a.as_ou_ex }}">
+          </div>
+          <div class="ae-as-etape" data-etape="affiche" hidden>
+            <p class="ae-as-q">{{ a.as_affiche }}</p>
+            <label class="ae-as-image" id="ae-as-image">
+              <canvas id="ae-as-apercu" width="540" height="675" hidden></canvas>
+              <span class="ae-as-image-vide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5-9 9"/></svg><span>{{ a.affiche }}</span></span>
+              <input type="file" id="ae-e-affiche" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+          </div>
+          <div class="ae-as-etape" data-etape="desc" hidden>
+            <label class="ae-as-q" for="ae-e-desc">{{ a.as_desc }}</label>
+            <textarea class="ae-as-grand" id="ae-e-desc" maxlength="1500" rows="6"></textarea>
+          </div>
+          <div class="ae-as-etape" data-etape="billets" hidden>
+            <p class="ae-as-q">{{ a.as_billets }}</p>
+            <label class="ae-as-champ">{{ a.e_vis }}<select id="ae-e-vis"><option value="public">{{ a.e_vis_public }}</option><option value="membres">{{ a.e_vis_membres }}</option></select></label>
+            <div class="ae-as-deux">
+              <label class="ae-as-champ">{{ a.e_places }}<input type="number" id="ae-e-places" min="1" max="5000" inputmode="numeric"></label>
+              <label class="ae-as-champ">{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal"></label>
+            </div>
+            <label class="ae-as-champ">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
+            <p class="ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>
+          </div>
+          <div class="ae-as-etape" data-etape="recap" hidden>
+            <p class="ae-as-q">{{ a.as_recap }}</p>
+            <ul class="ae-evts ae-as-recap" id="ae-as-recap"></ul>
+          </div>
+          <p class="ae-as-msg" id="ae-as-msg" role="status" aria-live="polite"></p>
+          <div class="ae-as-bas">
+            <button type="button" class="btn ae-as-retour" id="ae-as-retour" aria-label="{{ a.as_retour }}" title="{{ a.as_retour }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="submit" class="btn primary ae-as-suivant" id="ae-as-suivant">{{ a.as_suivant }}</button>
+          </div>
+        </form>
+      </dialog>
       <ul class="ae-g-liste" id="ae-g-evts"></ul>
     </section>
 

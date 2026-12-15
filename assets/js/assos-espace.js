@@ -77,6 +77,13 @@
     var reserver = function (oui) { racine.classList.toggle('ae-reserve', oui); verrou.hidden = !oui; };
     var deja = false;
     try { deja = window.localStorage.getItem('impact-eleve') === '1'; } catch (e) { /* rien */ }
+    // Lien d'adhésion (?membre=1) : texte dédié, et retour sur la fiche après la création du compte.
+    var lienMembre = new URLSearchParams(window.location.search).get('membre') === '1';
+    if (lienMembre) {
+      verrou.querySelector('p').textContent = txt('membre_lien_cnx');
+      verrou.querySelector('[data-verrou-btn]').setAttribute('data-connexion', txt('membre_lien_btn'));
+      try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + '?id=' + encodeURIComponent(new URLSearchParams(window.location.search).get('id') || '') + '&membre=1', t: Date.now() })); } catch (e) { /* rien */ }
+    }
     if (!session()) {
       var bv = verrou.querySelector('[data-verrou-btn]');
       bv.textContent = bv.getAttribute('data-connexion');
@@ -103,7 +110,7 @@
   var connexion = function () {
     $('ae-connexion').hidden = false;
     var q = new URLSearchParams(window.location.search);
-    var suite = q.get('c') ? '?c=' + q.get('c') : q.get('id') ? '?id=' + q.get('id') : '';
+    var suite = q.get('c') ? '?c=' + q.get('c') : q.get('id') ? '?id=' + q.get('id') + (q.get('membre') === '1' ? '&membre=1' : '') : '';
     try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + suite, t: Date.now() })); } catch (e) { /* rien */ }
   };
 
@@ -159,7 +166,7 @@
   };
 
   /* Évènement (page de l'asso et gestion) */
-  var carteEvt = function (e, asso, gestion) {
+  var carteEvt = function (e, asso, gestion, apercu) {
     var li = el('li', 'ae-evt');
     var d = new Date(e.debut), f = new Date(e.fin);
     var date = el('div', 'ae-evt-date');
@@ -179,6 +186,7 @@
     corps.appendChild(el('p', 'ae-evt-q', heure(d) + ' – ' + heure(f) + (e.lieu ? ' · ' + e.lieu : '')));
     if (e.description) corps.appendChild(el('p', 'ae-evt-d', e.description));
     li.appendChild(corps);
+    if (apercu) return li; // récapitulatif de l'assistant : pas encore de billets
     // Billetterie (supabase/25) : billet QR gratuit ou lien HelloAsso payant ; sinon le lien d'inscription habituel.
     var B = window.ImpactBillets;
     var ev = { id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: e.prix, lien: e.lien, asso_nom: asso && asso.nom };
@@ -284,14 +292,22 @@
       b.setAttribute('aria-label', l); b.title = l;
     };
     var montrer = function () { peindre(); b.hidden = false; };
-    if (!session()) { montrer(); b.addEventListener('click', function () { connexion(); window.location.href = URL_COMPTE; }); return; }
+    // Lien d'adhésion (/assos/fiche/?id=…&membre=1, Timo 15 déc.) : on crée son compte puis la demande part toute seule.
+    var parLien = new URLSearchParams(window.location.search).get('membre') === '1';
+    var oterParam = function () { try { var u = new URL(window.location.href); u.searchParams.delete('membre'); window.history.replaceState(null, '', u.pathname + u.search); } catch (e) { /* rien */ } };
+    if (!session()) {
+      montrer(); b.addEventListener('click', function () { connexion(); window.location.href = URL_COMPTE; });
+      if (parLien) { connexion(); $('ae-connexion-txt').textContent = txt('membre_lien_cnx'); $('ae-connexion-btn').textContent = txt('membre_lien_btn'); $('ae-fiche').insertBefore($('ae-connexion'), $('ae-desc')); }
+      return;
+    }
     Promise.all([
       api('/rest/v1/assos_adherents?select=statut&asso_id=eq.' + id),
       rpc('mes_assos_gerees').catch(function () { return []; })
     ]).then(function (r) {
-      if ((r[1] || []).some(function (x) { return x.asso_id === id; })) return; // l'équipe est déjà membre
+      if ((r[1] || []).some(function (x) { return x.asso_id === id; })) { if (parLien) oterParam(); return; } // l'équipe est déjà membre
       etat = ((r[0] || [])[0] || {}).statut || '';
       montrer();
+      if (parLien) { oterParam(); if (!etat) b.click(); else message(etat === 'valide' ? txt('membre_oui') : txt('membre_attente'), 'ok'); }
     }).catch(function () { /* SQL 28 pas encore collé : pas de bouton */ });
     b.addEventListener('click', function () {
       b.disabled = true;
@@ -730,12 +746,6 @@
       });
     });
   };
-  var majAffiche = function () {
-    var i = $('ae-e-affiche'), lb = i && i.closest('label');
-    if (lb) lb.classList.toggle('ae-affiche-ok', !!(i.files && i.files.length));
-  };
-  if ($('ae-e-affiche')) $('ae-e-affiche').addEventListener('change', majAffiche);
-
   // Évènements
   var chargerEvts = function () {
     evts('asso_id=eq.' + encodeURIComponent(courante) + '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=40').then(function (l) {
@@ -762,29 +772,113 @@
       if (!ul.children.length) ul.appendChild(el('li', 'ae-petit', txt('rien')));
     }).catch(erreur);
   };
-  $('ae-f-evt').addEventListener('submit', function (ev) {
-    ev.preventDefault();
+  /* Assistant « Nouvel évènement » (Timo, 15 déc.) : plein écran, une question par écran, Suivant, puis Publier. */
+  var dlgAs = $('ae-as'), formEvt = $('ae-f-evt');
+  var ETAPES = ['titre', 'quand', 'lieu', 'affiche', 'desc', 'billets', 'recap'];
+  var FACULTATIVES = { lieu: 'ae-e-lieu', desc: 'ae-e-desc' };
+  var etapeAs = 0, imageAs = null;
+  var champsEtape = function (nom) { return formEvt.querySelector('[data-etape="' + nom + '"]'); };
+  // Valeurs saisies -> évènement (null si une valeur obligatoire manque ; focus sur le champ concerné).
+  var lireEvt = function (focus) {
     var titre = $('ae-e-titre').value.trim(), date = $('ae-e-date').value, h1 = $('ae-e-h1').value, h2 = $('ae-e-h2').value;
-    if (titre.length < 3) { $('ae-e-titre').focus(); return; }
-    if (!date || !h1 || !h2) { (!date ? $('ae-e-date') : !h1 ? $('ae-e-h1') : $('ae-e-h2')).focus(); return; }
+    if (titre.length < 3) { if (focus) $('ae-e-titre').focus(); return null; }
+    if (!date || !h1 || !h2) { if (focus) (!date ? $('ae-e-date') : !h1 ? $('ae-e-h1') : $('ae-e-h2')).focus(); return null; }
     var d = new Date(date + 'T' + h1), f = new Date(date + 'T' + h2);
     if (f <= d) f = new Date(f.getTime() + 864e5);
     var corps = { asso_id: courante, titre: titre, debut: d.toISOString(), fin: f.toISOString(), lieu: $('ae-e-lieu').value.trim(), lien: verifLien('ae-e-lien'), description: $('ae-e-desc').value.trim() };
-    if ($('ae-e-vis') && $('ae-e-vis').value === 'membres') corps.visibilite = 'membres';
+    if ($('ae-e-vis').value === 'membres') corps.visibilite = 'membres';
     // Billetterie : places gratuites (billet QR) et prix affiché (payant = lien HelloAsso obligatoire).
     var places = parseInt($('ae-e-places').value, 10), prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
     if (places > 0) corps.places = Math.min(places, 5000);
     if (prix > 0) {
-      if (!corps.lien) { $('ae-e-lien').focus(); return; }
+      if (!corps.lien) { if (focus) $('ae-e-lien').focus(); return null; }
       corps.prix = Math.min(Math.round(prix * 100) / 100, 1000);
     }
-    var b = ev.target.querySelector('[type="submit"]'); b.disabled = true;
-    var fAff = $('ae-e-affiche') && $('ae-e-affiche').files && $('ae-e-affiche').files[0];
+    return corps;
+  };
+  var etapeValide = function (nom) {
+    if (nom === 'titre') return $('ae-e-titre').value.trim().length >= 3 || ($('ae-e-titre').focus(), false);
+    if (nom === 'quand') {
+      var v = ['ae-e-date', 'ae-e-h1', 'ae-e-h2'].filter(function (i) { return !$(i).value; })[0];
+      if (v) { $(v).focus(); return false; }
+    }
+    if (nom === 'billets') {
+      var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
+      if (prix > 0 && !verifLien('ae-e-lien')) { $('ae-e-lien').focus(); return false; }
+    }
+    return true;
+  };
+  var vide = function (nom) {
+    if (FACULTATIVES[nom]) return !$(FACULTATIVES[nom]).value.trim();
+    if (nom === 'affiche') return !imageAs;
+    if (nom === 'billets') return !$('ae-e-places').value && !$('ae-e-prix').value && !$('ae-e-lien').value && $('ae-e-vis').value === 'public';
+    return false;
+  };
+  var montrerEtape = function (i) {
+    etapeAs = Math.max(0, Math.min(ETAPES.length - 1, i));
+    $('ae-as-msg').textContent = '';
+    var nom = ETAPES[etapeAs];
+    ETAPES.forEach(function (n) { champsEtape(n).hidden = n !== nom; });
+    $('ae-as-prog').style.width = Math.round((etapeAs + 1) / ETAPES.length * 100) + '%';
+    $('ae-as-num').textContent = (etapeAs + 1) + '/' + ETAPES.length;
+    $('ae-as-retour').hidden = etapeAs === 0;
+    var b = $('ae-as-suivant');
+    b.textContent = nom === 'recap' ? txt('publier') : vide(nom) ? txt('as_passer') : txt('as_suivant');
+    b.classList.toggle('ae-as-passer', nom !== 'recap' && vide(nom));
+    if (nom === 'recap') {
+      var ul = $('ae-as-recap'); vider(ul);
+      var e = lireEvt(false);
+      if (e) {
+        var li = carteEvt(Object.assign({ statut: 'publie' }, e), asso, false, true);
+        if (imageAs) { var c = el('canvas', 'ae-evt-affiche'); c.width = imageAs.width; c.height = imageAs.height; c.getContext('2d').drawImage(imageAs, 0, 0); li.querySelector('.ae-evt-corps').insertBefore(c, li.querySelector('.ae-evt-q')); }
+        ul.appendChild(li);
+      }
+    }
+    var champ = champsEtape(nom).querySelector('input:not([type="file"]), textarea');
+    if (champ && window.matchMedia('(pointer: fine)').matches) champ.focus();
+  };
+  var reinitAs = function () {
+    formEvt.reset(); imageAs = null;
+    $('ae-as-apercu').hidden = true; $('ae-as-image').classList.remove('ae-as-image-ok');
+  };
+  var ouvrirAs = function () { reinitAs(); montrerEtape(0); dlgAs.showModal(); document.documentElement.classList.add('ae-as-ouvert'); };
+  var fermerAs = function () { if (dlgAs.open) dlgAs.close(); };
+  dlgAs.addEventListener('close', function () { document.documentElement.classList.remove('ae-as-ouvert'); });
+  $('ae-e-ouvrir').addEventListener('click', ouvrirAs);
+  $('ae-as-fermer').addEventListener('click', fermerAs);
+  $('ae-as-retour').addEventListener('click', function () { montrerEtape(etapeAs - 1); });
+  // Le bouton change entre « Suivant » et « Passer » pendant la saisie.
+  formEvt.addEventListener('input', function () {
+    var nom = ETAPES[etapeAs];
+    if (nom === 'recap') return;
+    var b = $('ae-as-suivant'), v = vide(nom);
+    b.textContent = v ? txt('as_passer') : txt('as_suivant'); b.classList.toggle('ae-as-passer', v);
+  });
+  // Aperçu de l'affiche dessiné dans un canvas (pas d'adresse blob: à autoriser dans la CSP).
+  $('ae-e-affiche').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !window.createImageBitmap) return;
+    createImageBitmap(f).then(function (bmp) {
+      var cv = $('ae-as-apercu'), k = Math.min(1, 1080 / Math.max(bmp.width, bmp.height));
+      cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+      cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+      imageAs = cv; cv.hidden = false; $('ae-as-image').classList.add('ae-as-image-ok');
+      montrerEtape(etapeAs);
+    }).catch(function () { /* image illisible : pas d'aperçu */ });
+  });
+  formEvt.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var nom = ETAPES[etapeAs];
+    if (nom !== 'recap') { if (etapeValide(nom)) montrerEtape(etapeAs + 1); return; }
+    var corps = lireEvt(true);
+    if (!corps) { montrerEtape(ETAPES.indexOf(!$('ae-e-titre').value.trim() ? 'titre' : 'quand')); return; }
+    var b = $('ae-as-suivant'); b.disabled = true;
+    var fAff = $('ae-e-affiche').files && $('ae-e-affiche').files[0];
     (fAff ? envoyerAffiche(fAff).then(function (url) { corps.affiche = url; }) : Promise.resolve()).then(function () {
       return api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' });
     }).then(function () {
-      ev.target.reset(); majAffiche(); message(txt('enregistre'), 'ok'); chargerEvts();
-    }).catch(erreur).then(function () { b.disabled = false; });
+      fermerAs(); reinitAs(); message(txt('enregistre'), 'ok'); chargerEvts();
+    }).catch(function (e) { erreur(e); $('ae-as-msg').textContent = $('ae-msg').textContent; }).then(function () { b.disabled = false; });
   });
 
   // Annonces

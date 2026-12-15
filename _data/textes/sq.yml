@@ -2191,6 +2191,22 @@ assos_espace:
   annuler_evt: Anulo
   annule: Anuluar
   affiche: Posteri
+  nouvel_evt: "Event i ri"
+  as_nom: "Emri i eventit"
+  as_nom_ex: "Afterwork i fillimit të vitit"
+  as_quand: "Kur?"
+  as_ou: "Ku?"
+  as_ou_ex: "Maison ESTP, Cachan…"
+  as_affiche: "Një poster?"
+  as_desc: "Disa fjalë?"
+  as_billets: "Biletat"
+  as_recap: "Gjithçka në rregull?"
+  as_suivant: "Para"
+  as_passer: "Kapërce"
+  as_retour: "Prapa"
+  membre_lien_cnx: "Krijo llogarinë me adresën tënde @estp.fr për t'u bashkuar me shoqatën."
+  membre_lien_btn: "Krijo llogarinë time"
+
 types_compte:
   eleve: Student
   asso: Klubi

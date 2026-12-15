@@ -2191,6 +2191,22 @@ assos_espace:
   annuler_evt: रद्द करो
   annule: रद्द
   affiche: पोस्टर
+  nouvel_evt: "नया इवेंट"
+  as_nom: "इवेंट का नाम"
+  as_nom_ex: "नए सत्र का आफ़्टरवर्क"
+  as_quand: "कब?"
+  as_ou: "कहाँ?"
+  as_ou_ex: "Maison ESTP, Cachan…"
+  as_affiche: "कोई पोस्टर?"
+  as_desc: "कुछ शब्द?"
+  as_billets: "टिकट"
+  as_recap: "सब ठीक है?"
+  as_suivant: "आगे"
+  as_passer: "छोड़ें"
+  as_retour: "वापस"
+  membre_lien_cnx: "क्लब से जुड़ने के लिए अपने @estp.fr पते से खाता बनाएँ।"
+  membre_lien_btn: "मेरा खाता बनाएँ"
+
 types_compte:
   eleve: छात्र
   asso: क्लब

@@ -2191,6 +2191,22 @@ assos_espace:
   annuler_evt: Cancelar
   annule: Anulado
   affiche: Cartel
+  nouvel_evt: "Nuevo evento"
+  as_nom: "Nombre del evento"
+  as_nom_ex: "Afterwork de inicio de curso"
+  as_quand: "¿Cuándo?"
+  as_ou: "¿Dónde?"
+  as_ou_ex: "Maison ESTP, Cachan…"
+  as_affiche: "¿Un cartel?"
+  as_desc: "¿Unas palabras?"
+  as_billets: "Entradas"
+  as_recap: "¿Todo bien?"
+  as_suivant: "Siguiente"
+  as_passer: "Saltar"
+  as_retour: "Atrás"
+  membre_lien_cnx: "Crea tu cuenta con tu dirección @estp.fr para unirte a la asociación."
+  membre_lien_btn: "Crear mi cuenta"
+
 types_compte:
   eleve: Estudiante
   asso: Asociación
