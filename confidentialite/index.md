@@ -30,6 +30,10 @@ Ces traitements reposent sur ton **consentement**, que tu donnes en cochant la c
 Uniquement les membres du bureau de l'association. Pour le vivier, une entreprise ne reçoit ton profil **que si tu as donné ton accord pour cette offre précise**. Nous ne vendons ni ne louons jamais tes données.
 
 Les formulaires passent par le service FormSubmit (formsubmit.co), qui nous transmet les réponses par e-mail. Le site est hébergé par GitHub, Inc. Certains de ces prestataires peuvent traiter des données aux États-Unis, dans le cadre du Data Privacy Framework UE-États-Unis ou de clauses contractuelles types de la Commission européenne.
+{% if site.formulaire_newsletter contains "sibforms.com" %}
+
+La newsletter est envoyée avec **Brevo** (Sendinblue SAS, France), qui héberge la liste des abonnés dans l'Union européenne. Après ton inscription, Brevo t'envoie un mail pour confirmer ton adresse : sans ce clic, tu ne reçois rien. Chaque numéro contient un lien de désinscription.
+{% endif %}
 {% if site.comptes_ouverts %}
 
 Les comptes élèves et les CV sont hébergés par **Supabase** (Supabase Inc.), sur des serveurs situés dans l'Union européenne. Ton CV est rangé dans un espace privé : seuls toi et le bureau de l'association pouvez l'ouvrir.

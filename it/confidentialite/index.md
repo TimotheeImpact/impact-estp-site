@@ -31,6 +31,10 @@ Questi trattamenti si basano sul tuo **consenso**, che dai spuntando la casella 
 Solo i membri del consiglio direttivo dell'associazione. Per il bacino di talenti, un'azienda riceve il tuo profilo **solo se hai dato il tuo consenso per quella specifica offerta**. Non vendiamo né affittiamo mai i tuoi dati.
 
 I moduli passano attraverso il servizio FormSubmit (formsubmit.co), che ci trasmette le risposte via e-mail. Il sito è ospitato da GitHub, Inc. Alcuni di questi fornitori possono trattare dati negli Stati Uniti, nell'ambito del Data Privacy Framework UE-USA o di clausole contrattuali tipo della Commissione europea.
+{% if site.formulaire_newsletter contains "sibforms.com" %}
+
+La newsletter è inviata con **Brevo** (Sendinblue SAS, Francia), che conserva l'elenco degli iscritti nell'Unione europea. Dopo l'iscrizione, Brevo ti invia un'e-mail per confermare il tuo indirizzo: senza quel clic non ricevi nulla. Ogni numero contiene un link per disiscriverti.
+{% endif %}
 {% if site.comptes_ouverts %}
 
 Gli account studente e i CV sono ospitati da **Supabase** (Supabase Inc.), su server situati nell'Unione europea. Il tuo CV è conservato in uno spazio privato: solo tu e il direttivo dell'associazione potete aprirlo.

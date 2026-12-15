@@ -53,6 +53,9 @@
 {%- assign nl_auj = site.time | date: "%Y-%m-%d" -%}
 {%- assign nl_ouvert = false -%}
 {%- if nl_action != "" and nl_auj >= site.newsletter_ouverture -%}{%- assign nl_ouvert = true -%}{%- endif %}
+{%- comment -%} Brevo : si formulaire_newsletter est une adresse sibforms.com, les champs prennent les noms des attributs Brevo (EMAIL, FIRSTNAME, PROFIL, LANGUE) et Brevo envoie lui-même le mail de confirmation (double opt-in). {%- endcomment -%}
+{%- assign nl_brevo = false -%}
+{%- if nl_action contains "sibforms.com" -%}{%- assign nl_brevo = true -%}{%- endif %}
 
 {% include fold-ouvre.html id="newsletter" label=t.newsletter.label titre=t.newsletter.titre %}
   <p class="fold-intro">{{ t.newsletter.intro }}</p>
@@ -73,16 +76,22 @@
       {%- endunless %}
       <fieldset class="all"{% unless nl_ouvert %} disabled{% endunless %}>
         <legend class="visually-hidden">{{ t.newsletter.legende }}</legend>
+        {%- if nl_brevo %}
+        <input type="hidden" name="LANGUE" value="{{ page.lang | default: 'fr' | upcase }}">
+        <input type="hidden" name="locale" value="{{ page.lang | default: 'fr' }}">
+        <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        {%- else %}
         <input type="hidden" name="formulaire" value="Newsletter">
         <input type="hidden" name="langue_du_site" value="{{ page.lang }}">
         {% include form-hidden.html sujet="Impact ESTP : nouvelle inscription à la newsletter" type="newsletter" %}
+        {%- endif %}
         <div class="field">
           <label for="n-prenom">{{ t.newsletter.prenom }}</label>
-          <input type="text" id="n-prenom" name="prenom" autocomplete="given-name" maxlength="60">
+          <input type="text" id="n-prenom" name="{% if nl_brevo %}FIRSTNAME{% else %}prenom{% endif %}" autocomplete="given-name" maxlength="60">
         </div>
         <div class="field">
           <label for="n-profil">{{ t.newsletter.profil }}</label>
-          <select id="n-profil" name="profil">
+          <select id="n-profil" name="{% if nl_brevo %}PROFIL{% else %}profil{% endif %}">
             {%- for o in t.newsletter.profils %}
             <option value="{{ o.v }}">{{ o.l }}</option>
             {%- endfor %}
@@ -90,10 +99,10 @@
         </div>
         <div class="field full">
           <label for="n-mail">{{ t.formulaire.email }}</label>
-          <input type="email" id="n-mail" name="email" autocomplete="email" required>
+          <input type="email" id="n-mail" name="{% if nl_brevo %}EMAIL{% else %}email{% endif %}" autocomplete="email" required>
         </div>
         {%- capture lien_conf %}{{ p | append: '/confidentialite/' | relative_url }}{% endcapture %}
-        <label class="consent full"><input type="checkbox" name="consentement" value="oui" required> <span>{{ t.newsletter.consent | replace: "%lien%", lien_conf }}</span></label>
+        <label class="consent full"><input type="checkbox"{% unless nl_brevo %} name="consentement" value="oui"{% endunless %} required> <span>{{ t.newsletter.consent | replace: "%lien%", lien_conf }}</span></label>
         <div class="full"><button class="btn primary" type="submit">{{ t.newsletter.bouton }}</button></div>
       </fieldset>
       <p class="form-note error" data-err hidden></p>

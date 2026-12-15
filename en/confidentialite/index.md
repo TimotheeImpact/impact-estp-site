@@ -31,6 +31,10 @@ This processing is based on your **consent**, which you give by ticking the box 
 Only the members of the association's board. For the talent pool, a company receives your profile **only if you have given your agreement for that specific offer**. We never sell or rent out your data.
 
 The forms go through the FormSubmit service (formsubmit.co), which forwards the responses to us by email. The website is hosted by GitHub, Inc. Some of these providers may process data in the United States, under the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.
+{% if site.formulaire_newsletter contains "sibforms.com" %}
+
+The newsletter is sent with **Brevo** (Sendinblue SAS, France), which stores the subscriber list in the European Union. After you sign up, Brevo sends you an email to confirm your address: without that click, you receive nothing. Every issue contains an unsubscribe link.
+{% endif %}
 {% if site.comptes_ouverts %}
 
 Student accounts and CVs are hosted by **Supabase** (Supabase Inc.), on servers located in the European Union. Your CV is stored in a private space: only you and the association's board can open it.
