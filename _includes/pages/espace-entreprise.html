@@ -73,6 +73,7 @@
           <label for="e-mail">{{ e.mail_pro }}</label>
           <input type="email" id="e-mail" name="email" placeholder="{{ e.mail_exemple }}" autocomplete="email" required>
         </div>
+        {%- if site.turnstile_cle != "" %}<div class="full ts-boite" id="e-ts" data-cle="{{ site.turnstile_cle }}"></div>{% endif %}
         <div class="full actions">
           <button type="submit" class="btn primary">{{ e.envoyer_lien }}</button>
         </div>

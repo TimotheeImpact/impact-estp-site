@@ -225,6 +225,8 @@ vivier_sheets: "https://script.google.com/macros/s/AKfycbz45vOcY6g0rkB1wZaoQwD6f
 # Ne jamais mettre ici la clé secrète (« secret » ou « service_role »).
 # La base se prépare avec le fichier supabase/01-comptes-eleves.sql (mode d'emploi : supabase/README.md).
 supabase_url: "https://unongkmijrgveiwumrmt.supabase.co"
+# Anti-robots Cloudflare Turnstile (clé publique ; la clé secrète est dans Supabase, jamais ici). Vide = pas de case.
+turnstile_cle: "0x4AAAAAAGwyrfltyZa-Fief"
 supabase_cle: "sb_publishable_YXqgxkftSY5VIvjZRQNi-g_Gv4t_fkt"
 # false = la page Mon profil affiche « bientôt » ; on peut quand même tester avec /mon-profil/?essai
 # true = les comptes sont ouverts à tous.
