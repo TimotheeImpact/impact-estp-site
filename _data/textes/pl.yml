@@ -1203,9 +1203,9 @@ amis:
   pied: 'Koło partnerskie:'
   pied_n: 'Koła partnerskie:'
 partenaires:
-  label: Dla firm
-  titre: Pokaż swoje zawody przyszłym inżynierom i zatrudniaj ich
-  intro: Impact ESTP to medium wideo studentów ESTP, wiodącej francuskiej szkoły inżynierskiej w dziedzinie budownictwa i energetyki. Opowiadamy o waszych zawodach w wywiadach i pokazujemy wasze oferty studentom, którzy je obsadzą.
+  label: "Dla MŚP z budownictwa i energetyki"
+  titre: "Duże grupy mają swoich headhunterów. Ty masz Impact."
+  intro: "Impact ESTP to medium wideo studentów ESTP, wiodącej francuskiej szkoły inżynierskiej w dziedzinie budownictwa i energetyki. Pokazujemy małe i średnie firmy z branży przyszłym inżynierom i pomagamy im rekrutować, bez kosztów agencji rekrutacyjnej."
   rdv: Umów rozmowę
   voir_interview: Obejrzyj wywiad
   pourquoi_label: Dlaczego Impact

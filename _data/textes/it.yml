@@ -1144,9 +1144,9 @@ amis:
   pied_n: "Associazioni partner:"
 
 partenaires:
-  label: "Per le aziende"
-  titre: "Fate conoscere i vostri mestieri ai futuri ingegneri, e assumeteli"
-  intro: "Impact ESTP è il media video degli studenti dell'ESTP, la grande école francese delle costruzioni e dell'energia. Raccontiamo i vostri mestieri in intervista e mettiamo le vostre offerte davanti agli studenti che le ricopriranno."
+  label: "Per le PMI dell'edilizia e dell'energia"
+  titre: "I grandi gruppi hanno i loro head hunter. Voi avete Impact."
+  intro: "Impact ESTP è il media video degli studenti dell'ESTP, la grande école francese delle costruzioni e dell'energia. Facciamo conoscere le piccole e medie imprese del settore ai futuri ingegneri e le aiutiamo ad assumere, senza il costo di un head hunter."
   rdv: "Fissare un appuntamento"
   voir_interview: "Guardare un'intervista"
   pourquoi_label: "Perché Impact"

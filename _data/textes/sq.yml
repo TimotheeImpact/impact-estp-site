@@ -1203,9 +1203,9 @@ amis:
   pied: 'Klub partner:'
   pied_n: 'Klube partnere:'
 partenaires:
-  label: Për kompanitë
-  titre: Tregoju profesionet e tua inxhinierëve të ardhshëm dhe punësoji
-  intro: Impact ESTP është media video e studentëve të ESTP, shkolla kryesore franceze e inxhinierisë për ndërtimin dhe energjinë. I tregojmë profesionet tuaja në intervista dhe i vendosim ofertat tuaja para studentëve që do t'i plotësojnë.
+  label: "Për NVM-të e ndërtimit dhe energjisë"
+  titre: "Grupet e mëdha kanë agjencitë e tyre të rekrutimit. Ti ke Impact."
+  intro: "Impact ESTP është media video e studentëve të ESTP, shkolla kryesore franceze e inxhinierisë për ndërtimin dhe energjinë. I bëjmë të njohura ndërmarrjet e vogla dhe të mesme të sektorit te inxhinierët e ardhshëm dhe i ndihmojmë të rekrutojnë, pa koston e një agjencie."
   rdv: Cakto një telefonatë
   voir_interview: Shiko një intervistë
   pourquoi_label: Pse Impact

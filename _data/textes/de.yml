@@ -1145,9 +1145,9 @@ amis:
   pied_n: "Partnervereine:"
 
 partenaires:
-  label: "Für Unternehmen"
-  titre: "Zeigen Sie zukünftigen Ingenieuren Ihre Berufe, und stellen Sie sie ein"
-  intro: "Impact ESTP ist das Videomedium der Studierenden der ESTP, der französischen Grande École für Bau und Energie. Wir erzählen Ihre Berufe im Interview und bringen Ihre Angebote zu den Studierenden, die sie besetzen werden."
+  label: "Für KMU und Mittelstand aus Bau und Energie"
+  titre: "Konzerne haben ihre Personalberater. Sie haben Impact."
+  intro: "Impact ESTP ist das Videomedium der Studierenden der ESTP, der französischen Grande École für Bau und Energie. Wir machen kleine und mittlere Unternehmen der Branche bei zukünftigen Ingenieuren bekannt und helfen ihnen beim Recruiting, ohne die Kosten einer Personalberatung."
   rdv: "Termin vereinbaren"
   voir_interview: "Ein Interview ansehen"
   pourquoi_label: "Warum Impact"

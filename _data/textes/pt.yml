@@ -1203,9 +1203,9 @@ amis:
   pied: 'Associação parceira:'
   pied_n: 'Associações parceiras:'
 partenaires:
-  label: Para empresas
-  titre: Dá a conhecer as tuas profissões aos futuros engenheiros e contrata-os
-  intro: O Impact ESTP é o media em vídeo dos estudantes da ESTP, a escola de engenharia francesa de referência na construção e na energia. Contamos as tuas profissões em entrevistas e mostramos as tuas ofertas aos estudantes que as vão ocupar.
+  label: "Para PME da construção e da energia"
+  titre: "Os grandes grupos têm os seus headhunters. Tu tens o Impact."
+  intro: "O Impact ESTP é o media em vídeo dos estudantes da ESTP, a escola de engenharia francesa de referência na construção e na energia. Damos a conhecer as PME do setor aos futuros engenheiros e ajudamo-las a recrutar, sem o custo de um headhunter."
   rdv: Marcar uma chamada
   voir_interview: Ver uma entrevista
   pourquoi_label: Porquê o Impact

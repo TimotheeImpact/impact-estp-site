@@ -1134,9 +1134,9 @@ amis:
   pied_n: "Assos partenaires :"
 
 partenaires:
-  label: "Pour les entreprises"
-  titre: "Faites connaître vos métiers aux futurs ingénieurs, et recrutez-les"
-  intro: "Impact ESTP est le média vidéo des étudiants de l'ESTP, la grande école du BTP et de l'énergie. Nous racontons vos métiers en interview et nous mettons vos offres devant les étudiants qui vont les occuper."
+  label: "Pour les PME et ETI du BTP et de l'énergie"
+  titre: "Les grands groupes ont leurs cabinets. Vous avez Impact."
+  intro: "Impact ESTP est le média vidéo des étudiants de l'ESTP, la grande école du BTP et de l'énergie. Nous faisons connaître les PME et les ETI du secteur aux futurs ingénieurs, et nous les aidons à recruter, sans le prix d'un cabinet."
   rdv: "Prendre rendez-vous"
   voir_interview: "Voir une interview"
   pourquoi_label: "Pourquoi Impact"

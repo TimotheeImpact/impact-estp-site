@@ -1144,9 +1144,9 @@ amis:
   pied_n: "Partner associations:"
 
 partenaires:
-  label: "For companies"
-  titre: "Showcase your careers to future engineers, and hire them"
-  intro: "Impact ESTP is the video media of ESTP students, the leading French engineering school for construction and energy. We tell the story of your careers in interviews and put your offers in front of the students who will fill them."
+  label: "For construction and energy SMEs"
+  titre: "Big groups have their recruitment agencies. You have Impact."
+  intro: "Impact ESTP is the video media of ESTP students, the leading French engineering school for construction and energy. We make the sector's small and mid-sized companies known to future engineers, and help them hire, without the cost of an agency."
   rdv: "Book a call"
   voir_interview: "Watch an interview"
   pourquoi_label: "Why Impact"

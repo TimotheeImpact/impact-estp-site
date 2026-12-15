@@ -1203,9 +1203,9 @@ amis:
   pied: 'Asociación socia:'
   pied_n: 'Asociaciones socias:'
 partenaires:
-  label: Para empresas
-  titre: Da a conocer tus profesiones a los futuros ingenieros y contrátalos
-  intro: Impact ESTP es el medio en vídeo de los estudiantes de la ESTP, la escuela de ingeniería francesa de referencia en construcción y energía. Contamos tus profesiones en entrevistas y mostramos tus ofertas a los estudiantes que las ocuparán.
+  label: "Para pymes de la construcción y la energía"
+  titre: "Los grandes grupos tienen sus cazatalentos. Tú tienes Impact."
+  intro: "Impact ESTP es el medio en vídeo de los estudiantes de la ESTP, la escuela de ingeniería francesa de referencia en construcción y energía. Damos a conocer a las pymes del sector entre los futuros ingenieros y las ayudamos a contratar, sin el coste de un cazatalentos."
   rdv: Reservar una llamada
   voir_interview: Ver una entrevista
   pourquoi_label: Por qué Impact

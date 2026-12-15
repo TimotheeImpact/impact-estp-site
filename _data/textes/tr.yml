@@ -1203,9 +1203,9 @@ amis:
   pied: 'Ortak kulüp:'
   pied_n: 'Ortak kulüpler:'
 partenaires:
-  label: Şirketler için
-  titre: Mesleklerini geleceğin mühendislerine tanıt ve onları işe al
-  intro: Impact ESTP, inşaat ve enerjide Fransa'nın önde gelen mühendislik okulu ESTP öğrencilerinin video medyasıdır. Mesleklerini röportajlarla anlatıyor ve ilanlarını onları dolduracak öğrencilere ulaştırıyoruz.
+  label: "İnşaat ve enerji sektöründeki KOBİ'ler için"
+  titre: "Büyük grupların işe alım danışmanları var. Senin de Impact'in var."
+  intro: "Impact ESTP, inşaat ve enerjide Fransa'nın önde gelen mühendislik okulu ESTP öğrencilerinin video medyasıdır. Sektördeki küçük ve orta ölçekli şirketleri geleceğin mühendislerine tanıtıyor ve onlara, bir danışmanlık firmasının maliyeti olmadan işe alımda yardım ediyoruz."
   rdv: Görüşme ayarla
   voir_interview: Bir röportaj izle
   pourquoi_label: Neden Impact
