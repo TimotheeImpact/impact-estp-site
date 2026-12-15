@@ -150,6 +150,8 @@
     try { var x = new URL(u); return x.protocol === 'https:' ? 'https://' + x.host + x.pathname + x.search + x.hash : ''; } catch (e) { return ''; }
   };
   var AFFICHE = /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/assos\/[A-Za-z0-9._\/-]+$/;
+  // Adresse fixe (pas lue dans la page) : l'image d'aperçu ne peut venir que de la fonction apercu-site.
+  var APERCU_SITE = 'https://unongkmijrgveiwumrmt.supabase.co/functions/v1/apercu-site?asso=';
   var urlFiche = function (id) { return URL_FICHE + '?id=' + encodeURIComponent(id); };
   var normal = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
 
@@ -208,7 +210,7 @@
     vider(boite); boite.hidden = true;
     var lien = lienSur(a && a.site_web);
     if (!lien || !/^[a-z0-9-]{1,60}$/.test(a.id || '')) return;
-    var base = cfg.url + '/functions/v1/apercu-site?asso=' + encodeURIComponent(a.id);
+    var base = APERCU_SITE + encodeURIComponent(a.id);
     fetch(base, { headers: { apikey: cfg.cle } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) {
       if (!x || (!x.titre && !x.image)) return;
       var c = el('a', 'ae-site'); c.href = lien; c.target = '_blank'; c.rel = 'noopener';

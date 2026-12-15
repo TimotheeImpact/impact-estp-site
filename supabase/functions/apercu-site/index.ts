@@ -50,7 +50,12 @@ async function lire(u: URL, accept: string, max: number) {
   }
   return null;
 }
-const entites = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/\s+/g, ' ').trim();
+const ENTITES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
+// Une seule passe : « &amp;lt; » donne « &lt; » et pas « < » (pas de double décodage).
+const entites = (s: string) => s.replace(/&(#\d{1,7}|[a-z]{2,4});/gi, (m, e: string) => {
+  if (e[0] === '#') { const n = +e.slice(1); return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m; }
+  return ENTITES[e.toLowerCase()] ?? m;
+}).replace(/\s+/g, ' ').trim();
 const meta = (html: string, noms: string[]) => {
   for (const nom of noms) {
     const re = new RegExp(`<meta[^>]+(?:property|name)=["']${nom}["'][^>]*>`, 'i');
