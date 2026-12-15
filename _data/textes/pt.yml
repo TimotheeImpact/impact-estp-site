@@ -743,6 +743,8 @@ compte:
   envoyer_lien: Enviar-me a ligação de acesso
   code_label: Ou escreve o código do e-mail
   code_bouton: Validar o código
+  lien_bouton: "Entrar"
+  lien_titre: "Último passo: toca no botão para entrar."
   google: Continuar com o Google
   ou_mail: ou com o teu e-mail
   connexion_note: Ao criar uma conta, aceitas que a associação Impact ESTP guarde o teu e-mail e o teu perfil, como explicado na <a href="%lien%">política de privacidade</a>.
@@ -1300,6 +1302,8 @@ espace_entreprise:
   mail_pro: E-mail profissional
   mail_exemple: nome.apelido@empresa.com
   envoyer_lien: Receber a minha ligação de acesso
+  lien_bouton: "Entrar"
+  lien_titre: "Último passo: clique para entrar."
   connexion_note: Ao criar uma conta, aceitas que a associação Impact ESTP guarde os teus contactos, como explicado na <a href="%lien%">política de privacidade</a>.
   connecte: Sessão iniciada
   deconnexion: Terminar sessão

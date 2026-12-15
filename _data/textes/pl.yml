@@ -743,6 +743,8 @@ compte:
   envoyer_lien: Wyślij mi link logowania
   code_label: Albo wpisz kod z e-maila
   code_bouton: Potwierdź kod
+  lien_bouton: "Zaloguj mnie"
+  lien_titre: "Ostatni krok: dotknij przycisku, aby się zalogować."
   google: Kontynuuj z Google
   ou_mail: albo e-mailem
   connexion_note: Zakładając konto, zgadzasz się, by stowarzyszenie Impact ESTP przechowywało twój e-mail i profil, jak opisano w <a href="%lien%">polityce prywatności</a>.
@@ -1300,6 +1302,8 @@ espace_entreprise:
   mail_pro: Służbowy e-mail
   mail_exemple: imie.nazwisko@firma.com
   envoyer_lien: Wyślij mi link logowania
+  lien_bouton: "Zaloguj mnie"
+  lien_titre: "Ostatni krok: kliknij, aby się zalogować."
   connexion_note: Zakładając konto, zgadzasz się, by stowarzyszenie Impact ESTP przechowywało twoje dane kontaktowe, jak opisano w <a href="%lien%">polityce prywatności</a>.
   connecte: Zalogowano
   deconnexion: Wyloguj się

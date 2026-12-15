@@ -743,6 +743,8 @@ compte:
   envoyer_lien: Më dërgo lidhjen e hyrjes
   code_label: Ose shkruaj kodin nga email-i
   code_bouton: Konfirmo kodin
+  lien_bouton: "Hyr"
+  lien_titre: "Hapi i fundit: prek butonin për të hyrë."
   google: Vazhdo me Google
   ou_mail: ose me email-in tënd
   connexion_note: Duke krijuar llogari, pranon që shoqata Impact ESTP të ruajë email-in dhe profilin tënd, siç shpjegohet në <a href="%lien%">politikën e privatësisë</a>.
@@ -1300,6 +1302,8 @@ espace_entreprise:
   mail_pro: Email pune
   mail_exemple: emer.mbiemer@kompania.com
   envoyer_lien: Merr lidhjen e hyrjes
+  lien_bouton: "Hyr"
+  lien_titre: "Hapi i fundit: klikoni për të hyrë."
   connexion_note: Duke krijuar llogari, pranon që shoqata Impact ESTP të ruajë të dhënat e tua të kontaktit, siç shpjegohet në <a href="%lien%">politikën e privatësisë</a>.
   connecte: Je brenda
   deconnexion: Dil

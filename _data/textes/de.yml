@@ -688,6 +688,8 @@ compte:
   envoyer_lien: Anmeldelink zusenden
   code_label: "Oder gib den Code aus der E-Mail ein"
   code_bouton: "Code bestätigen"
+  lien_bouton: "Anmelden"
+  lien_titre: "Letzter Schritt: Tippe auf den Button, um dich anzumelden."
   google: "Weiter mit Google"
   ou_mail: "oder mit deiner E-Mail"
   connexion_note: Mit dem Erstellen eines Kontos bist du einverstanden, dass der Verein Impact ESTP deine E-Mail und dein Profil speichert, wie in der <a href="%lien%">Datenschutzerklärung</a> beschrieben.
@@ -1239,6 +1241,8 @@ espace_entreprise:
   mail_pro: "Geschäftliche E-Mail"
   mail_exemple: "vorname.nachname@unternehmen.de"
   envoyer_lien: "Anmeldelink erhalten"
+  lien_bouton: "Anmelden"
+  lien_titre: "Letzter Schritt: Klicken Sie, um sich anzumelden."
   connexion_note: "Mit der Erstellung eines Kontos stimmen Sie zu, dass der Verein Impact ESTP Ihre Kontaktdaten speichert, wie in der <a href=\"%lien%\">Datenschutzerklärung</a> beschrieben."
   connecte: "Angemeldet"
   deconnexion: "Abmelden"

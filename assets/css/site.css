@@ -3125,3 +3125,7 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .ae-site-u { margin-top: auto; font-family: var(--font-mono); font-size: .72rem; color: var(--brand); }
 .ae-site-img { flex: none; width: 34%; max-width: 220px; min-height: 104px; object-fit: cover; background: var(--paper); }
 .assos-form .ae-site-boite { margin: -4px 0 0; }
+
+/* Lien du mail : bouton « Me connecter » (connexion au clic seulement) */
+.compte-lien { display: grid; gap: 12px; justify-items: start; padding: 16px 18px; border-radius: 16px; background: var(--brand-tint); border: 1px solid var(--line); }
+.compte-lien-t { margin: 0; font-weight: 600; }

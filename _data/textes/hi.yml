@@ -743,6 +743,8 @@ compte:
   envoyer_lien: मुझे लॉगिन लिंक भेजो
   code_label: या ईमेल वाला कोड डालो
   code_bouton: कोड की पुष्टि करो
+  lien_bouton: "लॉग इन करें"
+  lien_titre: "आख़िरी कदम: लॉग इन करने के लिए बटन दबाएँ।"
   google: Google के साथ जारी रखो
   ou_mail: या अपने ईमेल से
   connexion_note: खाता बनाकर तुम सहमत होते हो कि Impact ESTP संस्था तुम्हारा ईमेल और प्रोफ़ाइल रखे, जैसा <a href="%lien%">गोपनीयता नीति</a> में बताया गया है।
@@ -1300,6 +1302,8 @@ espace_entreprise:
   mail_pro: काम का ईमेल
   mail_exemple: naam.upnaam@company.com
   envoyer_lien: मेरा लॉगिन लिंक पाओ
+  lien_bouton: "लॉग इन करें"
+  lien_titre: "आख़िरी कदम: लॉग इन करने के लिए क्लिक करें।"
   connexion_note: खाता बनाकर तुम सहमत होते हो कि Impact ESTP संस्था तुम्हारे संपर्क विवरण रखे, जैसा <a href="%lien%">गोपनीयता नीति</a> में बताया गया है।
   connecte: लॉग इन हो गए
   deconnexion: लॉग आउट

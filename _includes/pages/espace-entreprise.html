@@ -67,6 +67,10 @@
     <form class="sheet" id="e-form-connexion" novalidate>
       <fieldset class="all">
         <legend class="visually-hidden">{{ e.connexion_titre }}</legend>
+        <div class="full compte-lien" id="e-lien-bloc" hidden>
+          <p class="compte-lien-t">{{ e.lien_titre }}</p>
+          <button type="button" class="btn primary" id="e-lien-ok">{{ e.lien_bouton }}</button>
+        </div>
         <h2 class="full sheet-title">{{ e.connexion_titre }}</h2>
         <p class="full compte-aide">{{ e.connexion_texte }}</p>
         <div class="field full">
