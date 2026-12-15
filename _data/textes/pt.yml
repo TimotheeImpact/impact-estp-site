@@ -1804,6 +1804,7 @@ agenda:
   cal_secteur: Setor
   cal_assos: A seguir
   cal_autres: Outras associações
+  cal_sport: "Desporto"
   cals_aria: Calendários
   zone_titre: Eventos perto
   reglages: Definições da agenda
@@ -1828,6 +1829,9 @@ agenda:
   applis_note: 'O Impact não substitui estas aplicações: leva-te até elas.'
   ouvrir: Abrir
   js:
+    entrainement: "Treino"
+    match: "Jogo"
+    contre: "contra"
     inscrire: Inscrever-me
     voir_asso: Ver a associação
     voir_page: Ver a página
@@ -2108,6 +2112,26 @@ assos_espace:
   lien_inscription: Ligação de inscrição predefinida
   whatsapp: "Grupo do WhatsApp"
   wa_rejoindre: "Entrar no grupo do WhatsApp"
+  sports: "Desportos"
+  sp_nouveau: "Novo desporto"
+  sp_nouveau_ex: "Futebol, râguebi, voleibol…"
+  sp_ajouter: "Adicionar"
+  sp_entrainements: "Treinos"
+  sp_matchs: "Jogos"
+  sp_jour: "Dia"
+  sp_debut: "Início"
+  sp_fin: "Fim"
+  sp_lieu: "Local"
+  sp_date: "Data"
+  sp_heure: "Hora"
+  sp_adversaire: "Adversário"
+  sp_domicile: "Em casa"
+  sp_exterieur: "Fora"
+  sp_suivre: "Seguir este desporto"
+  sp_suivi: "Desporto seguido"
+  sp_aucun: "Ainda não há desportos."
+  sp_supprimer: "Eliminar este desporto"
+  sport: "Desporto"
   enregistrer: Guardar
   enregistre: Guardado
   voir_page: Ver a página

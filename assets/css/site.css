@@ -2630,6 +2630,8 @@ html:not(.a-compte) .assos-creer { display: none; }
 /* Aperçu privé « agenda partenaire » (_layouts/apercu-agenda.html) */
 .agenda-alumni { --ag: #3c8f7c; }
 .agenda-cal-alumni { --c: #3c8f7c; }
+.agenda-sport { --ag: #c0623a; }
+.agenda-cal-sport { --c: #c0623a; }
 .apercu-agenda .agenda-cal { cursor: default; color: var(--ink); border-color: var(--c); }
 .apercu-agenda .agenda-cal span::before { background: var(--c); }
 .apercu-jour { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin: 16px 0 8px; }
@@ -3125,3 +3127,19 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .ae-site-u { margin-top: auto; font-family: var(--font-mono); font-size: .72rem; color: var(--brand); }
 .ae-site-img { flex: none; width: 34%; max-width: 220px; min-height: 104px; object-fit: cover; background: var(--paper); }
 .assos-form .ae-site-boite { margin: -4px 0 0; }
+
+/* Sport (SQL 33) : fiche d'asso et Gérer > Sport */
+.ae-sports { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ae-sport, .ae-sp-carte { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--sheet); }
+.ae-sport-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.ae-sport-nom { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.ae-sport-suivre { width: 40px; height: 40px; }
+.ae-sport-l { margin: 2px 0; font-size: .92rem; }
+.ae-sport-st { margin: 10px 0 2px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+.ae-sp-liste { display: grid; gap: 14px; }
+.ae-sp-lignes { list-style: none; margin: 0 0 6px; padding: 0; }
+.ae-sp-ligne { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.ae-sp-x { font-size: 1.1rem; line-height: 1; }
+.ae-sp-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 6px 0 4px; }
+.ae-sp-form label { display: grid; gap: 2px; font-size: .78rem; color: var(--ink-soft); }
+.ae-sp-form input, .ae-sp-form select { min-width: 0; max-width: 170px; }
