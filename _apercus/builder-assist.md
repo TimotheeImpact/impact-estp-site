@@ -1,0 +1,21 @@
+---
+title: "Builder Assist sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Builder Assist sur Impact ESTP."
+nom: "Builder Assist"
+de_nom: "de Builder Assist"
+nom_complet: ""
+secteur: "Robotique de chantier"
+ou: "Toulouse et sa région"
+site_web: "https://www.builder-assist.com/"
+logo: ""
+presentation: "Start-up créée en 2025, qui associe robotique et IA pour simplifier et décarboner les chantiers. Son robot Surface Assist prend en charge les tâches répétitives : perçage, peinture, enduit, inspection, nettoyage."
+tag_lieu: "Chez Builder Assist"
+titre_episodes: "Le chantier robotisé, raconté par ceux qui l'inventent"
+episodes:
+  - titre: "Un robot sur le chantier"
+    poste: "Alban Brisy, directeur"
+  - titre: "Créer sa start-up dans le BTP"
+    poste: "Alban Brisy, directeur"
+  - titre: "Les nouveaux métiers de la construction robotisée"
+    poste: "Ingénieur(e) ou technicien(ne) robotique"
+---
