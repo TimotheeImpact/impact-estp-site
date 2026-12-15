@@ -439,6 +439,7 @@
   });
 
   // Newsletter Brevo : inscription sans quitter le site (Brevo répond en JSON), puis page Merci « confirme ton inscription »
+  var NL_MERCI = { fr: '/merci/?formulaire=inscription', en: '/en/merci/?formulaire=inscription', it: '/it/merci/?formulaire=inscription', de: '/de/merci/?formulaire=inscription', es: '/es/merci/?formulaire=inscription', pt: '/pt/merci/?formulaire=inscription', tr: '/tr/merci/?formulaire=inscription', sq: '/sq/merci/?formulaire=inscription', hi: '/hi/merci/?formulaire=inscription', pl: '/pl/merci/?formulaire=inscription' };
   var nlForm = document.querySelector('form[data-brevo]');
   if (nlForm && window.fetch) {
     nlForm.addEventListener('submit', function (e) {
@@ -453,7 +454,7 @@
       fetch(nlForm.action, { method: 'POST', body: donnees, mode: 'cors' })
         .then(function (r) { return r.json(); })
         .then(function (rep) {
-          if (rep && rep.success) { window.location.href = nlForm.getAttribute('data-merci'); return; }
+          if (rep && rep.success) { window.location.assign(NL_MERCI[document.documentElement.lang] || NL_MERCI.fr); return; }
           var msg = '';
           if (rep && rep.errors) { for (var k in rep.errors) { if (rep.errors.hasOwnProperty(k)) { msg = String(rep.errors[k]); break; } } }
           if (err) { err.textContent = msg || 'Oups, réessaie dans un instant.'; err.hidden = false; }
