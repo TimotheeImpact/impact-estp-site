@@ -1,0 +1,21 @@
+---
+title: "Tribu Énergie sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Tribu Énergie sur Impact ESTP."
+nom: "Tribu Énergie"
+de_nom: "de Tribu Énergie"
+nom_complet: ""
+secteur: "Bureau d'études énergie et environnement"
+ou: ""
+site_web: ""
+logo: ""
+presentation: "Bureau d'études qui conçoit des bâtiments sobres en énergie, avec une ligne claire : toute son énergie pour 4 fois moins de CO2."
+tag_lieu: "Chez Tribu Énergie"
+titre_episodes: "Le bâtiment bas carbone, raconté par ceux qui le calculent"
+episodes:
+  - titre: "Un bâtiment qui consomme 4 fois moins"
+    poste: "Ingénieur(e) thermique et fluides"
+  - titre: "Le métier d'ingénieur en bureau d'études énergie"
+    poste: "Chef(fe) de projet énergie"
+  - titre: "Rénover plutôt que reconstruire"
+    poste: "Ingénieur(e) rénovation énergétique"
+---
