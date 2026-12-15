@@ -1808,6 +1808,7 @@ agenda:
   cal_secteur: Sektör
   cal_assos: Takip edilenler
   cal_autres: Diğer kulüpler
+  cal_sport: "Spor"
   cals_aria: Takvimler
   zone_titre: Yakındaki etkinlikler
   reglages: Takvim ayarları
@@ -1832,6 +1833,9 @@ agenda:
   applis_note: 'Impact bu uygulamaların yerini almaz: seni onlara yönlendirir.'
   ouvrir: Aç
   js:
+    entrainement: "Antrenman"
+    match: "Maç"
+    contre: "karşı"
     inscrire: Kayıt ol
     voir_asso: Kulübü gör
     voir_page: Sayfayı gör
@@ -2112,6 +2116,26 @@ assos_espace:
   lien_inscription: Varsayılan kayıt bağlantısı
   whatsapp: "WhatsApp grubu"
   wa_rejoindre: "WhatsApp grubuna katıl"
+  sports: "Sporlar"
+  sp_nouveau: "Yeni spor"
+  sp_nouveau_ex: "Futbol, ragbi, voleybol…"
+  sp_ajouter: "Ekle"
+  sp_entrainements: "Antrenmanlar"
+  sp_matchs: "Maçlar"
+  sp_jour: "Gün"
+  sp_debut: "Başlangıç"
+  sp_fin: "Bitiş"
+  sp_lieu: "Yer"
+  sp_date: "Tarih"
+  sp_heure: "Saat"
+  sp_adversaire: "Rakip"
+  sp_domicile: "İç saha"
+  sp_exterieur: "Deplasman"
+  sp_suivre: "Bu sporu takip et"
+  sp_suivi: "Takip ediliyor"
+  sp_aucun: "Henüz spor yok."
+  sp_supprimer: "Bu sporu sil"
+  sport: "Spor"
   enregistrer: Kaydet
   enregistre: Kaydedildi
   voir_page: Sayfayı gör

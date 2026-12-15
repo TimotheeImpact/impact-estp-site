@@ -237,13 +237,51 @@
         }).filter(Boolean);
       }).catch(function () { return []; });
   };
+  // Sport (SQL 33) : les sports suivis, leurs entraînements de la semaine (répétés sur 16 semaines) et leurs matchs.
+  var evtsSports = function () {
+    var json = function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+    return api('/rest/v1/sports_suivis?select=sport_id').then(json).then(function (suivis) {
+      var ids = (suivis || []).map(function (x) { return x.sport_id; }).filter(function (x) { return /^[0-9a-f-]{36}$/.test(x); });
+      if (!ids.length) return [];
+      var depuis = new Date(Date.now() - 86400000).toISOString();
+      return api('/rest/v1/sports?select=id,nom,asso_id,assos(nom),sports_creneaux(jour,debut,fin,lieu),sports_matchs(id,debut,adversaire,lieu,domicile)&id=in.(' + ids.join(',') + ')'
+        + '&sports_matchs.debut=gte.' + encodeURIComponent(depuis) + '&sports_matchs.order=debut.asc&sports_matchs.limit=50').then(json).then(function (sports) {
+        var out = [], l0 = lundi(new Date());
+        var hm = function (t) { var m = /^(\d{2}):(\d{2})/.exec(t || ''); return m ? [+m[1], +m[2]] : null; };
+        (sports || []).forEach(function (sp) {
+          var nomAsso = (sp.assos && sp.assos.nom) || '';
+          var base = { journee: false, asso: true, suivie: true, sport: true, assoId: sp.asso_id, assoNom: sp.nom + (nomAsso ? ' · ' + nomAsso : ''), ville: '', description: '', lien: '' };
+          (sp.sports_creneaux || []).forEach(function (c) {
+            var h1 = hm(c.debut), h2 = hm(c.fin);
+            if (!h1 || !h2 || !(c.jour >= 1 && c.jour <= 7)) return;
+            for (var w = 0; w < 16; w++) {
+              var j = ajoute(l0, w * 7 + c.jour - 1);
+              var d = new Date(j); d.setHours(h1[0], h1[1], 0, 0);
+              var f = new Date(j); f.setHours(h2[0], h2[1], 0, 0);
+              out.push(Object.assign({}, base, { debut: d, fin: f, titre: txt('entrainement'), lieu: String(c.lieu || '').slice(0, 120) }));
+            }
+          });
+          (sp.sports_matchs || []).forEach(function (m) {
+            var d = new Date(m.debut);
+            if (isNaN(d.getTime())) return;
+            out.push(Object.assign({}, base, {
+              debut: d, fin: new Date(d.getTime() + 2 * 3600000),
+              titre: txt('match') + (m.adversaire ? ' ' + txt('contre') + ' ' + String(m.adversaire).slice(0, 80) : ''),
+              lieu: String(m.lieu || '').slice(0, 120)
+            }));
+          });
+        });
+        return out;
+      });
+    }).catch(function () { return []; });
+  };
   var evtsTous = function () {
-    return Promise.all([evtsImpact(), evtsAssos(), evtsEntreprises(), evtsAlumni()]).then(function (r) { return r[0].concat(r[1], r[2], r[3]); });
+    return Promise.all([evtsImpact(), evtsAssos(), evtsEntreprises(), evtsAlumni(), evtsSports()]).then(function (r) { return r[0].concat(r[1], r[2], r[3], r[4]); });
   };
 
   // Calendriers affichés (cases à cocher) : cours MyESTP, évènements du secteur, assos suivies.
   var CLE_CALS = 'impact-agenda-cals';
-  var cals = { cours: true, secteur: true, assos: true, autres: true, alumni: true };
+  var cals = { cours: true, secteur: true, assos: true, autres: true, alumni: true, sport: true };
   try { var c0 = JSON.parse(window.localStorage.getItem(CLE_CALS) || 'null'); if (c0) Object.keys(cals).forEach(function (k) { if (c0[k] === false) cals[k] = false; }); } catch (e) { /* rien */ }
   var CLE_FILTRE = 'impact-agenda-asso';
   var filtreAsso = '';
@@ -251,6 +289,7 @@
   var montre = function (x) {
     if (filtreAsso) return !!x.asso && x.assoId === filtreAsso;
     if (x.alumni) return cals.alumni;
+    if (x.sport) return cals.sport;
     return x.asso ? (x.suivie ? cals.assos : cals.autres) : x.impact ? cals.secteur : cals.cours;
   };
   // Choix d'une asso (Timo 14 déc) : toutes les assos, les siennes d'abord, avec logo, recherche et nombre d'évènements à venir.
@@ -420,7 +459,7 @@
   var debutMois = function (d) { return new Date(d.getFullYear(), d.getMonth(), 1); };
 
   var ligne = function (x, maintenant) {
-    var li = el('li', 'agenda-item ' + (x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.asso ? 'agenda-asso' : teinte(x.titre)));
+    var li = el('li', 'agenda-item ' + (x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.sport ? 'agenda-asso agenda-sport' : x.asso ? 'agenda-asso' : teinte(x.titre)));
     if (!x.journee && x.fin <= maintenant) li.classList.add('agenda-fini');
     if (!x.journee && x.debut <= maintenant && x.fin > maintenant) li.classList.add('agenda-encours');
     var h = el('span', 'agenda-heures');

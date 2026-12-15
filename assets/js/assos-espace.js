@@ -149,6 +149,33 @@
   } catch (e) { /* rien */ }
   var jour = function (d) { return fJour ? fJour.format(d) : d.toLocaleDateString(); };
   var heure = function (d) { return fHeure ? fHeure.format(d) : d.toLocaleTimeString(); };
+
+  /* ---------- Sport (SQL 33, Timo 15 déc. 2026) : créneaux de la semaine et matchs ---------- */
+  var fJourSem = null;
+  try { fJourSem = new Intl.DateTimeFormat(langue, { weekday: 'long' }); } catch (e) { /* rien */ }
+  // jour 1 = lundi : le 1er janvier 2024 était un lundi.
+  var nomJour = function (j) { var d = new Date(2024, 0, j); var n = fJourSem ? fJourSem.format(d) : String(j); return n.charAt(0).toUpperCase() + n.slice(1); };
+  var hm = function (t) { return String(t || '').slice(0, 5); };
+  var texteCreneau = function (c) { return nomJour(c.jour) + ' · ' + hm(c.debut) + '–' + hm(c.fin) + (c.lieu ? ' · ' + c.lieu : ''); };
+  var texteMatch = function (m) {
+    var d = new Date(m.debut);
+    return jour(d) + ' · ' + heure(d) + (m.adversaire ? ' · ' + m.adversaire : '') + ' · ' + txt(m.domicile ? 'sp_domicile' : 'sp_exterieur') + (m.lieu ? ' · ' + m.lieu : '');
+  };
+  var SELECT_SPORTS = 'id,nom,asso_id,sports_creneaux(id,jour,debut,fin,lieu),sports_matchs(id,debut,adversaire,lieu,domicile)';
+  var sportsAsso = function (id, nbMatchs) {
+    return api('/rest/v1/sports?select=' + SELECT_SPORTS + '&asso_id=eq.' + encodeURIComponent(id) + '&order=nom.asc'
+      + '&sports_creneaux.order=jour.asc,debut.asc&sports_matchs.debut=gte.' + encodeURIComponent(new Date(Date.now() - 3 * 3600000).toISOString())
+      + '&sports_matchs.order=debut.asc&sports_matchs.limit=' + (nbMatchs || 20));
+  };
+  var icoSuivre = function (b) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var ic = document.createElementNS(ns, 'svg');
+    ic.setAttribute('class', 'ico-suivre'); ic.setAttribute('viewBox', '0 0 24 24'); ic.setAttribute('aria-hidden', 'true');
+    [['i-plus', 'M12 5v14M5 12h14'], ['i-ok', 'M5 12.5l4.5 4.5L19 7.5']].forEach(function (x) {
+      var pa = document.createElementNS(ns, 'path'); pa.setAttribute('class', x[0]); pa.setAttribute('d', x[1]); ic.appendChild(pa);
+    });
+    b.appendChild(ic);
+  };
   var lienSur = function (u) {
     if (typeof u !== 'string' || !/^https:\/\/[^\s<>"]+$/.test(u)) return '';
     try { var x = new URL(u); return x.protocol === 'https:' ? 'https://' + x.host + x.pathname + x.search + x.hash : ''; } catch (e) { return ''; }
@@ -553,6 +580,50 @@
         $('ae-b-sond').hidden = !(r[0] || []).length;
       }).catch(function () { /* SQL 22 pas encore collé */ });
     };
+    var chargerSportsFiche = function () {
+      Promise.all([
+        sportsAsso(idF, 3),
+        session() ? api('/rest/v1/sports_suivis?select=sport_id').catch(function () { return []; }) : Promise.resolve([])
+      ]).then(function (r) {
+        var ul = $('ae-sports'); vider(ul);
+        var suivis = {};
+        (r[1] || []).forEach(function (x) { suivis[x.sport_id] = true; });
+        (r[0] || []).forEach(function (sp) {
+          var li = el('li', 'ae-sport');
+          var tete = el('div', 'ae-sport-tete');
+          tete.appendChild(el('h3', 'ae-sport-nom', sp.nom));
+          var b = el('button', 'btn btn-ico ae-suivre ae-sport-suivre'); b.type = 'button'; icoSuivre(b);
+          var peindre = function () {
+            var oui = !!suivis[sp.id];
+            b.setAttribute('aria-pressed', oui ? 'true' : 'false');
+            b.setAttribute('aria-label', txt(oui ? 'sp_suivi' : 'sp_suivre')); b.title = b.getAttribute('aria-label');
+            b.classList.toggle('primary', !oui);
+          };
+          peindre();
+          b.addEventListener('click', function () {
+            var s = session();
+            if (!s) { connexion(); window.location.href = URL_COMPTE; return; }
+            var avant = !!suivis[sp.id];
+            suivis[sp.id] = !avant; peindre();
+            (avant
+              ? api('/rest/v1/sports_suivis?sport_id=eq.' + sp.id + '&etudiant_id=eq.' + s.user.id, { method: 'DELETE' })
+              : api('/rest/v1/sports_suivis', { method: 'POST', body: { sport_id: sp.id }, prefer: 'return=minimal,resolution=ignore-duplicates' })
+            ).then(function () { document.dispatchEvent(new CustomEvent('impact:assos')); })
+              .catch(function (e) { suivis[sp.id] = avant; peindre(); erreur(e); });
+          });
+          tete.appendChild(b);
+          li.appendChild(tete);
+          (sp.sports_creneaux || []).forEach(function (c) { li.appendChild(el('p', 'ae-sport-l', texteCreneau(c))); });
+          var m = sp.sports_matchs || [];
+          if (m.length) {
+            li.appendChild(el('p', 'ae-sport-st', txt('sp_matchs')));
+            m.forEach(function (x) { li.appendChild(el('p', 'ae-sport-l ae-sport-match', texteMatch(x))); });
+          }
+          ul.appendChild(li);
+        });
+        $('ae-b-sport').hidden = !ul.children.length;
+      }).catch(function () { /* SQL 33 pas encore collé */ });
+    };
     Promise.all([
       uneAsso(idF),
       listeAssos().catch(function () { return []; })
@@ -587,6 +658,7 @@
       }
       liens.hidden = !liens.children.length;
       $('ae-fiche').hidden = false;
+      chargerSportsFiche();
       // Évènements à venir
       evts('asso_id=eq.' + idF + '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=30').then(function (l) {
         var ul = $('ae-evts'); vider(ul);
@@ -704,6 +776,7 @@
     racine.querySelectorAll('.ae-panneau').forEach(function (p) { p.hidden = p.getAttribute('data-panneau') !== nom; });
     if (nom === 'evts') chargerEvts();
     if (nom === 'ann') chargerAnn();
+    if (nom === 'sport') chargerSports();
     if (nom === 'sond') chargerSond();
     if (nom === 'equipe') { chargerEquipe(); chargerAdherents(); }
   };
@@ -737,6 +810,7 @@
       asso = (l || [])[0];
       if (!asso) return;
       remplirPage();
+      $('ae-onglet-sport').hidden = ['sport', 'bde'].indexOf(asso.categorie) === -1;
       $('ae-g').hidden = false;
       onglet('page'); chargerAdherents();
     }).catch(erreur);
@@ -1024,6 +1098,91 @@
     }).then(function () {
       fermerAs(); reinitAs(); message(txt('enregistre'), 'ok'); chargerEvts();
     }).catch(function (e) { erreur(e); $('ae-as-msg').textContent = $('ae-msg').textContent; }).then(function () { b.disabled = false; });
+  });
+
+  // Sport (SQL 33) : sports, créneaux de la semaine, matchs.
+  var champ = function (lab, n) { var l = el('label', '', lab); l.appendChild(n); return l; };
+  var entree = function (type, max) { var i = el('input'); i.type = type; if (max) i.maxLength = max; return i; };
+  var supprimable = function (texte, chemin) {
+    var li = el('li', 'ae-sp-ligne');
+    li.appendChild(el('span', '', texte));
+    var x = el('button', 'ae-petit-btn ae-sp-x', '×'); x.type = 'button';
+    x.setAttribute('aria-label', txt('supprimer')); x.title = txt('supprimer');
+    x.addEventListener('click', function () { api(chemin, { method: 'DELETE' }).then(chargerSports).catch(erreur); });
+    li.appendChild(x);
+    return li;
+  };
+  var carteSportG = function (sp) {
+    var li = el('li', 'ae-sp-carte');
+    var tete = el('div', 'ae-sport-tete');
+    tete.appendChild(el('h3', 'ae-sport-nom', sp.nom));
+    var del = el('button', 'ae-petit-btn', txt('sp_supprimer')); del.type = 'button';
+    del.addEventListener('click', function () {
+      if (del.getAttribute('data-ok') !== '1') { del.setAttribute('data-ok', '1'); del.textContent = txt('confirmer'); return; }
+      api('/rest/v1/sports?id=eq.' + sp.id, { method: 'DELETE' }).then(chargerSports).catch(erreur);
+    });
+    tete.appendChild(del);
+    li.appendChild(tete);
+
+    // Entraînements
+    li.appendChild(el('p', 'ae-sport-st', txt('sp_entrainements')));
+    var ulc = el('ul', 'ae-sp-lignes');
+    (sp.sports_creneaux || []).forEach(function (c) { ulc.appendChild(supprimable(texteCreneau(c), '/rest/v1/sports_creneaux?id=eq.' + c.id)); });
+    li.appendChild(ulc);
+    var fc = el('form', 'ae-sp-form'); fc.noValidate = true;
+    var sj = el('select');
+    for (var j = 1; j <= 7; j++) { var o = el('option', '', nomJour(j)); o.value = String(j); sj.appendChild(o); }
+    var hd = entree('time'), hf = entree('time'), lc = entree('text', 120);
+    hd.value = '18:00'; hf.value = '20:00';
+    fc.appendChild(champ(txt('sp_jour'), sj)); fc.appendChild(champ(txt('sp_debut'), hd)); fc.appendChild(champ(txt('sp_fin'), hf)); fc.appendChild(champ(txt('sp_lieu'), lc));
+    var bc = el('button', 'btn primary small', txt('sp_ajouter')); bc.type = 'submit'; fc.appendChild(bc);
+    fc.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!/^\d{2}:\d{2}$/.test(hd.value) || !/^\d{2}:\d{2}$/.test(hf.value) || hf.value <= hd.value) { hf.setAttribute('aria-invalid', 'true'); hf.focus(); return; }
+      hf.removeAttribute('aria-invalid'); bc.disabled = true;
+      api('/rest/v1/sports_creneaux', { method: 'POST', prefer: 'return=minimal', body: { sport_id: sp.id, jour: Number(sj.value), debut: hd.value, fin: hf.value, lieu: lc.value.trim() } })
+        .then(chargerSports).catch(erreur).then(function () { bc.disabled = false; });
+    });
+    li.appendChild(fc);
+
+    // Matchs
+    li.appendChild(el('p', 'ae-sport-st', txt('sp_matchs')));
+    var ulm = el('ul', 'ae-sp-lignes');
+    (sp.sports_matchs || []).forEach(function (m) { ulm.appendChild(supprimable(texteMatch(m), '/rest/v1/sports_matchs?id=eq.' + m.id)); });
+    li.appendChild(ulm);
+    var fm = el('form', 'ae-sp-form'); fm.noValidate = true;
+    var md = entree('date'), mh = entree('time'), ma = entree('text', 80), ml = entree('text', 120), mdom = el('select');
+    mh.value = '14:00';
+    [['1', 'sp_domicile'], ['0', 'sp_exterieur']].forEach(function (x) { var o = el('option', '', txt(x[1])); o.value = x[0]; mdom.appendChild(o); });
+    fm.appendChild(champ(txt('sp_date'), md)); fm.appendChild(champ(txt('sp_heure'), mh)); fm.appendChild(champ(txt('sp_adversaire'), ma));
+    fm.appendChild(champ(txt('sp_lieu'), ml)); fm.appendChild(champ(' ', mdom));
+    var bm = el('button', 'btn primary small', txt('sp_ajouter')); bm.type = 'submit'; fm.appendChild(bm);
+    fm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = new Date(md.value + 'T' + (mh.value || '00:00'));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(md.value) || isNaN(d.getTime())) { md.setAttribute('aria-invalid', 'true'); md.focus(); return; }
+      md.removeAttribute('aria-invalid'); bm.disabled = true;
+      api('/rest/v1/sports_matchs', { method: 'POST', prefer: 'return=minimal', body: { sport_id: sp.id, debut: d.toISOString(), adversaire: ma.value.trim(), lieu: ml.value.trim(), domicile: mdom.value === '1' } })
+        .then(chargerSports).catch(erreur).then(function () { bm.disabled = false; });
+    });
+    li.appendChild(fm);
+    return li;
+  };
+  var chargerSports = function () {
+    sportsAsso(courante, 20).then(function (l) {
+      var ul = $('ae-g-sports'); vider(ul);
+      (l || []).forEach(function (sp) { ul.appendChild(carteSportG(sp)); });
+      if (!ul.children.length) ul.appendChild(el('li', 'ae-petit', txt('sp_aucun')));
+    }).catch(erreur);
+  };
+  $('ae-f-sport').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var n = $('ae-sp-nom').value.trim();
+    if (n.length < 2) { $('ae-sp-nom').focus(); return; }
+    var b = ev.target.querySelector('[type="submit"]'); b.disabled = true;
+    api('/rest/v1/sports', { method: 'POST', prefer: 'return=minimal', body: { asso_id: courante, nom: n.slice(0, 40) } }).then(function () {
+      ev.target.reset(); chargerSports();
+    }).catch(erreur).then(function () { b.disabled = false; });
   });
 
   // Annonces

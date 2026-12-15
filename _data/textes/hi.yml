@@ -1808,6 +1808,7 @@ agenda:
   cal_secteur: उद्योग
   cal_assos: फ़ॉलो किए
   cal_autres: अन्य क्लब
+  cal_sport: "खेल"
   cals_aria: कैलेंडर
   zone_titre: पास के इवेंट
   reglages: कैलेंडर सेटिंग्स
@@ -1832,6 +1833,9 @@ agenda:
   applis_note: 'Impact इन ऐप्स की जगह नहीं लेता: यह तुम्हें उन तक ले जाता है।'
   ouvrir: खोलो
   js:
+    entrainement: "अभ्यास"
+    match: "मैच"
+    contre: "बनाम"
     inscrire: रजिस्टर करो
     voir_asso: क्लब देखो
     voir_page: पेज देखो
@@ -2112,6 +2116,26 @@ assos_espace:
   lien_inscription: डिफ़ॉल्ट रजिस्ट्रेशन लिंक
   whatsapp: "WhatsApp ग्रुप"
   wa_rejoindre: "WhatsApp ग्रुप से जुड़ें"
+  sports: "खेल"
+  sp_nouveau: "नया खेल"
+  sp_nouveau_ex: "फ़ुटबॉल, रग्बी, वॉलीबॉल…"
+  sp_ajouter: "जोड़ें"
+  sp_entrainements: "अभ्यास"
+  sp_matchs: "मैच"
+  sp_jour: "दिन"
+  sp_debut: "शुरू"
+  sp_fin: "समाप्त"
+  sp_lieu: "जगह"
+  sp_date: "तारीख़"
+  sp_heure: "समय"
+  sp_adversaire: "प्रतिद्वंद्वी"
+  sp_domicile: "घरेलू"
+  sp_exterieur: "बाहर"
+  sp_suivre: "यह खेल फ़ॉलो करें"
+  sp_suivi: "फ़ॉलो किया गया"
+  sp_aucun: "अभी कोई खेल नहीं।"
+  sp_supprimer: "यह खेल हटाएँ"
+  sport: "खेल"
   enregistrer: सेव करो
   enregistre: सेव हुआ
   voir_page: पेज देखो

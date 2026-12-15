@@ -29,6 +29,7 @@
     <label class="agenda-cal agenda-cal-assos"><input type="checkbox" value="assos" checked><span>{{ ag.cal_assos }}</span></label>
     <label class="agenda-cal agenda-cal-autres"><input type="checkbox" value="autres" checked><span>{{ ag.cal_autres }}</span></label>
     <label class="agenda-cal agenda-cal-alumni"><input type="checkbox" value="alumni" checked><span>ESTP Alumni</span></label>
+    <label class="agenda-cal agenda-cal-sport"><input type="checkbox" value="sport" checked><span>{{ ag.cal_sport }}</span></label>
     {%- comment -%} Choix d'une asso (assets/js/agenda.js) : les siennes d'abord, avec logo et recherche. {%- endcomment %}
     <div class="agenda-asso-choix" id="agenda-asso-bloc" hidden>
       <button type="button" class="agenda-asso-btn" id="agenda-asso-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="agenda-asso-panneau"><span class="agenda-asso-logo" id="agenda-asso-logo" aria-hidden="true"></span><span class="agenda-asso-nom" id="agenda-asso-nom">{{ ag.js.toutes_assos }}</span><svg class="agenda-asso-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
