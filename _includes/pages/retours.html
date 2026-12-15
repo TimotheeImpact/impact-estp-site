@@ -1,0 +1,96 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign r = t.retours -%}
+{%- assign types_l = "ouvrier,assistant,ingenieur,cesure,alternance,emploi" | split: "," -%}
+{%- assign types_f = "assistant,ouvrier,ingenieur,cesure,alternance,emploi" | split: "," -%}
+{%- assign notes_l = "note,encadrement,ambiance" | split: "," -%}
+{%- comment -%}
+  Retours de stage (Timo, 14 déc. 2026). Lecture : élèves connectés ; gratification et tri par gratification : adresse d'école confirmée.
+  Rempli par assets/js/retours.js (aucun HTML écrit depuis le script). Base : supabase/27-retours-stage.sql.
+{%- endcomment -%}
+<div class="rt" id="rt" data-langue="{{ page.lang | default: 'fr' }}">
+  <script type="application/json" id="rt-textes">{{ r | jsonify }}</script>
+  <div class="page-head ent-tete">
+    <h1>{{ r.titre }}</h1>
+    <span class="ae-tete-icos">
+      <button type="button" class="btn btn-ico" id="rt-btn-filtres" aria-expanded="false" aria-controls="rt-filtres" aria-label="{{ r.filtres }}" title="{{ r.filtres }}" hidden><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button type="button" class="btn primary btn-ico" id="rt-ecrire" aria-label="{{ r.ecrire }}" title="{{ r.ecrire }}"><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </span>
+  </div>
+
+  <div class="contact-box ae-connexion" id="rt-connexion" hidden>
+    <p>{{ r.connexion_t }}</p>
+    <a class="btn primary" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ r.se_connecter }}</a>
+  </div>
+
+  {% include verrou-estp.html id="rt-verrou" %}
+
+  <div id="rt-zone" hidden>
+    <p class="rt-ecole" id="rt-ecole" hidden>{{ r.ecole_t }} <a href="{{ p | append: '/mon-profil/' | relative_url }}#ecole">{{ r.ecole_btn }}</a></p>
+    <p class="ae-attente" id="rt-attente" hidden></p>
+    <div class="ae-filtres">
+      <label class="visually-hidden" for="rt-cherche">{{ r.chercher }}</label>
+      <input type="search" id="rt-cherche" placeholder="{{ r.chercher }}" autocomplete="off">
+      <div class="ae-puces" id="rt-types" role="group" aria-label="{{ r.f_type }}">
+        <button type="button" data-type="" aria-pressed="true">{{ r.tous }}</button>
+        {%- for ty in types_l %}
+        {%- assign cle = "t_" | append: ty %}
+        <button type="button" data-type="{{ ty }}" aria-pressed="false">{{ r[cle] }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+    <p class="rt-ent" id="rt-ent" hidden><span id="rt-ent-nom"></span> <button type="button" class="ae-petit-btn" id="rt-ent-effacer" aria-label="{{ r.effacer_entreprise }}">✕</button></p>
+    <div class="rt-filtres assos-form ae-form" id="rt-filtres" hidden>
+      <label>{{ r.trier }}<select id="rt-tri">
+        <option value="recent">{{ r.tri_recent }}</option>
+        <option value="grat_desc" data-grat>{{ r.tri_grat_desc }}</option>
+        <option value="grat_asc" data-grat>{{ r.tri_grat_asc }}</option>
+        <option value="note">{{ r.tri_note }}</option>
+        <option value="duree">{{ r.tri_duree }}</option>
+      </select></label>
+      <label>{{ r.ville }}<select id="rt-ville"><option value="">{{ r.toutes }}</option></select></label>
+      <label>{{ r.duree }}<select id="rt-duree"><option value="">{{ r.toutes }}</option><option value="court">{{ r.d_court }}</option><option value="moyen">{{ r.d_moyen }}</option><option value="long">{{ r.d_long }}</option></select></label>
+      <label>{{ r.note_min }}<select id="rt-note"><option value="0">{{ r.toutes }}</option><option value="3">{{ r.note_3 }}</option><option value="4">{{ r.note_4 }}</option></select></label>
+      <label>{{ r.annee }}<select id="rt-annee"><option value="">{{ r.toutes }}</option></select></label>
+      <label>{{ r.teletravail }}<select id="rt-tt"><option value="">{{ r.toutes }}</option><option value="oui">{{ r.tt_oui }}</option><option value="non">{{ r.tt_non }}</option></select></label>
+      <label class="rt-grat-min" id="rt-grat-min-l">{{ r.grat_min }}<input type="number" id="rt-grat-min" min="0" max="10000" step="100" inputmode="numeric"></label>
+      <label class="regl-ligne rt-switch"><span>{{ r.recommande }}</span><input type="checkbox" role="switch" class="interrupteur" id="rt-reco"></label>
+      <p class="full"><button type="button" class="btn small" id="rt-reinit">{{ r.reinit }}</button></p>
+    </div>
+    <p class="rt-compte" id="rt-compte" aria-live="polite"></p>
+    <ul class="rt-liste" id="rt-liste"></ul>
+    <p class="ae-vide" id="rt-vide" hidden></p>
+  </div>
+
+  <dialog class="ae-dlg rt-dlg" id="rt-dlg" aria-labelledby="rt-f-t">
+    <form class="assos-form ae-form" id="rt-form" method="dialog" novalidate>
+      <h2 class="full ae-bloc-t" id="rt-f-t">{{ r.ecrire }}</h2>
+      <label class="full">{{ r.f_entreprise }}<input type="text" id="rt-f-ent" maxlength="120" list="rt-ents" autocomplete="off" required></label>
+      <datalist id="rt-ents"></datalist>
+      <label class="full">{{ r.f_poste }}<input type="text" id="rt-f-poste" maxlength="120" required></label>
+      <label>{{ r.f_type }}<select id="rt-f-type">
+        {%- for ty in types_f %}{% assign cle = "t_" | append: ty %}<option value="{{ ty }}">{{ r[cle] }}</option>{% endfor -%}
+      </select></label>
+      <label>{{ r.f_ville }}<input type="text" id="rt-f-ville" maxlength="80"></label>
+      <label>{{ r.f_annee }}<input type="number" id="rt-f-annee" min="2015" max="2100" inputmode="numeric" required></label>
+      <label>{{ r.f_mois }}<select id="rt-f-mois"><option value=""></option>{% for m in (1..12) %}<option value="{{ m }}">{{ m }}</option>{% endfor %}</select></label>
+      <label>{{ r.f_duree }}<input type="number" id="rt-f-duree" min="1" max="36" inputmode="numeric" required></label>
+      <label>{{ r.f_heures }}<input type="number" id="rt-f-heures" min="10" max="80" inputmode="numeric"></label>
+      <label class="full">{{ r.f_missions }}<textarea id="rt-f-missions" maxlength="2000" rows="4" placeholder="{{ r.f_missions_ph }}" required></textarea></label>
+      <div class="full rt-notes">
+        {%- for n in notes_l %}{% assign cle = "f_" | append: n %}
+        <div class="rt-etoiles" data-note="{{ n }}" role="radiogroup" aria-label="{{ r[cle] }}"><span class="rt-etoiles-t">{{ r[cle] }}</span><span class="rt-etoiles-b">{% for i in (1..5) %}<button type="button" role="radio" aria-checked="false" data-v="{{ i }}" aria-label="{{ i }}/5">★</button>{% endfor %}</span></div>
+        {%- endfor %}
+      </div>
+      <label>{{ r.f_grat }}<input type="number" id="rt-f-grat" min="0" max="10000" step="10" inputmode="numeric"></label>
+      <label>{{ r.f_tt }}<select id="rt-f-tt"><option value="non">{{ r.tt_non }}</option><option value="parfois">{{ r.tt_parfois }}</option><option value="souvent">{{ r.tt_souvent }}</option></select></label>
+      <label class="full">{{ r.f_avantages }}<input type="text" id="rt-f-avantages" maxlength="300" placeholder="{{ r.f_avantages_ph }}"></label>
+      <label class="full">{{ r.f_conseil }}<textarea id="rt-f-conseil" maxlength="800" rows="2"></textarea></label>
+      <label class="full regl-ligne rt-switch"><span>{{ r.f_recommande }}</span><input type="checkbox" role="switch" class="interrupteur" id="rt-f-reco" checked></label>
+      <label class="full regl-ligne rt-switch"><span>{{ r.f_anonyme }}</span><input type="checkbox" role="switch" class="interrupteur" id="rt-f-anonyme" checked></label>
+      <p class="full compte-msg" id="rt-f-msg" role="status" aria-live="polite" hidden></p>
+      <p class="full ae-s-actions"><button type="button" class="btn small" id="rt-f-annuler">{{ r.annuler }}</button><button type="submit" class="btn primary small" id="rt-f-envoyer">{{ r.envoyer }}</button></p>
+    </form>
+  </dialog>
+  <p class="compte-msg ae-toast" id="rt-msg" role="status" aria-live="polite" hidden></p>
+</div>

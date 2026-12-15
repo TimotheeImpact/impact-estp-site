@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Pódcast: las entrevistas de Impact ESTP y la columna de Éric, en Spotify"
+description: "Todas las entrevistas de Impact ESTP en audio en Spotify, y la columna de Éric: unos minutos sobre construcción y energía, rápida como un gancho."
+rubrique: podcast
+image: /assets/img/podcast-600.jpg
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/podcast.html %}
+{%- endif %}

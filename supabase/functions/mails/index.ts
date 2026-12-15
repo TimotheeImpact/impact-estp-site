@@ -8,6 +8,7 @@
 //   mode "question_reponse"    : l'entreprise a répondu à la question d'un élève (SQL 16)
 //   mode "question_entreprise" : Impact a publié une question, l'entreprise est invitée à répondre (SQL 16)
 //   mode "abonnes"             : actualité ou recrutement d'une entreprise suivie, aux abonnés (SQL 16)
+//   mode "asso_demande" / "asso_valide" : demande d'accès asso (alerte à contact@), puis accès validé (mail au membre) (SQL 18)
 // Réglage : Edge Functions > Secrets > SMTP_PASS = mot de passe de la boîte contact@impactestp.fr (OVH).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import nodemailer from 'npm:nodemailer@6.9.16';
@@ -136,12 +137,20 @@ async function statut(id: number) {
 }
 
 type Offre = { id: string; cle: string; entreprise: string; titre: Record<Langue, string>; lieu: string };
-const CLES: Record<string, string> = { Stage: 'stage', Alternance: 'alternance', 'Premier emploi': 'emploi' };
+const CLES: Record<string, string> = { Stage: 'stage', 'Stage 1A': 'stage', 'Stage 2A': 'stage', TFE: 'stage', Alternance: 'alternance', 'Premier emploi': 'emploi' };
 
 async function hebdo() {
   const r = await fetch(`${SITE}/offres.json`, { headers: { 'Cache-Control': 'no-cache' } });
   if (!r.ok) return 'flux indisponible';
   const offres: Offre[] = await r.json();
+  // Offres envoyées par les entreprises via l'API (supabase/17-api-offres.sql), si la table existe.
+  const { data: api } = await sb.from('offres_api').select('id, entreprise_id, entreprise, titre, titre_en, type, lieu, expire_le').eq('statut', 'publiee');
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  for (const o of api ?? []) {
+    if (o.expire_le && o.expire_le < aujourdhui) continue;
+    const en = o.titre_en || o.titre;
+    offres.push({ id: `offre-api-${o.id}`, cle: o.type === 'alternance' ? 'alternance' : o.type === 'stage' ? 'stage' : 'emploi', entreprise: o.entreprise || o.entreprise_id, titre: { fr: o.titre, en, it: en, de: en }, lieu: o.lieu || '' });
+  }
   const { data: connues } = await sb.from('offres_connues').select('id');
   const deja = new Set((connues ?? []).map((o) => o.id));
   const nouvelles = offres.filter((o) => !deja.has(o.id));
@@ -261,11 +270,64 @@ async function moderation() {
   if (!(await reserver(`moderation:${heure}`, null as unknown as string))) return 'deja';
   const { count: a } = await sb.from('forum_sujets').select('id', { count: 'exact', head: true }).neq('statut', 'publie');
   const { count: b } = await sb.from('forum_reponses').select('id', { count: 'exact', head: true }).neq('statut', 'publie');
+  // Commentaires des réels (SQL 21) : la table peut ne pas encore exister.
+  const { count: c, error: ec } = await sb.from('reels_commentaires').select('id', { count: 'exact', head: true }).eq('statut', 'en_attente');
+  const nr = ec ? 0 : (c ?? 0);
+  // Retours de stage (SQL 27) : la table peut ne pas encore exister.
+  const { count: rs, error: ers } = await sb.from('retours_stage').select('id', { count: 'exact', head: true }).eq('statut', 'en_attente');
+  const nrs = ers ? 0 : (rs ?? 0);
   const n = (a ?? 0) + (b ?? 0);
-  if (!n) return 'rien';
+  if (!n && !nr && !nrs) return 'rien';
+  if (nrs) await envoyer('contact@impactestp.fr', `Retours de stage : ${nrs} à relire`,
+    gabarit('fr', '', `<p style="margin:0 0 16px">${nrs} retour(s) de stage attendent ta relecture.</p><p style="margin:0 0 16px">Dans Supabase : <b>SQL Editor</b> > <code>select * from retours_a_relire;</code>, puis Table Editor > <b>retours_stage</b> : mets <b>statut</b> sur <b>publie</b> (la gratification part aussi dans le baromètre) ou <b>refuse</b>.</p>`,
+      { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
+  if (nr) await envoyer('contact@impactestp.fr', `Réels : ${nr} commentaire(s) à valider`,
+    gabarit('fr', '', `<p style="margin:0 0 16px">${nr} commentaire(s) de réels attendent ta décision.</p><p style="margin:0 0 16px">Dans Supabase : Table Editor > <b>reels_commentaires</b> : mets <b>statut</b> sur <b>publie</b> pour publier, ou <b>masque</b>.</p>`,
+      { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
+  if (!n) return 'envoye';
   await envoyer('contact@impactestp.fr', `Forum : ${n} message(s) à regarder`,
     gabarit('fr', '', `<p style="margin:0 0 16px">${n} message(s) du forum attendent ta décision (à valider, ou masqués après 3 signalements).</p><p style="margin:0 0 16px">Dans Supabase : <b>SQL Editor</b> > <code>select * from forum_a_valider;</code>, puis Table Editor > <b>forum_sujets</b> ou <b>forum_reponses</b> : mets <b>statut</b> sur <b>publie</b> pour valider, ou laisse <b>masque</b>.</p>`,
       { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
+  return 'envoye';
+}
+
+// Assos (SQL 18) : alerte à Impact pour chaque demande d'accès, puis mail au membre une fois validé.
+async function assoDemande(id: number) {
+  if (!(await reserver(`asso_demande:${id}`, null as unknown as string))) return 'deja';
+  const { data: d } = await sb.from('assos_demandes').select('*').eq('id', id).maybeSingle();
+  if (!d) return 'introuvable';
+  const { data: e } = await sb.from('etudiants').select('prenom, nom').eq('id', d.membre_id).maybeSingle();
+  const mail = await mailDe(d.membre_id);
+  const qui = e ? `${echap(e.prenom ?? '')} ${echap(e.nom ?? '')}` : 'un élève';
+  let asso = d.nom_asso || '';
+  if (d.asso_id) {
+    const { data: a } = await sb.from('assos').select('nom').eq('id', d.asso_id).maybeSingle();
+    asso = a?.nom || d.asso_id;
+  }
+  await envoyer('contact@impactestp.fr', `Asso : demande d'accès (${asso})`,
+    gabarit('fr', '', `<p style="margin:0 0 16px">${qui} (${echap(mail)}) demande à publier les évènements de <b>${echap(asso)}</b>${d.role ? ` (rôle : ${echap(d.role)})` : ''}.</p>${d.email_asso ? `<p style="margin:0 0 16px">Mail de l'asso : <b>${echap(d.email_asso)}</b></p>` : `<p style="margin:0 0 16px"><b>Pas de mail d'asso indiqué.</b></p>`}<p style="margin:0 0 16px">Pour valider : Supabase > Table Editor > <b>assos_demandes</b>, ligne ${d.id} : <b>statut</b> = <b>valide</b> (ou <b>refuse</b>). L'asso et l'accès sont créés tout seuls, et la personne reçoit un mail.</p>`,
+      { url: 'https://supabase.com/dashboard/project/unongkmijrgveiwumrmt/editor', texte: 'Ouvrir Supabase' }));
+  return 'envoye';
+}
+
+const PA: Record<string, { s: string; c: string; b: string }> = {
+  fr: { s: 'Ton accès asso est prêt', c: 'Tu gères maintenant la page de <b>%a</b> sur Impact.', b: 'Gérer mon asso' },
+  en: { s: 'Your club access is ready', c: 'You now manage the <b>%a</b> page on Impact.', b: 'Manage my club' },
+  it: { s: 'Il tuo accesso associazione è pronto', c: 'Ora gestisci la pagina di <b>%a</b> su Impact.', b: 'Gestisci la mia associazione' },
+  de: { s: 'Dein Vereinszugang ist bereit', c: 'Du verwaltest jetzt die Seite von <b>%a</b> auf Impact.', b: 'Meinen Verein verwalten' },
+};
+async function assoValide(id: number) {
+  if (!(await reserver(`asso_valide:${id}`, null as unknown as string))) return 'deja';
+  const { data: d } = await sb.from('assos_demandes').select('id, membre_id, asso_id, nom_asso').eq('id', id).maybeSingle();
+  if (!d) return 'introuvable';
+  const mail = await mailDe(d.membre_id);
+  if (!mail) return 'sans mail';
+  const { data: e } = await sb.from('etudiants').select('prenom, langue').eq('id', d.membre_id).maybeSingle();
+  const { data: a } = d.asso_id ? await sb.from('assos').select('nom').eq('id', d.asso_id).maybeSingle() : { data: null };
+  const l = langueDe(e?.langue);
+  const t = PA[l] ?? PA.fr;
+  await envoyer(mail, t.s, gabarit(l, e?.prenom ?? '', `<p style="margin:0 0 16px">${t.c.replace('%a', echap(a?.nom || d.nom_asso || ''))}</p>`,
+    { url: `${SITE}${prefixe(l)}/assos/gerer/`, texte: t.b }));
   return 'envoye';
 }
 
@@ -413,6 +475,8 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'question_reponse' && corps.id) r = await questionReponse(Number(corps.id));
     else if (corps.mode === 'question_entreprise' && corps.id) r = await questionEntreprise(Number(corps.id));
     else if (corps.mode === 'abonnes' && corps.id) r = await abonnes(Number(corps.id));
+    else if (corps.mode === 'asso_demande' && corps.id) r = await assoDemande(Number(corps.id));
+    else if (corps.mode === 'asso_valide' && corps.id) r = await assoValide(Number(corps.id));
     return new Response(JSON.stringify({ ok: true, r }), { headers: { 'Content-Type': 'application/json' } });
   } catch (err) {
     console.error(err);

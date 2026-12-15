@@ -1,0 +1,21 @@
+---
+title: "Barbanel sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Barbanel sur Impact ESTP."
+nom: "Barbanel"
+de_nom: "de Barbanel"
+nom_complet: "Barbanel, ingénierie des fluides"
+secteur: "Bureau d'études fluides du bâtiment"
+ou: "Bagneux, Lyon, Toulouse, Rennes, Aix-en-Provence"
+site_web: "https://www.barbanel.fr/"
+logo: "barbanel.png"
+presentation: "Bureau d'études spécialisé dans l'ingénierie des fluides du bâtiment depuis 1992. Ses ingénieurs conçoivent le chauffage, la ventilation, la climatisation et la plomberie d'immeubles de bureaux, de commerces et de bâtiments réhabilités, avec un fil rouge : la décarbonation."
+tag_lieu: "Chez Barbanel"
+titre_episodes: "Les fluides, racontés par ceux qui les conçoivent"
+episodes:
+  - titre: "Faire respirer un bâtiment"
+    poste: "Ingénieur(e) CVC"
+  - titre: "Rénover plutôt que démolir"
+    poste: "Chef(fe) de projet réhabilitation"
+  - titre: "Le bâtiment en maquette numérique"
+    poste: "Ingénieur(e) BIM fluides"
+---

@@ -1,0 +1,11 @@
+---
+layout: default
+title: "Imprensa escrita"
+description: "Os artigos do Impact ESTP: todas as terças, um artigo para perceber as obras e a energia que estão a construir o amanhã, escrito por estudantes de engenharia."
+rubrique: presse
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/presse.html %}
+{%- endif %}

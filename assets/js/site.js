@@ -86,7 +86,52 @@
     var textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
     var compteOffres = document.getElementById('off-compte');
     var champOffres = document.getElementById('off-q');
-    var etatOffres = { type: 'all', zone: 'all', region: 'all' };
+    var etatOffres = { type: 'all', zone: 'all', region: 'all', duree: 'all' };
+    // Durée d'une offre : « court » (moins de 6 mois), « six » (6 mois, souvent le TFE), « long » (plus, ou emploi sans durée).
+    var classeDuree = function (j) {
+      var txtD = j.getAttribute('data-duree') || '';
+      var nums = txtD.match(/\d+/g);
+      if (!nums) return j.getAttribute('data-type') === 'emploi' ? 'long' : '';
+      nums = nums.map(Number);
+      if (/\b(an|ans|year|years|jahr|jahre|anno|anni)\b/i.test(txtD)) nums = nums.map(function (n) { return n * 12; });
+      var min = Math.min.apply(null, nums), max = Math.max.apply(null, nums);
+      // Une offre « 4 à 6 mois » répond à « Moins de 6 mois » et à « 6 mois ».
+      var c = [];
+      if (min < 6) c.push('court');
+      if (min <= 6 && max >= 6) c.push('six');
+      if (max > 6) c.push('long');
+      return c.join(' ');
+    };
+    // Offres repliées : logo, titre, type, durée, Postuler et favori ; le bouton « Détails » déplie le reste.
+    var replier = function (j) {
+      if (j.querySelector('.job-deplier')) return;
+      j.setAttribute('data-duree-classe', classeDuree(j));
+      var go = j.querySelector('.job-go');
+      if (!go) return;
+      j.classList.add('job-replie');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'job-deplier';
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = listeOffres.getAttribute('data-details') || '+';
+      b.addEventListener('click', function () {
+        var ouvert = j.classList.toggle('job-replie') === false;
+        b.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        b.textContent = listeOffres.getAttribute(ouvert ? 'data-moins' : 'data-details') || (ouvert ? '−' : '+');
+      });
+      go.appendChild(b);
+    };
+    offresJobs.forEach(replier);
+    var compterDurees = function () {
+      var groupe = barreOffres.querySelector('[data-off="duree"]');
+      if (!groupe) return;
+      groupe.querySelectorAll('button').forEach(function (b) {
+        var v = b.getAttribute('data-filter');
+        var s = b.querySelector('.off-n');
+        if (s) s.textContent = String(offresJobs.filter(function (j) { return v === 'all' || (' ' + j.getAttribute('data-duree-classe') + ' ').indexOf(' ' + v + ' ') !== -1; }).length);
+      });
+    };
+    compterDurees();
     var choixRegion = document.getElementById('off-region');
     var choisirOffres = function (g, v) {
       var groupe = barreOffres.querySelector('[data-off="' + g + '"]');
@@ -103,6 +148,7 @@
         var ok = (etatOffres.type === 'all' || j.getAttribute('data-type') === etatOffres.type) &&
           (etatOffres.zone === 'all' || j.getAttribute('data-zone') === etatOffres.zone) &&
           (etatOffres.region === 'all' || j.getAttribute('data-region') === etatOffres.region) &&
+          (etatOffres.duree === 'all' || (' ' + j.getAttribute('data-duree-classe') + ' ').indexOf(' ' + etatOffres.duree + ' ') !== -1) &&
           mots.every(function (m) { return textesOffres[i].indexOf(m) !== -1; });
         j.hidden = !ok;
         if (ok) n++;
@@ -120,6 +166,7 @@
       r.addEventListener('click', function () {
         choisirOffres('type', 'all');
         choisirOffres('zone', 'all');
+        choisirOffres('duree', 'all');
         etatOffres.region = 'all'; if (choixRegion) choixRegion.value = 'all';
         if (champOffres) champOffres.value = '';
         appliquerOffres();
@@ -133,6 +180,35 @@
       });
     });
     if (champOffres) champOffres.addEventListener('input', appliquerOffres);
+    // Tri : ordre d'origine (offres Impact d'abord) ou les plus récentes en premier (date de publication).
+    var choixTri = document.getElementById('off-tri');
+    var ordreOrigine = offresJobs.slice();
+    var trier = function () {
+      var liste = choixTri && choixTri.value === 'recentes'
+        ? offresJobs.slice().sort(function (a, b) { return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''); })
+        : ordreOrigine.concat(offresJobs.filter(function (j) { return ordreOrigine.indexOf(j) === -1; }));
+      liste.forEach(function (j) { listeOffres.appendChild(j); });
+    };
+    if (choixTri) choixTri.addEventListener('change', trier);
+    // Offres arrivées par l'API (offres-api.js) : on les ajoute aux filtres et aux compteurs des boutons.
+    document.addEventListener('impact:offres', function () {
+      offresJobs = Array.prototype.slice.call(listeOffres.querySelectorAll('.job'));
+      offresJobs.forEach(replier);
+      textesOffres = offresJobs.map(function (j) { return sansAccentsO(j.textContent.replace(/\s+/g, ' ')); });
+      barreOffres.querySelectorAll('[data-off]').forEach(function (groupe) {
+        var g = groupe.getAttribute('data-off');
+        if (g === 'duree') return;
+        groupe.querySelectorAll('button').forEach(function (b) {
+          var v = b.getAttribute('data-filter');
+          var n = offresJobs.filter(function (j) { return v === 'all' || j.getAttribute('data-' + g) === v; }).length;
+          var s = b.querySelector('.off-n');
+          if (s) s.textContent = String(n);
+        });
+      });
+      compterDurees();
+      if (choixTri && choixTri.value === 'recentes') trier();
+      appliquerOffres();
+    });
     // Menu « Région » : choisir une région remet le lieu sur « Partout » (et inversement)
     if (choixRegion) {
       choixRegion.addEventListener('change', function () {
@@ -169,6 +245,15 @@
       z.classList.add('charge');
     });
   });
+
+  // Extraits vidéo de l'accueil et des interviews : lecture automatique sans le son, sauf sur le site ouvert dans un téléphone (l'image reste).
+  if (!document.documentElement.classList.contains('tel-site')) {
+    document.querySelectorAll('video[data-auto]').forEach(function (v) {
+      v.preload = 'auto';
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { /* lecture refusée : l'image reste */ });
+    });
+  }
 
   // Cartes d'interview : l'extrait vidéo s'anime au survol de la souris (ou au clavier), sans le son.
   if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
@@ -462,17 +547,31 @@
     a.addEventListener('click', function (e) { if (ouvrirCompte()) e.preventDefault(); });
   });
   if (/[?&]reglages\b/.test(window.location.search)) window.setTimeout(ouvrirCompte, 600);
-  var caseAuto = document.getElementById('reglage-autoplay');
-  var arreterAuto = function () { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); };
-  if (racineR.classList.contains('sans-autoplay')) arreterAuto();
-  if (caseAuto) {
-    caseAuto.checked = !racineR.classList.contains('sans-autoplay');
-    caseAuto.addEventListener('change', function () {
-      try { window.localStorage.setItem('autoplay', caseAuto.checked ? 'oui' : 'non'); } catch (e) {}
-      racineR.classList.toggle('sans-autoplay', !caseAuto.checked);
-      if (!caseAuto.checked) arreterAuto(); else window.location.reload();
-    });
-  }
+  // Paramètres : « Revoir le guide » (appli). L'interrupteur des notifications est géré par notifs.js.
+  var btnGuide = document.getElementById('regl-guide');
+  if (btnGuide) btnGuide.addEventListener('click', function () {
+    try { window.localStorage.removeItem('impact-guide'); window.localStorage.removeItem('autoplay'); } catch (e) {}
+    window.location.href = btnGuide.closest('header').querySelector('.brand, a[rel="home"], a').getAttribute('href') || '/';
+  });
+
+  // Paramètres : se déconnecter en un geste (Timo, 14 déc. 2026). Session effacée sur l'appareil, puis fin de session côté Supabase (au mieux).
+  var btnSortie = document.getElementById('regl-sortie');
+  if (btnSortie) btnSortie.addEventListener('click', function () {
+    btnSortie.disabled = true;
+    var cfg = {}, jeton = null, cle = 'sb-unongkmijrgveiwumrmt-auth-token';
+    try { cfg = JSON.parse((document.getElementById('postuler-config') || {}).textContent || '{}'); } catch (e) {}
+    try { jeton = (JSON.parse(window.localStorage.getItem(cle) || 'null') || {}).access_token; } catch (e) {}
+    try {
+      [cle, 'impact-role', 'impact-entreprise-ok', 'impact-asso-geree', 'impact-eleve', 'impact-agenda-cours', 'impact-agenda-evts'].forEach(function (k) { window.localStorage.removeItem(k); });
+    } catch (e) {}
+    // Accueil de la langue de la page, pris dans une liste fixe (jamais une adresse lue dans la page).
+    var accueil = ({ fr: '/', en: '/en/', it: '/it/', de: '/de/', es: '/es/', pt: '/pt/', tr: '/tr/', sq: '/sq/', hi: '/hi/', pl: '/pl/' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '/';
+    var fin = function () { window.location.href = accueil; };
+    if (!jeton || !cfg.url) { fin(); return; }
+    var minuteur = window.setTimeout(fin, 2500);
+    fetch(cfg.url + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: cfg.cle, Authorization: 'Bearer ' + jeton } })
+      .catch(function () {}).then(function () { window.clearTimeout(minuteur); fin(); });
+  });
 
   // Menu du téléphone : bouton « Menu » qui ouvre et ferme la liste des pages
   var boutonMenu = document.querySelector('.menu-toggle');
@@ -514,6 +613,37 @@
       return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
     };
     var pourChercher = function (s) { return ' ' + sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' '; };
+    // Fautes de frappe et mots tapés à l'oreille (« kinon » trouve « Quignon ») : forme sonore + 1 ou 2 lettres d'écart
+    var son = function (m) {
+      return m.replace(/qu/g, 'k').replace(/c([aouklr])/g, 'k$1').replace(/ck/g, 'k').replace(/gn/g, 'n').replace(/ph/g, 'f')
+        .replace(/h/g, '').replace(/y/g, 'i').replace(/w/g, 'v').replace(/(.)\1+/g, '$1').replace(/[estxd]$/, '');
+    };
+    var ecart = function (a, b, max) {
+      if (Math.abs(a.length - b.length) > max) return max + 1;
+      var prec = [], i, j;
+      for (j = 0; j <= b.length; j++) prec[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        var cour = [i], minL = i;
+        for (j = 1; j <= b.length; j++) {
+          cour[j] = Math.min(prec[j] + 1, cour[j - 1] + 1, prec[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+          if (cour[j] < minL) minL = cour[j];
+        }
+        if (minL > max) return max + 1;
+        prec = cour;
+      }
+      return prec[b.length];
+    };
+    var proche = function (e, m) {
+      if (m.length < 4) return false;
+      var sm = son(m), max = sm.length >= 7 ? 2 : 1;
+      if (sm.length < 4) return false;
+      for (var i = 0; i < e.sons.length; i++) {
+        var w = e.sons[i];
+        if (w.length < 4) continue;
+        if (w === sm || (w.length > sm.length && w.indexOf(sm) === 0) || ecart(w, sm, max) <= max) return true;
+      }
+      return false;
+    };
     var el = function (tag, classe, texte) {
       var e = document.createElement(tag);
       if (classe) e.className = classe;
@@ -637,6 +767,7 @@
           else if (e.nt.indexOf(m) !== -1) pts = 7;
           else if (e.ns.indexOf(m) !== -1) pts = 4;
           else if (e.nx.indexOf(m) !== -1) pts = 1;
+          else if (proche(e, m)) pts = 3;
           if (pts) { trouves++; score += pts * rarete[i]; }
         }
         if (!trouves) return;
@@ -686,6 +817,7 @@
             e.nt = pourChercher(e.t);
             e.ns = pourChercher(e.s);
             e.nx = pourChercher(e.k + ' ' + e.x);
+            e.sons = (e.nt + e.ns).trim().split(/ +/).filter(function (w) { return w.length > 2; }).map(son);
             return e;
           });
           chercher();
@@ -891,7 +1023,7 @@
     appliquer(false);
     // Nombre d'évènements à venir dans le titre de la partie
     var nAVenir = agenda.querySelectorAll('.evt:not(.evt-passe)').length;
-    var pastille = document.querySelector('#agenda .fold-n');
+    var pastille = document.querySelector('#rdv-secteur .fold-n');
     if (pastille) pastille.textContent = nAVenir;
     if (cibleEvt && cibleEvt.classList.contains('evt')) cibleEvt.scrollIntoView({ block: 'center' });
   }
@@ -1019,4 +1151,71 @@
     };
     stuSelects.forEach(function (sel) { sel.addEventListener('change', stuMaj); });
   }
+
+  // Connexion : choix Élève / Asso / Entreprise (Mon profil). « Asso » : après la connexion, on ouvre la gestion de l'asso.
+  // La page voulue est gardée 30 minutes (le temps de recevoir le mail ou le code).
+  var CLE_APRES = 'impact-apres-connexion';
+  var apres = null;
+  try { apres = JSON.parse(window.localStorage.getItem(CLE_APRES) || 'null'); } catch (e) { apres = null; }
+  if (apres && (typeof apres.u !== 'string' || !/^\/[^\/\\]/.test(apres.u) || !(Date.now() - (apres.t || 0) < 1800000))) {
+    try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
+    apres = null;
+  }
+  // Un lien « Se connecter » marqué data-retour ramène ensuite sur la page où l'on était (ex. fiche entreprise, Suivre).
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('[data-retour]') : null;
+    if (!a) return;
+    try { window.localStorage.setItem(CLE_APRES, JSON.stringify({ u: window.location.pathname + (a.getAttribute('data-retour') === 'agenda' ? '#agenda-relier' : ''), t: Date.now() })); } catch (e) { /* rien */ }
+  });
+  var types = document.getElementById('c-types');
+  if (types) {
+    var boutonsTypes = types.querySelectorAll('button[data-type]');
+    var choisirType = function (type) {
+      boutonsTypes.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-type') === type ? 'true' : 'false'); });
+    };
+    if (apres && /\/assos\/(gerer|rejoindre)\//.test(apres.u)) choisirType('asso');
+    else { try { if (window.localStorage.getItem('impact-type-compte') === 'alumni') choisirType('alumni'); } catch (e) { /* rien */ } }
+    boutonsTypes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var type = b.getAttribute('data-type');
+        choisirType(type);
+        // Compte Alumni : un compte élève dont l'année est « Alumni » (préremplie dans Mon profil, assets/js/compte.js).
+        try { if (type === 'alumni') window.localStorage.setItem('impact-type-compte', 'alumni'); else window.localStorage.removeItem('impact-type-compte'); } catch (e) { /* rien */ }
+        try {
+          if (type === 'asso') {
+            apres = { u: (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[langue] || '') + '/assos/gerer/', t: Date.now() };
+            window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
+          } else {
+            apres = null;
+            window.localStorage.removeItem(CLE_APRES);
+          }
+        } catch (e) { /* rien */ }
+        surveiller();
+      });
+    });
+  }
+  var connecte = function () {
+    try { var s = JSON.parse(window.localStorage.getItem('sb-unongkmijrgveiwumrmt-auth-token') || 'null'); return !!(s && s.access_token); } catch (e) { return false; }
+  };
+  var minuteurApres = null;
+  var surveiller = function () {
+    clearInterval(minuteurApres);
+    if (!apres || !document.getElementById('c-form-connexion')) return;
+    var aller = function () {
+      clearInterval(minuteurApres);
+      // Seulement une page interne connue (pas d'adresse lue telle quelle).
+      // Pages permises : gestion ou fiche d'une asso, liste des assos, agenda, fiche d'une entreprise.
+      var m = /^\/((?:en|it|de|es|pt|tr|sq|hi|pl)\/)?(assos\/(?:gerer|fiche|rejoindre)\/|assos\/|evenements\/|entreprises\/[a-z0-9-]{1,80}\/)(\?(?:id|c)=[A-Za-z0-9-]{1,60})?(#agenda-relier)?$/.exec(apres.u);
+      try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
+      if (!m) return;
+      window.location.replace('/' + ({ 'en/': 'en/', 'it/': 'it/', 'de/': 'de/', 'es/': 'es/', 'pt/': 'pt/', 'tr/': 'tr/', 'sq/': 'sq/', 'hi/': 'hi/', 'pl/': 'pl/' }[m[1]] || '') + m[2].replace(/[^a-z0-9\/-]/g, '') + (m[3] ? m[3].replace(/[^?=A-Za-z0-9-]/g, '') : '') + (m[4] ? '#agenda-relier' : ''));
+    };
+    if (connecte()) { aller(); return; }
+    var n = 0;
+    minuteurApres = setInterval(function () {
+      if (connecte()) aller();
+      else if (++n > 600) clearInterval(minuteurApres);
+    }, 1000);
+  };
+  surveiller();
 })();

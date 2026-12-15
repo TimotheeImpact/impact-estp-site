@@ -9,12 +9,17 @@
   try {
     var _s = JSON.parse(window.localStorage.getItem('sb-unongkmijrgveiwumrmt-auth-token') || 'null');
     if (_s && _s.access_token) racine.className += ' a-compte';
+    // Un compte élève qui a ouvert l'espace entreprise ne doit pas perdre son agenda ni ses assos (14 déc. 2026) :
+    // le rôle « entreprise » n'est gardé que pour un compte créé depuis l'espace entreprise.
+    var _r = window.localStorage.getItem('impact-role');
+    if (_r === 'entreprise' && (!_s || !_s.user || ((_s.user.user_metadata || {}).role !== 'entreprise' && window.localStorage.getItem('impact-entreprise-ok') !== _s.user.id))) {
+      window.localStorage.removeItem('impact-role');
+    }
   } catch (e) {}
 
   // Thème : sombre par défaut (Timo, 2026-12-06). Le choix « Clair » des Paramètres est retenu dans ce navigateur.
   var choix = null;
   try { choix = window.localStorage.getItem('theme'); } catch (e) {}
-  try { if (window.localStorage.getItem('autoplay') === 'non') racine.className += ' sans-autoplay'; } catch (e) {}
   if (choix !== 'clair') {
     racine.setAttribute('data-theme', 'sombre');
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -24,9 +29,34 @@
   // Appli installée sur le téléphone : écran d'ouverture avec le logo et le slogan, une fois par session.
   // Pas sur le site web, où les pages doivent s'afficher tout de suite (et Google le mesure).
   var appli = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  // Aperçu de l'appli dans un navigateur : ?appli=1 (gardé pour la session), ?appli=0 pour revenir au site.
+  try {
+    // Appli Android : si la vérification du domaine tarde, Android ouvre le site avec la barre d'adresse
+    // (mode navigateur). On garde quand même la mise en page de l'appli : lancement par l'icône (?source=app)
+    // ou page ouverte par l'appli (référent android-app://).
+    if (/[?&]source=app\b/.test(window.location.search) || /^android-app:\/\//.test(document.referrer || '')) {
+      window.sessionStorage.setItem('apercu-appli', '1');
+    }
+    var qa = /[?&]appli=([01])/.exec(window.location.search);
+    if (qa) window.sessionStorage.setItem('apercu-appli', qa[1]);
+    if (window.sessionStorage.getItem('apercu-appli') === '1') appli = true;
+  } catch (e) {}
   if (appli) racine.className += ' en-appli';
+  // Site ouvert dans le navigateur d'un téléphone (pas l'appli) : pas de lecture automatique des vidéos (Timo, 13 déc. 2026).
+  if (!appli && window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 900px)').matches) racine.className += ' tel-site';
   if (appli) {
     try {
+      // Au lancement, un élève connecté arrive sur son agenda (onglet Agenda), pas sur l'accueil (Timo, 12 déc. 2026).
+      if (!window.sessionStorage.getItem('lance')) {
+        window.sessionStorage.setItem('lance', '1');
+        var accueil = /^\/(en\/|it\/|de\/)?$/.exec(window.location.pathname);
+        if (accueil && racine.className.indexOf('a-compte') !== -1 && !window.location.hash) {
+          // Rien ne s'affiche pendant la redirection (sinon la barre du haut apparaît une fraction de seconde).
+          racine.className += ' redirige';
+          window.location.replace('/' + (accueil[1] || '') + 'evenements/');
+          return;
+        }
+      }
       if (!window.sessionStorage.getItem('ouverture')) {
         racine.className += ' ouverture';
         window.sessionStorage.setItem('ouverture', '1');

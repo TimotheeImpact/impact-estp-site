@@ -6,9 +6,13 @@
 {%- assign _mois = _t.commun.mois | split: "," -%}
 {%- assign m = include.date | date: "%-m" | minus: 1 -%}
 {%- assign j = include.date | date: "%-d" -%}
-{%- if include.format == "mois" -%}
+{%- if include.format == "mois" and page.lang == "es" or include.format == "mois" and page.lang == "pt" -%}
+{{ _mois[m] }} de {{ include.date | date: "%Y" }}
+{%- elsif include.format == "mois" -%}
 {{ _mois[m] }} {{ include.date | date: "%Y" }}
-{%- elsif page.lang == "en" -%}
+{%- elsif page.lang == "es" or page.lang == "pt" -%}
+{{ j }} de {{ _mois[m] }} de {{ include.date | date: "%Y" }}
+{%- elsif page.lang == "en" or site.langues_interface contains page.lang -%}
 {{ j }} {{ _mois[m] }} {{ include.date | date: "%Y" }}
 {%- elsif page.lang == "de" -%}
 {{ j }}. {{ _mois[m] }} {{ include.date | date: "%Y" }}

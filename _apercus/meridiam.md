@@ -1,0 +1,21 @@
+---
+title: "Meridiam sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Meridiam sur Impact ESTP."
+nom: "Meridiam"
+de_nom: "de Meridiam"
+nom_complet: ""
+secteur: "Investissement dans les infrastructures"
+ou: "Paris, place de l'Opéra"
+site_web: "https://www.meridiam.com/"
+logo: "meridiam.png"
+presentation: "Investisseur qui développe, finance et gère des infrastructures durables pendant 25 ans ou plus : transports, énergie, eau et équipements publics."
+tag_lieu: "Chez Meridiam"
+titre_episodes: "Les infrastructures, racontées par ceux qui les font naître"
+episodes:
+  - titre: "Faire naître une infrastructure"
+    poste: "Chargé(e) d'investissement"
+  - titre: "D'ingénieur BTP à investisseur"
+    poste: "Ingénieur(e) développement de projets"
+  - titre: "Faire vivre une infrastructure pendant 25 ans"
+    poste: "Gestionnaire d'actifs"
+---

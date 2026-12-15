@@ -4,36 +4,89 @@
   titre_en: "Interviews"
   titre_it: "Interviste"
   titre_de: "Interviews"
+  titre_es: "Entrevistas"
+  titre_pt: "Entrevistas"
+  titre_tr: "Röportajlar"
+  titre_sq: "Intervista"
+  titre_hi: "इंटरव्यू"
+  titre_pl: "Wywiady"
   lien: /interviews/
 - titre: Podcast
   titre_en: "Podcast"
   titre_it: "Podcast"
   titre_de: "Podcast"
+  titre_es: "Podcast"
+  titre_pt: "Podcast"
+  titre_tr: "Podcast"
+  titre_sq: "Podcast"
+  titre_hi: "पॉडकास्ट"
+  titre_pl: "Podcast"
   lien: /podcast/
   rubrique: podcast
 - titre: Presse
   titre_en: "Press"
   titre_it: "Stampa"
   titre_de: "Presse"
+  titre_es: "Prensa"
+  titre_pt: "Imprensa"
+  titre_tr: "Basın"
+  titre_sq: "Shtypi"
+  titre_hi: "प्रेस"
+  titre_pl: "Prasa"
   lien: /presse/
   rubrique: presse
-- titre: Stages
-  titre_en: "Internships"
-  titre_it: "Stage"
-  titre_de: "Praktika"
+- titre: Offres
+  titre_en: "Jobs"
+  titre_it: "Offerte"
+  titre_de: "Jobs"
+  titre_es: "Ofertas"
+  titre_pt: "Ofertas"
+  titre_tr: "İlanlar"
+  titre_sq: "Ofertat"
+  titre_hi: "ऑफ़र"
+  titre_pl: "Oferty"
   lien: /stages/
 - titre: Évènements
   titre_en: "Events"
   titre_it: "Eventi"
   titre_de: "Veranstal\u00ADtungen"   # \u00AD : coupure possible « Veranstal-tungen » sur petit écran (invisible sinon)
+  titre_es: "Eventos"
+  titre_pt: "Eventos"
+  titre_tr: "Etkinlikler"
+  titre_sq: "Evente"
+  titre_hi: "इवेंट"
+  titre_pl: "Wydarzenia"
   lien: /evenements/
 - titre: Entreprises
   titre_en: "Companies"
   titre_it: "Aziende"
   titre_de: "Unternehmen"
+  titre_es: "Empresas"
+  titre_pt: "Empresas"
+  titre_tr: "Şirketler"
+  titre_sq: "Kompanitë"
+  titre_hi: "कंपनियाँ"
+  titre_pl: "Firmy"
   lien: /entreprises/
+- titre: Associations
+  titre_en: "Clubs"
+  titre_it: "Associazioni"
+  titre_de: "Vereine"
+  titre_es: "Asociaciones"
+  titre_pt: "Associações"
+  titre_tr: "Kulüpler"
+  titre_sq: "Klubet"
+  titre_hi: "क्लब"
+  titre_pl: "Koła"
+  lien: /assos/
 - titre: À propos
   titre_en: "About"
   titre_it: "Chi siamo"
   titre_de: "Über uns"
+  titre_es: "Quiénes somos"
+  titre_pt: "Sobre nós"
+  titre_tr: "Hakkımızda"
+  titre_sq: "Rreth nesh"
+  titre_hi: "हमारे बारे में"
+  titre_pl: "O nas"
   lien: /a-propos/

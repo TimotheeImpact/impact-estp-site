@@ -1,0 +1,379 @@
+/* Billetterie des assos (Timo, 14 déc. 2026). Base : supabase/25-billetterie.sql.
+   Gratuit : l'élève prend sa place, reçoit un billet QR (dessiné avec lib/qrcode-1.4.4.js), l'asso le scanne à l'entrée.
+   Payant : simple lien vers la billetterie HelloAsso de l'asso (l'argent va directement à l'asso).
+   Utilisé par assos-espace.js (page de l'asso, gestion) et agenda.js (fiche d'un évènement) : window.ImpactBillets.
+   Aucun HTML écrit (Trusted Types) : uniquement createElement et textContent. */
+(function () {
+  'use strict';
+  var cfgEl = document.getElementById('postuler-config');
+  if (!cfgEl) return;
+  var cfg = {}, T = {};
+  try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
+  try { T = JSON.parse(document.getElementById('billets-textes').textContent) || {}; } catch (e) { T = {}; }
+  if (!cfg.url || !cfg.cle) return;
+  var txt = function (k) { return T[k] || k; };
+  var langue = (document.documentElement.lang || 'fr').slice(0, 2);
+  var PREFIXE = ({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[langue] || '';
+  var el = function (tag, cls, texte) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (texte != null && texte !== '') n.textContent = texte;
+    return n;
+  };
+  var vider = function (n) { while (n.firstChild) n.removeChild(n.firstChild); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var ICO = {
+    billet: 'M3 8.5V6h18v2.5a2.5 2.5 0 0 0 0 5V16H3v-2.5a2.5 2.5 0 0 0 0-5zM14.5 6v10',
+    qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 20h6M18 17v1',
+    scan: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
+    liste: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'
+  };
+  var ico = function (nom) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ico-billet');
+    var p = document.createElementNS(NS, 'path'); p.setAttribute('d', ICO[nom]); s.appendChild(p);
+    return s;
+  };
+  var boutonIco = function (nom, aria, cls) {
+    var b = el('button', 'btn btn-ico ' + (cls || ''));
+    b.type = 'button';
+    b.setAttribute('aria-label', aria); b.title = aria;
+    b.appendChild(ico(nom));
+    return b;
+  };
+
+  /* ---------- Session et API ---------- */
+  var CLE = '';
+  try { CLE = 'sb-' + new URL(cfg.url).hostname.split('.')[0] + '-auth-token'; } catch (e) { return; }
+  var session = function () {
+    try { var s = JSON.parse(window.localStorage.getItem(CLE) || 'null'); return s && s.access_token && s.user ? s : null; } catch (e) { return null; }
+  };
+  var jeton = function () {
+    var s = session();
+    if (!s) return Promise.resolve(null);
+    if (!s.expires_at || s.expires_at * 1000 > Date.now() + 60000) return Promise.resolve(s);
+    return fetch(cfg.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: cfg.cle, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
+      if (!n) return null;
+      var neuve = Object.assign({}, s, n);
+      if (!n.expires_at && n.expires_in) neuve.expires_at = Math.floor(Date.now() / 1000) + n.expires_in;
+      try { window.localStorage.setItem(CLE, JSON.stringify(neuve)); } catch (e) { /* rien */ }
+      return neuve;
+    }).catch(function () { return null; });
+  };
+  var api = function (chemin, o) {
+    o = o || {};
+    return jeton().then(function (s) {
+      var h = { apikey: cfg.cle, Authorization: 'Bearer ' + (s ? s.access_token : cfg.cle) };
+      if (o.body !== undefined) h['Content-Type'] = 'application/json';
+      return fetch(cfg.url + chemin, { method: o.method || 'GET', headers: h, body: o.body === undefined ? undefined : JSON.stringify(o.body) });
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null;
+        try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+        if (!r.ok) { var err = new Error((d && (d.message || d.error)) || String(r.status)); err.statut = r.status; throw err; }
+        return d;
+      });
+    });
+  };
+  var rpc = function (nom, args) { return api('/rest/v1/rpc/' + nom, { method: 'POST', body: args || {} }); };
+
+  /* ---------- Places restantes, regroupées en un seul appel ---------- */
+  var cache = {}, attente = {}, minuteur = null;
+  var info = function (id) {
+    if (cache[id]) return cache[id];
+    cache[id] = new Promise(function (ok) { attente[id] = ok; });
+    clearTimeout(minuteur);
+    minuteur = setTimeout(function () {
+      var lot = attente; attente = {};
+      var ids = Object.keys(lot);
+      rpc('billets_places', { p_ids: ids }).then(function (l) {
+        var par = {};
+        (l || []).forEach(function (x) { par[x.evenement_id] = x; });
+        ids.forEach(function (k) { lot[k](par[k] || null); });
+      }).catch(function () { ids.forEach(function (k) { delete cache[k]; lot[k](null); }); });
+    }, 0);
+    return cache[id];
+  };
+
+  var lienSur = function (u) {
+    if (typeof u !== 'string' || !/^https:\/\/[^\s<>"]+$/.test(u)) return '';
+    try { var x = new URL(u); return x.protocol === 'https:' ? 'https://' + x.host + x.pathname + x.search + x.hash : ''; } catch (e) { return ''; }
+  };
+  var prixTxt = function (p) {
+    var n = Number(p);
+    if (!n) return '';
+    try { return new Intl.NumberFormat(document.documentElement.lang || 'fr', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch (e) { return n + ' €'; }
+  };
+  var quand = function (d) {
+    d = new Date(d);
+    try { return new Intl.DateTimeFormat(document.documentElement.lang || 'fr', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(d); } catch (e) { return d.toLocaleString(); }
+  };
+
+  /* ---------- Billet : QR code ---------- */
+  var dlg = null;
+  var dialogue = function (cls) {
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', function () { if (dlg.arret) { dlg.arret(); dlg.arret = null; } });
+      document.body.appendChild(dlg);
+    }
+    if (dlg.open) dlg.close();
+    vider(dlg);
+    dlg.className = 'billet-dlg ' + (cls || '');
+    var boite = el('div', 'billet-boite');
+    var x = el('button', 'billet-x', '×');
+    x.type = 'button'; x.setAttribute('aria-label', txt('fermer'));
+    x.addEventListener('click', function () { dlg.close(); });
+    boite.appendChild(x);
+    dlg.appendChild(boite);
+    return boite;
+  };
+  var ouvrir = function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
+
+  var dessinerQr = function (texte) {
+    var c = document.createElement('canvas');
+    c.className = 'billet-qr';
+    if (typeof window.qrcode !== 'function') return c;
+    var q = window.qrcode(0, 'M');
+    q.addData(texte); q.make();
+    var n = q.getModuleCount(), marge = 4, taille = 8;
+    c.width = c.height = (n + marge * 2) * taille;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#0b1a1f';
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) ctx.fillRect((k + marge) * taille, (r + marge) * taille, taille, taille);
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', txt('mon_billet'));
+    return c;
+  };
+
+  var voir = function (code, e, apres) {
+    var boite = dialogue();
+    if (e && e.asso_nom) boite.appendChild(el('p', 'billet-asso', e.asso_nom));
+    boite.appendChild(el('h3', 'billet-t', (e && e.titre) || txt('mon_billet')));
+    if (e && e.debut) boite.appendChild(el('p', 'billet-q', quand(e.debut) + (e.lieu ? ' · ' + e.lieu : '')));
+    boite.appendChild(dessinerQr('impact-billet:' + code));
+    boite.appendChild(el('p', 'billet-code', code.slice(0, 8).toUpperCase()));
+    var rendre = el('button', 'lien-btn billet-rendre', txt('rendre'));
+    rendre.type = 'button';
+    rendre.addEventListener('click', function () {
+      if (rendre.getAttribute('data-ok') !== '1') { rendre.setAttribute('data-ok', '1'); rendre.textContent = txt('rendre') + ' ?'; return; }
+      rendre.disabled = true;
+      api('/rest/v1/assos_billets?code=eq.' + encodeURIComponent(code), { method: 'DELETE' }).then(function () {
+        if (e && e.id) delete cache[e.id];
+        dlg.close();
+        if (apres) apres();
+      }).catch(function () { rendre.disabled = false; rendre.textContent = txt('erreur'); });
+    });
+    boite.appendChild(rendre);
+    ouvrir();
+  };
+
+  /* ---------- Côté élève : boutons d'un évènement ---------- */
+  // e : { id, titre, debut, lieu, places, prix, lien, asso_nom }. Renvoie true si la billetterie a pris la main
+  // (sinon l'appelant garde son bouton « S'inscrire »).
+  var boutons = function (e, zone) {
+    var payant = Number(e.prix) > 0 && lienSur(e.lien);
+    if (payant) {
+      var a = el('a', 'btn primary small btn-billet');
+      a.href = payant; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', txt('payer') + ' ' + prixTxt(e.prix));
+      a.appendChild(ico('billet'));
+      a.appendChild(el('span', '', prixTxt(e.prix)));
+      zone.appendChild(a);
+      return true;
+    }
+    if (e.places == null || !e.id) return false;
+    var boite = el('span', 'billet-zone');
+    zone.appendChild(boite);
+    var peindre = function () {
+      vider(boite);
+      info(e.id).then(function (x) {
+        vider(boite);
+        if (!x) return;
+        if (x.mien) {
+          var b = boutonIco('qr', txt('mon_billet'), 'primary billet-mien');
+          b.addEventListener('click', function () {
+            api('/rest/v1/assos_billets?select=code&evenement_id=eq.' + encodeURIComponent(e.id)).then(function (l) {
+              if (l && l[0]) voir(l[0].code, e, function () { peindre(); });
+            }).catch(function () { /* rien */ });
+          });
+          boite.appendChild(b);
+          return;
+        }
+        var reste = Math.max(0, x.places - x.pris);
+        if (!reste) { boite.appendChild(el('span', 'billet-complet', txt('complet'))); return; }
+        var p = boutonIco('billet', txt('prendre'), 'primary billet-prendre');
+        p.addEventListener('click', function () {
+          if (!session()) {
+            try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); } catch (er) { /* rien */ }
+            window.location.href = PREFIXE + '/mon-profil/';
+            return;
+          }
+          p.disabled = true;
+          rpc('billet_prendre', { p_evt: e.id }).then(function (code) {
+            delete cache[e.id];
+            peindre();
+            if (typeof code === 'string' && code) voir(code, e, function () { peindre(); });
+          }).catch(function (er) {
+            p.disabled = false;
+            delete cache[e.id];
+            if (/complet/.test(er.message)) peindre();
+          });
+        });
+        boite.appendChild(p);
+        if (reste <= 50) boite.appendChild(el('span', 'billet-reste', reste === 1 ? txt('reste1') : txt('reste').replace('%n', reste)));
+      });
+    };
+    peindre();
+    return true;
+  };
+
+  /* ---------- Côté élève : mes billets à venir (en tête de l'agenda) ---------- */
+  var mesBillets = function (zone) {
+    if (!zone || !session()) return;
+    api('/rest/v1/assos_billets?select=code,evenement_id,scanne_le,assos_evenements(id,titre,debut,fin,lieu,asso_id)&order=cree_le.desc&limit=30').then(function (l) {
+      var maintenant = Date.now();
+      var futurs = (l || []).filter(function (b) { var e = b.assos_evenements; return e && new Date(e.fin).getTime() > maintenant; });
+      futurs.sort(function (x, y) { return new Date(x.assos_evenements.debut) - new Date(y.assos_evenements.debut); });
+      vider(zone);
+      if (!futurs.length) { zone.hidden = true; return; }
+      zone.appendChild(el('h3', 'billets-miens-t', txt('mes_billets')));
+      var ul = el('ul', 'billets-liste');
+      futurs.forEach(function (b) {
+        var e = b.assos_evenements;
+        var li = el('li', 'billet-ligne');
+        var btn = el('button', 'billet-ligne-btn');
+        btn.type = 'button';
+        btn.appendChild(ico('qr'));
+        var tx = el('span', 'billet-ligne-tx');
+        tx.appendChild(el('span', 'billet-ligne-t', e.titre));
+        tx.appendChild(el('span', 'billet-ligne-q', quand(e.debut)));
+        btn.appendChild(tx);
+        btn.addEventListener('click', function () { voir(b.code, e, function () { mesBillets(zone); }); });
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+      zone.appendChild(ul);
+      zone.hidden = false;
+    }).catch(function () { zone.hidden = true; });
+  };
+
+  /* ---------- Côté asso : compteur, liste des inscrits, scan à l'entrée ---------- */
+  var liste = function (e) {
+    var boite = dialogue('billet-dlg-large');
+    boite.appendChild(el('h3', 'billet-t', e.titre));
+    var compte = el('p', 'billet-q', '…');
+    boite.appendChild(compte);
+    var ul = el('ul', 'billets-inscrits');
+    boite.appendChild(ul);
+    ouvrir();
+    rpc('asso_billets', { p_evt: e.id }).then(function (l) {
+      l = l || [];
+      var entres = l.filter(function (x) { return x.scanne_le; }).length;
+      compte.textContent = txt('entres').replace('%e', entres).replace('%n', l.length);
+      if (!l.length) ul.appendChild(el('li', 'billet-q', txt('aucun')));
+      l.forEach(function (x) {
+        var li = el('li', x.scanne_le ? 'entre' : '', (x.prenom || '?') + (x.nom ? ' ' + x.nom + '.' : ''));
+        if (x.scanne_le) li.appendChild(el('span', 'billet-ok-mini', '✓'));
+        ul.appendChild(li);
+      });
+    }).catch(function () { compte.textContent = txt('erreur'); });
+  };
+
+  var scanner = function (e) {
+    var boite = dialogue('billet-dlg-scan');
+    boite.appendChild(el('h3', 'billet-t', e.titre));
+    var video = el('video', 'billet-video');
+    video.setAttribute('playsinline', ''); video.muted = true;
+    boite.appendChild(video);
+    var res = el('p', 'billet-res');
+    res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'assertive');
+    res.hidden = true;
+    boite.appendChild(res);
+    var form = el('form', 'billet-manuel');
+    var champ = el('input');
+    champ.type = 'text'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', txt('code')); champ.placeholder = txt('code');
+    var ok = el('button', 'btn small', txt('valider')); ok.type = 'submit';
+    form.appendChild(champ); form.appendChild(ok);
+    boite.appendChild(form);
+    var occupe = false, dernier = '', flux = null, boucle = null;
+    var afficher = function (etat, nom) {
+      res.hidden = false;
+      res.className = 'billet-res billet-res-' + etat;
+      res.textContent = (etat === 'ok' ? '✓ ' : etat === 'deja' ? '⚠ ' : '✗ ') + txt(etat) + (nom ? ' · ' + nom : '');
+      if (navigator.vibrate) navigator.vibrate(etat === 'ok' ? 80 : [60, 60, 60]);
+    };
+    var verifier = function (brut) {
+      var code = String(brut || '').trim().replace(/^impact-billet:/, '');
+      if (!code || occupe) return;
+      occupe = true;
+      // Code tapé à la main : les 8 premiers caractères affichés sous le QR suffisent (supabase/25).
+      rpc('billet_scanner', { p_evt: e.id, p_code: code }).then(function (l) {
+        var x = (l || [])[0] || { etat: 'inconnu' };
+        afficher(x.etat, (x.prenom || '') + (x.nom ? ' ' + x.nom + '.' : ''));
+      }).catch(function () { afficher('inconnu', ''); }).then(function () {
+        setTimeout(function () { occupe = false; dernier = ''; }, 1800);
+      });
+    };
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); verifier(champ.value); champ.value = ''; });
+    dlg.arret = function () {
+      clearInterval(boucle);
+      if (flux) flux.getTracks().forEach(function (t) { t.stop(); });
+    };
+    ouvrir();
+    var detecteur = null;
+    try { if ('BarcodeDetector' in window) detecteur = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (er) { detecteur = null; }
+    if (!detecteur || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      video.hidden = true; res.hidden = false; res.className = 'billet-res'; res.textContent = txt('camera_ko');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (s) {
+      flux = s;
+      video.srcObject = s;
+      return video.play();
+    }).then(function () {
+      boucle = setInterval(function () {
+        if (occupe || video.readyState < 2) return;
+        detecteur.detect(video).then(function (codes) {
+          var v = codes && codes[0] && codes[0].rawValue;
+          if (v && v !== dernier && /^impact-billet:/.test(v)) { dernier = v; verifier(v); }
+        }).catch(function () { /* rien */ });
+      }, 250);
+    }).catch(function () {
+      video.hidden = true; res.hidden = false; res.className = 'billet-res'; res.textContent = txt('camera_ko');
+    });
+  };
+
+  var gestion = function (e, zone) {
+    if (Number(e.prix) > 0 && lienSur(e.lien)) {
+      var pa = el('span', 'billet-zone billet-gestion');
+      pa.appendChild(ico('billet'));
+      pa.appendChild(el('span', 'billet-reste', prixTxt(e.prix) + ' · HelloAsso'));
+      zone.appendChild(pa);
+    }
+    if (e.places == null || !e.id) return;
+    var boite = el('span', 'billet-zone billet-gestion');
+    var n = el('span', 'billet-reste', '');
+    info(e.id).then(function (x) { if (x) n.textContent = x.pris + ' / ' + x.places; });
+    var s = boutonIco('scan', txt('scanner'), 'primary');
+    s.addEventListener('click', function () { scanner(e); });
+    var l = boutonIco('liste', txt('inscrits'), '');
+    l.addEventListener('click', function () { liste(e); });
+    boite.appendChild(n); boite.appendChild(l); boite.appendChild(s);
+    zone.appendChild(boite);
+  };
+
+  window.ImpactBillets = { boutons: boutons, gestion: gestion, mesBillets: mesBillets, prix: prixTxt };
+
+  // En tête de l'agenda : les billets à venir.
+  var zone = document.getElementById('billets-miens');
+  if (zone) {
+    var essais = 0;
+    var attendre = function () { if (session()) mesBillets(zone); else if (++essais < 20) setTimeout(attendre, 500); };
+    attendre();
+  }
+})();

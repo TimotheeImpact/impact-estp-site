@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{%- comment -%}
+  Aperçu privé : les évènements d'un partenaire (ESTP Alumni) tels qu'ils apparaîtraient dans l'agenda des élèves.
+  Évènements recopiés à la main dans le fichier _apercus/<slug>.md ; chaque clic renvoie vers le site du partenaire.
+  Même réglages que les autres aperçus (noindex, hors plan du site et recherche).
+{%- endcomment -%}
+<aside class="fun-fact" aria-label="Aperçu">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+  <p><span class="fun-fact-lab">Aperçu privé</span> Vos évènements dans l'agenda des élèves.</p>
+</aside>
+
+<div class="page-head">
+  <p class="label">Agenda des élèves</p>
+  <h1>{{ page.nom }}, dans la poche de chaque élève</h1>
+</div>
+
+<div class="split">
+  <section class="agenda apercu-agenda" aria-labelledby="t-ap-agenda">
+    <header class="agenda-tete">
+      <h2 class="agenda-titre" id="t-ap-agenda">Mon agenda</h2>
+    </header>
+    <div class="agenda-cals" role="group" aria-label="Calendriers">
+      <span class="agenda-cal agenda-cal-cours"><span>Cours</span></span>
+      <span class="agenda-cal agenda-cal-assos"><span>Assos</span></span>
+      <span class="agenda-cal agenda-cal-alumni"><span>{{ page.nom }}</span></span>
+    </div>
+    {%- for j in page.jours %}
+    <h3 class="apercu-jour">{{ j.jour }}</h3>
+    <ol class="agenda-liste">
+      {%- for e in j.evts %}
+      <li class="agenda-item agenda-alumni">
+        <span class="agenda-heures"><span class="agenda-h1">{{ e.h1 }}</span><span class="agenda-h2">{{ e.h2 }}</span></span>
+        <span class="agenda-corps">
+          <a class="agenda-t" href="{{ e.lien }}" target="_blank" rel="noopener">{{ e.titre }}</a>
+          <span class="agenda-l">{{ e.lieu }} · {{ e.groupe }}</span>
+        </span>
+        <a class="apercu-inscr" href="{{ e.lien }}" target="_blank" rel="noopener" aria-label="S'inscrire sur {{ page.nom }} : {{ e.titre }}">S'inscrire</a>
+      </li>
+      {%- endfor %}
+    </ol>
+    {%- endfor %}
+  </section>
+
+  <aside>
+    <div class="sheet apercu-groupes">
+      <h2 class="sheet-title">Groupes suivis</h2>
+      <ul class="apercu-chips">
+        {%- for g in page.groupes %}
+        <li><span class="apercu-chip{% if forloop.index <= 2 %} on{% endif %}">{% if forloop.index <= 2 %}✓ {% endif %}{{ g }}</span></li>
+        {%- endfor %}
+      </ul>
+      <a class="btn primary" href="{{ page.lien_groupes }}" target="_blank" rel="noopener">Voir les groupes</a>
+    </div>
+  </aside>
+</div>

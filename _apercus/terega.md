@@ -1,0 +1,21 @@
+---
+title: "Teréga sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Teréga sur Impact ESTP."
+nom: "Teréga"
+de_nom: "de Teréga"
+nom_complet: ""
+secteur: "Transport et stockage de gaz"
+ou: "Pau et le Sud-Ouest"
+site_web: "https://www.terega.fr/"
+logo: ""
+presentation: "Opérateur du transport et du stockage de gaz dans le Sud-Ouest, depuis son siège de Pau. Plus de 5 000 km de canalisations, deux stockages souterrains à Lussagnet et Izaute, et des projets de biométhane, d'hydrogène et de transport du CO2."
+tag_lieu: "Chez Teréga"
+titre_episodes: "L'énergie qui circule, racontée par ceux qui la font circuler"
+episodes:
+  - titre: "Faire circuler le gaz"
+    poste: "Ingénieur(e) réseau et exploitation"
+  - titre: "Stocker l'énergie sous terre"
+    poste: "Ingénieur(e) stockage et géosciences"
+  - titre: "Les gaz de demain"
+    poste: "Chef(fe) de projet hydrogène et CO2"
+---

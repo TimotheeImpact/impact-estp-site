@@ -1,5 +1,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
+{%- comment -%} Fiches entreprise : en fr, en, it, de seulement ; les autres langues pointent vers l’anglais. {%- endcomment -%}
+{%- assign p_fiches = p -%}{%- if site.langues_interface contains page.lang -%}{%- assign p_fiches = "/en" -%}{%- endif -%}
 {%- assign e = t.espace_entreprise -%}
 {%- assign f = t.formulaire -%}
 {%- capture lien_conf %}{{ p | append: '/confidentialite/' | relative_url }}{% endcapture %}
@@ -18,7 +20,7 @@
   <p class="intro">{{ e.intro }}</p>
 </div>
 
-<div id="espace-entreprise" class="compte entreprise" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-ouvert="{{ site.comptes_entreprises_ouverts }}" data-langue="{{ page.lang | default: 'fr' }}" data-retour="{{ page.url | absolute_url }}" data-alerte="{{ _alerte | strip }}" data-fiches="{{ p | append: '/entreprises/' | relative_url }}">
+<div id="espace-entreprise" class="compte entreprise" data-url="{{ site.supabase_url }}" data-cle="{{ site.supabase_cle }}" data-ouvert="{{ site.comptes_entreprises_ouverts }}" data-langue="{{ page.lang | default: 'fr' }}" data-retour="{{ page.url | absolute_url }}" data-alerte="{{ _alerte | strip }}" data-fiches="{{ p_fiches | append: '/entreprises/' | relative_url }}">
   <script type="application/json" id="entreprise-textes">{{ e.js | jsonify }}</script>
   <script type="application/json" id="entreprise-listes">{"mois": {{ t.commun.mois | split: "," | jsonify }}, "specialites": {{ f.specialites | jsonify }}, "annees": {{ f.annees | jsonify }}, "recherches": {{ f.recherches | jsonify }}}</script>
 
@@ -71,6 +73,7 @@
           <label for="e-mail">{{ e.mail_pro }}</label>
           <input type="email" id="e-mail" name="email" placeholder="{{ e.mail_exemple }}" autocomplete="email" required>
         </div>
+        {%- if site.turnstile_cle != "" %}<div class="full ts-boite" id="e-ts" data-cle="{{ site.turnstile_cle }}"></div>{% endif %}
         <div class="full actions">
           <button type="submit" class="btn primary">{{ e.envoyer_lien }}</button>
         </div>
@@ -108,6 +111,10 @@
         <label for="e-fonction">{{ e.champ_fonction }}</label>
         <input type="text" id="e-fonction" name="fonction" maxlength="120" autocomplete="organization-title" placeholder="{{ e.champ_fonction_exemple }}" required>
       </div>
+      <div class="field">
+        <label for="e-tel">{{ e.champ_tel }}</label>
+        <input type="tel" id="e-tel" name="telephone" maxlength="30" autocomplete="tel" inputmode="tel" required>
+      </div>
       <div class="field full">
         <label for="e-besoin">{{ e.champ_besoin }}</label>
         <textarea id="e-besoin" name="message" maxlength="1000" placeholder="{{ e.champ_besoin_exemple }}"></textarea>
@@ -141,13 +148,50 @@
     </div>
 
     <section class="entreprise-panneau" id="e-p-page" role="tabpanel" aria-labelledby="e-tab-page" hidden>
+      <div class="e-stats" id="e-stats" hidden>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-vues">0</span><span class="e-stat-l">{{ e.stats_vues }}</span><span class="e-stat-d" id="e-st-vues-d"></span></p>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-clics">0</span><span class="e-stat-l">{{ e.stats_clics }}</span><span class="e-stat-d" id="e-st-clics-d"></span></p>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-cand">0</span><span class="e-stat-l">{{ e.stats_cand }}</span><span class="e-stat-d" id="e-st-cand-d"></span></p>
+        <p class="e-stat"><span class="e-stat-n" id="e-st-abonnes">0</span><span class="e-stat-l">{{ e.stats_abonnes }}</span><span class="e-stat-d" id="e-st-abonnes-d"></span></p>
+        <p class="e-stats-note">{{ e.stats_periode }}</p>
+      </div>
       <p class="compte-aide">{{ e.page_texte }}</p>
       <p class="e-page-haut"><a class="btn small" id="e-voir-page" href="#" target="_blank" rel="noopener">{{ e.page_voir }}</a> <span class="compte-petit" id="e-page-stats"></span></p>
       <div class="e-encarts" id="e-encarts"></div>
+      {%- comment -%} Évènements de l'entreprise (supabase/24-suivre-notifs.sql) : agenda et notification des élèves qui la suivent. {%- endcomment %}
+      {%- assign ae = t.assos_espace -%}
+      <div class="e-evts" id="e-evts" hidden>
+        <h3 class="e-q-titre">{{ e.evts_titre }}</h3>
+        <form class="assos-form ae-form" id="e-f-evt" novalidate>
+          <label class="full">{{ ae.e_titre }}<input type="text" id="e-ev-titre" maxlength="120" required></label>
+          <label>{{ ae.e_date }}<input type="date" id="e-ev-date" required></label>
+          <label>{{ ae.e_lieu }}<input type="text" id="e-ev-lieu" maxlength="120"></label>
+          <label>{{ ae.e_debut }}<input type="time" id="e-ev-h1" required></label>
+          <label>{{ ae.e_fin }}<input type="time" id="e-ev-h2" required></label>
+          <label class="full">{{ ae.e_lien }}<input type="url" id="e-ev-lien" maxlength="400" placeholder="https://"></label>
+          <label class="full">{{ ae.e_desc }}<textarea id="e-ev-desc" maxlength="600" rows="3"></textarea></label>
+          <p class="full"><button type="submit" class="btn primary small">{{ ae.publier }}</button></p>
+        </form>
+        <p class="compte-msg" id="e-ev-msg" role="status" aria-live="polite" hidden></p>
+        <ul class="ae-g-liste" id="e-ev-liste"></ul>
+      </div>
       <h3 class="e-q-titre">{{ e.page_questions }}</h3>
       <p class="compte-aide">{{ e.page_questions_texte }}</p>
       <ul class="e-q-liste" id="e-q-liste"></ul>
       <p class="compte-aide" id="e-q-vide" hidden>{{ e.page_questions_vide }}</p>
+      {%- comment -%} Clé API : l'entreprise branche ses offres elle-même (RPC ma_cle_api, supabase/17-api-offres.sql). {%- endcomment %}
+      <div class="e-api" id="e-api">
+        <h3 class="e-q-titre">{{ e.api_titre }}</h3>
+        <p class="compte-aide">{{ e.api_texte }} <a href="{{ p | append: '/api/' | relative_url }}">{{ e.api_doc }}</a></p>
+        <button type="button" class="btn primary small" id="e-api-creer">{{ e.api_creer }}</button>
+        <div class="e-api-cle" id="e-api-cle" hidden>
+          <label class="visually-hidden" for="e-api-valeur">{{ e.api_titre }}</label>
+          <input type="text" id="e-api-valeur" readonly spellcheck="false">
+          <button type="button" class="btn small" id="e-api-copier">{{ e.api_copier }}</button>
+          <p class="compte-petit">{{ e.api_une_fois }}</p>
+        </div>
+        <p class="compte-msg" id="e-api-msg" role="status" aria-live="polite" hidden></p>
+      </div>
     </section>
 
     <section class="entreprise-panneau" id="e-p-vivier" role="tabpanel" aria-labelledby="e-tab-vivier">

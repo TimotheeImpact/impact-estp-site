@@ -47,8 +47,11 @@ Sujet : Ton lien de connexion Impact ESTP
 <h2>Ton lien de connexion</h2>
 <p>Clique sur ce lien pour te connecter à ton compte Impact ESTP :</p>
 <p><a href="{{ .ConfirmationURL }}">Me connecter</a></p>
-<p>Ce lien est valable une heure. Si tu n'as rien demandé, ignore ce mail.</p>
+<p>Ou saisis ce code sur la page Mon profil : <b style="font-size:22px;letter-spacing:4px">{{ .Token }}</b></p>
+<p>Ce lien et ce code sont valables une heure. Si tu n'as rien demandé, ignore ce mail.</p>
 ```
+
+Le code `{{ .Token }}` est indispensable (12 déc. 2026) : les messageries d'école (Outlook / Microsoft 365, dont @estp.fr) ouvrent le lien avant l'élève pour le vérifier, ce qui le rend « expiré ». L'élève saisit alors le code dans Mon profil.
 
 Fais la même chose pour le modèle **Confirm signup** (premier mail d'un nouvel élève).
 
@@ -116,3 +119,28 @@ Coller `supabase/16-notifications-entreprises.sql` dans SQL Editor > New query >
 - l'élève reçoit un mail quand l'entreprise répond à sa question ;
 - l'entreprise reçoit un mail quand Impact publie une question (statut `publiee`) ;
 - les abonnés d'une entreprise reçoivent un mail quand elle publie une actualité ou met à jour son encart Recrutement (au plus un par entreprise et par jour).
+
+## API des offres (SQL 17, 2026-12-08)
+
+Les entreprises branchent leurs offres elles-mêmes (documentation publique : /api/).
+
+1. **SQL** : coller `supabase/17-api-offres.sql` dans SQL Editor > New query > Run (la fonction `offres` est déployée par Claude, « Verify JWT » décoché).
+2. **Donner une clé à une entreprise** : dans SQL Editor, `select public.creer_cle_api('groupe-adp', 'Groupe ADP', 'Clé principale');` (le premier mot = nom de la fiche entreprise sur le site). La clé s'affiche une seule fois : la copier et l'envoyer. Pour couper une clé : Table Editor > `entreprises_cles_api` > `active = false`.
+3. **Brancher un flux d'offres** (le plus simple pour l'entreprise) : Table Editor > `entreprises_flux` > Insert : `entreprise_id`, `entreprise` (nom affiché), `url` (https). Relu toutes les heures ; `dernier_resultat` dit ce qui s'est passé.
+4. **Retirer une offre à la main** : Table Editor > `offres_api` > `statut = retiree`.
+5. **Chiffres par entreprise** (vues, clics, candidatures, taux de clic) : `select * from public.stats_offres('2026-12-01');`
+
+## Évènements des assos dans Mon agenda (SQL 18, 2026-12-09)
+
+LeaderPlanning ne partage pas ses évènements : les assos publient donc elles-mêmes sur Impact (bloc « Mes assos » de Mon profil).
+
+1. **SQL** : coller `supabase/18-assos.sql` dans SQL Editor > New query > Run (la fonction `mails` est mise à jour par Claude).
+2. **Valider une asso** : un membre (BDE, BDS…) demande l'accès depuis Mon profil, tu reçois un mail « Asso : demande d'accès ». Table Editor > `assos_demandes` : `statut = valide` (ou `refuse`). L'asso et l'accès sont créés tout seuls et le membre reçoit un mail.
+3. **Retirer un évènement** : Table Editor > `assos_evenements` > `statut = retire`. **Cacher une asso** : `assos` > `active = false`. **Retirer un accès** : supprimer la ligne dans `assos_membres`.
+4. Ajouter une asso à la liste sans demande (pour que les élèves la suivent dès le départ) : `insert into public.assos (id, nom) values ('bde-estp', 'BDE ESTP');`
+
+## Notifications sur le téléphone (SQL 19, 2026-12-12)
+
+1. **SQL** : coller `supabase/19-notifications.sql` dans SQL Editor > New query > Run, **après** 17 et 18. La fonction `notifs` est déployée par Claude (« Verify JWT » décoché). Les clés de chiffrement sont créées toutes seules au premier usage.
+2. L'élève clique « Activer les notifications » dans Mon profil (sur iPhone : depuis l'appli installée sur l'écran d'accueil).
+3. Envois automatiques : nouvel évènement d'une asso suivie (tout de suite), rappels du lendemain (« J'y vais » et assos suivies) et nouvelles offres (au plus une par jour), chaque jour à 18 h.

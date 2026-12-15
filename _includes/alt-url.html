@@ -1,0 +1,14 @@
+{%- comment -%}
+  Adresse de la page courante dans la langue « code » (après alternates.html). Résultat dans alt_url.
+  Usage : {% include alt-url.html code="es" %}
+{%- endcomment -%}
+{%- assign _ac = include.code -%}
+{%- if _ac == "fr" -%}{%- assign alt_url = alt_fr -%}
+{%- elsif _ac == "en" -%}{%- assign alt_url = alt_en -%}
+{%- elsif _ac == "it" -%}{%- assign alt_url = alt_it -%}
+{%- elsif _ac == "de" -%}{%- assign alt_url = alt_de -%}
+{%- elsif alt_mode == "liste" -%}{%- assign alt_url = "/" | append: _ac | append: "/" | append: _liste | append: "/" -%}
+{%- elsif alt_mode == "presse" -%}{%- assign alt_url = "/" | append: _ac | append: "/presse/" -%}
+{%- elsif alt_mode == "racine" -%}{%- assign alt_url = "/" | append: _ac | append: "/" -%}
+{%- else -%}{%- assign alt_url = "/" | append: _ac | append: base_url -%}
+{%- endif -%}

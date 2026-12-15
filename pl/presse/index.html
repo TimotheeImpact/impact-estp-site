@@ -1,0 +1,11 @@
+---
+layout: default
+title: "Prasa"
+description: "Artykuły Impact ESTP: w każdy wtorek artykuł, by zrozumieć budowy i energię, które tworzą jutro, pisany przez studentów inżynierii."
+rubrique: presse
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/presse.html %}
+{%- endif %}

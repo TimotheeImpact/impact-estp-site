@@ -1,0 +1,13 @@
+{%- comment -%}
+  Encart « Réservé aux élèves ESTP » (SQL 31, Timo 14 déc. 2026) : agenda, assos, billets, retours de stage.
+  Le verrou réel est côté serveur (RLS) ; cet encart explique seulement quoi faire. Montré par le script de la page.
+  Paramètre : include.id (identifiant de l'encart).
+{%- endcomment -%}
+{%- assign _t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign _p = page.prefixe | default: "" -%}
+<section class="sheet verrou-estp" id="{{ include.id }}" hidden>
+  <svg class="verrou-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  <h2 class="sheet-title">{{ _t.reserve_estp.titre }}</h2>
+  <p>{{ _t.reserve_estp.texte }}</p>
+  <a class="btn primary" href="{{ _p | append: '/mon-profil/' | relative_url }}#ecole" data-verrou-btn data-connexion="{{ _t.reserve_estp.connexion | escape }}">{{ _t.reserve_estp.btn }}</a>
+</section>

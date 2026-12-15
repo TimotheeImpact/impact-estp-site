@@ -1,6 +1,8 @@
 ---
 layout: default
 ---
+{%- comment -%} Langue des données : les langues d’interface (es, pt, tr, sq, hi, pl) prennent les champs anglais. {%- endcomment -%}
+{%- assign _ld = page.lang -%}{%- if site.langues_interface contains page.lang -%}{%- assign _ld = "en" -%}{%- endif -%}
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- comment -%} « src » = la fiche française (nom, logo, liens). « page » = la version affichée (secteur, présentation traduits). {%- endcomment -%}
@@ -47,6 +49,14 @@ layout: default
     {%- endif %}
     {%- if presentation != "" %}
     <p class="intro">{{ presentation }}</p>
+    {%- endif %}
+    {%- if site.supabase_url != "" %}
+    {%- comment -%} Suivre : ses offres, évènements et actualités arrivent dans l'agenda et en notification (assets/js/fiche-entreprise.js). {%- endcomment %}
+    <p class="co-suivre">
+      <button type="button" class="btn primary btn-ico co-suivre-btn" aria-pressed="false" aria-label="{{ t.page_entreprise.suivre }}" title="{{ t.page_entreprise.suivre }}" hidden>{% include ico-suivre.html %}</button>
+      <a class="btn primary btn-ico co-suivre-lien" href="{{ p | append: '/mon-profil/' | relative_url }}" aria-label="{{ t.page_entreprise.suivre }}" title="{{ t.page_entreprise.suivre }}" data-retour>{% include ico-suivre.html %}</a>
+      <span class="co-suivre-n" hidden></span>
+    </p>
     {%- endif %}
   </div>
   <span class="plate big co-plate{% if src.logo == "" %} plate-text{% endif %}">
@@ -116,6 +126,14 @@ layout: default
       {%- endif %}
     </section>
 
+    {%- if site.comptes_ouverts %}
+    {%- comment -%} Retours de stage des élèves (supabase/27-retours-stage.sql) : nombre et note, rempli par assets/js/retours.js. {%- endcomment %}
+    <section class="co-section co-retours" data-retours-entreprise="{{ src.slug }}" data-n="{{ t.retours.fe_n }}" data-n1="{{ t.retours.fe_n1 }}" aria-labelledby="t-co-retours" hidden>
+      <h2 id="t-co-retours">{{ t.retours.titre }}</h2>
+      <a class="co-retours-lien" href="{{ p | append: '/retours/' | relative_url }}?e={{ src.slug }}"><span class="co-retours-n"></span><span class="co-retours-note"></span><svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </section>
+    {%- endif %}
+
     {% include entreprise-page-perso.html slug=src.slug nom=src.nom partie="communaute" %}
 
     {%- if site.comptes_ouverts %}
@@ -134,7 +152,7 @@ layout: default
     {%- if secteur != "" %}<div><p class="label">{{ t.entreprise.secteur }}</p><div class="v">{{ secteur }}</div></div>{% endif %}
     {%- if pays != "" %}<div><p class="label">{{ t.entreprise.ou }}</p><div class="v">{{ pays }}</div></div>{% endif %}
     {%- if src.site_web != "" %}<div><p class="label">{{ t.entreprise.site_web }}</p><div class="v"><a href="{{ src.site_web }}">{{ site_court }}</a></div></div>{% endif %}
-    {%- assign _kw = "wikipedia_" | append: page.lang %}
+    {%- assign _kw = "wikipedia_" | append: _ld %}
     {%- assign wiki = src[_kw] | default: src.wikipedia %}
     {%- if wiki and wiki != "" %}<div><p class="label">{{ t.entreprise.wikipedia }}</p><div class="v"><a href="{{ wiki }}">{{ t.entreprise.lire_wikipedia }}</a></div></div>{% endif %}
     {%- if avec_linkedin.size > 0 %}<div><p class="label">{{ t.entreprise.invites_linkedin }}</p><div class="v">{% for i in avec_linkedin %}<a href="{{ i.linkedin }}">{{ i.invite }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</div></div>{% endif %}

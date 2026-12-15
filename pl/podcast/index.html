@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Podcast: wywiady Impact ESTP i felieton Érica, na Spotify"
+description: "Wszystkie wywiady Impact ESTP w wersji audio na Spotify, plus felieton Érica: kilka minut o budownictwie i energetyce, szybkie jak nokautujący cios."
+rubrique: podcast
+image: /assets/img/podcast-600.jpg
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/podcast.html %}
+{%- endif %}

@@ -213,7 +213,8 @@ formulaire_contact: "https://formsubmit.co/febc6e870cbdd2c6fed4d33857abdbcf"
 # Newsletter mensuelle (page Presse) : les inscriptions arrivent par mail sur contact@, comme les autres formulaires.
 # Le formulaire s'ouvre tout seul à la date « newsletter_ouverture » (année-mois-jour).
 # Ouverte le 11 octobre 2026. Avant cette date, le formulaire affiche la phrase « ferme » de la partie newsletter (_data/textes/*.yml).
-formulaire_newsletter: "https://formsubmit.co/febc6e870cbdd2c6fed4d33857abdbcf"
+# Depuis le 15 déc. 2026 : formulaire Brevo (liste « Newsletter Impact ESTP », double opt-in). Pour revenir à FormSubmit, remettre l'adresse formsubmit.
+formulaire_newsletter: "https://295cdb10.sibforms.com/serve/MUIFAA-Rfu7rUftmHWzeeKlYHPFik8Op08sbwZFpIWtHl_RicjKzjGU1jIfy456Ey1lmRFnFv3Y4aIjaZq97U9Cc_tRAGZ9qgdvDLSpvv_p11_Ndwz-LfAaMmd0FzckU4J5-tI9Ep2F2tK0xp2rzjhPA6nhQnllerd2erFFOrsgcGYSwFFFnH7XKIlp-5c-s3IJWnv6VmZiGkcO-Qg=="
 newsletter_ouverture: "2026-10-11"
 # Copie automatique des inscriptions au vivier dans un Google Sheets privé (accord écrit de Timo le 2026-10-04).
 # Coller ici l'adresse « /exec » de l'application Apps Script (mode d'emploi : README, partie « Le vivier dans Google Sheets »).
@@ -225,6 +226,8 @@ vivier_sheets: "https://script.google.com/macros/s/AKfycbz45vOcY6g0rkB1wZaoQwD6f
 # Ne jamais mettre ici la clé secrète (« secret » ou « service_role »).
 # La base se prépare avec le fichier supabase/01-comptes-eleves.sql (mode d'emploi : supabase/README.md).
 supabase_url: "https://unongkmijrgveiwumrmt.supabase.co"
+# Anti-robots Cloudflare Turnstile (clé publique ; la clé secrète est dans Supabase, jamais ici). Vide = pas de case.
+turnstile_cle: "0x4AAAAAAGwyrfltyZa-Fief"
 supabase_cle: "sb_publishable_YXqgxkftSY5VIvjZRQNi-g_Gv4t_fkt"
 # false = la page Mon profil affiche « bientôt » ; on peut quand même tester avec /mon-profil/?essai
 # true = les comptes sont ouverts à tous.
@@ -302,6 +305,11 @@ collections:
     permalink: /de/entreprises/etudiants/:name/
 
 # Langue de chaque page : français par défaut, anglais dans le dossier en/, italien dans it/, allemand dans de/.
+# Espagnol, portugais, turc, albanais, hindi et polonais (es/, pt/, tr/, sq/, hi/, pl/) : interface et pages seulement ;
+# les interviews, articles et données sans traduction s'affichent en anglais (repli), puis en français.
+langues_site: [fr, en, it, de, es, pt, tr, sq, hi, pl]
+langues_interface: [es, pt, tr, sq, hi, pl]
+noms_langues: { fr: "Français", en: "English", it: "Italiano", de: "Deutsch", es: "Español", pt: "Português", tr: "Türkçe", sq: "Shqip", hi: "हिन्दी", pl: "Polski" }
 defaults:
   - scope: { path: "", type: posts }
     values: { rubrique: presse }
@@ -313,6 +321,18 @@ defaults:
     values: { lang: it, prefixe: "/it", locale: it_IT }
   - scope: { path: "de" }
     values: { lang: de, prefixe: "/de", locale: de_DE }
+  - scope: { path: "es" }
+    values: { lang: es, prefixe: "/es", locale: es_ES }
+  - scope: { path: "pt" }
+    values: { lang: pt, prefixe: "/pt", locale: pt_PT }
+  - scope: { path: "tr" }
+    values: { lang: tr, prefixe: "/tr", locale: tr_TR }
+  - scope: { path: "sq" }
+    values: { lang: sq, prefixe: "/sq", locale: sq_AL }
+  - scope: { path: "hi" }
+    values: { lang: hi, prefixe: "/hi", locale: hi_IN }
+  - scope: { path: "pl" }
+    values: { lang: pl, prefixe: "/pl", locale: pl_PL }
   - scope: { path: "", type: posts }
     values: { layout: article, sans_traduction: true }
   - scope: { path: "", type: interviews }

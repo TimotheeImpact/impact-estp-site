@@ -1,0 +1,21 @@
+---
+title: "Deloitte sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Deloitte sur Impact ESTP."
+nom: "Deloitte"
+de_nom: "de Deloitte"
+nom_complet: ""
+secteur: "Conseil"
+ou: "France et international"
+site_web: "https://www.deloitte.com/fr/fr.html"
+logo: "deloitte.jpg"
+presentation: "Le conseil, les élèves de l'ESTP n'y pensent pas. Trois épisodes pour leur montrer ce que fait un consultant sur les grands projets, la décarbonation de l'immobilier et la transition d'ingénieur à consultant. Des vidéos que vous pouvez aussi reprendre sur vos réseaux et votre site carrières."
+tag_lieu: "Chez Deloitte"
+titre_episodes: "Le conseil, raconté par ceux qui le font"
+episodes:
+  - titre: "Conseiller les grands projets"
+    poste: "Consultant(e) infrastructures"
+  - titre: "Décarboner l'immobilier"
+    poste: "Consultant(e) développement durable"
+  - titre: "De l'ingénieur au consultant"
+    poste: "Ancien(ne) de l'ESTP"
+---

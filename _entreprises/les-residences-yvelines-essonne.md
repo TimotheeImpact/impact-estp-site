@@ -1,0 +1,16 @@
+---
+title: "Les Résidences Yvelines Essonne : interviews, métiers et stages"
+description: "Les Résidences Yvelines Essonne sur Impact ESTP, le média étudiant de la construction et de l'énergie : métiers et offres de stage."
+nom: "Les Résidences Yvelines Essonne"
+nom_complet: ""
+secteur: "Logement social"
+pays: "France"
+siege: "Mantes-la-Jolie"
+zone: "ile-de-france"
+site_web: "https://lesresidences.fr/"
+logo: "les-residences-yvelines-essonne.png"
+wikipedia: ""
+presentation: "Bailleur social des Yvelines et de l'Essonne, créé en 2017 et membre du groupe CDC Habitat. Les Résidences construisent, rénovent et gèrent des logements sociaux, avec un vaste programme de réhabilitation de leur parc."
+fun_fact: "Leur siège de Mantes-la-Jolie est bâti sur un plan triangulaire, une forme unique dans la ville, avec trois angles comme les immeubles haussmanniens parisiens."
+fun_fact_source: "https://manteslajolie.fr/information/fil-infos/un-siege-social-en-entree-de-ville-mantes-la-jolie-magazine-mai-2022-1421/pdf"
+---

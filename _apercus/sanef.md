@@ -1,0 +1,21 @@
+---
+title: "Sanef sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Sanef sur Impact ESTP."
+nom: "Sanef"
+de_nom: "de Sanef"
+nom_complet: ""
+secteur: "Autoroutes et mobilité"
+ou: "Nord, Est et Normandie"
+site_web: "https://www.sanef.com/"
+logo: ""
+presentation: "Concessionnaire et exploitant d'autoroutes en Hauts-de-France, dans le Grand Est et en Normandie, au sein du groupe Abertis. Plus de 1 800 km de réseau à exploiter, entretenir et moderniser jour et nuit, dont l'A13 et l'A14 passées au péage sans barrière."
+tag_lieu: "Chez Sanef"
+titre_episodes: "L'autoroute, racontée par ceux qui la font rouler"
+episodes:
+  - titre: "Exploiter l'autoroute 24 h/24"
+    poste: "Ingénieur(e) exploitation et viabilité"
+  - titre: "Entretenir les ouvrages d'art"
+    poste: "Ingénieur(e) ouvrages d'art et chaussées"
+  - titre: "L'autoroute de demain"
+    poste: "Chef(fe) de projet péage sans barrière et mobilités"
+---

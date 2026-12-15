@@ -131,26 +131,24 @@
     if (pro) pro.hidden = false;
   };
 
-  /* ---------- Communauté : suivre et questions ---------- */
-  var afficherCommu = function (d) {
-    if (!commu) return;
-    commu.hidden = false;
-    var n = d.abonnes || 0;
-    var nEl = commu.querySelector('.co-suivre-n');
-    nEl.textContent = n >= 3 ? txt(n > 1 ? 'n_abonnes' : 'n_abonne').replace('%n%', n) + ' ' : '';
-    nEl.hidden = n < 3;
-    var btn = commu.querySelector('.co-suivre-btn');
-    var lien = commu.querySelector('.co-suivre-lien');
-    var suivi = !!d.je_suis;
-    var etat = function () {
-      btn.textContent = suivi ? txt('suivi') : txt('suivre');
-      btn.setAttribute('aria-pressed', suivi ? 'true' : 'false');
-      btn.classList.toggle('primary', !suivi);
-    };
-    if (eleve) {
-      lien.hidden = true;
+  /* ---------- Suivre (en haut de la fiche) ---------- */
+  var zoneSuivre = document.querySelector('.co-suivre');
+  var btn = zoneSuivre && zoneSuivre.querySelector('.co-suivre-btn');
+  var lienSuivre = zoneSuivre && zoneSuivre.querySelector('.co-suivre-lien');
+  var suivi = false;
+  var etatSuivre = function () {
+    // Pictogramme seul : + pour suivre, coche une fois suivi (Timo, 14 déc. 2026). Le mot reste pour les lecteurs d'écran.
+    btn.setAttribute('aria-label', suivi ? txt('suivi').replace(' ✓', '') : txt('suivre'));
+    btn.title = btn.getAttribute('aria-label');
+    btn.setAttribute('aria-pressed', suivi ? 'true' : 'false');
+    btn.classList.toggle('primary', !suivi);
+  };
+  if (zoneSuivre) {
+    if (role === 'entreprise') zoneSuivre.hidden = true;
+    else if (eleve) {
+      lienSuivre.hidden = true;
       btn.hidden = false;
-      etat();
+      etatSuivre();
       btn.addEventListener('click', function () {
         btn.disabled = true;
         var s = lire();
@@ -161,12 +159,25 @@
           btn.disabled = false;
           if (!r.ok && r.status !== 409) return;
           suivi = !suivi;
-          etat();
+          etatSuivre();
         }).catch(function () { btn.disabled = false; });
       });
-    } else if (role === 'entreprise') {
-      lien.hidden = true;
     }
+  }
+  var afficherSuivre = function (d) {
+    if (!zoneSuivre) return;
+    var n = d.abonnes || 0;
+    var nEl = zoneSuivre.querySelector('.co-suivre-n');
+    nEl.textContent = n >= 3 ? txt(n > 1 ? 'n_abonnes' : 'n_abonne').replace('%n%', n) : '';
+    nEl.hidden = n < 3;
+    if (eleve) { suivi = !!d.je_suis; etatSuivre(); }
+  };
+
+  /* ---------- Communauté : questions ---------- */
+  var afficherCommu = function (d) {
+    if (!commu) return;
+    commu.hidden = false;
+    afficherSuivre(d);
 
     var ol = commu.querySelector('.co-q-liste');
     vider(ol);

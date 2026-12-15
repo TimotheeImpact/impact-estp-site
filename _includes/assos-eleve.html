@@ -1,0 +1,49 @@
+{%- comment -%}
+  Mes assos (Mon profil) : l'élève suit des assos ; leurs évènements publics s'ajoutent à « Mon agenda ».
+  Un membre d'asso demande un accès, Impact le valide, puis il publie les évènements de son asso.
+  Base : supabase/18-assos.sql. Rempli par assets/js/assos.js (aucun HTML écrit depuis le script).
+{%- endcomment -%}
+{%- assign _ta = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign as = _ta.assos -%}
+<details class="compte-pli compte-bloc compte-assos" id="assos" hidden>
+  <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-assos">{{ as.titre }}</h2></span><span class="compte-bloc-n" id="as-n">0</span><span class="fold-arrow" aria-hidden="true"></span></summary>
+  <div class="compte-bloc-corps">
+    <script type="application/json" id="assos-textes">{{ as.js | jsonify }}</script>
+    <p class="compte-aide">{{ as.aide }}</p>
+    <ul class="assos-liste" id="as-liste" aria-labelledby="t-assos"></ul>
+    <p class="compte-aide" id="as-vide" hidden>{{ as.vide }}</p>
+
+    {%- comment -%} Membre validé : publier pour son asso {%- endcomment %}
+    <div class="assos-gerer" id="as-gerer" hidden>
+      <h3 class="assos-t" id="as-gerer-t"></h3>
+      <p class="assos-petit" id="as-abonnes"></p>
+      <form class="assos-form" id="as-form" novalidate>
+        <label class="full">{{ as.f_titre }}<input type="text" id="as-titre" maxlength="120" required></label>
+        <label>{{ as.f_date }}<input type="date" id="as-date" required></label>
+        <label>{{ as.f_debut }}<input type="time" id="as-h1" required></label>
+        <label>{{ as.f_fin }}<input type="time" id="as-h2" required></label>
+        <label>{{ as.f_lieu }}<input type="text" id="as-lieu" maxlength="120"></label>
+        <label class="full">{{ as.f_lien }}<input type="url" id="as-lien" maxlength="400" placeholder="https://"></label>
+        <label class="full">{{ as.f_desc }}<textarea id="as-desc" maxlength="600" rows="3"></textarea></label>
+        <p class="full"><button type="submit" class="btn primary small">{{ as.publier }}</button></p>
+      </form>
+      <p class="assos-t2">{{ as.a_venir }}</p>
+      <ul class="assos-evts" id="as-evts"></ul>
+      <p class="assos-petit" id="as-evts-vide">{{ as.aucun_evt }}</p>
+    </div>
+
+    {%- comment -%} Demande d'accès {%- endcomment %}
+    <details class="assos-demande" id="as-demande" hidden>
+      <summary>{{ as.demande_titre }}</summary>
+      <form class="assos-form" id="as-demande-form" novalidate>
+        <p class="full assos-petit">{{ as.demande_aide }}</p>
+        <label class="full">{{ as.d_asso }}<select id="as-d-asso"><option value="">{{ as.d_autre }}</option></select></label>
+        <label class="full" id="as-d-nom-l">{{ as.d_nom }}<input type="text" id="as-d-nom" maxlength="80"></label>
+        <label class="full">{{ as.d_role }}<input type="text" id="as-d-role" maxlength="60" placeholder="{{ as.d_role_ex }}"></label>
+        <p class="full"><button type="submit" class="btn small">{{ as.demander }}</button></p>
+      </form>
+    </details>
+    <p class="assos-petit" id="as-attente" hidden>{{ as.attente }}</p>
+    <p class="compte-msg" id="as-msg" role="status" aria-live="polite" hidden></p>
+  </div>
+</details>

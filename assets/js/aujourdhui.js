@@ -82,7 +82,14 @@
     var relie = res[0] && res[0].length;
     var evts = res[1] || [];
     var cours = relie
-      ? api('/functions/v1/agenda').then(function (r) { return r.ok ? r.json() : { evenements: [] }; }).catch(function () { return { evenements: [] }; })
+      ? api('/functions/v1/agenda').then(function (r) {
+          if (!r.ok) return { evenements: [] };
+          return r.json().then(function (d) {
+            // Même copie que l'agenda (assets/js/agenda.js) : il s'ouvrira instantanément.
+            try { var s = lire(); window.localStorage.setItem('impact-agenda-cours', JSON.stringify({ u: s && s.user ? s.user.id : '', t: Date.now(), d: d })); } catch (e) { /* rien */ }
+            return d;
+          });
+        }).catch(function () { return { evenements: [] }; })
       : Promise.resolve(null);
     return cours.then(function (d) {
       if (d) {
@@ -106,7 +113,7 @@
             restants.length ? txt('fin_a').replace('%h', heure(duJour[duJour.length - 1].fin)) : '');
         } else if (!proch) carte('ajd-stat', txt('cours_jour'), txt('aucun'), '');
       } else {
-        carte('ajd-relier', 'MyESTP', txt('relier'), txt('relier_bas'), document.querySelector('.ajd-lien').getAttribute('href') + '#agenda');
+        carte('ajd-relier', 'MyESTP', txt('relier'), txt('relier_bas'), document.querySelector('.ajd-lien').getAttribute('href').split('#')[0] + '#agenda-relier');
       }
       // Zone choisie dans Mon agenda (gardée sur l'appareil), sinon la ville des cours, sinon l'Île-de-France.
       var Z = { partout: [], zones: [] };
@@ -137,4 +144,33 @@
       bloc.hidden = !cartes.children.length;
     });
   });
+
+  /* ---------- Bandeau « Complète ton profil » : les 11 informations attendues (comme la jauge de Mon profil) ---------- */
+  var bandeau = document.getElementById('profil-bandeau');
+  if (bandeau) {
+    var CHAMPS = ['prenom', 'nom', 'ecole', 'annee', 'specialite', 'recherche', 'disponibilite', 'duree', 'zone', 'presentation', 'cv_nom'];
+    var montrerBandeau = function (n) {
+      var pct = Math.round(100 * n / CHAMPS.length);
+      if (pct >= 100) { bandeau.hidden = true; return; }
+      document.getElementById('pb-pct').textContent = pct + ' %';
+      document.getElementById('pb-anneau').style.setProperty('--pct', pct);
+      var reste = CHAMPS.length - n;
+      document.getElementById('pb-manque').textContent = txt(reste > 1 ? 'profil_reste_n' : 'profil_reste_1').replace('%n', reste);
+      bandeau.hidden = false;
+    };
+    var s0 = lire();
+    api('/rest/v1/etudiants?select=' + CHAMPS.join(',') + '&id=eq.' + encodeURIComponent(s0.user.id)).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then(function (rows) {
+      var d = (rows && rows[0]) || {};
+      var n = CHAMPS.filter(function (c) { var v = d[c]; return Array.isArray(v) ? v.length : !!v; }).length;
+      try { window.localStorage.setItem('impact-profil-n', String(n)); } catch (e) { /* rien */ }
+      montrerBandeau(n);
+    }).catch(function () {
+      var n = null;
+      try { n = window.localStorage.getItem('impact-profil-n'); } catch (e) { /* rien */ }
+      if (n !== null) montrerBandeau(+n);
+    });
+  }
 })();

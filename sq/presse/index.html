@@ -1,0 +1,11 @@
+---
+layout: default
+title: "Shtypi i shkruar"
+description: "Artikujt e Impact ESTP: çdo të martë, një artikull për të kuptuar kantieret dhe energjinë që ndërtojnë të nesërmen, shkruar nga studentë inxhinierie."
+rubrique: presse
+---
+{%- if site.rubriques_masquees contains page.rubrique %}
+{% include rubrique-masquee.html %}
+{%- else %}
+{% include pages/presse.html %}
+{%- endif %}

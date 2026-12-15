@@ -81,6 +81,7 @@
     message(msgConnexion, hash.get('error_code') === 'otp_expired' ? txt('lien_expire') : txt('lien_invalide'), 'erreur');
     if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
+  formConnexion.addEventListener('focusin', function () { if (window.ImpactTs) window.ImpactTs.preparer('e-ts'); });
   formConnexion.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var champ = $('e-mail');
@@ -89,9 +90,15 @@
     var bouton = formConnexion.querySelector('button[type="submit"]');
     bouton.disabled = true;
     message(msgConnexion, txt('envoi_en_cours'));
-    sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: { langue: langue, role: 'entreprise' } } })
+    var ts = window.ImpactTs ? window.ImpactTs.jeton('e-ts') : Promise.resolve('');
+    ts.then(function (jt) {
+      var opts = { emailRedirectTo: retour, shouldCreateUser: true, data: { langue: langue, role: 'entreprise' } };
+      if (jt) opts.captchaToken = jt;
+      return sb.auth.signInWithOtp({ email: mail, options: opts });
+    })
       .then(function (r) {
         bouton.disabled = false;
+        if (window.ImpactTs) window.ImpactTs.reset('e-ts');
         if (r.error) {
           var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
           message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
@@ -99,7 +106,7 @@
         }
         message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
       })
-      .catch(function () { bouton.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+      .catch(function () { bouton.disabled = false; if (window.ImpactTs) window.ImpactTs.reset('e-ts'); message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
   });
 
   /* ---------- 2. Demande d'accès ---------- */
@@ -115,6 +122,8 @@
       manque.focus();
       return;
     }
+    var tel = formDemande.elements.telephone.value.trim();
+    if (!/^\+?[0-9 .()-]{8,30}$/.test(tel) || tel.replace(/\D/g, '').length < 8) { message(msgDemande, txt('tel_invalide'), 'erreur'); formDemande.elements.telephone.focus(); return; }
     var site = formDemande.elements.site.value.trim();
     if (site && !/^https?:\/\/\S+\.\S+/i.test(site)) { message(msgDemande, txt('site_invalide'), 'erreur'); formDemande.elements.site.focus(); return; }
     var ligne = {
@@ -122,6 +131,7 @@
       nom_entreprise: formDemande.elements.nom_entreprise.value.trim(),
       contact_nom: formDemande.elements.contact_nom.value.trim(),
       fonction: formDemande.elements.fonction.value.trim(),
+      telephone: tel,
       site: site,
       message: formDemande.elements.message.value.trim()
     };
@@ -133,7 +143,7 @@
       if (r.error) { message(msgDemande, txt('erreur_enregistrement'), 'erreur'); return; }
       prevenir('Demande d\'accès entreprise : ' + ligne.nom_entreprise, {
         'Entreprise': ligne.nom_entreprise, 'Contact': ligne.contact_nom, 'Fonction': ligne.fonction,
-        'E-mail': utilisateur.email || '', 'Site': ligne.site, 'Besoin': ligne.message,
+        'Téléphone': ligne.telephone, 'E-mail': utilisateur.email || '', 'Site': ligne.site, 'Besoin': ligne.message,
         'À faire': 'Supabase > Table Editor > entreprises_comptes : statut, acces_vivier, acces_jusqu_au, entreprise_id'
       });
       charger();
@@ -154,6 +164,14 @@
     sb.from('entreprises_comptes').select('*').eq('id', utilisateur.id).maybeSingle().then(function (r) {
       if (r.error) { etat('erreur'); return; }
       compte = r.data;
+      // Compte élève (créé depuis Mon profil) : pas de demande entreprise dessus, sinon l'élève perd son agenda et ses assos.
+      var eleve = ((utilisateur.user_metadata || {}).role !== 'entreprise') && (!compte || compte.statut !== 'valide');
+      try {
+        if (eleve) window.localStorage.removeItem('impact-role');
+        else window.localStorage.setItem('impact-role', 'entreprise');
+        if (compte && compte.statut === 'valide') window.localStorage.setItem('impact-entreprise-ok', utilisateur.id);
+      } catch (e) { /* rien */ }
+      if (eleve) { $('e-tete-titre').textContent = titreOrigine; etat('eleve'); return; }
       if (!compte) { $('e-tete-titre').textContent = titreOrigine; montrer('demande'); return; }
       $('e-tete-titre').textContent = txt('bonjour').replace('%entreprise%', compte.nom_entreprise || '');
       if (compte.statut === 'refuse') { etat('refuse'); return; }
@@ -174,6 +192,34 @@
       if (fiche) chargerPage(fiche);
     });
   };
+
+  /* ---------- Clé API (onglet Ma page) : créée une fois, affichée une seule fois ---------- */
+  if ($('e-api-creer')) {
+    $('e-api-creer').addEventListener('click', function () {
+      var b = this;
+      var msg = $('e-api-msg');
+      b.disabled = true;
+      msg.hidden = true;
+      sb.rpc('ma_cle_api').then(function (r) {
+        b.disabled = false;
+        if (r.error || !r.data) {
+          msg.textContent = r.error && /trop/.test(r.error.message || '') ? txt('api_trop') : txt('api_erreur');
+          msg.hidden = false;
+          return;
+        }
+        $('e-api-valeur').value = r.data;
+        $('e-api-cle').hidden = false;
+        b.hidden = true;
+        $('e-api-valeur').select();
+      });
+    });
+    $('e-api-copier').addEventListener('click', function () {
+      var v = $('e-api-valeur').value;
+      var ok = function () { $('e-api-msg').textContent = txt('api_copiee'); $('e-api-msg').hidden = false; };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, function () { $('e-api-valeur').select(); });
+      else { $('e-api-valeur').select(); }
+    });
+  }
 
   /* ---------- 4. L'espace client ---------- */
   var libelle = function (liste, v) {
@@ -532,7 +578,57 @@
     $('e-q-vide').hidden = liste.children.length > 0;
   };
 
+  /* ---------- Évènements de l'entreprise (supabase/24-suivre-notifs.sql) ---------- */
+  var msgEv = $('e-ev-msg');
+  var chargerEvts = function (fiche) {
+    sb.from('entreprises_evenements').select('id, titre, debut, fin, lieu').eq('entreprise_id', fiche).eq('statut', 'publie')
+      .gte('fin', new Date().toISOString()).order('debut', { ascending: true }).limit(40).then(function (r) {
+        if (r.error) return; // SQL 24 pas encore collé : le bloc reste caché
+        $('e-evts').hidden = false;
+        var ul = $('e-ev-liste');
+        vider(ul);
+        var fmt = new Intl.DateTimeFormat(document.documentElement.lang || 'fr', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        (r.data || []).forEach(function (x) {
+          var li = el('li', 'ae-evt');
+          var corps = el('div', 'ae-evt-corps');
+          corps.appendChild(el('p', 'ae-evt-t', x.titre));
+          corps.appendChild(el('p', 'ae-evt-q', fmt.format(new Date(x.debut)) + (x.lieu ? ' · ' + x.lieu : '')));
+          li.appendChild(corps);
+          var b = el('button', 'ae-petit-btn', txt('evt_retirer'));
+          b.type = 'button';
+          b.addEventListener('click', function () {
+            if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = txt('evt_confirmer'); return; }
+            sb.from('entreprises_evenements').update({ statut: 'retire' }).eq('id', x.id).then(function () { chargerEvts(fiche); });
+          });
+          li.appendChild(b);
+          ul.appendChild(li);
+        });
+      });
+  };
+  var ficheEvts = '';
+  if ($('e-f-evt')) $('e-f-evt').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var titre = $('e-ev-titre').value.trim(), date = $('e-ev-date').value, h1 = $('e-ev-h1').value, h2 = $('e-ev-h2').value;
+    if (titre.length < 3) { $('e-ev-titre').focus(); return; }
+    if (!date || !h1 || !h2) { (!date ? $('e-ev-date') : !h1 ? $('e-ev-h1') : $('e-ev-h2')).focus(); return; }
+    var d = new Date(date + 'T' + h1), f = new Date(date + 'T' + h2);
+    if (f <= d) f = new Date(f.getTime() + 864e5);
+    var lien = $('e-ev-lien').value.trim();
+    if (lien && !/^https:\/\/[^\s<>"]+$/.test(lien)) { $('e-ev-lien').focus(); return; }
+    var b = ev.target.querySelector('[type="submit"]');
+    b.disabled = true;
+    sb.from('entreprises_evenements').insert({ entreprise_id: ficheEvts, titre: titre, debut: d.toISOString(), fin: f.toISOString(), lieu: $('e-ev-lieu').value.trim(), lien: lien, description: $('e-ev-desc').value.trim() }).then(function (r) {
+      b.disabled = false;
+      if (r.error) { message(msgEv, txt('evt_erreur'), 'erreur'); return; }
+      ev.target.reset();
+      message(msgEv, txt('evt_ok'), 'ok');
+      chargerEvts(ficheEvts);
+    });
+  });
+
   var chargerPage = function (fiche) {
+    ficheEvts = fiche;
+    chargerEvts(fiche);
     $('e-voir-page').href = (racine.getAttribute('data-fiches') || '/entreprises/') + encodeURIComponent(fiche) + '/';
     Promise.all([
       sb.from('entreprises_encarts').select('type, titre, texte, lien, lien_texte, masque').eq('entreprise_id', fiche),
@@ -551,6 +647,25 @@
       $('e-page-stats').textContent = stats.join(' · ');
       afficherQuestions(d.questions);
     }).catch(function () { message(msg, txt('erreur_reseau'), 'erreur'); });
+    // Tableau de bord privé (supabase/22-assos-comptes.sql, mes_stats_entreprise) : 30 jours, tendance sur les 30 jours d'avant.
+    sb.rpc('mes_stats_entreprise').then(function (r) {
+      var x = (r.data || [])[0];
+      if (r.error || !x) return;
+      var poser = function (id, n, avant, ajout) {
+        $(id).textContent = Number(n || 0).toLocaleString(document.documentElement.lang || 'fr');
+        var d = $(id + '-d'), texte = '';
+        if (ajout != null) { if (Number(ajout) > 0) texte = '+' + ajout; }
+        else if (Number(avant) > 0) { var pc = Math.round((Number(n) - Number(avant)) * 100 / Number(avant)); texte = (pc > 0 ? '+' : '') + pc + ' %'; }
+        else if (Number(n) > 0) texte = '';
+        d.textContent = texte;
+        d.className = 'e-stat-d' + (texte.charAt(0) === '+' ? ' e-stat-haut' : texte.charAt(0) === '-' ? ' e-stat-bas' : '');
+      };
+      poser('e-st-vues', x.vues, x.vues_avant);
+      poser('e-st-clics', x.clics, x.clics_avant);
+      poser('e-st-cand', x.candidatures, x.candidatures_avant);
+      poser('e-st-abonnes', x.abonnes, null, x.abonnes_30j);
+      $('e-stats').hidden = false;
+    }).catch(function () { /* SQL 22 pas encore collé */ });
   };
 
   var chargerTout = function () {
@@ -605,7 +720,6 @@
   var entrer = function (session) {
     if (utilisateur && utilisateur.id === session.user.id) return;
     utilisateur = session.user;
-    try { window.localStorage.setItem('impact-role', 'entreprise'); } catch (e) { /* rien */ }
     $('e-qui').textContent = utilisateur.email || '';
     charger();
   };

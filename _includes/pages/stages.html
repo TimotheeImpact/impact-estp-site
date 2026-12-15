@@ -37,6 +37,12 @@
       <button type="button" aria-pressed="{% if v == 'all' %}true{% else %}false{% endif %}" data-filter="{{ v }}">{{ f[1] }} <span class="off-n">{{ n }}</span></button>
       {%- endfor %}
     </div>
+    <div class="filters off-filtres" role="group" aria-label="{{ ts.filtre_duree }}" data-off="duree">
+      <span class="label">{{ ts.filtre_duree }}</span>
+      {%- for f in ts.f_durees %}
+      <button type="button" aria-pressed="{% if f[0] == 'tous' %}true{% else %}false{% endif %}" data-filter="{% if f[0] == 'tous' %}all{% else %}{{ f[0] }}{% endif %}">{{ f[1] }} <span class="off-n"></span></button>
+      {%- endfor %}
+    </div>
     <div class="filters off-filtres" role="group" aria-label="{{ ts.filtre_lieu }}" data-off="zone">
       <span class="label">{{ ts.filtre_lieu }}</span>
       {%- for f in ts.f_zones %}
@@ -54,8 +60,9 @@
       {%- endif %}
     </div>
   </div>
-  <p class="off-compte" id="off-compte" aria-live="polite" data-un="{{ ts.n_1 }}" data-plusieurs="{{ ts.n_n }}" data-aucune="{{ ts.aucune }}" data-reinit="{{ ts.reinit }}">{{ offres.size }} {% if offres.size > 1 %}{{ ts.n_n }}{% else %}{{ ts.n_1 }}{% endif %}</p>
-  <div class="jobs" id="offres-liste">
+  <div class="off-tri-ligne"><p class="off-compte" id="off-compte" aria-live="polite" data-un="{{ ts.n_1 }}" data-plusieurs="{{ ts.n_n }}" data-aucune="{{ ts.aucune }}" data-reinit="{{ ts.reinit }}">{{ offres.size }} {% if offres.size > 1 %}{{ ts.n_n }}{% else %}{{ ts.n_1 }}{% endif %}</p>
+  <label class="off-tri"><span class="visually-hidden">{{ ts.tri }}</span><select id="off-tri"><option value="pertinence">{{ ts.tri_pertinence }}</option><option value="recentes">{{ ts.tri_recentes }}</option></select></label></div>
+  <div class="jobs jobs-compacts" id="offres-liste" data-details="{{ ts.details }}" data-moins="{{ ts.moins }}">
     {%- for o in offres_impact %}
     {% include offre-stage.html offre=o %}
     {%- endfor %}
@@ -66,6 +73,10 @@
     {%- endfor %}
     {%- endfor %}
   </div>
+  {%- if site.supabase_url != "" %}
+  {%- comment -%} Offres envoyées par les entreprises via l'API (supabase/17-api-offres.sql), ajoutées par offres-api.js. {%- endcomment -%}
+  <script type="application/json" id="offres-api-config">{"url": {{ site.supabase_url | jsonify }}, "cle": {{ site.supabase_cle | jsonify }}, "logos": {{ '/assets/img/logos/' | relative_url | jsonify }}, "fiches": {{ p | append: '/entreprises/' | relative_url | jsonify }}, "contact": {{ p | append: '/contact/' | relative_url | jsonify }}, "textes": {"voir": {{ t.offre.voir | jsonify }}, "postuler": {{ t.offre.postuler | jsonify }}, "debut": {{ t.offre.debut | jsonify }}, "badge": {{ ts.badge_direct | jsonify }}, "types": {{ ts.f_types | jsonify }}}, "entreprises": { {%- for e in site.entreprises -%}{{ e.slug | jsonify }}:{"nom":{{ e.nom | jsonify }},"logo":{{ e.logo | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%} }}</script>
+  {%- endif %}
   {%- if offres_jt.size > 0 %}
   <p class="off-jt">{% capture d %}{% include date-fr.html date=jt.releve %}{% endcapture %}{{ ts.jt_note | replace: "%date%", d }} <a href="{{ jt.lien }}">{{ ts.jt_tout }}</a></p>
   {%- endif %}
@@ -169,8 +180,9 @@
   </div>
 </div></details>
 
-{%- if site.entreprises.size > 0 %}
-{% include fold-ouvre.html id="entreprises" label=t.stages.entreprises_label titre=t.stages.entreprises_titre compte=site.entreprises.size %}
+{%- include entreprises-visibles.html -%}
+{%- if ent_nb > 0 %}
+{% include fold-ouvre.html id="entreprises" label=t.stages.entreprises_label titre=t.stages.entreprises_titre compte=ent_nb %}
   <p class="fold-intro">{{ t.stages.entreprises_intro }}</p>
   {% include entreprises-grille.html %}
 </div></details>

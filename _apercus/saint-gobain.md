@@ -1,0 +1,21 @@
+---
+title: "Saint-Gobain sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Saint-Gobain sur Impact ESTP."
+nom: "Saint-Gobain"
+de_nom: "de Saint-Gobain"
+nom_complet: ""
+secteur: "Matériaux et construction durable"
+ou: "France et international"
+site_web: "https://www.saint-gobain.com/fr"
+logo: "saint-gobain.png"
+presentation: "Les matériaux, c'est là que se joue la construction durable. Trois épisodes pour montrer aux élèves de l'ESTP la stratégie du groupe, l'innovation et les métiers d'ingénieur chez Saint-Gobain. Des vidéos que vous pouvez aussi reprendre sur vos réseaux et votre site carrières."
+tag_lieu: "Chez Saint-Gobain"
+titre_episodes: "La construction durable, racontée par ceux qui la font"
+episodes:
+  - titre: "Bâtir le monde de demain"
+    poste: "Benoit Bazin, directeur général"
+  - titre: "Inventer les matériaux bas carbone"
+    poste: "Ingénieur(e) recherche et développement"
+  - titre: "De l'ESTP à Saint-Gobain"
+    poste: "Ancien(ne) de l'ESTP"
+---

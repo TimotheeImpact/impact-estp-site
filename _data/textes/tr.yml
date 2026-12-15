@@ -1,0 +1,2318 @@
+# Textes d'interface en Türkçe (traduits depuis l'anglais, mêmes clés que fr.yml).
+commun:
+  parametres: Ayarlar
+  langue: Dil
+  theme: Tema
+  sombre: Koyu
+  clair: Açık
+  reglages:
+    notifs: Bildirimler
+    mes_assos: Kulüplerim
+    deconnexion: Çıkış yap
+    oui: Açık
+    non: Kapalı
+    compte: Hesabım
+    connexion: Giriş yap
+    installer: Uygulamayı yükle
+    guide: Turu yeniden izle
+    contact: İletişim
+    confidentialite: Gizlilik
+  reglages_compte: Hesap ayarları
+  aller_contenu: İçeriğe geç
+  accueil_alt: Impact ESTP, ana sayfa
+  nav_principale: Ana menü
+  groupe_impact: Groupe Impact
+  mon_profil: Profilim
+  menu: Menü
+  menu_fermer: Menüyü kapat
+  langue_choisir: Dili değiştir
+  mode_sombre: Koyu mod
+  langues:
+    fr: Français
+    en: English
+    it: Italiano
+    de: Deutsch
+    es: Español
+    pt: Português
+    tr: Türkçe
+    sq: Shqip
+    hi: हिन्दी
+    pl: Polski
+  voir_interviews: Röportajları izle
+  toutes_interviews: Tüm röportajlar
+  retour_accueil: Ana sayfaya dön
+  rejoindre_vivier: Yetenek havuzuna katıl
+  rejoins_vivier: Impact yetenek havuzuna katıl
+  tu_cherches_stage: Staj mı arıyorsun?
+  bientot: Yakında
+  bientot_majuscules: YAKINDA
+  afficher_masquer: Bu bölümü göster veya gizle
+  et: ve
+  par: 'Yazan:'
+  la_redaction: editör ekibi
+  min_lecture: dk okuma
+  nos_regles: "<b>Kurallarımız.</b> Her rakamın kaynağı vardır, her alıntı röportaj yapılan kişi tarafından kontrol edilir ve bir şirketin finanse ettiği her içerik bu şekilde belirtilir."
+  articles_en_francais: Makalelerimiz Fransızca yazılır.
+  mois: Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
+  premier_du_mois: '1'
+  mois_courts: Oca,Şub,Mar,Nis,May,Haz,Tem,Ağu,Eyl,Eki,Kas,Ara
+pied:
+  cartouche: Künye
+  ecole: Okul
+  ecole_v: ESTP Paris
+  format: Format
+  format_v: Video röportajlar
+  indice: Revizyon
+  maj: Güncelleme tarihi
+  contact: İletişim
+  flux: RSS akışı
+  mentions: Yasal bilgiler
+  confidentialite: Gizlilik
+  qr_alt: impact.estp Instagram hesabının QR kodu
+  qr_texte: "Impact ESTP'yi Instagram'da takip etmek için tara."
+  pour_entreprises: Şirketler için
+carte:
+  a_venir: Çekim yakında
+  nouveau: Yeni
+  post_prod: Kurguda
+  duree: 'Süre:'
+  en_studio: Stüdyoda
+  partenaire: Ücretli iş birliği
+  francais: Fransızca
+  italien: İtalyanca
+fil_reels:
+  aria: Reels akışı
+  voir_interview: Röportaj
+  voir: İzle
+  postuler: Başvur
+  son_on: Sesi aç
+  son_off: Sesi kapat
+  partager: Paylaş
+  copie: Bağlantı kopyalandı
+  glisse: Daha fazlası için yukarı kaydır
+  tout_voir: Tüm reels'leri izle
+  jaime: Beğen
+  commentaires: Yorumlar
+  enregistrer: Kaydet
+  ecrire: Yorum ekle…
+  publier: Paylaş
+  aucun: Henüz yorum yok
+  attente: Beklemede
+  connexion: Tepki vermek için giriş yap
+  se_connecter: Giriş yap
+  supprimer: Sil
+  signaler: Bildir
+  signale: Bildirildi
+  fermer: Kapat
+  erreur: Daha sonra tekrar dene
+accueil:
+  reels:
+    label: Videoda
+    titre: Birkaç saniyede Impact
+    son_on: Sesi aç
+    son_off: Sesi kapat
+    liste:
+    - fichier: reel-pascale-commun
+      lien: "/interviews/pascale-commun-aecon/"
+      titre: Pascale Commun, 35 yıllık büyük projeler
+    - fichier: reel-dunkerque
+      lien: "/interviews/s3d-spad-directeur-general/"
+      titre: Dunkerque'in cesur hamlesi
+    - fichier: reel-podcast
+      lien: "/podcast/"
+      titre: Podcast yayında
+  sondage:
+    label: Haftanın sorusu
+    connexion: Öğrenci hesabınla oy ver →
+    forum: Forumda tartış →
+    reponses: "%n yanıt"
+    une: 1 yanıt
+    premiers: İlk yanıtlayanlardan ol.
+    merci: Teşekkürler, oyun sayıldı! Değiştirebilirsin.
+    erreur: Oyun kaydedilemedi. Birazdan tekrar dene.
+  label: İnşaat ve enerjinin öğrenci medyası
+  titre: Mühendislik, <em>onu yapanların ağzından.</em>
+  lede: İnşaat ve enerji sektöründen yöneticiler, mühendisler ve girişimcilerle video röportajlar. Stajını ve kariyerini gerçekte nasıl olduğunu bilerek seçmen için.
+  btn_stage: Staj bul
+  compte_titre: Ders programın, kulüplerin, ilanların.
+  compte_sous: Hepsi tek bir yerde.
+  compte_btn: Hesabımı oluştur
+  info_tag: Son dakika
+  info_titre: Ya röportajı sen yapsan?
+  info_texte: Impact ESTP'de röportaj verilmez. <b>Röportajı sen yaparsın.</b>
+  info_roles: "<b>Ekip arıyoruz:</b> çekim ve kurgu, sosyal medya, iş birlikleri… ya da kendi rolünü yarat ;)"
+  info_btn: Ekibe katıl
+  nouvelle: Yeni röportaj
+  prochain_evt: Sıradaki etkinlik
+  voir_agenda: Takvimde gör
+  regarder: İzle
+  chiffres_aria: Rakamlarla Impact ESTP
+  micro: Mikrofonumuza konuk oldular
+  micro_aria: Konuklarımızın şirketleri
+  dernieres_label: Video röportajlar
+  dernieres_titre: Son röportajlar
+  dernieres_texte: '25 ila 50 dakikalık filtresiz sohbet: konuğun kariyer yolu, gerçek projeler ve kararsız bir öğrenciye söyleyecekleri.'
+  youtube_texte: Yayınlanan tüm röportajlarımız Impact ESTP kanalında.
+  youtube_go: Kanalı aç
+  bientot_label: Yakında Impact'te
+  bientot_prod_1: kurgudaki röportaj
+  bientot_prod_n: kurgudaki röportajlar
+  bientot_venir_1: yaklaşan çekim
+  bientot_venir_n: yaklaşan çekimler
+  voir_montage: Kurgudaki röportajları gör
+  voir_venir: Yaklaşan çekimleri gör
+  presse_label: Yazılı basın
+  presse_titre: Sektörü anla
+  presse_texte: yarını inşa eden şantiyeleri ve enerjiyi anlamak için, mühendislik öğrencilerinin yazdığı bir makale.
+  presse_tous: Tüm makaleler
+  presse_decouvrir: Makalelerimizi keşfet
+  presse_bientot: 'İlk makale %date% tarihinde: açıklamalar, meslekler, tartışmalar ve röportajlarımızın devamı.'
+  presse_bientot_sans_date: 'Yazı ekibi ilk makalesini hazırlıyor: açıklamalar, meslekler, tartışmalar ve röportajlarımızın devamı.'
+  portes_label: Impact ile
+  portes_titre: Bize katılmanın üç yolu
+  porte1_label: Öğrenci veya yeni mezun
+  porte1_titre: Staj havuzuna katıl
+  porte1_texte: Röportaj yaptığımız şirketler işe alım yapıyor. Profilini bırak, sana uygun ilanları gönderelim.
+  porte1_go: Profilimi bırak
+  porte2_label: Şirket
+  porte2_titre: Geleceğin mühendisleriyle konuş
+  porte2_texte: 'Röportajlar, şantiyelerinde çekilen seriler, önceden seçilmiş stajyerler: birlikte çalışalım.'
+  porte2_go: Impact ile çalış
+  porte3_label: ESTP öğrencisi
+  porte3_titre: Ekibe katıl
+  porte3_texte: 'Kurgu, çekim, yazı, sosyal medya, iş geliştirme: motive birinci sınıf öğrencileri arıyoruz.'
+  porte3_go: Başvur
+interviews:
+  label: Video röportajlar
+  titre: İnşaatı ve enerjiyi hayata geçirenler
+  intro: '25 ila 50 dakikalık filtresiz sohbet: konuğun kariyer yolu, gerçek projeler ve kararsız bir öğrenciye söyleyecekleri.'
+  micro_lien: Röportaj vermek ister misin?
+  liste_aria: Röportaj listesi
+  statut: Durum
+  statut_aria: Duruma göre filtrele
+  toutes: Tümü
+  publiees: Yayınlandı
+  langue: Dil
+  langue_aria: Dile göre filtrele
+  theme: Tema
+  theme_aria: Temaya göre filtrele
+  tous: Tümü
+  interview_1: röportaj
+  interview_n: röportaj
+  aucune: Bu seçim için röportaj yok
+  tous_statuts: Yaklaşan röportajları da göster
+  youtube_btn: Tüm videolar ve Shorts YouTube'da
+  signaler: Bildirmek istediğin bir şey mi var? Kurgu, görüntü hakları, bir videodaki hata… <a href="%lien%">buradan</a> bize haber ver.
+interview:
+  postuler_label: Kariyer
+  postuler_titre: "%entreprise% şirketine katılmak ister misin?"
+  postuler_texte: 'CV''ni ve kendinle ilgili birkaç kelimeyi gönder: başvurunu %entreprise% şirketine iletelim.'
+  postuler_btn: "%entreprise% şirketine başvur"
+  postuler_offres: İlanlarını gör (%n%)
+  label: Video röportaj
+  partenaire: "<b>Ücretli iş birliği.</b> Bu içerik %entreprise% ile ücretli bir iş birliği kapsamında üretildi."
+  une_entreprise: bir şirket
+  lire: 'Videoyu oynat:'
+  note_lecteur: Video, oynat'a bastığında YouTube'dan yüklenir.
+  voir_youtube: YouTube'da izle
+  chapitres: Bölümler
+  bientot_en_ligne: Yakında yayında
+  a_lire: Daha fazlası için
+  fiche_aria: Röportaj bilgileri
+  invite: Konuk
+  linkedin: LinkedIn profili
+  poste: Pozisyon
+  entreprise: Şirket
+  theme: Tema
+  format: Format
+  langue: Dil
+  duree: Süre
+  publiee_le: Yayın tarihi
+  l_entreprise: Şirket
+  voir_fiche: Sayfayı gör
+  autres_label: Sırada
+  autres_titre: Diğer röportajlar
+  article_label: Makale
+  article_lecture: "%n% dk okuma"
+  bref_label: Kısaca
+  bref_titre: Meslek kısaca
+  bref_metier: Meslek
+  bref_parcours: Kariyer yolu
+  bref_conseils: Tavsiyeler
+entreprise:
+  label: Şirket
+  fun_fact: Biliyor muydun?
+  fun_fact_source: Kaynak
+  l_interview: Röportaj
+  les_interviews: Röportajlar
+  a_lire: Daha fazlası için
+  stages: Stajlar ve işler
+  pas_offre: "%nom% şirketinde şu an yayında ilan yok. Impact yetenek havuzuna katıl: aradığına uyan bir ilan çıktığında önce sana gönderelim."
+  bientot: "%nom% şirketinde yakında %type% ilanları açılacak (VIE: genç mezunlar için Fransız uluslararası gönüllülük programı). İlk sen haberdar olmak için Impact yetenek havuzuna katıl."
+  fiche_aria: Şirket bilgileri
+  secteur: Sektör
+  ou: Nerede
+  site_web: Web sitesi
+  wikipedia: Vikipedi
+  lire_wikipedia: Vikipedi sayfasını oku
+  invites_linkedin: LinkedIn'de konuklarımız
+  sur_impact: Impact'te
+  interview_1: röportaj
+  interview_n: röportaj
+  article_1: makale
+  article_n: makale
+  offre_1: ilan
+  offre_n: ilan
+  precedente: Önceki şirket
+  suivante: Sonraki şirket
+  nav_aria: Şirketlere göz at
+offre:
+  postuler: Başvur
+  voir: İlanı gör
+  voir_jobteaser: JobTeaser'da gör
+  postuler_vivier: Yetenek havuzu üzerinden başvur
+  pdf: İlanın tamamı (PDF)
+  debut: 'Başlangıç:'
+stages:
+  label: Stajlar ve ilk işler
+  titre: İnşaat ve enerjide stajlar ve işler
+  intro: İnşaat ve enerjide stajlar, çıraklık ve ilk işler. Filtrele, tıkla, başvur.
+  filtre_type: Tür
+  filtre_lieu: Konum
+  filtre_region: Bölge
+  toutes_regions: Fransa'nın tüm bölgeleri
+  f_types:
+    tous: Tümü
+    stage: Staj
+    alternance: Çıraklık (iş-okul)
+    emploi: İş
+  f_zones:
+    tous: Her yer
+    idf: Paris bölgesi
+    regions: Fransa'nın geri kalanı
+    etranger: Yurt dışı
+  tri: Sırala
+  tri_pertinence: İlgi düzeyi
+  tri_recentes: En yeni
+  filtre_duree: Süre
+  f_durees:
+    tous: Tümü
+    court: 6 aydan kısa
+    six: 6 ay
+    long: Daha uzun
+  details: Ayrıntılar
+  moins: Daha az
+  recherche_offres: Bir meslek, bir şirket, bir şehir…
+  recherche_offres_aria: İlanlarda ara
+  offres_aria: Staj ve iş ilanları
+  n_1: ilan
+  n_n: ilan
+  aucune: Bu seçime uyan ilan yok.
+  reinit: Tümünü göster
+  badge_impact: Impact ilanı
+  badge_direct: Doğrudan şirketten
+  jt_badges:
+    ciblee: ESTP'ye özel
+    partenaire: ESTP ortağı
+    reseau: Okul ağı
+  jt_note: 'JobTeaser ilanları ESTP hesabınla açılır. Sayım tarihi: %date%.'
+  jt_tout: Hepsini JobTeaser'da gör
+  vivier_label: Yetenek havuzu
+  vivier_titre: Impact yetenek havuzuna katıl
+  vivier_intro: 'Röportaj yaptığımız şirketler stajyer ve genç mühendis arıyor. Profilini bize bırak: uygun bir ilan çıkınca önce sana gönderelim.'
+  etape1: Formu bir dakikada doldurursun. Ücretsizdir.
+  etape2: Aradığına uyan bir staj, çıraklık veya iş ilanı olduğunda seninle iletişime geçeriz.
+  etape3: Profilinin şirkete gösterilip gösterilmeyeceğine sen karar verirsin. Onayın olmadan hiçbir şey paylaşılmaz.
+  bientot_espace: Öğrencilerin üyelere özel bir alanda paylaştığı staj deneyimleri ve anonim şirket yorumları.
+  ouverture: Kayıtlar çok yakında açılıyor.
+  offres_label: Şirket ilanları
+  offres_titre: Staj ilanları
+  offres_intro: 'İnşaat ve enerjide stajlar, çıraklık ve ilk işler: önce Impact''in bulduğu ilanlar, sonra ESTP''nin JobTeaser''da yayınladıkları.'
+  offres_vide: İlk ilanlar burada yayınlanacak. Onları ilk sen almak için yetenek havuzuna katıl
+  offres_vide_date: ''
+  offres_impact_titre: Impact ilanları
+  offres_impact_intro: Kendimiz bulduğumuz ilanlar, çoğu zaman mikrofonumuza konuk olan şirketlerden.
+  jt_titre: JobTeaser'daki ESTP ilanları
+  jt_intro: Okul ilanlarını JobTeaser'da üç kategoride yayınlıyor.
+  jt_nombre: ilan
+  jt_btn: İlanları JobTeaser'da gör
+  jt_acces: ESTP hesabınla giriş yap.
+  jt_releve: Rakamlar %date% tarihinde kontrol edildi.
+  jt_vide: 'Bu ilanların hiçbiri henüz burada yayında değil: şirketlerin onayını bekliyoruz.'
+  jt_cats:
+    ciblee:
+      titre: Hedefli ilanlar
+      texte: Şirket özellikle bir ESTP adayı arıyor.
+    partenaire:
+      titre: Ortak ilanları
+      texte: Okulun ortak şirketlerinden biri tarafından yayınlandı.
+    reseau:
+      titre: Okul ağı ilanları
+      texte: ESTP mezunları ve öğrencileri tarafından yayınlandı.
+  recrutez: "<b>İşe alım mı yapıyorsun?</b> Staj, çıraklık veya iş ilanını bize gönder: burada yayınlayalım ve yetenek havuzundaki uygun profillere iletelim."
+  proposer_offre: İlan öner
+  entreprises_label: Başvurmadan önce
+  entreprises_titre: Şirketleri keşfet
+  entreprises_intro: 'Her sayfa röportajlarımızı, makalelerimizi ve şirketin ilanlarını bir araya getirir: mülakata ne konuştuğunu bilerek girmen için gereken her şey.'
+  faq_label: Sorular
+  faq_titre: Sık sorulan sorular
+  faq:
+  - q: Ücretli mi?
+    r: Hayır. Yetenek havuzu öğrenciler ve yeni mezunlar için ücretsizdir ve hep öyle kalacak.
+  - q: Bilgilerimi kim görüyor?
+    r: Yalnızca Impact ESTP ekibi. Bir şirket profilini ancak o ilan için evet dediysen alır.
+  - q: ESTP'de değilim. Kayıt olabilir miyim?
+    r: Evet. Yetenek havuzu, okulu ne olursa olsun inşaat, altyapı veya enerjiyi hedefleyen tüm öğrencilere açıktır.
+  - q: Kaydımı nasıl silerim?
+    r: "%email% adresine yaz, bilgilerini silelim."
+formulaire:
+  ton_profil: Profilin
+  ecole: Okul
+  choisis_ecole: Okulunu seç
+  si_autre: Başka bir okulsa hangisi?
+  annee: Sınıf
+  choisis: Seç
+  annees:
+  - v: 1re année
+    l: 1. sınıf
+  - v: 2e année
+    l: 2. sınıf
+  - v: 3e année
+    l: 3. sınıf
+  - v: 4e année
+    l: 4. sınıf
+  - v: 5e année
+    l: 5. sınıf
+  - v: Césure
+    l: Ara yıl
+  - v: Jeune diplômé
+    l: Yeni mezun
+  - v: "Alumni"
+    l: "Mezun (ESTP)"
+  annees_equipe:
+  - v: 1re année
+    l: 1. sınıf
+  - v: 2e année
+    l: 2. sınıf
+  - v: 3e année
+    l: 3. sınıf
+  - v: 4e année ou plus
+    l: 4. sınıf veya üstü
+  specialite: Uzmanlık
+  specialites:
+  - v: Bâtiment
+    l: Bina
+  - v: Travaux publics
+    l: Altyapı
+  - v: Génie civil
+    l: İnşaat mühendisliği
+  - v: Énergie
+    l: Enerji
+  - v: Génie mécanique et électrique
+    l: Makine ve elektrik mühendisliği
+  - v: Topographie et géomatique
+    l: Harita ve geomatik
+  - v: Mimarlık
+    l: Mimarlık
+  - v: Urbanisme et aménagement
+    l: Şehir ve bölge planlama
+  - v: Autre
+    l: Diğer
+  je_cherche: Aradığım
+  recherches:
+  - v: "Stage 1A"
+    l: "1. yıl stajı (6 hafta)"
+  - v: "Stage 2A"
+    l: "2. yıl stajı (9 hafta)"
+  - v: "TFE"
+    l: "Bitirme projesi (TFE)"
+  - v: Alternance
+    l: Bir çıraklık
+  - v: Premier emploi
+    l: İlk iş
+  - v: Être informé
+    l: Sadece haberdar olmak
+  dispo: Şu tarihten itibaren uygun
+  dispo_exemple: Haziran 2027
+  email: E-posta
+  email_exemple: ad.soyad@okul.edu
+  consent_vivier: Impact ESTP'nin bana ilan göndermek için bu bilgileri, <a href="%lien%">gizlilik politikasında</a> açıklandığı şekilde saklamasını kabul ediyorum. İstediğim zaman silinmesini isteyebilirim.
+  nom: Ad soyad
+  ta_candidature: Başvurun
+  envies: İlgilendiğim alanlar
+  envies_liste:
+  - v: Montage vidéo
+    l: Video kurgu
+  - v: Tournage
+    l: Çekim
+  - v: Écriture
+    l: Yazı
+  - v: Réseaux sociaux
+    l: Sosyal medya
+  - v: Partenariats
+    l: İş birlikleri
+  un_mot: Kendinden birkaç kelime
+  cv: CV (isteğe bağlı)
+  lettre: Ön yazı (isteğe bağlı)
+  fichiers: PDF veya Word, dosya başına en fazla 5 MB.
+  consent_equipe: Impact ESTP'nin başvuruma yanıt vermek için bu bilgileri kullanmasını kabul ediyorum (<a href="%lien%">gizlilik</a>).
+  envoyer_candidature: Başvurumu gönder
+  candidatures_bientot: Başvurular çok yakında açılıyor.
+  fichier_trop_gros: Bir dosya 5 MB'tan büyük. Daha küçük bir PDF olarak kaydedip tekrar dene.
+  piece_1: Ek 1 (isteğe bağlı)
+  piece_2: Ek 2 (isteğe bağlı)
+  pieces_jointes: PDF, Word, PowerPoint, Excel veya görsel, dosya başına en fazla 5 MB.
+  ton_message: Mesajın
+  objet: Konu
+  objets:
+  - rubrique: presse
+    v: Presse écrite - proposition de sujets
+    l: Yazılı basın - konu fikirleri
+  - v: Lancer Impact dans mon école
+    l: Okulumda Impact'i başlatmak
+  - v: Partenariat entreprise
+    l: Şirket iş birliği
+  - v: Stage
+    l: Staj
+  - v: Candidature spontanée
+    l: Açık başvuru
+  - v: Proposer une offre de stage
+    l: Staj ilanı önermek
+  - v: Mentorat
+    l: Mentor önermek (mentorluk)
+  - v: Proposer un invité pour une interview
+    l: Röportaj için konuk önermek
+  - v: Être interviewé
+    l: Röportaj vermek
+  - v: Proposer un évènement
+    l: Takvime etkinlik önermek
+  - v: Organiser un évènement avec Impact
+    l: Impact ile etkinlik düzenlemek
+  - v: Signaler un problème
+    l: Sorun bildirmek (video, kurgu, haklar)
+  - v: Autre demande
+    l: Diğer talep
+  structure: Okul veya şirket
+  consent_contact: Impact ESTP'nin mesajıma yanıt vermek için bu bilgileri kullanmasını kabul ediyorum (<a href="%lien%">gizlilik</a>).
+  envoyer: Gönder
+  contact_ferme: Form çok yakında açılıyor. Bu arada bize e-posta gönder.
+  ecoles_libelles:
+    Autre INSA: Diğer INSA
+    Université de technologie (UTC, UTT, UTBM): Teknoloji üniversitesi (UTC, UTT, UTBM)
+    Université (licence, master): Üniversite (lisans, yüksek lisans)
+    École à l'étranger: Yurt dışında okul
+    Autre école: Diğer okul
+  ecoles_groupes:
+    Construction, génie civil et architecture: İnşaat, inşaat mühendisliği ve mimarlık
+    Énergie et environnement: Enerji ve çevre
+    Écoles d'ingénieurs généralistes: Genel mühendislik okulları
+    Université et formations techniques: Üniversite ve teknik programlar
+    Autres: Diğer
+presse:
+  label: Yazılı basın
+  titre: Yarını inşa eden şantiyeleri ve enerjiyi anlamak
+  intro: 'Mühendislik öğrencileri tarafından yazıldı. Röportajların ötesinde sektörü açıklıyor ve sorguluyoruz: büyük projeler, enerji, sürdürülebilir yapı, inovasyon ve meslekler.'
+  bref_aria: Bir bakışta yazılı basınımız
+  rendezvous: Sıklık
+  premier: İlk makale
+  format: Format
+  format_v: 600 ila 1.000 kelime
+  rubriques: Bölümler
+  rubriques_v: "%n% tema, 4 format"
+  articles_label: Oku
+  articles_titre: Makaleler
+  rubrique: Section
+  rubrique_aria: Bölüme göre filtrele
+  toutes: Tümü
+  vide: İlk makale %date% tarihinde çıkıyor.
+  vide_sans_date: 'Yazı ekibi ilk makalesini hazırlıyor, tek bir hedefle: her ay yeni bir makale.'
+  formats_label: Makalelerimiz
+  formats_titre: Dört makale türü
+  formats_intro: 'Yazı ekibi sırayla yayınlanan dört tür makale yazar: ayda bir, yani her tür dört ayda bir geri gelir.'
+  semaine: Tür
+  rubriques_label: Konularımız
+  rubriques_titre: Beş bölüm
+  redaction_label: Yazı ekibi
+  redaction_titre: Öğrenciler için yazan öğrenciler
+  ecris: "<b>Impact için yaz.</b> Öğrenci, mezun ya da öğretmen: bir köşe yazısı ya da Fransa'da veya yurt dışındaki staj hikâyeni öner."
+  proposer: Konu öner
+  charte: Tüzüğümüz
+  charte_points:
+  - "<b>Her rakamın kaynağı vardır</b>, kaynağa bağlantıyla."
+  - "<b>Her alıntı</b>, yayından önce söyleyen kişi tarafından kontrol edilir."
+  - "<b>Açık bir dil</b>, öğretici ve açıklanmamış jargon olmadan."
+  - "<b>Gizli ücretli içerik yok</b>: bir ortağın finanse ettiği makale «İş birliği» etiketi taşır."
+  - "<b>Telifsiz görseller</b> veya şirketin sağladığı görseller, her zaman kaynak belirtilerek."
+article:
+  partenaire: "<b>İş birliği.</b> Bu makale ücretli bir iş birliği kapsamında hazırlandı"
+  avec: ile
+  vivier: "<b>Bu sektörde staj mı arıyorsun?</b> Profilini Impact yetenek havuzuna bırak: sana uyan ilanları gönderelim."
+  vivier_aria: Staj havuzu
+  video: Video röportaj
+entreprises:
+  creer_compte: Şirket hesabı oluştur
+  label: Şirketler
+  titre: Impact'teki inşaat ve enerji şirketleri
+  intro: Mikrofonumuza konuk olan şirketler, ortaklarımız ve ilanlarını paylaştıklarımız, staj arayan öğrencilerle birlikte.
+  annuaire_label: Impact'teler
+  annuaire_titre: Impact'teki şirketler
+  annuaire_intro: Birlikte çekim yaptığımız şirketler, ortaklarımız ve ilanlarını paylaştıklarımız. Her birinin röportajları ve ilanlarıyla kendi sayfası var.
+  offres_label: Tekliflerimiz
+  offres_titre: Impact ile çalışmak
+  confiance: "<b>Bize güveniyorlar.</b> Kaufman &amp; Broad, şantiyelerinden birinde Ekim ve Kasım 2026'da çekilen 3 videoluk bir Pack Chantier'i bize emanet etti. Eiffage Route, Kasım başında teknik direktörüyle bir stüdyo röportajını bize emanet etti."
+  avis_label: Görüşler
+  avis_titre: Konuklarımız ne diyor
+  voir_son_interview: Röportajını izle
+  citation_traduite: Fransızcadan çevrilmiş görüş.
+  methode_label: Yöntem
+  methode_titre: Nasıl işliyor
+  etapes:
+  - t: İlk görüşme
+    p: Ne göstermek istediğini ve kimi işe almak istediğini anlamak için 15 dakika.
+  - t: Net bir teklif
+    p: İhtiyacına göre format, takvim ve fiyat teklifi.
+  - t: Çekim ve yayın
+    p: Çekiyor, kurguluyor ve YouTube, LinkedIn ve sitede yayınlıyoruz.
+  parlons: "<b>Projeni konuşalım.</b> Ne aradığını anlat, hızla dönelim."
+  ecrire: Bize yaz
+  proposer_offre: Staj ilanı önermek
+  bandeau: "<b>Şirket misin?</b> Mesleklerini mühendislik öğrencilerine nasıl tanıtacağını ve Impact ile nasıl işe alım yapacağını keşfet."
+  bandeau_btn: Impact ile çalış
+groupe:
+  label: Groupe Impact · Ulusal ağ
+  titre: Impact okuluna geliyor
+  intro: ESTP Paris'te doğan Impact ulusal bir ağ olmak istiyor. Groupe Impact ile konsepti başka okul ve üniversitelere taşıyor, her ekibin röportajlarını ve podcast'lerini başlatmasına yardım ediyoruz.
+  projet_aria: Projen
+  hook_label: Ya sen olsaydın?
+  hook_q: Gelecekteki yöneticinle röportaj yapmak istiyorsun ama nasıl yapacağını bilmiyor musun?
+  hook_texte: 'Bize ulaş, okulunda Impact ağını birlikte kuralım: öğrenci medyanı başlatman için yöntemi, araçları ve ağı veriyoruz.'
+  lancer: Okulumda Impact'i başlatmak
+  instagram: Instagram'dan mesaj at
+  apport_label: Sana neler sunuyoruz
+  apport_titre: Medyanı başlatmak için gereken her şey
+  apports:
+  - l: Yöntem
+    t: Konukları bulmak ve ikna etmek
+    p: Doğru profilleri bulmak, onlara yazmak, soruları hazırlamak ve samimi bir röportaj yürütmek.
+  - l: Video ve podcast
+    t: Podcast'lerini başlat
+    p: 'Ekipman, çekim, ses ve kurgu: başlangıç bütçesi olmadan okulunun podcast''ini veya kanalını kurmana yardım ediyoruz.'
+  - l: Ağ
+    t: Ulusal bir marka ve ağ
+    p: Impact markası, ortak yayın ve okullar arasında paylaşılan konuklar ve ortak şirketler.
+  etapes_label: Nasıl işliyor
+  etapes_titre: Başlamak için üç adım
+  etapes:
+  - t: Konuşalım
+    p: Okulunu ve projeni tanımak için 15 dakikalık ilk görüntülü görüşme.
+  - t: Ekibini kurarsın
+    p: İki üç motive öğrenci yeter. Size Impact yöntemini öğretiyoruz.
+  - t: İlk röportaj
+    p: İlk bölümünü birlikte hazırlayıp yayınlıyoruz, sonra yoluna kendin devam ediyorsun.
+  reseau_label: Groupe Impact'te olanlar
+  reseau_titre: Bugünkü ağ
+  estp_lieu: ESTP Paris, Cachan kampüsü
+  drapeau_italien: İtalyan bayrağı
+  italia_texte: İtalyanca röportajlar, Maggiore Gölü
+  italia_go: İtalyanca röportajları izle
+  ton_ecole: Senin okulun?
+  ton_ecole_texte: Okulunda Impact'i başlatmak için bize yaz
+apropos:
+  label: Hakkımızda
+  titre: Sektörü olduğu gibi, onu yapanlar aracılığıyla göstermek
+  intro: Impact ESTP, inşaat ve enerjiye adanmış ilk öğrenci medyasıdır.
+  pourquoi_titre: Neden Impact
+  pourquoi:
+  - Öğrencilerden pek tanımadıkları bir sektöre bağlanmaları isteniyor, üstelik onlara sektörün yalnızca bir yüzü gösteriliyor. Oysa inşaat ve enerji meslekleri son derece çeşitli.
+  - 'Mart 2026''da ESTP Paris öğrencileri bunu değiştirmek için Impact''i kurdu: sektörü yapan yöneticiler, mühendisler ve girişimcilerle 25 ila 50 dakikalık filtresiz video röportajlar. Bir broşür değil, öğrencilerin gerçekten sorduğu sorularla gerçek bir sohbet.'
+  - O zamandan beri NGE, VNF, Autodesk veya Aecon gibi şirketlerden konuklar, Fransa'da ve yurt dışında, Fransızca ve İtalyanca röportajlarla mikrofonumuza geldi.
+  estp_label: Okulumuz
+  estp_titre: Kısaca ESTP
+  estp:
+  - 'ESTP, inşaat alanında Fransa''nın önde gelen mühendislik okuludur. 1891''de Léon Eyrolles tarafından kurulan ve 1921''den beri devletçe tanınan okul, bina, altyapı ve enerji alanında mühendis ve yöneticileri altı kampüste yetiştirir: Cachan, Paris, Dijon, Troyes, Orléans ve Aix-en-Provence.'
+  - Bugün 50.000'den fazla mezun sektörde çalışıyor ve ESTP Alumni derneğinde bir araya geliyor.
+  estp_site: https://www.estp.fr/en/home-page/
+  estp_site_btn: ESTP web sitesi
+  estp_alumni_btn: ESTP Alumni, mezunlar ağı
+  vision_titre: Vizyonumuz
+  vision_intro: Impact, bir mühendis kuşağının inşaat ve enerji hakkındaki görüşünü oluşturduğu yer olmak istiyor.
+  vision:
+  - "<b>Sektörün tüm yüzlerini göstermek</b>: şantiyeden proje ofisine, girişimlerden büyük gruplara, Fransa'da ve yurt dışında."
+  - "<b>Her öğrencinin stajını ve kariyerini bilinçli seçmesine yardım etmek</b>, sonra Impact yetenek havuzu sayesinde ona ulaşmasını sağlamak."
+  - "<b>Öğrencilere söz vermek</b>: makalelerimizi yazıyor, mikrofonu alıyor ve kimi davet etmemiz gerektiğini söylüyorlar."
+  - "<b>Başka okullarla büyümek</b>: mühendislik okullarında podcast'ler ve konferanslarla bir öğrenci medyası ağı."
+  bref_aria: Bir bakışta Impact ESTP
+  cree_en: Kuruluş
+  cree_en_v: Mart 2026
+  structure: Hukuki yapı
+  structure_v: Kâr amacı gütmeyen dernek (Fransız 1901 yasası)
+  ecole: Okul
+  ecole_v: ESTP Paris, Cachan kampüsü
+  fondateur: Kurucu
+  suivre: Bizi takip et
+  equipe_label: Ekip arıyoruz
+  equipe_titre: Ekibe katıl
+  equipe_intro: ESTP'de okuyor ve yaparak öğrenmek mi istiyorsun? Yazı ekibine katıl. Deneyim gerekmez, sadece motivasyon ve her hafta biraz zaman.
+  equipe_faire: 'Impact''te yapabileceklerin:'
+  equipe_roles:
+  - Röportajların ve Shorts'ların <b>video kurgusu</b>.
+  - Stüdyoda ve şantiyede <b>çekim</b>.
+  - Her röportaja eşlik eden makalelerin <b>yazımı</b>.
+  - "<b>Sosyal medya</b>: LinkedIn, Instagram, YouTube."
+  - "<b>İş birlikleri</b>: konuk ve ortak şirket bulmak."
+  crew_label: Ekip
+  crew_titre: Mikrofonun arkasındaki yüzler
+  crew_intro: Sınavların arasında Impact'i çeken, kurgulayan, yazan ve yayınlayan öğrenciler.
+  crew_toi: Ya sen?
+  crew_toi_role: Yaratılacak rol
+  crew_toi_phrase: 'Masada hâlâ boş bir sandalye var. Kontrol ettik: rahat.'
+  crew_toi_lien: Başvur
+newsletter:
+  label: Aylık bülten
+  titre: İnşaat ve enerji e-posta kutunda
+  intro: 'Ayda bir senin için ayıklıyoruz: Impact''te kaçırmaman gereken her şey tek bir e-postada.'
+  dedans: 'Her sayıda:'
+  points:
+  - Ayın <b>yeni röportajları</b>.
+  - Yazı ekibinin <b>makaleleri</b>.
+  - "<b>Staj ilanları</b> ve işe alım yapan şirketler."
+  - Takvimine eklemen gereken <b>etkinlikler</b>.
+  promesse: Ayda yalnızca bir e-posta. Daha sık yazmak için çok fazla kurgu işimiz var.
+  ferme: Kayıtlar çok yakında açılıyor.
+  legende: Bülten kaydın
+  prenom: Ad (isteğe bağlı)
+  profil: Sen
+  profils:
+  - v: Étudiant
+    l: Öğrenci
+  - v: Entreprise
+    l: Bir şirkette
+  - v: École
+    l: Bir okulda
+  - v: Autre
+    l: Diğer
+  bouton: Abone ol
+  consent: Impact ESTP bültenini ayda bir almayı kabul ediyorum ve istediğim zaman abonelikten çıkabilirim (<a href="%lien%">gizlilik</a>).
+contact:
+  label: İletişim
+  titre: Bize yaz
+  intro: 'Bir makale fikri, okulunda Impact''i başlatma isteği, bir iş birliği ya da staj ilanı: her şeyi okuyor ve hızla yanıtlıyoruz.'
+  choisis_objet: Mesajın doğrudan ekipteki doğru kişiye ulaşsın diye konusunu seç.
+  email_texte: 'E-postayı mı tercih edersin? Şu adrese yaz:'
+  reseaux_titre: Bize mesaj atar mısın?
+  reseaux_texte: "Bize Instagram veya LinkedIn üzerinden de yazabilirsin."
+profil:
+  label: Üye alanı · Yakında
+  titre: Impact alanın yakında geliyor
+  intro: Her öğrenci ve her şirket profilini, başvurularını ve içeriklerini tek yerde bulmak için hesap açabilecek.
+  etudiant_label: Öğrenci
+  etudiant_titre: Öğrenci profilin
+  etudiant:
+  - 'Yetenek havuzu profilin: okul, sınıf, uzmanlık, CV.'
+  - Sana uyan staj ve iş ilanları.
+  - Çalıştığın şirketler hakkındaki anonim yorumun.
+  entreprise_label: Şirket
+  entreprise_titre: Şirket alanın
+  entreprise:
+  - Öğrencilere duyurulan staj ve iş ilanların.
+  - Impact yetenek havuzundan önceden seçilmiş profiller.
+  - Impact ile yaptığın röportajlar ve içerikler.
+  pas_ouverts: Hesaplar henüz açık değil.
+  connexion: Giriş
+  se_connecter: Giriş yap
+  mot_de_passe: Şifre
+  creer: Hesap oluştur
+  attente: "<b>Bu arada</b> profilini yetenek havuzuna bırak: gelecekteki hesabına aktarılacak."
+compte:
+  bv_fermer: Kapat
+  label: Üye alanı
+  titre: Impact hesabın
+  intro: 'E-postanla on saniyede hesabını oluştur: profilin ve CV''n tek yerde, staj ve iş ilanlarına hazır.'
+  pourquoi_label: Öğrenci
+  pourquoi_titre: Hesabın sana neler sağlar
+  pourquoi:
+  - 'Yetenek havuzu profilin: okul, sınıf, uzmanlık, aradığın şey.'
+  - 'CV''n güvende: yalnızca sen ve Impact ekibi açabilir.'
+  - Impact ilanlarına ve röportajlarımızdaki şirketlere tek tıkla başvur, sonra her başvuruyu adım adım takip et.
+  entreprises_titre: İşe alım mı yapıyorsun?
+  entreprises_texte: Şirket alanı, yetenek havuzu profillerini, CV'lerini ve sana gönderilen başvuruları bir araya getirir. Ortak şirketlere ayrılmıştır.
+  entreprises_btn: Şirket alanı
+  connexion_titre: Giriş yap veya hesabını oluştur
+  connexion_texte: 'Şifre yok: e-postanı gir, bir bağlantı alırsın, tıklarsın ve giriş yaparsın. Henüz hesabın yoksa otomatik oluşturulur.'
+  envoyer_lien: Giriş bağlantımı gönder
+  code_label: Ya da e-postadaki kodu gir
+  code_bouton: Kodu onayla
+  google: Google ile devam et
+  ou_mail: ya da e-postanla
+  connexion_note: Hesap oluşturarak Impact ESTP derneğinin e-postanı ve profilini <a href="%lien%">gizlilik politikasında</a> açıklandığı şekilde saklamasını kabul edersin.
+  connecte_en_tant_que: Giriş yapıldı
+  deconnexion: Çıkış yap
+  profil_titre: Profilin
+  profil_texte: Bu bilgileri yalnızca sen ve Impact ekibi görür. Yazılı onayın olmadan sitede hiçbir şey yayınlanmaz.
+  prenom: Ad
+  nom: Soyad
+  zone: Nerede? (şehir, bölge, ülke)
+  zone_exemple: Lyon, Paris bölgesi, yurt dışı…
+  linkedin: LinkedIn profili (isteğe bağlı)
+  presentation: Kendinden birkaç kelime (isteğe bağlı)
+  presentation_exemple: Ne aradığın, seni ne motive ettiği, deneyimlerin…
+  cv: CV (PDF, isteğe bağlı)
+  cv_actuel: 'Kayıtlı CV:'
+  cv_voir: Gör
+  cv_retirer: Kaldır
+  cv_aide: 'Yalnızca PDF, en fazla 5 MB. Sonra ekleyebilirsin: sadece başvuru için gerekli.'
+  consent_visible: Impact ESTP'nin profilimi ve CV'mi benim gibi bir profil arayan şirketlere göstermesini kabul ediyorum. İstediğim zaman bu onayı kaldırabilirim (<a href="%lien%">gizlilik</a>).
+  enregistrer: Profilimi kaydet
+  supprimer_titre: Hesabımı sil
+  supprimer_texte: Hesabın, profilin ve CV'n hemen ve kalıcı olarak silinir.
+  supprimer_btn: Hesabımı sil
+  retour_accueil: Ana sayfaya dön
+  sans_js: 'Tarayıcın JavaScript''i engelliyor: hesabına giriş yapmak için etkinleştir.'
+  dispo_mois: Ay
+  dispo_annee: Sınıf
+  duree: Ne kadar süre?
+  durees:
+  - v: 1 à 2 mois
+    l: 1 ila 2 ay
+  - v: 3 à 4 mois
+    l: 3 ila 4 ay
+  - v: 5 à 6 mois
+    l: 5 ila 6 ay
+  - v: Plus de 6 mois
+    l: 6 aydan fazla
+  - v: Alternance
+    l: Çıraklık (1 ila 3 yıl)
+  - v: Emploi
+    l: İş (süresiz veya süreli)
+  cand_titre: Başvurularım
+  cand_vide: Henüz başvurmadın.
+  bord_titre: Panelin
+  jauge_label: 'Profilin şu oranda tamam:'
+  complet: 'Profilin tamam: röportajların ve Impact ilanlarının altından tek tıkla başvurabilirsin.'
+  manque_titre: 'Tamamlamak için ekle:'
+  tuile_cand: Başvurular
+  tuile_cv: CV
+  tuile_visible: Şirketlere görünür
+  voir_offres: Staj ilanlarını gör
+  voir_interviews: Röportajları gör
+  nav_aria: Alanının bölümleri
+  nav_profil: Profilim
+  nav_compte: Hesabım
+  reglages: Ayarlar
+  groupe_qui: Sen kimsin?
+  groupe_recherche: Aradığın şey
+  groupe_presenter: Kendini tanıt
+  groupe_visibilite: Görünürlük
+  groupe_plus: Öne çık
+  plus_texte: İsteğe bağlı, ama şirketlerin CV'nden hemen sonra okuduğu şey çoğu zaman bu. Birkaç cümle yeter.
+  facultatif: "(isteğe bağlı)"
+  questions:
+  - k: q_pourquoi
+    l: Bir şirket neden seni seçmeli?
+    ex: 'Seni farklı kılan şey: bir deneyim, bir proje, bir özellik…'
+  - k: q_specialite
+    l: Hangi alanda uzmanlaşmak istersin?
+    ex: Örn. geoteknik, enerji renovasyonu, şantiye yönetimi…
+  - k: q_apprendre
+    l: Nasıl öğrenip gelişmeyi düşünüyorsun?
+    ex: Örn. sahada ekiplerle, bir sertifika, çift diploma…
+  pli_suite: 'Sırada:'
+  fav_titre: Favorilerim
+  fav_vide: Bir ilanı veya röportajı burada bulmak için ♡ kalbine dokun.
+  alerte_offres: Aramama uyan yeni ilanları her pazartesi e-postayla al.
+  cote_aria: Senin için
+  cote_evts: Yaklaşan etkinlikler
+  cote_tous_evts: Tüm takvim
+  cote_interview: Son röportaj
+  q_titre: Sıradaki konuklarımıza sorun
+  q_texte: Bir inşaat veya enerji profesyoneline ne sormak isterdin? En iyi sorular röportajlarımızda soruluyor.
+  q_exemple: 'Örn.: ilk işini nasıl seçtin?'
+  q_envoyer: Sorumu öner
+  parrain_titre: Sınıf arkadaşlarını davet et
+  parrain_texte: 'Bağlantını paylaş: senin sayende kayıt olan her arkadaş burada sayılır.'
+  parrain_compteur: senin sayende kayıt olan arkadaş
+  parrain_copier: Bağlantıyı kopyala
+  cote_forum: Öğrenci forumu
+  cote_forum_vide: İlk tartışmayı başlat.
+  cote_forum_lien: Foruma git
+  badges_titre: Rozetlerim
+  cv_choisir: Bir PDF seç
+  cv_aucun: Dosya seçilmedi
+  modifie: Değişiklikler henüz kaydedilmedi
+  js:
+    bv_retour: Tekrar hoş geldin, %prenom%
+    bv_retour_sans: Tekrar hoş geldin
+    bv_premiere: Alanına hoş geldin, %prenom%
+    bv_depuis: Son ziyaretinden beri
+    bv_nouveautes: Impact'te yenilikler
+    bv_k_interview: Röportaj
+    bv_k_nouveau: Yeni
+    bv_k_article: Makale
+    bv_k_evt: Etkinlik
+    bv_k_commu: Topluluk
+    bv_k_jeu: Günün oyunu
+    bv_k_forum: Forum
+    bv_k_vote: Haftanın sorusu
+    bv_k_annee: 2026 özeti
+    bv_commu: "%n öğrencinin zaten Impact hesabı var, %s tanesi bu hafta."
+    bv_forum: Bu hafta forumda %n yeni tartışma.
+    bv_jeu: 'Günün gizemli mesleği seni bekliyor: 2 dakika, 5 ipucu.'
+    bv_vote: Haftanın sorusundaki oyun sayıldı. Teşekkürler!
+    bv_annee: 'Impact yılın hazır: bir hikâyede paylaş.'
+    bv_avec: ile
+    lien_expire: 'Bu bağlantının süresi doldu: okul e-posta kutuları bazen kontrol için bağlantıyı senden önce açar. Bunun yerine aynı e-postadaki kodu gir veya yeni bir bağlantı iste.'
+    lien_invalide: 'Bu bağlantı artık çalışmıyor: okul e-posta kutuları bazen kontrol için bağlantıyı senden önce açar. Bunun yerine aynı e-postadaki kodu gir veya yeni bir bağlantı iste.'
+    mail_invalide: Geçerli bir e-posta adresi gir.
+    envoi_en_cours: Gönderiliyor…
+    trop_de_demandes: Aynı anda çok fazla istek. Bir dakika bekle ve tekrar dene.
+    erreur_envoi: Bağlantı gönderilemedi. Adresini kontrol et ve tekrar dene.
+    lien_envoye: 'Tamam: e-posta kutuna bak (%mail%). Bağlantıya tıkla veya aşağıya kodu gir. Spam klasörüne bakmayı unutma.'
+    code_faux: Bu kod çalışmıyor veya süresi doldu. E-posta adresini kontrol et ya da yeni bir bağlantı iste.
+    code_court: E-postadaki 6 haneli kodu gir.
+    erreur_reseau: Şu an bağlanılamıyor. Bağlantını kontrol et ve tekrar dene.
+    erreur_chargement: Profilin yüklenemedi. Sayfayı yenile.
+    prenom_requis: Adını gir.
+    ecole_requise: Okulunu seç.
+    annee_requise: Sınıfını seç.
+    linkedin_invalide: LinkedIn bağlantısı https://www.linkedin.com/ ile başlamalı
+    cv_pas_pdf: CV'n PDF dosyası olmalı.
+    cv_trop_gros: CV'n 5 MB'tan büyük. Daha hafif bir PDF kaydedip tekrar dene.
+    enregistrement: Kaydediliyor…
+    erreur_cv: CV'n kaydedilemedi. Birazdan tekrar dene.
+    erreur_enregistrement: Profilin kaydedilemedi. Birazdan tekrar dene.
+    enregistre: Kaydedildi.
+    erreur_cv_ouvrir: CV'n açılamadı. Birazdan tekrar dene.
+    cv_retire: CV'n kaldırıldı.
+    deconnecte: Çıkış yaptın. Görüşmek üzere!
+    supprimer_confirmer: Evet, her şeyi sil
+    supprimer_attention: Onaylamak için bir kez daha tıkla. Bu geri alınamaz.
+    supprimer_btn: Hesabımı sil
+    suppression_en_cours: Siliniyor…
+    compte_supprime: Hesabın, profilin ve CV'n silindi. İstediğin zaman yeni bir hesap oluşturabilirsin.
+    erreur_suppression: Silme işlemi olmadı. Tekrar dene ya da bize yaz, biz hallederiz.
+    champ_manquant: 'Eksik: %champ%. LinkedIn dışındaki tüm alanlar zorunlu.'
+    cv_requis: CV'ni PDF olarak ekle.
+    cand_retirer: Geri çek
+    cand_retirer_ok: Başvuru geri çekildi.
+    cand_erreur: Başvuruların yüklenemedi. Sayfayı yenile.
+    cand_le: 'tarih:'
+    cand_statuts:
+      envoyee: Impact'e gönderildi
+      transmise: Şirkete iletildi
+      entretien: Mülakat planlandı
+      retenue: Kabul edildi
+      non_retenue: Seçilmedi
+    tete_label: Üye alanı
+    tete_bonjour: Merhaba %prenom%
+    tete_titre: Impact alanın
+    tete_intro: Profilin, CV'n ve başvuruların tek bir yerde.
+    cv_choisir: Bir PDF seç
+    cv_remplacer: Başka bir PDF ile değiştir
+    cv_aucun: Dosya seçilmedi
+    cv_ok: Kaydedildi
+    cv_manque: Eksik
+    pli_complet: Tamam
+    pli_reste: "%n eksik alan"
+    pli_reste_un: 1 eksik alan
+    pli_visible: Şirketlere görünür
+    pli_invisible: Henüz görünmüyor
+    pli_facultatif: İsteğe bağlı
+    pli_reponses: "%n/3 yanıtlandı"
+    google_erreur: Google ile giriş başlatılamadı. Tekrar dene veya e-postanı kullan.
+    fav_retirer: Kaldır
+    q_ok: Teşekkürler! Sorun alındı.
+    q_erreur: Soru gönderilemedi. Birazdan tekrar dene.
+    q_court: Sorun biraz kısa.
+    q_nouvelle: Alındı
+    q_retenue: Röportaj için seçildi
+    q_posee: Bir röportajda soruldu
+    q_retirer: Kaldır
+    parrain_copie: Bağlantı kopyalandı!
+    b_premier: İlk mesaj
+    b_parrain: Davet eden
+    b_utile: 10 faydalı yanıt
+    b_ambassadeur: Elçi
+    b_equipe: Impact ekibi
+    b_a_gagner: Kazanılacak rozet
+    b_verifie: Doğrulanmış profil
+    reponses_forum: yanıt
+    oui: Evet
+    non: Hayır
+    cand_suivi: İlerleme
+    cand_etapes:
+    - Gönderildi
+    - İletildi
+    - Röportaj
+    - Yanıt
+masquee:
+  label: Yakında
+  titre: Bu bölüm yakında geri geliyor
+  intro: Perde arkasında üzerinde çalışıyoruz. Bu arada tüm video röportajlarımızı izle.
+merci:
+  label: Gönderildi
+  titre: Teşekkürler, mesajını aldık
+  intro: Impact ESTP ekibi çok yakında sana dönecek.
+  vivier: Impact yetenek havuzuna hoş geldin. Aradığına uyan bir ilan çıkar çıkmaz seninle iletişime geçeceğiz.
+  newsletter: 'Tamam: bir sonraki bülten doğrudan e-posta kutuna gelecek.'
+  equipe: Başvurun ulaştı. Konuşmak için çok yakında sana döneceğiz.
+  contact: Mesajın ulaştı. Verdiğin adrese çok yakında yanıt vereceğiz.
+  question: Sorun ulaştı. Adresini bıraktıysan e-postayla yakında sana döneceğiz.
+erreur:
+  label: Hata 404
+  titre: Bu sayfa başka bir şantiyeye taşındı
+  intro: 'Her yere baktık, döşemenin altına bile. Bağlantı muhtemelen eski: röportajlarımız arasında mutlaka hoşuna gidecek bir şey bulursun.'
+evenements:
+  label: Takvim
+  titre: İnşaat ve enerji etkinlikleri
+  intro: 'Fuarlar, öğrenci kariyer günleri, konferanslar: işe alımcılarla tanışmak, yenilikleri yakından görmek ve stajını bulmak için sektörün Fransa''daki önemli tarihleri.'
+  agenda_label: Sektör takvimi
+  agenda_titre: Yaklaşan etkinlikler
+  impact_label: Impact düzenliyor
+  impact_titre: Etkinliklerimiz
+  impact_vide: 'İlk etkinliklerimiz yolda: kariyer sohbetleri, röportaj gösterimleri ve konuklarımızla buluşmalar.'
+  impact_proposer: Bizimle etkinlik düzenle
+  impact_cta: Bizimle bir sohbet, gösterim veya şantiye ziyareti düzenlemek ister misin?
+  ajouter_label: Eksik bir etkinlik mi var?
+  ajouter_titre: Etkinlik mi düzenliyorsun?
+  ajouter_texte: 'Kariyer günü, fuar, konferans, şantiye ziyareti: inşaat veya enerjiyle ilgiliyse bize yaz, takvime ekleyelim.'
+  ajouter_bouton: Etkinlik öner
+  filtres_aria: Etkinlikleri filtrele
+  filtre_type: Tür
+  filtre_theme: Tema
+  filtre_ville: Şehir
+  filtre_periode: Ne zaman
+  filtre_recherche: Ara
+  recherche_placeholder: Ad, şehir, düzenleyen…
+  tous: Tümü
+  tous_themes: Tüm temalar
+  toutes_villes: Tüm şehirler
+  toute_periode: Her tarih
+  periode_30: Önümüzdeki 30 gün
+  periode_90: Önümüzdeki 3 ay
+  etudiants_seulement: Öğrencilere açık
+  gratuit_seulement: Ücretsiz giriş
+  organises_impact: Impact düzenliyor
+  types:
+    salon: Fuar
+    conference: Konferans
+    forum-etudiant: Kariyer günü
+    concours: Yarışma
+    job-dating: Job dating
+    portes-ouvertes: Açık kapı günü
+  types_pluriel:
+    salon: Fuarlar
+    conference: Konferanslar
+    forum-etudiant: Kariyer günleri
+    concours: Yarışmalar
+    job-dating: Job dating'ler
+    portes-ouvertes: Açık kapı günleri
+  themes:
+    construction: İnşaat
+    travaux-publics: Altyapı
+    energie: Enerji
+    immobilier: Gayrimenkul
+    ville-durable: Sürdürülebilir şehir
+    architecture: Mimarlık
+  publics:
+    etudiants: Öğrenciler için
+    professionnels: Profesyoneller
+    tous: Herkese açık
+  entrees:
+    gratuit: Ücretsiz
+    payant: Ücretli
+    sur-inscription: Kayıtla ücretsiz
+    variable: Fiyat profile göre değişir
+    reserve-ecole: Yalnızca okul öğrencileri
+  evt_1: yaklaşan etkinlik
+  evt_n: yaklaşan etkinlik
+  aucun: Bu seçime uyan etkinlik yok.
+  reinitialiser: Filtreleri temizle
+  site_officiel: Resmî site
+  ajouter_agenda: Takvimime ekle
+  google_agenda: Google Takvim
+  ics: Apple, Outlook (.ics)
+  pour_toi: 'Senin için:'
+  organise_par: Düzenleyen
+  passes_voir: Geçmiş etkinlikleri de göster
+  passe: Geçti
+  en_cours: Şu an
+  impact_badge: Impact
+  avertissement: Takvim %date% tarihinde kontrol edildi.
+  du_au: "%debut% ile %fin% arası"
+  le: "%date%"
+  accueil_label: Takvim
+  accueil_titre: Yaklaşan etkinlikler
+  accueil_intro: İşe alımcılarla yüz yüze tanışmak için inşaat ve enerji fuarları, kariyer günleri ve konferanslar.
+  accueil_tout: Tüm takvim
+annuaire:
+  filtres_aria: Şirketleri sırala ve filtrele
+  trier: Sırala
+  tri_az: A'dan Z'ye
+  tri_za: Z'den A'ya
+  relation: İlişki
+  reseau: Impact ağı
+  reseau_aide: Birlikte çekim yaptığımız veya yapacağımız şirketler
+  partenaire: Ortaklar
+  partenaire_aide: Impact'i destekleyen şirketler
+  relais: Sitede yer alanlar
+  relais_aide: İlanlarını paylaştığımız şirketler
+  partenaire_tag: Ortak
+  bientot_tag: "%type% yakında"
+  interview: Röportaj
+  toutes: Tümü
+  publiee: Röportaj yayında
+  post_prod: Kurguda
+  a_venir: Çekim yakında
+  zone: Genel merkez
+  toutes_zones: Tüm bölgeler
+  siege: 'Genel merkez:'
+  un: şirket
+  "n": şirket
+  aucune: Bu seçime uyan şirket yok.
+  reinitialiser: Tümünü göster
+  zones:
+    ile-de-france: Île-de-France
+    hauts-de-france: Hauts-de-France
+    grand-est: Grand Est
+    normandie: Normandiya
+    bretagne: Bretanya
+    pays-de-la-loire: Pays de la Loire
+    centre-val-de-loire: Centre-Val de Loire
+    bourgogne-franche-comte: Bourgogne-Franche-Comté
+    nouvelle-aquitaine: Nouvelle-Aquitaine
+    occitanie: Occitanie
+    auvergne-rhone-alpes: Auvergne-Rhône-Alpes
+    provence-alpes-cote-d-azur: Provence-Alpes-Côte d'Azur
+    corse: Korsika
+    outre-mer: Fransız denizaşırı toprakları
+    italie: İtalya
+    suisse: İsviçre
+    allemagne: Almanya
+    espagne: İspanya
+    belgique: Belçika
+    royaume-uni: Birleşik Krallık
+    canada: Kanada
+    etats-unis: Amerika Birleşik Devletleri
+podcast:
+  label: Sesli podcast
+  titre: Röportajlar, nerede dinlersen
+  intro: 'Röportajlarımız Spotify, Deezer ve Amazon Music''te sesli olarak çıkıyor: metroda, şantiyede ya da iki sınav arasında.'
+  bientot: yakında
+  note: Başka bir uygulama mı kullanıyorsun?
+  rss: RSS akışı
+  pochette_alt: 'Impact ESTP podcast kapağı: Impact ESTP logosu ve baretli maskot Bâti'
+  carte_label: Spotify, Deezer ve Amazon Music'te
+  carte_titre: Impact ESTP, podcast
+  carte_texte: Röportajlarımız sesli olarak. Çektikçe yeni bölümler.
+  dernier: Son bölüm
+  rythme: Haftada iki yeni bölüm, salı ve cuma.
+  lecteur_btn: Sitede dinle
+  lecteur_note: Spotify oynatıcısı yalnızca tıklarsan yüklenir (Spotify o zaman çerez bırakabilir).
+  lecteur_titre: Impact ESTP podcast oynatıcısı
+  spotify_btn: Spotify'da dinle
+  bande_titre: Impact ESTP, podcast olarak da
+  bande_texte: Röportajlarımız sesli olarak Spotify, Deezer ve Amazon Music'te.
+  bande_ep_titre: Bu röportaj bir podcast da
+  bande_ep_texte: 'Sohbetin tamamı, ekran gerekmez: metro ya da şantiye için ideal.'
+  bande_co_titre: "%nom% podcast'te"
+  bande_co_texte: Röportaj sesli olarak Spotify, Deezer ve Amazon Music'te.
+  tous_episodes: Tüm bölümler
+  episodes_label: Sesli röportajlar
+  episodes_titre: Her röportaj, podcast olarak
+  episodes_intro: 'Görüntüsüz sohbetin tamamı: konuğun kariyer yolu, projeleri ve öğrencilere tavsiyeleri.'
+  episodes_vide: İlk sesli bölümler yakında. Bu arada tüm röportajlar videoda.
+  voir_videos: Video röportajları izle
+  ecouter_btn: Dinle
+  chroniques_label: Sesli köşe yazısı
+  chroniques_titre: Éric'in köşesi
+  chroniques_intro: 'Impact ESTP sana bir nakavt yumruğu kadar hızlı bir köşe sunuyor: birkaç dakikada, inşaat veya enerjiden bir konu, sıfır jargon.'
+  chroniques_vide: Sesli köşe yazıları hazırlanıyor. Bu arada tüm röportajlarımız videoda.
+  par: 'yazan:'
+  chroniquer: "<b>Sende de yumruk var mı?</b> Konunu öner: yazmana ve kaydetmene yardım ederiz. Eldivenler dahil değil."
+  chroniquer_btn: Köşe yazısı öner
+appli:
+  bouton: Uygulamayı yükle
+  label: Uygulama
+  titre: Impact ESTP cebinde
+  intro: 'Uygulama mağazası gerekmez: site, ana ekranındaki simgesiyle bir uygulama gibi yüklenir. Ücretsiz, hesap gerekmez.'
+  direct: Şimdi yükle
+  deja: Uygulama bu cihazda yüklü. Keyfini çıkar!
+  comment: Nasıl yüklenir
+  note: Uygulama sitedeki içeriğin aynısını gösterir, her zaman güncel.
+  appareils:
+  - t: iPhone ve iPad
+    etapes:
+    - impactestp.fr'yi Safari'de aç.
+    - Paylaş düğmesine dokun (yukarı ok olan kare), bazen “⋯” menüsünde bulunur.
+    - "“Ana Ekrana Ekle”yi, sonra “Ekle”yi seç."
+  - t: Android
+    etapes:
+    - impactestp.fr'yi Chrome'da aç.
+    - Sağ üstteki ⋮ menüsüne dokun.
+    - "“Uygulamayı yükle” veya “Ana ekrana ekle”yi seç."
+  - t: Bilgisayar
+    etapes:
+    - impactestp.fr'yi Chrome'da veya Edge'de aç.
+    - Adres çubuğunun sağındaki yükleme simgesine tıkla.
+    - "“Yükle” ile onayla."
+recherche:
+  bouton: Ara
+  titre: Sitede ara
+  placeholder: Bir röportaj, bir şirket, bir meslek, bir şehir…
+  fermer: Kapat
+  aucun: 'Sonuç yok:'
+  proches: Tüm bu kelimelerle sonuç yok, işte en yakınları
+  guillemets:
+  - "“"
+  - "”"
+  un: sonuç
+  plusieurs: sonuç
+  chargement: Yükleniyor…
+  erreur: Arama yüklenemedi. Bağlantını kontrol et ve tekrar dene.
+  annuler: İptal
+  rapide: Hızlı erişim
+  meilleur: En iyi sonuç
+  groupes:
+    interview: Röportajlar
+    venir: Yakında
+    entreprise: Şirketler
+    offre: Staj ve iş ilanları
+    evenement: Etkinlikler
+    article: Makaleler
+    page: Site sayfaları
+    profil: Staj arayan öğrenciler
+  touches:
+    naviguer: gezin
+    ouvrir: aç
+    fermer: kapat
+  types:
+    page: Sayfa
+    interview: Röportaj
+    interview_venir: Yaklaşan röportaj
+    interview_montage: Kurguda
+    entreprise: Şirket
+    offre: İlan
+    evenement: Etkinlik
+    article: Makale
+    profil: Öğrenci profili
+amis:
+  label: Ortak kulüpler
+  titre: Ortak kulüplerimiz
+  intro: ESTP'de inşaatı hareketlendiriyorlar. Bizden selam söyle.
+  decouvrir: "%nom% kulübünü keşfet"
+  pied: 'Ortak kulüp:'
+  pied_n: 'Ortak kulüpler:'
+partenaires:
+  label: "İnşaat ve enerji sektöründeki KOBİ'ler için"
+  titre: "Büyük grupların işe alım danışmanları var. Senin de Impact'in var."
+  intro: "Impact ESTP, inşaat ve enerjide Fransa'nın önde gelen mühendislik okulu ESTP öğrencilerinin video medyasıdır. Sektördeki küçük ve orta ölçekli şirketleri geleceğin mühendislerine tanıtıyor ve onlara, bir danışmanlık firmasının maliyeti olmadan işe alımda yardım ediyoruz."
+  rdv: Görüşme ayarla
+  voir_interview: Bir röportaj izle
+  pourquoi_label: Neden Impact
+  pourquoi_titre: Neler kazanırsın
+  pourquoi:
+  - l: Hedefli görünürlük
+    t: İşe almak istediğin kişilere görün
+    p: 'İzleyicilerimiz inşaat ve enerji alanında mühendislik öğrencileri ve yeni mezunlar: gelecekteki stajyerlerin ve mühendislerin, rastgele bir kitle değil.'
+  - l: Kalıcı içerik
+    t: Tüm yıl çalışan bir video
+    p: Bir kariyer günü bir gün sürer. Bir röportaj yayında kalır, LinkedIn'de paylaşılır ve Google'da çıkar. Kendi kanallarında da kullanabilirsin.
+  - l: İşe alım
+    t: Yeteneklere doğrudan erişim
+    p: İlanların önce Impact yetenek havuzuyla paylaşılır ve seni motive adaylarla, her zaman öğrencilerin onayıyla, tanıştırırız.
+  chiffres_label: Rakamlarla
+  chiffres_titre: Hızla büyüyen bir kitle
+  chiffres_aria: Rakamlarla Impact ESTP
+  formats_label: Formatlarımız
+  formats_titre: Birlikte çalışmanın dört yolu
+  formats_texte: Her teklif, göstermek istediğine ve aradığın profillere göre özel fiyatlandırılır.
+  confiance_label: Referanslar
+  confiance_titre: Bizimle çalışıyorlar
+  confiance: "<b>Bize güveniyorlar.</b> MAF (Mutuelle des Architectes Français) yıllık ortağımızdır. Kaufman &amp; Broad bir video serisi, Eiffage Route teknik direktörüyle bir stüdyo röportajı sipariş etti ve Contech France, Impact ESTP'nin ortağıdır."
+  micro: Mikrofonumuza konuk oldular
+  exemples_label: Örnekler
+  exemples_titre: Son röportajlarımız
+  exemples_tout: Tüm röportajlar
+  fin: "<b>Projeni konuşalım.</b> Birlikte neler yapabileceğimizi görmek için 15 dakikalık bir görüntülü görüşme yeter."
+  annuaire: Şirket rehberini gör
+postuler:
+  un_clic: Tek tıkla başvur
+  evt_y_aller: Katılıyorum
+  evt_y_vais: "✓ Katılıyorum"
+  evt_rappel: Bir gün önce e-postayla hatırlatma alacaksın.
+  forum_titre: Öğrenciler ne diyor
+  forum_texte: Yalnızca giriş yapmış öğrenciler görür, şirket asla. Anonim mesajlar, Impact tarafından kontrol edilir.
+  forum_vide: Henüz hiçbir öğrenci %nom% hakkında konuşmadı. Orada staj mı yaptın? Deneyimini paylaş.
+  forum_partager: Deneyimimi paylaş
+  forum_reponses: yanıt
+  fav_ajouter: Favorilere ekle
+  fav_enleve: Favorilerden çıkar
+  panneau_titre: "%cible% için başvurun"
+  panneau_texte: Impact profilini ve CV'ni gönderiyoruz. Impact bunları şirkete iletir ve seni Profilim'de haberdar eder.
+  message: Neden bu şirket? (isteğe bağlı)
+  message_exemple: Seni çeken şey, hedeflediğin pozisyon…
+  idee: Şirketi geliştirmek için fikrin (isteğe bağlı)
+  idee_exemple: Bir süreç, bir araç, bir hizmet… küçük bir fikir bile sayılır.
+  envoyer: Başvurumu gönder
+  annuler: İptal
+  envoi: Gönderiliyor…
+  ok: Gönderildi! Başvurunu Profilim'den takip et.
+  deja: Başvuru gönderildi
+  profil_incomplet: 'Önce profilini tamamla (ad, okul, CV): başvurunla birlikte giden bu.'
+  completer: Profilimi tamamla
+  voir_mes: Başvurularımı gör
+  fait_titre: Başvuru gönderildi ✓
+  fait_texte: 'Profilin ve CV''n %cible% yolunda. Bundan sonrası:'
+  fait_e1: Impact başvurunu 2 iş günü içinde inceler.
+  fait_e2: Uygunsa %cible% şirketine iletiriz ve sana bir e-posta gelir.
+  fait_e3: Şirket yanıt verene kadar her adımı Profilim'den takip edersin.
+  autres_offres: Daha fazla ilan gör
+  erreur: Başvuru gönderilemedi. Birazdan tekrar dene.
+  session: Oturumunun süresi doldu. Profilim'den tekrar giriş yap, sonra buraya dön.
+  creer_compte: 'Başvurmak için öğrenci hesabını oluştur: ücretsiz ve bir dakika sürer.'
+  creer_compte_lien: Hesabımı oluştur
+  se_reconnecter: Tekrar giriş yap
+espace_entreprise:
+  api_titre: API anahtarı
+  api_texte: İlanların Impact'e kendiliğinden ulaşır.
+  api_doc: Nasıl işliyor
+  api_creer: API anahtarımı oluştur
+  api_copier: Kopyala
+  api_une_fois: 'Güvenli bir yerde sakla: bir daha gösterilmeyecek.'
+  label: Şirket alanı
+  titre: Gelecekteki stajyerlerini ve mühendislerini bul
+  intro: Impact yetenek havuzundaki öğrencilerin profilleri, CV'leri ve sana gönderdikleri başvurular, hepsi tek yerde.
+  contenu_label: Şirket
+  contenu_titre: Alanda neler var
+  contenu:
+  - 'Şirketlere tanıtılmayı kabul eden öğrencilerin profilleri: okul, sınıf, uzmanlık, uygunluk, konum.'
+  - Tek tıkla CV'leri, uzmanlık, sınıf ve sözleşme türüne göre filtrelerle.
+  - Röportajlarımızdan ve ilanlarından sana gönderdikleri tek tık başvurular, durum takibiyle.
+  - 'Bir “İlgileniyorum” düğmesi: tanışmayı Impact ekibi ayarlar.'
+  reserve: Erişim Impact ESTP ortağı şirketlere ayrılmıştır.
+  bientot: Şirket alanı çok yakında açılıyor. Bu arada işe alım ihtiyaçlarını konuşalım.
+  rdv: Toplantı ayarla
+  voir_offres: Tekliflerimizi gör
+  connexion_titre: Giriş yap veya hesap oluştur
+  connexion_texte: 'Şifre yok: iş e-postanı gir, bir bağlantı alırsın, tıklarsın ve giriş yaparsın.'
+  mail_pro: İş e-postası
+  mail_exemple: ad.soyad@sirket.com
+  envoyer_lien: Giriş bağlantımı al
+  connexion_note: Hesap oluşturarak Impact ESTP derneğinin iletişim bilgilerini <a href="%lien%">gizlilik politikasında</a> açıklandığı şekilde saklamasını kabul edersin.
+  connecte: Giriş yapıldı
+  deconnexion: Çıkış yap
+  demande_titre: Erişim iste
+  demande_texte: Kendini birkaç satırla tanıt. Impact ekibi her hesabı elle, genellikle 48 saat içinde onaylar.
+  champ_entreprise: Şirket
+  champ_site: Web sitesi (isteğe bağlı)
+  champ_contact: Adın
+  champ_fonction: Görevin
+  champ_fonction_exemple: İşe alımcı, şantiye şefi…
+  champ_tel: Telefon
+  evts_titre: Etkinliklerin
+  champ_besoin: İhtiyaçların (isteğe bağlı)
+  champ_besoin_exemple: İnşaat işlerinde son sınıf stajları, proje ofislerinde çıraklar, bölgeler…
+  demander: Talebimi gönder
+  onglets_aria: Alanın
+  onglet_vivier: Yetenek havuzu
+  onglet_cand: Alınan başvurular
+  onglet_interets: İşaretlenen profiller
+  f_texte: Ara
+  f_texte_exemple: Şehir, okul, anahtar kelime…
+  f_toutes: Tümü
+  f_tout: Tümü
+  vivier_vide: Henüz bu filtrelere uyan profil yok. Yetenek havuzu her hafta büyüyor.
+  cand_texte: 'Impact ekibinin sana ilettiği tek tık başvurular. Durumlarını güncelle: öğrenci bunu kendi alanında görür.'
+  cand_vide: Henüz iletilen başvuru yok.
+  interets_texte: "“İlgileniyorum”a tıkladığın profiller. Impact ekibi sizi tanıştırır."
+  interets_vide: Henüz hiçbir profili işaretlemedin.
+  onglet_page: Sayfam
+  page_texte: 'Impact ESTP''deki sayfan: logonu ve kısa bir açıklama ekliyoruz. Gerisini bölüm bölüm sen doldurursun. Boş bir bölüm sitede görünmez.'
+  page_voir: Sayfamı gör
+  stats_vues: Görüntüleme
+  stats_clics: Tıklama
+  stats_cand: Başvurular
+  stats_abonnes: Takipçi
+  stats_periode: Son 30 gün · yalnızca sen görürsün
+  page_questions: Öğrencilerin soruları
+  page_questions_texte: Öğrencilerin sayfanda sorduğu sorular, Impact ekibinin kontrolünden sonra. Yanıtın hemen sorunun altında görünür.
+  page_questions_vide: Henüz yayınlanmış soru yok.
+  js:
+    tel_invalide: Geçerli bir telefon numarası gir.
+    evt_retirer: Kaldır
+    evt_confirmer: Onayla
+    evt_ok: Yayınlandı.
+    evt_erreur: Olmadı. Lütfen tekrar dene.
+    api_copiee: Kopyalandı.
+    api_trop: Zaten 5 etkin anahtarın var. Birini silmek için bize yaz.
+    api_erreur: Anahtar oluşturulamadı. Tekrar dene.
+    verifie: Impact tarafından doğrulandı
+    lien_expire: Bu giriş bağlantısının süresi doldu. Aşağıdan yenisini iste.
+    lien_invalide: Bu giriş bağlantısı artık çalışmıyor. Aşağıdan yenisini iste.
+    mail_invalide: Geçerli bir e-posta adresi gir.
+    envoi_en_cours: Gönderiliyor…
+    trop_de_demandes: Aynı anda çok fazla istek. Bir dakika bekle ve tekrar dene.
+    erreur_envoi: Bağlantı gönderilemedi. Adresi kontrol et ve tekrar dene.
+    lien_envoye: 'Tamam: e-posta kutuna bak (%mail%) ve bağlantıya tıkla. Spam klasörüne bakmayı unutma.'
+    erreur_reseau: Şu an bağlanılamıyor. Bağlantını kontrol et ve tekrar dene.
+    erreur_chargement: Yetenek havuzu yüklenemedi. Sayfayı yenile.
+    erreur_enregistrement: Talep gönderilemedi. Birazdan tekrar dene.
+    erreur_action: Olmadı. Birazdan tekrar dene.
+    erreur_cv: CV açılamadı. Birazdan tekrar dene.
+    champ_manquant: 'Eksik: %champ%.'
+    site_invalide: Web sitesi https:// ile başlamalı
+    deconnecte: Çıkış yaptın. Görüşmek üzere!
+    bonjour: "%entreprise% alanı"
+    eleve_label: Öğrenci hesabı
+    eleve_titre: Bu bir öğrenci hesabı
+    eleve_texte: Şirket için lütfen başka bir e-posta adresiyle giriş yap.
+    attente_label: Talep alındı
+    attente_titre: Talebin inceleniyor
+    attente_texte: Impact ekibi her hesabı elle, genellikle 48 saat içinde onaylar. Biter bitmez bir e-posta alacaksın.
+    refuse_label: Talep reddedildi
+    refuse_titre: Bu hesabı onaylayamadık
+    refuse_texte: Bir hata olduğunu düşünüyorsan bize yaz, birlikte bakalım.
+    sans_acces_label: Hesap onaylandı
+    sans_acces_titre: Yetenek havuzu erişimi tekliflerimize dahildir
+    sans_acces_texte: Hesabın hazır. Profiller, CV'ler ve başvurular Impact ESTP ortağı şirketlere açıktır. Konuşalım.
+    fin_label: Erişim sona erdi
+    fin_titre: Yetenek havuzu erişimin sona erdi
+    fin_texte: Erişimin %date% tarihinde sona erdi. Uzatmak için ortaklığını yenilemen yeterli.
+    erreur_label: Hay aksi
+    erreur_titre: Hesabın yüklenemedi
+    erreur_texte: Sayfayı yenile. Sorun devam ederse bize yaz.
+    acces_ok: Yetenek havuzu erişimi açık.
+    acces_jusqu: Yetenek havuzu erişimi %date% tarihine kadar açık.
+    n_profil: "%n% profil"
+    n_profils: "%n% profil"
+    des: "%date% tarihinden itibaren"
+    lire_plus: Devamını oku
+    q_pourquoi: Güçlü yönler
+    q_specialite: İstenen uzmanlık
+    q_apprendre: Nasıl gelişmek istiyor
+    cand_message: Neden sen
+    cand_idee: Şirketin için fikri
+    lire_moins: Daha az göster
+    voir_cv: CV'yi gör
+    interesse: İlgileniyorum
+    interesse_fait: Tanışma istendi
+    interesse_ok: 'Not edildi: Impact ekibi seni %prenom% ile tanıştıracak.'
+    signale_le: "%date% tarihinde işaretlendi"
+    cand_pour: "%cible% için başvuru, %date%"
+    statut: Durum
+    statut_ok: 'Durum güncellendi: %prenom% bunu kendi alanında görüyor.'
+    ecrire: Yaz
+    statuts:
+      transmise: Alındı
+      entretien: Mülakat planlandı
+      retenue: Kabul edildi
+      non_retenue: Seçilmedi
+    page_sans_vivier: 'Sayfan senin: aşağıdan doldur. Yetenek havuzu erişimi ortaklık tekliflerimizin parçasıdır.'
+    page_vivier_fini: Yetenek havuzu erişimin %date% tarihinde sona erdi. Sayfanı yine de düzenleyebilirsin.
+    page_rempli: Yayında
+    page_vide: Boş
+    page_champ_titre: Başlık (isteğe bağlı)
+    page_champ_titre_aide: Önerilen başlığı korumak için boş bırak.
+    page_champ_texte: Metin
+    page_aide_texte: Paragraflar arasında boş bir satır bırak. Liste için her satıra “-” ile başla.
+    page_aide_chiffres: Her satıra bir rakam, örneğin “2.500 — çalışan”.
+    page_champ_lien: Bağlantı (isteğe bağlı)
+    page_champ_lien_texte: Düğme metni
+    page_champ_lien_texte_ex: Mesleklerimizi keşfet
+    page_enregistrer: Kaydet
+    page_vider: Bölümü temizle
+    page_enregistre: 'Kaydedildi: sayfanda yayında.'
+    page_vide_ok: 'Bölüm temizlendi: artık sayfanda görünmüyor.'
+    page_lien_invalide: Bağlantı https:// ile başlamalı
+    page_q_le: "%date% tarihinde soruldu"
+    page_q_reponse: Yanıtın
+    page_q_publier: Yanıtı yayınla
+    page_q_modifier: Yanıtı düzenle
+    page_q_ok: Yanıt sorunun altında yayınlandı.
+    page_q_retiree: Yanıt kaldırıldı.
+    page_abonne: "%n% öğrenci şirketini takip ediyor"
+    page_abonnes: "%n% öğrenci şirketini takip ediyor"
+    page_en_relecture: Impact tarafından incelenen %n% soru
+    page_pas_prete: Sayfanı çok yakında düzenleyebileceksin.
+    page_types:
+      actu:
+        titre: Haberlerimiz
+        aide: 'Paylaşacak bir şey: başlayan bir proje, bir ödül, bir işe alım kampanyası. Güncelleme tarihi gösterilir.'
+        exemple: Eylül için 15 son sınıf stajı açıyoruz.
+      journee:
+        titre: Bizde bir gün
+        aide: Genç bir mühendisin veya stajyerin gündelik hayatını anlat.
+        exemple: Sabah 7.30, şantiyede güvenlik brifingi…
+      metiers:
+        titre: Mesleklerimiz
+        aide: Şirketinde yapılan meslekler, birkaç satırda.
+        exemple: |-
+          - Şantiye şefi
+          - Metot mühendisi
+          - Proje müdürü
+      projets:
+        titre: Öne çıkan projelerimiz
+        aide: Gurur duyduğunuz iki üç proje.
+        exemple: "… istasyonunun renovasyonu"
+      profils:
+        titre: Kimi arıyoruz
+        aide: 'Okullar, uzmanlıklar, nitelikler: sizin için farkı yaratan şey.'
+        exemple: Sahada olmayı seven meraklı öğrenciler…
+      recrutement:
+        titre: Nasıl işe alıyoruz
+        aide: Adımlar, süreler, işe alım dönemleri, adaylara ipuçları.
+        exemple: |-
+          1. Online başvuru
+          2. İK görüşmesi…
+      chiffres:
+        titre: Önemli rakamlar
+        aide: Önemli rakamlarınız.
+        exemple: |-
+          2.500 — çalışan
+          120 — yılda stajyer
+      rencontrer:
+        titre: Bizimle nerede tanışabilirsin
+        aide: Kariyer günleri, şantiye ziyaretleri, sohbetler, açık kapı günleri.
+        exemple: ESTP kariyer günü, 12 Şubat, stant 24
+      liens:
+        titre: Daha fazlası
+        aide: Kariyer sayfan, bir video, bir broşür.
+        exemple: Tüm açık pozisyonlarımız kariyer sitemizde.
+forum:
+  label: Öğrenci forumu
+  titre: Öğrenci forumu
+  intro: 'Staj ipuçları, mülakat tavsiyeleri, okul hayatı: öğrenciler öğrencilere yardım ediyor. Anonim ve şirketlere görünmez.'
+  ferme_titre: Yalnızca öğrenciler
+  ferme_texte: Forum, Impact hesabı olan öğrencilere açıktır.
+  ferme_btn: Hesabımı oluştur veya giriş yap
+  nouveau: Yeni konu
+  tout: Tümü
+  rubriques:
+    bons-plans: "\U0001F4A1 Staj ipuçları"
+    entretiens: "\U0001F3A4 Mülakatlar ve tavsiyeler"
+    vie-ecole: "\U0001F393 Okul hayatı"
+    questions-pros: "\U0001F477 Profesyonellere sorular"
+    entreprises: "\U0001F3E2 Şirketler"
+  f_rubrique: Kategori
+  f_entreprise: İlgili şirket
+  f_entreprise_aucune: Belirli bir şirket yok
+  f_titre: Başlık
+  f_titre_ex: 'Örn.: bir müteahhitte 2. sınıf stajı, tavsiye var mı?'
+  f_texte: Mesajın
+  f_texte_ex: Hikâyeni anlat, sorunu sor, ipucunu paylaş…
+  f_publier: Paylaş
+  f_annuler: İptal
+  f_attente_note: Bir şirketle ilgili mesajlar yayınlanmadan önce Impact tarafından kontrol edilir (genellikle 48 saat içinde).
+  charte_titre: Forum kuralları
+  charte:
+  - 'Nazik ol: durumları eleştir, asla kişileri değil.'
+  - Meslektaş, eğitmen veya öğrenci adı yok, şirkete ait gizli bilgi yok.
+  - Reklam yok, spam yok, yasa dışı içerik yok.
+  - 3 öğrencinin bildirdiği bir mesaj gizlenir, sonra Impact tarafından incelenir.
+  - 'Anonimliğin korunur: yalnızca profilindeki sınıf ve alan gösterilir.'
+  js:
+    eleve: Öğrenci
+    toi: Sen
+    auteur_sujet: Konunun yazarı
+    badge_equipe: Impact ekibi
+    badge_ambassadeur: Elçi
+    badge_parrain: Davet eden
+    badge_utile: 10 faydalı yanıt
+    reponses: yanıt
+    repondre: Yanıtla
+    reponse_ex: Yanıtın…
+    envoyer: Gönder
+    signaler: Bildir
+    signale: Bildirildi, teşekkürler
+    utile: Faydalı
+    retour: "← Tüm konular"
+    en_attente: Impact'in kontrolü bekleniyor
+    masque: Bildirimler sonrası gizlendi
+    vide: Burada henüz konu yok. Şantiye sessiz… fazla sessiz. Sohbeti başlat!
+    plus: Daha fazla konu gör
+    erreur: Bir sorun oluştu. Birazdan tekrar dene.
+    trop: 'Son zamanlarda çok paylaşım yaptın: bir saat sonra tekrar dene.'
+    titre_court: Başlığın çok kısa (en az 5 karakter).
+    texte_court: Mesajın çok kısa (en az 10 karakter).
+    publie: Yayınlandı!
+    publie_attente: Teşekkürler! Mesajın Impact kontrol ettikten sonra görünecek.
+    reponse_pro: Bir profesyonelin yanıtı
+    introuvable: Bu konu yok veya artık görünmüyor.
+    il_y_a: ''
+    min: dk önce
+    h: sa önce
+    j: g önce
+    maintenant: az önce
+    avec_entreprise: Hakkımızda
+jeu:
+  pitch: 5 ipucunun arkasında bir inşaat veya enerji mesleği saklı. Olabildiğince hızlı bul.
+  regle_indices: en fazla ipucu
+  regle_choix: cevap
+  regle_minutes: dakika
+  commencer: Oyna
+  chrono: Süre
+  c_etait: Günün mesleği
+  temps: 'Süre: {t}'
+  serie: "Seri: {n} gün \U0001F525"
+  cote_texte: Mesleği 5 ipucunda bul. 2 dakika, her gün.
+  label: Günün oyunu
+  titre: Gizemli meslek
+  intro: 'Her gün bir inşaat veya enerji mesleği. Her seferinde bir ipucu: olabildiğince az ipucuyla bul.'
+  consigne: Bir meslek seç. Her yanlış cevap yeni bir ipucu açar.
+  choix_aria: Olası cevaplar
+  indice: İpucu
+  gagne_1: İlk denemede! İşe alımcı olarak yeteneğini harcıyorsun.
+  gagne: Bravo, {k} denemede bulundu.
+  perdu: 'Bugün olmadı. En iyiler bile bazen betonu kaçırır. Cevap:'
+  partager: Sonucumu paylaş
+  voir_itw: Bu meslekle ilgili röportajı izle
+  copie: 'Sonuç kopyalandı: bir hikâyeye, LinkedIn''e veya arkadaşlarına yapıştır.'
+  partage_gagne: "{k}/5'te bulundu"
+  partage_perdu: bulunamadı
+  demain: Sonraki meslek
+  stats_titre: İstatistiklerin
+  st_joues: "\U0001F3AE Oynanan"
+  st_gagnes: "\U0001F3AF Başarı oranı"
+  st_serie: "\U0001F525 Güncel seri"
+  st_record: "\U0001F3C6 En iyi seri"
+  stats_note: Sonuçların bu cihazda kalır. Serini büyütmek için her gün gel.
+  sans_js: Oyun çalışmak için JavaScript'e ihtiyaç duyuyor.
+  cote_titre: Günün gizemli mesleği
+  cote_btn: Oyna
+annee:
+  cote_texte: 'Paylaşmak için tek görselde 2026 özetin, artı #MyImpactYear meydan okuması.'
+  cote_btn: Yılımı gör
+  label: 2026 özeti
+  titre: Impact yılın
+  intro: 'Başvuruların, paylaşımların, davet ettiğin arkadaşlar: yılın tek bir görselde, bir hikâyede veya LinkedIn''de paylaşmaya hazır.'
+  ferme_titre: Yılını görmek için giriş yap
+  ferme_texte: Özetin öğrenci hesabından oluşturulur.
+  ferme_btn: Giriş yap
+  image_aria: Görsel olarak Impact yılın
+  partager_titre: Görselin hazır
+  partager_texte: Instagram hikâyesi olarak veya LinkedIn'de paylaş. Bilgisayarda indir, sonra paylaş.
+  partager: Görseli paylaş
+  telecharger: İndir
+  telecharge: 'Görsel indirildi: indirilenler klasöründe.'
+  partage_texte: 'Impact ESTP ile yılım #MyImpactYear'
+  challenge_label: Meydan okuma
+  challenge_titre: "#MyImpactYear"
+  challenge_etapes:
+  - Görselini 31 Aralık'tan önce bir hikâyede veya LinkedIn'de paylaş.
+  - "@impact.estp'yi etiketle ve #MyImpactYear ekle."
+  - Davet bağlantınla (Profilim'de) sınıf arkadaşlarını davet et.
+  challenge_note: En iyi görselleri yeniden paylaşacağız, en çok davet eden ilk üç kişi ocakta öne çıkarılacak.
+  jeu_texte: Bulduğun her gizemli meslek özetine sayılır.
+  img_titre: Impact yılım
+  img_titre_prenom: "{prenom} yılı"
+  img_mot: Tek kelimeyle yılım
+  mot_audace: Cesaret
+  mot_entraide: Takım ruhu
+  mot_reseau: Ağ
+  mot_terrain: Saha
+  mot_curiosite: Merak
+  mot_ambition: Hırs
+  phrase_audace: 'Gönderilen başvurular, açılan kapılar: bu yıl atıldım.'
+  phrase_entraide: Forumda ipuçları paylaştım ve diğer öğrencilere yardım ettim.
+  phrase_reseau: Sınıf arkadaşlarımı Impact macerasına sürükledim.
+  phrase_terrain: 'Fuarlar, kariyer günleri, buluşmalar: bu yıl sahaya çıktım.'
+  phrase_curiosite: İnşaat ve enerji mesleklerini her açıdan keşfettim.
+  phrase_ambition: Impact yolculuğum başlıyor. 2027 benim yılım olacak.
+  t_candidatures: gönderilen başvuru
+  t_messages: forum mesajı
+  t_utiles: faydalı bulunan yanıt
+  t_filleuls: davet edilen arkadaş
+  t_evenements: planlanan etkinlik
+  t_favoris: kaydedilen favori
+  t_questions: konuklara soru
+  t_trouves: bulunan gizemli meslek
+  t_record: günlük oyun serisi
+  t_interviews: Impact'in yayınladığı röportaj
+  t_entreprises: sitedeki şirket
+  t_evts_impact: takvimdeki etkinlik
+  hashtag: MyImpactYear
+verrou:
+  label: Üyelere özel
+  titre: "%n% ilan seni bekliyor"
+  texte: Staj ve iş ilanları kayıtlı öğrencilere ayrılmıştır. Hesap ücretsizdir ve e-postan veya Google ile bir dakikada oluşturulur.
+  btn: Ücretsiz hesabımı oluştur
+  connexion: Zaten kayıtlı mısın? Giriş yap
+outils:
+  compte_titre: Yalnızca kayıtlı öğrenciler için
+  compte_texte: 'Katılmak için ücretsiz hesabını oluştur (bir dakika, e-postan veya Google ile): Fransa''da kayıtlı tüm şirketler arasından seçebileceksin.'
+  compte_btn: Ücretsiz hesabımı oluştur
+  connexion: Zaten kayıtlı mısın? Giriş yap
+  erreur: Olmadı. Birazdan tekrar dene.
+  erreur_eleve: Önce Profilim'de öğrenci profilini (ad, okul) tamamla.
+  envoye: Kaydedildi, teşekkürler!
+  pilote: Pilot
+  c_label: Impact sıralaması
+  c_titre: Öğrencilerin favori işverenleri
+  c_intro: Her öğrenci, Fransa'da kayıtlı tüm şirketler arasından staj yapmayı veya kariyerine başlamayı hayal ettiği 3 şirketi seçer. Sıralama anonimdir ve her yıl sıfırdan başlar.
+  c_vote: İlk 3'ün
+  c_rangs:
+  - 1. seçim
+  - 2. seçim
+  - 3. seçim
+  c_choisir: Bir şirket adı yaz
+  c_btn: İlk 3'ümü kaydet
+  c_deja: İlk 3'ün kaydedildi. 31 Aralık'a kadar değiştirebilirsin.
+  c_doublon: Üç farklı şirket seç.
+  c_votants: Şimdiye kadar %n% öğrenci oy verdi
+  c_seuil: Sıralama gerçekten anlamlı olsun diye 20 oydan itibaren görünür. %n% oy kaldı!
+  c_pts: puan
+  c_methode: 1. seçim 3 puan, 2. seçim 2, 3. seçim 1. Öğrenci başına yılda bir oy.
+  c_resultats: Sıralama
+  g_label: Staj ve iş maaş barometresi
+  g_titre: İnşaat ve enerjide stajlar ve ilk işler ne kadar ödüyor?
+  g_intro: 'Güvenilir bir barometre: yalnızca kayıtlı öğrencilerin anonim olarak bildirdiği ücretler. Kimse tanınmasın diye ortalama ancak 3 bildirimden itibaren yayınlanır.'
+  g_types:
+    ouvrier: İşçi stajı
+    assistant: Asistan stajı (şantiye veya proje ofisi)
+    ingenieur: Mühendislik / bitirme stajı
+    cesure: Ara yıl
+    alternance: Çıraklık (iş-okul)
+    emploi: İlk iş (süresiz / süreli)
+    vie: VIE (uluslararası gönüllülük)
+  g_par_type: Staj veya iş türüne göre
+  g_par_ent: Şirkete göre
+  g_col_type: Tür
+  g_col_ent: Şirket
+  g_col_n: Bildirim
+  g_col_moy: Ortalama
+  g_col_med: Medyan
+  g_total: Toplam %n% bildirim
+  g_vide: Ortalama yayınlamak için henüz yeterli bildirim yok. Seninkini paylaş, anonim.
+  g_mois_unite: "€ brüt / ay"
+  g_f_titre: Ücretimi bildir
+  g_f_entreprise: Şirket
+  g_f_type: Staj veya iş
+  g_f_metier: Pozisyon
+  g_f_ville: Şehir
+  g_f_annee: Sınıf
+  g_f_mois: Süre (ay, süresiz iş için 24)
+  g_f_montant: Brüt aylık ücret (€)
+  g_f_avantages: 'Yan haklar (isteğe bağlı): konut, yemek kartı, prim…'
+  g_f_btn: Anonim gönder
+  g_mes: Bildirimlerim
+  g_retirer: Kaldır
+  g_note: 'Adın asla görünmez: yalnızca 3 veya daha fazla bildirimin ortalaması yayınlanır. Bir bildirimi istediğin zaman kaldırabilirsin.'
+  m_label: Mentorluk
+  m_titre: Bir inşaat profesyoneliyle konuş
+  m_intro: 'Bu pilot süresince Impact seni ağından bir profesyonelle 20 dakikalık bir görüntülü görüşme için tanıştırır: yönlendirme, staj seçimi, bir mesleği keşfetme. Her talep ekip tarafından okunur.'
+  m_etapes:
+  - Talebini gönderirsin
+  - Impact doğru profesyoneli bulur
+  - 20 dakika görüntülü konuşursunuz
+  m_domaines:
+  - Şantiye ve inşaat
+  - Proje ofisi ve yapılar
+  - Enerji ve çevre
+  - Gayrimenkul ve geliştirme
+  - İnovasyon ve dijital
+  - Girişimcilik
+  - Diğer
+  m_f_titre: Talepte bulun
+  m_f_domaine: Saha
+  m_f_btn: Talebimi gönder
+  m_mes: Taleplerim
+  m_statuts:
+    nouvelle: Alındı
+    transmise: Eşleştiriliyor
+    faite: Görüşme yapıldı
+    refusee: Şimdilik mümkün değil
+  m_note: 'Bu bir pilot: yerler sınırlı ve her talep için görüşme sözü veremeyiz. En fazla 3 bekleyen talep.'
+  m_trop: 'Zaten 3 bekleyen talebin var: yenisini göndermeden önce yanıtımızı bekle.'
+  liens_titre: Öğrenci araçları
+  recherche: Bir şirket adı yaz
+  recherche_aide: Fransa'da kayıtlı tüm şirketler listede.
+  recherche_aucune: 'Şirket bulunamadı: yazımı kontrol et.'
+  recherche_choisir: Listeden bir şirket seç.
+  m_f_autre: Alanı belirt
+  m_questions:
+  - Eğitiminde neredesin (okul, sınıf, uzmanlık)?
+  - Hangi mesleği veya sektörü daha iyi tanımak istersin?
+  - Bu 20 dakikalık görüşmeden ne bekliyorsun?
+  m_f_libre: Eklemek istediğin bir şey var mı? (isteğe bağlı)
+  m_ent_titre: Şirket misin?
+  m_ent_texte: 'Mühendislerin ve yöneticilerin mentor olabilir: istedikleri zaman motive bir öğrenciyle 20 dakika görüntülü görüşme. Mesleklerini tanıtmanın da harika bir yolu.'
+  m_ent_btn: Mentor öner
+ecole:
+  titre: Okul e-postanı onayla
+  texte: 'Forum ve barometre, okul e-posta adresini onaylamış öğrencilere ayrılmıştır: hiçbir şirketin araya girmediğinden böyle emin oluyoruz.'
+  btn: Okul e-postamı onayla
+  p_titre: "\U0001F393 Okul e-postan"
+  p_texte: Foruma ve barometreye erişmek ve sıralamada oy vermek için okul e-posta adresini onayla (örneğin ad.soyad@estp.fr). Asla gösterilmez.
+  p_label: Okul e-posta adresin
+  p_btn: Onay bağlantısını al
+  envoye: Gönderildi! Okul adresine gelen e-postayı aç ve bağlantıya tıkla (3 gün geçerli).
+  domaine: Bu adres okul adresi olarak tanınmadı. Okulununkini kullan ya da okulun henüz listede değilse bize yaz.
+  format: Bu adres geçerli görünmüyor.
+  attends: 'Az önce bir e-posta gönderildi: yenisini istemeden önce 2 dakika bekle.'
+  deja: Bu adres zaten onaylanmış.
+  confirme: "✅ Okul e-postası onaylandı"
+  en_attente: "⏳ Bekleniyor: %email% adresine gönderilen bağlantıya tıkla."
+  ok_lien: "✅ Okul e-postan onaylandı. Foruma ve barometreye hoş geldin!"
+  ko_lien: Bu bağlantı artık çalışmıyor (kullanılmış veya süresi dolmuş). Aşağıdan yeni bir bağlantı iste.
+  connecte_toi: Aynı hesapla giriş yap, sonra e-postadaki bağlantıyı tekrar aç.
+  erreur: Olmadı. Birazdan tekrar dene.
+  pastille_non: Onaylanacak
+  pastille_attente: Tıklaman bekleniyor
+  pastille_ok: Onaylandı
+page_entreprise:
+  titre: "%nom% kendi sözleriyle"
+  note: Bu bölümler %nom% tarafından yazılmıştır.
+  communaute_titre: Topluluk
+  suivre_texte: Haberlerinden ve açık pozisyonlarından haberdar olmak için %nom% şirketini takip et.
+  suivre: Takip et
+  question_label: "%nom% şirketine sorun"
+  question_exemple: Örn. 2. sınıf bir stajyere hangi görevleri veriyorsunuz?
+  question_note: Sorular görünmeden önce Impact tarafından kontrol edilir (genellikle 48 saat içinde). Adın asla gösterilmez.
+  question_envoyer: Sorumu gönder
+  question_connexion: Bu şirketi takip etmek ve soru sormak için giriş yap
+  questions_titre: Öğrencilerin soruları
+  questions_vide: Henüz soru yok. %nom% şirketine ilk soran sen ol!
+  vous_etes: "%nom% şirketini mi temsil ediyorsun? Bu sayfayı şirket alanından tamamla"
+  js:
+    en_savoir_plus: Daha fazlası
+    mis_a_jour: "%date% tarihinde güncellendi"
+    suivre: Takip et
+    suivi: Takip ediliyor ✓
+    n_abonne: "%n% takipçi"
+    n_abonnes: "%n% takipçi"
+    posee_le: "%date% tarihinde soruldu"
+    reponse_de: "%nom% yanıtı"
+    pas_encore_repondu: Şirketin yanıtı bekleniyor.
+    question_courte: Sorun biraz kısa (en az 10 karakter).
+    question_limite: Bugün zaten 5 soru sordun. Yarın tekrar dene.
+    question_ok: Teşekkürler! Sorun Impact kontrol ettikten sonra görünecek.
+    erreur: Olmadı. Birazdan tekrar dene.
+    types:
+      actu: Haberlerimiz
+      journee: Bizde bir gün
+      metiers: Mesleklerimiz
+      projets: Öne çıkan projelerimiz
+      profils: Kimi arıyoruz
+      recrutement: Nasıl işe alıyoruz
+      chiffres: Önemli rakamlar
+      rencontrer: Bizimle nerede tanışabilirsin
+      liens: Daha fazlası
+agenda:
+  cal_cours: Dersler
+  cal_secteur: Sektör
+  cal_assos: Takip edilenler
+  cal_autres: Diğer kulüpler
+  cals_aria: Takvimler
+  zone_titre: Yakındaki etkinlikler
+  reglages: Takvim ayarları
+  lien_titre: MyESTP bağlantısı
+  titre: Takvimim
+  relier_texte: 'Derslerini ve Impact etkinliklerini iki hafta boyunca tek yerde gör. 30 saniye sürer:'
+  etapes:
+  - MyESTP uygulamasını aç ve ders programına git.
+  - "“Dışa aktar”a dokun: takvim bağlantın kopyalanır."
+  - Buraya yapıştır ve onayla.
+  champ: MyESTP takvim bağlantın
+  relier: Bağla
+  prive: 'Bu bağlantı kişiseldir: hesabında saklanır, başka kimse görmez ve istediğin zaman kaldırabilirsin.'
+  vide: Önümüzdeki iki hafta için planlanmış bir şey yok.
+  changer: Bağlantıyı değiştir
+  retirer: Bağlantıyı kaldır
+  abonner_titre: Takviminde Impact etkinlikleri
+  abonner_texte: İnşaat ve enerji fuarları, kariyer günleri ve sohbetler telefon takvimine, derslerinin yanına otomatik eklenir.
+  abonner_btn: Takvimime ekle
+  abonner_google: Google Takvim
+  applis_titre: Okul uygulamaların
+  applis_note: 'Impact bu uygulamaların yerini almaz: seni onlara yönlendirir.'
+  ouvrir: Aç
+  js:
+    inscrire: Kayıt ol
+    voir_asso: Kulübü gör
+    voir_page: Sayfayı gör
+    fermer: Kapat
+    asso: Kulüp
+    semaine_prec: Önceki hafta
+    semaine_suiv: Sonraki hafta
+    jours_aria: Haftanın günleri
+    rien_jour: O gün planlanmış bir şey yok.
+    rien_sans_lien: Derslerini burada görmek için MyESTP'yi bağla.
+    rien_semaine: Bu hafta planlanmış bir şey yok.
+    vue_jour: Bir gün göster
+    vue_semaine: Tüm haftayı göster
+    membres: Üyelere özel
+    nouveau: Yeni
+    annule: İptal edildi
+    vue_mois: Ayı gör
+    toutes_assos: Tüm kulüpler
+    tes_assos: "Kulüplerin"
+    autres_assos_t: "Diğerleri"
+    chercher_asso: "Kulüp ara"
+    n_a_venir: "%n yaklaşan"
+    aucune_asso: "Kulüp bulunamadı"
+    plus: "+%n"
+    en_cours: Şu an, %h saatine kadar
+    dans_min: "%n dk içinde"
+    aujourdhui_a: Bugün %h
+    maintenant: Şu an
+    aujourdhui: bugün
+    demain: yarın
+    journee: Tüm gün
+    jy_vais: Katılıyorum
+    prochain: 'Sırada: %h, %t'
+    demain_a: Yarın %h itibarıyla
+    relie: MyESTP'ye bağlı
+    a_relier: Bağlı değil
+    lien_invalide: Bu bağlantı MyESTP'den gelmiyor. https://connecteur.alcuin.com/ ile başlamalı
+    enregistrement: Kaydediliyor…
+    erreur_enregistrement: Olmadı. Birazdan tekrar dene.
+    relie_ok: 'Bağlandı: derslerin aşağıda gösteriliyor.'
+    retire_ok: Bağlantı kaldırıldı.
+    erreur_bientot: Derslerin çok yakında burada görünecek. Bu arada işte Impact etkinlikleri.
+    erreur_ecole: MyESTP şu an yanıt vermiyor. Daha sonra tekrar dene.
+    erreur_lien_perime: MyESTP bağlantın artık çalışmıyor. Takvimini MyESTP'de tekrar dışa aktar ve yeni bağlantıyı buraya yapıştır (takvim ayarları).
+    cours_du: 'Gösterilen dersler: {date} sürümü.'
+    erreur_lecture: Derslerin okunamadı. Bağlantını kontrol et.
+jeux:
+  niveau: Seviye
+  facile: Kolay
+  moyen: Orta
+  difficile: Zor
+  titre: Oyunlar
+  label: Günlük oyunlar
+  jouer: Oyna
+  fait: Bitti
+  sudoku: Şantiye sudokusu
+  mot: Şantiye kelimesi
+  quiz: Gizemli soru
+  metier: Gizemli meslek
+  sudoku_s: 6 × 6
+  mot_s: 6 deneme
+  quiz_s: 3 soru
+  metier_s: 5 ipucu
+  effacer: Sil
+  entrer: Gir
+  suivant: Sonraki
+  resultat: Sonucu gör
+  bravo: Bravo!
+  perdu: Bu sefer olmadı.
+  c_etait: Cevap
+  score: "{k}/3"
+  partager: Paylaş
+  copie: Kopyalandı.
+  autres: Daha fazla oyun
+  demain: Yeni oyun
+  trop_court: Çok kısa
+  chrono: Süre
+  grille: Tablo
+  clavier: Klavye
+  a_demain: "Yarın görüşürüz!"
+  fermer: "Kapat"
+  voir_jeu: "Oyunu gör"
+  du_jour: "Günün diğer oyunları"
+  serie: "Üst üste {k} gün"
+aujourdhui:
+  profil_t: Profilini tamamla
+  profil_reste_1: Tek tıkla başvurmak için sadece %n bilgi daha.
+  profil_reste_n: Tek tıkla başvurmak için sadece %n bilgi daha.
+  titre: Bugün
+  voir: Takvimim
+  en_cours: Şu an, %h saatine kadar
+  dans_min: "%n dk içinde"
+  a: Bugün %h
+  cours_jour: Bugünün dersleri
+  n_restants: "%t dersten %n kaldı"
+  fini: Gün bitti
+  fin_a: "%h saatinde bitiyor"
+  aucun: Ders yok
+  relier: Ders programını bağla
+  relier_bas: 30 saniye, MyESTP'den
+  evenement: Sıradaki etkinlik
+question:
+  bouton: Bir sorun mu var?
+  ouvrir: Ekibe soru sor
+  titre: Bir sorun mu var?
+  intro: Buraya yaz, ekip hızla yanıtlasın. Yanıt istiyorsan e-postanı bırak.
+  message: Sorun
+  email: E-postan (yanıt verebilmemiz için)
+  envoyer: Gönder
+  ok: Gönderildi, teşekkürler! Yakında sana döneceğiz.
+  ko: Olmadı. Tekrar dene ya da contact@impactestp.fr adresine yaz.
+  envoi: Gönderiliyor…
+blocs_perso:
+  organiser: Düzenle
+  termine: Bitti
+  aide: Blokları sürükle veya okları kullan.
+  reinit: Varsayılan sıra
+  deplacer: Taşımak için sürükle
+  monter: Yukarı taşı
+  descendre: Aşağı taşı
+assos:
+  page_titre: Öğrenci kulüpleri
+  creer_compte: Kulüp hesabı oluştur
+  connexion: Kulüplerini takip etmek için giriş yap.
+  se_connecter: Giriş yap
+  titre: Kulüplerim
+  aide: 'Öğrenci kulüplerini takip et: etkinlikleri takvimine eklenir.'
+  vide: Henüz kulüp yok. Bir kulüp mü yönetiyorsun? Aşağıdan ekle.
+  f_titre: Etkinlik başlığı
+  f_date: Tarih
+  f_debut: Başlangıç
+  f_fin: Bitiş
+  f_lieu: Yer
+  f_lien: Kayıt bağlantısı (isteğe bağlı)
+  f_desc: Açıklama (isteğe bağlı)
+  publier: Yayınla
+  a_venir: Yaklaşan etkinlikler
+  aucun_evt: Yaklaşan etkinlik yok.
+  demande_titre: Bir kulüp mü yönetiyorsun? Etkinliklerini yayınla
+  demande_aide: Impact erişimini onaylar, sonra kulübünün herkese açık etkinliklerini yayınlarsın.
+  d_asso: Kulübün
+  d_autre: Diğer (listede yok)
+  d_nom: Kulüp adı
+  d_role: Görevin
+  d_role_ex: Başkan, etkinlik sorumlusu…
+  demander: Erişim iste
+  attente: 'Talep gönderildi: Impact yakında e-postayla yanıt verecek.'
+  js:
+    suivre: Takip et
+    ne_plus_suivre: Takibi bırak
+    erreur: Olmadı. Birazdan tekrar dene.
+    retirer: Kaldır
+    retire_ok: Etkinlik silindi.
+    abonnes_1: 1 öğrenci kulübünü takip ediyor.
+    abonnes_n: "%n öğrenci kulübünü takip ediyor."
+    choisir_asso: Kulübü seç
+    publier_pour: Şunun için yayınla
+    manque_titre: Etkinliğe bir başlık ver.
+    manque_date: Tarihi, başlangıç ve bitiş saatini gir.
+    lien_invalide: Bağlantı https:// ile başlamalı
+    envoi: Yayınlanıyor…
+    limite: Kulübünün zaten 30 yaklaşan etkinliği var.
+    publie_ok: 'Yayınlandı: etkinlik takipçilerinin takviminde.'
+    manque_nom: Kulübünün adını gir.
+    demande_ok: Talep gönderildi.
+notifs:
+  titre: Bildirimler
+  aide: Kulüplerin, şirketlerin, ilanlar ve hatırlatmalar.
+  recevoir: Al
+  c_assos: Kulüpler
+  c_entreprises: Şirketler
+  c_offres: İlanlar
+  c_rappels: Hatırlatmalar
+  c_cours: "Dersler"
+  activer: Bildirimleri aç
+  tester: Test gönder
+  couper: Kapat
+  installer: Uygulamayı yükle
+  js:
+    reglage_ok: Kaydedildi.
+    etat_activer: Etkinlik hatırlatmaları, takip ettiğin kulüpler ve yeni ilanlar, doğrudan telefonunda.
+    etat_actives: Bu cihazda açık.
+    etat_bloquees: Impact için bildirimler engellendi. Tarayıcının veya telefonunun ayarlarından izin ver.
+    etat_installer: iPhone'da önce Impact uygulamasını yükle (Paylaş > Ana Ekrana Ekle), sonra bildirimleri açmak için onu aç.
+    patience: Açılıyor…
+    active_ok: Tamam.
+    coupe_ok: Bu cihazda bildirimler kapatıldı.
+    test_ok: 'Test gönderildi: birkaç saniye içinde gelecek.'
+    test_rien: Cihaz bulunamadı. Bildirimleri kapatıp tekrar aç.
+    erreur: Olmadı. Birazdan tekrar dene.
+barre_appli:
+  retours: Yorumlar
+  hors_ligne: 'Çevrimdışı: kaydedilen son sürümü görüyorsun.'
+  aria: Uygulama gezintisi
+  accueil: Ana sayfa
+  reels: Reels
+  stages: İlanlar
+  evenements: Etkinlikler
+  profil: Profil
+  raccourcis: Kısayollar
+  agenda: Takvim
+  interviews: Röportajlar
+  offres: İlanlar
+  assos: Kulüpler
+  jeux: Oyunlar
+  podcast: Podcast
+  forum: Forum
+  entreprises: Şirketler
+  guide:
+    d_titre: Başla
+    d_e1: Giriş yap
+    d_e2: MyESTP'yi bağla
+    d_e3: Kulüplerimi takip et
+    g_passer: Geç
+    g_suivant: Sonraki
+    g_plus_tard: Sonra
+    g_fin: Hadi
+    g1_t: Merhaba, ben Bâti!
+    g1_d: 30 saniyede sana etrafı göstereyim.
+    g2_t: Takvimin
+    g2_d: MyESTP derslerin, fuarlar ve kulüp geceleri.
+    g2_b: MyESTP'yi bağla
+    g3_t: Kulüplerin
+    g3_d: Onları takip et, etkinlikleri takvimine düşer.
+    g3_b: Kulüplerimi seç
+    g4_t: Bildirimler
+    g4_d: Bir gün önce bir hatırlatma, fazlası değil.
+    g4_b: Aç
+    g0_t: Hesabını oluştur
+    g0_d: Ücretsiz, bir dakikada. İlanlar, takvim ve kulüpler.
+    g0_b: Hesabımı oluştur
+assos_espace:
+  reclamer: Bu kulübü ben yönetiyorum
+  reclamer_t: Sayfayı sahiplen
+  reclamer_aide: Impact kontrol eder ve 48 saat içinde yönetimi sana verir.
+  reclamer_attente: 'Talep gönderildi: onay bekleniyor.'
+  ajouter: Kulüp ekle
+  suivies: Takip edilenler
+  ton_role: Görevin
+  ton_role_ex: Başkan
+  annuler: İptal
+  envoyer: Gönder
+  existe: "%a zaten Impact'te: sayfasını aç ve “Bu kulübü ben yönetiyorum”a dokun."
+  demande_ok: Gönderildi. Impact 48 saat içinde onaylar.
+  en_attente: 'Onay bekleniyor: %a'
+  chercher: Kulüp ara
+  toutes: Tümü
+  suivre: Takip et
+  suivie: Takip edilenler
+  abonnes: "%n takipçi"
+  abonne1: 1 takipçi
+  gerer: Kulübümü yönet
+  aucune: Kulüpler çok yakında.
+  a_venir_n: "%n yaklaşan"
+  a_venir: Yaklaşanlar
+  annonces: Gönderiler
+  sondages: Anketler
+  inscrire: Kayıt ol
+  votes: "%n oy"
+  vote1: 1 oy
+  termine: Kapandı
+  introuvable: Kulüp bulunamadı.
+  rien: Henüz bir şey yok.
+  connexion: Kulüplerini takip etmek için giriş yap.
+  se_connecter: Giriş yap
+  site: Web sitesi
+  titre_gerer: Kulübüm
+  page: Sayfa
+  evenements: Etkinlikler
+  equipe: Ekip
+  logo: Logoyu değiştir
+  nom: Ad
+  description: Açıklama
+  campus: Kampüs
+  categorie: Kategori
+  instagram: Instagram
+  site_web: Web sitesi
+  lien_inscription: Varsayılan kayıt bağlantısı
+  enregistrer: Kaydet
+  enregistre: Kaydedildi
+  voir_page: Sayfayı gör
+  e_titre: Başlık
+  e_date: Tarih
+  e_debut: Başlangıç
+  e_fin: Bitiş
+  e_lieu: Yer
+  e_lien: HelloAsso veya kayıt bağlantısı
+  e_places: Ücretsiz yerler (uygulamada bilet)
+  e_prix: Fiyat (€)
+  helloasso: HelloAsso biletimi oluştur
+  e_desc: Açıklama
+  publier: Yayınla
+  retirer: Kaldır
+  a_texte: Gönderin
+  a_lien: Bağlantı (isteğe bağlı)
+  s_question: Soru
+  s_option: Seçenek
+  s_ajouter: Seçenek ekle
+  clore: Kapat
+  supprimer: Sil
+  inviter: Davet et
+  lien_copie: Bağlantı kopyalandı
+  invite_texte: 'Impact''te %a ekibine katıl:'
+  admin: Yönetici
+  role: Rol
+  rendre_admin: Yönetici yap
+  retirer_admin: Yöneticilikten çıkar
+  retirer_membre: Kaldır
+  quitter: Kulüpten ayrıl
+  confirmer: Onaylıyor musun?
+  aucune_asso: Yönettiğin bir kulüp yok.
+  aucune_aide: Impact'ten veya kulübünden gelen bağlantıyı aç.
+  connexion_gerer: Öğrenci hesabınla giriş yap.
+  erreur: Daha sonra tekrar dene.
+  limite: 'Sınıra ulaşıldı: 30 yaklaşan etkinlik.'
+  r_attente: Talep gönderildi. Impact kısa sürede onaylayacak.
+  r_membre: "%a ekibine hoş geldin!"
+  r_deja: Zaten %a ekibindesin.
+  r_expire: Bu bağlantının süresi doldu. Yenisini iste.
+  r_inconnu: Bilinmeyen bağlantı.
+  r_connexion: Devam etmek için giriş yap.
+  ouvrir: Kulübümü aç
+  camp_cachan: Cachan
+  camp_troyes: Troyes
+  camp_dijon: Dijon
+  camp_orleans: Orléans
+  camp_aix: Aix
+  camp_tous: Tüm kampüsler
+  cat_bde: Öğrenci birliği
+  cat_fete: Parti
+  cat_sport: Spor
+  cat_culture: Kültür
+  cat_cuisine: Yemek
+  cat_pro: Kariyer
+  cat_solidarite: Dayanışma
+  cat_international: Uluslararası
+  cat_autre: Diğer
+  maintenant: Ekibim
+  partager: Paylaş
+  copier_lien: "Bağlantıyı kopyala"
+  membre_dire: Üyeyim
+  membre_attente: Talep kulübe gönderildi
+  membre_oui: Üye
+  membre_envoye: Talep gönderildi. Kulüp onaylayacak.
+  membre_quitter: Talebini iptal etmek için tekrar dokun.
+  membres_seuls: Üyelere özel
+  membres_titre: Üyeler
+  a_valider: Onaylanacak
+  valider_membre: Onayla
+  e_vis: Kimin için?
+  e_vis_public: Herkes
+  e_vis_membres: Üyelere özel
+  mail_asso: Kulüp e-postası
+  pas_de_mail: Kulüp e-postası yok mu? Bize yaz
+  membres_n: "%n üye"
+  prochain_le: 'sıradaki: %d'
+  trier: Sırala
+  tri_prochain: Sıradaki etkinlik
+  tri_membres: Üyeler
+  tri_domaine: Saha
+  tri_nom: A → Z
+  annuler_evt: İptal
+  annule: İptal edildi
+  affiche: Afiş
+types_compte:
+  eleve: Öğrenci
+  asso: Kulüp
+  alumni: "Mezun"
+  entreprise: Şirket
+  aria: Hesap türü
+billets:
+  prendre: Yerimi al
+  mon_billet: Biletim
+  complet: Dolu
+  reste: "%n yer"
+  reste1: 1 yer
+  payer: Biletler
+  rendre: Yerimi bırak
+  mes_billets: Biletlerim
+  scanner: Biletleri tara
+  inscrits: Katılımcılar
+  entres: "%e / %n içeride"
+  ok: Hoş geldin
+  deja: Zaten tarandı
+  inconnu: Bilinmeyen bilet
+  autre: Başka bir etkinliğin bileti
+  code: Bilet kodu
+  valider: Kontrol et
+  camera_ko: 'Kamera kullanılamıyor: QR''nin altındaki kodu yaz.'
+  connexion: Yerini almak için giriş yap.
+  erreur: Olmadı. Tekrar dene.
+  fermer: Kapat
+  aucun: Henüz kimse yok.
+  montrer: Bu QR kodu girişte göster.
+retours:
+  titre: Staj yorumları
+  ecrire: Yorumumu yaz
+  connexion_t: Giriş yapmış öğrenciler için
+  se_connecter: Giriş yap
+  chercher: Şirket, pozisyon, şehir
+  tous: Tümü
+  t_ouvrier: İşçi
+  t_assistant: Asistan
+  t_ingenieur: Mühendis
+  t_cesure: Ara yıl
+  t_alternance: Çıraklık (iş-okul)
+  t_emploi: İlk iş
+  filtres: Filtreler
+  ville: Şehir
+  toutes: Tümü
+  duree: Süre
+  d_court: 1-2 ay
+  d_moyen: 3-5 ay
+  d_long: 6 ay +
+  teletravail: Uzaktan çalışma
+  tt_non: Hayır
+  tt_parfois: Bazen
+  tt_souvent: Sık
+  tt_oui: Mümkün
+  note_min: Puan
+  note_3: 3★ +
+  note_4: 4★ +
+  annee: Sınıf
+  recommande: Önerilen
+  grat_min: Min. ücret (€/ay)
+  trier: Sırala
+  tri_recent: En yeni
+  tri_grat_desc: Ücret ↓
+  tri_grat_asc: Ücret ↑
+  tri_note: En yüksek puan
+  tri_duree: En uzun
+  reinit: Sil
+  "n": "%n yorum"
+  n1: 1 yorum
+  aucun: Henüz yorum yok.
+  aucun_filtre: Bu filtrelere uyan yorum yok.
+  ecole_t: Ücretleri görmek için okul e-postanı onayla.
+  ecole_btn: Onayla
+  mois: ay
+  par_mois: "€/ay"
+  h_sem: sa/hafta
+  encadrement: Rehberlik
+  ambiance: Ortam
+  missions: Görevler
+  avantages: Yan haklar
+  conseil: Tavsiyeler
+  anonyme: Anonim
+  recommande_oui: Öneriyor
+  recommande_non: Önermiyor
+  retirer: Kaldır
+  confirmer: Emin misin?
+  f_entreprise: Şirket
+  f_poste: Rol
+  f_type: Tür
+  f_ville: Şehir
+  f_annee: Sınıf
+  f_mois: Başlangıç ayı
+  f_duree: Süre (ay)
+  f_missions: Görevlerin
+  f_missions_ph: Gün gün ne yaptın
+  f_encadrement: Rehberlik
+  f_ambiance: Ortam
+  f_note: Genel puan
+  f_grat: Brüt ücret (€/ay)
+  f_heures: Haftalık saat
+  f_tt: Uzaktan çalışma
+  f_avantages: Yan haklar
+  f_avantages_ph: Yemek kartı, konut, ulaşım…
+  f_conseil: Sonraki stajyere bir tavsiye
+  f_recommande: Öneriyorum
+  f_anonyme: Anonim yayınla
+  envoyer: Gönder
+  annuler: İptal
+  envoye: Teşekkürler! Impact gönderini yayınlanmadan önce kontrol eder.
+  erreur: Hay aksi, tekrar dene.
+  ecole_requise: Önce okul e-postanı onayla.
+  trop: Aylık sınıra ulaşıldı.
+  champ: 'Lütfen doldur: %c'
+  en_attente: "%n inceleniyor"
+  fe_n: "%n öğrenci yorumu"
+  fe_n1: 1 öğrenci yorumu
+  entreprise: Şirket
+  effacer_entreprise: Tüm şirketler
+
+# Encart « Réservé aux élèves ESTP » (SQL 31, _includes/verrou-estp.html)
+reserve_estp:
+  titre: "ESTP öğrencilerine özel"
+  texte: "Takvimi, kulüpleri ve staj yorumlarını görmek için @estp.fr adresini doğrula."
+  btn: "ESTP adresimi doğrula"
+  connexion: "Giriş yap"

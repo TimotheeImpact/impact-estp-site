@@ -1,7 +1,9 @@
 {%- comment -%}
   Texte d'une donnée dans la langue de la page, avec repli sur le français.
   Usage : {% include tr.html o=theme k="nom" %} affiche theme.nom_en sur une page anglaise s'il existe, sinon theme.nom.
+  Langues d'interface (es, pt, tr, sq, hi, pl) : repli sur l'anglais, puis sur le français.
 {%- endcomment -%}
 {%- assign _k = include.k | append: "_" | append: page.lang -%}
 {%- assign _v = include.o[_k] -%}
+{%- if _v == nil or _v == "" -%}{%- if site.langues_interface contains page.lang -%}{%- assign _k = include.k | append: "_en" -%}{%- assign _v = include.o[_k] -%}{%- endif -%}{%- endif -%}
 {%- if page.lang == "fr" or _v == nil or _v == "" -%}{{ include.o[include.k] }}{%- else -%}{{ _v }}{%- endif -%}

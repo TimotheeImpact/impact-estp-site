@@ -65,14 +65,44 @@
   var msgConnexion = $('c-msg-connexion');
   var champMail = $('c-mail');
 
+  // Connexion par code : les messageries d'école (Outlook / Microsoft 365) ouvrent le lien avant l'élève
+  // pour le vérifier, ce qui le « consomme ». Le même mail contient un code à saisir ici.
+  var blocCode = $('c-code-bloc');
+  var champCode = $('c-code');
+  var memoMail = function (m) { try { if (m) window.localStorage.setItem('impact-mail-connexion', m); return window.localStorage.getItem('impact-mail-connexion') || ''; } catch (e) { return m || ''; } };
+  var montrerCode = function () { if (blocCode) blocCode.hidden = false; };
+  var verifierCode = function () {
+    var mail = (champMail.value || '').trim() || memoMail();
+    var code = (champCode.value || '').replace(/\D/g, '');
+    if (!mail || !champMail.checkValidity()) { message(msgConnexion, txt('mail_invalide'), 'erreur'); champMail.focus(); return; }
+    if (code.length < 6) { message(msgConnexion, txt('code_court'), 'erreur'); champCode.focus(); return; }
+    var b = $('c-code-ok');
+    b.disabled = true;
+    message(msgConnexion, txt('envoi_en_cours'));
+    sb.auth.verifyOtp({ email: mail, token: code, type: 'email' })
+      .then(function (r) {
+        b.disabled = false;
+        if (r.error) { message(msgConnexion, txt('code_faux'), 'erreur'); return; }
+        message(msgConnexion, '');
+      })
+      .catch(function () { b.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+  };
+  if (champCode) {
+    $('c-code-ok').addEventListener('click', verifierCode);
+    champCode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verifierCode(); } });
+  }
+
   // Erreur renvoyée par le lien magique (lien expiré, déjà utilisé…)
   if (hash.has('error')) {
     var code = hash.get('error_code') || '';
     message(msgConnexion, code === 'otp_expired' ? txt('lien_expire') : txt('lien_invalide'), 'erreur');
+    if (champMail && !champMail.value) champMail.value = memoMail();
+    montrerCode();
     if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
   if (formConnexion) {
+    formConnexion.addEventListener('focusin', function () { if (window.ImpactTs) window.ImpactTs.preparer('c-ts'); });
     formConnexion.addEventListener('submit', function (e) {
       e.preventDefault();
       var mail = (champMail.value || '').trim();
@@ -80,17 +110,26 @@
       var bouton = formConnexion.querySelector('button[type="submit"]');
       bouton.disabled = true;
       message(msgConnexion, txt('envoi_en_cours'));
-      sb.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: retour, shouldCreateUser: true, data: (function () { var d = { langue: langue }; try { var src = window.localStorage.getItem('impact-src'); if (src) d.source = src; } catch (e) { /* rien */ } return d; })() } })
+      // Anti-robots Turnstile (assets/js/turnstile.js) : jeton vérifié par Supabase.
+      var ts = window.ImpactTs ? window.ImpactTs.jeton('c-ts') : Promise.resolve('');
+      ts.then(function (jt) {
+        var opts = { emailRedirectTo: retour, shouldCreateUser: true, data: (function () { var d = { langue: langue }; try { var src = window.localStorage.getItem('impact-src'); if (src) d.source = src; } catch (e) { /* rien */ } return d; })() };
+        if (jt) opts.captchaToken = jt;
+        return sb.auth.signInWithOtp({ email: mail, options: opts });
+      })
         .then(function (r) {
           bouton.disabled = false;
+          if (window.ImpactTs) window.ImpactTs.reset('c-ts');
           if (r.error) {
             var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
             message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
             return;
           }
+          memoMail(mail);
+          montrerCode();
           message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
         })
-        .catch(function () { bouton.disabled = false; message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
+        .catch(function () { bouton.disabled = false; if (window.ImpactTs) window.ImpactTs.reset('c-ts'); message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
     });
   }
 
@@ -240,7 +279,14 @@
         t = ok ? txt('pli_reponses').replace('%n', rempli) : txt('pli_facultatif');
         if (!ok) etat.classList.add('neutre');
       } else if (vis) { ok = vis.checked; t = ok ? txt('pli_visible') : txt('pli_invisible'); }
-      else {
+      else if (d.id === 'c-g-presenter') {
+        // Partie sans champ obligatoire (LinkedIn, un mot sur toi, CV) : jamais « Complet » tant qu'elle est vide.
+        var cvOk = (form.elements.cv && form.elements.cv.files && form.elements.cv.files.length) || ($('c-cv-actuel') && !$('c-cv-actuel').hidden);
+        var faits = [form.elements.linkedin && form.elements.linkedin.value.trim(), form.elements.presentation && form.elements.presentation.value.trim(), cvOk].filter(Boolean).length;
+        ok = faits === 3;
+        t = ok ? txt('pli_complet') : faits ? txt('pli_reponses').replace('%n', faits) : txt('pli_facultatif');
+        if (!faits) etat.classList.add('neutre');
+      } else {
         var n = manquantsDans(d);
         ok = n === 0;
         t = ok ? txt('pli_complet') : (n === 1 ? txt('pli_reste_un') : txt('pli_reste').replace('%n', n));
@@ -280,6 +326,13 @@
     choisirValeur(form.elements.dispo_mois, dispo ? dispo[2] : '');
     choisirValeur(form.elements.dispo_annee, dispo ? dispo[1] : '');
     choisirValeur(selEcole, d.ecole || '');
+    // Nouveau compte créé avec le bouton « Alumni » : année et école préremplies.
+    try {
+      if (!d.annee && window.localStorage.getItem('impact-type-compte') === 'alumni') {
+        choisirValeur(form.elements.annee, 'Alumni');
+        if (!d.ecole) choisirValeur(selEcole, 'ESTP (Cachan, Dijon, Orléans, Troyes)');
+      }
+    } catch (e) { /* rien */ }
     if (ecoleAutre) ecoleAutre.value = d.ecole_autre || '';
     var cherche = d.recherche || [];
     form.querySelectorAll('input[name="recherche"]').forEach(function (c) { c.checked = cherche.indexOf(c.value) !== -1; });
@@ -827,7 +880,7 @@
     if (evenement === 'SIGNED_OUT') return;
     if (session && session.user && (!utilisateur || utilisateur.id !== session.user.id)) {
       demarre = true;
-      if (window.location.hash && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (/=/.test(window.location.hash) && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
       // Supabase conseille de ne pas l'appeler directement dans ce rappel : on attend la fin de l'évènement.
       window.setTimeout(function () { entrer(session); }, 0);
     }

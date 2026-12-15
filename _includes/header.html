@@ -45,18 +45,42 @@
       <div class="reglages-site-panneau">
         <p class="reglages-site-t">{{ t.commun.langue }}</p>
         <ul class="reglages-langues">
-          <li><a href="{{ alt_fr | relative_url }}" hreflang="fr" lang="fr"{% if langue_page == "fr" %} aria-current="true"{% endif %}>{% include drapeau.html code="fr" uid="m1" %}Français</a></li>
-          <li><a href="{{ alt_en | relative_url }}" hreflang="en" lang="en"{% if langue_page == "en" %} aria-current="true"{% endif %}>{% include drapeau.html code="en" uid="m2" %}English</a></li>
-          <li><a href="{{ alt_it | relative_url }}" hreflang="it" lang="it"{% if langue_page == "it" %} aria-current="true"{% endif %}>{% include drapeau.html code="it" uid="m3" %}Italiano</a></li>
-          <li><a href="{{ alt_de | relative_url }}" hreflang="de" lang="de"{% if langue_page == "de" %} aria-current="true"{% endif %}>{% include drapeau.html code="de" uid="m4" %}Deutsch</a></li>
+          {%- for _lg in site.langues_site %}{% include alt-url.html code=_lg %}
+          <li><a href="{{ alt_url | relative_url }}" hreflang="{{ _lg }}" lang="{{ _lg }}"{% if langue_page == _lg %} aria-current="true"{% endif %}>{% capture _uid %}m{{ forloop.index }}{% endcapture %}{% include drapeau.html code=_lg uid=_uid %}{{ site.noms_langues[_lg] }}</a></li>
+          {%- endfor %}
         </ul>
         <p class="reglages-site-t">{{ t.commun.theme }}</p>
         <div class="reglages-choix" role="group" aria-label="{{ t.commun.theme }}">
           <button type="button" data-theme-choix="sombre" aria-pressed="true">{{ t.commun.sombre }}</button>
           <button type="button" data-theme-choix="clair" aria-pressed="false">{{ t.commun.clair }}</button>
         </div>
-        <label class="reglages-case"><input type="checkbox" id="reglage-autoplay" checked> {{ t.commun.lecture_auto }}</label>
-        <a class="reglages-compte" href="{{ p | append: '/mon-profil/' | relative_url }}?reglages">{{ t.commun.reglages_compte }}</a>
+        {%- assign rg = t.commun.reglages %}
+        {%- capture chev %}<svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>{% endcapture %}
+        <ul class="regl-liste">
+          {%- comment -%} Notifications : un interrupteur, et ce qu'on reçoit (assets/js/notifs.js). Caché tant que la session n'est pas lue. {%- endcomment %}
+          {%- assign nt = t.notifs %}
+          <li class="regl-compte-seul regl-notifs" id="nt-bloc" hidden>
+            <script type="application/json" id="notifs-textes">{{ nt.js | jsonify }}</script>
+            <div class="regl-ligne regl-notifs-tete"><button type="button" class="regl-plier" id="nt-plier" aria-expanded="false" aria-controls="nt-choix" disabled><span>{{ rg.notifs }}</span><svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><input type="checkbox" role="switch" class="interrupteur" id="nt-switch" aria-label="{{ rg.notifs }}"></div>
+            <div class="regl-sujets" id="nt-choix" hidden>
+              <label class="regl-ligne"><span>{{ nt.c_cours }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="cours" checked></label>
+              <label class="regl-ligne"><span>{{ nt.c_assos }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="assos" checked></label>
+              <label class="regl-ligne"><span>{{ nt.c_entreprises }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="entreprises" checked></label>
+              <label class="regl-ligne"><span>{{ nt.c_offres }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="offres" checked></label>
+              <label class="regl-ligne"><span>{{ nt.c_rappels }}</span><input type="checkbox" role="switch" class="interrupteur" data-sujet="rappels" checked></label>
+            </div>
+            <p class="regl-msg" id="nt-msg" role="status" aria-live="polite" hidden></p>
+          </li>
+          <li class="regl-compte-seul"><a href="{{ p | append: '/evenements/' | relative_url }}#agenda-relier"><span>MyESTP</span>{{ chev }}</a></li>
+          <li class="regl-compte-seul"><a href="{{ p | append: '/assos/' | relative_url }}?suivies"><span>{{ rg.mes_assos }}</span>{{ chev }}</a></li>
+          <li class="regl-compte-seul"><a class="reglages-compte" href="{{ p | append: '/mon-profil/' | relative_url }}?reglages"><span>{{ rg.compte }}</span>{{ chev }}</a></li>
+          <li class="regl-sans-compte"><a href="{{ p | append: '/mon-profil/' | relative_url }}"><span>{{ rg.connexion }}</span>{{ chev }}</a></li>
+          <li class="regl-site-seul"><a href="{{ p | append: '/appli/' | relative_url }}"><span>{{ rg.installer }}</span>{{ chev }}</a></li>
+          <li class="regl-appli-seul"><button type="button" id="regl-guide"><span>{{ rg.guide }}</span>{{ chev }}</button></li>
+          <li><a href="{{ p | append: '/contact/' | relative_url }}"><span>{{ rg.contact }}</span>{{ chev }}</a></li>
+          <li><a href="{{ p | append: '/confidentialite/' | relative_url }}"><span>{{ rg.confidentialite }}</span>{{ chev }}</a></li>
+          <li class="regl-compte-seul"><button type="button" class="regl-sortie" id="regl-sortie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 16l-4-4 4-4M5 12h11"/></svg><span>{{ rg.deconnexion }}</span></button></li>
+        </ul>
       </div>
     </details>
   </div>
