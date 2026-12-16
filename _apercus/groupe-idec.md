@@ -1,0 +1,21 @@
+---
+title: "Groupe Idec sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Groupe Idec sur Impact ESTP."
+nom: "Groupe Idec"
+de_nom: "du Groupe Idec"
+nom_complet: ""
+secteur: "Promotion et construction d'immobilier d'entreprise"
+ou: "Blois, Paris et en région"
+site_web: ""
+logo: ""
+presentation: "Promoteur et constructeur de parcs logistiques, de parcs d'activités et de bâtiments d'entreprise clés en main."
+tag_lieu: "Chez Groupe Idec"
+titre_episodes: "L'immobilier d'entreprise, raconté par ceux qui le bâtissent"
+episodes:
+  - titre: "Construire un entrepôt géant"
+    poste: "Conducteur(trice) de travaux"
+  - titre: "Le bâtiment sur mesure"
+    poste: "Chargé(e) d'affaires"
+  - titre: "Construire plus sobre"
+    poste: "Ingénieur(e) environnement et énergie"
+---
