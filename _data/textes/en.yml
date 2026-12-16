@@ -567,7 +567,7 @@ apropos:
   pourquoi_titre: "Why Impact"
   pourquoi:
     - "Students are asked to commit to a sector they barely know, while being shown only one side of it. Yet careers in construction and energy are hugely diverse."
-    - "In March 2026, students at ESTP Paris launched Impact to change that: unfiltered video interviews, 25 to 50 minutes long, with the leaders, engineers and entrepreneurs who make the sector. Not a brochure, but a real conversation, with the questions students actually ask themselves."
+    - "In May 2026, students at ESTP Paris launched Impact to change that: unfiltered video interviews, 25 to 50 minutes long, with the leaders, engineers and entrepreneurs who make the sector. Not a brochure, but a real conversation, with the questions students actually ask themselves."
     - "Since then, guests from the likes of NGE, VNF, Autodesk and Aecon have been on the mic, in France and internationally, with interviews in French and Italian."
   estp_label: "Our school"
   estp_titre: "ESTP in brief"
@@ -586,7 +586,7 @@ apropos:
     - "<b>Grow with other schools</b>: a network of student media in engineering schools, with podcasts and talks."
   bref_aria: "Impact ESTP at a glance"
   cree_en: "Founded"
-  cree_en_v: "March 2026"
+  cree_en_v: "May 2026"
   structure: "Legal status"
   structure_v: "Non-profit association (French law of 1901)"
   ecole: "School"
@@ -1831,6 +1831,10 @@ notifs:
     test_ok: "Test sent: it will arrive in a few seconds."
     test_rien: "No device found. Turn notifications off and on again."
     erreur: "That didn't work. Try again in a moment."
+    premier_t: "Your notifications"
+    premier_d: "Choose what you want to receive."
+    premier_ok: "Turn on"
+    premier_non: "Not now"
 barre_appli:
   retours: "Reviews"
   hors_ligne: "Offline: you're seeing the last saved version."

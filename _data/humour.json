@@ -1,0 +1,1201 @@
+{
+ "fr": {
+  "blagues": [
+   "J'ai voulu faire une blague sur le béton armé. Elle était trop lourde.",
+   "Mon béton et moi, on a un point commun : il nous faut 28 jours pour être au top.",
+   "Un conducteur de travaux ne dort pas. Il attend la livraison de 6 h.",
+   "Le comble pour un géotechnicien ? Ne pas avoir les pieds sur terre.",
+   "Je ne suis pas en retard. Je suis en phase de levée des réserves.",
+   "Pourquoi la grue reste toujours calme ? Elle prend de la hauteur.",
+   "Un mur porteur m'a dit qu'il en avait marre. Je lui ai dit de prendre sur lui.",
+   "Le café du chantier : 50 % caféine, 50 % poussière, 100 % indispensable.",
+   "Mon horoscope : Bélier. Enfin, bélier hydraulique.",
+   "Pourquoi l'échafaudage n'a jamais peur ? Il est bien entouré."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "bonjour",
+     "salut",
+     "coucou",
+     "hello",
+     "hey",
+     "yo"
+    ],
+    "r": "Salut ! Qu'est-ce que je te construis aujourd'hui ?"
+   },
+   {
+    "q": [
+     "bati",
+     "qui es tu",
+     "t es qui",
+     "tes qui"
+    ],
+    "r": "Bâti, mascotte officielle. 1,20 m, casque compris."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Connais pas. Moi, en plus de répondre, je sais couler une dalle."
+   },
+   {
+    "q": [
+     "je t aime",
+     "je taime",
+     "tu m aimes",
+     "tu maimes"
+    ],
+    "r": "Moi aussi. Mais mon cœur est déjà en béton armé."
+   },
+   {
+    "q": [
+     "partiel",
+     "partiels",
+     "examen",
+     "examens",
+     "revisions",
+     "reviser"
+    ],
+    "r": "Révise ! Même le béton a besoin de temps pour prendre."
+   },
+   {
+    "q": [
+     "cafe",
+     "un cafe"
+    ],
+    "r": "Un café, deux cafés… au troisième, tu deviens conducteur de travaux."
+   },
+   {
+    "q": [
+     "dormir",
+     "sommeil",
+     "fatigue",
+     "sieste"
+    ],
+    "r": "Une sieste de 20 minutes, c'est comme un étai : ça tient toute la journée."
+   },
+   {
+    "q": [
+     "meilleure ecole",
+     "meilleure ecole d ingenieurs",
+     "la meilleure ecole"
+    ],
+    "r": "L'ESTP. Question suivante."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "La réponse à tout. Sauf pour le béton : là, c'est 350 kg par m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "president"
+    ],
+    "r": "Le président ! Il cherche toujours quelqu'un à interviewer, au cas où."
+   },
+   {
+    "q": [
+     "je m ennuie",
+     "jm ennuie",
+     "ennui",
+     "je mennuie"
+    ],
+    "r": "Un sudoku ? Un mot du chantier ? Les jeux t'attendent dans ton profil."
+   },
+   {
+    "q": [
+     "merci",
+     "merci bati"
+    ],
+    "r": "Avec plaisir. Je suis payé en sacs de ciment."
+   },
+   {
+    "q": [
+     "blague",
+     "une blague",
+     "raconte une blague",
+     "fais moi rire"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "en": {
+  "blagues": [
+   "I wanted to tell a joke about reinforced concrete. It was too heavy.",
+   "My concrete and I have something in common: we need 28 days to reach full strength.",
+   "A site manager never sleeps. He's just waiting for the 6 a.m. delivery.",
+   "Why is a geotechnical engineer never stressed? He's always on solid ground.",
+   "I'm not late. I'm in the snagging phase.",
+   "Why is the crane always so calm? It rises above it all.",
+   "A load-bearing wall told me it was fed up. I told it to carry on.",
+   "Site coffee: 50% caffeine, 50% dust, 100% essential.",
+   "My horoscope says Aries. Well, a hydraulic ram.",
+   "Why is scaffolding never scared? It has lots of support."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "hello",
+     "hi",
+     "hey",
+     "yo",
+     "good morning"
+    ],
+    "r": "Hi! What shall I build for you today?"
+   },
+   {
+    "q": [
+     "bati",
+     "who are you"
+    ],
+    "r": "Bâti, official mascot. 1.20 m, hard hat included."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Never heard of them. I answer questions and I can pour a slab."
+   },
+   {
+    "q": [
+     "i love you",
+     "love you"
+    ],
+    "r": "Me too. But my heart is already made of reinforced concrete."
+   },
+   {
+    "q": [
+     "exam",
+     "exams",
+     "finals",
+     "revision",
+     "revise"
+    ],
+    "r": "Revise! Even concrete needs time to set."
+   },
+   {
+    "q": [
+     "coffee",
+     "a coffee"
+    ],
+    "r": "One coffee, two coffees… by the third, you're a site manager."
+   },
+   {
+    "q": [
+     "sleep",
+     "tired",
+     "nap"
+    ],
+    "r": "A 20-minute nap is like a prop: it holds the whole day."
+   },
+   {
+    "q": [
+     "best school",
+     "best engineering school"
+    ],
+    "r": "ESTP. Next question."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "The answer to everything. Except concrete: that's 350 kg per m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "president"
+    ],
+    "r": "The president! Still looking for someone to interview, just in case."
+   },
+   {
+    "q": [
+     "i m bored",
+     "im bored",
+     "bored"
+    ],
+    "r": "A sudoku? The site word? Games are waiting in your profile."
+   },
+   {
+    "q": [
+     "thanks",
+     "thank you",
+     "thx"
+    ],
+    "r": "My pleasure. I get paid in cement bags."
+   },
+   {
+    "q": [
+     "joke",
+     "tell me a joke",
+     "a joke",
+     "make me laugh"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "it": {
+  "blagues": [
+   "Volevo fare una battuta sul cemento armato. Ma era troppo pesante.",
+   "Io e il mio calcestruzzo abbiamo una cosa in comune: ci servono 28 giorni per dare il meglio.",
+   "Un capocantiere non dorme mai. Aspetta la consegna delle 6.",
+   "Perché il geotecnico non è mai agitato? Ha sempre i piedi per terra.",
+   "Non sono in ritardo. Sono nella fase delle riserve.",
+   "Perché la gru è sempre calma? Vede le cose dall'alto.",
+   "Un muro portante mi ha detto che non ne poteva più. Gli ho detto di sopportare.",
+   "Il caffè del cantiere: 50% caffeina, 50% polvere, 100% indispensabile.",
+   "Il mio oroscopo: Ariete. Anzi, ariete idraulico.",
+   "Perché il ponteggio non ha mai paura? Si sente ben sostenuto."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "ciao",
+     "buongiorno",
+     "salve",
+     "hey"
+    ],
+    "r": "Ciao! Cosa ti costruisco oggi?"
+   },
+   {
+    "q": [
+     "bati",
+     "chi sei"
+    ],
+    "r": "Bâti, mascotte ufficiale. 1,20 m, casco compreso."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Mai sentiti. Io rispondo e so anche gettare una soletta."
+   },
+   {
+    "q": [
+     "ti amo",
+     "ti voglio bene"
+    ],
+    "r": "Anch'io. Ma il mio cuore è già in cemento armato."
+   },
+   {
+    "q": [
+     "esame",
+     "esami",
+     "studiare",
+     "sessione"
+    ],
+    "r": "Studia! Anche il calcestruzzo ha bisogno di tempo per fare presa."
+   },
+   {
+    "q": [
+     "caffe",
+     "un caffe"
+    ],
+    "r": "Un caffè, due caffè… al terzo diventi capocantiere."
+   },
+   {
+    "q": [
+     "dormire",
+     "sonno",
+     "stanco",
+     "pisolino"
+    ],
+    "r": "Un pisolino di 20 minuti è come un puntello: regge tutta la giornata."
+   },
+   {
+    "q": [
+     "migliore scuola",
+     "la migliore scuola"
+    ],
+    "r": "L'ESTP. Domanda successiva."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "La risposta a tutto. Tranne al calcestruzzo: lì sono 350 kg per m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "presidente"
+    ],
+    "r": "Il presidente! Cerca sempre qualcuno da intervistare, non si sa mai."
+   },
+   {
+    "q": [
+     "mi annoio",
+     "noia"
+    ],
+    "r": "Un sudoku? La parola del cantiere? I giochi ti aspettano nel profilo."
+   },
+   {
+    "q": [
+     "grazie",
+     "grazie bati"
+    ],
+    "r": "Figurati. Mi pagano in sacchi di cemento."
+   },
+   {
+    "q": [
+     "barzelletta",
+     "battuta",
+     "raccontami una barzelletta",
+     "fammi ridere"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "de": {
+  "blagues": [
+   "Ich wollte einen Witz über Stahlbeton machen. Er war zu schwer.",
+   "Mein Beton und ich haben etwas gemeinsam: Wir brauchen 28 Tage, um in Topform zu sein.",
+   "Ein Bauleiter schläft nie. Er wartet auf die Lieferung um 6 Uhr.",
+   "Warum ist der Geotechniker nie nervös? Er steht immer mit beiden Beinen auf dem Boden.",
+   "Ich bin nicht zu spät. Ich bin in der Mängelbeseitigung.",
+   "Warum bleibt der Kran immer ruhig? Er hat den Überblick.",
+   "Eine tragende Wand sagte mir, sie habe genug. Ich sagte: Halt durch, du trägst das schon.",
+   "Baustellenkaffee: 50 % Koffein, 50 % Staub, 100 % unverzichtbar.",
+   "Mein Sternzeichen: Widder. Genauer gesagt, hydraulischer Widder.",
+   "Warum hat das Gerüst nie Angst? Es hat genug Halt."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "hallo",
+     "hi",
+     "hey",
+     "servus",
+     "moin",
+     "guten morgen"
+    ],
+    "r": "Hallo! Was soll ich dir heute bauen?"
+   },
+   {
+    "q": [
+     "bati",
+     "wer bist du"
+    ],
+    "r": "Bâti, offizielles Maskottchen. 1,20 m, mit Helm."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Kenne ich nicht. Ich antworte und kann sogar eine Decke betonieren."
+   },
+   {
+    "q": [
+     "ich liebe dich",
+     "hab dich lieb"
+    ],
+    "r": "Ich dich auch. Aber mein Herz ist schon aus Stahlbeton."
+   },
+   {
+    "q": [
+     "prufung",
+     "prufungen",
+     "klausur",
+     "klausuren",
+     "lernen"
+    ],
+    "r": "Lern! Auch Beton braucht Zeit zum Abbinden."
+   },
+   {
+    "q": [
+     "kaffee",
+     "ein kaffee"
+    ],
+    "r": "Ein Kaffee, zwei Kaffee… beim dritten bist du Bauleiter."
+   },
+   {
+    "q": [
+     "schlafen",
+     "mude",
+     "nickerchen"
+    ],
+    "r": "Ein 20-Minuten-Nickerchen ist wie eine Stütze: Es trägt den ganzen Tag."
+   },
+   {
+    "q": [
+     "beste schule",
+     "beste hochschule"
+    ],
+    "r": "Die ESTP. Nächste Frage."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "Die Antwort auf alles. Außer beim Beton: Da sind es 350 kg pro m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "prasident"
+    ],
+    "r": "Der Präsident! Sucht immer jemanden zum Interviewen, nur für den Fall."
+   },
+   {
+    "q": [
+     "mir ist langweilig",
+     "langweilig"
+    ],
+    "r": "Ein Sudoku? Das Baustellenwort? Die Spiele warten in deinem Profil."
+   },
+   {
+    "q": [
+     "danke",
+     "danke bati"
+    ],
+    "r": "Gern geschehen. Ich werde in Zementsäcken bezahlt."
+   },
+   {
+    "q": [
+     "witz",
+     "erzahl einen witz",
+     "bring mich zum lachen"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "es": {
+  "blagues": [
+   "Quería contar un chiste sobre hormigón armado. Pero era demasiado pesado.",
+   "Mi hormigón y yo tenemos algo en común: necesitamos 28 días para estar en forma.",
+   "Un jefe de obra nunca duerme. Espera la entrega de las 6.",
+   "¿Por qué el geotécnico nunca se agobia? Siempre tiene los pies en la tierra.",
+   "No llego tarde. Estoy en fase de repasos.",
+   "¿Por qué la grúa siempre está tranquila? Lo ve todo desde arriba.",
+   "Un muro de carga me dijo que estaba harto. Le dije que aguantara, que él puede con todo.",
+   "El café de la obra: 50 % cafeína, 50 % polvo, 100 % imprescindible.",
+   "Mi horóscopo: Aries. Bueno, ariete hidráulico.",
+   "¿Por qué el andamio nunca tiene miedo? Tiene mucho apoyo."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "hola",
+     "buenas",
+     "buenos dias",
+     "hey"
+    ],
+    "r": "¡Hola! ¿Qué te construyo hoy?"
+   },
+   {
+    "q": [
+     "bati",
+     "quien eres"
+    ],
+    "r": "Bâti, mascota oficial. 1,20 m, casco incluido."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "No los conozco. Yo respondo y además sé hormigonar una losa."
+   },
+   {
+    "q": [
+     "te quiero",
+     "te amo"
+    ],
+    "r": "Yo también. Pero mi corazón ya es de hormigón armado."
+   },
+   {
+    "q": [
+     "examen",
+     "examenes",
+     "estudiar",
+     "parciales"
+    ],
+    "r": "¡Estudia! Hasta el hormigón necesita tiempo para fraguar."
+   },
+   {
+    "q": [
+     "cafe",
+     "un cafe"
+    ],
+    "r": "Un café, dos cafés… al tercero eres jefe de obra."
+   },
+   {
+    "q": [
+     "dormir",
+     "sueno",
+     "cansado",
+     "siesta"
+    ],
+    "r": "Una siesta de 20 minutos es como un puntal: aguanta todo el día."
+   },
+   {
+    "q": [
+     "mejor escuela",
+     "la mejor escuela"
+    ],
+    "r": "La ESTP. Siguiente pregunta."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "La respuesta a todo. Salvo en el hormigón: ahí son 350 kg por m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "presidente"
+    ],
+    "r": "¡El presidente! Siempre busca a alguien para entrevistar, por si acaso."
+   },
+   {
+    "q": [
+     "me aburro",
+     "aburrido"
+    ],
+    "r": "¿Un sudoku? ¿La palabra de la obra? Los juegos te esperan en tu perfil."
+   },
+   {
+    "q": [
+     "gracias",
+     "gracias bati"
+    ],
+    "r": "De nada. Me pagan en sacos de cemento."
+   },
+   {
+    "q": [
+     "chiste",
+     "cuentame un chiste",
+     "hazme reir"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "pt": {
+  "blagues": [
+   "Quis contar uma piada sobre betão armado. Mas era pesada demais.",
+   "Eu e o meu betão temos algo em comum: precisamos de 28 dias para estar em forma.",
+   "Um diretor de obra nunca dorme. Está à espera da entrega das 6h.",
+   "Porque é que o geotécnico nunca se stressa? Tem sempre os pés na terra.",
+   "Não estou atrasado. Estou na fase de correção de defeitos.",
+   "Porque é que a grua está sempre calma? Vê tudo de cima.",
+   "Uma parede-mestra disse-me que estava farta. Disse-lhe para aguentar, que ela aguenta tudo.",
+   "O café da obra: 50% cafeína, 50% pó, 100% indispensável.",
+   "O meu signo: Carneiro. Bem, carneiro hidráulico.",
+   "Porque é que o andaime nunca tem medo? Tem muito apoio."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "ola",
+     "oi",
+     "bom dia",
+     "hey"
+    ],
+    "r": "Olá! O que é que te construo hoje?"
+   },
+   {
+    "q": [
+     "bati",
+     "quem es tu"
+    ],
+    "r": "Bâti, mascote oficial. 1,20 m, capacete incluído."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Não conheço. Eu respondo e ainda sei betonar uma laje."
+   },
+   {
+    "q": [
+     "amo te",
+     "gosto de ti",
+     "te amo"
+    ],
+    "r": "Eu também. Mas o meu coração já é de betão armado."
+   },
+   {
+    "q": [
+     "exame",
+     "exames",
+     "estudar"
+    ],
+    "r": "Estuda! Até o betão precisa de tempo para fazer presa."
+   },
+   {
+    "q": [
+     "cafe",
+     "um cafe"
+    ],
+    "r": "Um café, dois cafés… ao terceiro és diretor de obra."
+   },
+   {
+    "q": [
+     "dormir",
+     "sono",
+     "cansado",
+     "sesta"
+    ],
+    "r": "Uma sesta de 20 minutos é como um escoramento: aguenta o dia todo."
+   },
+   {
+    "q": [
+     "melhor escola",
+     "a melhor escola"
+    ],
+    "r": "A ESTP. Próxima pergunta."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "A resposta a tudo. Menos no betão: aí são 350 kg por m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "presidente"
+    ],
+    "r": "O presidente! Anda sempre à procura de alguém para entrevistar, por via das dúvidas."
+   },
+   {
+    "q": [
+     "estou aborrecido",
+     "que tedio",
+     "tedio"
+    ],
+    "r": "Um sudoku? A palavra da obra? Os jogos estão à tua espera no perfil."
+   },
+   {
+    "q": [
+     "obrigado",
+     "obrigada",
+     "obrigado bati"
+    ],
+    "r": "De nada. Pagam-me em sacos de cimento."
+   },
+   {
+    "q": [
+     "piada",
+     "conta uma piada",
+     "faz me rir"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "tr": {
+  "blagues": [
+   "Betonarme hakkında bir espri yapacaktım. Ama çok ağır kaçtı.",
+   "Betonumla bir ortak noktamız var: zirveye çıkmak için 28 güne ihtiyacımız var.",
+   "Şantiye şefi hiç uyumaz. Sabah 6'daki teslimatı bekler.",
+   "Geoteknik mühendisi neden hiç strese girmez? Ayakları hep yere basar.",
+   "Geç kalmadım. Eksik giderme aşamasındayım.",
+   "Vinç neden hep sakin? Her şeye yukarıdan bakar.",
+   "Taşıyıcı duvar bana bıktığını söyledi. Ona dedim ki: sen bunu da taşırsın.",
+   "Şantiye kahvesi: %50 kafein, %50 toz, %100 vazgeçilmez.",
+   "Burcum Koç. Yani hidrolik koç.",
+   "İskele neden hiç korkmaz? Arkası sağlam."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "merhaba",
+     "selam",
+     "gunaydin",
+     "hey"
+    ],
+    "r": "Selam! Bugün sana ne inşa edeyim?"
+   },
+   {
+    "q": [
+     "bati",
+     "sen kimsin"
+    ],
+    "r": "Bâti, resmi maskot. Baret dahil 1,20 m."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Tanımıyorum. Ben cevap veriyorum, üstüne döşeme de dökebiliyorum."
+   },
+   {
+    "q": [
+     "seni seviyorum"
+    ],
+    "r": "Ben de. Ama kalbim zaten betonarme."
+   },
+   {
+    "q": [
+     "sinav",
+     "sinavlar",
+     "final",
+     "ders calismak"
+    ],
+    "r": "Çalış! Beton bile prizini almak için zamana ihtiyaç duyar."
+   },
+   {
+    "q": [
+     "kahve",
+     "bir kahve"
+    ],
+    "r": "Bir kahve, iki kahve… üçüncüde şantiye şefi olursun."
+   },
+   {
+    "q": [
+     "uyku",
+     "uyumak",
+     "yorgunum",
+     "sekerleme"
+    ],
+    "r": "20 dakikalık şekerleme bir dikme gibidir: bütün günü taşır."
+   },
+   {
+    "q": [
+     "en iyi okul",
+     "en iyi muhendislik okulu"
+    ],
+    "r": "ESTP. Sıradaki soru."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "Her şeyin cevabı. Beton hariç: orada m³ başına 350 kg."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "baskan"
+    ],
+    "r": "Başkan! Her ihtimale karşı hep röportaj yapacak birini arıyor."
+   },
+   {
+    "q": [
+     "sikildim",
+     "canim sikiliyor"
+    ],
+    "r": "Bir sudoku? Şantiye kelimesi? Oyunlar profilinde seni bekliyor."
+   },
+   {
+    "q": [
+     "tesekkurler",
+     "tesekkur ederim",
+     "sagol"
+    ],
+    "r": "Rica ederim. Bana çimento torbasıyla ödeme yapıyorlar."
+   },
+   {
+    "q": [
+     "saka",
+     "fikra",
+     "bir fikra anlat",
+     "beni guldur"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "sq": {
+  "blagues": [
+   "Doja të bëja një shaka për betonarmen. Por ishte shumë e rëndë.",
+   "Unë dhe betoni im kemi diçka të përbashkët: na duhen 28 ditë për të qenë në formë.",
+   "Përgjegjësi i kantierit nuk fle kurrë. Pret dorëzimin e orës 6.",
+   "Pse gjeoteknikët nuk stresohen kurrë? Kanë gjithmonë këmbët në tokë.",
+   "Nuk jam me vonesë. Jam në fazën e rregullimit të defekteve.",
+   "Pse vinçi është gjithmonë i qetë? I sheh gjërat nga lart.",
+   "Një mur mbajtës më tha se ishte lodhur. I thashë: ti i mban të gjitha.",
+   "Kafeja e kantierit: 50% kafeinë, 50% pluhur, 100% e domosdoshme.",
+   "Shenja ime: Dash. Më saktë, dash hidraulik.",
+   "Pse skela nuk ka kurrë frikë? Ka mbështetje të fortë."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "pershendetje",
+     "tungjatjeta",
+     "ckemi",
+     "hey",
+     "mirmengjes"
+    ],
+    "r": "Përshëndetje! Çfarë të ndërtoj sot?"
+   },
+   {
+    "q": [
+     "bati",
+     "kush je"
+    ],
+    "r": "Bâti, maskota zyrtare. 1,20 m me helmetë."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Nuk i njoh. Unë përgjigjem dhe di të hedh edhe një soletë."
+   },
+   {
+    "q": [
+     "te dua"
+    ],
+    "r": "Edhe unë. Por zemra ime është tashmë prej betonarmeje."
+   },
+   {
+    "q": [
+     "provim",
+     "provimet",
+     "sesioni",
+     "mesoj"
+    ],
+    "r": "Mëso! Edhe betoni ka nevojë për kohë që të ngurtësohet."
+   },
+   {
+    "q": [
+     "kafe",
+     "nje kafe"
+    ],
+    "r": "Një kafe, dy kafe… te e treta bëhesh përgjegjës kantieri."
+   },
+   {
+    "q": [
+     "gjume",
+     "fle",
+     "i lodhur",
+     "sy gjume"
+    ],
+    "r": "Një gjumë 20 minutësh është si një mbështetëse: e mban gjithë ditën."
+   },
+   {
+    "q": [
+     "shkolla me e mire",
+     "shkolla me e mire e inxhinierise"
+    ],
+    "r": "ESTP. Pyetja tjetër."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "Përgjigja e gjithçkaje. Përveç betonit: aty janë 350 kg për m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "presidenti"
+    ],
+    "r": "Presidenti! Gjithmonë kërkon dikë për intervistë, për çdo rast."
+   },
+   {
+    "q": [
+     "merzitem",
+     "jam merzitur"
+    ],
+    "r": "Një sudoku? Fjala e kantierit? Lojërat të presin te profili."
+   },
+   {
+    "q": [
+     "faleminderit",
+     "flm",
+     "rrofsh"
+    ],
+    "r": "S'ka përse. Më paguajnë me thasë çimentoje."
+   },
+   {
+    "q": [
+     "shaka",
+     "nje shaka",
+     "me bej te qesh"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "hi": {
+  "blagues": [
+   "मैं रीइन्फ़ोर्स्ड कंक्रीट पर एक जोक सुनाना चाहता था। पर वो बहुत भारी निकला।",
+   "मुझमें और मेरे कंक्रीट में एक बात कॉमन है: पूरी ताकत के लिए हमें 28 दिन चाहिए।",
+   "साइट मैनेजर कभी सोता नहीं। वो सुबह 6 बजे की डिलीवरी का इंतज़ार करता है।",
+   "जियोटेक्निकल इंजीनियर कभी टेंशन क्यों नहीं लेता? उसके पैर हमेशा ज़मीन पर रहते हैं।",
+   "मैं लेट नहीं हूँ। मैं स्नैगिंग फ़ेज़ में हूँ।",
+   "क्रेन हमेशा शांत क्यों रहती है? वो सब कुछ ऊपर से देखती है।",
+   "एक लोड-बेयरिंग दीवार ने कहा वो थक गई है। मैंने कहा: तुम सब संभाल लोगी।",
+   "साइट की कॉफ़ी: 50% कैफ़ीन, 50% धूल, 100% ज़रूरी।",
+   "मेरी राशि: मेष। मतलब, हाइड्रोलिक रैम।",
+   "स्कैफ़ोल्डिंग कभी डरती क्यों नहीं? उसे पूरा सपोर्ट मिलता है।"
+  ],
+  "reponses": [
+   {
+    "q": [
+     "नमस्ते",
+     "हेलो",
+     "hello",
+     "hi",
+     "namaste"
+    ],
+    "r": "नमस्ते! आज तुम्हारे लिए क्या बनाऊँ?"
+   },
+   {
+    "q": [
+     "bati",
+     "बाती",
+     "तुम कौन हो"
+    ],
+    "r": "Bâti, ऑफ़िशियल मैस्कट। हेलमेट मिलाकर 1.20 मीटर।"
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "नहीं जानता। मैं जवाब देता हूँ और स्लैब भी डाल सकता हूँ।"
+   },
+   {
+    "q": [
+     "आई लव यू",
+     "i love you",
+     "मैं तुमसे प्यार करता हूँ"
+    ],
+    "r": "मैं भी। पर मेरा दिल पहले से रीइन्फ़ोर्स्ड कंक्रीट का है।"
+   },
+   {
+    "q": [
+     "परीक्षा",
+     "एग्ज़ाम",
+     "exam"
+    ],
+    "r": "पढ़ाई करो! कंक्रीट को भी जमने में वक्त लगता है।"
+   },
+   {
+    "q": [
+     "कॉफ़ी",
+     "चाय",
+     "coffee",
+     "chai"
+    ],
+    "r": "एक कप, दो कप… तीसरे पर तुम साइट मैनेजर बन जाओगे।"
+   },
+   {
+    "q": [
+     "नींद",
+     "थका हूँ",
+     "sleep"
+    ],
+    "r": "20 मिनट की झपकी एक सपोर्ट जैसी है: पूरा दिन संभाल लेती है।"
+   },
+   {
+    "q": [
+     "सबसे अच्छा कॉलेज",
+     "best school"
+    ],
+    "r": "ESTP। अगला सवाल।"
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "हर चीज़ का जवाब। कंक्रीट को छोड़कर: वहाँ 350 किलो प्रति m³।"
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "अध्यक्ष"
+    ],
+    "r": "अध्यक्ष! हमेशा किसी का इंटरव्यू लेने की तलाश में।"
+   },
+   {
+    "q": [
+     "बोर हो रहा हूँ",
+     "bored"
+    ],
+    "r": "सुडोकू? साइट का शब्द? गेम्स तुम्हारी प्रोफ़ाइल में इंतज़ार कर रहे हैं।"
+   },
+   {
+    "q": [
+     "धन्यवाद",
+     "शुक्रिया",
+     "thanks"
+    ],
+    "r": "कोई बात नहीं। मुझे सीमेंट की बोरियों में पैसे मिलते हैं।"
+   },
+   {
+    "q": [
+     "जोक",
+     "चुटकुला",
+     "joke"
+    ],
+    "r": "*"
+   }
+  ]
+ },
+ "pl": {
+  "blagues": [
+   "Chciałem opowiedzieć dowcip o żelbecie. Ale był za ciężki.",
+   "Ja i mój beton mamy coś wspólnego: potrzebujemy 28 dni, żeby być w formie.",
+   "Kierownik budowy nigdy nie śpi. Czeka na dostawę o 6 rano.",
+   "Dlaczego geotechnik nigdy się nie stresuje? Zawsze twardo stąpa po ziemi.",
+   "Nie spóźniam się. Jestem na etapie usuwania usterek.",
+   "Dlaczego żuraw jest zawsze spokojny? Patrzy na wszystko z góry.",
+   "Ściana nośna powiedziała mi, że ma dość. Powiedziałem jej: dźwigniesz to.",
+   "Kawa na budowie: 50% kofeiny, 50% pyłu, 100% niezbędna.",
+   "Mój znak zodiaku: Baran. Konkretnie taran hydrauliczny.",
+   "Dlaczego rusztowanie nigdy się nie boi? Ma mocne wsparcie."
+  ],
+  "reponses": [
+   {
+    "q": [
+     "czesc",
+     "hej",
+     "dzien dobry",
+     "siema"
+    ],
+    "r": "Cześć! Co mam ci dziś zbudować?"
+   },
+   {
+    "q": [
+     "bati",
+     "kim jestes"
+    ],
+    "r": "Bâti, oficjalna maskotka. 1,20 m razem z kaskiem."
+   },
+   {
+    "q": [
+     "siri",
+     "alexa",
+     "chatgpt",
+     "claude",
+     "google"
+    ],
+    "r": "Nie znam. Ja odpowiadam, a do tego umiem zabetonować strop."
+   },
+   {
+    "q": [
+     "kocham cie",
+     "lubie cie"
+    ],
+    "r": "Ja ciebie też. Ale moje serce jest już z żelbetu."
+   },
+   {
+    "q": [
+     "egzamin",
+     "egzaminy",
+     "sesja",
+     "nauka"
+    ],
+    "r": "Ucz się! Nawet beton potrzebuje czasu, żeby związać."
+   },
+   {
+    "q": [
+     "kawa",
+     "kawy"
+    ],
+    "r": "Jedna kawa, druga kawa… po trzeciej jesteś kierownikiem budowy."
+   },
+   {
+    "q": [
+     "spac",
+     "sen",
+     "zmeczony",
+     "drzemka"
+    ],
+    "r": "20-minutowa drzemka jest jak podpora: trzyma cały dzień."
+   },
+   {
+    "q": [
+     "najlepsza szkola",
+     "najlepsza uczelnia"
+    ],
+    "r": "ESTP. Następne pytanie."
+   },
+   {
+    "q": [
+     "42"
+    ],
+    "r": "Odpowiedź na wszystko. Poza betonem: tam to 350 kg na m³."
+   },
+   {
+    "q": [
+     "timo",
+     "timothee",
+     "prezes"
+    ],
+    "r": "Prezes! Zawsze szuka kogoś do wywiadu, tak na wszelki wypadek."
+   },
+   {
+    "q": [
+     "nudzi mi sie",
+     "nuda"
+    ],
+    "r": "Sudoku? Słowo z budowy? Gry czekają w twoim profilu."
+   },
+   {
+    "q": [
+     "dzieki",
+     "dziekuje",
+     "dziekuje bati"
+    ],
+    "r": "Nie ma za co. Płacą mi workami cementu."
+   },
+   {
+    "q": [
+     "zart",
+     "dowcip",
+     "opowiedz dowcip",
+     "rozsmiesz mnie"
+    ],
+    "r": "*"
+   }
+  ]
+ }
+}

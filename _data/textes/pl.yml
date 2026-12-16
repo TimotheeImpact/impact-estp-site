@@ -625,7 +625,7 @@ apropos:
   pourquoi_titre: Dlaczego Impact
   pourquoi:
   - Od studentów oczekuje się, że zwiążą się z branżą, którą słabo znają, i pokazuje się im tylko jedną jej twarz. A przecież zawody w budownictwie i energetyce są niezwykle różnorodne.
-  - 'W marcu 2026 studenci ESTP Paris założyli Impact, by to zmienić: wywiady wideo od 25 do 50 minut, bez filtrów, z liderami, inżynierami i przedsiębiorcami, którzy tworzą branżę. Nie broszura, tylko prawdziwa rozmowa, z pytaniami, które studenci naprawdę zadają.'
+  - 'W maju 2026 studenci ESTP Paris założyli Impact, by to zmienić: wywiady wideo od 25 do 50 minut, bez filtrów, z liderami, inżynierami i przedsiębiorcami, którzy tworzą branżę. Nie broszura, tylko prawdziwa rozmowa, z pytaniami, które studenci naprawdę zadają.'
   - Od tego czasu przed naszym mikrofonem byli goście z firm takich jak NGE, VNF, Autodesk czy Aecon, we Francji i za granicą, w wywiadach po francusku i po włosku.
   estp_label: Nasza uczelnia
   estp_titre: ESTP w skrócie
@@ -644,7 +644,7 @@ apropos:
   - "<b>Rosnąć z innymi uczelniami</b>: sieć mediów studenckich, z podcastami i konferencjami w szkołach inżynierskich."
   bref_aria: Impact ESTP w skrócie
   cree_en: Założenie
-  cree_en_v: Marzec 2026
+  cree_en_v: Maj 2026
   structure: Forma prawna
   structure_v: Stowarzyszenie non-profit (francuska ustawa z 1901)
   ecole: Uczelnia
@@ -2026,6 +2026,10 @@ notifs:
     test_ok: 'Test wysłany: dotrze za kilka sekund.'
     test_rien: Nie znaleziono urządzenia. Wyłącz i ponownie włącz powiadomienia.
     erreur: Nie udało się. Spróbuj za chwilę.
+    premier_t: "Twoje powiadomienia"
+    premier_d: "Wybierz, co chcesz dostawać."
+    premier_ok: "Włącz"
+    premier_non: "Nie teraz"
 barre_appli:
   retours: Opinie
   hors_ligne: 'Offline: widzisz ostatnią zapisaną wersję.'
