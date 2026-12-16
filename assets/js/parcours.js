@@ -16,7 +16,8 @@
   var params = new URLSearchParams(window.location.search);
   if (params.get('test') === CODE) {
     ecrireLs(ACCES, '1');
-    try { window.history.replaceState(null, '', window.location.pathname); } catch (e) { /* rien */ }
+    var garderP = /^[a-z0-9-]+$/.test(params.get('p') || '') ? '?p=' + params.get('p') : '';
+    try { window.history.replaceState(null, '', window.location.pathname + garderP); } catch (e) { /* rien */ }
   }
   if (params.get('test') === 'fin') { try { window.localStorage.removeItem(ACCES); } catch (e) { /* rien */ } }
   var racine = document.getElementById('parcours');
@@ -61,6 +62,7 @@
   };
   var ficheGuide = function () {
     var f = String((P.guide && P.guide.fiche) || '');
+    if (f === '/stages/') return '/stages/';
     var m = /^\/entreprises\/([a-z0-9-]+)\/$/.exec(f);
     return m ? '/entreprises/' + m[1] + '/' : '/entreprises/';
   };
@@ -69,6 +71,18 @@
   var carte = function () {
     racine.replaceChildren();
     var tete = mk('header', 'pc-tete');
+    // Plusieurs parcours : on passe de l'un à l'autre.
+    if (slugs.length > 1) {
+      var autres = mk('nav', 'pc-autres');
+      slugs.forEach(function (s) {
+        if (!/^[a-z0-9-]+$/.test(s) || !tous[s] || !tous[s].titre) return;
+        var a = mk('a', 'pc-autre', (tous[s].badge_final ? tous[s].badge_final.emoji + ' ' : '') + tous[s].titre);
+        a.href = '?p=' + s;
+        if (tous[s] === P) a.setAttribute('aria-current', 'page');
+        autres.appendChild(a);
+      });
+      tete.appendChild(autres);
+    }
     var guide = mk('div', 'pc-guide');
     var lg = logoGuide('pc-guide-logo');
     if (lg) guide.appendChild(lg);
