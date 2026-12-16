@@ -1,0 +1,295 @@
+{
+  "slug": "assurance-construction",
+  "titre": "L'assurance construction",
+  "sous_titre": "Qui paie quand un bâtiment a un problème ?",
+  "guide": {
+    "nom": "MAF",
+    "de": "de la MAF",
+    "fiche": "/entreprises/maf/",
+    "logo": "/assets/img/logos/maf.png",
+    "phrase": "Parcours guidé par la MAF, l'assureur des architectes"
+  },
+  "badge_final": {
+    "emoji": "🛡️",
+    "nom": "Expert assurance construction"
+  },
+  "niveaux": [
+    {
+      "xp": 0,
+      "nom": "Apprenti"
+    },
+    {
+      "xp": 60,
+      "nom": "Compagnon"
+    },
+    {
+      "xp": 150,
+      "nom": "Chef de chantier"
+    },
+    {
+      "xp": 250,
+      "nom": "Expert"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "emoji": "🏗️",
+      "titre": "Qui construit, qui répond ?",
+      "badge": "Responsable",
+      "etapes": [
+        {
+          "type": "lecon",
+          "texte": "Après les travaux, l'architecte, l'entreprise et le bureau d'études restent responsables de l'ouvrage. Pendant des années. C'est la loi."
+        },
+        {
+          "type": "extrait",
+          "titre": "Un expert MAF raconte son métier",
+          "youtube": "",
+          "debut": 0,
+          "fin": 0
+        },
+        {
+          "type": "qcm",
+          "question": "Qui est le « maître d'ouvrage » ?",
+          "choix": [
+            "Celui qui commande et paie l'ouvrage",
+            "Le chef de chantier",
+            "L'architecte",
+            "Le bureau de contrôle"
+          ],
+          "bonne": 0,
+          "explication": "Le maître d'ouvrage, c'est le client : il commande le bâtiment et le paie."
+        },
+        {
+          "type": "qcm",
+          "question": "Un bâtiment neuf a un dommage grave. Qui est présumé responsable ?",
+          "choix": [
+            "Seulement l'entreprise qui a fait les travaux",
+            "Tous les constructeurs liés au client par un contrat",
+            "Le propriétaire",
+            "Personne"
+          ],
+          "bonne": 1,
+          "explication": "Article 1792 du Code civil : architecte, entreprises, bureau d'études… tous sont responsables de plein droit."
+        },
+        {
+          "type": "vf",
+          "affirmation": "Un architecte peut être responsable d'un défaut même s'il n'a commis aucune faute.",
+          "vrai": true,
+          "explication": "C'est une responsabilité de plein droit : il ne s'en libère qu'en prouvant une cause étrangère, comme la force majeure."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "emoji": "🔑",
+      "titre": "La réception, le jour J",
+      "badge": "Jour J",
+      "etapes": [
+        {
+          "type": "lecon",
+          "texte": "La réception, c'est le jour où le client accepte l'ouvrage, avec ou sans réserves. Toutes les garanties démarrent ce jour-là."
+        },
+        {
+          "type": "vf",
+          "affirmation": "Les garanties commencent le jour où le chantier démarre.",
+          "vrai": false,
+          "explication": "Elles partent de la réception des travaux, pas du début du chantier."
+        },
+        {
+          "type": "qcm",
+          "question": "Une porte frotte et c'est noté le jour de la réception. Comment ça s'appelle ?",
+          "choix": [
+            "Une réserve",
+            "Un sinistre",
+            "Une décennale",
+            "Un avenant"
+          ],
+          "bonne": 0,
+          "explication": "Les réserves listent les défauts constatés à la réception. L'entreprise doit les corriger."
+        },
+        {
+          "type": "qcm",
+          "question": "Combien de temps dure la garantie de parfait achèvement ?",
+          "choix": [
+            "1 an",
+            "2 ans",
+            "5 ans",
+            "10 ans"
+          ],
+          "bonne": 0,
+          "explication": "1 an après la réception (article 1792-6 du Code civil), pour tous les défauts signalés."
+        },
+        {
+          "type": "extrait",
+          "titre": "Ce qui se joue à la réception",
+          "youtube": "",
+          "debut": 0,
+          "fin": 0
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "emoji": "⏳",
+      "titre": "1 an, 2 ans, 10 ans",
+      "badge": "Chronomètre",
+      "etapes": [
+        {
+          "type": "lecon",
+          "texte": "Trois garanties, trois durées : parfait achèvement, bon fonctionnement, décennale."
+        },
+        {
+          "type": "paires",
+          "consigne": "Relie chaque garantie à sa durée",
+          "paires": [
+            [
+              "Parfait achèvement",
+              "1 an"
+            ],
+            [
+              "Bon fonctionnement",
+              "2 ans"
+            ],
+            [
+              "Décennale",
+              "10 ans"
+            ]
+          ],
+          "explication": "Articles 1792-6, 1792-3 et 1792-4-1 du Code civil."
+        },
+        {
+          "type": "qcm",
+          "question": "Un volet roulant tombe en panne au bout de 18 mois. Quelle garantie ?",
+          "choix": [
+            "Bon fonctionnement",
+            "Décennale",
+            "Parfait achèvement",
+            "Aucune"
+          ],
+          "bonne": 0,
+          "explication": "La garantie de bon fonctionnement couvre 2 ans les équipements qu'on peut enlever sans abîmer l'ouvrage."
+        },
+        {
+          "type": "qcm",
+          "question": "Au bout de 7 ans, des fissures menacent la solidité d'un mur. Quelle garantie ?",
+          "choix": [
+            "Décennale",
+            "Bon fonctionnement",
+            "Parfait achèvement",
+            "Aucune, c'est trop tard"
+          ],
+          "bonne": 0,
+          "explication": "La décennale couvre 10 ans les dommages qui compromettent la solidité de l'ouvrage."
+        },
+        {
+          "type": "vf",
+          "affirmation": "Une infiltration qui rend un logement inhabitable peut relever de la décennale, même si la structure tient.",
+          "vrai": true,
+          "explication": "Un ouvrage « impropre à sa destination » suffit : pas besoin qu'il menace de s'effondrer."
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "emoji": "🛡️",
+      "titre": "La dommages-ouvrage",
+      "badge": "Bouclier",
+      "etapes": [
+        {
+          "type": "lecon",
+          "texte": "Depuis la loi Spinetta de 1978, le client doit souscrire une assurance dommages-ouvrage. Elle paie vite les réparations, puis se fait rembourser par les responsables."
+        },
+        {
+          "type": "qcm",
+          "question": "Qui doit souscrire l'assurance dommages-ouvrage ?",
+          "choix": [
+            "Le maître d'ouvrage",
+            "L'architecte",
+            "Le chef de chantier",
+            "Le futur locataire"
+          ],
+          "bonne": 0,
+          "explication": "C'est une obligation du maître d'ouvrage (article L242-1 du Code des assurances)."
+        },
+        {
+          "type": "vf",
+          "affirmation": "La dommages-ouvrage attend qu'un juge désigne le responsable avant de payer.",
+          "vrai": false,
+          "explication": "Elle préfinance les réparations sans attendre, puis se retourne contre les assureurs des responsables."
+        },
+        {
+          "type": "qcm",
+          "question": "Après la déclaration d'un sinistre, combien de temps l'assureur a-t-il pour dire s'il couvre ?",
+          "choix": [
+            "60 jours",
+            "1 an",
+            "7 jours",
+            "Aucun délai"
+          ],
+          "bonne": 0,
+          "explication": "60 jours pour sa décision, puis 90 jours pour proposer une indemnité (article L242-1)."
+        },
+        {
+          "type": "extrait",
+          "titre": "Pourquoi les architectes s'assurent",
+          "youtube": "",
+          "debut": 0,
+          "fin": 0
+        },
+        {
+          "type": "vf",
+          "affirmation": "Les constructeurs doivent eux aussi être assurés en responsabilité décennale.",
+          "vrai": true,
+          "explication": "Article L241-1 du Code des assurances. C'est le métier de la MAF pour les architectes."
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "emoji": "🔍",
+      "titre": "Défi : le sinistre",
+      "badge": "Détective",
+      "etapes": [
+        {
+          "type": "ordre",
+          "consigne": "Dégât des eaux dans un immeuble de 3 ans. Remets les étapes dans l'ordre.",
+          "elements": [
+            "Le propriétaire constate le dommage",
+            "Il déclare le sinistre à l'assureur dommages-ouvrage",
+            "L'assureur donne sa réponse (60 jours max)",
+            "Les réparations sont payées",
+            "L'assureur se retourne contre les responsables"
+          ],
+          "explication": "La dommages-ouvrage paie d'abord, les responsabilités se règlent ensuite."
+        },
+        {
+          "type": "qcm",
+          "question": "Le meilleur moyen d'éviter un sinistre ?",
+          "choix": [
+            "Bien concevoir, contrôler et tout documenter",
+            "Changer d'assureur",
+            "Sauter la réception",
+            "Construire plus vite"
+          ],
+          "bonne": 0,
+          "explication": "Un sinistre évité coûte toujours moins cher qu'un sinistre réparé : c'est la prévention."
+        },
+        {
+          "type": "extrait",
+          "titre": "Le conseil prévention de la MAF",
+          "youtube": "",
+          "debut": 0,
+          "fin": 0
+        },
+        {
+          "type": "vf",
+          "affirmation": "La MAF appartient aux architectes qu'elle assure.",
+          "vrai": true,
+          "explication": "C'est une mutuelle, créée par des architectes en 1931 : elle appartient à ses sociétaires."
+        }
+      ]
+    }
+  ]
+}

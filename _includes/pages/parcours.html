@@ -1,0 +1,12 @@
+{%- comment -%}
+  Parcours thématiques façon Duolingo (Timo, 16 déc. 2026) : modules courts (extrait d'interview, quiz, défis), niveaux, badges.
+  TEST CACHÉ avec la MAF : aucun lien vers cette page, hors Google (noindex, robots.txt), hors sitemap et hors recherche.
+  Elle ne s'ouvre qu'après le lien secret (voir assets/js/parcours.js) ; sinon elle ressemble à une page introuvable.
+  Contenu : _data/parcours/*.json. Script : assets/js/parcours.js. Progression gardée sur le téléphone (localStorage).
+{%- endcomment -%}
+<div id="parcours-ferme" class="parcours-ferme">
+  <h1>Page introuvable</h1>
+  <p><a class="btn primary" href="{{ '/' | relative_url }}">Retour à l'accueil</a></p>
+</div>
+<div id="parcours" class="parcours" hidden></div>
+<script type="application/json" id="parcours-data">{{ site.data.parcours | jsonify }}</script>
