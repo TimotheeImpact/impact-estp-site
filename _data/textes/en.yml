@@ -1837,7 +1837,7 @@ notifs:
     premier_non: "Not now"
 barre_appli:
   retours: "Reviews"
-  hors_ligne: "Offline: you're seeing the last saved version."
+  hors_ligne: "Offline"
   aria: "App navigation"
   accueil: "Home"
   reels: "Reels"

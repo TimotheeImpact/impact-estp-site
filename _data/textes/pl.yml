@@ -2032,7 +2032,7 @@ notifs:
     premier_non: "Nie teraz"
 barre_appli:
   retours: Opinie
-  hors_ligne: 'Offline: widzisz ostatnią zapisaną wersję.'
+  hors_ligne: "Offline"
   aria: Nawigacja aplikacji
   accueil: Start
   reels: Rolki

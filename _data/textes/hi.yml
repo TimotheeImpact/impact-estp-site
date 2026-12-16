@@ -2032,7 +2032,7 @@ notifs:
     premier_non: "अभी नहीं"
 barre_appli:
   retours: समीक्षाएँ
-  hors_ligne: 'ऑफ़लाइन: तुम आख़िरी सेव किया संस्करण देख रहे हो।'
+  hors_ligne: "ऑफ़लाइन"
   aria: ऐप नेविगेशन
   accueil: होम
   reels: रील्स

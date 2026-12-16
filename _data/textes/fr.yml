@@ -1827,7 +1827,7 @@ notifs:
     premier_non: "Pas maintenant"
 barre_appli:
   retours: "Retours"
-  hors_ligne: "Hors connexion : tu vois la dernière version enregistrée."
+  hors_ligne: "Hors connexion"
   aria: "Navigation de l'appli"
   accueil: "Accueil"
   reels: "Réels"

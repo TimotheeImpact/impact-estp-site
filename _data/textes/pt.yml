@@ -2032,7 +2032,7 @@ notifs:
     premier_non: "Agora não"
 barre_appli:
   retours: Opiniões
-  hors_ligne: 'Sem ligação: estás a ver a última versão guardada.'
+  hors_ligne: "Sem ligação"
   aria: Navegação da app
   accueil: Início
   reels: Reels

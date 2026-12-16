@@ -99,8 +99,49 @@
       navigator.serviceWorker.register(pol ? pol.createScriptURL('/sw.js') : '/sw.js', { scope: '/' }).catch(function () { /* rien */ });
     } catch (e) { /* rien */ }
   }
-  var horsLigne = function () { racine.classList.toggle('hors-ligne', !navigator.onLine); };
-  window.addEventListener('online', horsLigne);
+  // Bandeau « Hors connexion » au-dessus des onglets ; s'il montre des données gardées, on ajoute leur date.
+  var barre = document.querySelector('.barre-appli');
+  var texteBase = barre ? (barre.getAttribute('data-hors-ligne') || '') : '';
+  var copieVue = false;
+  var horsLigne = function () { racine.classList.toggle('hors-ligne', !navigator.onLine || copieVue); };
+  window.addEventListener('online', function () { copieVue = false; horsLigne(); });
   window.addEventListener('offline', horsLigne);
   horsLigne();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (d.type !== 'impact-copie' || !barre) return;
+      copieVue = true;
+      if (d.t) {
+        try {
+          var f = new Intl.DateTimeFormat(racine.lang || 'fr', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          barre.setAttribute('data-hors-ligne', texteBase + ' (' + f.format(new Date(d.t)) + ')');
+        } catch (err) { /* texte seul */ }
+      }
+      horsLigne();
+    });
+
+    // Préchargement, une fois par jour (Wi-Fi ou données mobiles, sauf « économie de données ») :
+    // les onglets, les assos, les jeux, les fiches entreprises et les listes du site.
+    try {
+      var c = navigator.connection;
+      var jour = new Date().toISOString().slice(0, 10);
+      if (!(c && c.saveData) && navigator.onLine && window.localStorage.getItem('impact-precharge') !== jour) {
+        var pages = [];
+        Array.prototype.forEach.call(document.querySelectorAll('.barre-appli a[href]'), function (a) { pages.push(a.getAttribute('href')); });
+        var reels = document.querySelector('.barre-appli a[data-onglet="reels"]');
+        var prefixe = reels ? reels.getAttribute('href').replace(/reels\/$/, '') : '/';
+        ['assos/', 'jeux/', 'entreprises/'].forEach(function (p) { pages.push(prefixe + p); });
+        ['/offres.json', '/evenements.json', '/entreprises.json', '/recherche.json'].forEach(function (p) { pages.push(p); });
+        fetch('/entreprises.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (ent) {
+          Object.keys(ent || {}).forEach(function (slug) { if (/^[a-z0-9-]+$/.test(slug)) pages.push(prefixe + 'entreprises/' + slug + '/'); });
+          return navigator.serviceWorker.ready;
+        }).then(function (reg) {
+          if (!reg.active) return;
+          reg.active.postMessage({ type: 'impact-precharger', pages: pages });
+          window.localStorage.setItem('impact-precharge', jour);
+        }).catch(function () { /* rien */ });
+      }
+    } catch (e) { /* rien */ }
+  }
 })();
