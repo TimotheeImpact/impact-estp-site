@@ -1838,7 +1838,7 @@ notifs:
     premier_non: "Nicht jetzt"
 barre_appli:
   retours: "Berichte"
-  hors_ligne: "Offline: Du siehst die zuletzt gespeicherte Version."
+  hors_ligne: "Offline"
   aria: "App-Navigation"
   accueil: "Start"
   reels: "Reels"

@@ -2032,7 +2032,7 @@ notifs:
     premier_non: "Jo tani"
 barre_appli:
   retours: Vlerësime
-  hors_ligne: 'Offline: po sheh versionin e fundit të ruajtur.'
+  hors_ligne: "Offline"
   aria: Navigimi i aplikacionit
   accueil: Kryefaqja
   reels: Reels

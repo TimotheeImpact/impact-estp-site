@@ -851,6 +851,8 @@
 
   /* ---------- 3. Déconnexion et suppression ---------- */
   $('c-deconnexion').addEventListener('click', function () {
+    // Hors connexion : les copies des données du compte gardées sur le téléphone sont effacées (sw.js).
+    try { if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'impact-oublier' }); } catch (err) { /* rien */ }
     sb.auth.signOut().then(function () {
       utilisateur = null; profil = null;
       marquerModifie(false);

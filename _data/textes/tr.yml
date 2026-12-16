@@ -2032,7 +2032,7 @@ notifs:
     premier_non: "Şimdi değil"
 barre_appli:
   retours: Yorumlar
-  hors_ligne: 'Çevrimdışı: kaydedilen son sürümü görüyorsun.'
+  hors_ligne: "Çevrimdışı"
   aria: Uygulama gezintisi
   accueil: Ana sayfa
   reels: Reels
