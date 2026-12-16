@@ -625,7 +625,7 @@ apropos:
   pourquoi_titre: Porquê o Impact
   pourquoi:
   - Pede-se aos estudantes que se comprometam com um setor que conhecem mal, mostrando-lhes só uma parte. No entanto, as profissões da construção e da energia são imensamente variadas.
-  - 'Em março de 2026, estudantes da ESTP Paris lançaram o Impact para mudar isso: entrevistas em vídeo sem filtros, de 25 a 50 minutos, com os dirigentes, engenheiros e empreendedores que fazem o setor. Não um folheto, mas uma conversa verdadeira, com as perguntas que os estudantes fazem a si próprios.'
+  - 'Em maio de 2026, estudantes da ESTP Paris lançaram o Impact para mudar isso: entrevistas em vídeo sem filtros, de 25 a 50 minutos, com os dirigentes, engenheiros e empreendedores que fazem o setor. Não um folheto, mas uma conversa verdadeira, com as perguntas que os estudantes fazem a si próprios.'
   - Desde então, convidados da NGE, VNF, Autodesk ou Aecon passaram pelo microfone, em França e no estrangeiro, com entrevistas em francês e italiano.
   estp_label: A nossa escola
   estp_titre: A ESTP em resumo
@@ -644,7 +644,7 @@ apropos:
   - "<b>Crescer com outras escolas</b>: uma rede de media estudantis nas escolas de engenharia, com podcasts e conferências."
   bref_aria: O Impact ESTP em resumo
   cree_en: Criação
-  cree_en_v: Março de 2026
+  cree_en_v: Maio de 2026
   structure: Forma jurídica
   structure_v: Associação sem fins lucrativos (lei francesa de 1901)
   ecole: Escola
@@ -2026,6 +2026,10 @@ notifs:
     test_ok: 'Teste enviado: chega dentro de segundos.'
     test_rien: Nenhum aparelho encontrado. Desativa e volta a ativar as notificações.
     erreur: Não funcionou. Tenta daqui a pouco.
+    premier_t: "As tuas notificações"
+    premier_d: "Escolhe o que queres receber."
+    premier_ok: "Ativar"
+    premier_non: "Agora não"
 barre_appli:
   retours: Opiniões
   hors_ligne: 'Sem ligação: estás a ver a última versão guardada.'

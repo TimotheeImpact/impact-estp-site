@@ -568,7 +568,7 @@ apropos:
   pourquoi_titre: "Warum Impact"
   pourquoi:
     - "Von Studierenden wird erwartet, dass sie sich für eine Branche entscheiden, die sie kaum kennen und von der man ihnen nur eine Seite zeigt. Dabei sind die Berufe in Bau und Energie unglaublich vielfältig."
-    - "Im März 2026 haben Studierende der ESTP Paris Impact gegründet, um das zu ändern: ungefilterte Videointerviews von 25 bis 50 Minuten mit den Führungskräften, Ingenieuren und Unternehmern, die die Branche prägen. Keine Hochglanzbroschüre, sondern ein echtes Gespräch, mit den Fragen, die sich Studierende wirklich stellen."
+    - "Im Mai 2026 haben Studierende der ESTP Paris Impact gegründet, um das zu ändern: ungefilterte Videointerviews von 25 bis 50 Minuten mit den Führungskräften, Ingenieuren und Unternehmern, die die Branche prägen. Keine Hochglanzbroschüre, sondern ein echtes Gespräch, mit den Fragen, die sich Studierende wirklich stellen."
     - "Seitdem waren Gäste von NGE, VNF, Autodesk oder Aecon bei uns am Mikro, in Frankreich wie international, mit Interviews auf Französisch und Italienisch."
   estp_label: "Unsere Hochschule"
   estp_titre: "Die ESTP in Kürze"
@@ -587,7 +587,7 @@ apropos:
     - "<b>Mit anderen Hochschulen wachsen</b>: ein Netzwerk studentischer Medien an Ingenieurhochschulen, mit Podcasts und Vorträgen."
   bref_aria: "Impact ESTP auf einen Blick"
   cree_en: "Gegründet"
-  cree_en_v: "März 2026"
+  cree_en_v: "Mai 2026"
   structure: "Rechtsform"
   structure_v: "Verein nach dem französischen Vereinsgesetz von 1901"
   ecole: "Hochschule"
@@ -1832,6 +1832,10 @@ notifs:
     test_ok: "Test gesendet: kommt in ein paar Sekunden."
     test_rien: "Kein Gerät gefunden. Deaktiviere und aktiviere die Benachrichtigungen erneut."
     erreur: "Das hat nicht geklappt. Versuche es gleich noch einmal."
+    premier_t: "Deine Benachrichtigungen"
+    premier_d: "Wähle, was du bekommen möchtest."
+    premier_ok: "Aktivieren"
+    premier_non: "Nicht jetzt"
 barre_appli:
   retours: "Berichte"
   hors_ligne: "Offline: Du siehst die zuletzt gespeicherte Version."

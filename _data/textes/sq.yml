@@ -625,7 +625,7 @@ apropos:
   pourquoi_titre: Pse Impact
   pourquoi:
   - Studentëve u kërkohet të angazhohen në një sektor që e njohin pak, dhe u tregohet vetëm një fytyrë e tij. Megjithatë profesionet e ndërtimit dhe energjisë janë jashtëzakonisht të larmishme.
-  - 'Në mars 2026, studentë të ESTP Paris krijuan Impact për ta ndryshuar këtë: intervista video 25 deri në 50 minuta, pa filtra, me drejtuesit, inxhinierët dhe sipërmarrësit që e bëjnë sektorin. Jo një broshurë, por një bisedë e vërtetë, me pyetjet që studentët bëjnë realisht.'
+  - 'Në maj 2026, studentë të ESTP Paris krijuan Impact për ta ndryshuar këtë: intervista video 25 deri në 50 minuta, pa filtra, me drejtuesit, inxhinierët dhe sipërmarrësit që e bëjnë sektorin. Jo një broshurë, por një bisedë e vërtetë, me pyetjet që studentët bëjnë realisht.'
   - Që atëherë, të ftuar nga kompani si NGE, VNF, Autodesk apo Aecon kanë ardhur para mikrofonit tonë, në Francë dhe jashtë, me intervista në frëngjisht dhe italisht.
   estp_label: Shkolla jonë
   estp_titre: ESTP shkurtimisht
@@ -644,7 +644,7 @@ apropos:
   - "<b>Të rritemi me shkolla të tjera</b>: një rrjet mediash studentore, me podcaste dhe konferenca në shkollat e inxhinierisë."
   bref_aria: Impact ESTP me një shikim
   cree_en: Themelimi
-  cree_en_v: Mars 2026
+  cree_en_v: Maj 2026
   structure: Statusi ligjor
   structure_v: Shoqatë jofitimprurëse (ligji francez i 1901)
   ecole: Shkolla
@@ -2026,6 +2026,10 @@ notifs:
     test_ok: 'Prova u dërgua: do të vijë pas pak sekondash.'
     test_rien: Asnjë pajisje nuk u gjet. Çaktivizo dhe riaktivizo njoftimet.
     erreur: Nuk funksionoi. Provo sërish pas pak.
+    premier_t: "Njoftimet e tua"
+    premier_d: "Zgjidh çfarë do të marrësh."
+    premier_ok: "Aktivizo"
+    premier_non: "Jo tani"
 barre_appli:
   retours: Vlerësime
   hors_ligne: 'Offline: po sheh versionin e fundit të ruajtur.'

@@ -557,7 +557,7 @@ apropos:
   pourquoi_titre: "Pourquoi Impact"
   pourquoi:
     - "On demande aux étudiants de s'engager dans un secteur qu'ils connaissent mal, en ne leur montrant qu'un seul visage. Pourtant, les métiers de la construction et de l'énergie sont d'une diversité immense."
-    - "En mars 2026, des étudiants de l'ESTP Paris ont lancé Impact pour changer ça : des interviews vidéo sans filtre, de 25 à 50 minutes, avec les dirigeants, ingénieurs et entrepreneurs qui font le secteur. Pas une plaquette, une vraie conversation, avec les questions qu'un étudiant se pose vraiment."
+    - "En mai 2026, des étudiants de l'ESTP Paris ont lancé Impact pour changer ça : des interviews vidéo sans filtre, de 25 à 50 minutes, avec les dirigeants, ingénieurs et entrepreneurs qui font le secteur. Pas une plaquette, une vraie conversation, avec les questions qu'un étudiant se pose vraiment."
     - "Depuis, des invités de NGE, VNF, Autodesk ou Aecon sont passés au micro, en France comme à l'international, avec des interviews en français et en italien."
   estp_label: "Notre école"
   estp_titre: "L'ESTP en bref"
@@ -576,7 +576,7 @@ apropos:
     - "<b>Grandir avec les autres écoles</b> : un réseau de médias étudiants dans les écoles d'ingénieurs, avec des podcasts et des conférences."
   bref_aria: "Impact ESTP en bref"
   cree_en: "Créé en"
-  cree_en_v: "Mars 2026"
+  cree_en_v: "Mai 2026"
   structure: "Structure"
   structure_v: "Association loi 1901"
   ecole: "École"
@@ -1821,6 +1821,10 @@ notifs:
     test_ok: "Essai envoyé : il arrive dans quelques secondes."
     test_rien: "Aucun appareil trouvé. Désactive puis réactive les notifications."
     erreur: "Ça n'a pas marché. Réessaie dans un instant."
+    premier_t: "Tes notifications"
+    premier_d: "Choisis ce que tu veux recevoir."
+    premier_ok: "Activer"
+    premier_non: "Pas maintenant"
 barre_appli:
   retours: "Retours"
   hors_ligne: "Hors connexion : tu vois la dernière version enregistrée."

@@ -625,7 +625,7 @@ apropos:
   pourquoi_titre: Neden Impact
   pourquoi:
   - Öğrencilerden pek tanımadıkları bir sektöre bağlanmaları isteniyor, üstelik onlara sektörün yalnızca bir yüzü gösteriliyor. Oysa inşaat ve enerji meslekleri son derece çeşitli.
-  - 'Mart 2026''da ESTP Paris öğrencileri bunu değiştirmek için Impact''i kurdu: sektörü yapan yöneticiler, mühendisler ve girişimcilerle 25 ila 50 dakikalık filtresiz video röportajlar. Bir broşür değil, öğrencilerin gerçekten sorduğu sorularla gerçek bir sohbet.'
+  - 'Mayıs 2026''da ESTP Paris öğrencileri bunu değiştirmek için Impact''i kurdu: sektörü yapan yöneticiler, mühendisler ve girişimcilerle 25 ila 50 dakikalık filtresiz video röportajlar. Bir broşür değil, öğrencilerin gerçekten sorduğu sorularla gerçek bir sohbet.'
   - O zamandan beri NGE, VNF, Autodesk veya Aecon gibi şirketlerden konuklar, Fransa'da ve yurt dışında, Fransızca ve İtalyanca röportajlarla mikrofonumuza geldi.
   estp_label: Okulumuz
   estp_titre: Kısaca ESTP
@@ -644,7 +644,7 @@ apropos:
   - "<b>Başka okullarla büyümek</b>: mühendislik okullarında podcast'ler ve konferanslarla bir öğrenci medyası ağı."
   bref_aria: Bir bakışta Impact ESTP
   cree_en: Kuruluş
-  cree_en_v: Mart 2026
+  cree_en_v: Mayıs 2026
   structure: Hukuki yapı
   structure_v: Kâr amacı gütmeyen dernek (Fransız 1901 yasası)
   ecole: Okul
@@ -2026,6 +2026,10 @@ notifs:
     test_ok: 'Test gönderildi: birkaç saniye içinde gelecek.'
     test_rien: Cihaz bulunamadı. Bildirimleri kapatıp tekrar aç.
     erreur: Olmadı. Birazdan tekrar dene.
+    premier_t: "Bildirimlerin"
+    premier_d: "Ne almak istediğini seç."
+    premier_ok: "Aç"
+    premier_non: "Şimdi değil"
 barre_appli:
   retours: Yorumlar
   hors_ligne: 'Çevrimdışı: kaydedilen son sürümü görüyorsun.'

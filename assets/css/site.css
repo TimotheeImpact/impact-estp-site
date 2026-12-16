@@ -3146,3 +3146,21 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 /* Lien du mail : bouton « Me connecter » (connexion au clic seulement) */
 .compte-lien { display: grid; gap: 12px; justify-items: start; padding: 16px 18px; border-radius: 16px; background: var(--brand-tint); border: 1px solid var(--line); }
 .compte-lien-t { margin: 0; font-weight: 600; }
+
+/* 1re connexion : choix des notifications (notifs.js, 16 déc. 2026) */
+.nt-premier-sujets { width: 100%; display: flex; flex-direction: column; margin: 4px 0 6px; border-top: 1px solid var(--line); }
+.nt-premier-sujets .regl-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 600; }
+
+/* Glisser entre les onglets de l'appli (appli.js) */
+.en-appli main.glisse-g { transform: translateX(-28px); opacity: 0.4; transition: transform 0.14s ease-in, opacity 0.14s ease-in; }
+.en-appli main.glisse-d { transform: translateX(28px); opacity: 0.4; transition: transform 0.14s ease-in, opacity 0.14s ease-in; }
+@media (prefers-reduced-motion: reduce) { .en-appli main.glisse-g, .en-appli main.glisse-d { transform: none; } }
+
+/* Bâti raconte une blague quand on le touche ; réponses cachées de la recherche (humour.js) */
+.bati-bulle.bati-blague { width: max-content; max-width: min(240px, 70vw); height: auto; right: auto; left: calc(100% + 6px); top: -2px; padding: 8px 12px; border-radius: 14px 14px 14px 4px; font: 600 0.85rem/1.3 var(--font-display); text-align: left; animation: none; z-index: 3; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.bati-touche { cursor: pointer; }
+.guide-bati-bulle { margin: -4px 0 2px; padding: 8px 12px; border-radius: 14px; background: #f2b33d; color: #0b3e4a; font-weight: 600; font-size: 0.9rem; max-width: 30ch; }
+.rech-bati { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; padding: 10px 12px; border-radius: 14px; background: var(--leaf-tint); color: var(--ink); font-weight: 600; }
+.rech-bati img { width: 38px; height: auto; flex: none; }
+.rech-bati[hidden] { display: none; }
+.rech-bati:not([hidden]) ~ .rech-statut.rech-rien { display: none; }

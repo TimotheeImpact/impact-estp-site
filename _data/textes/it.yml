@@ -567,7 +567,7 @@ apropos:
   pourquoi_titre: "Perché Impact"
   pourquoi:
     - "Si chiede agli studenti di impegnarsi in un settore che conoscono poco, mostrandone un solo volto. Eppure i mestieri delle costruzioni e dell'energia sono di una varietà immensa."
-    - "A marzo 2026, alcuni studenti dell'ESTP Paris hanno lanciato Impact per cambiare le cose: interviste video senza filtri, dai 25 ai 50 minuti, con i dirigenti, gli ingegneri e gli imprenditori che fanno il settore. Non una brochure, ma una vera conversazione, con le domande che uno studente si pone davvero."
+    - "A maggio 2026, alcuni studenti dell'ESTP Paris hanno lanciato Impact per cambiare le cose: interviste video senza filtri, dai 25 ai 50 minuti, con i dirigenti, gli ingegneri e gli imprenditori che fanno il settore. Non una brochure, ma una vera conversazione, con le domande che uno studente si pone davvero."
     - "Da allora, ospiti di realtà come NGE, VNF, Autodesk o Aecon sono passati dal nostro microfono, in Francia come all'estero, con interviste in francese e in italiano."
   estp_label: "La nostra scuola"
   estp_titre: "L'ESTP in breve"
@@ -586,7 +586,7 @@ apropos:
     - "<b>Crescere con le altre scuole</b>: una rete di media studenteschi nelle scuole di ingegneria, con podcast e conferenze."
   bref_aria: "Impact ESTP in breve"
   cree_en: "Fondato"
-  cree_en_v: "Marzo 2026"
+  cree_en_v: "Maggio 2026"
   structure: "Forma giuridica"
   structure_v: "Associazione senza scopo di lucro (legge francese del 1901)"
   ecole: "Scuola"
@@ -1831,6 +1831,10 @@ notifs:
     test_ok: "Prova inviata: arriva tra qualche secondo."
     test_rien: "Nessun dispositivo trovato. Disattiva e riattiva le notifiche."
     erreur: "Non ha funzionato. Riprova tra un attimo."
+    premier_t: "Le tue notifiche"
+    premier_d: "Scegli cosa vuoi ricevere."
+    premier_ok: "Attiva"
+    premier_non: "Non ora"
 barre_appli:
   retours: "Recensioni"
   hors_ligne: "Offline: vedi l'ultima versione salvata."

@@ -1,7 +1,8 @@
 /* Appli installée (classe en-appli) : comportement façon Instagram.
    - l'en-tête se cache quand on descend et revient quand on remonte ;
    - toucher l'onglet de la page en cours remonte en haut de la page ;
-   - page Réels marquée pour le plein écran. */
+   - page Réels marquée pour le plein écran ;
+   - glisser le doigt de côté passe d'un onglet à l'autre. */
 (function () {
   'use strict';
   var racine = document.documentElement;
@@ -37,6 +38,52 @@
       else window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+
+  /* ---------- Glisser le doigt vers la gauche ou la droite : onglet suivant ou précédent (Timo, 16 déc. 2026) ----------
+     Ordre de la barre : Accueil, Réels, Offres, Agenda, Profil. On ignore un geste qui part d'un bord (retour du téléphone),
+     d'un champ, d'une zone qui défile de côté, ou quand une fenêtre est ouverte. */
+  var onglets = Array.prototype.slice.call(document.querySelectorAll('.barre-appli a[data-onglet]'));
+  var actuel = -1;
+  onglets.forEach(function (a, i) { if (a.getAttribute('aria-current') === 'page') actuel = i; });
+  var main = document.getElementById('contenu');
+  var defileDeCote = function (n) {
+    for (; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollWidth > n.clientWidth + 4) {
+        var ox = window.getComputedStyle(n).overflowX;
+        if (ox === 'auto' || ox === 'scroll') return true;
+      }
+    }
+    return false;
+  };
+  var bloque = function (cible) {
+    if (!cible || !cible.closest) return true;
+    if (cible.closest('input, textarea, select, [contenteditable], dialog, canvas, .guide, .blocs-liste, .pas-glisser, .top, .barre-appli')) return true;
+    if (document.querySelector('dialog[open], .guide')) return true;
+    return defileDeCote(cible);
+  };
+  if (actuel !== -1 && main) {
+    var dx0 = 0, dy0 = 0, t0 = 0, suivi = false;
+    document.addEventListener('touchstart', function (e) {
+      suivi = false;
+      if (e.touches.length !== 1) return;
+      var x = e.touches[0].clientX;
+      if (x < 24 || x > window.innerWidth - 24 || bloque(e.target)) return;
+      dx0 = x; dy0 = e.touches[0].clientY; t0 = Date.now(); suivi = true;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (!suivi) return;
+      suivi = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - dx0, dy = t.clientY - dy0;
+      if (Date.now() - t0 > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+      var vers = dx < 0 ? actuel + 1 : actuel - 1;
+      if (vers < 0 || vers >= onglets.length) return;
+      main.classList.add(dx < 0 ? 'glisse-g' : 'glisse-d');
+      window.setTimeout(function () { window.location.href = onglets[vers].href; }, 120);
+    }, { passive: true });
+    // Retour arrière vers une page quittée en glissant : elle revient à sa place.
+    window.addEventListener('pageshow', function () { main.classList.remove('glisse-g', 'glisse-d'); });
+  }
 
   /* L'accueil au premier lancement (3 touches : se connecter, relier MyESTP, suivre ses assos) est dans demarrage.js. */
 

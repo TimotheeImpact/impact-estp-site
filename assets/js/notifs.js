@@ -112,7 +112,7 @@
     });
   };
 
-  var activer = function () {
+  var activer = function (sujets) {
     inter.disabled = true;
     Notification.requestPermission().then(function (p) {
       if (p !== 'granted') { inter.disabled = false; message(''); montrer(p === 'denied' ? 'bloquees' : 'activer'); throw new Error('refus'); }
@@ -138,7 +138,12 @@
       if (!r.ok && r.status !== 409) throw new Error('enregistrement');
       message('');
       montrer('actives');
-      reglages();
+      if (!sujets) { reglages(); return; }
+      // Choix faits sur la carte de 1re connexion : on les enregistre, puis on relit.
+      var corps = Object.assign({ etudiant_id: lire().user.id }, sujets);
+      return api('/rest/v1/notifs_reglages?on_conflict=etudiant_id', {
+        method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(corps)
+      }).then(reglages, reglages);
     }).catch(function (e) {
       inter.disabled = false;
       inter.checked = false;
@@ -199,7 +204,7 @@
   inter.addEventListener('change', function () {
     message('');
     if (!possible) { inter.checked = false; montrer(ios && !installee ? 'installer' : 'bloquees'); return; }
-    if (inter.checked) activer(); else couper();
+    if (inter.checked) activer(null); else couper();
   });
 
   var demarrer = function () {
@@ -214,6 +219,80 @@
     }).catch(function () { /* rien */ });
   };
 
+  /* ---------- 1re connexion : l'élève choisit ses notifications (demande de Timo, 16 déc. 2026) ----------
+     Une fois par appareil (impact-notifs-propose), seulement si le téléphone peut en recevoir et ne les a ni
+     acceptées ni refusées. Attend que la carte « Bien démarrer » soit fermée. */
+  var lireLs = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
+  var ecrireLs = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* rien */ } };
+  var mk = function (tag, cls, t) { var n = document.createElement(tag); if (cls) n.className = cls; if (t) n.textContent = t; return n; };
+  var carteVue = function () {
+    var fond = mk('div', 'guide nt-premier');
+    fond.setAttribute('role', 'dialog');
+    fond.setAttribute('aria-modal', 'true');
+    fond.setAttribute('aria-labelledby', 'nt-premier-t');
+    var c = mk('div', 'guide-carte');
+    c.appendChild(mk('span', 'guide-ico guide-ico-notifs'));
+    var h = mk('h2', 'guide-t', txt('premier_t'));
+    h.id = 'nt-premier-t';
+    c.appendChild(h);
+    c.appendChild(mk('p', 'guide-d', txt('premier_d')));
+    var liste = mk('div', 'nt-premier-sujets');
+    var choix = [];
+    Array.prototype.forEach.call(cases, function (k) {
+      var lab = k.closest('label');
+      if (!lab || lab.hidden) return;
+      var l = mk('label', 'regl-ligne');
+      l.appendChild(mk('span', '', lab.querySelector('span').textContent));
+      var i = mk('input', 'interrupteur');
+      i.type = 'checkbox';
+      i.setAttribute('role', 'switch');
+      i.checked = true;
+      l.appendChild(i);
+      liste.appendChild(l);
+      choix.push({ k: k.getAttribute('data-sujet'), i: i });
+    });
+    c.appendChild(liste);
+    var bas = mk('div', 'guide-bas');
+    var ok = mk('button', 'btn primary', txt('premier_ok'));
+    ok.type = 'button';
+    var non = mk('button', 'guide-lien', txt('premier_non'));
+    non.type = 'button';
+    bas.appendChild(ok);
+    bas.appendChild(non);
+    c.appendChild(bas);
+    fond.appendChild(c);
+    var fermer = function () {
+      ecrireLs('impact-notifs-propose', '1');
+      fond.classList.add('guide-part');
+      window.setTimeout(function () { fond.remove(); }, 250);
+    };
+    ok.addEventListener('click', function () {
+      var sujets = {};
+      choix.forEach(function (x) { sujets[x.k] = x.i.checked; });
+      fermer();
+      if (choix.some(function (x) { return x.i.checked; })) activer(sujets);
+    });
+    non.addEventListener('click', fermer);
+    fond.addEventListener('click', function (ev) { if (ev.target === fond) fermer(); });
+    document.body.appendChild(fond);
+    ok.focus();
+  };
+  var proposer = function () {
+    if (!possible || lireLs('impact-notifs-propose') || Notification.permission !== 'default') return;
+    if (document.documentElement.classList.contains('page-reels')) return;
+    abonnementActuel().then(function (abo) {
+      if (abo) { ecrireLs('impact-notifs-propose', '1'); return; }
+      var n = 0;
+      var t = window.setInterval(function () {
+        if (++n > 180) { window.clearInterval(t); return; }
+        // La carte « Bien démarrer » ou l'écran d'ouverture sont encore là : on attend.
+        if (document.querySelector('.guide') || document.documentElement.classList.contains('ouverture')) return;
+        window.clearInterval(t);
+        carteVue();
+      }, 1000);
+    }).catch(function () { /* rien */ });
+  };
+
   // Élève connecté seulement. La session peut arriver un peu après (lien magique).
   var essais = 0;
   var attendre = function () {
@@ -222,10 +301,10 @@
     if (role === 'entreprise') return;
     if (lire()) {
       // On n'affiche le bloc que si la base est prête (SQL 19 collé).
-      api('/rest/v1/notifs_abonnements?select=id&limit=1').then(function (r) { if (r.ok) { demarrer(); reglages(); } }).catch(function () { /* rien */ });
+      api('/rest/v1/notifs_abonnements?select=id&limit=1').then(function (r) { if (r.ok) { demarrer(); reglages(); proposer(); } }).catch(function () { /* rien */ });
       return;
     }
-    if (++essais < 20) window.setTimeout(attendre, 500);
+    if (++essais < 600) window.setTimeout(attendre, essais < 20 ? 500 : 2000);
   };
   attendre();
 })();
