@@ -236,6 +236,9 @@ comptes_ouverts: true
 connexion_google: true
 # Espace entreprise (/espace-entreprise/, lot 3, supabase/04-comptes-entreprises.sql). false = visible seulement avec ?essai.
 comptes_entreprises_ouverts: false
+# Assistant de l'appli (/assistant/, chatbot Claude, supabase/functions/assistant, SQL 36). true une fois la clé ANTHROPIC_API_KEY
+# collée dans les secrets Supabase : lien depuis la bulle « Une question ? » et paragraphe Anthropic dans Confidentialité.
+assistant_ouvert: false
 
 # ── Mentions légales (obligatoires en France) ────────────────
 association: "IMPACT ESTP"

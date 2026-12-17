@@ -3287,3 +3287,34 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .agenda-perso-form .agenda-petit { margin: 0 0 8px; }
 .nt-pseudo-champ { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink); font: inherit; font-size: 1.05rem; text-align: center; }
 .nt-pseudo-msg { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--danger, #c0392b); }
+
+/* Assistant de l'appli (/assistant/) */
+.assistant { max-width: 760px; }
+.assistant-chat { display: flex; flex-direction: column; gap: 14px; }
+.assistant-fil { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.assistant-msg { display: flex; flex-direction: column; gap: 4px; max-width: 88%; }
+.assistant-msg.de-moi { align-self: flex-end; align-items: flex-end; }
+.assistant-qui { font: 600 0.75rem/1 var(--font-display); letter-spacing: 0.02em; color: var(--ink-soft); }
+.assistant-texte { padding: 12px 16px; border-radius: var(--radius-lg); background: var(--sheet); border: 1px solid var(--line); color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+.assistant-msg.de-moi .assistant-texte { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg); border-bottom-right-radius: 6px; }
+.assistant-msg.de-bot .assistant-texte { border-bottom-left-radius: 6px; }
+.assistant-texte p { margin: 0 0 0.6em; }
+.assistant-texte p:last-child, .assistant-texte ul:last-child, .assistant-texte ol:last-child { margin-bottom: 0; }
+.assistant-texte ul, .assistant-texte ol { margin: 0 0 0.6em; padding-left: 1.3em; }
+.assistant-texte a { color: var(--brand); }
+.assistant-msg.attente .assistant-texte { color: var(--ink-soft); animation: assistant-pulse 1.4s ease-in-out infinite; }
+.assistant-msg.erreur .assistant-texte { border-color: var(--danger); }
+@keyframes assistant-pulse { 50% { opacity: 0.55; } }
+.assistant-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.assistant-sugg { font: 500 0.92rem/1.2 var(--font-display); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; text-align: left; }
+.assistant-sugg:hover { border-color: var(--brand); }
+.assistant-form { display: flex; gap: 8px; align-items: flex-end; position: sticky; bottom: 12px; padding: 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
+.assistant-form textarea { flex: 1; min-width: 0; min-height: 0; height: 42px; border: 0; background: transparent; resize: none; font: inherit; color: var(--ink); padding: 8px 6px; max-height: 180px; }
+.assistant-form textarea:focus { outline: none; }
+.assistant-form .btn { padding: 10px 14px; }
+.assistant-pied { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.assistant-avert, .assistant-restant { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+#as-nouvelle { background: none; border: 0; padding: 0; color: var(--brand); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+.en-appli .assistant-form { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.bulle-q-assistant { font-size: 0.9rem; color: var(--brand); }
+@media print { .assistant-form, .assistant-suggestions { display: none; } }

@@ -42,6 +42,10 @@ Konten und Lebensläufe von Studierenden werden von **Supabase** (Supabase Inc.)
 Wenn du „Weiter mit Google“ wählst, übermittelt uns Google (Google Ireland Ltd) nur deinen Namen, deine E-Mail-Adresse und dein Google-Profilbild, um dein Konto zu erstellen oder zu öffnen. Auf dein Google-Passwort haben wir nie Zugriff.
 {% endif %}
 {% endif %}
+{% if site.assistant_ouvert %}
+
+Wenn du den **Assistenten** der App nutzt, werden deine Frage, das laufende Gespräch und dein Stundenplan der nächsten 14 Tage an **Anthropic** (Anthropic PBC, USA, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission) gesendet, um die Antwort zu schreiben. Anthropic nutzt sie nicht zum Training seiner Modelle. Impact speichert weder deine Fragen noch die Antworten: nur die Zahl der Fragen pro Tag, die nach 30 Tagen gelöscht wird.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Anmeldungen für den Talentpool werden außerdem automatisch in einer privaten **Google-Sheets**-Tabelle gespeichert, die nur der Vorstand des Vereins öffnen kann. Google (Google Ireland Limited sowie Google LLC in den USA auf Grundlage des EU-US Data Privacy Framework) hostet diese Tabelle in unserem Auftrag und nutzt deine Daten nicht für eigene Zwecke.

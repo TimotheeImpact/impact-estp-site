@@ -42,6 +42,10 @@ Student accounts and CVs are hosted by **Supabase** (Supabase Inc.), on servers 
 If you choose “Continue with Google”, Google (Google Ireland Ltd) only shares your name, email and Google profile picture with us, to create or open your account. We never have access to your Google password.
 {% endif %}
 {% endif %}
+{% if site.assistant_ouvert %}
+
+Si usas el **Asistente** de la app, tu pregunta, la conversación en curso y tu horario de los próximos 14 días se envían a **Anthropic** (Anthropic PBC, Estados Unidos, en el marco de las cláusulas contractuales tipo de la Comisión Europea) para escribir la respuesta. Anthropic no los usa para entrenar sus modelos. Impact no guarda ni tus preguntas ni las respuestas: solo el número de preguntas por día, que se borra a los 30 días.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Talent pool sign-ups are also saved automatically in a private **Google Sheets** spreadsheet that only the association's board can open. Google (Google Ireland Limited, and Google LLC in the United States under the EU-US Data Privacy Framework) hosts this spreadsheet on our behalf and does not use your data for its own purposes.

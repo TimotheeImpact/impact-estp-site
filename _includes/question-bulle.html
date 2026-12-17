@@ -16,6 +16,10 @@
     <input type="hidden" name="page" value="{{ page.url | absolute_url }}">
     {% include form-hidden.html sujet="Impact ESTP, question rapide" type="question" %}
     <button class="btn primary" type="submit">{{ tq.envoyer }}</button>
+    {%- if site.assistant_ouvert %}
+    {%- assign _pq = page.prefixe | default: "" %}
+    <a class="bulle-q-assistant" href="{{ _pq | append: '/assistant/' | relative_url }}">{{ site.data.textes[page.lang].assistant.bulle_lien | default: site.data.textes.fr.assistant.bulle_lien }}</a>
+    {%- endif %}
     <p class="bulle-q-etat" role="status" aria-live="polite" data-ok="{{ tq.ok | escape }}" data-ko="{{ tq.ko | escape }}" data-envoi="{{ tq.envoi | escape }}"></p>
   </form>
 </details>

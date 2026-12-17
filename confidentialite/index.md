@@ -42,6 +42,10 @@ Les comptes élèves et les CV sont hébergés par **Supabase** (Supabase Inc.),
 Si tu choisis « Continuer avec Google », Google (Google Ireland Ltd) nous transmet seulement ton nom, ton e-mail et ta photo de profil Google, pour créer ou ouvrir ton compte. Nous n'avons jamais accès à ton mot de passe Google.
 {% endif %}
 {% endif %}
+{% if site.assistant_ouvert %}
+
+Si tu utilises l'**Assistant** de l'appli, ta question, la conversation en cours et ton emploi du temps des 14 prochains jours sont envoyés à **Anthropic** (Anthropic PBC, États-Unis, dans le cadre de clauses contractuelles types de la Commission européenne) pour écrire la réponse. Anthropic ne s'en sert pas pour entraîner ses modèles. Impact ne garde ni tes questions ni les réponses : seulement le nombre de questions posées par jour, effacé au bout de 30 jours.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Les inscriptions au vivier sont aussi enregistrées automatiquement dans un tableau **Google Sheets** privé, que seul le bureau de l'association peut ouvrir. Google (Google Ireland Limited, et Google LLC aux États-Unis dans le cadre du Data Privacy Framework UE-États-Unis) héberge ce tableau pour notre compte, sans utiliser tes données à ses propres fins.
