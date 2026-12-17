@@ -41,7 +41,7 @@
   var visible = function (s) { var x = SLUG_OK.test(s) && tous[s]; return !!(x && x.modules && x.titre && (!x.cache || acces)); };
   // Liens relatifs à la page de l'onglet (/parcours/, /en/parcours/…) : « ./ » pour l'accueil de l'onglet, « ?p= » pour un parcours.
   var ici = './';
-  var lienParcours = function (s) { return '?p=' + s; };
+  var lienParcours = function (s) { var m = /^([a-z0-9-]{1,60})$/.exec(String(s)); return m ? '?p=' + encodeURIComponent(m[1]) : './'; };
   var titrePage = document.title;
   var P = null;
 
