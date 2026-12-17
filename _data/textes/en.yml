@@ -1627,6 +1627,8 @@ agenda:
   reglages: "Calendar settings"
   lien_titre: "MyESTP link"
   titre: "My calendar"
+  voir_tout: "All"
+  calendrier: "Calendar"
   relier_texte: "See your classes and Impact events in one place, over two weeks. It takes 30 seconds:"
   etapes:
     - "Open the MyESTP app and go to your timetable."
@@ -1886,6 +1888,7 @@ barre_appli:
     g0_b: "Create my account"
 
 assos_espace:
+  details: "Details"
   reclamer: "I run this club"
   reclamer_t: "Claim this page"
   reclamer_aide: "Impact checks and hands it over to you within 48 h."
@@ -2216,3 +2219,14 @@ parcours:
   annee1: "1st year"
   annee2: "2nd year"
   annee3: "3rd year"
+  partiels: "Revise for your exams"
+  toutes_matieres: "All subjects"
+  niveau_tous: "All levels"
+  niveau1: "Essentials"
+  niveau2: "Exam level"
+  annales: "Past papers {a}"
+  reprendre: "Resume"
+  classement: "Leaderboard"
+  tous: "All"
+  pts: "{n} pts"
+  semestre_vide: "Coming soon"

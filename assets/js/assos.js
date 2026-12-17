@@ -153,12 +153,14 @@
       sel.setAttribute('aria-label', txt('choisir_asso'));
       membre.forEach(function (id) { var o = el('option', '', nomAsso(id)); o.value = id; sel.appendChild(o); });
       sel.value = courante;
-      sel.addEventListener('change', function () { courante = sel.value; chargerEvts(); });
+      sel.addEventListener('change', function () { courante = sel.value; var nv2 = $('as-nouvel'); if (nv2) nv2.search = '?id=' + encodeURIComponent(courante) + '&nouvel=1'; chargerEvts(); });
       t.appendChild(el('span', '', txt('publier_pour') + ' '));
       t.appendChild(sel);
     } else {
       t.textContent = txt('publier_pour') + ' ' + nomAsso(courante);
     }
+    var nv = $('as-nouvel');
+    if (nv) nv.search = '?id=' + encodeURIComponent(courante) + '&nouvel=1';
     chargerEvts();
   };
 

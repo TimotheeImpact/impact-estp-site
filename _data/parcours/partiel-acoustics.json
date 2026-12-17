@@ -1,0 +1,256 @@
+{
+ "slug": "partiel-acoustics",
+ "type": "partiel",
+ "cursus": "ce2",
+ "semestre": "S7",
+ "matiere": "acoustics",
+ "titre": "Acoustics exam",
+ "sous_titre": "Sound basics, wall laws, DnT,A sizing and facade objectives",
+ "annales": [
+  "2025-26"
+ ],
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Exam revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🔊",
+  "nom": "Sound engineer"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 50,
+   "nom": "On track"
+  },
+  {
+   "xp": 110,
+   "nom": "Exam ready"
+  },
+  {
+   "xp": 170,
+   "nom": "Top of the class"
+  }
+ ],
+ "modules": [
+  {
+   "id": "bases",
+   "niveau": 1,
+   "emoji": "🎵",
+   "titre": "Sound basics",
+   "badge": "Good ear",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "A sound has two physical characteristics: its frequency (Hz, the pitch) and its level (dB, the loudness)."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A high-pitched sound has a high frequency.",
+     "vrai": true,
+     "explication": "Low sounds: below ~250 Hz. High sounds: above ~2,000 Hz."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A level in dB(A) is weighted to match what the human ear perceives.",
+     "vrai": true,
+     "explication": "The A filter lowers low frequencies, which the ear hears less."
+    },
+    {
+     "type": "qcm",
+     "question": "A door is rated Rw(C;Ctr) = 37(−2;8). What is Rw + C?",
+     "choix": [
+      "35 dB",
+      "45 dB",
+      "39 dB",
+      "29 dB"
+     ],
+     "bonne": 0,
+     "explication": "37 + (−2) = 35 dB. Rw + Ctr would be 45 dB."
+    },
+    {
+     "type": "vf",
+     "affirmation": "The smaller the attenuation index Rw, the better the wall.",
+     "vrai": false,
+     "explication": "Higher Rw = more insulation. For impact noise it is the opposite: a lower Ln,w is better."
+    }
+   ]
+  },
+  {
+   "id": "parois",
+   "niveau": 1,
+   "emoji": "🧱",
+   "titre": "Wall laws and indices",
+   "badge": "Wall whisperer",
+   "etapes": [
+    {
+     "type": "paires",
+     "consigne": "Match each law with its wall type.",
+     "paires": [
+      [
+       "Mass law",
+       "Single (homogeneous) walls"
+      ],
+      [
+       "Mass-spring-mass law",
+       "Double walls (e.g. plasterboard partitions)"
+      ]
+     ],
+     "explication": "Mass law: about +6 dB each time you double the mass or the frequency."
+    },
+    {
+     "type": "vf",
+     "affirmation": "The critical frequency is where a wall insulates best.",
+     "vrai": false,
+     "explication": "It's the coincidence frequency: insulation drops there."
+    },
+    {
+     "type": "qcm",
+     "question": "Floor A: Ln,w = 58 dB. Floor B: Ln,w = 63 dB. Which one insulates impact noise better?",
+     "choix": [
+      "Floor A",
+      "Floor B",
+      "Both the same",
+      "Can't say"
+     ],
+     "bonne": 0,
+     "explication": "Ln,w is the noise that comes through: lower is better."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match the laboratory index with its in-situ index.",
+     "paires": [
+      [
+       "Rw + C (indoor airborne)",
+       "DnT,A"
+      ],
+      [
+       "Rw + Ctr (external airborne)",
+       "DnT,A,tr"
+      ],
+      [
+       "Ln,w (impact)",
+       "L'nT,w"
+      ]
+     ],
+     "explication": "Lab = the product. In situ = the finished building, with flanking transmissions."
+    }
+   ]
+  },
+  {
+   "id": "dimensionnement",
+   "niveau": 2,
+   "emoji": "📐",
+   "titre": "Exam style: DnT,A between offices",
+   "badge": "Partition sizer",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "DnT,A = (Rw + C) + 10 · log(0.16 · V / (Tr · S)) − TL. V is the volume of the reception room, S the separating wall area, Tr the reverberation time."
+    },
+    {
+     "type": "qcm",
+     "question": "Which room do you take as the reception room?",
+     "choix": [
+      "The smaller room: it gives the lower, safer value",
+      "The bigger room",
+      "Either, it doesn't matter",
+      "The corridor"
+     ],
+     "bonne": 0,
+     "explication": "A smaller V gives a smaller DnT,A: that is the worst case to check."
+    },
+    {
+     "type": "qcm",
+     "question": "Office of 2.7 × 4 m, 2.8 m high, Tr = 1.2 s, separating wall 4 × 2.8 m, partition Rw + C = 45 dB. DnT,A?",
+     "choix": [
+      "≈ 40.6 dB",
+      "≈ 45 dB",
+      "≈ 49.4 dB",
+      "≈ 35 dB"
+     ],
+     "bonne": 0,
+     "explication": "V = 30.2 m³, S = 11.2 m². 0.16 × 30.2 / (1.2 × 11.2) ≈ 0.36 → 10 log ≈ −4.4 dB. 45 − 4.4 ≈ 40.6 dB."
+    },
+    {
+     "type": "vf",
+     "affirmation": "With a 40 dB objective and a 2 dB margin, 40.6 dB is enough.",
+     "vrai": false,
+     "explication": "You need at least 42 dB. The partition must reach Rw + C ≈ 47 dB."
+    },
+    {
+     "type": "qcm",
+     "question": "A glazed panel is added to the partition. What happens to DnT,A?",
+     "choix": [
+      "It drops: the weakest element dominates",
+      "It rises",
+      "It stays the same",
+      "It doubles"
+     ],
+     "bonne": 0,
+     "explication": "Composite walls: a small weak area spoils the whole wall."
+    },
+    {
+     "type": "qcm",
+     "question": "Sabine's formula gives the reverberation time. Which one?",
+     "choix": [
+      "Tr = 0.16 · V / A",
+      "Tr = A / 0.16 · V",
+      "Tr = 0.16 · S / V",
+      "Tr = V / S"
+     ],
+     "bonne": 0,
+     "explication": "A = equivalent absorption area = Σ (surface × αw). More absorption → shorter Tr."
+    }
+   ]
+  },
+  {
+   "id": "facade",
+   "niveau": 2,
+   "emoji": "🏢",
+   "titre": "Exam style: facade and site defects",
+   "badge": "Facade checker",
+   "etapes": [
+    {
+     "type": "ordre",
+     "consigne": "Order the method to set the facade insulation objective DnT,A,tr.",
+     "elements": [
+      "Find the road categories around the building",
+      "Measure the distance to each road",
+      "Keep the road that gives the highest objective",
+      "Adjust for the viewing angle and facade protection"
+     ],
+     "explication": "Category 1 roads are the noisiest. The regulatory minimum is 30 dB."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A smaller viewing angle of the road lowers the facade objective.",
+     "vrai": true,
+     "explication": "The facade 'sees' less of the road, so it receives less noise."
+    },
+    {
+     "type": "qcm",
+     "question": "Photo of a partition with a gap at the ceiling. What do you propose?",
+     "choix": [
+      "Seal it with acoustic sealant and close the gap",
+      "Add paint",
+      "Remove the insulation",
+      "Nothing, sound goes straight"
+     ],
+     "bonne": 0,
+     "explication": "Any air leak ruins the insulation. Also watch rigid links that bridge double walls."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Carpet and absorbent ceiling panels increase the equivalent absorption area and shorten the reverberation time.",
+     "vrai": true,
+     "explication": "A = Σ S · αw. Panels with αw = 0.9 absorb almost everything."
+    }
+   ]
+  }
+ ]
+}

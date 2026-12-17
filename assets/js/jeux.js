@@ -134,6 +134,8 @@
     arreter();
     etat.fini = true; etat.gagne = gagne;
     sauver();
+    // Classement (onglet Parcours) : 30 points pour une partie gagnée, 5 pour une partie finie.
+    if (window.ImpactPoints) window.ImpactPoints.ajouter('jeux', gagne ? 30 : 5);
     compterSerie();
     montrerFin(detail, partage);
   };

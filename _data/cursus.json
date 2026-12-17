@@ -1,9 +1,9 @@
 {
- "ce2": {
+ "ce1": {
   "nom": "Civil Engineering",
-  "classe": "CE2",
-  "annee": 2,
-  "semestre_actuel": "S7",
+  "classe": "CE1",
+  "annee": 1,
+  "semestre_actuel": "S5",
   "semestres": [
    {
     "id": "S5",
@@ -129,7 +129,15 @@
       "emoji": "🗣️"
      }
     ]
-   },
+   }
+  ]
+ },
+ "ce2": {
+  "nom": "Civil Engineering",
+  "classe": "CE2",
+  "annee": 2,
+  "semestre_actuel": "S7",
+  "semestres": [
    {
     "id": "S7",
     "matieres": [
@@ -202,8 +210,43 @@
       "id": "re2020",
       "titre": "Principles of environmental regulations (RE2020) and developments",
       "emoji": "🌱"
+     },
+     {
+      "id": "climate-dimensioning",
+      "titre": "Climate change and dimensioning",
+      "emoji": "🌍"
+     },
+     {
+      "id": "project-management",
+      "titre": "Construction project management",
+      "emoji": "📊"
+     },
+     {
+      "id": "lca",
+      "titre": "Life cycle assessment of a structure",
+      "emoji": "🔄"
      }
     ]
+   },
+   {
+    "id": "S8",
+    "matieres": []
+   }
+  ]
+ },
+ "ce3": {
+  "nom": "Civil Engineering",
+  "classe": "CE3",
+  "annee": 3,
+  "semestre_actuel": "S9",
+  "semestres": [
+   {
+    "id": "S9",
+    "matieres": []
+   },
+   {
+    "id": "S10",
+    "matieres": []
    }
   ]
  }
