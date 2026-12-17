@@ -1,0 +1,210 @@
+{
+ "ce2": {
+  "nom": "Civil Engineering",
+  "classe": "CE2",
+  "annee": 2,
+  "semestre_actuel": "S7",
+  "semestres": [
+   {
+    "id": "S5",
+    "matieres": [
+     {
+      "id": "tece-mathematics",
+      "titre": "TECE Mathematics (optional)",
+      "emoji": "➗"
+     },
+     {
+      "id": "cities-territories",
+      "titre": "Challenges for cities and territories",
+      "emoji": "🏙️"
+     },
+     {
+      "id": "materials-science",
+      "titre": "Materials science",
+      "emoji": "🔬"
+     },
+     {
+      "id": "construction-materials",
+      "titre": "Construction materials engineering",
+      "emoji": "🧱"
+     },
+     {
+      "id": "eurocodes-design",
+      "titre": "Technical design of structures and Eurocodes",
+      "emoji": "📐"
+     },
+     {
+      "id": "planning-networks",
+      "titre": "Planning and networks",
+      "emoji": "🗺️"
+     },
+     {
+      "id": "thermodynamics",
+      "titre": "Thermodynamics",
+      "emoji": "🌡️"
+     },
+     {
+      "id": "electrical-energy",
+      "titre": "Energy of electrical systems",
+      "emoji": "⚡"
+     },
+     {
+      "id": "leadership-1",
+      "titre": "Leadership & communication 1",
+      "emoji": "🗣️"
+     },
+     {
+      "id": "vibration-mechanics",
+      "titre": "Vibration mechanics",
+      "emoji": "〰️"
+     },
+     {
+      "id": "energy-transition",
+      "titre": "Energy policies, transition and engineering project",
+      "emoji": "🌍"
+     },
+     {
+      "id": "construction-stakeholders",
+      "titre": "Stakeholders and challenges of the construction project",
+      "emoji": "🤝"
+     }
+    ]
+   },
+   {
+    "id": "S6",
+    "matieres": [
+     {
+      "id": "labour-law",
+      "titre": "Labour law",
+      "emoji": "⚖️"
+     },
+     {
+      "id": "site-organisation",
+      "titre": "Organisation of construction sites",
+      "emoji": "🏗️"
+     },
+     {
+      "id": "digital-analysis",
+      "titre": "Digital analysis",
+      "emoji": "💻"
+     },
+     {
+      "id": "probability-statistics",
+      "titre": "Probability and statistics",
+      "emoji": "🎲"
+     },
+     {
+      "id": "signal-processing",
+      "titre": "Digital signal processing",
+      "emoji": "📶"
+     },
+     {
+      "id": "fluid-mechanics",
+      "titre": "Fluid mechanics and hydraulics",
+      "emoji": "💧"
+     },
+     {
+      "id": "soil-mechanics",
+      "titre": "Soil mechanics",
+      "emoji": "⛰️"
+     },
+     {
+      "id": "concrete-performance",
+      "titre": "Performance of concrete materials",
+      "emoji": "🧪"
+     },
+     {
+      "id": "strength-materials",
+      "titre": "Strength of materials",
+      "emoji": "🏋️"
+     },
+     {
+      "id": "road-innovation",
+      "titre": "Road innovation",
+      "emoji": "🛣️"
+     },
+     {
+      "id": "leadership-2",
+      "titre": "Leadership & communication 2",
+      "emoji": "🗣️"
+     }
+    ]
+   },
+   {
+    "id": "S7",
+    "matieres": [
+     {
+      "id": "smart-city",
+      "titre": "Smart city: principles and challenges",
+      "emoji": "🌆"
+     },
+     {
+      "id": "bim",
+      "titre": "Digital tools for collaborative projects (BIM)",
+      "emoji": "🧊"
+     },
+     {
+      "id": "reinforced-concrete",
+      "titre": "Reinforced concrete",
+      "emoji": "🏢"
+     },
+     {
+      "id": "site-technology",
+      "titre": "Construction site technology",
+      "emoji": "🚧"
+     },
+     {
+      "id": "leadership-3",
+      "titre": "Leadership & communication 3",
+      "emoji": "🗣️"
+     },
+     {
+      "id": "urban-legislation",
+      "titre": "Urban and environmental legislation",
+      "emoji": "📜"
+     },
+     {
+      "id": "research-project-1",
+      "titre": "Engineering and research project 1",
+      "emoji": "🔭"
+     },
+     {
+      "id": "fem",
+      "titre": "Finite element method (FEM)",
+      "emoji": "🔺"
+     },
+     {
+      "id": "price-studies",
+      "titre": "Price studies",
+      "emoji": "💶"
+     },
+     {
+      "id": "steel-construction",
+      "titre": "Steel construction and other structures",
+      "emoji": "🔩"
+     },
+     {
+      "id": "acoustics",
+      "titre": "Acoustics",
+      "emoji": "🔊"
+     },
+     {
+      "id": "geotechnics",
+      "titre": "Geotechnics",
+      "emoji": "🪨"
+     },
+     {
+      "id": "prestressed-concrete",
+      "titre": "Prestressed concrete",
+      "emoji": "🌉"
+     },
+     {
+      "id": "re2020",
+      "titre": "Principles of environmental regulations (RE2020) and developments",
+      "emoji": "🌱"
+     }
+    ]
+   }
+  ]
+ }
+}

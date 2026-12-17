@@ -1,0 +1,143 @@
+{
+ "slug": "cours-re2020",
+ "type": "cours",
+ "cursus": "ce2",
+ "matiere": "re2020",
+ "titre": "Principles of environmental regulations (RE2020)",
+ "sous_titre": "Energy, carbon and summer comfort in new French buildings",
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🌱",
+  "nom": "Low-carbon designer"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 40,
+   "nom": "Intermediate"
+  },
+  {
+   "xp": 80,
+   "nom": "Advanced"
+  },
+  {
+   "xp": 120,
+   "nom": "Expert"
+  }
+ ],
+ "modules": [
+  {
+   "id": "regles",
+   "emoji": "📏",
+   "titre": "The rules",
+   "badge": "RE2020 reader",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "RE2020 replaced RT2012 for new buildings in France: housing from 1 January 2022, then offices and schools from 1 July 2022. It has three goals: use less energy, cut the carbon of the building over its life, and keep it comfortable during heatwaves."
+    },
+    {
+     "type": "qcm",
+     "question": "Since when does RE2020 apply to new houses?",
+     "choix": [
+      "1 January 2022",
+      "1 January 2020",
+      "1 July 2023",
+      "1 January 2025"
+     ],
+     "bonne": 0,
+     "explication": "It started on 1 January 2022 for housing."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each indicator with what it measures.",
+     "paires": [
+      [
+       "Bbio",
+       "Bioclimatic need of the building"
+      ],
+      [
+       "Cep,nr",
+       "Non-renewable primary energy use"
+      ],
+      [
+       "Ic construction",
+       "Carbon of products and works"
+      ],
+      [
+       "DH",
+       "Summer discomfort, in degree-hours"
+      ]
+     ],
+     "explication": "Some cap energy, some cap carbon, one caps overheating."
+    },
+    {
+     "type": "vf",
+     "affirmation": "RE2020 counts carbon over the whole life of the building, with a dynamic life cycle analysis over 50 years.",
+     "vrai": true,
+     "explication": "Emissions released today weigh more than those released in 50 years."
+    }
+   ]
+  },
+  {
+   "id": "concevoir",
+   "emoji": "🌿",
+   "titre": "Designing with RE2020",
+   "badge": "Carbon cutter",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "The Ic construction threshold gets stricter in steps: 2022, 2025, 2028 and 2031. This pushes bio-based materials (wood, straw, hemp), low-carbon concrete and reuse. Product data come from environmental declarations (FDES and PEP) in the INIES database."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Put the steps of tightening of the carbon threshold in order.",
+     "elements": [
+      "2022",
+      "2025",
+      "2028",
+      "2031"
+     ],
+     "explication": "Each step lowers the maximum Ic construction."
+    },
+    {
+     "type": "qcm",
+     "question": "Where does a designer find the carbon data of a product?",
+     "choix": [
+      "FDES declarations in the INIES database",
+      "The building permit",
+      "The Eurocodes",
+      "The DPE label"
+     ],
+     "bonne": 0,
+     "explication": "FDES for construction products, PEP for equipment."
+    },
+    {
+     "type": "qcm",
+     "question": "Above how many degree-hours (DH) is a new home not compliant?",
+     "choix": [
+      "1 250 °C·h",
+      "350 °C·h",
+      "5 000 °C·h",
+      "There is no limit"
+     ],
+     "bonne": 0,
+     "explication": "Between 350 and 1 250 °C·h, the building is compliant but penalised."
+    },
+    {
+     "type": "vf",
+     "affirmation": "For new single-family houses, RE2020 practically rules out gas heating.",
+     "vrai": true,
+     "explication": "Its carbon and energy limits favour heat pumps, heat networks and biomass."
+    }
+   ]
+  }
+ ]
+}

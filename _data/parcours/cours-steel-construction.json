@@ -1,0 +1,131 @@
+{
+ "slug": "cours-steel-construction",
+ "type": "cours",
+ "cursus": "ce2",
+ "matiere": "steel-construction",
+ "titre": "Steel construction and other structures",
+ "sous_titre": "Sections, buckling and connections with Eurocode 3",
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🔩",
+  "nom": "Steel structure pro"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 40,
+   "nom": "Intermediate"
+  },
+  {
+   "xp": 80,
+   "nom": "Advanced"
+  },
+  {
+   "xp": 120,
+   "nom": "Expert"
+  }
+ ],
+ "modules": [
+  {
+   "id": "acier",
+   "emoji": "🔩",
+   "titre": "Why steel",
+   "badge": "Steel minded",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Steel is strong in tension and compression, ductile, prefabricated in the workshop and fast to erect. Its weak points: it loses strength in a fire, it corrodes if unprotected, and slender members can buckle."
+    },
+    {
+     "type": "qcm",
+     "question": "What does S355 mean?",
+     "choix": [
+      "A yield strength of 355 MPa",
+      "A section height of 355 mm",
+      "A weight of 355 kg/m",
+      "A fire rating of 355 minutes"
+     ],
+     "bonne": 0,
+     "explication": "S235, S275 and S355 are the usual structural grades."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each section with its shape.",
+     "paires": [
+      [
+       "IPE",
+       "I-section, mostly for beams"
+      ],
+      [
+       "HEA / HEB",
+       "Wide-flange H-section, often for columns"
+      ],
+      [
+       "CHS",
+       "Circular hollow section"
+      ],
+      [
+       "UPN",
+       "Channel (U) section"
+      ]
+     ],
+     "explication": "The shape follows the job: bending, compression or torsion."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Around 600 °C, structural steel has lost about half of its strength.",
+     "vrai": true,
+     "explication": "That is why steel often needs fire protection: paint, boards or encasement."
+    }
+   ]
+  },
+  {
+   "id": "ec3",
+   "emoji": "📏",
+   "titre": "Designing with Eurocode 3",
+   "badge": "Eurocode 3 designer",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Eurocode 3 sorts cross-sections into classes 1 to 4 according to local buckling of their plates. A long column can also buckle as a whole: Euler's critical load is Ncr = π²EI / Lcr². Members are joined by bolts or welds."
+    },
+    {
+     "type": "qcm",
+     "question": "If the buckling length of a column doubles, its Euler critical load is:",
+     "choix": [
+      "Divided by 4",
+      "Divided by 2",
+      "Unchanged",
+      "Doubled"
+     ],
+     "bonne": 0,
+     "explication": "Ncr is proportional to 1 / Lcr²."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Put the check of a compressed member in order.",
+     "elements": [
+      "Classify the cross-section",
+      "Check the section resistance",
+      "Check the buckling resistance",
+      "Design the connections"
+     ],
+     "explication": "Section first, then the member, then how it is joined."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A class 4 section can reach its full plastic moment.",
+     "vrai": false,
+     "explication": "Class 4 sections buckle locally before yielding; only an effective section is used."
+    }
+   ]
+  }
+ ]
+}

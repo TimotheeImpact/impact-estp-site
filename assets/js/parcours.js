@@ -1,56 +1,69 @@
-/* Parcours thématiques façon Duolingo (Timo, 16 déc. 2026). TEST CACHÉ avec la MAF.
-   - La page /parcours/ n'a aucun lien et n'est pas indexée. Elle ne s'ouvre qu'avec le lien secret
-     /parcours/?test=<CODE> : le téléphone s'en souvient (localStorage), sinon on voit « Page introuvable ».
-   - Une carte façon Duolingo : modules en chemin, XP, niveaux, badges. Chaque module = suite d'étapes plein écran
+/* Onglet Parcours de l'appli, façon Duolingo (Timo, 16 et 17 déc. 2026).
+   - Accueil de l'onglet : « Mes cours » (l'élève choisit son année et son cursus, voit les matières par semestre,
+     touche une matière pour lancer son parcours) et « Parcours entreprises ».
+   - Le pilote MAF (cache: true) reste caché : il ne s'ouvre qu'avec le lien secret /parcours/?test=<CODE>
+     (le téléphone s'en souvient). ?test=fin le retire.
+   - Un parcours : carte avec modules en chemin, XP, niveaux, badges. Chaque module = suite d'étapes plein écran
      (leçon, extrait d'interview, quiz, vrai/faux, paires, remettre dans l'ordre). Une erreur revient à la fin du module.
-   - Fin du parcours : badge final et accès aux offres de l'entreprise guide.
-   Contenu : _data/parcours/*.json. Progression : localStorage (impact-parcours-<slug>).
+   Contenu : _data/parcours/*.json et _data/cursus.json. Textes : _data/textes/*.yml (parcours).
+   Progression : localStorage (impact-parcours-<slug>), cursus choisi : impact-cursus.
    Aucun HTML écrit depuis ce script (Trusted Types) : createElement et textContent seulement. */
 (function () {
   'use strict';
   var CODE = 'maf-pilote-27';
   var ACCES = 'impact-parcours-test';
+  var CURSUS = 'impact-cursus';
+  var SEM = 'impact-cursus-semestre';
   var lireLs = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
   var ecrireLs = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* rien */ } };
+  var oublierLs = function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* rien */ } };
+  var lireJson = function (id) { var el = document.getElementById(id); try { return el ? JSON.parse(el.textContent) || {} : {}; } catch (e) { return {}; } };
 
   var params = new URLSearchParams(window.location.search);
+  var SLUG_OK = /^[a-z0-9-]{1,60}$/;
   if (params.get('test') === CODE) {
     ecrireLs(ACCES, '1');
-    var garderP = /^[a-z0-9-]+$/.test(params.get('p') || '') ? '?p=' + params.get('p') : '';
+    var garderP = SLUG_OK.test(params.get('p') || '') ? '?p=' + params.get('p') : '';
     try { window.history.replaceState(null, '', window.location.pathname + garderP); } catch (e) { /* rien */ }
   }
-  if (params.get('test') === 'fin') { try { window.localStorage.removeItem(ACCES); } catch (e) { /* rien */ } }
+  if (params.get('test') === 'fin') oublierLs(ACCES);
   var racine = document.getElementById('parcours');
-  var ferme = document.getElementById('parcours-ferme');
-  var dataEl = document.getElementById('parcours-data');
-  if (!racine || !dataEl || lireLs(ACCES) !== '1') return;
-
-  var tous = {};
-  try { tous = JSON.parse(dataEl.textContent) || {}; } catch (e) { return; }
-  var slugs = Object.keys(tous);
-  if (!slugs.length) return;
-  var P = tous[params.get('p')] || tous[slugs[0]];
-  if (!P || !P.modules) return;
-  ferme.hidden = true;
-  racine.hidden = false;
-  document.title = P.titre + ' · Impact ESTP';
+  if (!racine) return;
+  var tous = lireJson('parcours-data');
+  var cursusData = lireJson('parcours-cursus');
+  var TX = lireJson('parcours-textes');
+  var tx = function (k, o) {
+    var t = String(TX[k] || k);
+    if (o) Object.keys(o).forEach(function (x) { t = t.split('{' + x + '}').join(o[x]); });
+    return t;
+  };
+  var acces = lireLs(ACCES) === '1';
+  var visible = function (s) { var x = SLUG_OK.test(s) && tous[s]; return !!(x && x.modules && x.titre && (!x.cache || acces)); };
+  // Liens relatifs à la page de l'onglet (/parcours/, /en/parcours/…) : « ./ » pour l'accueil de l'onglet, « ?p= » pour un parcours.
+  var ici = './';
+  var lienParcours = function (s) { var m = /^([a-z0-9-]{1,60})$/.exec(String(s)); return m ? '?p=' + encodeURIComponent(m[1]) : './'; };
+  var titrePage = document.title;
+  var P = null;
 
   /* ---------- Outils ---------- */
   var mk = function (tag, cls, t) { var n = document.createElement(tag); if (cls) n.className = cls; if (t !== undefined && t !== null && t !== '') n.textContent = t; return n; };
   var bouton = function (cls, t) { var b = mk('button', cls, t); b.type = 'button'; return b; };
   var melanger = function (l) { var a = l.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
   var vibrer = function () { try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) { /* rien */ } };
-  var CLE = 'impact-parcours-' + P.slug;
-  var prog = (function () { try { return JSON.parse(lireLs(CLE) || 'null') || {}; } catch (e) { return {}; } })();
-  prog.fait = prog.fait || {};
-  prog.xp = prog.xp || 0;
-  var sauver = function () { ecrireLs(CLE, JSON.stringify(prog)); };
+  var lireProg = function (slug) {
+    var x = (function () { try { return JSON.parse(lireLs('impact-parcours-' + slug) || 'null') || {}; } catch (e) { return {}; } })();
+    x.fait = x.fait || {}; x.xp = x.xp || 0;
+    return x;
+  };
+  var prog = null;
+  var sauver = function () { ecrireLs('impact-parcours-' + P.slug, JSON.stringify(prog)); };
   var niveau = function (xp) {
     var n = P.niveaux[0], suivant = null;
     P.niveaux.forEach(function (x, i) { if (xp >= x.xp) { n = x; suivant = P.niveaux[i + 1] || null; } });
     return { nom: n.nom, depuis: n.xp, vers: suivant ? suivant.xp : null, suivantNom: suivant ? suivant.nom : '' };
   };
   var nbFaits = function () { return P.modules.filter(function (m) { return prog.fait[m.id]; }).length; };
+  var nbFaitsDe = function (x, pr) { return x.modules.filter(function (m) { return pr.fait[m.id]; }).length; };
   var logoGuide = function (cls) {
     var img = mk('img', cls);
     // Adresse fixe : seuls les logos du site (assets/img/logos/) sont acceptés.
@@ -67,22 +80,119 @@
     return m ? '/entreprises/' + m[1] + '/' : '/entreprises/';
   };
 
+  /* ---------- Accueil de l'onglet : mes cours et parcours entreprises ---------- */
+  var lireCursus = function () { try { var c = JSON.parse(lireLs(CURSUS) || 'null'); return c && cursusData[c.cursus] ? c : null; } catch (e) { return null; } };
+  var carteMini = function (s, emoji, titre, sous) {
+    var x = tous[s], pr = lireProg(s), n = nbFaitsDe(x, pr);
+    var a = mk('a', 'pc-matiere' + (n === x.modules.length ? ' fini' : ''));
+    a.href = lienParcours(s);
+    a.appendChild(mk('span', 'pc-m-emoji', emoji));
+    var mots = mk('span', 'pc-m-mots');
+    mots.appendChild(mk('span', 'pc-m-titre', titre));
+    if (sous) mots.appendChild(mk('span', 'pc-m-sous', sous));
+    var barre = mk('span', 'pc-barre pc-m-barre');
+    var rempli = mk('span');
+    rempli.style.width = Math.round(n / x.modules.length * 100) + '%';
+    barre.appendChild(rempli);
+    mots.appendChild(barre);
+    a.appendChild(mots);
+    a.appendChild(mk('span', 'pc-m-compte', n === x.modules.length ? '🏅' : n + '/' + x.modules.length));
+    return a;
+  };
+  var choisirCursus = function (zone, annee) {
+    zone.appendChild(mk('p', 'pc-q', tx('ton_cursus')));
+    var annees = mk('div', 'pc-puces');
+    [1, 2, 3].forEach(function (n) {
+      var b = bouton('pc-puce', tx('annee' + n));
+      b.setAttribute('aria-pressed', String(annee === n));
+      b.addEventListener('click', function () { zone.replaceChildren(); choisirCursus(zone, n); });
+      annees.appendChild(b);
+    });
+    zone.appendChild(annees);
+    if (!annee) return;
+    var dispo = Object.keys(cursusData).filter(function (c) { return cursusData[c].annee === annee; });
+    if (!dispo.length) { zone.appendChild(mk('p', 'pc-vide', tx('bientot_cursus'))); return; }
+    var liste = mk('div', 'pc-puces');
+    dispo.forEach(function (c) {
+      var b = bouton('pc-puce pc-puce-cursus', cursusData[c].classe + ' · ' + cursusData[c].nom);
+      b.addEventListener('click', function () { ecrireLs(CURSUS, JSON.stringify({ cursus: c, annee: annee })); accueil(); });
+      liste.appendChild(b);
+    });
+    zone.appendChild(liste);
+  };
+  var mesCours = function (zone, choix) {
+    var C = cursusData[choix.cursus];
+    var tete = mk('div', 'pc-cursus');
+    tete.appendChild(mk('span', 'pc-classe', C.classe + ' · ' + C.nom));
+    var ch = bouton('pc-changer', tx('changer'));
+    ch.addEventListener('click', function () { oublierLs(CURSUS); accueil(); });
+    tete.appendChild(ch);
+    zone.appendChild(tete);
+    var sems = C.semestres || [];
+    var semId = lireLs(SEM);
+    if (!sems.some(function (x) { return x.id === semId; })) semId = C.semestre_actuel || (sems[0] && sems[0].id);
+    var onglets = mk('div', 'pc-puces pc-semestres');
+    var grille = mk('div', 'pc-matieres');
+    var montrer = function (id) {
+      semId = id; ecrireLs(SEM, id);
+      Array.prototype.forEach.call(onglets.children, function (b) { b.setAttribute('aria-pressed', String(b._id === id)); });
+      grille.replaceChildren();
+      var S = sems.filter(function (x) { return x.id === id; })[0];
+      if (!S) return;
+      var prets = S.matieres.filter(function (m) { return visible('cours-' + m.id); });
+      var plusTard = S.matieres.filter(function (m) { return !visible('cours-' + m.id); });
+      prets.forEach(function (m) { grille.appendChild(carteMini('cours-' + m.id, m.emoji, m.titre, '')); });
+      plusTard.forEach(function (m) {
+        var d = mk('div', 'pc-matiere bientot');
+        d.appendChild(mk('span', 'pc-m-emoji', m.emoji));
+        var mots = mk('span', 'pc-m-mots');
+        mots.appendChild(mk('span', 'pc-m-titre', m.titre));
+        d.appendChild(mots);
+        d.appendChild(mk('span', 'pc-m-compte', tx('bientot')));
+        grille.appendChild(d);
+      });
+    };
+    sems.forEach(function (x) {
+      var b = bouton('pc-puce', x.id);
+      b._id = x.id;
+      b.addEventListener('click', function () { montrer(x.id); });
+      onglets.appendChild(b);
+    });
+    zone.appendChild(onglets);
+    zone.appendChild(grille);
+    if (semId) montrer(semId);
+  };
+  var accueil = function () {
+    P = null;
+    document.title = titrePage;
+    racine.replaceChildren();
+    racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
+    var cours = mk('section', 'pc-section');
+    cours.appendChild(mk('h2', 'pc-section-t', tx('mes_cours')));
+    var zone = mk('div', 'pc-zone-cours');
+    var choix = lireCursus();
+    if (choix) mesCours(zone, choix); else choisirCursus(zone, null);
+    cours.appendChild(zone);
+    racine.appendChild(cours);
+    var ent = mk('section', 'pc-section');
+    ent.appendChild(mk('h2', 'pc-section-t', tx('entreprises')));
+    var liste = Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type !== 'cours'; });
+    if (!liste.length) ent.appendChild(mk('p', 'pc-vide', tx('entreprises_vide')));
+    else {
+      var g = mk('div', 'pc-matieres');
+      liste.forEach(function (s) { g.appendChild(carteMini(s, tous[s].badge_final ? tous[s].badge_final.emoji : '🏗️', tous[s].titre, tous[s].guide ? tous[s].guide.nom : '')); });
+      ent.appendChild(g);
+    }
+    racine.appendChild(ent);
+  };
+
   /* ---------- La carte du parcours ---------- */
   var carte = function () {
     racine.replaceChildren();
     var tete = mk('header', 'pc-tete');
-    // Plusieurs parcours : on passe de l'un à l'autre.
-    if (slugs.length > 1) {
-      var autres = mk('nav', 'pc-autres');
-      slugs.forEach(function (s) {
-        if (!/^[a-z0-9-]+$/.test(s) || !tous[s] || !tous[s].titre) return;
-        var a = mk('a', 'pc-autre', (tous[s].badge_final ? tous[s].badge_final.emoji + ' ' : '') + tous[s].titre);
-        a.href = '?p=' + s;
-        if (tous[s] === P) a.setAttribute('aria-current', 'page');
-        autres.appendChild(a);
-      });
-      tete.appendChild(autres);
-    }
+    var ret = mk('a', 'pc-retour', '← ' + tx('retour'));
+    ret.href = ici;
+    tete.appendChild(ret);
     var guide = mk('div', 'pc-guide');
     var lg = logoGuide('pc-guide-logo');
     if (lg) guide.appendChild(lg);
@@ -105,10 +215,10 @@
     rempli.style.width = (nv.vers ? Math.min(100, Math.round((prog.xp - nv.depuis) / (nv.vers - nv.depuis) * 100)) : 100) + '%';
     barre.appendChild(rempli);
     lv.appendChild(barre);
-    lv.appendChild(mk('span', 'pc-stat-l', nv.vers ? (nv.vers - prog.xp) + ' XP avant ' + nv.suivantNom : 'Niveau max'));
+    lv.appendChild(mk('span', 'pc-stat-l', nv.vers ? tx('xp_avant', { n: nv.vers - prog.xp, niv: nv.suivantNom }) : tx('niveau_max')));
     var bd = mk('div', 'pc-stat');
     bd.appendChild(mk('span', 'pc-stat-v', '🏅 ' + nbFaits() + '/' + P.modules.length));
-    bd.appendChild(mk('span', 'pc-stat-l', 'Badges'));
+    bd.appendChild(mk('span', 'pc-stat-l', tx('badges')));
     stats.appendChild(xp); stats.appendChild(lv); stats.appendChild(bd);
     racine.appendChild(stats);
 
@@ -122,10 +232,10 @@
       var li = mk('li', 'pc-noeud pc-pos-' + (i % 4) + (fait ? ' fait' : actuel ? ' actuel' : ' verrou'));
       var b = bouton('pc-rond');
       b.appendChild(mk('span', 'pc-emoji', fait || actuel ? m.emoji : '🔒'));
-      b.setAttribute('aria-label', m.titre + (fait ? ' (terminé)' : actuel ? '' : ' (verrouillé)'));
+      b.setAttribute('aria-label', m.titre + (fait ? ' ' + tx('termine') : actuel ? '' : ' ' + tx('verrouille')));
       if (fait || actuel) b.addEventListener('click', function () { lecon(m); });
       else b.disabled = true;
-      if (actuel) li.appendChild(mk('span', 'pc-bulle', i === 0 && !prog.xp ? 'Commencer' : 'Suivant'));
+      if (actuel) li.appendChild(mk('span', 'pc-bulle', i === 0 && !prog.xp ? tx('commencer') : tx('suivant')));
       li.appendChild(b);
       li.appendChild(mk('span', 'pc-nom', m.titre));
       if (fait) li.appendChild(mk('span', 'pc-badge-mini', '🏅 ' + m.badge));
@@ -146,19 +256,29 @@
     zone.appendChild(bati);
     racine.appendChild(zone);
 
-    // Fin : les offres de l'entreprise guide
-    if (fini) {
+    // Fin : une matière révisée, ou les offres de l'entreprise guide
+    var de = P.guide.de || ('de ' + P.guide.nom);
+    if (P.type === 'cours') {
+      if (fini) {
+        var finC = mk('section', 'pc-fin');
+        finC.appendChild(mk('p', 'pc-fin-emoji', P.badge_final.emoji));
+        finC.appendChild(mk('h2', '', tx('cours_fini')));
+        var r2 = mk('a', 'btn primary pc-gros', tx('retour_cours'));
+        r2.href = ici;
+        finC.appendChild(r2);
+        racine.appendChild(finC);
+      }
+    } else if (fini) {
       var fin = mk('section', 'pc-fin');
       fin.appendChild(mk('p', 'pc-fin-emoji', P.badge_final.emoji));
-      fin.appendChild(mk('h2', '', 'Parcours terminé !'));
-      fin.appendChild(mk('p', '', 'Tu as débloqué les offres ' + (P.guide.de || ('de ' + P.guide.nom)) + '.'));
-      var a = mk('a', 'btn primary pc-gros', 'Voir les offres ' + (P.guide.de || ('de ' + P.guide.nom)));
+      fin.appendChild(mk('h2', '', tx('fini_t')));
+      fin.appendChild(mk('p', '', tx('offres_debloquees', { de: de })));
+      var a = mk('a', 'btn primary pc-gros', tx('voir_offres', { de: de }));
       a.href = ficheGuide();
       fin.appendChild(a);
       racine.appendChild(fin);
     } else {
-      var verrou = mk('p', 'pc-offres-verrou', '🔒 Termine le parcours pour débloquer les offres ' + (P.guide.de || ('de ' + P.guide.nom)) + '.');
-      racine.appendChild(verrou);
+      racine.appendChild(mk('p', 'pc-offres-verrou', '🔒 ' + tx('offres_verrou', { de: de })));
     }
   };
 
@@ -172,7 +292,7 @@
     fond.setAttribute('aria-label', m.titre);
     var haut = mk('div', 'pc-l-haut');
     var quitter = bouton('pc-quitter', '✕');
-    quitter.setAttribute('aria-label', 'Quitter');
+    quitter.setAttribute('aria-label', tx('quitter'));
     var pb = mk('div', 'pc-l-prog');
     var pbr = mk('span');
     pb.appendChild(pbr);
@@ -182,7 +302,7 @@
     var bas = mk('div', 'pc-l-bas');
     var retour = mk('div', 'pc-l-retour');
     retour.setAttribute('aria-live', 'polite');
-    var action = bouton('pc-l-action', 'Vérifier');
+    var action = bouton('pc-l-action', tx('verifier'));
     bas.appendChild(retour); bas.appendChild(action);
     fond.appendChild(haut); fond.appendChild(corps); fond.appendChild(bas);
     document.body.appendChild(fond);
@@ -202,12 +322,12 @@
     var resultat = function (ok, item, bonneTexte, explication, points) {
       bas.className = 'pc-l-bas ' + (ok ? 'ok' : 'ko');
       retour.replaceChildren();
-      retour.appendChild(mk('strong', '', ok ? ['Bravo !', 'Exact !', 'Bien joué !', 'Parfait !'][Math.floor(Math.random() * 4)] : 'Pas tout à fait…'));
-      if (!ok && bonneTexte) retour.appendChild(mk('span', 'pc-l-bonne', 'Bonne réponse : ' + bonneTexte));
+      retour.appendChild(mk('strong', '', ok ? tx('bravo' + (1 + Math.floor(Math.random() * 4))) : tx('pas_tout')));
+      if (!ok && bonneTexte) retour.appendChild(mk('span', 'pc-l-bonne', tx('bonne') + bonneTexte));
       if (explication) retour.appendChild(mk('span', 'pc-l-expl', explication));
       if (ok) { gagne += points; faites++; } else { erreurs++; vibrer(); if (!item.rejoue) { item.rejoue = true; file.push(item); total++; } else faites++; }
       majProg();
-      etatBouton('Continuer', true, etape);
+      etatBouton(tx('continuer'), true, etape);
     };
     var neutre = function () { bas.className = 'pc-l-bas'; retour.replaceChildren(); };
 
@@ -221,9 +341,9 @@
       if (e.type === 'lecon') {
         corps.appendChild(mk('p', 'pc-l-emoji', m.emoji));
         corps.appendChild(mk('p', 'pc-l-texte', e.texte));
-        etatBouton('Continuer', true, function () { faites++; majProg(); etape(); });
+        etatBouton(tx('continuer'), true, function () { faites++; majProg(); etape(); });
       } else if (e.type === 'extrait') {
-        corps.appendChild(mk('p', 'pc-l-type', 'Extrait d\'interview'));
+        corps.appendChild(mk('p', 'pc-l-type', tx('extrait')));
         corps.appendChild(mk('h2', 'pc-l-q', e.titre));
         var id = String(e.youtube || '');
         if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
@@ -239,15 +359,15 @@
           var lg2 = logoGuide('pc-l-bientot-logo');
           if (lg2) ph.appendChild(lg2);
           ph.appendChild(mk('span', 'pc-l-play', '▶'));
-          ph.appendChild(mk('span', '', 'Interview ' + P.guide.nom + ' : bientôt en vidéo'));
+          ph.appendChild(mk('span', '', tx('bientot_video', { nom: P.guide.nom })));
           corps.appendChild(ph);
         }
-        etatBouton('Continuer', true, function () { faites++; majProg(); etape(); });
+        etatBouton(tx('continuer'), true, function () { faites++; majProg(); etape(); });
       } else if (e.type === 'qcm' || e.type === 'vf') {
         var vf = e.type === 'vf';
-        corps.appendChild(mk('p', 'pc-l-type', vf ? 'Vrai ou faux ?' : 'Choisis la bonne réponse'));
+        corps.appendChild(mk('p', 'pc-l-type', vf ? tx('vf') : tx('choisis')));
         corps.appendChild(mk('h2', 'pc-l-q', vf ? e.affirmation : e.question));
-        var choix = vf ? [{ t: 'Vrai', ok: e.vrai === true }, { t: 'Faux', ok: e.vrai === false }]
+        var choix = vf ? [{ t: tx('vrai'), ok: e.vrai === true }, { t: tx('faux'), ok: e.vrai === false }]
           : melanger(e.choix.map(function (t, i) { return { t: t, ok: i === e.bonne }; }));
         var liste = mk('div', 'pc-l-choix' + (vf ? ' pc-l-vf' : ''));
         var pris = null;
@@ -259,7 +379,7 @@
             Array.prototype.forEach.call(liste.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
             b.setAttribute('aria-pressed', 'true');
             pris = { b: b, c: c };
-            etatBouton('Vérifier', true, verifier);
+            etatBouton(tx('verifier'), true, verifier);
           });
           c.b = b;
           liste.appendChild(b);
@@ -272,9 +392,9 @@
           if (!pris.c.ok) pris.b.classList.add('faux');
           resultat(pris.c.ok, item, bonne.t, e.explication, 10);
         };
-        etatBouton('Vérifier', false, null);
+        etatBouton(tx('verifier'), false, null);
       } else if (e.type === 'paires') {
-        corps.appendChild(mk('p', 'pc-l-type', 'Associe'));
+        corps.appendChild(mk('p', 'pc-l-type', tx('associe')));
         corps.appendChild(mk('h2', 'pc-l-q', e.consigne));
         var grille = mk('div', 'pc-l-paires');
         var gauche = mk('div', 'pc-l-col'), droite = mk('div', 'pc-l-col');
@@ -312,13 +432,13 @@
         cote(droite, melanger(e.paires.map(function (p, i) { return { t: p[1], k: i }; })), 'd');
         grille.appendChild(gauche); grille.appendChild(droite);
         corps.appendChild(grille);
-        etatBouton('Vérifier', false, null);
+        etatBouton(tx('verifier'), false, null);
       } else if (e.type === 'ordre') {
-        corps.appendChild(mk('p', 'pc-l-type', 'Défi'));
+        corps.appendChild(mk('p', 'pc-l-type', tx('defi')));
         corps.appendChild(mk('h2', 'pc-l-q', e.consigne));
         var reponse = mk('ol', 'pc-l-reponse');
         var reserve = mk('div', 'pc-l-reserve');
-        var maj = function () { etatBouton('Vérifier', reponse.children.length === e.elements.length, verifierOrdre); };
+        var maj = function () { etatBouton(tx('verifier'), reponse.children.length === e.elements.length, verifierOrdre); };
         melanger(e.elements.map(function (t, i) { return { t: t, i: i }; })).forEach(function (x) {
           var b = bouton('pc-l-option pc-l-morceau', x.t);
           b._i = x.i;
@@ -358,24 +478,32 @@
       pbr.style.width = '100%';
       var f = mk('div', 'pc-l-fin');
       f.appendChild(mk('p', 'pc-l-fin-badge', '🏅'));
-      f.appendChild(mk('h2', '', premier ? 'Badge « ' + m.badge + ' » débloqué !' : 'Module terminé !'));
+      f.appendChild(mk('h2', '', premier ? tx('badge_debloque', { b: m.badge }) : tx('module_fini')));
       var r = mk('div', 'pc-l-fin-stats');
       var s1 = mk('div', 'pc-l-fin-stat');
-      s1.appendChild(mk('span', 'pc-stat-l', 'XP gagnés'));
+      s1.appendChild(mk('span', 'pc-stat-l', tx('xp_gagnes')));
       s1.appendChild(mk('span', 'pc-stat-v', '⚡ ' + (gagne + bonus)));
       var s2 = mk('div', 'pc-l-fin-stat');
-      s2.appendChild(mk('span', 'pc-stat-l', 'Précision'));
+      s2.appendChild(mk('span', 'pc-stat-l', tx('precision')));
       var juste = Math.max(0, total - erreurs);
       s2.appendChild(mk('span', 'pc-stat-v', '🎯 ' + Math.round(juste / Math.max(1, total) * 100) + ' %'));
       r.appendChild(s1); r.appendChild(s2);
       f.appendChild(r);
       corps.appendChild(f);
-      etatBouton('Continuer', true, fermer);
+      etatBouton(tx('continuer'), true, fermer);
     };
 
     majProg();
     etape();
   };
 
-  carte();
+  /* ---------- Ouvrir un parcours ou l'accueil de l'onglet ---------- */
+  var ouvrir = function (s) {
+    P = tous[s];
+    prog = lireProg(P.slug);
+    document.title = P.titre + ' · Impact ESTP';
+    carte();
+  };
+  var demande = params.get('p') || '';
+  if (visible(demande)) ouvrir(demande); else accueil();
 })();

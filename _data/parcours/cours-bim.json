@@ -1,0 +1,132 @@
+{
+ "slug": "cours-bim",
+ "type": "cours",
+ "cursus": "ce2",
+ "matiere": "bim",
+ "titre": "Digital tools for collaborative projects (BIM)",
+ "sous_titre": "One shared model for everyone on the project",
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🧊",
+  "nom": "BIM collaborator"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 40,
+   "nom": "Intermediate"
+  },
+  {
+   "xp": 80,
+   "nom": "Advanced"
+  },
+  {
+   "xp": 120,
+   "nom": "Expert"
+  }
+ ],
+ "modules": [
+  {
+   "id": "bases",
+   "emoji": "🧊",
+   "titre": "What BIM really is",
+   "badge": "Model thinker",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "BIM (Building Information Modelling) is not just a 3D drawing. It is a model made of objects with data (material, fire rating, cost, supplier) shared by architects, engineers, contractors and the owner, from design to operation."
+    },
+    {
+     "type": "vf",
+     "affirmation": "BIM is just a 3D drawing of the building.",
+     "vrai": false,
+     "explication": "Geometry is only part of it: the value is in the information attached to each object and in how teams share it."
+    },
+    {
+     "type": "qcm",
+     "question": "What is IFC?",
+     "choix": [
+      "An open, neutral exchange format between BIM software",
+      "An Autodesk-only file type",
+      "A clash detection tool",
+      "A French regulation"
+     ],
+     "bonne": 0,
+     "explication": "IFC (Industry Foundation Classes, ISO 16739) lets different software read the same model."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each term with its role.",
+     "paires": [
+      [
+       "IFC",
+       "Open format to exchange models"
+      ],
+      [
+       "BCF",
+       "Format to share issues between teams"
+      ],
+      [
+       "Clash detection",
+       "Finding conflicts, such as a duct through a beam"
+      ],
+      [
+       "LOD",
+       "Level of development of the objects"
+      ]
+     ],
+     "explication": "These are the daily words of a BIM coordinator."
+    }
+   ]
+  },
+  {
+   "id": "collab",
+   "emoji": "🤝",
+   "titre": "Working together",
+   "badge": "BIM coordinator",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "A BIM execution plan (in France, the convention BIM) states who models what, with which software and level of detail, and when models are exchanged. ISO 19650 is the international standard for managing information with BIM."
+    },
+    {
+     "type": "qcm",
+     "question": "Which international standard covers information management with BIM?",
+     "choix": [
+      "ISO 19650",
+      "ISO 9001",
+      "EN 1992",
+      "ISO 14001"
+     ],
+     "bonne": 0,
+     "explication": "ISO 9001 is quality management, EN 1992 is Eurocode 2, ISO 14001 is environmental management."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Put the clash detection routine in order.",
+     "elements": [
+      "Federate the models",
+      "Run the clash detection",
+      "Sort the clashes and assign them (BCF)",
+      "Fix them in the authoring models",
+      "Run the check again"
+     ],
+     "explication": "A loop that repeats at each exchange until the clashes are solved."
+    },
+    {
+     "type": "vf",
+     "affirmation": "4D BIM links the model to the schedule, and 5D adds the costs.",
+     "vrai": true,
+     "explication": "4D shows the construction sequence over time; 5D ties quantities to prices."
+    }
+   ]
+  }
+ ]
+}
