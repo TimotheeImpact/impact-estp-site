@@ -1627,6 +1627,8 @@ agenda:
   reglages: "Impostazioni dell'agenda"
   lien_titre: "Link MyESTP"
   titre: "La mia agenda"
+  voir_tout: "Tutto"
+  calendrier: "Calendario"
   relier_texte: "Ritrova le tue lezioni e gli eventi Impact nello stesso posto, su due settimane. Ci vogliono 30 secondi:"
   etapes:
     - "Apri l'app MyESTP e vai al tuo orario."
@@ -1886,6 +1888,7 @@ barre_appli:
     g0_b: "Crea il mio account"
 
 assos_espace:
+  details: "Dettagli"
   reclamer: "Guido questa associazione"
   reclamer_t: "Rivendica la pagina"
   reclamer_aide: "Impact verifica e te la affida entro 48 h."

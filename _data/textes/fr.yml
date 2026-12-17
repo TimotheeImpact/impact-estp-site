@@ -1617,6 +1617,8 @@ agenda:
   reglages: "Réglages de l'agenda"
   lien_titre: "Lien MyESTP"
   titre: "Mon agenda"
+  voir_tout: "Tout"
+  calendrier: "Calendrier"
   relier_texte: "Retrouve tes cours et les évènements Impact au même endroit, sur deux semaines. Ça prend 30 secondes :"
   etapes:
     - "Ouvre l'appli MyESTP et va dans ton emploi du temps."
@@ -1876,6 +1878,7 @@ barre_appli:
     g0_b: "Créer mon compte"
 
 assos_espace:
+  details: "Détails"
   reclamer: "Je préside cette asso"
   reclamer_t: "Récupérer la page"
   reclamer_aide: "Impact vérifie et te donne la main sous 48 h."

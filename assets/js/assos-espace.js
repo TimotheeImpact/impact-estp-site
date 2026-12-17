@@ -217,7 +217,20 @@
       corps.appendChild(img);
     }
     corps.appendChild(el('p', 'ae-evt-q', heure(d) + ' – ' + heure(f) + (e.lieu ? ' · ' + e.lieu : '')));
-    if (e.description) corps.appendChild(el('p', 'ae-evt-d', e.description));
+    if (e.description) {
+      var desc = el('p', 'ae-evt-d', e.description);
+      corps.appendChild(desc);
+      // Fiche de l'asso : date, titre, heure, lieu ; la description derrière une petite flèche (Timo, 17 déc.).
+      if (!apercu) {
+        desc.hidden = true;
+        var plus = el('button', 'ae-evt-plus');
+        plus.type = 'button';
+        plus.setAttribute('aria-expanded', 'false');
+        plus.setAttribute('aria-label', txt('details'));
+        plus.addEventListener('click', function () { var o = desc.hidden; desc.hidden = !o; plus.setAttribute('aria-expanded', String(o)); });
+        corps.insertBefore(plus, desc);
+      }
+    }
     li.appendChild(corps);
     if (apercu) return li; // récapitulatif de l'assistant : pas encore de billets
     // Billetterie (supabase/25) : billet QR gratuit ou lien HelloAsso payant ; sinon le lien d'inscription habituel.
@@ -804,6 +817,7 @@
     $('ae-g-abonnes').textContent = '';
     rpc('abonnes_asso', { p_asso: asso.id }).then(function (n) { if (n != null) $('ae-g-abonnes').textContent = abonnesTxt(n); }).catch(function () { /* rien */ });
   };
+  var nouvelDemande = new URLSearchParams(window.location.search).get('nouvel') === '1';
   var ouvrir = function (id) {
     courante = id;
     admin = !!(mes.filter(function (m) { return m.asso_id === id; })[0] || {}).admin;
@@ -815,6 +829,8 @@
       $('ae-onglet-sport').hidden = ['sport', 'bde'].indexOf(asso.categorie) === -1;
       $('ae-g').hidden = false;
       onglet('page'); chargerAdherents();
+      // Depuis « Mes assos » du profil (?nouvel=1) : l'assistant d'évènement s'ouvre tout de suite.
+      if (nouvelDemande) { nouvelDemande = false; onglet('evts'); ouvrirAs(); }
     }).catch(erreur);
   };
   choix.addEventListener('change', function () { ouvrir(choix.value); });

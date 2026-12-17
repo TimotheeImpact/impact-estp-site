@@ -1814,6 +1814,8 @@ agenda:
   reglages: Takvim ayarları
   lien_titre: MyESTP bağlantısı
   titre: Takvimim
+  voir_tout: "Tümü"
+  calendrier: "Takvim"
   relier_texte: 'Derslerini ve Impact etkinliklerini iki hafta boyunca tek yerde gör. 30 saniye sürer:'
   etapes:
   - MyESTP uygulamasını aç ve ders programına git.
@@ -2080,6 +2082,7 @@ barre_appli:
     g0_d: Ücretsiz, bir dakikada. İlanlar, takvim ve kulüpler.
     g0_b: Hesabımı oluştur
 assos_espace:
+  details: "Ayrıntılar"
   reclamer: Bu kulübü ben yönetiyorum
   reclamer_t: Sayfayı sahiplen
   reclamer_aide: Impact kontrol eder ve 48 saat içinde yönetimi sana verir.

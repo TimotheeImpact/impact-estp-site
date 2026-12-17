@@ -1814,6 +1814,8 @@ agenda:
   reglages: Definições da agenda
   lien_titre: Ligação MyESTP
   titre: A minha agenda
+  voir_tout: "Tudo"
+  calendrier: "Calendário"
   relier_texte: 'Vê as tuas aulas e os eventos do Impact num só lugar, durante duas semanas. Demora 30 segundos:'
   etapes:
   - Abre a aplicação MyESTP e vai ao teu horário.
@@ -2080,6 +2082,7 @@ barre_appli:
     g0_d: Gratuito, num minuto. Ofertas, agenda e associações.
     g0_b: Criar a minha conta
 assos_espace:
+  details: "Detalhes"
   reclamer: Presido esta associação
   reclamer_t: Recuperar a página
   reclamer_aide: O Impact verifica e dá-te o acesso em 48 h.

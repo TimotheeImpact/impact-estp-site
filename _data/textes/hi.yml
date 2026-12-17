@@ -1814,6 +1814,8 @@ agenda:
   reglages: कैलेंडर सेटिंग्स
   lien_titre: MyESTP लिंक
   titre: मेरा कैलेंडर
+  voir_tout: "सब"
+  calendrier: "कैलेंडर"
   relier_texte: 'अपनी क्लास और Impact इवेंट एक जगह देखो, दो हफ़्तों तक। 30 सेकंड लगते हैं:'
   etapes:
   - MyESTP ऐप खोलो और अपने टाइमटेबल पर जाओ।
@@ -2080,6 +2082,7 @@ barre_appli:
     g0_d: मुफ़्त, एक मिनट में। ऑफ़र, कैलेंडर और क्लब।
     g0_b: मेरा खाता बनाओ
 assos_espace:
+  details: "विवरण"
   reclamer: मैं यह क्लब चलाता हूँ
   reclamer_t: यह पेज अपनाओ
   reclamer_aide: Impact जाँच करके 48 घंटे में इसे तुम्हें सौंप देता है।

@@ -5,11 +5,11 @@
 {%- endcomment -%}
 {%- assign _ta = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign as = _ta.assos -%}
+{%- assign _p_as = page.prefixe | default: "" -%}
 <details class="compte-pli compte-bloc compte-assos" id="assos" hidden>
   <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-assos">{{ as.titre }}</h2></span><span class="compte-bloc-n" id="as-n">0</span><span class="fold-arrow" aria-hidden="true"></span></summary>
   <div class="compte-bloc-corps">
     <script type="application/json" id="assos-textes">{{ as.js | jsonify }}</script>
-    <p class="compte-aide">{{ as.aide }}</p>
     <ul class="assos-liste" id="as-liste" aria-labelledby="t-assos"></ul>
     <p class="compte-aide" id="as-vide" hidden>{{ as.vide }}</p>
 
@@ -17,7 +17,9 @@
     <div class="assos-gerer" id="as-gerer" hidden>
       <h3 class="assos-t" id="as-gerer-t"></h3>
       <p class="assos-petit" id="as-abonnes"></p>
-      <form class="assos-form" id="as-form" novalidate>
+      {%- comment -%} Publier : l'assistant pas à pas de la page Gérer (Timo, 17 déc.). L'ancien formulaire reste caché. {%- endcomment %}
+      <a class="btn primary assos-nouvel" id="as-nouvel" href="{{ _p_as | append: '/assos/gerer/' | relative_url }}"><span aria-hidden="true">+</span> {{ _ta.assos_espace.nouvel_evt }}</a>
+      <form class="assos-form" id="as-form" novalidate hidden>
         <label class="full">{{ as.f_titre }}<input type="text" id="as-titre" maxlength="120" required></label>
         <label>{{ as.f_date }}<input type="date" id="as-date" required></label>
         <label>{{ as.f_debut }}<input type="time" id="as-h1" required></label>

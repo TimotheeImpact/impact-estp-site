@@ -166,15 +166,14 @@
     {%- comment -%} Tableau de bord : jauge du profil, ce qui manque, trois tuiles, raccourcis (rempli par compte.js) {%- endcomment %}
     <section class="sheet compte-bord" aria-labelledby="t-bord">
       <h2 class="visually-hidden" id="t-bord">{{ c.bord_titre }}</h2>
-      <div class="compte-jauge">
-        <p class="compte-jauge-t"><label for="c-jauge">{{ c.jauge_label }}</label> <b id="c-pct">0 %</b></p>
-        <progress id="c-jauge" max="100" value="0"></progress>
+      {%- comment -%} Repliée par défaut (Timo, 17 déc.) : la jauge seule, ce qui manque en dépliant. {%- endcomment %}
+      <details class="compte-jauge">
+        <summary><span class="compte-jauge-t"><span id="c-jauge-l">{{ c.jauge_label }}</span> <b id="c-pct">0 %</b></span><progress id="c-jauge" max="100" value="0" aria-labelledby="c-jauge-l"></progress><span class="fold-arrow" aria-hidden="true"></span></summary>
         <p class="compte-complet" id="c-complet" hidden>{{ c.complet }}</p>
         <div id="c-manque-bloc" hidden>
-          <p class="compte-manque-t">{{ c.manque_titre }}</p>
           <ul class="compte-manque" id="c-manque"></ul>
         </div>
-      </div>
+      </details>
       <ul class="compte-tuiles">
         <li><a class="compte-tuile" href="#c-candidatures"><span class="compte-tuile-l">{{ c.tuile_cand }}</span> <b id="c-t-cand">0</b></a></li>
         <li><a class="compte-tuile" href="#c-g-presenter"><span class="compte-tuile-l">{{ c.tuile_cv }}</span> <b id="c-t-cv">–</b></a></li>
@@ -188,7 +187,6 @@
       <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-ecole">{{ t.ecole.p_titre }}</h2></span><span class="compte-pli-etat" id="ecole-pastille"></span><span class="fold-arrow" aria-hidden="true"></span></summary>
       <div class="compte-bloc-corps">
       <p class="ecole-etat" id="ecole-etat" role="status"></p>
-      <p class="ecole-texte">{{ t.ecole.p_texte }}</p>
       <form class="ecole-form" id="ecole-form">
         <label for="ecole-email">{{ t.ecole.p_label }}</label>
         <div class="ecole-ligne">
@@ -344,7 +342,6 @@
         <details class="full compte-pli" id="c-g-plus" data-facultatif>
           <summary><span class="compte-pli-n" aria-hidden="true">4</span><span class="compte-pli-t">{{ c.groupe_plus }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
           <div class="compte-pli-corps">
-        <p class="full compte-aide">{{ c.plus_texte }}</p>
         {%- for q in c.questions %}
         <div class="field full">
           <label for="c-{{ q.k }}">{{ q.l }} <span class="compte-petit">{{ c.facultatif }}</span></label>

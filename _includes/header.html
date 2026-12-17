@@ -71,7 +71,7 @@
             </div>
             <p class="regl-msg" id="nt-msg" role="status" aria-live="polite" hidden></p>
           </li>
-          <li class="regl-compte-seul"><a href="{{ p | append: '/evenements/' | relative_url }}#agenda-relier"><span>MyESTP</span>{{ chev }}</a></li>
+          <li class="regl-compte-seul"><a href="{{ p | append: '/evenements/' | relative_url }}#agenda-relier"><span>{{ t.agenda.calendrier }}</span>{{ chev }}</a></li>
           <li class="regl-compte-seul"><a href="{{ p | append: '/assos/' | relative_url }}?suivies"><span>{{ rg.mes_assos }}</span>{{ chev }}</a></li>
           <li class="regl-compte-seul"><a class="reglages-compte" href="{{ p | append: '/mon-profil/' | relative_url }}?reglages"><span>{{ rg.compte }}</span>{{ chev }}</a></li>
           <li class="regl-sans-compte"><a href="{{ p | append: '/mon-profil/' | relative_url }}"><span>{{ rg.connexion }}</span>{{ chev }}</a></li>
