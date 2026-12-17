@@ -1814,6 +1814,8 @@ agenda:
   reglages: Ajustes de la agenda
   lien_titre: Enlace MyESTP
   titre: Mi agenda
+  voir_tout: "Todo"
+  calendrier: "Calendario"
   relier_texte: 'Mira tus clases y los eventos de Impact en un solo lugar, durante dos semanas. Se tarda 30 segundos:'
   etapes:
   - Abre la aplicación MyESTP y ve a tu horario.
@@ -2080,6 +2082,7 @@ barre_appli:
     g0_d: Gratis, en un minuto. Ofertas, agenda y asociaciones.
     g0_b: Crear mi cuenta
 assos_espace:
+  details: "Detalles"
   reclamer: Presido esta asociación
   reclamer_t: Recuperar la página
   reclamer_aide: Impact lo comprueba y te da el acceso en 48 h.
@@ -2431,3 +2434,14 @@ parcours:
   annee1: "1.er año"
   annee2: "2.º año"
   annee3: "3.er año"
+  partiels: "Repasa tus exámenes"
+  toutes_matieres: "Todas las materias"
+  niveau_tous: "Todos los niveles"
+  niveau1: "Lo esencial"
+  niveau2: "Nivel examen"
+  annales: "Exámenes {a}"
+  reprendre: "Continuar"
+  classement: "Clasificación"
+  tous: "Todos"
+  pts: "{n} pts"
+  semestre_vide: "Pronto"

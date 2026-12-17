@@ -1,0 +1,373 @@
+{
+ "slug": "partiel-climate-dimensioning",
+ "type": "partiel",
+ "cursus": "ce2",
+ "semestre": "S7",
+ "matiere": "climate-dimensioning",
+ "titre": "Climate change and dimensioning exam",
+ "sous_titre": "Sustainability, bioclimatic design, HVAC and energy estimates",
+ "annales": [
+  "2024-25",
+  "2025-26"
+ ],
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Exam revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🌍",
+  "nom": "Climate-smart engineer"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 50,
+   "nom": "On track"
+  },
+  {
+   "xp": 110,
+   "nom": "Exam ready"
+  },
+  {
+   "xp": 170,
+   "nom": "Top of the class"
+  }
+ ],
+ "modules": [
+  {
+   "id": "durable",
+   "niveau": 1,
+   "emoji": "♻️",
+   "titre": "Sustainability basics",
+   "badge": "Green minded",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "The exam is mostly multiple-answer questions: several boxes can be right. Read every option."
+    },
+    {
+     "type": "qcm",
+     "question": "Who developed the Sustainable Development Goals (SDGs)?",
+     "choix": [
+      "The United Nations",
+      "The European Union",
+      "The World Green Building Council",
+      "The USA"
+     ],
+     "bonne": 0,
+     "explication": "17 goals adopted by the UN in 2015."
+    },
+    {
+     "type": "vf",
+     "affirmation": "'Climate change' is the exact name of one of the 17 SDGs.",
+     "vrai": false,
+     "explication": "The goal is called 'Climate action' (SDG 13). 'Life below water' and 'Sustainable cities and communities' are real SDG names."
+    },
+    {
+     "type": "qcm",
+     "question": "Where was the world's first green building standard (BREEAM) released, and when?",
+     "choix": [
+      "United Kingdom, 1990",
+      "United States, 1980",
+      "United States, 1990",
+      "France, 2000"
+     ],
+     "bonne": 0,
+     "explication": "BREEAM, UK, 1990. LEED (USA) came in 1998."
+    },
+    {
+     "type": "qcm",
+     "question": "How many certification levels does LEED have?",
+     "choix": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "bonne": 0,
+     "explication": "Certified, Silver, Gold, Platinum."
+    },
+    {
+     "type": "vf",
+     "affirmation": "The main standards for Life Cycle Assessment are ISO 14040 and ISO 14044.",
+     "vrai": true,
+     "explication": "ISO 14001 is environmental management, ISO 9001 is quality."
+    }
+   ]
+  },
+  {
+   "id": "bioclimatique",
+   "niveau": 1,
+   "emoji": "☀️",
+   "titre": "Bioclimatic design",
+   "badge": "Sun reader",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Bioclimatic design uses the site: orientation, compact shape, seasonal sun angles, thermal mass, glazing and shading."
+    },
+    {
+     "type": "qcm",
+     "question": "Which ones improve energy efficiency in bioclimatic design?",
+     "choix": [
+      "Building orientation and seasonal sun angles",
+      "A complex building shape",
+      "Rooms much bigger than needed",
+      "Removing all windows"
+     ],
+     "bonne": 0,
+     "explication": "A compact shape and well-sized rooms reduce heat losses."
+    },
+    {
+     "type": "qcm",
+     "question": "What does the Blower Door test measure?",
+     "choix": [
+      "Air leaks (airtightness)",
+      "Heat loss through walls",
+      "Cooling loss",
+      "Noise insulation"
+     ],
+     "bonne": 0,
+     "explication": "It pressurises the building. The test standard is NF EN ISO 9972 (formerly EN 13829)."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Thermal mass stores heat, and phase change materials (PCM) absorb and release heat.",
+     "vrai": true,
+     "explication": "Neither changes the U-value of the wall."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A higher U-value means a better insulated wall.",
+     "vrai": false,
+     "explication": "U (W/m²K) is heat loss: the lower, the better."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each term with its definition.",
+     "paires": [
+      [
+       "Altitude",
+       "Angle of the sun above the horizon"
+      ],
+      [
+       "Azimuth",
+       "Direction of the sun measured from north"
+      ],
+      [
+       "Overhang",
+       "Shading that responds to the sun's altitude"
+      ],
+      [
+       "Solstice",
+       "Highest or lowest sun of the year"
+      ]
+     ],
+     "explication": "On a sun path diagram: find the month line, then the hour line."
+    }
+   ]
+  },
+  {
+   "id": "energie",
+   "niveau": 1,
+   "emoji": "🔥",
+   "titre": "Heating, hot water and RE2020",
+   "badge": "Energy saver",
+   "etapes": [
+    {
+     "type": "qcm",
+     "question": "Which are recommendations for an efficient heating system?",
+     "choix": [
+      "Hydraulic balancing, insulated pipes and efficient circulation pumps",
+      "Bigger radiators everywhere",
+      "Higher water temperature",
+      "Incandescent bulbs"
+     ],
+     "bonne": 0,
+     "explication": "Wind and solar are energy sources, not heating-system recommendations."
+    },
+    {
+     "type": "qcm",
+     "question": "Which saves electricity on lighting?",
+     "choix": [
+      "LED, timers and switchable power strips",
+      "Incandescent bulbs",
+      "Leaving devices on standby",
+      "More lamps"
+     ],
+     "bonne": 0,
+     "explication": "LED uses about 80% less than incandescent bulbs."
+    },
+    {
+     "type": "qcm",
+     "question": "What is a BTU?",
+     "choix": [
+      "Energy to raise 1 pound of water by 1 °F",
+      "Energy to raise 1 litre of water by 1 °C",
+      "Energy to lower 1 litre by 1 °F",
+      "A unit of power"
+     ],
+     "bonne": 0,
+     "explication": "1 BTU ≈ 1,055 J."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each RE2020 indicator with what it measures.",
+     "paires": [
+      [
+       "Bbio",
+       "Bioclimatic need of the building"
+      ],
+      [
+       "Cep",
+       "Primary energy consumption"
+      ],
+      [
+       "Ic construction",
+       "Carbon of materials and site"
+      ],
+      [
+       "DH",
+       "Summer comfort (degree-hours)"
+      ]
+     ],
+     "explication": "RE2020 adds carbon and summer comfort to the energy rules."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Unified degree-days account for both heating and cooling needs.",
+     "vrai": true,
+     "explication": "Heating degree-days (HDD) below the base temperature, cooling degree-days (CDD) above it."
+    }
+   ]
+  },
+  {
+   "id": "calculs",
+   "niveau": 2,
+   "emoji": "🧮",
+   "titre": "Exam style: the 4 classic calculations",
+   "badge": "Calculator pro",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Four calculations come back every year: duct diameter, ECO2 of reinforced concrete, hot water energy and degree-days. Formulas are given in the paper."
+    },
+    {
+     "type": "qcm",
+     "question": "Airflow 8,000 m³/h at 6 m/s. Closest duct diameter? (S = D / V)",
+     "choix": [
+      "700 mm",
+      "900 mm",
+      "1,200 mm",
+      "800 mm"
+     ],
+     "bonne": 0,
+     "explication": "8,000 / 3,600 = 2.22 m³/s. S = 2.22 / 6 = 0.37 m². Diameter = √(4S/π) ≈ 0.69 m → 700 mm."
+    },
+    {
+     "type": "qcm",
+     "question": "Airflow 7,000 m³/h at 4 m/s. Closest duct diameter?",
+     "choix": [
+      "800 mm",
+      "600 mm",
+      "900 mm",
+      "1,200 mm"
+     ],
+     "bonne": 0,
+     "explication": "1.94 m³/s / 4 = 0.49 m². √(4 × 0.49 / π) ≈ 0.79 m → 800 mm."
+    },
+    {
+     "type": "qcm",
+     "question": "5 cold days at 10 °C and 5 warm days at 27 °C, base 18 °C. 60 kWh per 10 HDD and 50 kWh per 10 CDD. Total energy?",
+     "choix": [
+      "465 kWh",
+      "650 kWh",
+      "550 kWh",
+      "460 kWh"
+     ],
+     "bonne": 0,
+     "explication": "HDD = (18 − 10) × 5 = 40 → 240 kWh. CDD = (27 − 18) × 5 = 45 → 225 kWh. Total 465 kWh."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Order the steps to get the ECO2 of reinforced concrete in kg/tonne.",
+     "elements": [
+      "Multiply each ingredient mass by its ECO2",
+      "Add them to get the ECO2 of 1 m³ of concrete",
+      "Add the ECO2 of the steel bars",
+      "Divide by the total mass (concrete + steel) in tonnes",
+      "Round up to the nearest 5 kg"
+     ],
+     "explication": "With the 2025-26 figures you get about 176 → 180 kg/tonne."
+    },
+    {
+     "type": "qcm",
+     "question": "Hot water energy: QW = ρ × Cw × Vw × (θer − θ0) × G. What is G?",
+     "choix": [
+      "The number of days",
+      "The gravity",
+      "The number of people",
+      "The floor area"
+     ],
+     "bonne": 0,
+     "explication": "Over a year, G = 365 days. Vw comes from Vw = a × Su + b."
+    }
+   ]
+  },
+  {
+   "id": "redaction",
+   "niveau": 2,
+   "emoji": "✍️",
+   "titre": "Exam style: sun path and BIPV",
+   "badge": "Shade designer",
+   "etapes": [
+    {
+     "type": "qcm",
+     "question": "On a south facade, which shading device answers the sun's altitude?",
+     "choix": [
+      "A horizontal overhang",
+      "Vertical fins",
+      "Curtains",
+      "Tinted glass only"
+     ],
+     "bonne": 0,
+     "explication": "Vertical fins answer the azimuth (low sun from east or west)."
+    },
+    {
+     "type": "vf",
+     "affirmation": "In summer at noon in Paris, the sun is higher in the sky than in winter.",
+     "vrai": true,
+     "explication": "That is why a well-sized overhang blocks the summer sun and lets the winter sun in."
+    },
+    {
+     "type": "qcm",
+     "question": "Which one is a disadvantage of building-integrated photovoltaics (BIPV)?",
+     "choix": [
+      "High initial cost",
+      "Energy produced on site",
+      "Replaces cladding or roofing material",
+      "Lower energy bills"
+     ],
+     "bonne": 0,
+     "explication": "Other cons: output depends on orientation and shading, maintenance. For the 200-word paragraph: 3 pros, 3 cons, then take a clear position."
+    },
+    {
+     "type": "qcm",
+     "question": "Green building certification: which are real disadvantages?",
+     "choix": [
+      "Certification fees and possible cost overruns",
+      "It lowers operating costs",
+      "It recognises sustainable buildings",
+      "It lowers emissions"
+     ],
+     "bonne": 0,
+     "explication": "The other three are advantages, asked in the 2024-25 paper."
+    }
+   ]
+  }
+ ]
+}

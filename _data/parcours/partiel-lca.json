@@ -1,0 +1,210 @@
+{
+ "slug": "partiel-lca",
+ "type": "partiel",
+ "cursus": "ce2",
+ "semestre": "S7",
+ "matiere": "lca",
+ "titre": "Life cycle assessment exam",
+ "sous_titre": "LCA steps, indicators, EPD and FDES, social value",
+ "annales": [
+  "2025-26"
+ ],
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Exam revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🔄",
+  "nom": "LCA analyst"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 50,
+   "nom": "On track"
+  },
+  {
+   "xp": 110,
+   "nom": "Exam ready"
+  },
+  {
+   "xp": 170,
+   "nom": "Top of the class"
+  }
+ ],
+ "modules": [
+  {
+   "id": "methode",
+   "niveau": 1,
+   "emoji": "🧭",
+   "titre": "The 4 steps of an LCA",
+   "badge": "Method minded",
+   "etapes": [
+    {
+     "type": "ordre",
+     "consigne": "Order the 4 phases of an LCA (ISO 14040/14044).",
+     "elements": [
+      "Goal and scope",
+      "Life cycle inventory",
+      "Impact assessment",
+      "Interpretation"
+     ],
+     "explication": "Functional unit and system boundaries belong to the goal and scope."
+    },
+    {
+     "type": "qcm",
+     "question": "To compare bridges, which is a valid functional unit?",
+     "choix": [
+      "One square metre of deck, or the whole bridge",
+      "One tonne of steel",
+      "One worker",
+      "One day of works"
+     ],
+     "bonne": 0,
+     "explication": "The functional unit is the service delivered. It must allow a fair comparison."
+    },
+    {
+     "type": "qcm",
+     "question": "The lift's electricity must be in the LCA. Which boundary?",
+     "choix": [
+      "Cradle to grave",
+      "Cradle to gate",
+      "Gate to gate",
+      "None"
+     ],
+     "bonne": 0,
+     "explication": "Cradle to gate stops when the product leaves the factory. Use phase needs cradle to grave."
+    },
+    {
+     "type": "vf",
+     "affirmation": "An LCA report should state no limitations.",
+     "vrai": false,
+     "explication": "A good report states its assumptions and limitations."
+    }
+   ]
+  },
+  {
+   "id": "indicateurs",
+   "niveau": 1,
+   "emoji": "📏",
+   "titre": "Indicators and units",
+   "badge": "Indicator pro",
+   "etapes": [
+    {
+     "type": "paires",
+     "consigne": "Match each indicator with its unit.",
+     "paires": [
+      [
+       "GWP (global warming)",
+       "kg CO₂ eq"
+      ],
+      [
+       "ODP (ozone depletion)",
+       "kg CFC-11 eq"
+      ],
+      [
+       "AP (acidification)",
+       "kg SO₂ eq"
+      ],
+      [
+       "ADPE (mineral resources)",
+       "kg Sb eq"
+      ]
+     ],
+     "explication": "POCP measures smog, EP eutrophication."
+    },
+    {
+     "type": "qcm",
+     "question": "A 25 kg bag of cement emits roughly…",
+     "choix": [
+      "20 kg CO₂ eq",
+      "100 kg CO₂ eq",
+      "1 kg CO₂ eq",
+      "0.1 kg CO₂ eq"
+     ],
+     "bonne": 0,
+     "explication": "Cement is around 0.8 kg CO₂ per kg."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Measuring SO₂ is a way to measure acidification.",
+     "vrai": true,
+     "explication": "SO₂ causes acid rain, which acidifies soil and water."
+    },
+    {
+     "type": "qcm",
+     "question": "LCA indicators are… and the 3 pillars of sustainability are…",
+     "choix": [
+      "Quantitative / qualitative",
+      "Qualitative / quantitative",
+      "Both qualitative",
+      "Both quantitative"
+     ],
+     "bonne": 0,
+     "explication": "Indicators are numbers. The pillars are a framework."
+    }
+   ]
+  },
+  {
+   "id": "examen",
+   "niveau": 2,
+   "emoji": "🏷️",
+   "titre": "Exam style: EPD, FDES and social value",
+   "badge": "Certified",
+   "etapes": [
+    {
+     "type": "qcm",
+     "question": "Compared to an EPD, an FDES…",
+     "choix": [
+      "Follows French rules and adds health info like indoor air quality",
+      "Is less complete",
+      "Uses UN SDG indicators",
+      "Ignores carbon"
+     ],
+     "bonne": 0,
+     "explication": "Same LCA indicators as an EPD (EN 15804), plus French specifics and health data."
+    },
+    {
+     "type": "qcm",
+     "question": "CSR focuses on… and social value on…",
+     "choix": [
+      "Ethical operations of the organisation / social outcomes",
+      "Social outcomes / ethical operations",
+      "Profits / costs",
+      "Only carbon / only water"
+     ],
+     "bonne": 0,
+     "explication": "Both serve the social pillar of sustainability."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Job creation is a social value and also helps the economic pillar.",
+     "vrai": true,
+     "explication": "Pillars are interconnected: one action can serve several."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Focusing on one environmental impact leads to holistic thinking.",
+     "vrai": false,
+     "explication": "Holistic = looking at all impacts. Focusing on one risks shifting the burden elsewhere."
+    },
+    {
+     "type": "qcm",
+     "question": "Which standards must an LCA follow?",
+     "choix": [
+      "ISO 14040 and ISO 14044",
+      "ISO 26000",
+      "ISO 9000",
+      "ISO 45001"
+     ],
+     "bonne": 0,
+     "explication": "ISO 26000 is about social responsibility, ISO 9000 about quality."
+    }
+   ]
+  }
+ ]
+}

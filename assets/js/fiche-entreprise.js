@@ -142,6 +142,8 @@
     btn.title = btn.getAttribute('aria-label');
     btn.setAttribute('aria-pressed', suivi ? 'true' : 'false');
     btn.classList.toggle('primary', !suivi);
+    var mot = btn.querySelector('.co-suivre-mot');
+    if (mot) mot.textContent = btn.getAttribute('aria-label');
   };
   if (zoneSuivre) {
     if (role === 'entreprise') zoneSuivre.hidden = true;

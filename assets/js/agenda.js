@@ -697,6 +697,16 @@
     }
     dessinerJournee();
     dessinerProchain();
+    placerAujourdhui();
+  };
+  // Vue semaine dans l'onglet Agenda : on arrive sur aujourd'hui, les jours passés restent au-dessus (Timo, 17 déc.).
+  // Tant que l'élève n'a pas fait défiler lui-même, on garde aujourd'hui en haut même quand les cours arrivent.
+  var aBouge = false, pageAgenda = /\/evenements\/$/.test(window.location.pathname);
+  ['touchstart', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { aBouge = true; }, { passive: true, once: true }); });
+  var placerAujourdhui = function () {
+    if (!pageAgenda || aBouge || vue !== 'semaine' || window.location.hash) return;
+    var j = $('agenda-j-' + cleJour(auj));
+    if (j && j.scrollIntoView && cleJour(semaineAffichee()) === cleJour(lundi(auj))) j.scrollIntoView({ block: 'start' });
   };
 
   $('agenda-prec').addEventListener('click', function () {
@@ -710,20 +720,32 @@
   if ($('agenda-vue')) $('agenda-vue').addEventListener('click', function () {
     vue = vueSuivante();
     try { window.localStorage.setItem(CLE_VUE, vue); } catch (e) { /* rien */ }
+    aBouge = false;
     dessiner();
+    aBouge = true;
   });
 
   /* ---------- Réglages (roue) ---------- */
   var roue = $('agenda-roue');
-  var boiteCals = $('agenda-cals');
-  if (boiteCals) boiteCals.querySelectorAll('input').forEach(function (c) {
-    c.checked = cals[c.value] !== false;
-    c.addEventListener('change', function () {
-      cals[c.value] = c.checked;
-      try { window.localStorage.setItem(CLE_CALS, JSON.stringify(cals)); } catch (e) { /* rien */ }
+  // Menu « Voir » : tout, ou un seul calendrier (les cases d'avant restent lues pour ne rien perdre).
+  var CLE_VOIR = 'impact-agenda-voir';
+  var voir = $('agenda-voir');
+  var appliquerVoir = function (v) {
+    Object.keys(cals).forEach(function (k) {
+      cals[k] = v === 'tout' || k === v || (v === 'toutes' && (k === 'assos' || k === 'autres'));
+    });
+  };
+  if (voir) {
+    var v0 = null;
+    try { v0 = window.localStorage.getItem(CLE_VOIR); } catch (e) { /* rien */ }
+    voir.value = v0 && voir.querySelector('option[value="' + v0.replace(/[^a-z]/g, '') + '"]') ? v0 : 'tout';
+    appliquerVoir(voir.value);
+    voir.addEventListener('change', function () {
+      try { window.localStorage.setItem(CLE_VOIR, voir.value); } catch (e) { /* rien */ }
+      appliquerVoir(voir.value);
       ranger(); dessiner();
     });
-  });
+  }
   var reglages = $('agenda-reglages');
   var ouvrirReglages = function (oui) {
     reglages.hidden = !oui;
@@ -856,7 +878,7 @@
         if (!r.ok) { message(txt('erreur_enregistrement'), 'erreur'); return; }
         message(ct('perso_ok'), 'ok');
         cals.perso = true;
-        if (casePerso) casePerso.querySelector('input').checked = true;
+        if (voir) { voir.value = 'tout'; appliquerVoir('tout'); }
         chargerPerso();
       }).catch(function () { b.disabled = false; message(txt('erreur_enregistrement'), 'erreur'); });
     });

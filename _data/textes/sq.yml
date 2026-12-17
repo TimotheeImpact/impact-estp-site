@@ -1814,6 +1814,8 @@ agenda:
   reglages: Cilësimet e kalendarit
   lien_titre: Lidhja MyESTP
   titre: Kalendari im
+  voir_tout: "Të gjitha"
+  calendrier: "Kalendari"
   relier_texte: 'Shiko mësimet dhe eventet Impact në një vend, për dy javë. Zgjat 30 sekonda:'
   etapes:
   - Hap aplikacionin MyESTP dhe shko te orari.
@@ -2080,6 +2082,7 @@ barre_appli:
     g0_d: Falas, në një minutë. Oferta, kalendar dhe klube.
     g0_b: Krijo llogarinë
 assos_espace:
+  details: "Detaje"
   reclamer: Unë e drejtoj këtë klub
   reclamer_t: Merr këtë faqe
   reclamer_aide: Impact e kontrollon dhe ta dorëzon brenda 48 orëve.
@@ -2431,3 +2434,14 @@ parcours:
   annee1: "Viti 1"
   annee2: "Viti 2"
   annee3: "Viti 3"
+  partiels: "Përsërit për provimet"
+  toutes_matieres: "Të gjitha lëndët"
+  niveau_tous: "Të gjitha nivelet"
+  niveau1: "Bazat"
+  niveau2: "Niveli i provimit"
+  annales: "Provimet {a}"
+  reprendre: "Vazhdo"
+  classement: "Renditja"
+  tous: "Të gjithë"
+  pts: "{n} pikë"
+  semestre_vide: "Së shpejti"

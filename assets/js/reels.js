@@ -5,7 +5,18 @@
   var videos = Array.prototype.slice.call(document.querySelectorAll('.reel-video'));
   if (!videos.length) return;
   var calme = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('tel-site');
-  var jouer = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () { /* lecture refusée : l'image reste */ }); };
+  // Lecture refusée (iPhone en mode économie d'énergie, par exemple) : on affiche ▶ et un toucher lance le reel.
+  var aToucher = function (v) {
+    var reel = v.closest('.reel');
+    if (!reel || reel.classList.contains('reel-arret')) return;
+    reel.classList.add('reel-arret');
+    v.parentNode.addEventListener('click', function (ev) {
+      if (v.paused) { ev.preventDefault(); v.play().then(function () { reel.classList.remove('reel-arret'); }).catch(function () { /* rien */ }); }
+    });
+  };
+  var jouer = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () { aToucher(v); }); };
+  // Première image visible tout de suite (Safari n'affiche parfois rien tant que la vidéo n'a rien chargé).
+  videos.forEach(function (v) { if (v.preload === 'none') v.preload = 'metadata'; });
 
   if (!calme && 'IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (entrees) {
@@ -16,12 +27,7 @@
     }, { threshold: [0, 0.4, 0.8] });
     videos.forEach(function (v) { obs.observe(v); });
   } else {
-    videos.forEach(function (v) {
-      v.closest('.reel').classList.add('reel-arret');
-      v.parentNode.addEventListener('click', function (ev) {
-        if (v.paused) { ev.preventDefault(); jouer(v); v.closest('.reel').classList.remove('reel-arret'); }
-      });
-    });
+    videos.forEach(aToucher);
   }
 
   /* Bouton son : un seul reel parle à la fois */

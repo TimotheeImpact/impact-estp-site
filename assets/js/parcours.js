@@ -56,14 +56,20 @@
     return x;
   };
   var prog = null;
+  // Partiels : filtres (matière, niveau) et dernier parcours ouvert (bulle « Reprendre »).
+  var FILTRES = 'impact-partiel-filtres';
+  var DERNIER = 'impact-parcours-dernier';
+  var filtres = (function () { try { return JSON.parse(lireLs(FILTRES) || 'null') || {}; } catch (e) { return {}; } })();
+  var garderFiltres = function () { ecrireLs(FILTRES, JSON.stringify(filtres)); };
+  var parNiveau = function (x) { var n = Number(filtres.niveau) || 0; return x.type !== 'partiel' || !n ? x.modules : x.modules.filter(function (m) { return Number(m.niveau) === n; }); };
   var sauver = function () { ecrireLs('impact-parcours-' + P.slug, JSON.stringify(prog)); };
   var niveau = function (xp) {
     var n = P.niveaux[0], suivant = null;
     P.niveaux.forEach(function (x, i) { if (xp >= x.xp) { n = x; suivant = P.niveaux[i + 1] || null; } });
     return { nom: n.nom, depuis: n.xp, vers: suivant ? suivant.xp : null, suivantNom: suivant ? suivant.nom : '' };
   };
-  var nbFaits = function () { return P.modules.filter(function (m) { return prog.fait[m.id]; }).length; };
-  var nbFaitsDe = function (x, pr) { return x.modules.filter(function (m) { return pr.fait[m.id]; }).length; };
+  var nbFaits = function () { return parNiveau(P).filter(function (m) { return prog.fait[m.id]; }).length; };
+  var nbFaitsDe = function (x, pr) { return parNiveau(x).filter(function (m) { return pr.fait[m.id]; }).length; };
   var logoGuide = function (cls) {
     var img = mk('img', cls);
     // Adresse fixe : seuls les logos du site (assets/img/logos/) sont acceptés.
@@ -83,8 +89,8 @@
   /* ---------- Accueil de l'onglet : mes cours et parcours entreprises ---------- */
   var lireCursus = function () { try { var c = JSON.parse(lireLs(CURSUS) || 'null'); return c && cursusData[c.cursus] ? c : null; } catch (e) { return null; } };
   var carteMini = function (s, emoji, titre, sous) {
-    var x = tous[s], pr = lireProg(s), n = nbFaitsDe(x, pr);
-    var a = mk('a', 'pc-matiere' + (n === x.modules.length ? ' fini' : ''));
+    var x = tous[s], pr = lireProg(s), n = nbFaitsDe(x, pr), nb = Math.max(1, parNiveau(x).length);
+    var a = mk('a', 'pc-matiere' + (n === nb ? ' fini' : ''));
     a.href = lienParcours(s);
     a.appendChild(mk('span', 'pc-m-emoji', emoji));
     var mots = mk('span', 'pc-m-mots');
@@ -92,11 +98,11 @@
     if (sous) mots.appendChild(mk('span', 'pc-m-sous', sous));
     var barre = mk('span', 'pc-barre pc-m-barre');
     var rempli = mk('span');
-    rempli.style.width = Math.round(n / x.modules.length * 100) + '%';
+    rempli.style.width = Math.round(n / nb * 100) + '%';
     barre.appendChild(rempli);
     mots.appendChild(barre);
     a.appendChild(mots);
-    a.appendChild(mk('span', 'pc-m-compte', n === x.modules.length ? '🏅' : n + '/' + x.modules.length));
+    a.appendChild(mk('span', 'pc-m-compte', n === nb ? '🏅' : n + '/' + nb));
     return a;
   };
   var choisirCursus = function (zone, annee) {
@@ -139,9 +145,11 @@
       grille.replaceChildren();
       var S = sems.filter(function (x) { return x.id === id; })[0];
       if (!S) return;
-      var prets = S.matieres.filter(function (m) { return visible('cours-' + m.id); });
-      var plusTard = S.matieres.filter(function (m) { return !visible('cours-' + m.id); });
-      prets.forEach(function (m) { grille.appendChild(carteMini('cours-' + m.id, m.emoji, m.titre, '')); });
+      var slugDe = function (m) { return visible('cours-' + m.id) ? 'cours-' + m.id : visible('partiel-' + m.id) ? 'partiel-' + m.id : ''; };
+      var prets = S.matieres.filter(function (m) { return slugDe(m); });
+      var plusTard = S.matieres.filter(function (m) { return !slugDe(m); });
+      if (!S.matieres.length) grille.appendChild(mk('p', 'pc-vide', tx('semestre_vide')));
+      prets.forEach(function (m) { grille.appendChild(carteMini(slugDe(m), m.emoji, m.titre, '')); });
       plusTard.forEach(function (m) {
         var d = mk('div', 'pc-matiere bientot');
         d.appendChild(mk('span', 'pc-m-emoji', m.emoji));
@@ -162,18 +170,122 @@
     zone.appendChild(grille);
     if (semId) montrer(semId);
   };
+  var choixSelect = function (cls, options, val, fn) {
+    var sel = mk('select', cls);
+    options.forEach(function (o) { var op = mk('option', '', o[1]); op.value = o[0]; sel.appendChild(op); });
+    sel.value = val;
+    sel.addEventListener('change', function () { fn(sel.value); });
+    return sel;
+  };
+  var partiels = function (choix) {
+    var liste = Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'partiel' && tous[s].cursus === choix.cursus; });
+    if (!liste.length) return;
+    var C = cursusData[choix.cursus];
+    var info = {};
+    (C.semestres || []).forEach(function (S) { S.matieres.forEach(function (m) { info[m.id] = m; }); });
+    var sec = mk('section', 'pc-section pc-partiels');
+    sec.appendChild(mk('h2', 'pc-section-t', tx('partiels')));
+    var g = mk('div', 'pc-matieres');
+    var dessiner = function () {
+      g.replaceChildren();
+      liste.filter(function (s) { return !filtres.matiere || tous[s].matiere === filtres.matiere; }).forEach(function (s) {
+        var x = tous[s], m = info[x.matiere] || {};
+        var a = (x.annales || []).join(' · ');
+        g.appendChild(carteMini(s, m.emoji || (x.badge_final && x.badge_final.emoji) || '📝', m.titre || x.titre, a ? tx('annales', { a: a }) : ''));
+      });
+    };
+    var barre = mk('div', 'pc-filtres');
+    var mats = [['', tx('toutes_matieres')]].concat(liste.map(function (s) { var m = info[tous[s].matiere] || {}; return [tous[s].matiere, m.titre || tous[s].titre]; }));
+    if (!mats.some(function (o) { return o[0] === filtres.matiere; })) filtres.matiere = '';
+    barre.appendChild(choixSelect('pc-filtre', mats, filtres.matiere || '', function (v) { filtres.matiere = v; garderFiltres(); dessiner(); }));
+    barre.appendChild(choixSelect('pc-filtre', [['0', tx('niveau_tous')], ['1', tx('niveau1')], ['2', tx('niveau2')]], String(Number(filtres.niveau) || 0), function (v) { filtres.niveau = Number(v); garderFiltres(); dessiner(); }));
+    sec.appendChild(barre);
+    sec.appendChild(g);
+    dessiner();
+    racine.appendChild(sec);
+  };
+  // Classement : podium par pseudo, mon cursus ou tous ; points des parcours et des jeux.
+  var classement = function (zone, choix) {
+    var IP = window.ImpactPoints;
+    if (!IP || !IP.connecte()) return;
+    var tousCursus = !choix;
+    var dessiner = function (l) {
+      zone.replaceChildren();
+      if (!l || !l.length) { zone.hidden = true; return; }
+      zone.hidden = false;
+      var tete = mk('div', 'pc-classement-tete');
+      tete.appendChild(mk('h2', 'pc-section-t', tx('classement')));
+      if (choix) {
+        var bas = mk('div', 'pc-puces pc-classement-choix');
+        [[false, cursusData[choix.cursus] ? cursusData[choix.cursus].classe : ''], [true, tx('tous')]].forEach(function (o) {
+          var b = bouton('pc-puce', o[1]);
+          b.setAttribute('aria-pressed', String(tousCursus === o[0]));
+          b.addEventListener('click', function () { tousCursus = o[0]; charger(); });
+          bas.appendChild(b);
+        });
+        tete.appendChild(bas);
+      }
+      zone.appendChild(tete);
+      var podium = mk('ol', 'pc-podium');
+      [1, 0, 2].forEach(function (i) {
+        var x = l.filter(function (y) { return Number(y.rang) <= 3; })[i];
+        if (!x) return;
+        var li = mk('li', 'pc-podium-' + (i + 1) + (x.moi ? ' moi' : ''));
+        li.appendChild(mk('span', 'pc-podium-medaille', ['🥇', '🥈', '🥉'][Math.min(2, Number(x.rang) - 1)]));
+        li.appendChild(mk('span', 'pc-podium-nom', x.pseudo));
+        li.appendChild(mk('span', 'pc-podium-pts', tx('pts', { n: x.points })));
+        li.appendChild(mk('span', 'pc-podium-marche'));
+        podium.appendChild(li);
+      });
+      zone.appendChild(podium);
+      var reste = l.filter(function (y) { return Number(y.rang) > 3; });
+      if (reste.length) {
+        var ol = mk('ol', 'pc-rangs');
+        reste.forEach(function (x) {
+          var li = mk('li', x.moi ? 'moi' : '');
+          li.appendChild(mk('span', 'pc-rang', String(x.rang)));
+          li.appendChild(mk('span', 'pc-rang-nom', x.pseudo));
+          li.appendChild(mk('span', 'pc-rang-pts', tx('pts', { n: x.points })));
+          ol.appendChild(li);
+        });
+        zone.appendChild(ol);
+      }
+    };
+    var charger = function () { IP.top(tousCursus || !choix ? '' : choix.cursus).then(dessiner); };
+    charger();
+  };
+  var reprendre = function () {
+    var s = lireLs(DERNIER) || '';
+    if (!visible(s)) return;
+    var x = tous[s], pr = lireProg(s);
+    if (nbFaitsDe(x, pr) >= parNiveau(x).length) return;
+    var a = mk('a', 'pc-reprendre');
+    a.href = lienParcours(s);
+    a.appendChild(mk('span', 'pc-reprendre-ico', '▶'));
+    var mots = mk('span', 'pc-reprendre-mots');
+    mots.appendChild(mk('span', 'pc-reprendre-t', tx('reprendre')));
+    mots.appendChild(mk('span', 'pc-reprendre-n', x.titre));
+    a.appendChild(mots);
+    racine.insertBefore(a, racine.firstChild);
+  };
   var accueil = function () {
     P = null;
     document.title = titrePage;
     racine.replaceChildren();
     racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
+    var choix = lireCursus();
+    if (choix) partiels(choix);
+    var zoneClassement = mk('section', 'pc-section pc-classement');
+    zoneClassement.hidden = true;
+    racine.appendChild(zoneClassement);
+    classement(zoneClassement, choix);
     var cours = mk('section', 'pc-section');
     cours.appendChild(mk('h2', 'pc-section-t', tx('mes_cours')));
     var zone = mk('div', 'pc-zone-cours');
-    var choix = lireCursus();
     if (choix) mesCours(zone, choix); else choisirCursus(zone, null);
     cours.appendChild(zone);
     racine.appendChild(cours);
+    reprendre();
     var ent = mk('section', 'pc-section');
     ent.appendChild(mk('h2', 'pc-section-t', tx('entreprises')));
     var liste = Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type !== 'cours'; });
@@ -217,15 +329,26 @@
     lv.appendChild(barre);
     lv.appendChild(mk('span', 'pc-stat-l', nv.vers ? tx('xp_avant', { n: nv.vers - prog.xp, niv: nv.suivantNom }) : tx('niveau_max')));
     var bd = mk('div', 'pc-stat');
-    bd.appendChild(mk('span', 'pc-stat-v', '🏅 ' + nbFaits() + '/' + P.modules.length));
+    bd.appendChild(mk('span', 'pc-stat-v', '🏅 ' + nbFaits() + '/' + parNiveau(P).length));
     bd.appendChild(mk('span', 'pc-stat-l', tx('badges')));
     stats.appendChild(xp); stats.appendChild(lv); stats.appendChild(bd);
     racine.appendChild(stats);
+    if (P.type === 'partiel') {
+      var niv = mk('div', 'pc-puces pc-niveaux');
+      [[0, 'niveau_tous'], [1, 'niveau1'], [2, 'niveau2']].forEach(function (o) {
+        var b = bouton('pc-puce', tx(o[1]));
+        b.setAttribute('aria-pressed', String((Number(filtres.niveau) || 0) === o[0]));
+        b.addEventListener('click', function () { filtres.niveau = o[0]; garderFiltres(); carte(); });
+        niv.appendChild(b);
+      });
+      racine.appendChild(niv);
+    }
 
     // Le chemin
     var chemin = mk('ol', 'pc-chemin');
     var actuelTrouve = false;
-    P.modules.forEach(function (m, i) {
+    var mods = parNiveau(P);
+    mods.forEach(function (m, i) {
       var fait = !!prog.fait[m.id];
       var actuel = !fait && !actuelTrouve;
       if (actuel) actuelTrouve = true;
@@ -242,7 +365,7 @@
       chemin.appendChild(li);
     });
     // Trophée final
-    var fini = nbFaits() === P.modules.length;
+    var fini = nbFaits() === mods.length;
     var tro = mk('li', 'pc-noeud pc-trophee' + (fini ? ' fait' : ' verrou'));
     var tb = mk('span', 'pc-rond pc-rond-trophee');
     tb.appendChild(mk('span', 'pc-emoji', fini ? P.badge_final.emoji : '🏆'));
@@ -258,7 +381,7 @@
 
     // Fin : une matière révisée, ou les offres de l'entreprise guide
     var de = P.guide.de || ('de ' + P.guide.nom);
-    if (P.type === 'cours') {
+    if (P.type === 'cours' || P.type === 'partiel') {
       if (fini) {
         var finC = mk('section', 'pc-fin');
         finC.appendChild(mk('p', 'pc-fin-emoji', P.badge_final.emoji));
@@ -475,6 +598,8 @@
       prog.xp += gagne + bonus;
       prog.fait[m.id] = true;
       sauver();
+      // Classement : les XP comptent aussi en points (supabase/38-classement.sql).
+      if (window.ImpactPoints) window.ImpactPoints.ajouter('parcours', gagne + bonus);
       pbr.style.width = '100%';
       var f = mk('div', 'pc-l-fin');
       f.appendChild(mk('p', 'pc-l-fin-badge', '🏅'));
@@ -501,6 +626,7 @@
   var ouvrir = function (s) {
     P = tous[s];
     prog = lireProg(P.slug);
+    ecrireLs(DERNIER, P.slug);
     document.title = P.titre + ' · Impact ESTP';
     carte();
   };

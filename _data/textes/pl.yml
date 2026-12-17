@@ -1814,6 +1814,8 @@ agenda:
   reglages: Ustawienia kalendarza
   lien_titre: Link MyESTP
   titre: Mój kalendarz
+  voir_tout: "Wszystko"
+  calendrier: "Kalendarz"
   relier_texte: 'Zobacz zajęcia i wydarzenia Impact w jednym miejscu, na dwa tygodnie. To zajmuje 30 sekund:'
   etapes:
   - Otwórz aplikację MyESTP i przejdź do planu zajęć.
@@ -2080,6 +2082,7 @@ barre_appli:
     g0_d: Za darmo, w minutę. Oferty, kalendarz i koła.
     g0_b: Załóż konto
 assos_espace:
+  details: "Szczegóły"
   reclamer: Prowadzę to koło
   reclamer_t: Przejmij tę stronę
   reclamer_aide: Impact sprawdza i przekazuje ci ją w ciągu 48 godz.
@@ -2431,3 +2434,14 @@ parcours:
   annee1: "1. rok"
   annee2: "2. rok"
   annee3: "3. rok"
+  partiels: "Powtórz do egzaminów"
+  toutes_matieres: "Wszystkie przedmioty"
+  niveau_tous: "Wszystkie poziomy"
+  niveau1: "Podstawy"
+  niveau2: "Poziom egzaminu"
+  annales: "Egzaminy {a}"
+  reprendre: "Wznów"
+  classement: "Ranking"
+  tous: "Wszyscy"
+  pts: "{n} pkt"
+  semestre_vide: "Wkrótce"

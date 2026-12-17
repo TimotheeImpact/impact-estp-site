@@ -72,6 +72,10 @@
       else dire(etat, '', '');
       if (d.email && !champ.value) champ.value = d.email;
       form.hidden = !!d.confirme;
+      // Adresse à confirmer : en haut du profil, ouverte. Confirmée : tout en bas, repliée (Timo, 17 déc.).
+      var parent = bloc.parentNode, haut = document.getElementById('c-bienvenue');
+      if (d.confirme) { bloc.open = false; parent.appendChild(bloc); }
+      else if (haut && haut.parentNode === parent) { parent.insertBefore(bloc, haut); bloc.open = true; }
     }).catch(function () { /* rien */ });
   };
 

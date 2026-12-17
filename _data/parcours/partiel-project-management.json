@@ -1,0 +1,285 @@
+{
+ "slug": "partiel-project-management",
+ "type": "partiel",
+ "cursus": "ce2",
+ "semestre": "S7",
+ "matiere": "project-management",
+ "titre": "Construction project management exam",
+ "sous_titre": "Network diagrams, critical path, earned value and crashing",
+ "annales": [
+  "2025-26"
+ ],
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Exam revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "📊",
+  "nom": "Project manager"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 50,
+   "nom": "On track"
+  },
+  {
+   "xp": 110,
+   "nom": "Exam ready"
+  },
+  {
+   "xp": 170,
+   "nom": "Top of the class"
+  }
+ ],
+ "modules": [
+  {
+   "id": "reseau",
+   "niveau": 1,
+   "emoji": "🕸️",
+   "titre": "Network and critical path",
+   "badge": "On the path",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Activity-on-node (AON): each activity is a box, arrows show what must finish first. Forward pass gives ES and EF, backward pass gives LS and LF."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each term with its formula.",
+     "paires": [
+      [
+       "EF",
+       "ES + duration"
+      ],
+      [
+       "LS",
+       "LF − duration"
+      ],
+      [
+       "Total float",
+       "LS − ES"
+      ],
+      [
+       "Free float",
+       "Earliest ES of successors − EF"
+      ]
+     ],
+     "explication": "On the critical path, the total float is zero."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Delaying an activity on the critical path delays the whole project.",
+     "vrai": true,
+     "explication": "That's why the critical path is what you watch first."
+    },
+    {
+     "type": "qcm",
+     "question": "A (4 days) then C (8 days). Both start as early as possible. When does C finish?",
+     "choix": [
+      "Day 12",
+      "Day 8",
+      "Day 4",
+      "Day 32"
+     ],
+     "bonne": 0,
+     "explication": "C starts at EF of A = 4, finishes at 4 + 8 = 12."
+    },
+    {
+     "type": "qcm",
+     "question": "An activity has two predecessors finishing on day 21 and day 24. Its ES is…",
+     "choix": [
+      "24",
+      "21",
+      "45",
+      "22.5"
+     ],
+     "bonne": 0,
+     "explication": "Forward pass: take the largest EF of the predecessors."
+    }
+   ]
+  },
+  {
+   "id": "eva",
+   "niveau": 1,
+   "emoji": "💶",
+   "titre": "Earned value basics",
+   "badge": "Value tracker",
+   "etapes": [
+    {
+     "type": "paires",
+     "consigne": "Match each acronym.",
+     "paires": [
+      [
+       "BCWS",
+       "Planned value: work scheduled"
+      ],
+      [
+       "BCWP",
+       "Earned value: work actually done"
+      ],
+      [
+       "ACWP",
+       "Actual cost of that work"
+      ],
+      [
+       "BAC",
+       "Budget at completion"
+      ]
+     ],
+     "explication": "Everything compares to BCWP: what has really been done."
+    },
+    {
+     "type": "qcm",
+     "question": "CV = BCWP − ACWP is negative. What does it mean?",
+     "choix": [
+      "Over budget",
+      "Under budget",
+      "Ahead of schedule",
+      "Behind schedule"
+     ],
+     "bonne": 0,
+     "explication": "Negative SV = BCWP − BCWS means behind schedule."
+    },
+    {
+     "type": "qcm",
+     "question": "SPI = 0.8. The project is…",
+     "choix": [
+      "Behind schedule",
+      "Ahead of schedule",
+      "Over budget",
+      "On time"
+     ],
+     "bonne": 0,
+     "explication": "SPI = BCWP / BCWS. Below 1: less work done than planned."
+    },
+    {
+     "type": "vf",
+     "affirmation": "CPI = BCWP / ACWP.",
+     "vrai": true,
+     "explication": "CPI below 1: each euro spent earns less than one euro of work."
+    }
+   ]
+  },
+  {
+   "id": "examen-cpm",
+   "niveau": 2,
+   "emoji": "🧭",
+   "titre": "Exam style: the full network",
+   "badge": "Critical thinker",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "2025-26 network: A 4, B 3, C(A) 8, D(A) 7, E(B,C) 9, F(B,C) 12, G(D,E) 2, H(D,E) 5, I(F,G) 6. Durations in days."
+    },
+    {
+     "type": "qcm",
+     "question": "What is the project duration?",
+     "choix": [
+      "30 days",
+      "26 days",
+      "24 days",
+      "56 days"
+     ],
+     "bonne": 0,
+     "explication": "A 0–4, C 4–12, F 12–24, I 24–30. H ends at 26, so I sets the end: 30."
+    },
+    {
+     "type": "qcm",
+     "question": "Which activities are on the critical path?",
+     "choix": [
+      "A, C, F, I",
+      "A, D, H",
+      "B, E, G, I",
+      "A, C, E, H"
+     ],
+     "bonne": 0,
+     "explication": "Their total float is 0. B has 9 days of float (it only has to end by day 12)."
+    },
+    {
+     "type": "qcm",
+     "question": "E runs 12–21 and its successors G and H start at 21. Its free float?",
+     "choix": [
+      "0",
+      "9",
+      "3",
+      "12"
+     ],
+     "bonne": 0,
+     "explication": "Free float = earliest successor ES − EF = 21 − 21 = 0. Its total float is not 0 (it is 1 day)."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Order the steps of the exam answer.",
+     "elements": [
+      "Draw the AON diagram",
+      "Forward pass: ES and EF",
+      "Backward pass: LS and LF",
+      "Total and free floats",
+      "Critical path"
+     ],
+     "explication": "Draw clean boxes: ES | duration | EF on top, LS | float | LF below."
+    }
+   ]
+  },
+  {
+   "id": "examen-eva",
+   "niveau": 2,
+   "emoji": "📈",
+   "titre": "Exam style: forecasts and crashing",
+   "badge": "Forecaster",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Report: BCWS = 36k, BCWP = 30k, ACWP = 33k, BAC = 120k, planned length 10 months."
+    },
+    {
+     "type": "qcm",
+     "question": "CPI and SPI?",
+     "choix": [
+      "CPI ≈ 0.91, SPI ≈ 0.83",
+      "CPI ≈ 1.10, SPI ≈ 1.20",
+      "CPI ≈ 0.83, SPI ≈ 0.91",
+      "CPI = 1, SPI = 1"
+     ],
+     "bonne": 0,
+     "explication": "CPI = 30/33, SPI = 30/36."
+    },
+    {
+     "type": "qcm",
+     "question": "Expected cost at completion EAC = BAC / CPI?",
+     "choix": [
+      "≈ 132k",
+      "≈ 120k",
+      "≈ 109k",
+      "≈ 144k"
+     ],
+     "bonne": 0,
+     "explication": "120 / 0.909 ≈ 132k. Money still needed: 132 − 33 = 99k. Variance at completion: 120 − 132 = −12k."
+    },
+    {
+     "type": "qcm",
+     "question": "New expected length with SPI?",
+     "choix": [
+      "12 months",
+      "10 months",
+      "8.3 months",
+      "11 months"
+     ],
+     "bonne": 0,
+     "explication": "10 / 0.833 = 12 months."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Crashing with overtime makes each extra hour cost more (often 1.5 × the normal rate).",
+     "vrai": true,
+     "explication": "Crashing cost per day = extra cost / days saved. Overheads saved can offset part of it."
+    }
+   ]
+  }
+ ]
+}
