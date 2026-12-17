@@ -1835,6 +1835,13 @@ notifs:
     premier_d: "Choose what you want to receive."
     premier_ok: "Turn on"
     premier_non: "Not now"
+    pseudo_t: "Your username"
+    pseudo_d: "Pick the name others will see."
+    pseudo_champ: "Username"
+    pseudo_ok: "Save"
+    pseudo_non: "Later"
+    pseudo_pris: "This username is taken."
+    pseudo_invalide: "3 to 20 characters: letters, digits, _ . -"
 barre_appli:
   retours: "Reviews"
   hors_ligne: "Offline"
@@ -2154,3 +2161,6 @@ reserve_estp:
   texte: "Confirm your @estp.fr address to see the calendar, student clubs and internship reviews."
   btn: "Confirm my ESTP address"
   connexion: "Log in"
+
+# Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
+calendrier: {"ajouter": "Add to my calendar", "google": "Google Calendar", "outlook": "Outlook", "ics": "Apple Calendar and others", "perso_titre": "My personal calendar", "perso_texte": "Paste the secret link of your Google Calendar, Outlook or iCloud: your personal events are added to the calendar. It stays private.", "perso_champ": "Secret link (iCal)", "perso_ajouter": "Add", "perso": "Personal", "perso_invalide": "This link isn't accepted: Google Calendar, Outlook or iCloud only.", "perso_ok": "Personal calendar linked.", "perso_retire": "Personal calendar removed.", "perso_erreur": "Your personal calendar isn't responding."}

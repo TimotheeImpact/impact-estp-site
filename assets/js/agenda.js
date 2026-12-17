@@ -127,6 +127,12 @@
   };
 
   var aLien = false;
+  // Calendrier perso (Timo, 17 déc.) : lien secret iCal de Google Agenda, Outlook ou iCloud (table agendas_perso, SQL 34).
+  var C = {};
+  try { C = JSON.parse(document.getElementById('calendrier-textes').textContent) || {}; } catch (e) { C = {}; }
+  var ct = function (k) { return C[k] || ''; };
+  var HOTE_PERSO = /^https:\/\/(calendar\.google\.com|outlook\.office365\.com|outlook\.office\.com|outlook\.live\.com|[a-z0-9-]+\.icloud\.com)\/[^\s<>"]+$/i;
+  var aPerso = false, brutPerso = [];
   var limite = null;
   var brutCours = [], brutImpact = [];
   var tout = [];
@@ -281,13 +287,14 @@
 
   // Calendriers affichés (cases à cocher) : cours MyESTP, évènements du secteur, assos suivies.
   var CLE_CALS = 'impact-agenda-cals';
-  var cals = { cours: true, secteur: true, assos: true, autres: true, alumni: true, sport: true };
+  var cals = { cours: true, secteur: true, assos: true, autres: true, alumni: true, sport: true, perso: true };
   try { var c0 = JSON.parse(window.localStorage.getItem(CLE_CALS) || 'null'); if (c0) Object.keys(cals).forEach(function (k) { if (c0[k] === false) cals[k] = false; }); } catch (e) { /* rien */ }
   var CLE_FILTRE = 'impact-agenda-asso';
   var filtreAsso = '';
   try { filtreAsso = window.localStorage.getItem(CLE_FILTRE) || ''; } catch (e) { /* rien */ }
   var montre = function (x) {
     if (filtreAsso) return !!x.asso && x.assoId === filtreAsso;
+    if (x.perso) return cals.perso;
     if (x.alumni) return cals.alumni;
     if (x.sport) return cals.sport;
     return x.asso ? (x.suivie ? cals.assos : cals.autres) : x.impact ? cals.secteur : cals.cours;
@@ -385,13 +392,16 @@
     bloc.classList.toggle('agenda-filtre-actif', !!filtreAsso);
     if (panneauAsso && !panneauAsso.hidden) listerAssos();
   };
-  var ranger = function (cours, impact) {
+  var ranger = function (cours, impact, perso) {
     if (cours) brutCours = cours;
     if (impact) brutImpact = impact;
+    if (perso) brutPerso = perso;
     var fin = limite || ajoute(debutSemaine, 7 * 20);
     tout = brutCours.map(function (c) {
       return { debut: new Date(c.debut), fin: new Date(c.fin), journee: c.journee, titre: c.titre, lieu: c.lieu };
-    }).concat(brutImpact.filter(function (e) { return e.debut >= debutSemaine && e.debut < fin && garderLieu(e); }));
+    }).concat(brutPerso.map(function (c) {
+      return { debut: new Date(c.debut), fin: new Date(c.fin), journee: c.journee, titre: c.titre, lieu: c.lieu, perso: true };
+    })).concat(brutImpact.filter(function (e) { return e.debut >= debutSemaine && e.debut < fin && garderLieu(e); }));
     tout = tout.filter(montre);
     // Une asso choisie : tous ses évènements en grand, même sans la suivre.
     if (filtreAsso) tout = tout.map(function (x) { return x.suivie ? x : Object.assign({}, x, { suivie: true }); });
@@ -459,7 +469,7 @@
   var debutMois = function (d) { return new Date(d.getFullYear(), d.getMonth(), 1); };
 
   var ligne = function (x, maintenant) {
-    var li = el('li', 'agenda-item ' + (x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.sport ? 'agenda-asso agenda-sport' : x.asso ? 'agenda-asso' : teinte(x.titre)));
+    var li = el('li', 'agenda-item ' + (x.perso ? 'agenda-perso' : x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.sport ? 'agenda-asso agenda-sport' : x.asso ? 'agenda-asso' : teinte(x.titre)));
     if (!x.journee && x.fin <= maintenant) li.classList.add('agenda-fini');
     if (!x.journee && x.debut <= maintenant && x.fin > maintenant) li.classList.add('agenda-encours');
     var h = el('span', 'agenda-heures');
@@ -480,6 +490,7 @@
       if (x.membres) { bx.classList.add('agenda-badge-membres'); bx.title = txt('membres'); bx.setAttribute('aria-label', (x.assoNom || txt('asso')) + ' · ' + txt('membres')); }
       li.appendChild(bx);
     }
+    else if (x.perso) li.appendChild(el('span', 'agenda-badge', ct('perso') || 'Perso'));
     else if (li.classList.contains('agenda-encours')) li.appendChild(el('span', 'agenda-badge agenda-badge-live', txt('maintenant')));
     return li;
   };
@@ -555,12 +566,12 @@
         if (k === cleJour(auj)) c.classList.add('agenda-g-auj');
         if (d < auj) c.classList.add('agenda-passe');
         c.appendChild(el('span', 'agenda-g-num', String(d.getDate())));
-        var evs = items.filter(function (x) { return x.asso || x.impact; });
+        var evs = items.filter(function (x) { return x.asso || x.impact || x.perso; });
         var nCours = items.length - evs.length;
         n += evs.length;
         var ul = el('span', 'agenda-g-evts');
         evs.slice(0, 3).forEach(function (x) {
-          var e = el('span', 'agenda-g-evt ' + (x.impact ? 'agenda-g-impact' : x.suivie ? 'agenda-g-asso' : 'agenda-g-autre'));
+          var e = el('span', 'agenda-g-evt ' + (x.perso ? 'agenda-g-perso' : x.impact ? 'agenda-g-impact' : x.suivie ? 'agenda-g-asso' : 'agenda-g-autre'));
           if (x.annule) e.classList.add('agenda-annule');
           e.appendChild(el('span', 'agenda-g-h', x.journee ? '' : heure(x.debut)));
           e.appendChild(el('span', 'agenda-g-t', x.titre));
@@ -646,6 +657,8 @@
     var base = (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
     if (base && x.assoId) { var v = el('a', 'btn small', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
     if (x.entreprise && /^[a-z0-9-]{1,120}$/.test(x.entreprise)) { var w = el('a', 'btn small', txt('voir_page')); var fi = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)]; if (fi === undefined) fi = '/en'; w.href = fi + '/entreprises/' + x.entreprise.replace(/[^a-z0-9-]/g, '') + '/'; actions.appendChild(w); }
+    // Ajouter CET évènement à son calendrier perso (un par un, jamais d'export groupé).
+    if (!x.annule && B && B.calendrier) B.calendrier({ id: x.evtId || x.id, titre: x.titre, debut: x.debut, fin: x.fin, lieu: x.lieu, description: x.description, asso_nom: x.assoNom }, actions);
     boite.appendChild(actions);
     feuille.appendChild(boite);
     if (feuille.showModal) feuille.showModal(); else feuille.setAttribute('open', '');
@@ -776,6 +789,8 @@
       var y = JSON.parse(window.localStorage.getItem(CLE_COURS) || 'null');
       if (y && y.u === u && y.d) c = y.d;
     } catch (e) { return; }
+    var pc = persoAppareil();
+    if (pc) { brutPerso = pc; aPerso = true; montrerPerso(); }
     if (!ev && !c) return;
     aLien = !!c;
     limite = c && c.jusqu ? new Date(c.jusqu) : null;
@@ -785,10 +800,83 @@
     dessiner();
   };
 
+  /* ---------- Calendrier perso ---------- */
+  var CLE_PERSO = 'impact-agenda-perso';
+  var formPerso = $('agenda-perso-form'), actuelPerso = $('agenda-perso-actuel'), casePerso = $('agenda-cal-perso');
+  var montrerPerso = function () {
+    if (formPerso) formPerso.hidden = aPerso;
+    if (actuelPerso) actuelPerso.hidden = !aPerso;
+    if (casePerso) casePerso.hidden = !aPerso;
+  };
+  var persoAppareil = function () {
+    try {
+      var x = JSON.parse(window.localStorage.getItem(CLE_PERSO) || 'null');
+      if (x && x.u === moi() && Array.isArray(x.d)) return x.d;
+    } catch (e) { /* rien */ }
+    return null;
+  };
+  var chargerPerso = function () {
+    if (!formPerso) return;
+    api('/rest/v1/agendas_perso?select=url').then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then(function (rows) {
+      aPerso = !!(rows && rows.length);
+      montrerPerso();
+      if (!aPerso) { brutPerso = []; try { window.localStorage.removeItem(CLE_PERSO); } catch (e) { /* rien */ } ranger(null, null); dessiner(); return; }
+      $('agenda-perso-url').value = rows[0].url;
+      return api('/functions/v1/agenda?source=perso').then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok || !d || !Array.isArray(d.evenements)) throw new Error('perso');
+          try { window.localStorage.setItem(CLE_PERSO, JSON.stringify({ u: moi(), t: Date.now(), d: d.evenements })); } catch (e) { /* stockage plein */ }
+          ranger(null, null, d.evenements); dessiner();
+        });
+      }).catch(function () {
+        var copie = persoAppareil();
+        if (copie) { ranger(null, null, copie); dessiner(); }
+        message(ct('perso_erreur'), 'erreur');
+      });
+    }).catch(function () { /* table pas encore créée (SQL 34) ou hors connexion : on garde la copie */ });
+  };
+  if (formPerso) {
+    formPerso.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var champ = $('agenda-perso-url');
+      var url = champ.value.trim().replace(/^webcal:\/\//i, 'https://');
+      if (!HOTE_PERSO.test(url) || url.length > 600) { message(ct('perso_invalide'), 'erreur'); champ.focus(); return; }
+      var s = lire();
+      var b = formPerso.querySelector('button');
+      b.disabled = true;
+      message(txt('enregistrement'));
+      var req = aPerso
+        ? api('/rest/v1/agendas_perso?etudiant_id=eq.' + encodeURIComponent(s.user.id), { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ url: url }) })
+        : api('/rest/v1/agendas_perso', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ etudiant_id: s.user.id, url: url }) });
+      req.then(function (r) {
+        b.disabled = false;
+        if (!r.ok) { message(txt('erreur_enregistrement'), 'erreur'); return; }
+        message(ct('perso_ok'), 'ok');
+        cals.perso = true;
+        if (casePerso) casePerso.querySelector('input').checked = true;
+        chargerPerso();
+      }).catch(function () { b.disabled = false; message(txt('erreur_enregistrement'), 'erreur'); });
+    });
+    $('agenda-perso-changer').addEventListener('click', function () { formPerso.hidden = false; $('agenda-perso-url').focus(); });
+    $('agenda-perso-retirer').addEventListener('click', function () {
+      var s = lire();
+      api('/rest/v1/agendas_perso?etudiant_id=eq.' + encodeURIComponent(s.user.id), { method: 'DELETE' }).then(function (r) {
+        if (!r.ok) { message(txt('erreur_enregistrement'), 'erreur'); return; }
+        $('agenda-perso-url').value = '';
+        message(ct('perso_retire'), 'ok');
+        chargerPerso();
+      });
+    });
+  }
+
   /* ---------- Chargement ---------- */
   var charger = function () {
     depuisAppareil();
     message('');
+    chargerPerso();
     api('/rest/v1/agendas_eleves?select=url').then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();

@@ -106,6 +106,7 @@
   {%- if page.agenda or page.assos_espace or page.compte %}
   {%- comment -%} Billetterie des assos : billets QR, scan à l'entrée (assets/js/billets.js, supabase/25-billetterie.sql). {%- endcomment %}
   <script type="application/json" id="billets-textes">{{ t.billets | jsonify }}</script>
+  <script type="application/json" id="calendrier-textes">{{ t.calendrier | jsonify }}</script>
   <script src="{{ '/assets/js/lib/qrcode-1.4.4.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/billets.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}

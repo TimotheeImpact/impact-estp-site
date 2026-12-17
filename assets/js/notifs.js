@@ -293,6 +293,81 @@
     }).catch(function () { /* rien */ });
   };
 
+  /* ---------- 1re connexion : le pseudo (demande de Timo, 17 déc. 2026) ----------
+     Une fois par appareil (impact-pseudo-propose), seulement si l'élève n'en a pas encore (colonne pseudo, SQL 34).
+     Attend que les autres cartes d'accueil soient fermées. */
+  var PSEUDO = /^[\p{L}\p{N}_.-]{3,20}$/u;
+  var cartePseudo = function (uid) {
+    var fond = mk('div', 'guide nt-pseudo');
+    fond.setAttribute('role', 'dialog');
+    fond.setAttribute('aria-modal', 'true');
+    fond.setAttribute('aria-labelledby', 'nt-pseudo-t');
+    var c = mk('form', 'guide-carte');
+    c.noValidate = true;
+    var h = mk('h2', 'guide-t', txt('pseudo_t'));
+    h.id = 'nt-pseudo-t';
+    c.appendChild(h);
+    c.appendChild(mk('p', 'guide-d', txt('pseudo_d')));
+    var champ = mk('input', 'nt-pseudo-champ');
+    champ.type = 'text'; champ.maxLength = 20; champ.autocomplete = 'nickname'; champ.spellcheck = false;
+    champ.setAttribute('autocapitalize', 'off');
+    champ.placeholder = txt('pseudo_champ'); champ.setAttribute('aria-label', txt('pseudo_champ'));
+    c.appendChild(champ);
+    var msg = mk('p', 'nt-pseudo-msg');
+    msg.setAttribute('role', 'status');
+    c.appendChild(msg);
+    var bas = mk('div', 'guide-bas');
+    var ok = mk('button', 'btn primary', txt('pseudo_ok'));
+    ok.type = 'submit';
+    var non = mk('button', 'guide-lien', txt('pseudo_non'));
+    non.type = 'button';
+    bas.appendChild(ok);
+    bas.appendChild(non);
+    c.appendChild(bas);
+    fond.appendChild(c);
+    var fermer = function () {
+      ecrireLs('impact-pseudo-propose', '1');
+      fond.classList.add('guide-part');
+      window.setTimeout(function () { fond.remove(); }, 250);
+    };
+    c.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = champ.value.trim();
+      if (!PSEUDO.test(v)) { msg.textContent = txt('pseudo_invalide'); champ.focus(); return; }
+      ok.disabled = true;
+      api('/rest/v1/etudiants?id=eq.' + encodeURIComponent(uid), { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ pseudo: v }) }).then(function (r) {
+        ok.disabled = false;
+        if (r.status === 409) { msg.textContent = txt('pseudo_pris'); champ.focus(); return; }
+        if (!r.ok) { msg.textContent = txt('pseudo_invalide'); return; }
+        fermer();
+      }).catch(function () { ok.disabled = false; msg.textContent = txt('erreur'); });
+    });
+    non.addEventListener('click', fermer);
+    document.body.appendChild(fond);
+    champ.focus();
+  };
+  var proposerPseudo = function () {
+    if (lireLs('impact-pseudo-propose')) return;
+    var s = lire();
+    var uid = s && s.user && s.user.id;
+    if (!uid || !/^[0-9a-f-]{36}$/.test(uid)) return;
+    api('/rest/v1/etudiants?select=pseudo&id=eq.' + encodeURIComponent(uid)).then(function (r) {
+      if (!r.ok) return null; // colonne pas encore créée (SQL 34) : on ne propose rien
+      return r.json();
+    }).then(function (rows) {
+      if (!rows) return;
+      if (!rows.length || rows[0].pseudo) { if (rows.length) ecrireLs('impact-pseudo-propose', '1'); return; }
+      var n = 0;
+      var t = window.setInterval(function () {
+        if (++n > 300) { window.clearInterval(t); return; }
+        if (document.querySelector('.guide') || document.documentElement.classList.contains('ouverture')) return;
+        if (document.documentElement.classList.contains('page-reels')) return;
+        window.clearInterval(t);
+        cartePseudo(uid);
+      }, 1000);
+    }).catch(function () { /* rien */ });
+  };
+
   // Élève connecté seulement. La session peut arriver un peu après (lien magique).
   var essais = 0;
   var attendre = function () {
@@ -302,6 +377,7 @@
     if (lire()) {
       // On n'affiche le bloc que si la base est prête (SQL 19 collé).
       api('/rest/v1/notifs_abonnements?select=id&limit=1').then(function (r) { if (r.ok) { demarrer(); reglages(); proposer(); } }).catch(function () { /* rien */ });
+      proposerPseudo();
       return;
     }
     if (++essais < 600) window.setTimeout(attendre, essais < 20 ? 500 : 2000);

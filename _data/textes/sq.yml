@@ -2030,6 +2030,13 @@ notifs:
     premier_d: "Zgjidh çfarë do të marrësh."
     premier_ok: "Aktivizo"
     premier_non: "Jo tani"
+    pseudo_t: "Pseudonimi yt"
+    pseudo_d: "Zgjidh emrin që do të shohin të tjerët."
+    pseudo_champ: "Pseudonim"
+    pseudo_ok: "Ruaj"
+    pseudo_non: "Më vonë"
+    pseudo_pris: "Ky pseudonim është i zënë."
+    pseudo_invalide: "3 deri në 20 karaktere: shkronja, shifra, _ . -"
 barre_appli:
   retours: Vlerësime
   hors_ligne: "Offline"
@@ -2369,3 +2376,6 @@ reserve_estp:
   texte: "Konfirmo adresën tënde @estp.fr për të parë kalendarin, shoqatat dhe vlerësimet e praktikave."
   btn: "Konfirmo adresën time ESTP"
   connexion: "Hyr"
+
+# Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
+calendrier: {"ajouter": "Shto në kalendarin tim", "google": "Google Calendar", "outlook": "Outlook", "ics": "Kalendari Apple dhe të tjerë", "perso_titre": "Kalendari im personal", "perso_texte": "Ngjit lidhjen sekrete të Google Calendar, Outlook ose iCloud: ngjarjet e tua personale shtohen në axhendë. Mbetet private.", "perso_champ": "Lidhje sekrete (iCal)", "perso_ajouter": "Shto", "perso": "Personale", "perso_invalide": "Kjo lidhje nuk pranohet: vetëm Google Calendar, Outlook ose iCloud.", "perso_ok": "Kalendari personal u lidh.", "perso_retire": "Kalendari personal u hoq.", "perso_erreur": "Kalendari yt personal nuk përgjigjet."}

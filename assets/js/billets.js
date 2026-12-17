@@ -26,7 +26,8 @@
     billet: 'M3 8.5V6h18v2.5a2.5 2.5 0 0 0 0 5V16H3v-2.5a2.5 2.5 0 0 0 0-5zM14.5 6v10',
     qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 20h6M18 17v1',
     scan: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
-    liste: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'
+    liste: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+    agenda: 'M4 6.5h16v13.5H4zM4 10.5h16M8 4v4M16 4v4M12 13v5M9.5 15.5h5'
   };
   var ico = function (nom) {
     var s = document.createElementNS(NS, 'svg');
@@ -367,7 +368,54 @@
     zone.appendChild(boite);
   };
 
-  window.ImpactBillets = { boutons: boutons, gestion: gestion, mesBillets: mesBillets, prix: prixTxt };
+  /* ---------- Ajouter UN évènement à son calendrier perso (Timo, 17 déc.) ----------
+     Un évènement à la fois : Google Agenda, Outlook, ou un fichier .ics (Apple Calendrier et les autres).
+     Jamais d'export groupé des évènements d'Impact. */
+  var C = {};
+  try { C = JSON.parse(document.getElementById('calendrier-textes').textContent) || {}; } catch (e) { C = {}; }
+  var ct = function (k) { return C[k] || k; };
+  var utc = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+  var echapIcs = function (t) { return String(t || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
+  var plier = function (l) { var o = ''; while (l.length > 73) { o += l.slice(0, 73) + '\r\n '; l = l.slice(73); } return o + l; };
+  var calendrier = function (e, zone) {
+    var debut = new Date(e.debut), fin = new Date(e.fin || e.debut);
+    if (isNaN(debut)) return null;
+    if (!(fin > debut)) fin = new Date(debut.getTime() + 3600000);
+    var titre = String(e.titre || '').slice(0, 200);
+    var details = [e.asso_nom, e.description].filter(Boolean).join(' · ').slice(0, 1500);
+    var lieu = String(e.lieu || '').slice(0, 200);
+    var b = boutonIco('agenda', ct('ajouter'), 'billet-cal');
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var boite = dialogue('billet-dlg-cal');
+      boite.appendChild(el('p', 'billet-titre', ct('ajouter')));
+      boite.appendChild(el('p', 'billet-sous', titre));
+      var liste = el('div', 'billet-cal-choix');
+      var g = el('a', 'btn', ct('google'));
+      g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titre) +
+        '&dates=' + utc(debut) + '/' + utc(fin) + '&details=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(lieu);
+      var o = el('a', 'btn', ct('outlook'));
+      o.href = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + encodeURIComponent(titre) +
+        '&startdt=' + encodeURIComponent(debut.toISOString()) + '&enddt=' + encodeURIComponent(fin.toISOString()) +
+        '&body=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(lieu);
+      [g, o].forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+      var i = el('a', 'btn', ct('ics'));
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Impact ESTP//Agenda//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+        'UID:' + (e.id ? String(e.id).replace(/[^A-Za-z0-9-]/g, '') : utc(debut) + Math.random().toString(36).slice(2)) + '@impactestp.fr',
+        'DTSTAMP:' + utc(new Date()), 'DTSTART:' + utc(debut), 'DTEND:' + utc(fin),
+        'SUMMARY:' + echapIcs(titre), lieu ? 'LOCATION:' + echapIcs(lieu) : '', details ? 'DESCRIPTION:' + echapIcs(details) : '',
+        'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(plier).join('\r\n') + '\r\n';
+      try { i.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); } catch (err) { /* rien */ }
+      i.download = (titre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'evenement') + '.ics';
+      liste.appendChild(g); liste.appendChild(o); liste.appendChild(i);
+      boite.appendChild(liste);
+      ouvrir();
+    });
+    if (zone) zone.appendChild(b);
+    return b;
+  };
+
+  window.ImpactBillets = { boutons: boutons, gestion: gestion, mesBillets: mesBillets, prix: prixTxt, calendrier: calendrier };
 
   // En tête de l'agenda : les billets à venir.
   var zone = document.getElementById('billets-miens');
