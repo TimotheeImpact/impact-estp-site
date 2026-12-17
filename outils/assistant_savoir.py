@@ -146,12 +146,16 @@ def main():
             continue
         guide = d.get('guide') or {}
         ecrire(f'### Parcours « {propre(d.get("titre"))} »' + (f' : {propre(d.get("sous_titre"))}' if d.get('sous_titre') else ''))
-        ecrire(('Révision de cours' if d.get('type') == 'cours' else 'Parcours entreprise') + (f', proposé par {propre(guide.get("nom"))}' if guide.get('nom') else '')
+        genre = {'cours': 'Révision de cours', 'partiel': 'Préparation au partiel'}.get(d.get('type'), 'Parcours entreprise')
+        if d.get('type') == 'partiel':
+            genre += (f' ({d["semestre"]})' if d.get('semestre') else '') + (' d\'après les annales ' + ', '.join(map(str, d['annales'])) if d.get('annales') else '')
+        ecrire(genre + (f', proposé par {propre(guide.get("nom"))}' if guide.get('nom') else '')
                + (f' · badge final : {propre((d.get("badge_final") or {}).get("nom"))}' if d.get('badge_final') else ''))
         for m in d.get('modules') or []:
             lecons = [propre(e.get('texte')) for e in m.get('etapes') or [] if e.get('type') == 'lecon' and e.get('texte')]
             notions = [propre(e.get('explication')) for e in m.get('etapes') or [] if e.get('explication')]
-            ecrire(f'- Module « {propre(m.get("titre"))} » : ' + ' '.join(lecons + notions))
+            niveau = {1: ' (niveau 1, l\'essentiel)', 2: ' (niveau 2, niveau partiel)'}.get(m.get('niveau'), '')
+            ecrire(f'- Module « {propre(m.get("titre"))} »{niveau} : ' + ' '.join(lecons + notions))
 
     formations = os.path.join(RACINE, '_assistant', 'formations-estp.md')
     if os.path.exists(formations):
