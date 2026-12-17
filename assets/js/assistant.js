@@ -86,18 +86,22 @@
   };
   var rendu = function (texte) {
     var f = document.createDocumentFragment();
-    var liste = null;
+    var liste = null, vide = false;
     String(texte || '').replace(/\r/g, '').split('\n').forEach(function (ligne) {
       var l = ligne.replace(/^#{1,6}\s+/, '').trim();
+      if (!l) { liste = null; vide = true; return; }
+      var espace = vide && f.firstChild ? ' apres-vide' : '';
+      vide = false;
       var puce = /^([-*•]|\d+[.)])\s+(.*)$/.exec(l);
       if (puce) {
-        if (!liste) { liste = el(/^\d/.test(puce[1]) ? 'ol' : 'ul'); f.appendChild(liste); }
+        if (!liste) { liste = el(/^\d/.test(puce[1]) ? 'ol' : 'ul', espace.trim()); f.appendChild(liste); }
         var li = el('li'); enLigne(li, puce[2]); liste.appendChild(li);
         return;
       }
       liste = null;
-      if (!l) return;
-      var p = el('p'); enLigne(p, l); f.appendChild(p);
+      // « Liens : » (liens regroupés à la fin de la réponse) : petit titre discret.
+      var p = el('p', (/^\*{0,2}(liens|links|link|collegamenti|link utili|enlaces|ligações|bağlantılar|lidhje|लिंक|linki)\s*:?\*{0,2}\s*:?$/i.test(l) ? 'assistant-liens' : '') + espace);
+      enLigne(p, l); f.appendChild(p);
     });
     return f;
   };
@@ -107,6 +111,11 @@
   try { conversation = JSON.parse(window.sessionStorage.getItem(MEMOIRE) || '[]') || []; } catch (e) { conversation = []; }
   var garder = function () { try { window.sessionStorage.setItem(MEMOIRE, JSON.stringify(conversation.slice(-24))); } catch (e) { /* rien */ } };
 
+  // Une réponse s'affiche depuis son DÉBUT (on descend ensuite soi-même) ; une question ou l'attente, en bas du fil.
+  var montrer = function (li, auDebut) {
+    if (bulleQ) fil.scrollTop = auDebut ? Math.max(0, li.offsetTop - 6) : fil.scrollHeight;
+    else li.scrollIntoView({ block: auDebut ? 'start' : 'end', behavior: 'smooth' });
+  };
   var bulle = function (role, texte, classe) {
     var li = el('li', 'assistant-msg ' + (role === 'user' ? 'de-moi' : 'de-bot') + (classe ? ' ' + classe : ''));
     li.appendChild(el('span', 'assistant-qui', role === 'user' ? txt('moi') : txt('bot')));
@@ -115,8 +124,7 @@
     else corps.appendChild(rendu(texte));
     li.appendChild(corps);
     fil.appendChild(li);
-    if (bulleQ) fil.scrollTop = fil.scrollHeight;
-    else li.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    montrer(li, role !== 'user' && !classe);
     return li;
   };
   var envoyer = function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); };
@@ -212,8 +220,17 @@
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
   };
-  if (Reco && micro) {
-    micro.hidden = false;
+  // Sur iPhone, l'appli ajoutée à l'écran d'accueil n'a pas droit à la reconnaissance vocale de Safari (erreur
+  // « service-not-allowed ») : le bouton ouvre alors le clavier, dont le micro fait la dictée.
+  var dicterClavier = function () {
+    micro.classList.remove('ecoute');
+    champ.placeholder = txt('dicter') || champ.placeholder;
+    champ.focus();
+  };
+  var iosAppli = window.navigator.standalone === true;
+  if (micro && (Reco || iosAppli)) micro.hidden = false;
+  if (micro && iosAppli) micro.addEventListener('click', dicterClavier);
+  if (Reco && micro && !iosAppli) {
     var reco = null;
     var arreter = function () { if (reco) { try { reco.stop(); } catch (e) { /* rien */ } } };
     micro.addEventListener('click', function () {
@@ -234,11 +251,16 @@
         for (var i = 0; i < ev.results.length; i++) dit += ev.results[i][0].transcript;
         champ.value = dit; ajuster();
       };
-      reco.onerror = function () { dit = ''; };
+      var bloque = false;
+      reco.onerror = function (ev) {
+        dit = '';
+        if (ev && /not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(ev.error || '')) bloque = true;
+      };
       reco.onend = function () {
         reco = null;
         micro.classList.remove('ecoute');
         champ.placeholder = avant;
+        if (bloque) { dicterClavier(); return; }
         if (dit.trim()) { parVoix = true; envoyer(); }
       };
       try { reco.start(); } catch (e) { reco.onend(); }
@@ -252,8 +274,10 @@
     if (!lire()) { fermer(false); return; }
     $('as-ferme').hidden = true;
     $('as-chat').hidden = false;
-    if (bulleQ) fil.scrollTop = fil.scrollHeight;
+    var dernier = fil.querySelector('.assistant-msg.de-bot:last-child');
+    if (dernier) montrer(dernier, true); else if (bulleQ) fil.scrollTop = fil.scrollHeight;
   };
+  var tactile = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
   if (!bulleQ) { demarrer(); return; }
 
@@ -265,11 +289,23 @@
     racine.hidden = v !== 'as';
     if (equipe) equipe.hidden = v === 'as';
     bulleQ.classList.toggle('avec-as', v === 'as');
-    if (v === 'as') { demarrer(); if (!$('as-chat').hidden) champ.focus(); }
+    pleinEcran(v === 'as');
+    if (v === 'as') { demarrer(); if (!$('as-chat').hidden && !tactile) champ.focus(); }
     else if (equipe) { var ta = equipe.querySelector('textarea'); if (ta) ta.focus(); }
   };
+  var vv = window.visualViewport;
+  var caler = function () {
+    if (!vv || !document.documentElement.classList.contains('as-plein')) return;
+    bulleQ.style.setProperty('--as-h', vv.height + 'px');
+    bulleQ.style.setProperty('--as-top', vv.offsetTop + 'px');
+  };
+  if (vv) { vv.addEventListener('resize', caler); vv.addEventListener('scroll', caler); }
+  var pleinEcran = function (oui) {
+    document.documentElement.classList.toggle('as-plein', !!oui && bulleQ.open);
+    caler();
+  };
   bulleQ.addEventListener('toggle', function () {
-    if (!bulleQ.open) { if (window.speechSynthesis) window.speechSynthesis.cancel(); return; }
+    if (!bulleQ.open) { pleinEcran(false); if (window.speechSynthesis) window.speechSynthesis.cancel(); return; }
     voir(vue || (lire() ? 'as' : 'equipe'));
   });
   var versAs = document.getElementById('bulle-q-vers-as');

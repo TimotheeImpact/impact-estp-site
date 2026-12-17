@@ -10,6 +10,7 @@ Les évènements des assos, de l'Alumni et des entreprises ne sont pas ici : la 
 """
 import datetime
 import glob
+import json
 import os
 import re
 
@@ -22,6 +23,14 @@ SITE = 'https://impactestp.fr'
 def lire_yaml(chemin):
     with open(os.path.join(RACINE, chemin), encoding='utf-8') as f:
         return yaml.safe_load(f) or {}
+
+
+def lire_json(chemin):
+    try:
+        with open(os.path.join(RACINE, chemin), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
 
 
 def lire_md(chemin):
@@ -117,6 +126,32 @@ def main():
         ecrire(f'- {e.get("debut")}' + (f' au {e.get("fin")}' if e.get('fin') and e.get('fin') != e.get('debut') else '') + f' : {propre(e.get("titre"))} | '
                + champ(e, 'type', 'ville', 'lieu', 'organisateur', 'public', 'entree', 'prix', 'etudiants', 'description', 'lien')
                + (' | organisé par Impact' if e.get('impact') else ''))
+
+    # Onglet Parcours de l'appli : matières par cursus (_data/cursus.json) et parcours d'apprentissage (_data/parcours/*.json).
+    # Le pilote caché (cache: true) n'est jamais cité.
+    ecrire(f'\n## Onglet Parcours de l\'appli ({SITE}/parcours/) : révisions façon jeu, par matière, et parcours proposés par des entreprises\n')
+    ecrire('Progression gardée sur le téléphone de l\'élève : tu ne la connais pas.')
+    cursus = lire_json('_data/cursus.json')
+    for cle, c in (cursus.items() if isinstance(cursus, dict) else []):
+        if not isinstance(c, dict):
+            continue
+        ecrire(f'### Matières {propre(c.get("nom"))} {propre(c.get("classe") or cle)}' + (f' (semestre en cours : {c["semestre_actuel"]})' if c.get('semestre_actuel') else ''))
+        for sem in c.get('semestres') or []:
+            mats = [propre(m.get('titre')) for m in sem.get('matieres') or [] if isinstance(m, dict) and m.get('titre')]
+            if mats:
+                ecrire(f'- {sem.get("id")} : ' + ' ; '.join(mats))
+    for chemin in sorted(glob.glob(os.path.join(RACINE, '_data', 'parcours', '*.json'))):
+        d = lire_json(os.path.relpath(chemin, RACINE))
+        if not isinstance(d, dict) or d.get('cache'):
+            continue
+        guide = d.get('guide') or {}
+        ecrire(f'### Parcours « {propre(d.get("titre"))} »' + (f' : {propre(d.get("sous_titre"))}' if d.get('sous_titre') else ''))
+        ecrire(('Révision de cours' if d.get('type') == 'cours' else 'Parcours entreprise') + (f', proposé par {propre(guide.get("nom"))}' if guide.get('nom') else '')
+               + (f' · badge final : {propre((d.get("badge_final") or {}).get("nom"))}' if d.get('badge_final') else ''))
+        for m in d.get('modules') or []:
+            lecons = [propre(e.get('texte')) for e in m.get('etapes') or [] if e.get('type') == 'lecon' and e.get('texte')]
+            notions = [propre(e.get('explication')) for e in m.get('etapes') or [] if e.get('explication')]
+            ecrire(f'- Module « {propre(m.get("titre"))} » : ' + ' '.join(lecons + notions))
 
     formations = os.path.join(RACINE, '_assistant', 'formations-estp.md')
     if os.path.exists(formations):
