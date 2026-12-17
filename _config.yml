@@ -381,6 +381,7 @@ exclude:
   - README.md
   - modeles/
   - supabase/
+  - outils/
   - Gemfile
   - Gemfile.lock
   - vendor/
