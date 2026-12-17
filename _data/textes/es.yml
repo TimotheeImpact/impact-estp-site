@@ -2030,6 +2030,13 @@ notifs:
     premier_d: "Elige lo que quieres recibir."
     premier_ok: "Activar"
     premier_non: "Ahora no"
+    pseudo_t: "Tu seudónimo"
+    pseudo_d: "Elige el nombre que verán los demás."
+    pseudo_champ: "Seudónimo"
+    pseudo_ok: "Guardar"
+    pseudo_non: "Más tarde"
+    pseudo_pris: "Este seudónimo ya está en uso."
+    pseudo_invalide: "De 3 a 20 caracteres: letras, cifras, _ . -"
 barre_appli:
   retours: Opiniones
   hors_ligne: "Sin conexión"
@@ -2369,3 +2376,6 @@ reserve_estp:
   texte: "Confirma tu dirección @estp.fr para ver la agenda, las asociaciones y las opiniones de prácticas."
   btn: "Confirmar mi dirección ESTP"
   connexion: "Iniciar sesión"
+
+# Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
+calendrier: {"ajouter": "Añadir a mi calendario", "google": "Google Calendar", "outlook": "Outlook", "ics": "Calendario de Apple y otros", "perso_titre": "Mi calendario personal", "perso_texte": "Pega el enlace secreto de tu Google Calendar, Outlook o iCloud: tus eventos personales se añaden a la agenda. Sigue siendo privado.", "perso_champ": "Enlace secreto (iCal)", "perso_ajouter": "Añadir", "perso": "Personal", "perso_invalide": "Este enlace no se acepta: solo Google Calendar, Outlook o iCloud.", "perso_ok": "Calendario personal conectado.", "perso_retire": "Calendario personal eliminado.", "perso_erreur": "Tu calendario personal no responde."}

@@ -2030,6 +2030,13 @@ notifs:
     premier_d: "Ne almak istediğini seç."
     premier_ok: "Aç"
     premier_non: "Şimdi değil"
+    pseudo_t: "Kullanıcı adın"
+    pseudo_d: "Başkalarının göreceği adı seç."
+    pseudo_champ: "Kullanıcı adı"
+    pseudo_ok: "Kaydet"
+    pseudo_non: "Sonra"
+    pseudo_pris: "Bu kullanıcı adı alınmış."
+    pseudo_invalide: "3-20 karakter: harf, rakam, _ . -"
 barre_appli:
   retours: Yorumlar
   hors_ligne: "Çevrimdışı"
@@ -2369,3 +2376,6 @@ reserve_estp:
   texte: "Takvimi, kulüpleri ve staj yorumlarını görmek için @estp.fr adresini doğrula."
   btn: "ESTP adresimi doğrula"
   connexion: "Giriş yap"
+
+# Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
+calendrier: {"ajouter": "Takvimime ekle", "google": "Google Takvim", "outlook": "Outlook", "ics": "Apple Takvim ve diğerleri", "perso_titre": "Kişisel takvimim", "perso_texte": "Google Takvim, Outlook veya iCloud gizli bağlantını yapıştır: kişisel etkinliklerin ajandaya eklenir. Gizli kalır.", "perso_champ": "Gizli bağlantı (iCal)", "perso_ajouter": "Ekle", "perso": "Kişisel", "perso_invalide": "Bu bağlantı kabul edilmiyor: yalnızca Google Takvim, Outlook veya iCloud.", "perso_ok": "Kişisel takvim bağlandı.", "perso_retire": "Kişisel takvim kaldırıldı.", "perso_erreur": "Kişisel takvimin yanıt vermiyor."}

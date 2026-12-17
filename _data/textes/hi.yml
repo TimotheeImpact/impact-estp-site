@@ -2030,6 +2030,13 @@ notifs:
     premier_d: "चुनो कि तुम्हें क्या मिलना चाहिए।"
     premier_ok: "चालू करो"
     premier_non: "अभी नहीं"
+    pseudo_t: "आपका उपनाम"
+    pseudo_d: "वह नाम चुनें जो दूसरे देखेंगे।"
+    pseudo_champ: "उपनाम"
+    pseudo_ok: "सहेजें"
+    pseudo_non: "बाद में"
+    pseudo_pris: "यह उपनाम पहले से लिया गया है।"
+    pseudo_invalide: "3 से 20 अक्षर: अक्षर, अंक, _ . -"
 barre_appli:
   retours: समीक्षाएँ
   hors_ligne: "ऑफ़लाइन"
@@ -2369,3 +2376,6 @@ reserve_estp:
   texte: "कैलेंडर, क्लब और इंटर्नशिप समीक्षाएँ देखने के लिए अपना @estp.fr पता पुष्टि करें।"
   btn: "मेरा ESTP पता पुष्टि करें"
   connexion: "लॉग इन करें"
+
+# Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
+calendrier: {"ajouter": "मेरे कैलेंडर में जोड़ें", "google": "Google कैलेंडर", "outlook": "Outlook", "ics": "Apple कैलेंडर और अन्य", "perso_titre": "मेरा निजी कैलेंडर", "perso_texte": "अपने Google कैलेंडर, Outlook या iCloud का गुप्त लिंक चिपकाओ: तुम्हारे निजी इवेंट एजेंडा में जुड़ जाते हैं। यह निजी रहता है।", "perso_champ": "गुप्त लिंक (iCal)", "perso_ajouter": "जोड़ें", "perso": "निजी", "perso_invalide": "यह लिंक मान्य नहीं है: केवल Google कैलेंडर, Outlook या iCloud।", "perso_ok": "निजी कैलेंडर जुड़ गया।", "perso_retire": "निजी कैलेंडर हटा दिया गया।", "perso_erreur": "तुम्हारा निजी कैलेंडर जवाब नहीं दे रहा।"}

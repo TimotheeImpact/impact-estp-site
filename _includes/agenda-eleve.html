@@ -10,6 +10,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign ag = t.agenda -%}
+{%- assign cal = t.calendrier -%}
 <section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
   <script type="application/json" id="agenda-textes">{{ ag.js | jsonify }}</script>
   <header class="agenda-tete">
@@ -30,6 +31,7 @@
     <label class="agenda-cal agenda-cal-autres"><input type="checkbox" value="autres" checked><span>{{ ag.cal_autres }}</span></label>
     <label class="agenda-cal agenda-cal-alumni"><input type="checkbox" value="alumni" checked><span>ESTP Alumni</span></label>
     <label class="agenda-cal agenda-cal-sport"><input type="checkbox" value="sport" checked><span>{{ ag.cal_sport }}</span></label>
+    <label class="agenda-cal agenda-cal-perso" id="agenda-cal-perso" hidden><input type="checkbox" value="perso" checked><span>{{ cal.perso }}</span></label>
     {%- comment -%} Choix d'une asso (assets/js/agenda.js) : les siennes d'abord, avec logo et recherche. {%- endcomment %}
     <div class="agenda-asso-choix" id="agenda-asso-bloc" hidden>
       <button type="button" class="agenda-asso-btn" id="agenda-asso-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="agenda-asso-panneau"><span class="agenda-asso-logo" id="agenda-asso-logo" aria-hidden="true"></span><span class="agenda-asso-nom" id="agenda-asso-nom">{{ ag.js.toutes_assos }}</span><svg class="agenda-asso-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -82,12 +84,18 @@
       <span class="agenda-reglage-t">{{ ag.lien_titre }}</span>
       <span class="agenda-reglage-actions"><button type="button" class="agenda-lien" id="agenda-changer">{{ ag.changer }}</button><button type="button" class="agenda-lien agenda-danger" id="agenda-retirer">{{ ag.retirer }}</button></span>
     </div>
-    <div class="agenda-reglage">
-      <span class="agenda-reglage-t">{{ ag.abonner_titre }}</span>
-      <span class="agenda-reglage-actions">
-        <a class="agenda-lien" href="webcal://{{ site.url | remove: 'https://' | remove: 'http://' }}{{ '/evenements.ics' | relative_url }}">{{ ag.abonner_btn }}</a>
-        <a class="agenda-lien" href="https://calendar.google.com/calendar/r?cid={{ 'webcal://' | append: site.url | remove: 'https://' | remove: 'http://' | append: '/evenements.ics' | url_encode }}">{{ ag.abonner_google }}</a>
-      </span>
+    {%- comment -%} Calendrier perso (Timo, 17 déc.) : lien secret iCal Google, Outlook ou iCloud, ajouté à l'agenda. Pas d'export groupé des évènements d'Impact : on ajoute un évènement à la fois depuis sa fiche. {%- endcomment %}
+    <div class="agenda-reglage agenda-perso-bloc">
+      <span class="agenda-reglage-t">{{ cal.perso_titre }}</span>
+      <span class="agenda-reglage-actions" id="agenda-perso-actuel" hidden><button type="button" class="agenda-lien" id="agenda-perso-changer">{{ ag.changer }}</button><button type="button" class="agenda-lien agenda-danger" id="agenda-perso-retirer">{{ ag.retirer }}</button></span>
+      <form class="agenda-perso-form" id="agenda-perso-form" novalidate>
+        <p class="agenda-petit">{{ cal.perso_texte }}</p>
+        <div class="agenda-ligne">
+          <label class="visually-hidden" for="agenda-perso-url">{{ cal.perso_champ }}</label>
+          <input type="url" id="agenda-perso-url" maxlength="600" placeholder="{{ cal.perso_champ }}" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn primary small">{{ cal.perso_ajouter }}</button>
+        </div>
+      </form>
     </div>
     <p class="agenda-reglage-t agenda-applis-t">{{ ag.applis_titre }}</p>
     <ul class="agenda-applis">

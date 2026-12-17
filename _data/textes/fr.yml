@@ -1825,6 +1825,13 @@ notifs:
     premier_d: "Choisis ce que tu veux recevoir."
     premier_ok: "Activer"
     premier_non: "Pas maintenant"
+    pseudo_t: "Ton pseudo"
+    pseudo_d: "Choisis le nom que les autres verront."
+    pseudo_champ: "Pseudo"
+    pseudo_ok: "Valider"
+    pseudo_non: "Plus tard"
+    pseudo_pris: "Ce pseudo est déjà pris."
+    pseudo_invalide: "3 à 20 caractères : lettres, chiffres, _ . -"
 barre_appli:
   retours: "Retours"
   hors_ligne: "Hors connexion"
@@ -2144,3 +2151,6 @@ reserve_estp:
   texte: "Confirme ton adresse @estp.fr pour voir l'agenda, les assos et les retours de stage."
   btn: "Confirmer mon adresse ESTP"
   connexion: "Se connecter"
+
+# Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
+calendrier: {"ajouter": "Ajouter à mon agenda", "google": "Google Agenda", "outlook": "Outlook", "ics": "Apple Calendrier et autres", "perso_titre": "Mon calendrier perso", "perso_texte": "Colle le lien secret de ton Google Agenda, Outlook ou iCloud : tes évènements perso s'ajoutent à l'agenda. Il reste privé.", "perso_champ": "Lien secret (iCal)", "perso_ajouter": "Ajouter", "perso": "Perso", "perso_invalide": "Ce lien n'est pas accepté : Google Agenda, Outlook ou iCloud seulement.", "perso_ok": "Calendrier perso relié.", "perso_retire": "Calendrier perso retiré.", "perso_erreur": "Ton calendrier perso ne répond pas."}

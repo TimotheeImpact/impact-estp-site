@@ -225,6 +225,8 @@
     var ev = { id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: e.prix, lien: e.lien, asso_nom: asso && asso.nom };
     if (gestion) { if (B && !annule) B.gestion(ev, li); return li; }
     if (annule) return li;
+    // Ajouter cet évènement à son calendrier perso (un par un).
+    if (B && B.calendrier) B.calendrier({ id: e.id, titre: e.titre, debut: e.debut, fin: e.fin, lieu: e.lieu, description: e.description, asso_nom: asso && asso.nom }, li);
     if (B && B.boutons(ev, li)) return li;
     var lien = lienSur(e.lien) || lienSur(asso && asso.lien_inscription);
     if (lien) {
