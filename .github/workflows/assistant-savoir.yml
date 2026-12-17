@@ -1,0 +1,38 @@
+# Remet à jour _assistant/savoir.md (ce que l'Assistant de l'appli sait du site) à chaque changement des contenus.
+# Le fichier est lu par la fonction Supabase « assistant » sur raw.githubusercontent.com.
+name: Savoir de l'Assistant
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_interviews/**'
+      - '_entreprises/**'
+      - '_data/**'
+      - '_config.yml'
+      - '_assistant/formations-estp.md'
+      - 'outils/assistant_savoir.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: assistant-savoir
+  cancel-in-progress: false
+jobs:
+  savoir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+      - run: python3 outils/assistant_savoir.py
+      - name: Enregistrer si le savoir a changé
+        run: |
+          if git diff --quiet -- _assistant/savoir.md; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _assistant/savoir.md
+          git commit -m "Assistant : savoir du site mis à jour"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,7 +1,8 @@
 // Fonction Supabase « assistant » : le chatbot de l'appli Impact (demande de Timo, 17 déc. 2026).
 // Réservé aux élèves vérifiés (public.est_eleve()). Il répond avec :
 //   - les fiches « Ma scolarité » (table scolarite_fiches, lisible seulement par un élève vérifié) ;
-//   - les infos publiques du site (pages, évènements, offres, entreprises) ;
+//   - le savoir du site et les plaquettes de l'ESTP (dossier _assistant, lu sur GitHub) ;
+//   - la vie de l'école en direct (assos, évènements des assos, Alumni, entreprises, sport), avec les droits de l'élève ;
 //   - l'emploi du temps de L'ÉLÈVE QUI POSE LA QUESTION (fonction agenda, avec ses propres droits), jamais celui d'un autre.
 // Aucune question ni réponse n'est gardée : seul le nombre de questions du jour est compté (supabase/36-assistant.sql).
 // Réglages dans Supabase :
@@ -35,46 +36,98 @@ const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABA
 });
 
 // ---------------------------------------------------------------------
-// Infos publiques du site, relues au plus une fois par heure (même texte d'une question à l'autre : le cache de Claude marche).
+// Savoir du site, relu au plus une fois par heure sur GitHub : le site lui-même est derrière Cloudflare, qui bloque les robots.
+//   - _assistant/savoir.md : interviews, entreprises, offres, évènements du secteur, formations ESTP (outils/assistant_savoir.py) ;
+//   - _assistant/plaquettes.json : les plaquettes de l'ESTP découpées en extraits, pour retrouver le détail utile à chaque question.
 // ---------------------------------------------------------------------
-let siteTexte = '';
-let siteLu = 0;
-const lireJson = async (chemin: string) => {
-  const r = await fetch(SITE + chemin, { signal: AbortSignal.timeout(8000) });
-  if (!r.ok) throw new Error(chemin + ' ' + r.status);
-  return r.json();
-};
-const fr = (v: unknown) => (v && typeof v === 'object' ? (v as Record<string, string>).fr ?? Object.values(v as Record<string, string>)[0] : v) ?? '';
-const infosSite = async () => {
-  if (siteTexte && Date.now() - siteLu < 3600_000) return siteTexte;
-  const [pages, evts, offres, ents] = await Promise.all([
-    lireJson('/recherche.json').catch(() => []),
-    lireJson('/evenements.json').catch(() => []),
-    lireJson('/offres.json').catch(() => []),
-    lireJson('/entreprises.json').catch(() => ({})),
+const DEPOT = 'https://raw.githubusercontent.com/TimotheeImpact/impact-estp-site/main/_assistant/';
+type Extrait = { s: string; t: string; mots?: Map<string, number>; titre?: Set<string> };
+let savoir = '';
+let extraits: Extrait[] = [];
+let savoirLu = 0;
+const sansAccents = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const VIDES = new Set('le la les un une des de du d l et ou a au aux en dans pour par sur avec est sont c ce cette ces qui que quoi quel quelle quels quelles comment combien quand est-ce je tu il elle on nous vous ils mon ma mes ton ta tes son sa ses leur y pas plus ne se t m s n qu j the of and to in is for what how'.split(' '));
+const listeMots = (t: string) => sansAccents(t).split(/[^a-z0-9]+/).filter((m) => m.length > 2 && !VIDES.has(m));
+const motsDe = (t: string) => new Set(listeMots(t));
+const compte = (t: string) => { const c = new Map<string, number>(); for (const m of listeMots(t)) c.set(m, (c.get(m) ?? 0) + 1); return c; };
+const chargerSavoir = async () => {
+  if (savoir && Date.now() - savoirLu < 3600_000) return;
+  const [md, pl] = await Promise.all([
+    fetch(DEPOT + 'savoir.md', { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.text() : Promise.reject(new Error('savoir ' + r.status)))),
+    fetch(DEPOT + 'plaquettes.json', { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('plaquettes ' + r.status)))),
   ]);
-  const aujourdhui = new Date().toISOString().slice(0, 10);
-  const lignes: string[] = [];
-  lignes.push('## Pages du site impactestp.fr (titre | résumé | lien)');
-  for (const p of pages as Array<Record<string, string>>) lignes.push(`- ${p.t} | ${p.s ?? ''} | ${SITE}${p.u}`);
-  lignes.push('', '## Évènements à venir (salons, forums, conférences) : date | titre | ville | lieu | lien');
-  for (const e of evts as Array<Record<string, unknown>>) {
-    if (String(e.fin ?? e.debut) < aujourdhui) continue;
-    lignes.push(`- ${e.debut}${e.fin ? ' au ' + e.fin : ''} | ${fr(e.titre)} | ${e.ville ?? ''} | ${e.lieu ?? ''} | ${e.lien ?? ''}`);
+  savoir = md;
+  extraits = (pl as Extrait[]).map((e) => ({ ...e, mots: compte(e.t), titre: motsDe(e.s) }));
+  savoirLu = Date.now();
+};
+// Les extraits de plaquettes les plus proches de la question : mots en commun (les mots rares comptent plus,
+// un mot répété un peu plus), et bonus quand le mot est dans le titre de la plaquette (ex. « MOGI », « bachelor »).
+const extraitsUtiles = (question: string, n = 5) => {
+  const q = motsDe(question);
+  if (!q.size || !extraits.length) return [];
+  const freq = new Map<string, number>();
+  for (const e of extraits) for (const m of q) if (e.mots!.has(m) || e.titre!.has(m)) freq.set(m, (freq.get(m) ?? 0) + 1);
+  const notes = extraits.map((e) => {
+    let note = 0;
+    for (const m of q) {
+      const idf = Math.log(1 + extraits.length / (freq.get(m) ?? 1));
+      const tf = e.mots!.get(m) ?? 0;
+      if (tf) note += idf * (1 + Math.log(tf));
+      if (e.titre!.has(m)) note += 1.5 * idf;
+    }
+    return { e, note };
+  }).filter((x) => x.note > 2).sort((a, b) => b.note - a.note).slice(0, n);
+  return notes.map((x) => x.e);
+};
+
+// Vie de l'école en direct (assos, leurs évènements, Alumni, entreprises, sport), lue avec les droits de l'élève.
+const heureParis = (iso: string) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+const JOURS = ['', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+// deno-lint-ignore no-explicit-any
+const vieEcole = async (sb: any) => {
+  const maintenant = new Date().toISOString();
+  const limite = new Date(Date.now() + 120 * 86400000).toISOString();
+  const [assos, evts, alumni, ents, sports] = await Promise.all([
+    sb.from('assos').select('id,nom,campus,categorie,description,instagram,site_web,lien_inscription,email,linkedin').eq('active', true).order('nom'),
+    sb.from('assos_evenements').select('titre,debut,fin,lieu,lien,description,places,prix,asso_id').eq('statut', 'publie').gte('debut', maintenant).lte('debut', limite).order('debut').limit(80),
+    sb.from('alumni_evenements').select('titre,debut,lieu,groupe,lien').gte('debut', maintenant).lte('debut', limite).order('debut').limit(40),
+    sb.from('entreprises_evenements').select('titre,debut,lieu,lien,description,entreprise_id').eq('statut', 'publie').gte('debut', maintenant).lte('debut', limite).order('debut').limit(40),
+    sb.from('sports').select('nom,asso_id,sports_creneaux(jour,debut,fin,lieu)').order('nom'),
+  ]);
+  const nomAsso = new Map<string, string>(((assos.data ?? []) as Array<Record<string, string>>).map((a) => [a.id, a.nom]));
+  const coupe = (t: unknown, n: number) => { const x = String(t ?? '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n) + '…' : x; };
+  const l: string[] = [];
+  l.push('## Évènements des assos de l\'ESTP à venir (date | asso | titre | lieu | infos)');
+  for (const e of (evts.data ?? []) as Array<Record<string, unknown>>) {
+    l.push(`- ${heureParis(String(e.debut))} | ${nomAsso.get(String(e.asso_id)) ?? e.asso_id} | ${e.titre} | ${e.lieu ?? ''}${e.prix ? ' | ' + e.prix + ' €' : ''}${e.places ? ' | ' + e.places + ' places' : ''}${e.lien ? ' | ' + e.lien : ''}${e.description ? ' | ' + coupe(e.description, 240) : ''}`);
   }
-  lignes.push('', '## Offres de stage et d\'emploi publiées sur Impact (toutes sur ' + SITE + '/stages/) : entreprise | poste | type | lieu');
-  for (const o of offres as Array<Record<string, unknown>>) lignes.push(`- ${o.entreprise ?? ''} | ${fr(o.titre)} | ${o.type ?? ''} | ${o.lieu ?? ''}`);
-  lignes.push('', '## Entreprises présentées sur le site (fiche : ' + SITE + '/entreprises/<id>/)');
-  for (const [id, nom] of Object.entries(ents as Record<string, string>)) lignes.push(`- ${nom} (${id})`);
-  siteTexte = lignes.join('\n');
-  siteLu = Date.now();
-  return siteTexte;
+  if (!(evts.data ?? []).length) l.push('(Aucun évènement d\'asso publié pour l\'instant.)');
+  l.push('', `## Évènements ESTP Alumni à venir (réservés aux élèves)`);
+  for (const e of (alumni.data ?? []) as Array<Record<string, unknown>>) l.push(`- ${heureParis(String(e.debut))} | ${e.titre} | ${e.groupe ?? ''} | ${e.lieu ?? ''}${e.lien ? ' | ' + e.lien : ''}`);
+  l.push('', '## Évènements proposés par des entreprises aux élèves');
+  for (const e of (ents.data ?? []) as Array<Record<string, unknown>>) l.push(`- ${heureParis(String(e.debut))} | ${e.entreprise_id} | ${e.titre} | ${e.lieu ?? ''}${e.lien ? ' | ' + e.lien : ''}${e.description ? ' | ' + coupe(e.description, 200) : ''}`);
+  l.push('', `## Associations de l'ESTP (page ${SITE}/assos/ ; nom | campus | catégorie | description | contacts)`);
+  for (const a of (assos.data ?? []) as Array<Record<string, unknown>>) {
+    const liens = ['instagram', 'site_web', 'lien_inscription', 'linkedin', 'email'].map((k) => a[k]).filter(Boolean).join(' ');
+    l.push(`- ${a.nom} | ${a.campus ?? ''} | ${a.categorie ?? ''} | ${coupe(a.description, 180)}${liens ? ' | ' + liens : ''}`);
+  }
+  const sp = (sports.data ?? []) as Array<Record<string, unknown>>;
+  if (sp.length) {
+    l.push('', '## Sports et créneaux d\'entraînement');
+    for (const s of sp) {
+      const cr = ((s.sports_creneaux ?? []) as Array<Record<string, unknown>>).map((c) => `${JOURS[Number(c.jour)] ?? c.jour} ${String(c.debut ?? '').slice(0, 5)}-${String(c.fin ?? '').slice(0, 5)}${c.lieu ? ' (' + c.lieu + ')' : ''}`).join(', ');
+      l.push(`- ${s.nom} (${nomAsso.get(String(s.asso_id)) ?? ''})${cr ? ' : ' + cr : ''}`);
+    }
+  }
+  for (const r of [assos, evts, alumni, ents, sports]) if (r.error) console.warn('assistant : vie école', r.error.message);
+  return l.join('\n');
 };
 
 const CONSIGNES = `Tu es l'Assistant de l'appli Impact ESTP, le média étudiant de la construction et de l'énergie. Tu réponds aux élèves de l'ESTP sur leur scolarité, la vie à l'école, les stages, les évènements et ce que propose Impact.
 
 Comment répondre :
-- Appuie-toi d'abord sur les fiches « Ma scolarité » et les infos du site données plus bas, puis sur l'emploi du temps de l'élève s'il est fourni. Quand une info vient d'une fiche ou d'une page, donne le lien.
+- Tu connais tout le contenu du site Impact (interviews, entreprises, offres, évènements), la vie de l'école en direct (assos, leurs évènements, Alumni, sport), les formations de l'ESTP (plaquettes officielles, avec l'accord de l'école), les fiches « Ma scolarité » et l'emploi du temps de l'élève : tout est plus bas. Cherche bien dedans avant de dire que tu ne sais pas. Quand une info vient d'une page, donne le lien.
+- Tu ne lis pas LinkedIn, Instagram ou YouTube en direct : pour les dernières publications, donne le lien du compte (Impact ou asso).
 - Si la réponse n'y est pas, dis-le simplement et oriente l'élève vers le bon service (contacts des fiches) ou vers la bulle « Une question ? » de l'appli, où l'équipe Impact répond. N'invente jamais une date, un nom, un lien, une règle ou un chiffre.
 - Pour une règle de scolarité importante (examens, absences, diplôme, argent), rappelle que la scolarité de l'école fait foi.
 - Réponds court et clair, comme un grand frère ou une grande sœur bien informé(e) : quelques phrases, une liste si ça aide. Tutoie l'élève.
@@ -157,14 +210,19 @@ Deno.serve(async (req) => {
   if (errN) { console.warn('assistant : compteur', errN.message); return repondre({ erreur: 'base' }, 500, h); }
   if (n === null) return repondre({ erreur: 'plafond', max: MAX_PAR_JOUR }, 429, h);
 
-  const [site, fiches, edt] = await Promise.all([
-    infosSite().catch(() => ''),
+  const derniere = messages[messages.length - 1].content;
+  const avant = messages.length > 2 ? messages[messages.length - 3].content : '';
+  const [, vie, fiches, edt] = await Promise.all([
+    chargerSavoir().catch((e) => console.warn('assistant : savoir', String(e))),
+    vieEcole(sb).catch((e) => { console.warn('assistant : vie école', String(e)); return ''; }),
     sb.from('scolarite_fiches').select('id,rubrique,titre,contenu,liens,source,maj,campus').order('ordre').order('id')
       .then(({ data, error }) => (error ? [] : data ?? [])),
     emploiDuTemps(auth),
   ]);
 
   const maintenant = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'full', timeStyle: 'short' }).format(new Date());
+  const utiles = extraitsUtiles(avant + ' ' + derniere);
+  const extraitsTexte = utiles.length ? '\n\n## Extraits des plaquettes officielles de l\'ESTP utiles pour cette question\n' + utiles.map((e) => `### ${e.s}\n${e.t}`).join('\n\n') : '';
   try {
     const reponse = await anthropic.beta.messages.create({
       model: MODELE,
@@ -173,10 +231,12 @@ Deno.serve(async (req) => {
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       system: [
-        // Partie stable (consignes + fiches + site) : mise en cache d'une question à l'autre.
-        { type: 'text', text: `${CONSIGNES}\n\n${texteFiches(fiches as Array<Record<string, unknown>>)}\n\n${site}`, cache_control: { type: 'ephemeral' } },
-        // Partie propre à cette question : date, langue, emploi du temps de l'élève.
-        { type: 'text', text: `Nous sommes le ${maintenant} (heure de Paris). Réponds en ${langue}.${edt ? `\n\n## Emploi du temps de l'élève qui te parle (14 prochains jours)\n${edt}` : ''}` },
+        // Partie stable (consignes + savoir du site + fiches) : mise en cache d'une question à l'autre.
+        { type: 'text', text: `${CONSIGNES}\n\n${savoir}\n\n${texteFiches(fiches as Array<Record<string, unknown>>)}`, cache_control: { type: 'ephemeral' } },
+        // Vie de l'école en direct : change peu, en cache aussi.
+        { type: 'text', text: vie || '(Vie de l\'école indisponible pour le moment.)', cache_control: { type: 'ephemeral' } },
+        // Partie propre à cette question : date, langue, emploi du temps, extraits de plaquettes utiles.
+        { type: 'text', text: `Nous sommes le ${maintenant} (heure de Paris). Réponds en ${langue}.${edt ? `\n\n## Emploi du temps de l'élève qui te parle (14 prochains jours)\n${edt}` : ''}${extraitsTexte}` },
       ],
       messages,
     });
@@ -189,7 +249,7 @@ Deno.serve(async (req) => {
       ? bloc[1].split('\n').map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter((l) => l && l.length <= 90).slice(0, 3)
       : [];
     const texte = (bloc ? brut.slice(0, bloc.index) : brut).trim();
-    console.log('assistant : ok', JSON.stringify({ in: reponse.usage.input_tokens, cache: reponse.usage.cache_read_input_tokens, out: reponse.usage.output_tokens }));
+    console.log('assistant : ok', JSON.stringify({ in: reponse.usage.input_tokens, cache: reponse.usage.cache_read_input_tokens, ecrit: reponse.usage.cache_creation_input_tokens, out: reponse.usage.output_tokens, extraits: utiles.length }));
     return repondre({ texte, suggestions, restant: MAX_PAR_JOUR - n }, 200, h);
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return repondre({ erreur: 'occupe' }, 503, h);
