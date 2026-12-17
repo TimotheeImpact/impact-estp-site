@@ -2441,4 +2441,7 @@ parcours:
   niveau2: "Nível exame"
   annales: "Exames {a}"
   reprendre: "Continuar"
+  classement: "Classificação"
+  tous: "Todos"
+  pts: "{n} pts"
   semestre_vide: "Em breve"

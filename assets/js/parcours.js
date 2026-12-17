@@ -204,6 +204,56 @@
     dessiner();
     racine.appendChild(sec);
   };
+  // Classement : podium par pseudo, mon cursus ou tous ; points des parcours et des jeux.
+  var classement = function (zone, choix) {
+    var IP = window.ImpactPoints;
+    if (!IP || !IP.connecte()) return;
+    var tousCursus = !choix;
+    var dessiner = function (l) {
+      zone.replaceChildren();
+      if (!l || !l.length) { zone.hidden = true; return; }
+      zone.hidden = false;
+      var tete = mk('div', 'pc-classement-tete');
+      tete.appendChild(mk('h2', 'pc-section-t', tx('classement')));
+      if (choix) {
+        var bas = mk('div', 'pc-puces pc-classement-choix');
+        [[false, cursusData[choix.cursus] ? cursusData[choix.cursus].classe : ''], [true, tx('tous')]].forEach(function (o) {
+          var b = bouton('pc-puce', o[1]);
+          b.setAttribute('aria-pressed', String(tousCursus === o[0]));
+          b.addEventListener('click', function () { tousCursus = o[0]; charger(); });
+          bas.appendChild(b);
+        });
+        tete.appendChild(bas);
+      }
+      zone.appendChild(tete);
+      var podium = mk('ol', 'pc-podium');
+      [1, 0, 2].forEach(function (i) {
+        var x = l.filter(function (y) { return Number(y.rang) <= 3; })[i];
+        if (!x) return;
+        var li = mk('li', 'pc-podium-' + (i + 1) + (x.moi ? ' moi' : ''));
+        li.appendChild(mk('span', 'pc-podium-medaille', ['🥇', '🥈', '🥉'][Math.min(2, Number(x.rang) - 1)]));
+        li.appendChild(mk('span', 'pc-podium-nom', x.pseudo));
+        li.appendChild(mk('span', 'pc-podium-pts', tx('pts', { n: x.points })));
+        li.appendChild(mk('span', 'pc-podium-marche'));
+        podium.appendChild(li);
+      });
+      zone.appendChild(podium);
+      var reste = l.filter(function (y) { return Number(y.rang) > 3; });
+      if (reste.length) {
+        var ol = mk('ol', 'pc-rangs');
+        reste.forEach(function (x) {
+          var li = mk('li', x.moi ? 'moi' : '');
+          li.appendChild(mk('span', 'pc-rang', String(x.rang)));
+          li.appendChild(mk('span', 'pc-rang-nom', x.pseudo));
+          li.appendChild(mk('span', 'pc-rang-pts', tx('pts', { n: x.points })));
+          ol.appendChild(li);
+        });
+        zone.appendChild(ol);
+      }
+    };
+    var charger = function () { IP.top(tousCursus || !choix ? '' : choix.cursus).then(dessiner); };
+    charger();
+  };
   var reprendre = function () {
     var s = lireLs(DERNIER) || '';
     if (!visible(s)) return;
@@ -225,6 +275,10 @@
     racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
     var choix = lireCursus();
     if (choix) partiels(choix);
+    var zoneClassement = mk('section', 'pc-section pc-classement');
+    zoneClassement.hidden = true;
+    racine.appendChild(zoneClassement);
+    classement(zoneClassement, choix);
     var cours = mk('section', 'pc-section');
     cours.appendChild(mk('h2', 'pc-section-t', tx('mes_cours')));
     var zone = mk('div', 'pc-zone-cours');
@@ -544,6 +598,8 @@
       prog.xp += gagne + bonus;
       prog.fait[m.id] = true;
       sauver();
+      // Classement : les XP comptent aussi en points (supabase/38-classement.sql).
+      if (window.ImpactPoints) window.ImpactPoints.ajouter('parcours', gagne + bonus);
       pbr.style.width = '100%';
       var f = mk('div', 'pc-l-fin');
       f.appendChild(mk('p', 'pc-l-fin-badge', '🏅'));

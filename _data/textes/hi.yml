@@ -2441,4 +2441,7 @@ parcours:
   niveau2: "परीक्षा स्तर"
   annales: "पिछले पेपर {a}"
   reprendre: "जारी रखो"
+  classement: "लीडरबोर्ड"
+  tous: "सभी"
+  pts: "{n} अंक"
   semestre_vide: "जल्द आ रहा है"

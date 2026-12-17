@@ -2226,4 +2226,7 @@ parcours:
   niveau2: "Exam level"
   annales: "Past papers {a}"
   reprendre: "Resume"
+  classement: "Leaderboard"
+  tous: "All"
+  pts: "{n} pts"
   semestre_vide: "Coming soon"

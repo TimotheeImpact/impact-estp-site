@@ -2216,4 +2216,7 @@ parcours:
   niveau2: "Niveau partiel"
   annales: "Annales {a}"
   reprendre: "Reprendre"
+  classement: "Classement"
+  tous: "Tous"
+  pts: "{n} pts"
   semestre_vide: "Bientôt"

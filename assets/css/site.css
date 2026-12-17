@@ -3408,6 +3408,25 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .pc-filtres { display: flex; gap: 8px; margin: 0 0 10px; }
 .pc-filtre { flex: 1 1 0; min-width: 0; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--sheet); color: inherit; font: 600 .9rem/1.2 var(--font-display); }
 .pc-niveaux { justify-content: center; margin: -4px 0 6px; }
+.pc-classement-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pc-classement-choix { padding: 0; }
+.pc-classement-choix .pc-puce { padding: 6px 12px; font-size: .82rem; }
+.pc-podium { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin: 6px 0 12px; padding: 0; list-style: none; }
+.pc-podium li { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.pc-podium-medaille { font-size: 1.8rem; line-height: 1.1; }
+.pc-podium-nom { max-width: 100%; font: 700 .92rem/1.2 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-podium-pts { color: var(--ink-soft); font-size: .8rem; }
+.pc-podium-marche { width: 100%; margin-top: 6px; border-radius: 12px 12px 4px 4px; background: var(--brand-tint, rgba(127,127,127,.18)); }
+.pc-podium-1 .pc-podium-marche { height: 64px; background: var(--leaf); }
+.pc-podium-2 .pc-podium-marche { height: 44px; }
+.pc-podium-3 .pc-podium-marche { height: 30px; }
+.pc-podium li.moi .pc-podium-nom, .pc-rangs li.moi { color: var(--leaf-ink, var(--leaf)); }
+.pc-rangs { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pc-rangs li { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); }
+.pc-rangs li.moi { border-color: var(--leaf); }
+.pc-rang { font-weight: 800; color: var(--ink-soft); }
+.pc-rang-nom { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-rang-pts { color: var(--ink-soft); font-size: .85rem; }
 @media (prefers-reduced-motion: reduce) { .pc-reprendre { animation: none; } }
 .pc-puces { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
 .pc-puce { flex: none; padding: 8px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sheet); color: inherit; font: 600 0.9rem/1.2 var(--font-display); cursor: pointer; }

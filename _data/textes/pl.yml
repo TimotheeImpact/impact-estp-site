@@ -2441,4 +2441,7 @@ parcours:
   niveau2: "Poziom egzaminu"
   annales: "Egzaminy {a}"
   reprendre: "Wznów"
+  classement: "Ranking"
+  tous: "Wszyscy"
+  pts: "{n} pkt"
   semestre_vide: "Wkrótce"

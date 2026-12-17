@@ -2226,4 +2226,7 @@ parcours:
   niveau2: "Livello esame"
   annales: "Esami {a}"
   reprendre: "Riprendi"
+  classement: "Classifica"
+  tous: "Tutti"
+  pts: "{n} pt"
   semestre_vide: "Presto"

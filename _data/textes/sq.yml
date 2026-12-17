@@ -2441,4 +2441,7 @@ parcours:
   niveau2: "Niveli i provimit"
   annales: "Provimet {a}"
   reprendre: "Vazhdo"
+  classement: "Renditja"
+  tous: "Të gjithë"
+  pts: "{n} pikë"
   semestre_vide: "Së shpejti"

@@ -2227,4 +2227,7 @@ parcours:
   niveau2: "Prüfungsniveau"
   annales: "Altklausuren {a}"
   reprendre: "Weiter"
+  classement: "Rangliste"
+  tous: "Alle"
+  pts: "{n} Pkt."
   semestre_vide: "Bald"

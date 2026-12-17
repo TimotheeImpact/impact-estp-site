@@ -2441,4 +2441,7 @@ parcours:
   niveau2: "Sınav seviyesi"
   annales: "Geçmiş sınavlar {a}"
   reprendre: "Devam et"
+  classement: "Sıralama"
+  tous: "Tümü"
+  pts: "{n} puan"
   semestre_vide: "Yakında"
