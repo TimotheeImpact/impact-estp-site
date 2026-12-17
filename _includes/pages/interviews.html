@@ -16,8 +16,8 @@
     {%- if nb_venir > 0 or nb_prod > 0 %}
     <div class="filters" role="group" aria-label="{{ t.interviews.statut_aria }}" data-group="statut">
       <span class="label">{{ t.interviews.statut }}</span>
-      <button type="button" aria-pressed="true" data-filter="all">{{ t.interviews.toutes }}</button>
-      <button type="button" aria-pressed="false" data-filter="publiee">{{ t.interviews.publiees }}</button>
+      <button type="button" aria-pressed="false" data-filter="all">{{ t.interviews.toutes }}</button>
+      <button type="button" aria-pressed="true" data-filter="publiee">{{ t.interviews.publiees }}</button>
       {%- if nb_prod > 0 %}<button type="button" aria-pressed="false" data-filter="post-prod">{{ t.carte.post_prod }}</button>{% endif %}
       {%- if nb_venir > 0 %}<button type="button" aria-pressed="false" data-filter="a-venir">{{ t.carte.a_venir }}</button>{% endif %}
     </div>
@@ -43,10 +43,10 @@
       {%- endfor %}
     </div>
   </div>
-  <p class="count" id="count" aria-live="polite" data-un="{{ t.interviews.interview_1 }}" data-plusieurs="{{ t.interviews.interview_n }}" data-aucune="{{ t.interviews.aucune }}" data-tous-statuts="{{ t.interviews.tous_statuts }}">{{ interviews.size }} {% if interviews.size > 1 %}{{ t.interviews.interview_n }}{% else %}{{ t.interviews.interview_1 }}{% endif %}</p>
+  <p class="count" id="count" aria-live="polite" data-un="{{ t.interviews.interview_1 }}" data-plusieurs="{{ t.interviews.interview_n }}" data-aucune="{{ t.interviews.aucune }}" data-tous-statuts="{{ t.interviews.tous_statuts }}">{%- assign nb_pub = interviews.size | minus: nb_venir | minus: nb_prod %}{{ nb_pub }} {% if nb_pub > 1 %}{{ t.interviews.interview_n }}{% else %}{{ t.interviews.interview_1 }}{% endif %}</p>
   <div class="grid" id="cards">
     {%- for i in interviews %}
-    {% include interview-card.html item=i %}
+    {% include interview-card.html item=i cacher=true %}
     {%- endfor %}
   </div>
   {%- if site.youtube != "" %}

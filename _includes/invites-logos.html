@@ -8,7 +8,7 @@
     <li>
       {%- if fiche %}<a href="{{ fiche.url | relative_url }}" title="{{ e.nom }}">{% endif -%}
       {%- if e.logo and e.logo != "" -%}
-      <img src="{{ '/assets/img/logos/' | append: e.logo | relative_url }}" alt="{{ e.nom }}">
+      <img src="{{ '/assets/img/logos/' | append: e.logo | relative_url }}" alt="{{ e.nom }}" loading="lazy" decoding="async">
       {%- else -%}
       <span class="logo-name">{{ e.nom }}</span>
       {%- endif -%}

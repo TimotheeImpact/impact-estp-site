@@ -17,7 +17,7 @@
   {%- assign _derniere = site.interviews | where_exp: "x", "x.youtube != ''" | sort: "numero" | last -%}
   {%- if _derniere.slug == i.slug -%}{%- assign nouveau_fin = i.date_publication | date: "%s" | plus: 2592000 | date: "%Y-%m-%d" -%}{%- endif -%}
 {%- endif -%}
-<a class="card" href="{{ tr.url | relative_url }}" data-theme-tag="{{ i.theme }}{% if i.studio %} studio{% endif %}" data-langue="{{ langue }}" data-statut="{{ statut }}">
+<a class="card" href="{{ tr.url | relative_url }}" data-theme-tag="{{ i.theme }}{% if i.studio %} studio{% endif %}" data-langue="{{ langue }}" data-statut="{{ statut }}"{% if include.cacher and statut != "publiee" %} hidden{% endif %}>
   <div class="thumb{% if statut != "publiee" %} upcoming{% endif %}">
     {%- if ytid != "" %}
     <img src="https://i.ytimg.com/vi/{{ ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" loading="lazy" width="480" height="360">
