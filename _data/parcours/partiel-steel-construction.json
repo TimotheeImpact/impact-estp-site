@@ -1,0 +1,335 @@
+{
+ "slug": "partiel-steel-construction",
+ "type": "partiel",
+ "cursus": "ce2",
+ "semestre": "S7",
+ "matiere": "steel-construction",
+ "titre": "Steel construction exam",
+ "sous_titre": "Tension, buckling, bending and lateral-torsional buckling (Eurocode 3)",
+ "annales": [
+  "2024-25",
+  "2025-26"
+ ],
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Exam revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🔩",
+  "nom": "Eurocode 3 ready"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 50,
+   "nom": "On track"
+  },
+  {
+   "xp": 110,
+   "nom": "Exam ready"
+  },
+  {
+   "xp": 170,
+   "nom": "Top of the class"
+  }
+ ],
+ "modules": [
+  {
+   "id": "tension",
+   "niveau": 1,
+   "emoji": "🪢",
+   "titre": "Members in tension",
+   "badge": "Pulled tight",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "A member in tension is checked twice: the gross section must not yield, and the net section (where the bolt holes are) must not break. Nt,Rd is the smaller of the two."
+    },
+    {
+     "type": "qcm",
+     "question": "Which formula gives the plastic resistance of the gross section?",
+     "choix": [
+      "A · fy / γM0",
+      "0.9 · Anet · fu / γM2",
+      "χ · A · fy / γM1",
+      "Wpl · fy / γM0"
+     ],
+     "bonne": 0,
+     "explication": "γM0 = 1.0. The net section uses 0.9 · Anet · fu / γM2 with γM2 = 1.25."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Bolt holes reduce the area that carries the force, so they can govern the design of a connection plate.",
+     "vrai": true,
+     "explication": "Anet = gross area minus the holes along the failure line."
+    },
+    {
+     "type": "qcm",
+     "question": "A tie has A = 3,000 mm² in S235. What is Npl,Rd?",
+     "choix": [
+      "705 kN",
+      "1,065 kN",
+      "235 kN",
+      "70.5 kN"
+     ],
+     "bonne": 0,
+     "explication": "3,000 × 235 = 705,000 N = 705 kN (γM0 = 1.0)."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Section class (1 to 4) matters for a member in pure tension.",
+     "vrai": false,
+     "explication": "Classes describe local buckling in compression. In tension, the full section works."
+    }
+   ]
+  },
+  {
+   "id": "compression",
+   "niveau": 1,
+   "emoji": "🏛️",
+   "titre": "Columns and buckling",
+   "badge": "Stands straight",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "A slender member in compression fails by buckling long before the steel yields. Eurocode 3 reduces the resistance with a factor χ ≤ 1: Nb,Rd = χ · A · fy / γM1."
+    },
+    {
+     "type": "qcm",
+     "question": "A bar pinned at both ends is 6.5 m long. What is its buckling length?",
+     "choix": [
+      "6.5 m",
+      "3.25 m",
+      "13 m",
+      "4.55 m"
+     ],
+     "bonne": 0,
+     "explication": "Pinned–pinned: Lcr = L. Fixed–fixed would give 0.5 L, a cantilever 2 L."
+    },
+    {
+     "type": "qcm",
+     "question": "Around which axis does an H-section usually buckle first?",
+     "choix": [
+      "The weak axis z–z",
+      "The strong axis y–y",
+      "Both at the same time",
+      "Neither, H-sections don't buckle"
+     ],
+     "bonne": 0,
+     "explication": "Iz is much smaller than Iy, so the critical force is lower around z–z, unless z–z is braced."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each term with its meaning.",
+     "paires": [
+      [
+       "Ncr",
+       "Euler critical force π²EI / Lcr²"
+      ],
+      [
+       "λ̄",
+       "Non-dimensional slenderness"
+      ],
+      [
+       "χ",
+       "Reduction factor for buckling"
+      ],
+      [
+       "Curve a, b, c, d",
+       "Imperfection level of the section"
+      ]
+     ],
+     "explication": "Higher slenderness → smaller χ → lower resistance."
+    },
+    {
+     "type": "qcm",
+     "question": "A column fails the buckling check. Which fix works best?",
+     "choix": [
+      "Add a restraint at mid-height",
+      "Paint it",
+      "Use a lower steel grade",
+      "Make it longer"
+     ],
+     "bonne": 0,
+     "explication": "Halving the buckling length multiplies Ncr by 4. A bigger or hollow section also works."
+    }
+   ]
+  },
+  {
+   "id": "bending",
+   "niveau": 1,
+   "emoji": "🌉",
+   "titre": "Beams: bending and shear",
+   "badge": "Bends, doesn't break",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "A beam is checked in shear (Vpl,Rd = Av · fy / √3 / γM0) and in bending (Mc,Rd = W · fy / γM0). Class 1 and 2 sections use Wpl, class 3 uses Wel, class 4 uses Weff."
+    },
+    {
+     "type": "qcm",
+     "question": "Simply supported beam, uniform load q, span L. Where is the bending moment the largest?",
+     "choix": [
+      "At mid-span: qL²/8",
+      "At the supports: qL/2",
+      "At mid-span: qL/2",
+      "At the supports: qL²/8"
+     ],
+     "bonne": 0,
+     "explication": "Moment is max at mid-span (qL²/8). Shear is max at the supports (qL/2)."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match the section class with its modulus.",
+     "paires": [
+      [
+       "Class 1 or 2",
+       "Wpl (plastic)"
+      ],
+      [
+       "Class 3",
+       "Wel (elastic)"
+      ],
+      [
+       "Class 4",
+       "Weff (effective)"
+      ]
+     ],
+     "explication": "The more slender the plates, the less of the section you can use."
+    },
+    {
+     "type": "vf",
+     "affirmation": "The shear area Av of an I-section is mostly the web.",
+     "vrai": true,
+     "explication": "The web carries the shear, the flanges carry most of the bending."
+    },
+    {
+     "type": "qcm",
+     "question": "What does ε = √(235 / fy) do in section classification?",
+     "choix": [
+      "Adapts the c/t limits to the steel grade",
+      "Gives the safety factor",
+      "Measures the beam deflection",
+      "Converts kN into MPa"
+     ],
+     "bonne": 0,
+     "explication": "Higher grade → smaller ε → plates become class 3 or 4 sooner."
+    }
+   ]
+  },
+  {
+   "id": "examen-hangar",
+   "niveau": 2,
+   "emoji": "🏭",
+   "titre": "Exam style: the hangar",
+   "badge": "Hangar checked",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Typical exam: an industrial hangar. A truss diagonal in tension, a facade bar in compression, and a wind beam in bending. Same method every time: load → internal force → resistance → ratio ≤ 1."
+    },
+    {
+     "type": "qcm",
+     "question": "Wind pressure 1.12 kN/m², bars every 6.2 m. What is the line load on one bar before ULS factors?",
+     "choix": [
+      "6.94 kN/m",
+      "1.12 kN/m",
+      "5.54 kN/m",
+      "69.4 kN/m"
+     ],
+     "bonne": 0,
+     "explication": "q = pressure × spacing = 1.12 × 6.2 ≈ 6.94 kN/m. At ULS, wind takes × 1.5 → 10.4 kN/m."
+    },
+    {
+     "type": "qcm",
+     "question": "Same bar: ULS load 10.4 kN/m, span 14 m. Max bending moment?",
+     "choix": [
+      "≈ 255 kN·m",
+      "≈ 73 kN·m",
+      "≈ 1,020 kN·m",
+      "≈ 146 kN·m"
+     ],
+     "bonne": 0,
+     "explication": "M = qL²/8 = 10.4 × 196 / 8 ≈ 255 kN·m. Shear: V = qL/2 ≈ 73 kN."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Put the steps of a buckling check in order.",
+     "elements": [
+      "Find the buckling length Lcr",
+      "Compute Ncr and the slenderness λ̄",
+      "Pick the buckling curve and read χ",
+      "Compute Nb,Rd = χ · A · fy / γM1",
+      "Compare NEd / Nb,Rd ≤ 1"
+     ],
+     "explication": "The curve depends on the section shape, its proportions and the axis."
+    },
+    {
+     "type": "vf",
+     "affirmation": "If the bending check passes without lateral-torsional buckling, the beam is always fine.",
+     "vrai": false,
+     "explication": "A long beam with an unrestrained compression flange can still twist sideways: check Mb,Rd = χLT · W · fy / γM1."
+    }
+   ]
+  },
+  {
+   "id": "examen-ltb",
+   "niveau": 2,
+   "emoji": "🌀",
+   "titre": "Exam style: lateral-torsional buckling",
+   "badge": "Twist-proof",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Lateral-torsional buckling: the compressed flange of a beam buckles sideways and the section twists. It depends on the unrestrained length between lateral supports."
+    },
+    {
+     "type": "qcm",
+     "question": "A plate girder has lateral restraints at both ends and at mid-span. What length do you use for LTB?",
+     "choix": [
+      "Half the span",
+      "The full span",
+      "Twice the span",
+      "The section height"
+     ],
+     "bonne": 0,
+     "explication": "Each segment between restraints buckles on its own."
+    },
+    {
+     "type": "qcm",
+     "question": "Which change does NOT help against lateral-torsional buckling?",
+     "choix": [
+      "Applying the load on the top flange",
+      "Adding lateral restraints",
+      "Using a wider compression flange",
+      "Bracing the top flange to the roof"
+     ],
+     "bonne": 0,
+     "explication": "A load on the top flange is destabilising. Loads at the shear centre or below are better."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A column of class 4 in compression uses its effective area Aeff, but in tension it uses its full area A.",
+     "vrai": true,
+     "explication": "Local buckling only happens in compression."
+    },
+    {
+     "type": "qcm",
+     "question": "What should you write when a check fails in the exam?",
+     "choix": [
+      "A concrete fix: bigger section, restraint or better grade",
+      "Nothing, the answer is just 'no'",
+      "That Eurocode 3 is wrong",
+      "Change the load"
+     ],
+     "bonne": 0,
+     "explication": "Questions like 'What suggestions do you have?' give easy points: propose and justify a fix."
+    }
+   ]
+  }
+ ]
+}

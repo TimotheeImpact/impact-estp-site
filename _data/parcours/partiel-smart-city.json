@@ -1,0 +1,229 @@
+{
+ "slug": "partiel-smart-city",
+ "type": "partiel",
+ "cursus": "ce2",
+ "semestre": "S7",
+ "matiere": "smart-city",
+ "titre": "Smart city exam",
+ "sous_titre": "Definitions, dimensions, IoT, big data and KPIs",
+ "annales": [
+  "2025-26"
+ ],
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Exam revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🏙️",
+  "nom": "Smart city expert"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 50,
+   "nom": "On track"
+  },
+  {
+   "xp": 110,
+   "nom": "Exam ready"
+  },
+  {
+   "xp": 170,
+   "nom": "Top of the class"
+  }
+ ],
+ "modules": [
+  {
+   "id": "definitions",
+   "niveau": 1,
+   "emoji": "💡",
+   "titre": "What is a smart city",
+   "badge": "City thinker",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "A smart city uses data and digital technology to improve services, quality of life and sustainability, with citizens involved."
+    },
+    {
+     "type": "paires",
+     "consigne": "Complete Giffinger's six dimensions.",
+     "paires": [
+      [
+       "Smart economy",
+       "Innovation and competitiveness"
+      ],
+      [
+       "Smart people",
+       "Skills, education, openness"
+      ],
+      [
+       "Smart governance",
+       "Participation, transparency"
+      ],
+      [
+       "Smart mobility",
+       "Transport and ICT access"
+      ],
+      [
+       "Smart environment",
+       "Resources and pollution"
+      ],
+      [
+       "Smart living",
+       "Quality of life, health, safety"
+      ]
+     ],
+     "explication": "Six dimensions: economy, people, governance, mobility, environment, living."
+    },
+    {
+     "type": "qcm",
+     "question": "Which is a focus area of smart governance?",
+     "choix": [
+      "Open data and citizen participation",
+      "Car speed",
+      "Building height",
+      "Concrete strength"
+     ],
+     "bonne": 0,
+     "explication": "Also e-services and transparent decisions."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A smart city is only about technology.",
+     "vrai": false,
+     "explication": "Objectives: sustainability, efficiency, quality of life and citizen participation."
+    }
+   ]
+  },
+  {
+   "id": "donnees",
+   "niveau": 1,
+   "emoji": "📡",
+   "titre": "IoT, sensors and big data",
+   "badge": "Data driven",
+   "etapes": [
+    {
+     "type": "qcm",
+     "question": "What is the Internet of Things (IoT)?",
+     "choix": [
+      "Physical objects with sensors connected to share data",
+      "A social network for cities",
+      "A type of 5G antenna",
+      "A city website"
+     ],
+     "bonne": 0,
+     "explication": "Characteristics: connectivity, sensing, data, automation."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match the sensor with what it measures.",
+     "paires": [
+      [
+       "Air quality sensor",
+       "Pollution (NO₂, particles)"
+      ],
+      [
+       "Smart meter",
+       "Water or energy use"
+      ],
+      [
+       "Parking sensor",
+       "Free spaces"
+      ],
+      [
+       "Acoustic sensor",
+       "Noise levels"
+      ]
+     ],
+     "explication": "A sensor turns a physical quantity into a signal."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each V of big data with its meaning.",
+     "paires": [
+      [
+       "Volume",
+       "Huge amounts of data"
+      ],
+      [
+       "Velocity",
+       "Data arriving fast, often in real time"
+      ],
+      [
+       "Variety",
+       "Many formats: text, images, sensors"
+      ],
+      [
+       "Veracity",
+       "How reliable the data is"
+      ],
+      [
+       "Value",
+       "What the data is useful for"
+      ]
+     ],
+     "explication": "The 5 Vs: volume, velocity, variety, veracity, value."
+    },
+    {
+     "type": "qcm",
+     "question": "Leading vs lagging KPI: which one is leading?",
+     "choix": [
+      "Number of bike lanes being built",
+      "CO₂ emissions last year",
+      "Accidents last month",
+      "Last year's energy bill"
+     ],
+     "bonne": 0,
+     "explication": "Leading KPIs predict results. Lagging KPIs measure outcomes after the fact."
+    }
+   ]
+  },
+  {
+   "id": "examen",
+   "niveau": 2,
+   "emoji": "📝",
+   "titre": "Exam style: short answers",
+   "badge": "Ready to write",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "The paper is only short open questions (11 questions, 20 points). Give the number of items asked, no more: '4 items' means 4 clear bullet points."
+    },
+    {
+     "type": "qcm",
+     "question": "'What are the objectives of a smart city? (4 items)'. Best answer?",
+     "choix": [
+      "Sustainability, efficiency of services, quality of life, citizen participation",
+      "Build towers, add screens, more cars, more data",
+      "Only security",
+      "Only lower taxes"
+     ],
+     "bonne": 0,
+     "explication": "Short, distinct items. One line each."
+    },
+    {
+     "type": "vf",
+     "affirmation": "'Smart people' is about skills, education, lifelong learning and openness.",
+     "vrai": true,
+     "explication": "Also creativity and participation in public life."
+    },
+    {
+     "type": "qcm",
+     "question": "Which is NOT one of the 5 Vs of big data?",
+     "choix": [
+      "Visibility",
+      "Velocity",
+      "Veracity",
+      "Value"
+     ],
+     "bonne": 0,
+     "explication": "Volume, velocity, variety, veracity, value."
+    }
+   ]
+  }
+ ]
+}
