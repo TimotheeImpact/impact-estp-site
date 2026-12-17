@@ -66,11 +66,16 @@
       if (!m) return;
       if (/^\*\*[^*]+\*\*$/.test(m)) { parent.appendChild(el('strong', '', m.slice(2, -2))); return; }
       if (/^https?:\/\//.test(m)) {
-        var a = el('a', '', m.replace(/^https:\/\/(www\.)?/, ''));
-        a.href = m;
-        try { if (new URL(m).hostname !== window.location.hostname) { a.target = '_blank'; a.rel = 'noopener'; } } catch (e) { /* rien */ }
-        parent.appendChild(a);
-        return;
+        // Lien seulement pour une adresse http(s) valide, reconstruite par URL (jamais de javascript: ni data:).
+        var u = null;
+        try { u = new URL(m); } catch (e) { u = null; }
+        if (u && (u.protocol === 'https:' || u.protocol === 'http:')) {
+          var a = el('a', '', m.replace(/^https:\/\/(www\.)?/, ''));
+          a.href = u.href;
+          if (u.hostname !== window.location.hostname) { a.target = '_blank'; a.rel = 'noopener'; }
+          parent.appendChild(a);
+          return;
+        }
       }
       parent.appendChild(document.createTextNode(m));
     });
