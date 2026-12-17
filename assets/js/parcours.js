@@ -39,11 +39,9 @@
   };
   var acces = lireLs(ACCES) === '1';
   var visible = function (s) { var x = SLUG_OK.test(s) && tous[s]; return !!(x && x.modules && x.titre && (!x.cache || acces)); };
-  // Adresse de l'onglet, reconstruite à partir de textes fixes : /parcours/ ou /<langue>/parcours/.
-  var LANGUES = ['en', 'it', 'de', 'es', 'pt', 'tr', 'sq', 'hi', 'pl'];
-  var langue = (/^\/([a-z]{2})\/parcours\/$/.exec(window.location.pathname) || [])[1];
-  var ici = LANGUES.indexOf(langue) >= 0 ? '/' + LANGUES[LANGUES.indexOf(langue)] + '/parcours/' : '/parcours/';
-  var lienParcours = function (s) { return ici + '?p=' + s; };
+  // Liens relatifs à la page de l'onglet (/parcours/, /en/parcours/…) : « ./ » pour l'accueil de l'onglet, « ?p= » pour un parcours.
+  var ici = './';
+  var lienParcours = function (s) { return '?p=' + s; };
   var titrePage = document.title;
   var P = null;
 
