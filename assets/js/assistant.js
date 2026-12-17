@@ -1,7 +1,8 @@
-/* Assistant de l'appli (chatbot) : page /assistant/, réservée aux élèves vérifiés.
+/* Assistant de l'appli (chatbot) : dans la bulle « Une question ? » de chaque page et sur /assistant/, réservé aux élèves vérifiés.
    Envoie la conversation à la fonction Supabase « assistant » (supabase/functions/assistant), qui répond avec Claude
    à partir des fiches « Ma scolarité », des infos du site et de l'emploi du temps de l'élève connecté.
-   La conversation reste dans cet onglet du navigateur (sessionStorage) ; rien n'est gardé côté serveur.
+   La conversation reste dans cet onglet du navigateur (sessionStorage), d'une page à l'autre ; rien n'est gardé côté serveur.
+   Après chaque réponse, 3 nouvelles questions suggérées ; micro (reconnaissance vocale du navigateur) quand il est disponible.
    Même principe de session que agenda.js. Aucun HTML écrit depuis ce script (Trusted Types) : uniquement createElement et textContent. */
 (function () {
   'use strict';
@@ -48,7 +49,10 @@
     return n;
   };
   var fil = $('as-fil'), form = $('as-form'), champ = $('as-question'), bouton = $('as-envoyer');
-  var sugg = $('as-suggestions'), restant = $('as-restant'), nouvelle = $('as-nouvelle');
+  var sugg = $('as-suggestions'), restant = $('as-restant'), nouvelle = $('as-nouvelle'), micro = $('as-micro');
+  var bulleQ = racine.closest('#bulle-q');
+  var SUGG = 'impact-assistant-suggestions';
+  var suggDepart = Array.prototype.map.call(sugg.querySelectorAll('button'), function (b) { return b.textContent; });
 
   var fermer = function (ecole) {
     $('as-chat').hidden = true;
@@ -98,6 +102,7 @@
     return f;
   };
 
+  var enCours = false;
   var conversation = [];
   try { conversation = JSON.parse(window.sessionStorage.getItem(MEMOIRE) || '[]') || []; } catch (e) { conversation = []; }
   var garder = function () { try { window.sessionStorage.setItem(MEMOIRE, JSON.stringify(conversation.slice(-24))); } catch (e) { /* rien */ } };
@@ -110,33 +115,42 @@
     else corps.appendChild(rendu(texte));
     li.appendChild(corps);
     fil.appendChild(li);
-    li.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    if (bulleQ) fil.scrollTop = fil.scrollHeight;
+    else li.scrollIntoView({ block: 'end', behavior: 'smooth' });
     return li;
   };
-  var etat = function () {
-    sugg.hidden = conversation.length > 0;
-    nouvelle.hidden = conversation.length === 0;
+  var envoyer = function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); };
+  var montrerSugg = function (liste) {
+    while (sugg.firstChild) sugg.removeChild(sugg.firstChild);
+    (liste || []).slice(0, 3).forEach(function (q) {
+      var b = el('button', 'assistant-sugg', q);
+      b.type = 'button';
+      b.addEventListener('click', function () { if (enCours) return; champ.value = q; envoyer(); });
+      sugg.appendChild(b);
+    });
+    sugg.hidden = !sugg.firstChild;
   };
+  var suggGardees = function () { try { return JSON.parse(window.sessionStorage.getItem(SUGG) || 'null'); } catch (e) { return null; } };
+  var etat = function () { nouvelle.hidden = conversation.length === 0; };
   conversation.forEach(function (m) { bulle(m.role, m.content); });
   etat();
 
   var ajuster = function () { champ.style.height = 'auto'; champ.style.height = Math.min(champ.scrollHeight, 180) + 'px'; };
   champ.addEventListener('input', ajuster);
   champ.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }
-  });
-  sugg.querySelectorAll('button').forEach(function (b) {
-    b.addEventListener('click', function () { champ.value = b.textContent; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); });
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); envoyer(); }
   });
   nouvelle.addEventListener('click', function () {
     conversation = []; garder();
+    try { window.sessionStorage.removeItem(SUGG); } catch (e) { /* rien */ }
     while (fil.firstChild) fil.removeChild(fil.firstChild);
     restant.hidden = true;
+    montrerSugg(suggDepart);
     etat(); champ.focus();
   });
 
   var ERREURS = { plafond: 'e_plafond', config: 'e_config', occupe: 'e_occupe' };
-  var enCours = false;
+  var parVoix = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = champ.value.trim();
@@ -145,6 +159,8 @@
     conversation.push({ role: 'user', content: q });
     bulle('user', q);
     champ.value = ''; ajuster(); etat();
+    sugg.hidden = true;
+    var voix = parVoix; parVoix = false;
     var attente = bulle('assistant', txt('reflechit'), 'attente');
     jeton().then(function (s) {
       return fetch(cfg.url + '/functions/v1/assistant', {
@@ -167,6 +183,10 @@
       conversation.push({ role: 'assistant', content: reponse });
       garder();
       bulle('assistant', reponse);
+      var nouvelles = Array.isArray(d.suggestions) ? d.suggestions.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 3) : [];
+      try { window.sessionStorage.setItem(SUGG, JSON.stringify(nouvelles)); } catch (e) { /* rien */ }
+      montrerSugg(nouvelles);
+      if (voix) lireAHauteVoix(reponse);
       if (typeof d.restant === 'number' && d.restant <= 10) { restant.textContent = txt('restant').replace('%n%', d.restant); restant.hidden = false; }
     }).catch(function (err) {
       attente.remove();
@@ -174,9 +194,86 @@
       if (err && err.message === 'session') { fermer(false); return; }
       bulle('assistant', txt('e_ia'), 'erreur');
       champ.value = q; ajuster();
-    }).then(function () { enCours = false; bouton.disabled = false; etat(); });
+    }).then(function () {
+      enCours = false; bouton.disabled = false; etat();
+      if (sugg.hidden && sugg.firstChild && !conversation.length) sugg.hidden = false;
+    });
   });
 
-  if (!lire()) { fermer(false); return; }
-  $('as-chat').hidden = false;
+  // Commande vocale : reconnaissance vocale du navigateur (Chrome, Android, Safari). Bouton caché si elle n'existe pas.
+  var LOCALES = { fr: 'fr-FR', en: 'en-GB', it: 'it-IT', de: 'de-DE', es: 'es-ES', pt: 'pt-PT', tr: 'tr-TR', sq: 'sq-AL', hi: 'hi-IN', pl: 'pl-PL' };
+  var Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var lireAHauteVoix = function (texte) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    var propre = String(texte).replace(/https?:\/\/\S+/g, '').replace(/[*#`]/g, '').replace(/^\s*[-•]\s+/gm, '').trim();
+    if (!propre) return;
+    var u = new window.SpeechSynthesisUtterance(propre);
+    u.lang = LOCALES[langue] || 'fr-FR';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  };
+  if (Reco && micro) {
+    micro.hidden = false;
+    var reco = null;
+    var arreter = function () { if (reco) { try { reco.stop(); } catch (e) { /* rien */ } } };
+    micro.addEventListener('click', function () {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (reco) { arreter(); return; }
+      if (enCours) return;
+      reco = new Reco();
+      reco.lang = LOCALES[langue] || 'fr-FR';
+      reco.interimResults = true;
+      reco.continuous = false;
+      var dit = '';
+      var avant = champ.placeholder;
+      champ.value = ''; ajuster();
+      champ.placeholder = txt('ecoute') || avant;
+      micro.classList.add('ecoute');
+      reco.onresult = function (ev) {
+        dit = '';
+        for (var i = 0; i < ev.results.length; i++) dit += ev.results[i][0].transcript;
+        champ.value = dit; ajuster();
+      };
+      reco.onerror = function () { dit = ''; };
+      reco.onend = function () {
+        reco = null;
+        micro.classList.remove('ecoute');
+        champ.placeholder = avant;
+        if (dit.trim()) { parVoix = true; envoyer(); }
+      };
+      try { reco.start(); } catch (e) { reco.onend(); }
+    });
+  }
+
+  if (conversation.length) { var g = suggGardees(); montrerSugg(Array.isArray(g) ? g : []); }
+  else montrerSugg(suggDepart);
+
+  var demarrer = function () {
+    if (!lire()) { fermer(false); return; }
+    $('as-ferme').hidden = true;
+    $('as-chat').hidden = false;
+    if (bulleQ) fil.scrollTop = fil.scrollHeight;
+  };
+
+  if (!bulleQ) { demarrer(); return; }
+
+  // Dans la bulle « Une question ? » : l'Assistant pour un élève connecté, sinon le message à l'équipe. On passe de l'un à l'autre sans changer de page.
+  var equipe = document.getElementById('bulle-q-equipe');
+  var vue = null;
+  var voir = function (v) {
+    vue = v;
+    racine.hidden = v !== 'as';
+    if (equipe) equipe.hidden = v === 'as';
+    bulleQ.classList.toggle('avec-as', v === 'as');
+    if (v === 'as') { demarrer(); if (!$('as-chat').hidden) champ.focus(); }
+    else if (equipe) { var ta = equipe.querySelector('textarea'); if (ta) ta.focus(); }
+  };
+  bulleQ.addEventListener('toggle', function () {
+    if (!bulleQ.open) { if (window.speechSynthesis) window.speechSynthesis.cancel(); return; }
+    voir(vue || (lire() ? 'as' : 'equipe'));
+  });
+  var versAs = document.getElementById('bulle-q-vers-as');
+  if (versAs) versAs.addEventListener('click', function () { voir('as'); });
+  $('as-vers-equipe').addEventListener('click', function () { voir('equipe'); });
+  $('as-fermer-bulle').addEventListener('click', function () { bulleQ.open = false; });
 })();

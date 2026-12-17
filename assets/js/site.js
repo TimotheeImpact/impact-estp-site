@@ -355,20 +355,12 @@
   if (bulle) {
     var bForm = bulle.querySelector('form');
     var bEtat = bulle.querySelector('.bulle-q-etat');
-    // Dans l'appli, pour un élève connecté : la bulle ouvre directement l'Assistant (quand il est en ligne).
-    var versAssistant = bulle.querySelector('.bulle-q-assistant');
-    var connecte = function () {
-      try { return Object.keys(window.localStorage).some(function (k) { return /^sb-.+-auth-token$/.test(k); }); } catch (e) { return false; }
-    };
-    bulle.querySelector('summary').addEventListener('click', function (e) {
-      if (!bulle.open && versAssistant && document.documentElement.classList.contains('en-appli') && connecte()) {
-        e.preventDefault();
-        window.location.href = versAssistant.href;
-      }
-    });
-    bulle.addEventListener('toggle', function () {
-      if (bulle.open) { var ta = bulle.querySelector('textarea'); if (ta) ta.focus(); }
-    });
+    // Le choix entre l'Assistant et le message à l'équipe (et le focus) est fait par assistant.js quand l'Assistant est en ligne.
+    if (!document.getElementById('assistant')) {
+      bulle.addEventListener('toggle', function () {
+        if (bulle.open) { var ta = bulle.querySelector('textarea'); if (ta) ta.focus(); }
+      });
+    }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bulle.open) bulle.open = false; });
     bForm.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;

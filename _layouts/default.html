@@ -89,7 +89,7 @@
   {%- comment -%} Onglet Agenda de l'appli : l'agenda de l'élève en tête de la page Évènements. {%- endcomment %}
   <script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
-  {%- if page.assistant and site.supabase_url != "" %}
+  {%- if site.assistant_ouvert and site.supabase_url != "" %}
   <script src="{{ '/assets/js/assistant.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
   {%- if page.forum and site.supabase_url != "" %}

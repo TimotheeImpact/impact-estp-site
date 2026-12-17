@@ -1,0 +1,39 @@
+{%- comment -%}
+  Chat de l'Assistant (chatbot des élèves vérifiés), dans la bulle « Une question ? » et sur /assistant/.
+  Affiché par assets/js/assistant.js (aucun HTML écrit en JavaScript). Paramètre : include.bulle (true dans la bulle).
+{%- endcomment -%}
+{%- assign _t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign _as = _t.assistant | default: site.data.textes.fr.assistant -%}
+{%- assign _p = page.prefixe | default: "" -%}
+<section id="assistant" class="assistant{% if include.bulle %} bulle-q-panneau bulle-as{% endif %}" data-langue="{{ page.lang | default: 'fr' }}"{% if include.bulle %} hidden{% endif %}>
+  <script type="application/json" id="assistant-textes">{{ _as | jsonify }}</script>
+  <div class="bulle-as-tete">
+    <p class="bulle-q-titre">{{ _as.label }}</p>
+    <button type="button" class="bulle-as-icone" id="as-nouvelle" aria-label="{{ _as.nouvelle }}" title="{{ _as.nouvelle }}" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    {%- if include.bulle %}
+    <button type="button" class="bulle-as-icone" id="as-fermer-bulle" aria-label="{{ _as.fermer }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    {%- endif %}
+  </div>
+  <div class="assistant-ferme" id="as-ferme" data-ecole-btn="{{ _t.ecole.btn | escape }}" hidden>
+    <p id="as-ferme-texte">{{ _as.ferme_texte }}</p>
+    <a class="btn primary" href="{{ _p | append: '/mon-profil/' | relative_url }}" id="as-ferme-btn">{{ _as.ferme_btn }}</a>
+  </div>
+  <div class="assistant-chat" id="as-chat" hidden>
+    <ol class="assistant-fil" id="as-fil" aria-live="polite"></ol>
+    <div class="assistant-suggestions" id="as-suggestions">
+      {%- for s in _as.suggestions limit: 3 %}
+      <button type="button" class="assistant-sugg">{{ s }}</button>
+      {%- endfor %}
+    </div>
+    <form class="assistant-form" id="as-form">
+      <label class="visually-hidden" for="as-question">{{ _as.placeholder }}</label>
+      <textarea id="as-question" rows="1" maxlength="2000" placeholder="{{ _as.placeholder }}" required></textarea>
+      <button class="assistant-micro" type="button" id="as-micro" aria-label="{{ _as.micro }}" title="{{ _as.micro }}" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="btn primary" type="submit" id="as-envoyer" aria-label="{{ _as.envoyer }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12 20 4l-6 16-2.5-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    </form>
+    <p class="assistant-restant" id="as-restant" hidden></p>
+    {%- if include.bulle %}
+    <button type="button" class="bulle-as-equipe" id="as-vers-equipe">{{ _as.equipe }}</button>
+    {%- endif %}
+  </div>
+</section>
