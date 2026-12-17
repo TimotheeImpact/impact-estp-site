@@ -238,7 +238,7 @@ connexion_google: true
 comptes_entreprises_ouverts: false
 # Assistant de l'appli (/assistant/, chatbot Claude, supabase/functions/assistant, SQL 36). true une fois la clé ANTHROPIC_API_KEY
 # collée dans les secrets Supabase : lien depuis la bulle « Une question ? » et paragraphe Anthropic dans Confidentialité.
-assistant_ouvert: false
+assistant_ouvert: true
 
 # ── Mentions légales (obligatoires en France) ────────────────
 association: "IMPACT ESTP"
