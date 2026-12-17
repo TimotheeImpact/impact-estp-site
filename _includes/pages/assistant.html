@@ -1,41 +1,6 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
-{%- assign p = page.prefixe | default: "" -%}
-{%- assign as = t.assistant -%}
 {%- comment -%}
-  Assistant (chatbot) de l'appli, réservé aux élèves vérifiés (demande de Timo, 17 déc. 2026).
-  Fonction Supabase « assistant » (supabase/functions/assistant) ; affichage par assets/js/assistant.js, sans HTML écrit en JavaScript.
+  Page /assistant/ (onglet de l'appli) : même chat que dans la bulle « Une question ? ».
 {%- endcomment %}
-<div class="page-head">
-  <p class="label">{{ as.label }}</p>
-  <h1>{{ as.titre }}</h1>
-  <p class="intro">{{ as.intro }}</p>
-</div>
-
-<div id="assistant" class="assistant" data-langue="{{ page.lang | default: 'fr' }}" data-profil="{{ p | append: '/mon-profil/' | relative_url }}">
-  <script type="application/json" id="assistant-textes">{{ as | jsonify }}</script>
-
-  <section class="forum-ferme" id="as-ferme" data-ecole-btn="{{ t.ecole.btn | escape }}" hidden>
-    <h2 class="sheet-title">{{ as.ferme_titre }}</h2>
-    <p id="as-ferme-texte">{{ as.ferme_texte }}</p>
-    <a class="btn primary" href="{{ p | append: '/mon-profil/' | relative_url }}" id="as-ferme-btn">{{ as.ferme_btn }}</a>
-  </section>
-
-  <section class="assistant-chat" id="as-chat" hidden>
-    <ol class="assistant-fil" id="as-fil" aria-live="polite"></ol>
-    <div class="assistant-suggestions" id="as-suggestions">
-      {%- for s in as.suggestions %}
-      <button type="button" class="assistant-sugg">{{ s }}</button>
-      {%- endfor %}
-    </div>
-    <form class="assistant-form" id="as-form">
-      <label class="visually-hidden" for="as-question">{{ as.placeholder }}</label>
-      <textarea id="as-question" rows="1" maxlength="2000" placeholder="{{ as.placeholder }}" required></textarea>
-      <button class="btn primary" type="submit" id="as-envoyer" aria-label="{{ as.envoyer }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12 20 4l-6 16-2.5-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
-    </form>
-    <div class="assistant-pied">
-      <p class="assistant-avert">{{ as.avertissement }}</p>
-      <p class="assistant-restant" id="as-restant" hidden></p>
-      <button type="button" class="lien-discret" id="as-nouvelle" hidden>{{ as.nouvelle }}</button>
-    </div>
-  </section>
-</div>
+<h1 class="visually-hidden">{{ t.assistant.label }}</h1>
+{% include assistant-chat.html %}
