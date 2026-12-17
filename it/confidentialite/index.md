@@ -43,6 +43,10 @@ Gli account studente e i CV sono ospitati da **Supabase** (Supabase Inc.), su se
 Se scegli « Continua con Google », Google (Google Ireland Ltd) ci trasmette solo il tuo nome, la tua e-mail e la tua foto del profilo Google, per creare o aprire il tuo account. Non abbiamo mai accesso alla tua password Google.
 {% endif %}
 {% endif %}
+{% if site.assistant_ouvert %}
+
+Se usi l'**Assistente** dell'app, la tua domanda, la conversazione in corso e il tuo orario dei prossimi 14 giorni vengono inviati ad **Anthropic** (Anthropic PBC, Stati Uniti, nel quadro delle clausole contrattuali tipo della Commissione europea) per scrivere la risposta. Anthropic non li usa per addestrare i suoi modelli. Impact non conserva né le tue domande né le risposte: solo il numero di domande al giorno, cancellato dopo 30 giorni.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Le iscrizioni al bacino di talenti vengono anche salvate automaticamente in un foglio **Google Sheets** privato, che solo il direttivo dell'associazione può aprire. Google (Google Ireland Limited, e Google LLC negli Stati Uniti nell'ambito del Data Privacy Framework UE-USA) ospita questo foglio per nostro conto, senza usare i tuoi dati per fini propri.

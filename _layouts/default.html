@@ -63,7 +63,7 @@
     {{ content }}
   </main>
   {% include footer.html %}
-  {% include question-bulle.html %}
+  {% unless page.assistant %}{% include question-bulle.html %}{% endunless %}
   {% include barre-appli.html %}
   <script src="{{ '/assets/js/appli.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- if site.supabase_url != "" %}<script src="{{ '/assets/js/demarrage.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
@@ -88,6 +88,9 @@
   {%- if page.agenda and site.supabase_url != "" %}
   {%- comment -%} Onglet Agenda de l'appli : l'agenda de l'élève en tête de la page Évènements. {%- endcomment %}
   <script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- endif %}
+  {%- if page.assistant and site.supabase_url != "" %}
+  <script src="{{ '/assets/js/assistant.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
   {%- if page.forum and site.supabase_url != "" %}
   <script src="{{ '/assets/js/lib/supabase-2.119.0.js' | relative_url }}" defer></script>
