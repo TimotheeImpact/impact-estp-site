@@ -3328,16 +3328,34 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .bulle-as-equipe { color: var(--ink-soft); font-size: 0.82rem; }
 .bulle-as-equipe:hover, .bulle-q-assistant:hover { text-decoration: underline; }
 /* Dans la bulle : panneau de discussion qui défile, sans quitter la page */
-.bulle-as { width: min(390px, calc(100vw - 36px)); height: min(600px, 74vh); padding: 12px 12px 10px; gap: 8px; }
+.bulle-as { width: min(430px, calc(100vw - 36px)); height: min(680px, 80vh); padding: 12px 12px 10px; gap: 8px; }
 .bulle-as .assistant-chat { flex: 1; min-height: 0; gap: 8px; }
-.bulle-as .assistant-fil { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.bulle-as .assistant-fil { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
 .bulle-as .assistant-fil:empty { display: flex; }
 .bulle-as .assistant-texte { font-size: 0.95rem; }
+/* Réponses de l'Assistant : pleine largeur, sans cadre, comme une vraie appli de discussion ; une info par ligne. */
+.assistant-msg.de-bot { max-width: 100%; align-self: stretch; }
+.assistant-msg.de-bot:not(.erreur):not(.attente) .assistant-texte { background: none; border-color: transparent; padding: 4px 2px; }
+.assistant-texte p { margin: 0 0 0.1em; }
+.assistant-texte .apres-vide { margin-top: 0.9em; }
+.assistant-texte ul, .assistant-texte ol { margin-bottom: 0.2em; }
+.assistant-texte .assistant-liens { margin-top: 1em; font: 600 0.72rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.assistant-texte .assistant-liens + ul { list-style: none; padding-left: 0; }
 .en-appli .assistant:not(.bulle-as) .assistant-form { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 640px) {
   .bulle-q.avec-as { left: 12px; }
   .bulle-as { width: auto; align-self: stretch; height: min(70vh, calc(100dvh - 120px)); }
   .en-appli .bulle-as { height: min(66vh, calc(100dvh - 190px)); }
+  /* Téléphone : l'Assistant prend tout l'écran (au-dessus des onglets), la hauteur suit le clavier (assets/js/assistant.js). */
+  .as-plein, .as-plein body { overflow: hidden; }
+  .as-plein .bulle-q[open].avec-as { z-index: 60; }
+  .as-plein .bulle-q[open].avec-as > summary { display: none; }
+  .as-plein .bulle-q[open].avec-as .bulle-as { position: fixed; left: 0; right: 0; top: var(--as-top, 0px); height: var(--as-h, 100dvh); z-index: 60;
+    width: 100%; box-sizing: border-box; border: 0; border-radius: 0; box-shadow: none; background: var(--paper);
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px calc(env(safe-area-inset-bottom, 0px) + 8px); }
+  .as-plein .bulle-as .bulle-as-tete { padding-bottom: 6px; border-bottom: 1px solid var(--line); margin: 0 -14px; padding-inline: 14px; }
+  .as-plein .bulle-as .assistant-texte { font-size: 1rem; }
+  .bulle-as .assistant-form textarea { font-size: 16px; } /* 16 px : Safari ne zoome pas sur le champ */
 }
 @media print { .assistant-form, .assistant-suggestions { display: none; } }
 
