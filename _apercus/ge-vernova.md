@@ -1,0 +1,21 @@
+---
+title: "GE Vernova sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page GE Vernova sur Impact ESTP."
+nom: "GE Vernova"
+de_nom: "de GE Vernova"
+nom_complet: ""
+secteur: "Énergie et réseaux électriques"
+ou: "Belfort, Saint-Nazaire et Massy"
+site_web: "https://www.gevernova.com/"
+logo: ""
+presentation: "Acteur mondial de l'énergie : réseaux électriques, turbines à gaz, éolien terrestre et en mer. En France, ses équipes sont notamment à Belfort, Saint-Nazaire et Massy."
+tag_lieu: "Chez GE Vernova"
+titre_episodes: "L'électricité de demain, racontée par ceux qui la produisent et la transportent"
+episodes:
+  - titre: "Transporter l'électricité à haute tension"
+    poste: "Ingénieur(e) réseaux électriques"
+  - titre: "Au cœur d'une turbine à gaz"
+    poste: "Technicien(ne) de maintenance, Belfort"
+  - titre: "Construire l'éolien en mer"
+    poste: "Ingénieur(e) éolien en mer, Saint-Nazaire"
+---
