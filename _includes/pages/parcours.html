@@ -1,12 +1,13 @@
 {%- comment -%}
-  Parcours thématiques façon Duolingo (Timo, 16 déc. 2026) : modules courts (extrait d'interview, quiz, défis), niveaux, badges.
-  TEST CACHÉ avec la MAF : aucun lien vers cette page, hors Google (noindex, robots.txt), hors sitemap et hors recherche.
-  Elle ne s'ouvre qu'après le lien secret (voir assets/js/parcours.js) ; sinon elle ressemble à une page introuvable.
-  Contenu : _data/parcours/*.json. Script : assets/js/parcours.js. Progression gardée sur le téléphone (localStorage).
+  Onglet Parcours de l'appli (Timo, 17 déc. 2026), à la place de Réels.
+  - Mes cours : l'élève choisit son année et son cursus, voit les matières de chaque semestre et lance le parcours d'une matière.
+    Matières : _data/cursus.json (CE2 donné par Timo le 17 déc.). Parcours de cours : _data/parcours/cours-*.json (écrits par Impact).
+  - Parcours entreprises : _data/parcours/*.json de type « entreprise ». Le pilote MAF (cache: true) reste caché : il ne s'ouvre
+    qu'avec le lien secret (voir assets/js/parcours.js).
+  Progression gardée sur le téléphone (localStorage). Script : assets/js/parcours.js.
 {%- endcomment -%}
-<div id="parcours-ferme" class="parcours-ferme">
-  <h1>Page introuvable</h1>
-  <p><a class="btn primary" href="{{ '/' | relative_url }}">Retour à l'accueil</a></p>
-</div>
-<div id="parcours" class="parcours" hidden></div>
+{%- assign _tp = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+<div id="parcours" class="parcours"></div>
 <script type="application/json" id="parcours-data">{{ site.data.parcours | jsonify }}</script>
+<script type="application/json" id="parcours-cursus">{{ site.data.cursus | jsonify }}</script>
+<script type="application/json" id="parcours-textes">{{ _tp.parcours | jsonify }}</script>

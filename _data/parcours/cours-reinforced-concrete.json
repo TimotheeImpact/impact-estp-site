@@ -1,0 +1,165 @@
+{
+ "slug": "cours-reinforced-concrete",
+ "type": "cours",
+ "cursus": "ce2",
+ "matiere": "reinforced-concrete",
+ "titre": "Reinforced concrete",
+ "sous_titre": "Why steel and concrete work together, and how Eurocode 2 sizes them",
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🏢",
+  "nom": "Reinforced concrete pro"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 40,
+   "nom": "Intermediate"
+  },
+  {
+   "xp": 80,
+   "nom": "Advanced"
+  },
+  {
+   "xp": 120,
+   "nom": "Expert"
+  }
+ ],
+ "modules": [
+  {
+   "id": "bases",
+   "emoji": "🧱",
+   "titre": "Steel meets concrete",
+   "badge": "Composite thinker",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Concrete resists compression very well but cracks under tension: its tensile strength is only about a tenth of its compressive strength. Steel bars are placed where the member is in tension to carry those forces."
+    },
+    {
+     "type": "lecon",
+     "texte": "The pair works because steel and concrete expand almost the same with temperature (about 10 to 12 × 10⁻⁶ per °C), the ribbed bars bond to the concrete, and the alkaline concrete protects the steel from corrosion."
+    },
+    {
+     "type": "qcm",
+     "question": "A concrete is called C30/37. What does 30 mean?",
+     "choix": [
+      "Characteristic cylinder compressive strength of 30 MPa",
+      "Characteristic cube compressive strength of 30 MPa",
+      "Tensile strength of 30 MPa",
+      "30 days of curing"
+     ],
+     "bonne": 0,
+     "explication": "C30/37: 30 MPa measured on cylinders, 37 MPa on cubes. Eurocode 2 designs with the cylinder value fck."
+    },
+    {
+     "type": "vf",
+     "affirmation": "In a simply supported beam carrying gravity loads, the main bars go at the bottom.",
+     "vrai": true,
+     "explication": "The bottom fibre is in tension at midspan, so that is where the steel is needed."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each symbol with its meaning.",
+     "paires": [
+      [
+       "fck",
+       "Characteristic compressive strength of concrete"
+      ],
+      [
+       "fyk",
+       "Characteristic yield strength of steel"
+      ],
+      [
+       "γc = 1.5",
+       "Partial factor for concrete"
+      ],
+      [
+       "γs = 1.15",
+       "Partial factor for steel"
+      ]
+     ],
+     "explication": "Partial factors reduce the characteristic strengths to design strengths: fcd and fyd."
+    },
+    {
+     "type": "qcm",
+     "question": "What is the yield strength of B500B reinforcing steel?",
+     "choix": [
+      "500 MPa",
+      "235 MPa",
+      "355 MPa",
+      "1 860 MPa"
+     ],
+     "bonne": 0,
+     "explication": "B500: fyk = 500 MPa. 1 860 MPa is typical of prestressing strands."
+    }
+   ]
+  },
+  {
+   "id": "ec2",
+   "emoji": "📐",
+   "titre": "Designing with Eurocode 2",
+   "badge": "Eurocode 2 designer",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Two families of checks. Ultimate limit states (ULS) protect against failure. Serviceability limit states (SLS) keep the structure usable: crack widths, deflections, stress limits."
+    },
+    {
+     "type": "lecon",
+     "texte": "Concrete cover is the distance between the bar and the surface. It protects the steel against corrosion and fire and ensures bond. It grows with the exposure class: indoor dry (XC1) needs less than a seafront (XS)."
+    },
+    {
+     "type": "qcm",
+     "question": "Which is the usual ULS combination for a building with permanent load G and imposed load Q?",
+     "choix": [
+      "1.35 G + 1.5 Q",
+      "G + Q",
+      "1.5 G + 1.35 Q",
+      "1.1 G + 1.1 Q"
+     ],
+     "bonne": 0,
+     "explication": "Fundamental combination of Eurocode 0: 1.35 G + 1.5 Q."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Put the bending design of a beam in order.",
+     "elements": [
+      "Evaluate the loads",
+      "Combine them at ULS",
+      "Compute the design moment MEd",
+      "Compute the steel area As",
+      "Check minimum and maximum steel",
+      "Detail the bars and the cover"
+     ],
+     "explication": "From loads to drawings: each step feeds the next."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Crack widths are checked at the serviceability limit state (SLS).",
+     "vrai": true,
+     "explication": "Cracks are normal in reinforced concrete; SLS keeps them small enough for durability and appearance."
+    },
+    {
+     "type": "qcm",
+     "question": "With αcc = 1, as in the French national annex, the design strength fcd of a C30/37 is:",
+     "choix": [
+      "20 MPa",
+      "30 MPa",
+      "37 MPa",
+      "45 MPa"
+     ],
+     "bonne": 0,
+     "explication": "fcd = αcc × fck / γc = 30 / 1.5 = 20 MPa."
+    }
+   ]
+  }
+ ]
+}

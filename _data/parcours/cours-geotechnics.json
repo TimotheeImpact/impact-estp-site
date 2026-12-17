@@ -1,0 +1,150 @@
+{
+ "slug": "cours-geotechnics",
+ "type": "cours",
+ "cursus": "ce2",
+ "matiere": "geotechnics",
+ "titre": "Geotechnics",
+ "sous_titre": "Reading the ground and choosing the right foundation",
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🪨",
+  "nom": "Ground whisperer"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 40,
+   "nom": "Intermediate"
+  },
+  {
+   "xp": 80,
+   "nom": "Advanced"
+  },
+  {
+   "xp": 120,
+   "nom": "Expert"
+  }
+ ],
+ "modules": [
+  {
+   "id": "sol",
+   "emoji": "🔍",
+   "titre": "Reading the ground",
+   "badge": "Site investigator",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Every foundation starts with a site investigation: boreholes, samples and in situ tests. In France, NF P 94-500 organises geotechnical missions in steps, from the preliminary study (G1) to design (G2) and follow-up during works."
+    },
+    {
+     "type": "qcm",
+     "question": "Which in situ test is the most used in France for foundation design?",
+     "choix": [
+      "The Ménard pressuremeter test",
+      "The California bearing ratio",
+      "The Proctor test",
+      "The slump test"
+     ],
+     "bonne": 0,
+     "explication": "The pressuremeter gives the Ménard modulus EM and the limit pressure pl, used directly in French design methods."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each test with what it gives.",
+     "paires": [
+      [
+       "Pressuremeter",
+       "Ménard modulus and limit pressure"
+      ],
+      [
+       "Cone penetration test (CPT)",
+       "Cone resistance qc"
+      ],
+      [
+       "Oedometer test",
+       "Consolidation and settlement parameters"
+      ],
+      [
+       "Triaxial test",
+       "Shear strength c′ and φ′"
+      ]
+     ],
+     "explication": "Field tests describe the soil in place; lab tests on samples give its parameters."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Under the same load, a clay settles faster than a sand.",
+     "vrai": false,
+     "explication": "Clay has a very low permeability: water leaves slowly, so consolidation can take months or years. Sand settles almost immediately."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Terzaghi's principle: effective stress = total stress − pore water pressure.",
+     "vrai": true,
+     "explication": "σ′ = σ − u. The soil skeleton carries only the effective stress."
+    }
+   ]
+  },
+  {
+   "id": "fondations",
+   "emoji": "🏗️",
+   "titre": "Choosing the foundation",
+   "badge": "Foundation designer",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Shallow foundations (footings, strips, rafts) fit when a good soil is close to the surface. Deep foundations (piles) carry the load down to a stronger layer, through the pile tip and friction along the shaft."
+    },
+    {
+     "type": "qcm",
+     "question": "The capacity of a pile comes from:",
+     "choix": [
+      "Base resistance plus shaft friction",
+      "Base resistance only",
+      "Shaft friction only",
+      "The weight of the pile"
+     ],
+     "bonne": 0,
+     "explication": "Both act together; their share depends on the soil layers."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Put the design of a foundation in order.",
+     "elements": [
+      "Investigate the soil",
+      "Define the loads",
+      "Check the bearing capacity (ULS)",
+      "Check the settlements (SLS)",
+      "Choose and size the foundation"
+     ],
+     "explication": "Strength first, then deformation: a foundation can be strong enough and still settle too much."
+    },
+    {
+     "type": "qcm",
+     "question": "Why are footings placed below a minimum depth outdoors?",
+     "choix": [
+      "To avoid frost heave",
+      "To save concrete",
+      "To hide them",
+      "To reduce the groundwater"
+     ],
+     "bonne": 0,
+     "explication": "Freezing water expands and lifts the foundation; the frost-free depth depends on the region."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Eurocode 7 is the European standard for geotechnical design.",
+     "vrai": true,
+     "explication": "EN 1997, with French application standards such as NF P 94-261 for shallow foundations and NF P 94-262 for deep foundations."
+    }
+   ]
+  }
+ ]
+}

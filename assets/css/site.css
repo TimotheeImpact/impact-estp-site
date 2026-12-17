@@ -3166,8 +3166,7 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .rech-bati:not([hidden]) ~ .rech-statut.rech-rien { display: none; }
 
 /* ---------- Parcours thématiques façon Duolingo (parcours.js, test MAF caché) ---------- */
-.parcours-ferme { padding: 60px 0; text-align: center; }
-.parcours-ferme[hidden], .parcours[hidden] { display: none; }
+.parcours[hidden] { display: none; }
 .parcours { max-width: 560px; margin: 0 auto; padding: 12px 0 40px; }
 .pc-tete { text-align: center; }
 .pc-guide { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
@@ -3270,9 +3269,6 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 @keyframes pc-badge { from { transform: scale(0.2) rotate(-20deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pc-noeud.actuel .pc-rond, .pc-bulle, .pc-l-fin-badge, .pc-l-option.faux { animation: none; } }
 
-.pc-autres { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; scrollbar-width: none; }
-.pc-autre { flex: none; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: inherit; text-decoration: none; white-space: nowrap; }
-.pc-autre[aria-current="page"] { background: #7dc35b; border-color: #7dc35b; color: #10262e; }
 
 /* Ajouter un évènement à son calendrier perso (17 déc. 2026) */
 .billet-cal { flex: 0 0 auto; }
@@ -3344,3 +3340,30 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
   .en-appli .bulle-as { height: min(66vh, calc(100dvh - 190px)); }
 }
 @media print { .assistant-form, .assistant-suggestions { display: none; } }
+
+/* Onglet Parcours : mes cours (cursus, semestres, matières) et parcours entreprises (17 déc. 2026) */
+.pc-accueil-t { margin: 4px 0 14px; font-size: clamp(1.8rem, 6vw, 2.3rem); }
+.pc-section { margin: 0 0 26px; }
+.pc-section-t { margin: 0 0 10px; font-size: 1.15rem; }
+.pc-q { margin: 0 0 8px; font-weight: 600; color: var(--ink-soft); }
+.pc-vide { margin: 10px 0 0; color: var(--ink-soft); }
+.pc-puces { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
+.pc-puce { flex: none; padding: 8px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sheet); color: inherit; font: 600 0.9rem/1.2 var(--font-display); cursor: pointer; }
+.pc-puce[aria-pressed="true"] { background: #7dc35b; border-color: #7dc35b; color: #10262e; }
+.pc-puce-cursus { border-color: #7dc35b; }
+.pc-cursus { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
+.pc-classe { font-family: var(--font-display); font-weight: 800; }
+.pc-changer { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink-soft); font: 600 0.8rem/1 var(--font-display); cursor: pointer; }
+.pc-matieres { display: grid; gap: 8px; }
+.pc-matiere { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--sheet); color: inherit; text-decoration: none; box-shadow: 0 3px 0 var(--line); }
+a.pc-matiere:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.pc-matiere.fini { border-color: #7dc35b; }
+.pc-matiere.bientot { opacity: 0.55; box-shadow: none; }
+.pc-m-emoji { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--leaf-tint); font-size: 1.35rem; }
+.pc-m-mots { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.pc-m-titre { font-family: var(--font-display); font-weight: 700; line-height: 1.25; }
+.pc-m-sous { font-size: 0.8rem; color: var(--ink-soft); }
+.pc-m-barre { max-width: 160px; }
+.pc-m-compte { flex: none; font: 700 0.8rem/1 var(--font-display); color: var(--ink-soft); }
+.pc-retour { display: inline-block; margin: 0 0 12px; font: 600 0.9rem/1 var(--font-display); color: var(--ink-soft); text-decoration: none; }
+.pc-tete .pc-retour { display: block; text-align: left; }

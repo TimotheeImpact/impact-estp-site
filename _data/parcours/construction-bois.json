@@ -1,287 +1,288 @@
 {
-  "slug": "construction-bois",
-  "titre": "La construction bois",
-  "sous_titre": "Pourquoi le bois revient sur les chantiers",
-  "guide": {
-    "nom": "Impact ESTP",
-    "de": "de stage",
-    "fiche": "/stages/",
-    "logo": "/assets/img/logos/impact-estp.png",
-    "phrase": "Parcours exemple, guidé par Impact ESTP"
+ "slug": "construction-bois",
+ "type": "entreprise",
+ "titre": "La construction bois",
+ "sous_titre": "Pourquoi le bois revient sur les chantiers",
+ "guide": {
+  "nom": "Impact ESTP",
+  "de": "de stage",
+  "fiche": "/stages/",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "Parcours exemple, guidé par Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🌲",
+  "nom": "Expert construction bois"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Apprenti"
   },
-  "badge_final": {
-    "emoji": "🌲",
-    "nom": "Expert construction bois"
+  {
+   "xp": 60,
+   "nom": "Compagnon"
   },
-  "niveaux": [
+  {
+   "xp": 150,
+   "nom": "Chef de chantier"
+  },
+  {
+   "xp": 250,
+   "nom": "Expert"
+  }
+ ],
+ "modules": [
+  {
+   "id": "m1",
+   "emoji": "🌱",
+   "titre": "Pourquoi le bois ?",
+   "badge": "Graine",
+   "etapes": [
     {
-      "xp": 0,
-      "nom": "Apprenti"
+     "type": "lecon",
+     "texte": "Un arbre stocke du carbone en poussant. Construire en bois garde ce carbone dans le bâtiment pendant des dizaines d'années."
     },
     {
-      "xp": 60,
-      "nom": "Compagnon"
+     "type": "qcm",
+     "question": "Combien de CO₂ un mètre cube de bois stocke-t-il, environ ?",
+     "choix": [
+      "1 tonne",
+      "10 kilos",
+      "100 kilos",
+      "10 tonnes"
+     ],
+     "bonne": 0,
+     "explication": "On retient l'ordre de grandeur : environ 1 tonne de CO₂ par mètre cube de bois."
     },
     {
-      "xp": 150,
-      "nom": "Chef de chantier"
+     "type": "vf",
+     "affirmation": "À volume égal, le bois de construction est environ 5 fois plus léger que le béton.",
+     "vrai": true,
+     "explication": "Environ 450 à 500 kg/m³ pour un résineux, contre environ 2 400 kg/m³ pour le béton. Des fondations plus légères, des surélévations possibles."
     },
     {
-      "xp": 250,
-      "nom": "Expert"
+     "type": "qcm",
+     "question": "Quelle part de la France métropolitaine la forêt couvre-t-elle ?",
+     "choix": [
+      "Près d'un tiers",
+      "Un dixième",
+      "La moitié",
+      "Un vingtième"
+     ],
+     "bonne": 0,
+     "explication": "Environ un tiers (31 à 32 % selon l'IGN), et la forêt progresse depuis plus d'un siècle."
+    },
+    {
+     "type": "qcm",
+     "question": "Depuis quand la RE2020 s'applique-t-elle aux logements neufs ?",
+     "choix": [
+      "Janvier 2022",
+      "Janvier 2020",
+      "Janvier 2025",
+      "Janvier 2018"
+     ],
+     "bonne": 0,
+     "explication": "La RE2020 compte le carbone émis sur toute la vie du bâtiment, ce qui favorise les matériaux biosourcés comme le bois."
     }
-  ],
-  "modules": [
+   ]
+  },
+  {
+   "id": "m2",
+   "emoji": "🪵",
+   "titre": "Les produits du bois",
+   "badge": "Charpentier",
+   "etapes": [
     {
-      "id": "m1",
-      "emoji": "🌱",
-      "titre": "Pourquoi le bois ?",
-      "badge": "Graine",
-      "etapes": [
-        {
-          "type": "lecon",
-          "texte": "Un arbre stocke du carbone en poussant. Construire en bois garde ce carbone dans le bâtiment pendant des dizaines d'années."
-        },
-        {
-          "type": "qcm",
-          "question": "Combien de CO₂ un mètre cube de bois stocke-t-il, environ ?",
-          "choix": [
-            "1 tonne",
-            "10 kilos",
-            "100 kilos",
-            "10 tonnes"
-          ],
-          "bonne": 0,
-          "explication": "On retient l'ordre de grandeur : environ 1 tonne de CO₂ par mètre cube de bois."
-        },
-        {
-          "type": "vf",
-          "affirmation": "À volume égal, le bois de construction est environ 5 fois plus léger que le béton.",
-          "vrai": true,
-          "explication": "Environ 450 à 500 kg/m³ pour un résineux, contre environ 2 400 kg/m³ pour le béton. Des fondations plus légères, des surélévations possibles."
-        },
-        {
-          "type": "qcm",
-          "question": "Quelle part de la France métropolitaine la forêt couvre-t-elle ?",
-          "choix": [
-            "Près d'un tiers",
-            "Un dixième",
-            "La moitié",
-            "Un vingtième"
-          ],
-          "bonne": 0,
-          "explication": "Environ un tiers (31 à 32 % selon l'IGN), et la forêt progresse depuis plus d'un siècle."
-        },
-        {
-          "type": "qcm",
-          "question": "Depuis quand la RE2020 s'applique-t-elle aux logements neufs ?",
-          "choix": [
-            "Janvier 2022",
-            "Janvier 2020",
-            "Janvier 2025",
-            "Janvier 2018"
-          ],
-          "bonne": 0,
-          "explication": "La RE2020 compte le carbone émis sur toute la vie du bâtiment, ce qui favorise les matériaux biosourcés comme le bois."
-        }
-      ]
+     "type": "lecon",
+     "texte": "Le bois de construction n'est pas qu'une planche : on le colle, on le croise, on l'assemble pour faire des murs, des planchers et de grandes poutres."
     },
     {
-      "id": "m2",
-      "emoji": "🪵",
-      "titre": "Les produits du bois",
-      "badge": "Charpentier",
-      "etapes": [
-        {
-          "type": "lecon",
-          "texte": "Le bois de construction n'est pas qu'une planche : on le colle, on le croise, on l'assemble pour faire des murs, des planchers et de grandes poutres."
-        },
-        {
-          "type": "extrait",
-          "titre": "Sur un chantier bois",
-          "youtube": "",
-          "debut": 0,
-          "fin": 0
-        },
-        {
-          "type": "paires",
-          "consigne": "Relie chaque produit à son usage",
-          "paires": [
-            [
-              "CLT (lamellé-croisé)",
-              "Murs et planchers en panneaux"
-            ],
-            [
-              "Lamellé-collé",
-              "Grandes poutres"
-            ],
-            [
-              "Ossature bois",
-              "Montants + panneaux"
-            ],
-            [
-              "OSB",
-              "Panneau de contreventement"
-            ]
-          ],
-          "explication": "Le CLT croise ses couches, le lamellé-collé les colle dans le même sens."
-        },
-        {
-          "type": "qcm",
-          "question": "Dans un panneau CLT, comment sont posées les couches de planches ?",
-          "choix": [
-            "Croisées à 90° d'une couche à l'autre",
-            "Toutes dans le même sens",
-            "En diagonale",
-            "En vrac, puis pressées"
-          ],
-          "bonne": 0,
-          "explication": "Croiser les couches rend le panneau stable et résistant dans les deux sens."
-        },
-        {
-          "type": "vf",
-          "affirmation": "Les éléments en bois sont souvent fabriqués en atelier, puis montés sur le chantier.",
-          "vrai": true,
-          "explication": "C'est la préfabrication : un chantier plus rapide, plus sec et plus calme."
-        }
-      ]
+     "type": "extrait",
+     "titre": "Sur un chantier bois",
+     "youtube": "",
+     "debut": 0,
+     "fin": 0
     },
     {
-      "id": "m3",
-      "emoji": "🔥",
-      "titre": "Le bois et le feu",
-      "badge": "Pompier",
-      "etapes": [
-        {
-          "type": "lecon",
-          "texte": "Une grosse pièce de bois brûle lentement : sa surface se transforme en charbon, qui protège le cœur de la pièce."
-        },
-        {
-          "type": "vf",
-          "affirmation": "Le bois brûle, donc on ne peut pas construire d'immeuble en bois.",
-          "vrai": false,
-          "explication": "On dimensionne les pièces pour qu'il reste assez de bois sain pendant la durée demandée. Des tours en bois de plus de 80 m existent déjà, comme Mjøstårnet en Norvège (85 m, 2019)."
-        },
-        {
-          "type": "qcm",
-          "question": "À quelle vitesse une poutre en bois massif se consume-t-elle, environ ?",
-          "choix": [
-            "Moins d'un millimètre par minute",
-            "Un centimètre par minute",
-            "Dix centimètres par minute",
-            "Elle s'effondre d'un coup"
-          ],
-          "bonne": 0,
-          "explication": "L'Eurocode 5 retient des vitesses de combustion de l'ordre de 0,65 à 0,8 mm par minute."
-        },
-        {
-          "type": "qcm",
-          "question": "Qu'est-ce qui protège le cœur d'une poutre en bois pendant un incendie ?",
-          "choix": [
-            "La couche de charbon en surface",
-            "La sève",
-            "Le vernis",
-            "L'humidité de l'air"
-          ],
-          "bonne": 0,
-          "explication": "Le charbon isole : la chaleur entre beaucoup moins vite dans le bois sain."
-        }
+     "type": "paires",
+     "consigne": "Relie chaque produit à son usage",
+     "paires": [
+      [
+       "CLT (lamellé-croisé)",
+       "Murs et planchers en panneaux"
+      ],
+      [
+       "Lamellé-collé",
+       "Grandes poutres"
+      ],
+      [
+       "Ossature bois",
+       "Montants + panneaux"
+      ],
+      [
+       "OSB",
+       "Panneau de contreventement"
       ]
+     ],
+     "explication": "Le CLT croise ses couches, le lamellé-collé les colle dans le même sens."
     },
     {
-      "id": "m4",
-      "emoji": "💧",
-      "titre": "L'ennemi : l'eau",
-      "badge": "Étanche",
-      "etapes": [
-        {
-          "type": "lecon",
-          "texte": "Le bois sec dure des siècles. Ce qui l'abîme, c'est l'eau qui stagne : les champignons s'installent quand il reste humide."
-        },
-        {
-          "type": "qcm",
-          "question": "Un poteau en bois planté dans le sol : quelle classe d'emploi ?",
-          "choix": [
-            "Classe 4",
-            "Classe 1",
-            "Classe 2",
-            "Classe 3"
-          ],
-          "bonne": 0,
-          "explication": "La norme NF EN 335 classe les usages de 1 (intérieur sec) à 5 (eau de mer). Le contact avec le sol, c'est la classe 4."
-        },
-        {
-          "type": "paires",
-          "consigne": "Relie chaque classe d'emploi à sa situation",
-          "paires": [
-            [
-              "Classe 1",
-              "Intérieur, toujours sec"
-            ],
-            [
-              "Classe 3",
-              "Dehors, sans contact avec le sol"
-            ],
-            [
-              "Classe 4",
-              "En contact avec le sol"
-            ],
-            [
-              "Classe 5",
-              "Dans l'eau de mer"
-            ]
-          ],
-          "explication": "Plus la classe est haute, plus le bois doit être naturellement durable ou traité."
-        },
-        {
-          "type": "vf",
-          "affirmation": "Bien conçue, une construction bois laisse l'eau s'écouler et le bois sécher.",
-          "vrai": true,
-          "explication": "C'est la protection par la conception : débords de toit, pieds de poteaux surélevés, lames ventilées."
-        }
-      ]
+     "type": "qcm",
+     "question": "Dans un panneau CLT, comment sont posées les couches de planches ?",
+     "choix": [
+      "Croisées à 90° d'une couche à l'autre",
+      "Toutes dans le même sens",
+      "En diagonale",
+      "En vrac, puis pressées"
+     ],
+     "bonne": 0,
+     "explication": "Croiser les couches rend le panneau stable et résistant dans les deux sens."
     },
     {
-      "id": "m5",
-      "emoji": "🏗️",
-      "titre": "Défi : le chantier bois",
-      "badge": "Chef bois",
-      "etapes": [
-        {
-          "type": "lecon",
-          "texte": "Dernier défi : organise un chantier d'immeuble en panneaux CLT, de l'étude au second œuvre."
-        },
-        {
-          "type": "ordre",
-          "consigne": "Remets les étapes du chantier dans l'ordre.",
-          "elements": [
-            "Le bureau d'études dessine chaque panneau",
-            "Les panneaux sont fabriqués en usine",
-            "Ils sont livrés sur le chantier",
-            "La grue les lève et on les assemble",
-            "Le second œuvre commence"
-          ],
-          "explication": "Tout est dessiné avant d'être fabriqué : sur le chantier, on assemble."
-        },
-        {
-          "type": "qcm",
-          "question": "Quel est le grand avantage d'un chantier en filière sèche comme le bois ?",
-          "choix": [
-            "Pas de temps de séchage, chantier plus rapide",
-            "Pas besoin de plans",
-            "Pas besoin de grue",
-            "Pas besoin de fondations"
-          ],
-          "bonne": 0,
-          "explication": "Pas de béton à couler ni à laisser sécher : les étapes s'enchaînent plus vite, avec moins de bruit et de poussière."
-        },
-        {
-          "type": "vf",
-          "affirmation": "Le bois permet de surélever un immeuble existant grâce à sa légèreté.",
-          "vrai": true,
-          "explication": "Ajouter des étages en bois charge peu la structure existante : c'est une solution courante en ville."
-        }
-      ]
+     "type": "vf",
+     "affirmation": "Les éléments en bois sont souvent fabriqués en atelier, puis montés sur le chantier.",
+     "vrai": true,
+     "explication": "C'est la préfabrication : un chantier plus rapide, plus sec et plus calme."
     }
-  ]
+   ]
+  },
+  {
+   "id": "m3",
+   "emoji": "🔥",
+   "titre": "Le bois et le feu",
+   "badge": "Pompier",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Une grosse pièce de bois brûle lentement : sa surface se transforme en charbon, qui protège le cœur de la pièce."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Le bois brûle, donc on ne peut pas construire d'immeuble en bois.",
+     "vrai": false,
+     "explication": "On dimensionne les pièces pour qu'il reste assez de bois sain pendant la durée demandée. Des tours en bois de plus de 80 m existent déjà, comme Mjøstårnet en Norvège (85 m, 2019)."
+    },
+    {
+     "type": "qcm",
+     "question": "À quelle vitesse une poutre en bois massif se consume-t-elle, environ ?",
+     "choix": [
+      "Moins d'un millimètre par minute",
+      "Un centimètre par minute",
+      "Dix centimètres par minute",
+      "Elle s'effondre d'un coup"
+     ],
+     "bonne": 0,
+     "explication": "L'Eurocode 5 retient des vitesses de combustion de l'ordre de 0,65 à 0,8 mm par minute."
+    },
+    {
+     "type": "qcm",
+     "question": "Qu'est-ce qui protège le cœur d'une poutre en bois pendant un incendie ?",
+     "choix": [
+      "La couche de charbon en surface",
+      "La sève",
+      "Le vernis",
+      "L'humidité de l'air"
+     ],
+     "bonne": 0,
+     "explication": "Le charbon isole : la chaleur entre beaucoup moins vite dans le bois sain."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "emoji": "💧",
+   "titre": "L'ennemi : l'eau",
+   "badge": "Étanche",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Le bois sec dure des siècles. Ce qui l'abîme, c'est l'eau qui stagne : les champignons s'installent quand il reste humide."
+    },
+    {
+     "type": "qcm",
+     "question": "Un poteau en bois planté dans le sol : quelle classe d'emploi ?",
+     "choix": [
+      "Classe 4",
+      "Classe 1",
+      "Classe 2",
+      "Classe 3"
+     ],
+     "bonne": 0,
+     "explication": "La norme NF EN 335 classe les usages de 1 (intérieur sec) à 5 (eau de mer). Le contact avec le sol, c'est la classe 4."
+    },
+    {
+     "type": "paires",
+     "consigne": "Relie chaque classe d'emploi à sa situation",
+     "paires": [
+      [
+       "Classe 1",
+       "Intérieur, toujours sec"
+      ],
+      [
+       "Classe 3",
+       "Dehors, sans contact avec le sol"
+      ],
+      [
+       "Classe 4",
+       "En contact avec le sol"
+      ],
+      [
+       "Classe 5",
+       "Dans l'eau de mer"
+      ]
+     ],
+     "explication": "Plus la classe est haute, plus le bois doit être naturellement durable ou traité."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Bien conçue, une construction bois laisse l'eau s'écouler et le bois sécher.",
+     "vrai": true,
+     "explication": "C'est la protection par la conception : débords de toit, pieds de poteaux surélevés, lames ventilées."
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "emoji": "🏗️",
+   "titre": "Défi : le chantier bois",
+   "badge": "Chef bois",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Dernier défi : organise un chantier d'immeuble en panneaux CLT, de l'étude au second œuvre."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Remets les étapes du chantier dans l'ordre.",
+     "elements": [
+      "Le bureau d'études dessine chaque panneau",
+      "Les panneaux sont fabriqués en usine",
+      "Ils sont livrés sur le chantier",
+      "La grue les lève et on les assemble",
+      "Le second œuvre commence"
+     ],
+     "explication": "Tout est dessiné avant d'être fabriqué : sur le chantier, on assemble."
+    },
+    {
+     "type": "qcm",
+     "question": "Quel est le grand avantage d'un chantier en filière sèche comme le bois ?",
+     "choix": [
+      "Pas de temps de séchage, chantier plus rapide",
+      "Pas besoin de plans",
+      "Pas besoin de grue",
+      "Pas besoin de fondations"
+     ],
+     "bonne": 0,
+     "explication": "Pas de béton à couler ni à laisser sécher : les étapes s'enchaînent plus vite, avec moins de bruit et de poussière."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Le bois permet de surélever un immeuble existant grâce à sa légèreté.",
+     "vrai": true,
+     "explication": "Ajouter des étages en bois charge peu la structure existante : c'est une solution courante en ville."
+    }
+   ]
+  }
+ ]
 }

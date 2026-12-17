@@ -1,0 +1,133 @@
+{
+ "slug": "cours-fem",
+ "type": "cours",
+ "cursus": "ce2",
+ "matiere": "fem",
+ "titre": "Finite element method (FEM)",
+ "sous_titre": "How the software splits a structure, and how to trust its results",
+ "guide": {
+  "nom": "Impact ESTP",
+  "logo": "/assets/img/logos/impact-estp.png",
+  "phrase": "CE2 · Revision by Impact ESTP"
+ },
+ "badge_final": {
+  "emoji": "🔺",
+  "nom": "FEM analyst"
+ },
+ "niveaux": [
+  {
+   "xp": 0,
+   "nom": "Beginner"
+  },
+  {
+   "xp": 40,
+   "nom": "Intermediate"
+  },
+  {
+   "xp": 80,
+   "nom": "Advanced"
+  },
+  {
+   "xp": 120,
+   "nom": "Expert"
+  }
+ ],
+ "modules": [
+  {
+   "id": "idee",
+   "emoji": "🧩",
+   "titre": "The idea",
+   "badge": "Mesh maker",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "FEM splits a structure into small elements joined at nodes. The unknowns are the nodal displacements. Each element gives a stiffness matrix; they are assembled into a global matrix K, and the software solves K · u = F. Strains and stresses come from the displacements."
+    },
+    {
+     "type": "qcm",
+     "question": "In displacement-based FEM, what are the primary unknowns?",
+     "choix": [
+      "The nodal displacements",
+      "The stresses",
+      "The loads",
+      "The element sizes"
+     ],
+     "bonne": 0,
+     "explication": "Stresses are computed afterwards from the displacements."
+    },
+    {
+     "type": "ordre",
+     "consigne": "Put the steps of an analysis in order.",
+     "elements": [
+      "Define the geometry",
+      "Mesh it",
+      "Give the material properties",
+      "Set supports and loads",
+      "Solve K · u = F",
+      "Check and interpret the results"
+     ],
+     "explication": "Garbage in, garbage out: most errors come from the steps before the solver."
+    },
+    {
+     "type": "vf",
+     "affirmation": "A finer mesh always gives the exact solution.",
+     "vrai": false,
+     "explication": "Refining converges toward the model's solution, never beyond the model's assumptions; at singular points stresses keep growing."
+    }
+   ]
+  },
+  {
+   "id": "confiance",
+   "emoji": "✅",
+   "titre": "Trusting the results",
+   "badge": "Result checker",
+   "etapes": [
+    {
+     "type": "lecon",
+     "texte": "Always check: the reactions balance the loads, a hand calculation gives the same order of magnitude, results stop changing when the mesh is refined, and peaks at sharp corners or point loads are read with care."
+    },
+    {
+     "type": "paires",
+     "consigne": "Match each element type with its use.",
+     "paires": [
+      [
+       "Bar (truss) element",
+       "Axial force only"
+      ],
+      [
+       "Beam element",
+       "Frames, beams and columns"
+      ],
+      [
+       "Shell element",
+       "Slabs and walls"
+      ],
+      [
+       "Solid element",
+       "Massive 3D parts"
+      ]
+     ],
+     "explication": "Choose the simplest element that captures the behaviour."
+    },
+    {
+     "type": "qcm",
+     "question": "A stress peak under a point load keeps rising each time you refine the mesh. It is:",
+     "choix": [
+      "A singularity",
+      "The real failure stress",
+      "A material error",
+      "A rounding error"
+     ],
+     "bonne": 0,
+     "explication": "A point load gives infinite stress in theory: read the results a little away from it."
+    },
+    {
+     "type": "vf",
+     "affirmation": "Wrong supports (boundary conditions) are one of the most common FEM mistakes.",
+     "vrai": true,
+     "explication": "A support that is too stiff or too free changes the whole load path."
+    }
+   ]
+  }
+ ]
+}

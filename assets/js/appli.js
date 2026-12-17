@@ -9,6 +9,12 @@
   if (!racine.classList.contains('en-appli')) return;
   if (document.getElementById('fil-reels')) racine.classList.add('page-reels');
 
+  // Les réels montent en haut de l'accueil dans l'appli (Timo, 17 déc. 2026 : l'onglet Réels laisse la place à Parcours).
+  // Le site garde son ordre.
+  var reelsAcc = document.querySelector('main section.block.reels');
+  var repere = document.querySelector('main [data-demarrage]') || document.querySelector('main .stories-appli');
+  if (reelsAcc && repere) { repere.after(reelsAcc); reelsAcc.classList.add('reels-haut'); }
+
   // Dans l'appli, la première partie dépliable d'une page est ouverte : on voit le contenu tout de suite
   // (sur le site, tout reste fermé à l'arrivée).
   var premiere = document.querySelector('main details.fold');
@@ -40,7 +46,7 @@
   });
 
   /* ---------- Glisser le doigt vers la gauche ou la droite : onglet suivant ou précédent (Timo, 16 déc. 2026) ----------
-     Ordre de la barre : Accueil, Réels, Offres, Agenda, Profil. On ignore un geste qui part d'un bord (retour du téléphone),
+     Ordre de la barre : Accueil, Parcours, Offres, Agenda, Profil. On ignore un geste qui part d'un bord (retour du téléphone),
      d'un champ, d'une zone qui défile de côté, ou quand une fenêtre est ouverte. */
   var onglets = Array.prototype.slice.call(document.querySelectorAll('.barre-appli a[data-onglet]'));
   var actuel = -1;
@@ -129,8 +135,8 @@
       if (!(c && c.saveData) && navigator.onLine && window.localStorage.getItem('impact-precharge') !== jour) {
         var pages = [];
         Array.prototype.forEach.call(document.querySelectorAll('.barre-appli a[href]'), function (a) { pages.push(a.getAttribute('href')); });
-        var reels = document.querySelector('.barre-appli a[data-onglet="reels"]');
-        var prefixe = reels ? reels.getAttribute('href').replace(/reels\/$/, '') : '/';
+        var ong = document.querySelector('.barre-appli a[data-onglet="parcours"]');
+        var prefixe = ong ? ong.getAttribute('href').replace(/parcours\/$/, '') : '/';
         ['assos/', 'jeux/', 'entreprises/'].forEach(function (p) { pages.push(prefixe + p); });
         ['/offres.json', '/evenements.json', '/entreprises.json', '/recherche.json'].forEach(function (p) { pages.push(p); });
         fetch('/entreprises.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (ent) {
