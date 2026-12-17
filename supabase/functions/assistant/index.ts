@@ -4,7 +4,8 @@
 //   - le savoir du site et les plaquettes de l'ESTP (dossier _assistant, lu sur GitHub) ;
 //   - la vie de l'école en direct (assos, évènements des assos, Alumni, entreprises, sport), avec les droits de l'élève ;
 //   - l'emploi du temps de L'ÉLÈVE QUI POSE LA QUESTION (fonction agenda, avec ses propres droits), jamais celui d'un autre.
-// Aucune question ni réponse n'est gardée : seul le nombre de questions du jour est compté (supabase/36-assistant.sql).
+// Aucune question ni réponse n'est gardée : seul le nombre de questions du jour est compté (supabase/36-assistant.sql),
+// avec les totaux de tokens et le coût estimé pour le tableau de bord (supabase/37-assistant-stats.sql).
 // Réglages dans Supabase :
 //   - Edge Functions > assistant > « Verify JWT » laissé COCHÉ ;
 //   - Edge Functions > Secrets : ANTHROPIC_API_KEY (clé créée sur console.anthropic.com, avec un plafond de dépense).
@@ -177,6 +178,19 @@ const emploiDuTemps = async (auth: string) => {
 
 const repondre = (corps: unknown, statut: number, h: Record<string, string>) => new Response(JSON.stringify(corps), { status: statut, headers: h });
 
+// Statistiques du jour pour le tableau de bord (tokens + coût estimé). Prix Claude Opus 5.5, en $ par million de tokens.
+const PRIX = { entree: 4, cacheLu: 0.2, cacheEcrit: 5, sortie: 20 };
+type Usage = { input_tokens?: number | null; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null; output_tokens?: number | null };
+async function noter(u: Usage | null, quoi: 'ok' | 'erreur' | 'refus' = 'ok') {
+  const e = u?.input_tokens ?? 0, l = u?.cache_read_input_tokens ?? 0, c = u?.cache_creation_input_tokens ?? 0, o = u?.output_tokens ?? 0;
+  const cout = (e * PRIX.entree + l * PRIX.cacheLu + c * PRIX.cacheEcrit + o * PRIX.sortie) / 1e6;
+  const { error } = await service.rpc('assistant_noter', {
+    p_entree: e, p_cache_lus: l, p_cache_ecrits: c, p_sortie: o, p_cout: Number(cout.toFixed(6)),
+    p_erreur: quoi === 'erreur', p_refus: quoi === 'refus',
+  });
+  if (error) console.warn('assistant : stats', error.message);
+}
+
 Deno.serve(async (req) => {
   const h = entetes(req.headers.get('Origin'));
   if (req.method === 'OPTIONS') return new Response('ok', { headers: h });
@@ -241,7 +255,7 @@ Deno.serve(async (req) => {
       messages,
     });
 
-    if (reponse.stop_reason === 'refusal') return repondre({ texte: '', refus: true, restant: MAX_PAR_JOUR - n }, 200, h);
+    if (reponse.stop_reason === 'refusal') { await noter(reponse.usage, 'refus'); return repondre({ texte: '', refus: true, restant: MAX_PAR_JOUR - n }, 200, h); }
     const brut = reponse.content.filter((b) => b.type === 'text').map((b) => (b as { text: string }).text).join('\n');
     // Les 3 idées de questions suivantes sont retirées du texte et renvoyées à part.
     const bloc = /<suggestions>([\s\S]*?)(?:<\/suggestions>|$)/i.exec(brut);
@@ -250,8 +264,10 @@ Deno.serve(async (req) => {
       : [];
     const texte = (bloc ? brut.slice(0, bloc.index) : brut).trim();
     console.log('assistant : ok', JSON.stringify({ in: reponse.usage.input_tokens, cache: reponse.usage.cache_read_input_tokens, ecrit: reponse.usage.cache_creation_input_tokens, out: reponse.usage.output_tokens, extraits: utiles.length }));
+    await noter(reponse.usage);
     return repondre({ texte, suggestions, restant: MAX_PAR_JOUR - n }, 200, h);
   } catch (e) {
+    await noter(null, 'erreur');
     if (e instanceof Anthropic.RateLimitError) return repondre({ erreur: 'occupe' }, 503, h);
     if (e instanceof Anthropic.AuthenticationError) { console.warn('assistant : clé ANTHROPIC_API_KEY refusée ou absente'); return repondre({ erreur: 'config' }, 500, h); }
     if (e instanceof Anthropic.APIError) { console.warn('assistant : API', e.status, String(e.message).slice(0, 200)); return repondre({ erreur: 'ia' }, 502, h); }
