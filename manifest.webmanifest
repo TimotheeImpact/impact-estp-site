@@ -10,6 +10,10 @@ layout: null
   "start_url": "{{ '/' | relative_url }}?source=app",
   "scope": "{{ '/' | relative_url }}",
   "display": "standalone",
+  "display_override": ["standalone"],
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "prefer_related_applications": false,
+  "related_applications": [{ "platform": "play", "id": "fr.impactestp.app", "url": "https://play.google.com/store/apps/details?id=fr.impactestp.app" }],
   "orientation": "portrait",
   "dir": "ltr",
   "categories": ["education", "news", "business"],
@@ -21,11 +25,10 @@ layout: null
     { "src": "{{ '/assets/img/icon-maskable-512.png' | relative_url }}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Réels", "url": "{{ '/reels/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
-    { "name": "Interviews", "url": "{{ '/interviews/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
-    { "name": "Offres de stage", "short_name": "Stages", "url": "{{ '/stages/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
-    { "name": "Métier mystère", "short_name": "Jeu", "url": "{{ '/jeu/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
-    { "name": "Mon profil", "short_name": "Profil", "url": "{{ '/mon-profil/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] }
+    { "name": "Agenda", "url": "{{ '/evenements/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
+    { "name": "Parcours", "url": "{{ '/parcours/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
+    { "name": "Offres de stage", "short_name": "Offres", "url": "{{ '/stages/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] },
+    { "name": "Jeux du jour", "short_name": "Jeux", "url": "{{ '/jeux/' | relative_url }}?source=app", "icons": [{ "src": "{{ '/assets/img/icon-app-192.png' | relative_url }}", "sizes": "192x192" }] }
   ],
   "screenshots": [
     { "src": "{{ '/assets/img/app/accueil.png' | relative_url }}", "sizes": "1082x1922", "type": "image/png", "form_factor": "narrow", "label": "Accueil" },

@@ -407,7 +407,9 @@
 
   /* ---------- Une leçon (plein écran) ---------- */
   var lecon = function (m) {
-    var file = m.etapes.map(function (e) { return { e: e, rejoue: false }; });
+    // Extraits vidéo pas encore tournés (pas d'identifiant YouTube) : étape masquée (Timo, 18 déc.).
+    var file = m.etapes.filter(function (e) { return e.type !== 'extrait' || /^[A-Za-z0-9_-]{11}$/.test(String(e.youtube || '')); })
+      .map(function (e) { return { e: e, rejoue: false }; });
     var total = file.length, faites = 0, gagne = 0, erreurs = 0;
     var fond = mk('div', 'pc-lecon');
     fond.setAttribute('role', 'dialog');
