@@ -19,6 +19,21 @@
   <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="stylesheet" href="{{ '/assets/css/etudiants.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {%- comment -%} Styles propres à certaines pages de l'appli : chargés seulement là où ils servent (vitesse). {%- endcomment %}
+  {%- assign _css = "" %}
+  {%- if page.compte %}{% assign _css = _css | append: " compte agenda billets" %}{% endif %}
+  {%- if page.agenda %}{% assign _css = _css | append: " agenda billets" %}{% endif %}
+  {%- if page.assos_espace %}{% assign _css = _css | append: " assos billets" %}{% endif %}
+  {%- if page.parcours %}{% assign _css = _css | append: " parcours" %}{% endif %}
+  {%- if page.jeux or page.jeu %}{% assign _css = _css | append: " jeux" %}{% endif %}
+  {%- if page.forum %}{% assign _css = _css | append: " forum" %}{% endif %}
+  {%- if page.reels %}{% assign _css = _css | append: " reels" %}{% endif %}
+  {%- if page.entreprise %}{% assign _css = _css | append: " espace-entreprise" %}{% endif %}
+  {%- if page.retours %}{% assign _css = _css | append: " retours" %}{% endif %}
+  {%- assign _css = _css | split: " " | uniq %}
+  {%- for _f in _css %}{% if _f != "" %}
+  <link rel="stylesheet" href="{{ '/assets/css/' | append: _f | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {%- endif %}{% endfor %}
   <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">

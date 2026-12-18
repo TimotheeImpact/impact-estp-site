@@ -1,0 +1,21 @@
+/* Styles chargés seulement sur les pages concernées (sortis de site.css pour la vitesse). */
+.rt-switch { align-self: end; }
+
+.rt-notes { display: flex; flex-direction: column; gap: 8px; }
+
+.rt-etoiles-t { font-size: 0.88rem; }
+
+.rt-etoiles-b button { all: unset; cursor: pointer; font-size: 1.6rem; line-height: 1; padding: 0 2px; color: var(--line); }
+
+.rt-etoiles-b button.on { color: #e3b341; }
+
+.rt-etoiles-b button:focus-visible { outline: 2px solid var(--brand); border-radius: 4px; }
+
+.rt-filtres.assos-form { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+
+.rt-filtres.ae-form select,
+.rt-filtres.ae-form input { font-size: 15px; padding: 7px 10px; width: 100%; box-sizing: border-box; }
+
+.assos-form label.rt-switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.assos-form label.rt-switch input { width: auto; padding: 0; }
