@@ -1,0 +1,21 @@
+---
+title: "Indigo sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Indigo sur Impact ESTP."
+nom: "Indigo"
+de_nom: "d'Indigo"
+nom_complet: ""
+secteur: "Stationnement et mobilité urbaine"
+ou: ""
+site_web: "https://www.group-indigo.com/"
+logo: ""
+presentation: "Spécialiste du stationnement et de la mobilité urbaine. Indigo conçoit, rénove et exploite des parkings en concession avec les villes."
+tag_lieu: "Chez Indigo"
+titre_episodes: "La ville de demain, vue depuis ses parkings"
+episodes:
+  - titre: "Rénover un parking souterrain sans le fermer"
+    poste: "Ingénieur(e) travaux"
+  - titre: "Faire tourner un grand parking : énergie, bornes de recharge, sécurité"
+    poste: "Responsable exploitation et maintenance"
+  - titre: "Monter une concession avec une ville, des études au chantier"
+    poste: "Chargé(e) de développement"
+---
