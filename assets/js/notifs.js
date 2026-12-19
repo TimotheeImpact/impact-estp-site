@@ -69,6 +69,16 @@
     msg.classList.toggle('erreur', type === 'erreur');
     msg.classList.toggle('ok', type === 'ok');
   };
+  // Essai (Timo, 18 déc.) : le serveur envoie une vraie notification à tous les appareils du compte.
+  var essai = $('nt-essai');
+  if (essai) essai.addEventListener('click', function () {
+    essai.disabled = true;
+    api('/functions/v1/notifs', { method: 'POST', body: JSON.stringify({ mode: 'test' }) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('essai')); })
+      .then(function (d) { message(txt(d && d.n > 0 ? 'test_ok' : 'test_rien'), d && d.n > 0 ? 'ok' : 'erreur'); })
+      .catch(function () { message(txt('erreur'), 'erreur'); })
+      .then(function () { essai.disabled = false; });
+  });
   var langue = (document.documentElement.lang || 'fr').slice(0, 2);
   // Notifications écrites en fr, en, it, de : les autres langues de l'appli reçoivent l'anglais.
   if (['fr', 'en', 'it', 'de'].indexOf(langue) === -1) langue = 'en';

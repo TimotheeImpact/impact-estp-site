@@ -2342,3 +2342,6 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .en-appli .reels-haut .reels-t { font-size: 1.15rem; }
 /* Appli : le sudoku et son pavé tiennent dans l'écran, au-dessus de la barre d'onglets (Timo, 17 déc. 2026, iPhone) */
 
+/* Bouton « Envoyer un essai » des notifications (roue) */
+.regl-sujets .regl-essai { width: 100%; background: none; border: 0; text-align: left; color: var(--accent, var(--ink)); }
+.regl-sujets .regl-essai:disabled { opacity: 0.5; }
