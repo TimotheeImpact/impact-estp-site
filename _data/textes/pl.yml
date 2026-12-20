@@ -2387,6 +2387,9 @@ assistant: {"label": "Asystent", "titre": "Zadaj pytanie", "intro": "Studia, pla
 
 parcours:
   titre: "Ścieżki"
+  academiques: "Ścieżki akademickie"
+  academiques_d: "Twoje przedmioty i egzaminy"
+  entreprises_d: "Prowadzone przez profesjonalistów z budownictwa"
   mes_cours: "Moje kursy"
   entreprises: "Ścieżki firm"
   entreprises_vide: "Wkrótce: ścieżki prowadzone przez firmy budowlane."

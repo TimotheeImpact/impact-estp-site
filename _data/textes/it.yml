@@ -2172,6 +2172,9 @@ assistant: {"label": "Assistente", "titre": "Fai la tua domanda", "intro": "Stud
 
 parcours:
   titre: "Percorsi"
+  academiques: "Percorsi accademici"
+  academiques_d: "I tuoi corsi e i tuoi esami"
+  entreprises_d: "Guidati da professionisti dell'edilizia"
   mes_cours: "I miei corsi"
   entreprises: "Percorsi aziende"
   entreprises_vide: "Presto: percorsi guidati da aziende delle costruzioni."

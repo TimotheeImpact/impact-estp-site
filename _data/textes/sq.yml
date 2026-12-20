@@ -2387,6 +2387,9 @@ assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Stud
 
 parcours:
   titre: "Rrugët"
+  academiques: "Rrugët akademike"
+  academiques_d: "Lëndët dhe provimet e tua"
+  entreprises_d: "Të udhëhequra nga profesionistë të ndërtimit"
   mes_cours: "Kurset e mia"
   entreprises: "Rrugët e kompanive"
   entreprises_vide: "Së shpejti: rrugë të udhëhequra nga kompani ndërtimi."

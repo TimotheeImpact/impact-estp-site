@@ -2162,6 +2162,9 @@ assistant: {"label": "Assistant", "titre": "Pose ta question", "intro": "Scolari
 
 parcours:
   titre: "Parcours"
+  academiques: "Parcours académiques"
+  academiques_d: "Tes cours et tes partiels"
+  entreprises_d: "Guidés par des pros du BTP"
   mes_cours: "Mes cours"
   entreprises: "Parcours entreprises"
   entreprises_vide: "Bientôt : des parcours guidés par des entreprises du BTP."

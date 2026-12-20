@@ -2244,10 +2244,6 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .parcours[hidden] { display: none; }
 .parcours { max-width: 560px; margin: 0 auto; padding: 12px 0 40px; }
 
-.pc-pos-0 { transform: translateX(0); }
-.pc-pos-1 { transform: translateX(-62px); }
-.pc-pos-2 { transform: translateX(0); }
-.pc-pos-3 { transform: translateX(62px); }
 
 /* Leçon plein écran */
 

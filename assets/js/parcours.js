@@ -41,6 +41,10 @@
   var visible = function (s) { var x = SLUG_OK.test(s) && tous[s]; return !!(x && x.modules && x.titre && (!x.cache || acces)); };
   // Liens relatifs à la page de l'onglet (/parcours/, /en/parcours/…) : « ./ » pour l'accueil de l'onglet, « ?p= » pour un parcours.
   var ici = './';
+  // Deux espaces (Timo, 20 déc.) : académique (cours, partiels, classement) et entreprise. ?vue=academique / ?vue=entreprise
+  var VUES = { academique: '?vue=academique', entreprise: '?vue=entreprise' };
+  var vue = Object.prototype.hasOwnProperty.call(VUES, params.get('vue') || '') ? params.get('vue') : '';
+  var estAcademique = function (x) { return x && (x.type === 'cours' || x.type === 'partiel'); };
   var lienParcours = function (s) { var m = /^([a-z0-9-]{1,60})$/.exec(String(s)); return m ? '?p=' + encodeURIComponent(m[1]) : './'; };
   var titrePage = document.title;
   var P = null;
@@ -102,7 +106,7 @@
     barre.appendChild(rempli);
     mots.appendChild(barre);
     a.appendChild(mots);
-    a.appendChild(mk('span', 'pc-m-compte', n === nb ? '🏅' : n + '/' + nb));
+    a.appendChild(mk('span', 'pc-m-compte', n === nb ? '✓' : n + '/' + nb));
     return a;
   };
   var choisirCursus = function (zone, annee) {
@@ -177,14 +181,13 @@
     sel.addEventListener('change', function () { fn(sel.value); });
     return sel;
   };
-  var partiels = function (choix) {
-    var liste = Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'partiel' && tous[s].cursus === choix.cursus; });
+  var listePartiels = function (choix) { return choix ? Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'partiel' && tous[s].cursus === choix.cursus; }) : []; };
+  var partiels = function (sec, choix) {
+    var liste = listePartiels(choix);
     if (!liste.length) return;
     var C = cursusData[choix.cursus];
     var info = {};
     (C.semestres || []).forEach(function (S) { S.matieres.forEach(function (m) { info[m.id] = m; }); });
-    var sec = mk('section', 'pc-section pc-partiels');
-    sec.appendChild(mk('h2', 'pc-section-t', tx('partiels')));
     var g = mk('div', 'pc-matieres');
     var dessiner = function () {
       g.replaceChildren();
@@ -202,7 +205,6 @@
     sec.appendChild(barre);
     sec.appendChild(g);
     dessiner();
-    racine.appendChild(sec);
   };
   // Classement : podium par pseudo, mon cursus ou tous ; points des parcours et des jeux.
   var classement = function (zone, choix) {
@@ -211,10 +213,10 @@
     var tousCursus = !choix;
     var dessiner = function (l) {
       zone.replaceChildren();
-      if (!l || !l.length) { zone.hidden = true; return; }
-      zone.hidden = false;
+      var bloc = zone.closest('details');
+      if (!l || !l.length) { if (bloc) bloc.hidden = true; return; }
+      if (bloc) bloc.hidden = false;
       var tete = mk('div', 'pc-classement-tete');
-      tete.appendChild(mk('h2', 'pc-section-t', tx('classement')));
       if (choix) {
         var bas = mk('div', 'pc-puces pc-classement-choix');
         [[false, cursusData[choix.cursus] ? cursusData[choix.cursus].classe : ''], [true, tx('tous')]].forEach(function (o) {
@@ -268,38 +270,80 @@
     a.appendChild(mots);
     racine.insertBefore(a, racine.firstChild);
   };
+  // Partie repliable, fermée à l'arrivée sauf si l'élève l'a laissée ouverte (mémorisé sur le téléphone).
+  var OUVERTS = 'impact-parcours-ouverts';
+  var ouverts = (function () { try { return JSON.parse(lireLs(OUVERTS) || 'null') || {}; } catch (e) { return {}; } })();
+  var repliable = function (id, titre, nombre, ouvertParDefaut) {
+    var d = mk('details', 'pc-pli');
+    d.open = Object.prototype.hasOwnProperty.call(ouverts, id) ? !!ouverts[id] : !!ouvertParDefaut;
+    var sm = mk('summary', 'pc-pli-t');
+    sm.appendChild(mk('span', 'pc-pli-nom', titre));
+    if (nombre) sm.appendChild(mk('span', 'pc-pli-n', String(nombre)));
+    d.appendChild(sm);
+    var corps = mk('div', 'pc-pli-corps');
+    d.appendChild(corps);
+    d.addEventListener('toggle', function () { ouverts[id] = d.open; ecrireLs(OUVERTS, JSON.stringify(ouverts)); });
+    racine.appendChild(d);
+    return corps;
+  };
+  var enTete = function (titre) {
+    var ret = mk('a', 'pc-retour', '← ' + tx('retour'));
+    ret.href = ici;
+    racine.appendChild(ret);
+    racine.appendChild(mk('h1', 'pc-accueil-t', titre));
+  };
+  var listeEntreprises = function () { return Object.keys(tous).filter(function (s) { return visible(s) && !estAcademique(tous[s]); }); };
   var accueil = function () {
     P = null;
     document.title = titrePage;
     racine.replaceChildren();
+    if (vue === 'academique') return vueAcademique();
+    if (vue === 'entreprise') return vueEntreprise();
+    // Accueil : deux choix seulement.
     racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
     var choix = lireCursus();
-    if (choix) partiels(choix);
-    var zoneClassement = mk('section', 'pc-section pc-classement');
-    zoneClassement.hidden = true;
-    racine.appendChild(zoneClassement);
-    classement(zoneClassement, choix);
-    var cours = mk('section', 'pc-section');
-    cours.appendChild(mk('h2', 'pc-section-t', tx('mes_cours')));
-    var zone = mk('div', 'pc-zone-cours');
-    if (choix) mesCours(zone, choix); else choisirCursus(zone, null);
-    cours.appendChild(zone);
-    racine.appendChild(cours);
+    var nbAca = choix ? listePartiels(choix).length + Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'cours'; }).length : 0;
+    var deux = mk('div', 'pc-deux');
+    [['academique', '01', tx('academiques'), tx('academiques_d'), nbAca], ['entreprise', '02', tx('entreprises'), tx('entreprises_d'), listeEntreprises().length]].forEach(function (o) {
+      var a = mk('a', 'pc-espace pc-espace-' + o[0]);
+      a.href = VUES[o[0]];
+      a.appendChild(mk('span', 'pc-espace-num', o[1]));
+      var mots = mk('span', 'pc-espace-mots');
+      mots.appendChild(mk('span', 'pc-espace-t', o[2]));
+      mots.appendChild(mk('span', 'pc-espace-d', o[3]));
+      a.appendChild(mots);
+      a.appendChild(mk('span', 'pc-espace-fleche', '→'));
+      deux.appendChild(a);
+    });
+    racine.appendChild(deux);
     reprendre();
-    var ent = mk('section', 'pc-section');
-    ent.appendChild(mk('h2', 'pc-section-t', tx('entreprises')));
-    var liste = Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type !== 'cours'; });
-    if (!liste.length) ent.appendChild(mk('p', 'pc-vide', tx('entreprises_vide')));
-    else {
-      var g = mk('div', 'pc-matieres');
-      liste.forEach(function (s) { g.appendChild(carteMini(s, tous[s].badge_final ? tous[s].badge_final.emoji : '🏗️', tous[s].titre, tous[s].guide ? tous[s].guide.nom : '')); });
-      ent.appendChild(g);
-    }
-    racine.appendChild(ent);
+  };
+  var vueAcademique = function () {
+    ici = './';
+    enTete(tx('academiques'));
+    var choix = lireCursus();
+    var nbP = listePartiels(choix).length;
+    if (nbP) partiels(repliable('partiels', tx('partiels'), nbP, false), choix);
+    var nbC = choix ? Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'cours' && tous[s].cursus === choix.cursus; }).length : 0;
+    var zone = repliable('cours', tx('mes_cours'), nbC, !choix);
+    if (choix) mesCours(zone, choix); else choisirCursus(zone, null);
+    var zc = repliable('classement', tx('classement'), 0, false);
+    zc.closest('details').hidden = true;
+    classement(zc, choix);
+  };
+  var vueEntreprise = function () {
+    ici = './';
+    enTete(tx('entreprises'));
+    var liste = listeEntreprises();
+    if (!liste.length) { racine.appendChild(mk('p', 'pc-vide', tx('entreprises_vide'))); return; }
+    var g = mk('div', 'pc-matieres');
+    liste.forEach(function (s) { g.appendChild(carteMini(s, tous[s].badge_final ? tous[s].badge_final.emoji : '🏗️', tous[s].titre, tous[s].guide ? tous[s].guide.nom : '')); });
+    racine.appendChild(g);
   };
 
   /* ---------- La carte du parcours ---------- */
   var carte = function () {
+    ici = estAcademique(P) ? VUES.academique : VUES.entreprise;
     racine.replaceChildren();
     var tete = mk('header', 'pc-tete');
     var ret = mk('a', 'pc-retour', '← ' + tx('retour'));
@@ -318,7 +362,7 @@
     var nv = niveau(prog.xp);
     var stats = mk('div', 'pc-stats');
     var xp = mk('div', 'pc-stat');
-    xp.appendChild(mk('span', 'pc-stat-v', '⚡ ' + prog.xp));
+    xp.appendChild(mk('span', 'pc-stat-v', String(prog.xp)));
     xp.appendChild(mk('span', 'pc-stat-l', 'XP'));
     var lv = mk('div', 'pc-stat pc-stat-niveau');
     lv.appendChild(mk('span', 'pc-stat-v', nv.nom));
@@ -329,7 +373,7 @@
     lv.appendChild(barre);
     lv.appendChild(mk('span', 'pc-stat-l', nv.vers ? tx('xp_avant', { n: nv.vers - prog.xp, niv: nv.suivantNom }) : tx('niveau_max')));
     var bd = mk('div', 'pc-stat');
-    bd.appendChild(mk('span', 'pc-stat-v', '🏅 ' + nbFaits() + '/' + parNiveau(P).length));
+    bd.appendChild(mk('span', 'pc-stat-v', nbFaits() + '/' + parNiveau(P).length));
     bd.appendChild(mk('span', 'pc-stat-l', tx('badges')));
     stats.appendChild(xp); stats.appendChild(lv); stats.appendChild(bd);
     racine.appendChild(stats);
@@ -352,31 +396,33 @@
       var fait = !!prog.fait[m.id];
       var actuel = !fait && !actuelTrouve;
       if (actuel) actuelTrouve = true;
-      var li = mk('li', 'pc-noeud pc-pos-' + (i % 4) + (fait ? ' fait' : actuel ? ' actuel' : ' verrou'));
-      var b = bouton('pc-rond');
-      b.appendChild(mk('span', 'pc-emoji', fait || actuel ? m.emoji : '🔒'));
+      var li = mk('li', 'pc-noeud' + (fait ? ' fait' : actuel ? ' actuel' : ' verrou'));
+      // Toute la ligne se touche : numéro (ou ✓), titre, puis badge gagné ou « Commencer ».
+      var b = bouton('pc-ligne');
+      b.appendChild(mk('span', 'pc-rond', fait ? '✓' : String(i + 1).padStart(2, '0')));
+      var mots = mk('span', 'pc-n-mots');
+      mots.appendChild(mk('span', 'pc-nom', m.titre));
+      if (fait) mots.appendChild(mk('span', 'pc-badge-mini', m.emoji + ' ' + m.badge));
+      else if (actuel) mots.appendChild(mk('span', 'pc-bulle', i === 0 && !prog.xp ? tx('commencer') : tx('suivant')));
+      b.appendChild(mots);
       b.setAttribute('aria-label', m.titre + (fait ? ' ' + tx('termine') : actuel ? '' : ' ' + tx('verrouille')));
       if (fait || actuel) b.addEventListener('click', function () { lecon(m); });
       else b.disabled = true;
-      if (actuel) li.appendChild(mk('span', 'pc-bulle', i === 0 && !prog.xp ? tx('commencer') : tx('suivant')));
       li.appendChild(b);
-      li.appendChild(mk('span', 'pc-nom', m.titre));
-      if (fait) li.appendChild(mk('span', 'pc-badge-mini', '🏅 ' + m.badge));
       chemin.appendChild(li);
     });
-    // Trophée final
+    // Badge final
     var fini = nbFaits() === mods.length;
     var tro = mk('li', 'pc-noeud pc-trophee' + (fini ? ' fait' : ' verrou'));
-    var tb = mk('span', 'pc-rond pc-rond-trophee');
-    tb.appendChild(mk('span', 'pc-emoji', fini ? P.badge_final.emoji : '🏆'));
+    var tb = mk('span', 'pc-ligne');
+    tb.appendChild(mk('span', 'pc-rond', fini ? P.badge_final.emoji : '★'));
+    var tm = mk('span', 'pc-n-mots');
+    tm.appendChild(mk('span', 'pc-nom', P.badge_final.nom));
+    tb.appendChild(tm);
     tro.appendChild(tb);
-    tro.appendChild(mk('span', 'pc-nom', P.badge_final.nom));
     chemin.appendChild(tro);
-    var bati = mk('img', 'pc-bati');
-    bati.src = '/assets/img/bati.svg'; bati.alt = ''; bati.width = 90; bati.height = 105;
     var zone = mk('div', 'pc-zone');
     zone.appendChild(chemin);
-    zone.appendChild(bati);
     racine.appendChild(zone);
 
     // Fin : une matière révisée, ou les offres de l'entreprise guide
@@ -421,7 +467,7 @@
     var pb = mk('div', 'pc-l-prog');
     var pbr = mk('span');
     pb.appendChild(pbr);
-    var xpEl = mk('span', 'pc-l-xp', '⚡ 0');
+    var xpEl = mk('span', 'pc-l-xp', '0 XP');
     haut.appendChild(quitter); haut.appendChild(pb); haut.appendChild(xpEl);
     var corps = mk('div', 'pc-l-corps');
     var bas = mk('div', 'pc-l-bas');
@@ -441,7 +487,7 @@
     quitter.addEventListener('click', fermer);
 
     var suite = null; // ce que fait le bouton
-    var majProg = function () { pbr.style.width = Math.round(faites / total * 100) + '%'; xpEl.textContent = '⚡ ' + gagne; };
+    var majProg = function () { pbr.style.width = Math.round(faites / total * 100) + '%'; xpEl.textContent = gagne + ' XP'; };
     var etatBouton = function (texte, actif, fn) { action.textContent = texte; action.disabled = !actif; suite = fn; };
     action.addEventListener('click', function () { if (suite) suite(); });
     var resultat = function (ok, item, bonneTexte, explication, points) {
@@ -604,12 +650,12 @@
       if (window.ImpactPoints) window.ImpactPoints.ajouter('parcours', gagne + bonus);
       pbr.style.width = '100%';
       var f = mk('div', 'pc-l-fin');
-      f.appendChild(mk('p', 'pc-l-fin-badge', '🏅'));
+      f.appendChild(mk('p', 'pc-l-fin-badge', m.emoji));
       f.appendChild(mk('h2', '', premier ? tx('badge_debloque', { b: m.badge }) : tx('module_fini')));
       var r = mk('div', 'pc-l-fin-stats');
       var s1 = mk('div', 'pc-l-fin-stat');
       s1.appendChild(mk('span', 'pc-stat-l', tx('xp_gagnes')));
-      s1.appendChild(mk('span', 'pc-stat-v', '⚡ ' + (gagne + bonus)));
+      s1.appendChild(mk('span', 'pc-stat-v', String(gagne + bonus)));
       var s2 = mk('div', 'pc-l-fin-stat');
       s2.appendChild(mk('span', 'pc-stat-l', tx('precision')));
       var juste = Math.max(0, total - erreurs);

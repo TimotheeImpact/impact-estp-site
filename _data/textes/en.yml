@@ -2172,6 +2172,9 @@ assistant: {"label": "Assistant", "titre": "Ask your question", "intro": "Studie
 
 parcours:
   titre: "Paths"
+  academiques: "Academic paths"
+  academiques_d: "Your courses and exams"
+  entreprises_d: "Guided by construction pros"
   mes_cours: "My courses"
   entreprises: "Company paths"
   entreprises_vide: "Coming soon: paths guided by construction companies."
