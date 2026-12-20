@@ -11,7 +11,7 @@
 
 .pc-stats { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; margin: 18px 0 8px; }
 
-.pc-stat { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--sheet); }
+.pc-stat { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--line); border-left: 4px solid var(--pc, var(--brand)); background: var(--sheet); }
 
 .pc-stat-v { font: 600 1.05rem/1.2 var(--font-mono); }
 
@@ -23,16 +23,15 @@
 
 .pc-zone { position: relative; }
 
-.pc-chemin { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; position: relative; }
-.pc-chemin::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 1px; background: var(--line); }
+.pc-chemin { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 
 .pc-noeud { position: relative; }
-.pc-ligne { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 14px; padding: 10px 0; cursor: pointer; }
+.pc-ligne { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; border: 1px solid var(--line); border-left: 4px solid var(--pc, var(--brand)); border-radius: var(--radius); background: var(--sheet); }
 .pc-ligne:disabled { cursor: default; }
 .pc-ligne:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: var(--radius-sm); }
-.pc-n-mots { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pc-n-mots { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 
-.pc-rond { position: relative; z-index: 1; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--paper); font: 600 0.85rem/1 var(--font-mono); color: var(--ink-soft); }
+.pc-rond { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--paper); font: 600 0.8rem/1 var(--font-mono); color: var(--ink-soft); }
 
 
 
@@ -44,10 +43,10 @@
 
 
 
-.pc-noeud.fait .pc-rond { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); font-size: 1rem; }
+.pc-noeud.fait .pc-rond { background: var(--pc, var(--leaf)); border-color: var(--pc, var(--leaf)); color: var(--paper); font-size: 0.95rem; }
 
-.pc-noeud.actuel .pc-rond { border: 2px solid var(--brand); color: var(--brand); background: var(--sheet); }
-.pc-noeud.actuel .pc-ligne { padding-block: 14px; }
+.pc-noeud.actuel .pc-rond { border: 2px solid var(--pc, var(--brand)); color: var(--ink); }
+.pc-noeud.actuel .pc-ligne { padding-block: 16px; border-color: var(--pc, var(--brand)); }
 
 .pc-nom { font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.25; }
 
@@ -55,7 +54,7 @@
 
 .pc-badge-mini { font-size: 0.75rem; color: var(--ink-soft); }
 
-.pc-bulle { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); font: 600 0.78rem/1.2 var(--font-display); }
+.pc-bulle { flex: none; margin-left: auto; padding: 9px 16px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); font: 600 0.85rem/1.1 var(--font-display); }
 
 
 
@@ -86,7 +85,7 @@
 
 .pc-l-prog { flex: 1; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
 
-.pc-l-prog > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--leaf); transition: width 0.4s ease; }
+.pc-l-prog > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--pc, var(--leaf)); transition: width 0.4s ease; }
 
 .pc-l-xp { font: 500 0.9rem/1 var(--font-mono); color: var(--ink-soft); min-width: 52px; text-align: right; }
 
@@ -110,7 +109,7 @@
 
 .pc-l-option:focus-visible { outline: 3px solid var(--brand); }
 
-.pc-l-option[aria-pressed="true"] { border-color: #5aa9c8; background: rgba(90,169,200,.14); }
+.pc-l-option[aria-pressed="true"] { border-color: var(--pc, var(--brand)); box-shadow: inset 4px 0 0 var(--pc, var(--brand)); background: var(--brand-tint); }
 
 .pc-l-option.juste { border-color: var(--leaf); background: rgba(92,157,61,.18); }
 
@@ -279,11 +278,11 @@
 
 .pc-matieres { display: grid; gap: 8px; }
 
-.pc-matiere { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--sheet); color: inherit; text-decoration: none; }
+.pc-matiere { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--line); border-left: 4px solid var(--pc, var(--brand)); background: var(--sheet); color: inherit; text-decoration: none; }
 
 a.pc-matiere:hover { border-color: var(--brand); }
 
-.pc-matiere.fini { border-color: var(--leaf); }
+.pc-matiere.fini .pc-m-compte { color: var(--leaf); }
 
 .pc-matiere.bientot { opacity: 0.55; }
 
@@ -315,10 +314,7 @@ a.pc-matiere:hover { border-color: var(--brand); }
 
 /* Accueil de l'onglet et espace académique : deux tuiles qui se partagent l'écran (Timo, 20 déc.) */
 .pc-deux { display: flex; flex-direction: column; gap: 12px; min-height: 340px; }
-.pc-espace { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px 22px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--sheet); color: inherit; text-decoration: none; overflow: hidden; }
-.pc-espace::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.pc-espace-academique::before, .pc-espace-partiels::before { background: radial-gradient(120% 90% at 100% 0%, var(--brand-tint), transparent 70%); }
-.pc-espace-entreprise::before, .pc-espace-cours::before { background: radial-gradient(120% 90% at 100% 0%, var(--leaf-tint), transparent 70%); }
+.pc-espace { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px 22px; border-radius: var(--radius-lg); border: 1px solid var(--line); border-left: 5px solid var(--pc, var(--brand)); background: var(--sheet); color: inherit; text-decoration: none; overflow: hidden; }
 .pc-espace:hover { border-color: var(--brand); }
 .pc-espace-num { position: absolute; top: 22px; left: 22px; font: 500 0.85rem/1 var(--font-mono); color: var(--ink-soft); }
 .pc-espace-t { position: relative; font-family: var(--font-text); font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.1; max-width: 12ch; }
@@ -327,3 +323,19 @@ a.pc-matiere:hover { border-color: var(--brand); }
 .pc-vue-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pc-vue-tete .pc-accueil-t { margin-bottom: 14px; }
 .pc-outil { flex: none; width: 44px; height: 44px; margin-bottom: 14px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); text-decoration: none; font-size: 1.2rem; }
+
+/* Une couleur par espace, reprise partout : bande à gauche des cartes, progression, choix (Timo, 20 déc.) */
+.pc-v-accueil, .pc-v-academique, .pc-v-cours, .pc-v-classement, .pc-espace-academique, .pc-espace-cours { --pc: var(--brand); }
+.pc-v-partiels, .pc-espace-partiels { --pc: #d9822b; }
+.pc-v-entreprise, .pc-espace-entreprise { --pc: var(--leaf); }
+.pc-refaire { flex: none; margin-left: auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-soft); }
+.pc-outil-jeux { width: auto; height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; color: inherit; font: 600 0.85rem/1 var(--font-display); }
+
+/* Examen blanc */
+.pc-examen-carte { width: 100%; margin: 0 0 14px; font: inherit; text-align: left; cursor: pointer; }
+.pc-puces-col { flex-wrap: wrap; overflow: visible; }
+.pc-examen-fin { padding-top: 10px; }
+.pc-note { margin: 4px 0; display: flex; align-items: baseline; justify-content: center; gap: 4px; }
+.pc-note-v { font: 600 4rem/1 var(--font-mono); color: var(--pc, var(--brand)); }
+.pc-note-sur { font: 500 1.3rem/1 var(--font-mono); color: var(--ink-soft); }
+.pc-a-reviser { margin: 22px 0 10px; }

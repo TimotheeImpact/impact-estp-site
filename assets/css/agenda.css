@@ -391,3 +391,7 @@
 .agenda-perso-form { flex: 1 1 100%; margin-top: 6px; }
 
 .agenda-perso-form .agenda-petit { margin: 0 0 8px; }
+
+/* Évaluations en rouge (Timo, 20 déc.) */
+.agenda-item.agenda-eval { background: color-mix(in srgb, #e5484d 9%, var(--sheet)); }
+.agenda-point-eval { background: #e5484d; }
