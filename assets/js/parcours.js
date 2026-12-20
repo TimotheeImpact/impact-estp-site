@@ -42,7 +42,8 @@
   // Liens relatifs à la page de l'onglet (/parcours/, /en/parcours/…) : « ./ » pour l'accueil de l'onglet, « ?p= » pour un parcours.
   var ici = './';
   // Deux espaces (Timo, 20 déc.) : académique (cours, partiels, classement) et entreprise. ?vue=academique / ?vue=entreprise
-  var VUES = { academique: '?vue=academique', entreprise: '?vue=entreprise' };
+  // Puis, dans l'académique, deux moitiés d'écran : partiels et cours (Timo, 20 déc.). Le classement a son bouton.
+  var VUES = { academique: '?vue=academique', entreprise: '?vue=entreprise', partiels: '?vue=partiels', cours: '?vue=cours', classement: '?vue=classement' };
   var vue = Object.prototype.hasOwnProperty.call(VUES, params.get('vue') || '') ? params.get('vue') : '';
   var estAcademique = function (x) { return x && (x.type === 'cours' || x.type === 'partiel'); };
   var lienParcours = function (s) { var m = /^([a-z0-9-]{1,60})$/.exec(String(s)); return m ? '?p=' + encodeURIComponent(m[1]) : './'; };
@@ -213,9 +214,7 @@
     var tousCursus = !choix;
     var dessiner = function (l) {
       zone.replaceChildren();
-      var bloc = zone.closest('details');
-      if (!l || !l.length) { if (bloc) bloc.hidden = true; return; }
-      if (bloc) bloc.hidden = false;
+      if (!l || !l.length) { zone.appendChild(mk('p', 'pc-vide', tx('classement_vide'))); return; }
       var tete = mk('div', 'pc-classement-tete');
       if (choix) {
         var bas = mk('div', 'pc-puces pc-classement-choix');
@@ -270,70 +269,91 @@
     a.appendChild(mots);
     racine.insertBefore(a, racine.firstChild);
   };
-  // Partie repliable, fermée à l'arrivée sauf si l'élève l'a laissée ouverte (mémorisé sur le téléphone).
-  var OUVERTS = 'impact-parcours-ouverts';
-  var ouverts = (function () { try { return JSON.parse(lireLs(OUVERTS) || 'null') || {}; } catch (e) { return {}; } })();
-  var repliable = function (id, titre, nombre, ouvertParDefaut) {
-    var d = mk('details', 'pc-pli');
-    d.open = Object.prototype.hasOwnProperty.call(ouverts, id) ? !!ouverts[id] : !!ouvertParDefaut;
-    var sm = mk('summary', 'pc-pli-t');
-    sm.appendChild(mk('span', 'pc-pli-nom', titre));
-    if (nombre) sm.appendChild(mk('span', 'pc-pli-n', String(nombre)));
-    d.appendChild(sm);
-    var corps = mk('div', 'pc-pli-corps');
-    d.appendChild(corps);
-    d.addEventListener('toggle', function () { ouverts[id] = d.open; ecrireLs(OUVERTS, JSON.stringify(ouverts)); });
-    racine.appendChild(d);
-    return corps;
-  };
-  var enTete = function (titre) {
-    var ret = mk('a', 'pc-retour', '← ' + tx('retour'));
-    ret.href = ici;
+  var enTete = function (titre, retour, outil) {
+    var ret = mk('a', 'pc-retour', '← ' + (retour === VUES.academique ? tx('academiques') : tx('retour')));
+    ret.href = retour;
     racine.appendChild(ret);
-    racine.appendChild(mk('h1', 'pc-accueil-t', titre));
+    var t = mk('div', 'pc-vue-tete');
+    t.appendChild(mk('h1', 'pc-accueil-t', titre));
+    if (outil) t.appendChild(outil);
+    racine.appendChild(t);
   };
   var listeEntreprises = function () { return Object.keys(tous).filter(function (s) { return visible(s) && !estAcademique(tous[s]); }); };
-  var accueil = function () {
-    P = null;
-    document.title = titrePage;
-    racine.replaceChildren();
-    if (vue === 'academique') return vueAcademique();
-    if (vue === 'entreprise') return vueEntreprise();
-    // Accueil : deux choix seulement.
-    racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
-    var choix = lireCursus();
-    var nbAca = choix ? listePartiels(choix).length + Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'cours'; }).length : 0;
+  var nbCours = function (choix) { return choix ? Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'cours' && tous[s].cursus === choix.cursus; }).length : 0; };
+  // Deux grandes tuiles qui se partagent la hauteur de l'écran, entre le titre et la barre d'onglets (Timo, 20 déc.).
+  var tuiles = function (items) {
     var deux = mk('div', 'pc-deux');
-    [['academique', '01', tx('academiques'), tx('academiques_d'), nbAca], ['entreprise', '02', tx('entreprises'), tx('entreprises_d'), listeEntreprises().length]].forEach(function (o) {
-      var a = mk('a', 'pc-espace pc-espace-' + o[0]);
-      a.href = VUES[o[0]];
-      a.appendChild(mk('span', 'pc-espace-num', o[1]));
-      var mots = mk('span', 'pc-espace-mots');
-      mots.appendChild(mk('span', 'pc-espace-t', o[2]));
-      mots.appendChild(mk('span', 'pc-espace-d', o[3]));
-      a.appendChild(mots);
+    items.forEach(function (o, i) {
+      var a = mk('a', 'pc-espace pc-espace-' + o.cle);
+      a.href = VUES[o.cle];
+      a.appendChild(mk('span', 'pc-espace-num', String(i + 1).padStart(2, '0') + (o.n ? ' · ' + o.n : '')));
+      a.appendChild(mk('span', 'pc-espace-t', o.titre));
+      if (o.d) a.appendChild(mk('span', 'pc-espace-d', o.d));
       a.appendChild(mk('span', 'pc-espace-fleche', '→'));
       deux.appendChild(a);
     });
     racine.appendChild(deux);
+    var ajuster = function () {
+      var barre = document.querySelector('.barre-appli');
+      var bas = barre && barre.getClientRects().length ? barre.getBoundingClientRect().height : 0;
+      var haut = deux.getBoundingClientRect().top + window.scrollY;
+      deux.style.height = Math.max(340, window.innerHeight - haut - bas - 18) + 'px';
+    };
+    ajuster();
+    window.addEventListener('resize', ajuster);
+  };
+  var accueil = function () {
+    P = null;
+    document.title = titrePage;
+    racine.replaceChildren();
+    var vues = { academique: vueAcademique, entreprise: vueEntreprise, partiels: vuePartiels, cours: vueCours, classement: vueClassement };
+    if (vues[vue]) return vues[vue]();
+    racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
+    tuiles([
+      { cle: 'academique', titre: tx('academiques'), d: tx('academiques_d') },
+      { cle: 'entreprise', titre: tx('entreprises'), d: tx('entreprises_d'), n: listeEntreprises().length }
+    ]);
     reprendre();
   };
   var vueAcademique = function () {
-    ici = './';
-    enTete(tx('academiques'));
     var choix = lireCursus();
-    var nbP = listePartiels(choix).length;
-    if (nbP) partiels(repliable('partiels', tx('partiels'), nbP, false), choix);
-    var nbC = choix ? Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'cours' && tous[s].cursus === choix.cursus; }).length : 0;
-    var zone = repliable('cours', tx('mes_cours'), nbC, !choix);
+    var coupe = null;
+    if (window.ImpactPoints && window.ImpactPoints.connecte()) {
+      coupe = mk('a', 'pc-outil', '🏆');
+      coupe.href = VUES.classement;
+      coupe.setAttribute('aria-label', tx('classement'));
+    }
+    enTete(tx('academiques'), './', coupe);
+    var C = choix ? cursusData[choix.cursus] : null;
+    tuiles([
+      { cle: 'partiels', titre: tx('partiels'), n: listePartiels(choix).length || '' },
+      { cle: 'cours', titre: tx('mes_cours'), d: C ? C.classe + ' · ' + C.nom : tx('ton_cursus'), n: nbCours(choix) || '' }
+    ]);
+  };
+  var vuePartiels = function () {
+    enTete(tx('partiels'), VUES.academique);
+    var choix = lireCursus();
+    var zone = mk('div', 'pc-zone-cours');
+    racine.appendChild(zone);
+    if (!choix) { choisirCursus(zone, null); return; }
+    if (!listePartiels(choix).length) { zone.appendChild(mk('p', 'pc-vide', tx('bientot_cursus'))); return; }
+    partiels(zone, choix);
+  };
+  var vueCours = function () {
+    enTete(tx('mes_cours'), VUES.academique);
+    var choix = lireCursus();
+    var zone = mk('div', 'pc-zone-cours');
+    racine.appendChild(zone);
     if (choix) mesCours(zone, choix); else choisirCursus(zone, null);
-    var zc = repliable('classement', tx('classement'), 0, false);
-    zc.closest('details').hidden = true;
-    classement(zc, choix);
+  };
+  var vueClassement = function () {
+    enTete(tx('classement'), VUES.academique);
+    var zone = mk('div', 'pc-zone-classement');
+    racine.appendChild(zone);
+    classement(zone, lireCursus());
   };
   var vueEntreprise = function () {
-    ici = './';
-    enTete(tx('entreprises'));
+    enTete(tx('entreprises'), './');
     var liste = listeEntreprises();
     if (!liste.length) { racine.appendChild(mk('p', 'pc-vide', tx('entreprises_vide'))); return; }
     var g = mk('div', 'pc-matieres');
@@ -343,7 +363,7 @@
 
   /* ---------- La carte du parcours ---------- */
   var carte = function () {
-    ici = estAcademique(P) ? VUES.academique : VUES.entreprise;
+    ici = P.type === 'partiel' ? VUES.partiels : P.type === 'cours' ? VUES.cours : VUES.entreprise;
     racine.replaceChildren();
     var tete = mk('header', 'pc-tete');
     var ret = mk('a', 'pc-retour', '← ' + tx('retour'));

@@ -313,25 +313,17 @@ a.pc-matiere:hover { border-color: var(--brand); }
 
 @keyframes pc-bulle-in { from { transform: translateY(-8px) scale(.9); opacity: 0; } }
 
-/* Accueil de l'onglet : deux espaces (Timo, 20 déc.) */
-.pc-deux { display: grid; gap: 12px; }
-.pc-espace { display: flex; align-items: center; gap: 16px; padding: 22px 18px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--sheet); color: inherit; text-decoration: none; }
+/* Accueil de l'onglet et espace académique : deux tuiles qui se partagent l'écran (Timo, 20 déc.) */
+.pc-deux { display: flex; flex-direction: column; gap: 12px; min-height: 340px; }
+.pc-espace { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px 22px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--sheet); color: inherit; text-decoration: none; overflow: hidden; }
+.pc-espace::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.pc-espace-academique::before, .pc-espace-partiels::before { background: radial-gradient(120% 90% at 100% 0%, var(--brand-tint), transparent 70%); }
+.pc-espace-entreprise::before, .pc-espace-cours::before { background: radial-gradient(120% 90% at 100% 0%, var(--leaf-tint), transparent 70%); }
 .pc-espace:hover { border-color: var(--brand); }
-.pc-espace-num { flex: none; font: 500 0.85rem/1 var(--font-mono); color: var(--ink-soft); align-self: flex-start; padding-top: 6px; }
-.pc-espace-mots { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.pc-espace-t { font-family: var(--font-text); font-size: 1.45rem; line-height: 1.2; }
-.pc-espace-d { color: var(--ink-soft); font-size: 0.92rem; }
-.pc-espace-fleche { flex: none; font-size: 1.3rem; color: var(--brand); }
-.pc-espace-academique { border-left: 3px solid var(--brand); }
-.pc-espace-entreprise { border-left: 3px solid var(--leaf); }
-
-/* Parties repliables (académique) */
-.pc-pli { border-bottom: 1px solid var(--line); }
-.pc-accueil-t + .pc-pli { border-top: 1px solid var(--line); }
-.pc-pli-t { list-style: none; display: flex; align-items: center; gap: 10px; padding: 16px 2px; cursor: pointer; font: 600 1.08rem/1.2 var(--font-display); }
-.pc-pli-t::-webkit-details-marker { display: none; }
-.pc-pli-t::after { content: "+"; margin-left: auto; font: 400 1.4rem/1 var(--font-mono); color: var(--ink-soft); }
-.pc-pli[open] > .pc-pli-t::after { content: "−"; }
-.pc-pli-nom { min-width: 0; }
-.pc-pli-n { font: 500 0.8rem/1 var(--font-mono); color: var(--ink-soft); }
-.pc-pli-corps { padding: 0 0 18px; }
+.pc-espace-num { position: absolute; top: 22px; left: 22px; font: 500 0.85rem/1 var(--font-mono); color: var(--ink-soft); }
+.pc-espace-t { position: relative; font-family: var(--font-text); font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.1; max-width: 12ch; }
+.pc-espace-d { position: relative; color: var(--ink-soft); font-size: 0.95rem; }
+.pc-espace-fleche { position: absolute; top: 18px; right: 22px; font-size: 1.5rem; color: var(--brand); }
+.pc-vue-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pc-vue-tete .pc-accueil-t { margin-bottom: 14px; }
+.pc-outil { flex: none; width: 44px; height: 44px; margin-bottom: 14px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); text-decoration: none; font-size: 1.2rem; }

@@ -2387,6 +2387,7 @@ assistant: {"label": "Asistente", "titre": "Haz tu pregunta", "intro": "Estudios
 
 parcours:
   titre: "Rutas"
+  classement_vide: "Elige tu seudónimo en Mi perfil para aparecer aquí."
   academiques: "Itinerarios académicos"
   academiques_d: "Tus asignaturas y exámenes"
   entreprises_d: "Guiados por profesionales de la construcción"

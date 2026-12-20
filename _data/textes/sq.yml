@@ -2387,6 +2387,7 @@ assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Stud
 
 parcours:
   titre: "Rrugët"
+  classement_vide: "Zgjidh pseudonimin te Profili im për t'u shfaqur këtu."
   academiques: "Rrugët akademike"
   academiques_d: "Lëndët dhe provimet e tua"
   entreprises_d: "Të udhëhequra nga profesionistë të ndërtimit"
