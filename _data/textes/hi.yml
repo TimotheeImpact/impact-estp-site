@@ -2387,6 +2387,9 @@ assistant: {"label": "असिस्टेंट", "titre": "अपना स�
 
 parcours:
   titre: "पाठ्यपथ"
+  academiques: "शैक्षणिक पाठ्यक्रम"
+  academiques_d: "तुम्हारे विषय और परीक्षाएँ"
+  entreprises_d: "निर्माण क्षेत्र के पेशेवरों के साथ"
   mes_cours: "मेरे कोर्स"
   entreprises: "कंपनियों के पाठ्यपथ"
   entreprises_vide: "जल्द: निर्माण कंपनियों के मार्गदर्शन वाले पाठ्यपथ।"

@@ -2387,6 +2387,9 @@ assistant: {"label": "Asistan", "titre": "Sorunu sor", "intro": "Eğitim, ders p
 
 parcours:
   titre: "Yollar"
+  academiques: "Akademik yollar"
+  academiques_d: "Derslerin ve sınavların"
+  entreprises_d: "İnşaat profesyonelleri eşliğinde"
   mes_cours: "Derslerim"
   entreprises: "Şirket yolları"
   entreprises_vide: "Yakında: inşaat şirketlerinin rehberlik ettiği yollar."

@@ -2173,6 +2173,9 @@ assistant: {"label": "Assistent", "titre": "Stell deine Frage", "intro": "Studiu
 
 parcours:
   titre: "Lernpfade"
+  academiques: "Akademische Lernpfade"
+  academiques_d: "Deine Kurse und Prüfungen"
+  entreprises_d: "Begleitet von Profis aus dem Bau"
   mes_cours: "Meine Kurse"
   entreprises: "Lernpfade von Firmen"
   entreprises_vide: "Bald: Lernpfade, begleitet von Baufirmen."
