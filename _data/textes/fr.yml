@@ -2162,6 +2162,7 @@ assistant: {"label": "Assistant", "titre": "Pose ta question", "intro": "Scolari
 
 parcours:
   titre: "Parcours"
+  classement_vide: "Choisis ton pseudo dans Mon profil pour apparaître ici."
   academiques: "Parcours académiques"
   academiques_d: "Tes cours et tes partiels"
   entreprises_d: "Guidés par des pros du BTP"

@@ -2172,6 +2172,7 @@ assistant: {"label": "Assistant", "titre": "Ask your question", "intro": "Studie
 
 parcours:
   titre: "Paths"
+  classement_vide: "Pick a username in My profile to appear here."
   academiques: "Academic paths"
   academiques_d: "Your courses and exams"
   entreprises_d: "Guided by construction pros"
