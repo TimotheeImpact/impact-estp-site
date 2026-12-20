@@ -1,0 +1,21 @@
+---
+title: "TELT sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page TELT sur Impact ESTP."
+nom: "TELT"
+de_nom: "de TELT"
+nom_complet: "Tunnel Euralpin Lyon Turin"
+secteur: "Infrastructures ferroviaires et tunnels"
+ou: "Chambéry et Turin"
+site_web: "https://www.telt.eu/"
+logo: ""
+presentation: "Maître d'ouvrage public franco-italien de la section transfrontalière de la ligne Lyon-Turin. Au cœur du projet, le tunnel du Mont-Cenis : 57,5 km sous les Alpes, le plus long tunnel ferroviaire d'Europe."
+tag_lieu: "Chez TELT"
+titre_episodes: "Le Lyon-Turin, raconté par ceux qui le construisent"
+episodes:
+  - titre: "Creuser sous les Alpes"
+    poste: "Ingénieur(e) travaux souterrains"
+  - titre: "Un chantier, deux pays"
+    poste: "Chef(fe) de projet maîtrise d'ouvrage"
+  - titre: "Bâtir avec le territoire"
+    poste: "Ingénieur(e) environnement"
+---
