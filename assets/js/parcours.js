@@ -306,8 +306,11 @@
     P = null;
     document.title = titrePage;
     racine.replaceChildren();
-    var vues = { academique: vueAcademique, entreprise: vueEntreprise, partiels: vuePartiels, cours: vueCours, classement: vueClassement };
-    if (vues[vue]) return vues[vue]();
+    if (vue === 'academique') return vueAcademique();
+    if (vue === 'entreprise') return vueEntreprise();
+    if (vue === 'partiels') return vuePartiels();
+    if (vue === 'cours') return vueCours();
+    if (vue === 'classement') return vueClassement();
     racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
     tuiles([
       { cle: 'academique', titre: tx('academiques'), d: tx('academiques_d') },
