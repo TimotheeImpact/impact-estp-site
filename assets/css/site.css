@@ -1671,6 +1671,9 @@ html:not(.a-compte) .offres-reservees .off-barre, html:not(.a-compte) .offres-re
 .agenda[hidden] { display: none; }
 .agenda-c0 { --ag: #4f8fd9; } .agenda-c1 { --ag: #5c9d3d; } .agenda-c2 { --ag: #d9822b; }
 .agenda-c3 { --ag: #9b6fd6; } .agenda-c4 { --ag: #d6577a; } .agenda-c5 { --ag: #2aa198; }
+.agenda-c6 { --ag: #c9a227; } .agenda-c7 { --ag: #6c7fe0; } .agenda-c8 { --ag: #a07a52; }
+.agenda-c9 { --ag: #4cb8e0; } .agenda-c10 { --ag: #c062b0; } .agenda-c11 { --ag: #7fa33a; }
+.agenda-eval { --ag: #e5484d; }
 
 .agenda-tete { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px; margin-bottom: 12px; }
 .agenda-titre { font-size: var(--step-1); font-weight: 800; line-height: 1.1; }

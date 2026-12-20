@@ -57,10 +57,11 @@
   var cap = function (s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
   var cle = function (d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   var teinte = function (titre) {
-    var base = String(titre || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, '').replace(/\s*-\s*(cm|td|tp|cours)\b.*$/i, '').trim();
+    var base = String(titre || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, '').replace(/^\s*(cm|td|tp|ed|cours|tutorat|projet|examen|exam|ds|partiel|soutenance|rattrapage|contr[ôo]le|[ée]valuation)\b[^-]*-\s*/i, '').replace(/\s*-\s*(cm|td|tp|cours)\b.*$/i, '').trim();
     var h = 0;
     for (var i = 0; i < base.length; i++) h = (h * 31 + base.charCodeAt(i)) >>> 0;
-    return 'agenda-c' + (h % 6);
+    if (/\b(exam(en)?s?|[ée]valuations?|partiels?|ds|contr[ôo]les?|soutenances?|rattrapages?|qcm|midterm|final exam|assessment|jury)\b/i.test(String(titre || ''))) return 'agenda-eval';
+    return 'agenda-c' + (h % 12);
   };
   var maintenant = new Date();
   document.getElementById('ajd-date').textContent = cap(fJour ? fJour.format(maintenant) : '');

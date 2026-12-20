@@ -79,11 +79,16 @@
 
   // Une couleur douce et stable par matière (même titre = même couleur).
   var teinte = function (titre) {
-    var base = String(titre || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, '').replace(/\s*-\s*(cm|td|tp|cours)\b.*$/i, '').trim();
+    var base = String(titre || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, '').replace(/^\s*(cm|td|tp|ed|cours|tutorat|projet|examen|exam|ds|partiel|soutenance|rattrapage|contr[ôo]le|[ée]valuation)\b[^-]*-\s*/i, '').replace(/\s*-\s*(cm|td|tp|cours)\b.*$/i, '').trim();
     var h = 0;
     for (var i = 0; i < base.length; i++) h = (h * 31 + base.charCodeAt(i)) >>> 0;
-    return 'agenda-c' + (h % 6);
+    return 'agenda-c' + (h % 12);
   };
+
+  // Évaluations (examens, partiels, DS, soutenances…) en rouge dans l'agenda (Timo, 20 déc.).
+  var EVAL = /\b(exam(en)?s?|[ée]valuations?|partiels?|ds|contr[ôo]les?|soutenances?|rattrapages?|qcm|midterm|final exam|assessment|jury)\b/i;
+  var estEval = function (x) { return !!x && !x.perso && !x.impact && !x.asso && !x.alumni && !x.sport && EVAL.test(String(x.titre || '') + ' ' + String(x.type || '')); };
+  var couleur = function (x) { return estEval(x) ? 'agenda-eval' : teinte(x.titre); };
 
   /* ---------- Zone des évènements (Île-de-France, Troyes…) ---------- */
   var Z = { partout: [], zones: [] };
@@ -436,6 +441,7 @@
         var items = parJour[k] || [];
         var nCours = items.filter(function (x) { return !x.impact && !x.asso; }).length;
         if (nCours) points.appendChild(el('span', 'agenda-point'));
+        if (items.some(estEval)) points.appendChild(el('span', 'agenda-point agenda-point-eval'));
         if (items.some(function (x) { return x.asso && x.suivie; })) points.appendChild(el('span', 'agenda-point agenda-point-asso'));
         if (items.some(function (x) { return x.impact; })) points.appendChild(el('span', 'agenda-point agenda-point-impact'));
         b.appendChild(points);
@@ -469,7 +475,7 @@
   var debutMois = function (d) { return new Date(d.getFullYear(), d.getMonth(), 1); };
 
   var ligne = function (x, maintenant) {
-    var li = el('li', 'agenda-item ' + (x.perso ? 'agenda-perso' : x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.sport ? 'agenda-asso agenda-sport' : x.asso ? 'agenda-asso' : teinte(x.titre)));
+    var li = el('li', 'agenda-item ' + (x.perso ? 'agenda-perso' : x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.sport ? 'agenda-asso agenda-sport' : x.asso ? 'agenda-asso' : couleur(x)));
     if (!x.journee && x.fin <= maintenant) li.classList.add('agenda-fini');
     if (!x.journee && x.debut <= maintenant && x.fin > maintenant) li.classList.add('agenda-encours');
     var h = el('span', 'agenda-heures');
@@ -682,7 +688,7 @@
     p.appendChild(el('span', 'agenda-prochain-q', etiquette));
     p.appendChild(el('span', 'agenda-prochain-t', x.titre));
     if (x.lieu) p.appendChild(el('span', 'agenda-prochain-l', x.lieu));
-    p.className = 'agenda-prochain ' + teinte(x.titre);
+    p.className = 'agenda-prochain ' + couleur(x);
     p.hidden = false;
   };
 

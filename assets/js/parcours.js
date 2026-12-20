@@ -302,16 +302,25 @@
     ajuster();
     window.addEventListener('resize', ajuster);
   };
+  var contexte = function (c) { racine.className = 'parcours pc-v-' + c; };
   var accueil = function () {
     P = null;
     document.title = titrePage;
     racine.replaceChildren();
+    contexte(vue || 'accueil');
     if (vue === 'academique') return vueAcademique();
     if (vue === 'entreprise') return vueEntreprise();
     if (vue === 'partiels') return vuePartiels();
     if (vue === 'cours') return vueCours();
     if (vue === 'classement') return vueClassement();
-    racine.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
+    var jeux = mk('a', 'pc-outil pc-outil-jeux');
+    jeux.href = '../jeux/';
+    jeux.appendChild(mk('span', '', '🎲'));
+    jeux.appendChild(mk('span', 'pc-outil-mot', tx('jeux')));
+    var t0 = mk('div', 'pc-vue-tete');
+    t0.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
+    t0.appendChild(jeux);
+    racine.appendChild(t0);
     tuiles([
       { cle: 'academique', titre: tx('academiques'), d: tx('academiques_d') },
       { cle: 'entreprise', titre: tx('entreprises'), d: tx('entreprises_d'), n: listeEntreprises().length }
@@ -340,6 +349,15 @@
     racine.appendChild(zone);
     if (!choix) { choisirCursus(zone, null); return; }
     if (!listePartiels(choix).length) { zone.appendChild(mk('p', 'pc-vide', tx('bientot_cursus'))); return; }
+    var eb = bouton('pc-matiere pc-examen-carte');
+    eb.appendChild(mk('span', 'pc-m-emoji', '📝'));
+    var ebm = mk('span', 'pc-m-mots');
+    ebm.appendChild(mk('span', 'pc-m-titre', tx('examen_blanc')));
+    ebm.appendChild(mk('span', 'pc-m-sous', tx('examen_d')));
+    eb.appendChild(ebm);
+    eb.appendChild(mk('span', 'pc-bulle', tx('commencer')));
+    eb.addEventListener('click', function () { examenBlanc(choix); });
+    zone.appendChild(eb);
     partiels(zone, choix);
   };
   var vueCours = function () {
@@ -368,6 +386,7 @@
   var carte = function () {
     ici = P.type === 'partiel' ? VUES.partiels : P.type === 'cours' ? VUES.cours : VUES.entreprise;
     racine.replaceChildren();
+    contexte(P.type === 'partiel' ? 'partiels' : P.type === 'cours' ? 'cours' : 'entreprise');
     var tete = mk('header', 'pc-tete');
     var ret = mk('a', 'pc-retour', '← ' + tx('retour'));
     ret.href = ici;
@@ -426,8 +445,10 @@
       var mots = mk('span', 'pc-n-mots');
       mots.appendChild(mk('span', 'pc-nom', m.titre));
       if (fait) mots.appendChild(mk('span', 'pc-badge-mini', m.emoji + ' ' + m.badge));
-      else if (actuel) mots.appendChild(mk('span', 'pc-bulle', i === 0 && !prog.xp ? tx('commencer') : tx('suivant')));
       b.appendChild(mots);
+      // Action à droite, sous le pouce (Timo, 20 déc.).
+      if (actuel) b.appendChild(mk('span', 'pc-bulle', i === 0 && !prog.xp ? tx('commencer') : tx('suivant')));
+      else if (fait) b.appendChild(mk('span', 'pc-refaire', '↻'));
       b.setAttribute('aria-label', m.titre + (fait ? ' ' + tx('termine') : actuel ? '' : ' ' + tx('verrouille')));
       if (fait || actuel) b.addEventListener('click', function () { lecon(m); });
       else b.disabled = true;
@@ -474,13 +495,168 @@
     }
   };
 
+  /* ---------- Examen blanc (Timo, 20 déc.) ----------
+     L'élève choisit la matière et le nombre de questions. Pas de correction pendant l'examen :
+     à la fin, la note sur 20, ce qu'il faut réviser (modules) et un bouton pour revoir ses erreurs (avec correction). */
+  var examenBlanc = function (choix) {
+    var slugs = listePartiels(choix);
+    var pool = function (mat) {
+      var l = [];
+      slugs.filter(function (s) { return !mat || tous[s].matiere === mat; }).forEach(function (s) {
+        tous[s].modules.forEach(function (m) {
+          m.etapes.forEach(function (e) { if (e.type === 'qcm' || e.type === 'vf') l.push({ e: e, slug: s, mod: m }); });
+        });
+      });
+      return l;
+    };
+    var fond = mk('div', 'pc-lecon pc-v-partiels');
+    fond.setAttribute('role', 'dialog');
+    fond.setAttribute('aria-modal', 'true');
+    fond.setAttribute('aria-label', tx('examen_blanc'));
+    var haut = mk('div', 'pc-l-haut');
+    var quitter = bouton('pc-quitter', '✕');
+    quitter.setAttribute('aria-label', tx('quitter'));
+    var pb = mk('div', 'pc-l-prog');
+    var pbr = mk('span');
+    pb.appendChild(pbr);
+    var compteur = mk('span', 'pc-l-xp', '');
+    haut.appendChild(quitter); haut.appendChild(pb); haut.appendChild(compteur);
+    var corps = mk('div', 'pc-l-corps');
+    var bas = mk('div', 'pc-l-bas');
+    var action = bouton('pc-l-action', tx('commencer'));
+    bas.appendChild(action);
+    fond.appendChild(haut); fond.appendChild(corps); fond.appendChild(bas);
+    document.body.appendChild(fond);
+    document.documentElement.classList.add('pc-lecon-ouverte');
+    var fermer = function () { fond.remove(); document.documentElement.classList.remove('pc-lecon-ouverte'); };
+    quitter.addEventListener('click', fermer);
+    var suite = null;
+    action.addEventListener('click', function () { if (suite) suite(); });
+
+    // 1. Réglages : matière et nombre de questions
+    var mat = '', nb = 20;
+    var reglages = function () {
+      corps.replaceChildren();
+      corps.appendChild(mk('p', 'pc-l-type', tx('examen_d')));
+      corps.appendChild(mk('h2', 'pc-l-q', tx('examen_blanc')));
+      var C = cursusData[choix.cursus] || {};
+      var info = {};
+      (C.semestres || []).forEach(function (S) { S.matieres.forEach(function (m) { info[m.id] = m; }); });
+      corps.appendChild(mk('p', 'pc-q', tx('matiere')));
+      var mats = mk('div', 'pc-puces pc-puces-col');
+      [['', tx('toutes_matieres')]].concat(slugs.map(function (s) { return [tous[s].matiere, (info[tous[s].matiere] || {}).titre || tous[s].titre]; })).forEach(function (o) {
+        var b = bouton('pc-puce', o[1]);
+        b.setAttribute('aria-pressed', String(mat === o[0]));
+        b.addEventListener('click', function () { mat = o[0]; reglages(); });
+        mats.appendChild(b);
+      });
+      corps.appendChild(mats);
+      var max = pool(mat).length;
+      corps.appendChild(mk('p', 'pc-q', tx('nb_questions')));
+      var nbs = mk('div', 'pc-puces');
+      var options = [10, 20, 30].filter(function (n) { return n < max; }).concat([max]);
+      if (options.indexOf(nb) === -1) nb = options.filter(function (n) { return n <= 20; }).pop() || options[0];
+      options.forEach(function (n) {
+        var b = bouton('pc-puce', n === max ? tx('toutes_questions', { n: max }) : String(n));
+        b.setAttribute('aria-pressed', String(nb === n));
+        b.addEventListener('click', function () { nb = n; reglages(); });
+        nbs.appendChild(b);
+      });
+      corps.appendChild(nbs);
+      action.textContent = tx('commencer');
+      action.disabled = !max;
+      suite = function () { passer(melanger(pool(mat)).slice(0, nb)); };
+    };
+
+    // 2. Les questions, sans correction
+    var passer = function (qs) {
+      var i = 0;
+      var question = function () {
+        corps.replaceChildren();
+        corps.scrollTop = 0;
+        pbr.style.width = Math.round(i / qs.length * 100) + '%';
+        compteur.textContent = (i + 1) + '/' + qs.length;
+        if (i >= qs.length) return resultat(qs);
+        var q = qs[i], e = q.e, vf = e.type === 'vf';
+        corps.appendChild(mk('p', 'pc-l-type', q.mod.titre));
+        corps.appendChild(mk('h2', 'pc-l-q', vf ? e.affirmation : e.question));
+        var choixQ = vf ? [{ t: tx('vrai'), ok: e.vrai === true }, { t: tx('faux'), ok: e.vrai === false }]
+          : melanger(e.choix.map(function (t, k) { return { t: t, ok: k === e.bonne }; }));
+        var liste = mk('div', 'pc-l-choix' + (vf ? ' pc-l-vf' : ''));
+        choixQ.forEach(function (c) {
+          var b = bouton('pc-l-option', c.t);
+          b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', function () {
+            Array.prototype.forEach.call(liste.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            q.juste = c.ok;
+            action.disabled = false;
+          });
+          liste.appendChild(b);
+        });
+        corps.appendChild(liste);
+        action.textContent = i === qs.length - 1 ? tx('terminer') : tx('suivant');
+        action.disabled = true;
+        suite = function () { i++; question(); };
+      };
+      question();
+    };
+
+    // 3. Résultat : note sur 20, à réviser, revoir ses erreurs
+    var resultat = function (qs) {
+      pbr.style.width = '100%';
+      compteur.textContent = '';
+      var bonnes = qs.filter(function (q) { return q.juste; }).length;
+      var note = Math.round(bonnes / qs.length * 40) / 2;
+      var f = mk('div', 'pc-l-fin pc-examen-fin');
+      f.appendChild(mk('p', 'pc-q', tx('ta_note')));
+      var n = mk('p', 'pc-note');
+      n.appendChild(mk('span', 'pc-note-v', String(note).replace('.', ',')));
+      n.appendChild(mk('span', 'pc-note-sur', '/20'));
+      f.appendChild(n);
+      f.appendChild(mk('p', 'pc-m-sous', tx('bonnes', { n: bonnes, t: qs.length })));
+      corps.replaceChildren(f);
+      var faux = qs.filter(function (q) { return !q.juste; });
+      if (!faux.length) {
+        corps.appendChild(mk('p', 'pc-vide', tx('aucune_erreur')));
+        action.textContent = tx('continuer');
+        suite = fermer;
+        return;
+      }
+      // Modules à réviser, du plus d'erreurs au moins
+      var parMod = {};
+      faux.forEach(function (q) { var k = q.slug + '|' + q.mod.id; (parMod[k] = parMod[k] || { q: q, n: 0 }).n++; });
+      corps.appendChild(mk('h3', 'pc-section-t pc-a-reviser', tx('a_reviser')));
+      var g = mk('div', 'pc-matieres');
+      Object.keys(parMod).map(function (k) { return parMod[k]; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (x) {
+        var a = mk('a', 'pc-matiere');
+        a.href = lienParcours(x.q.slug);
+        a.appendChild(mk('span', 'pc-m-emoji', x.q.mod.emoji || '📌'));
+        var mots = mk('span', 'pc-m-mots');
+        mots.appendChild(mk('span', 'pc-m-titre', x.q.mod.titre));
+        mots.appendChild(mk('span', 'pc-m-sous', tous[x.q.slug].titre));
+        a.appendChild(mots);
+        a.appendChild(mk('span', 'pc-m-compte', '✗ ' + x.n));
+        g.appendChild(a);
+      });
+      corps.appendChild(g);
+      action.textContent = tx('revoir_erreurs');
+      action.disabled = false;
+      suite = function () {
+        fermer();
+        lecon({ id: 'erreurs', libre: true, titre: tx('mes_erreurs'), emoji: '📝', badge: '', etapes: faux.map(function (q) { return q.e; }) });
+      };
+    };
+    reglages();
+  };
+
   /* ---------- Une leçon (plein écran) ---------- */
   var lecon = function (m) {
     // Extraits vidéo pas encore tournés (pas d'identifiant YouTube) : étape masquée (Timo, 18 déc.).
     var file = m.etapes.filter(function (e) { return e.type !== 'extrait' || /^[A-Za-z0-9_-]{11}$/.test(String(e.youtube || '')); })
       .map(function (e) { return { e: e, rejoue: false }; });
     var total = file.length, faites = 0, gagne = 0, erreurs = 0;
-    var fond = mk('div', 'pc-lecon');
+    var fond = mk('div', 'pc-lecon ' + racine.className.replace('parcours', '').trim());
     fond.setAttribute('role', 'dialog');
     fond.setAttribute('aria-modal', 'true');
     fond.setAttribute('aria-label', m.titre);
@@ -504,7 +680,7 @@
     var fermer = function () {
       fond.remove();
       document.documentElement.classList.remove('pc-lecon-ouverte');
-      carte();
+      if (m.libre) accueil(); else carte();
       window.scrollTo(0, 0);
     };
     quitter.addEventListener('click', fermer);
@@ -663,18 +839,21 @@
     var finModule = function () {
       corps.replaceChildren();
       neutre();
-      var premier = !prog.fait[m.id];
+      // Révision des erreurs d'un examen blanc (m.libre) : rien n'est gardé dans un parcours.
+      var premier = !m.libre && !prog.fait[m.id];
       // Bonus de module terminé (une seule fois) ; un module refait rapporte ses XP de réponses.
       var bonus = premier ? 20 : 0;
-      prog.xp += gagne + bonus;
-      prog.fait[m.id] = true;
-      sauver();
+      if (!m.libre) {
+        prog.xp += gagne + bonus;
+        prog.fait[m.id] = true;
+        sauver();
+      }
       // Classement : les XP comptent aussi en points (supabase/38-classement.sql).
       if (window.ImpactPoints) window.ImpactPoints.ajouter('parcours', gagne + bonus);
       pbr.style.width = '100%';
       var f = mk('div', 'pc-l-fin');
       f.appendChild(mk('p', 'pc-l-fin-badge', m.emoji));
-      f.appendChild(mk('h2', '', premier ? tx('badge_debloque', { b: m.badge }) : tx('module_fini')));
+      f.appendChild(mk('h2', '', m.libre ? tx('erreurs_revues') : premier ? tx('badge_debloque', { b: m.badge }) : tx('module_fini')));
       var r = mk('div', 'pc-l-fin-stats');
       var s1 = mk('div', 'pc-l-fin-stat');
       s1.appendChild(mk('span', 'pc-stat-l', tx('xp_gagnes')));
