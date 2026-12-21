@@ -7,7 +7,7 @@ nom_complet: "Centre d'études et d'expertise sur les risques, l'environnement, 
 secteur: "Expertise publique : infrastructures, risques et climat"
 ou: "Partout en France"
 site_web: "https://www.cerema.fr/"
-logo: ""
+logo: "cerema.png"
 presentation: "Établissement public de l'État, expert des infrastructures, des risques et de l'adaptation au changement climatique. Ses équipes accompagnent les collectivités, des ponts aux bâtiments en passant par les territoires exposés."
 tag_lieu: "Au Cerema"
 cta_titre: "Envie de rejoindre le Cerema ?"
