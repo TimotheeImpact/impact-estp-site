@@ -72,7 +72,8 @@
   /* ---------- Réservé aux élèves ESTP vérifiés (SQL 31) ----------
      Le serveur ne renvoie rien aux autres ; ici on montre l'encart à la place de la page.
      La gestion (/assos/gerer/) reste ouverte à l'équipe d'une asso. */
-  if (mode !== 'gerer' && $('ae-verrou')) {
+  // Le lien privé d'un président (rejoindre) gère lui-même la connexion et l'adresse @estp.fr, sans encart.
+  if (mode !== 'gerer' && mode !== 'rejoindre' && $('ae-verrou')) {
     var verrou = $('ae-verrou');
     var reserver = function (oui) { racine.classList.toggle('ae-reserve', oui); verrou.hidden = !oui; };
     var deja = false;
@@ -763,21 +764,130 @@
     return;
   }
 
-  /* ---------- Rejoindre (/assos/rejoindre/?c=…) ---------- */
+  /* ---------- Rejoindre (/assos/rejoindre/?c=…) ----------
+     Timo, 21 déc. 2026 : « hyper simple, sans friction ». Tout se fait sur cette page, sans aller dans Mon profil :
+     1. pas connecté : adresse @estp.fr puis code reçu par mail (même onglet, aucun lien à ouvrir ailleurs) ;
+     2. connecté avec une autre adresse : confirmation de l'adresse @estp.fr, la page attend toute seule le clic sur le lien ;
+     3. élève vérifié : la demande part, Impact la valide. */
   if (mode === 'rejoindre') {
     var code = new URLSearchParams(window.location.search).get('c') || '';
     var rmsg = $('ae-r-msg');
-    if (!/^[A-Za-z0-9]{10,40}$/.test(code)) { rmsg.textContent = txt('r_inconnu'); return; }
-    if (!session()) { $('ae-r').hidden = true; connexion(); return; }
-    rpc('asso_rejoindre', { p_code: code }).then(function (r) {
-      var x = (r || [])[0] || { resultat: 'inconnu' };
-      var nom = x.nom || '';
-      rmsg.textContent = txt('r_' + x.resultat).replace('%a', nom);
-      if (nom) $('ae-r-titre').textContent = nom;
-      if (x.resultat === 'membre' || x.resultat === 'deja') {
-        var b = $('ae-r-btn'); b.href = b.getAttribute('href') + '?id=' + encodeURIComponent(x.asso_id); b.hidden = false;
-      }
-    }).catch(function () { rmsg.textContent = txt('erreur'); });
+    var dire = function (t, genre) { rmsg.textContent = t || ''; rmsg.className = genre ? 'compte-msg ' + genre : ''; };
+    if (!/^[A-Za-z0-9]{10,40}$/.test(code)) { dire(txt('r_inconnu')); return; }
+    var fMail = $('ae-r-form'), fCode = $('ae-r-code-form'), champM = $('ae-r-mail-cnx'), champC = $('ae-r-code');
+    var ESTP = /^[^@\s]{1,100}@([a-z0-9-]+\.)*estp\.fr$/i;
+    var memo = function (m) { try { if (m) window.localStorage.setItem('impact-mail-connexion', m); return window.localStorage.getItem('impact-mail-connexion') || ''; } catch (e) { return m || ''; } };
+    // Si la personne passe quand même par le lien du mail ou par Mon profil, elle revient ici.
+    try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + '?c=' + code, t: Date.now() })); } catch (e) { /* rien */ }
+
+    // Nom et logo de l'asso dès l'arrivée (SQL 39). Sans réponse : le titre de la page reste.
+    rpc('asso_par_code', { p_code: code }).then(function (r) {
+      var x = (r || [])[0];
+      if (!x || !x.nom) return;
+      $('ae-r-titre').textContent = txt('r_titre').replace('%a', x.nom);
+      var lg = $('ae-r-logo'); logo(lg, x); lg.hidden = false;
+    }).catch(function () { /* rien */ });
+
+    var demander = function () {
+      fMail.hidden = true; fCode.hidden = true;
+      dire(txt('r_envoi'));
+      return rpc('asso_rejoindre', { p_code: code }).then(function (r) {
+        var x = (r || [])[0] || { resultat: 'inconnu' };
+        var nom = x.nom || '';
+        dire(txt('r_' + x.resultat).replace('%a', nom), x.resultat === 'inconnu' || x.resultat === 'expire' ? 'erreur' : 'ok');
+        if (x.resultat === 'membre' || x.resultat === 'deja') {
+          var b = $('ae-r-btn'); b.href = b.getAttribute('href') + '?id=' + encodeURIComponent(x.asso_id); b.hidden = false;
+        }
+        try { window.localStorage.removeItem('impact-apres-connexion'); } catch (e) { /* rien */ }
+      });
+    };
+
+    // Étape 2 : connecté mais adresse d'école pas encore confirmée.
+    var attente = null;
+    var etapeEcole = function () {
+      fCode.hidden = true; fMail.hidden = false;
+      $('ae-r-mail-btn').textContent = txt('r_ecole_btn');
+      dire(txt('r_ecole_txt'));
+      if (!champM.value) { var s = session(); var m0 = s && s.user && s.user.email; if (m0 && ESTP.test(m0)) champM.value = m0; }
+      fMail.onsubmit = function (ev) {
+        ev.preventDefault();
+        var m = champM.value.trim().toLowerCase();
+        if (!ESTP.test(m)) { dire(txt('r_pas_estp'), 'erreur'); champM.focus(); return; }
+        var b = $('ae-r-mail-btn'); b.disabled = true;
+        rpc('ecole_demander', { p_email: m }).then(function (r) {
+          if (r === 'deja') { return verifier(); }
+          if (r === 'attends') { dire(txt('r_trop'), 'erreur'); return; }
+          if (r !== 'envoye') { dire(txt('r_pas_estp'), 'erreur'); return; }
+          fMail.hidden = true;
+          dire(txt('r_ecole_attente').replace('%m', m), 'ok');
+          // La page continue seule dès que le lien du mail est touché (sur ce téléphone ou ailleurs).
+          clearInterval(attente);
+          var n = 0;
+          attente = setInterval(function () {
+            if (++n > 300) { clearInterval(attente); return; }
+            rpc('est_eleve').then(function (ok) { if (ok === true) { clearInterval(attente); demander(); } }).catch(function () { /* on réessaie */ });
+          }, 4000);
+        }).catch(function () { dire(txt('erreur'), 'erreur'); }).then(function () { b.disabled = false; });
+      };
+    };
+    var verifier = function () {
+      return rpc('est_eleve').then(function (ok) {
+        if (ok === true) return demander();
+        etapeEcole();
+      }).catch(function () { dire(txt('erreur'), 'erreur'); });
+    };
+
+    // Étape 1 : connexion par code, sur cette page (Turnstile si la clé est posée, comme Mon profil).
+    var auth = function (chemin, corps) {
+      return fetch(cfg.url + '/auth/v1/' + chemin, {
+        method: 'POST', headers: { apikey: cfg.cle, 'Content-Type': 'application/json' }, body: JSON.stringify(corps)
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, statut: r.status, d: d || {} }; }); });
+    };
+    var etapeConnexion = function () {
+      fMail.hidden = false; fCode.hidden = true;
+      $('ae-r-mail-btn').textContent = txt('r_mail_btn');
+      dire('');
+      if (!champM.value) champM.value = memo();
+      champM.addEventListener('focus', function () { if (window.ImpactTs) window.ImpactTs.preparer('ae-r-ts'); });
+      fMail.onsubmit = function (ev) {
+        ev.preventDefault();
+        var m = champM.value.trim().toLowerCase();
+        if (!ESTP.test(m)) { dire(txt('r_pas_estp'), 'erreur'); champM.focus(); return; }
+        var b = $('ae-r-mail-btn'); b.disabled = true;
+        dire(txt('r_envoi'));
+        var ts = window.ImpactTs ? window.ImpactTs.jeton('ae-r-ts') : Promise.resolve('');
+        ts.then(function (jt) {
+          var corps = { email: m, create_user: true, data: { langue: langue } };
+          if (jt) corps.gotrue_meta_security = { captcha_token: jt };
+          return auth('otp?redirect_to=' + encodeURIComponent('https://impactestp.fr' + URL_COMPTE), corps);
+        }).then(function (r) {
+          if (window.ImpactTs) window.ImpactTs.reset('ae-r-ts');
+          if (!r.ok) { dire(r.statut === 429 ? txt('r_trop') : txt('erreur'), 'erreur'); return; }
+          memo(m);
+          fMail.hidden = true; fCode.hidden = false;
+          dire(txt('r_code_envoye').replace('%m', m), 'ok');
+          champC.focus();
+        }).catch(function () { dire(txt('erreur'), 'erreur'); }).then(function () { b.disabled = false; });
+      };
+      fCode.onsubmit = function (ev) {
+        ev.preventDefault();
+        var m = champM.value.trim().toLowerCase() || memo();
+        var c = (champC.value || '').replace(/\D/g, '');
+        if (c.length < 6) { dire(txt('r_code_faux'), 'erreur'); champC.focus(); return; }
+        var b = $('ae-r-code-btn'); b.disabled = true;
+        auth('verify', { type: 'email', email: m, token: c }).then(function (r) {
+          if (!r.ok || !r.d.access_token || !r.d.user) { dire(txt('r_code_faux'), 'erreur'); return; }
+          var s = r.d;
+          if (!s.expires_at && s.expires_in) s.expires_at = Math.floor(Date.now() / 1000) + s.expires_in;
+          // Même format que supabase-js : le reste du site retrouve la session.
+          try { window.localStorage.setItem(CLE, JSON.stringify(s)); } catch (e) { /* rien */ }
+          return verifier();
+        }).catch(function () { dire(txt('erreur'), 'erreur'); }).then(function () { b.disabled = false; });
+      };
+      $('ae-r-autre').addEventListener('click', function () { fCode.hidden = true; fMail.hidden = false; champC.value = ''; dire(''); champM.focus(); });
+    };
+
+    if (session()) verifier(); else etapeConnexion();
     return;
   }
 

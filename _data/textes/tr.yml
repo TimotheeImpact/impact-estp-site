@@ -2194,6 +2194,20 @@ assos_espace:
   r_expire: Bu bağlantının süresi doldu. Yenisini iste.
   r_inconnu: Bilinmeyen bağlantı.
   r_connexion: Devam etmek için giriş yap.
+  r_envoi: "Gönderiliyor…"
+  r_titre: "%a sayfasını devral"
+  r_mail: "@estp.fr adresin"
+  r_mail_btn: "Kodumu al"
+  r_pas_estp: "Kulübün değil, kendi @estp.fr adresini yaz."
+  r_code: "E-postadaki kod"
+  r_code_btn: "Onayla"
+  r_code_envoye: "Kod %m adresine gönderildi. Spam klasörüne de bak."
+  r_code_faux: "Kod yanlış veya süresi dolmuş."
+  r_trop: "Tekrar istemeden önce bir dakika bekle."
+  r_ecole_txt: "Son adım: @estp.fr adresini onayla."
+  r_ecole_btn: "Bağlantıyı al"
+  r_ecole_attente: "Bağlantı %m adresine gönderildi. E-postada ona dokun: bu sayfa kendiliğinden devam eder."
+  r_autre_mail: "Adresi değiştir"
   ouvrir: Kulübümü aç
   camp_cachan: Cachan
   camp_troyes: Troyes

@@ -425,3 +425,14 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .ae-evt .billet-cal { align-self: center; }
 
 @keyframes ae-as-entree { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Lien privé d'un président (/assos/rejoindre/?c=) : tout sur la page (21 déc. 2026). */
+.ae-r-tete { display: flex; align-items: center; gap: 14px; }
+.ae-r-tete h1 { margin: 0; }
+.ae-r-form { display: grid; gap: 10px; max-width: 420px; }
+.ae-r-form label { font-weight: 700; }
+.ae-r-form input { width: 100%; font-size: 1.05rem; }
+.ae-r-form .btn { justify-self: start; }
+#ae-r-code { letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+#ae-r-msg { margin: 12px 0 0; }
+#ae-r-msg:empty { display: none; }

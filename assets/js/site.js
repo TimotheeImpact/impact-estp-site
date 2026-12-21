@@ -1211,7 +1211,11 @@
         // Compte Alumni : un compte élève dont l'année est « Alumni » (préremplie dans Mon profil, assets/js/compte.js).
         try { if (type === 'alumni') window.localStorage.setItem('impact-type-compte', 'alumni'); else window.localStorage.removeItem('impact-type-compte'); } catch (e) { /* rien */ }
         try {
-          if (type === 'asso') {
+          // Arrivé depuis le lien privé d'une asso : on garde ce lien (sinon « Tu ne gères aucune asso », 21 déc. 2026).
+          if (type === 'asso' && apres && /\/assos\/(gerer|rejoindre|fiche)\//.test(apres.u)) {
+            apres.t = Date.now();
+            window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
+          } else if (type === 'asso') {
             apres = { u: (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[langue] || '') + '/assos/gerer/', t: Date.now() };
             window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
           } else {
