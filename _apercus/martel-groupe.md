@@ -1,0 +1,21 @@
+---
+title: "Martel Groupe sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Martel Groupe sur Impact ESTP."
+nom: "Martel Groupe"
+de_nom: "de Martel Groupe"
+nom_complet: ""
+secteur: "Travaux publics et matériaux"
+ou: "Saint-Laurent-de-Mure (Rhône)"
+site_web: ""
+logo: ""
+presentation: "ETI familiale de travaux publics de la région lyonnaise. Terrassement, désamiantage et déconstruction, maçonnerie, transport, recyclage, granulats et béton prêt à l'emploi : tout le cycle du chantier, de la carrière à l'ouvrage."
+tag_lieu: "Chez Martel Groupe"
+titre_episodes: "Le chantier, de la carrière à l'ouvrage"
+episodes:
+  - titre: "Préparer le terrain"
+    poste: "Conducteur·rice de travaux terrassement"
+  - titre: "Déconstruire pour reconstruire"
+    poste: "Ingénieur·e désamiantage et déconstruction"
+  - titre: "Du granulat au béton"
+    poste: "Responsable carrière ou centrale à béton"
+---
