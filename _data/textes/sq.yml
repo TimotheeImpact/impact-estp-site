@@ -2194,6 +2194,20 @@ assos_espace:
   r_expire: Kjo lidhje ka skaduar. Kërko një të re.
   r_inconnu: Lidhje e panjohur.
   r_connexion: Hyr për të vazhduar.
+  r_envoi: "Po dërgohet…"
+  r_titre: "Merr faqen e %a"
+  r_mail: "Adresa jote @estp.fr"
+  r_mail_btn: "Merr kodin"
+  r_pas_estp: "Vendos adresën tënde personale @estp.fr, jo atë të shoqatës."
+  r_code: "Kodi nga emaili"
+  r_code_btn: "Konfirmo"
+  r_code_envoye: "Kodi u dërgua te %m. Shiko edhe te spam."
+  r_code_faux: "Kod i gabuar ose i skaduar."
+  r_trop: "Prit një minutë para se ta kërkosh sërish."
+  r_ecole_txt: "Hapi i fundit: konfirmo adresën tënde @estp.fr."
+  r_ecole_btn: "Merr lidhjen"
+  r_ecole_attente: "Lidhja u dërgua te %m. Prek atë në email: kjo faqe vazhdon vetë."
+  r_autre_mail: "Ndrysho adresën"
   ouvrir: Hap klubin tim
   camp_cachan: Cachan
   camp_troyes: Troyes

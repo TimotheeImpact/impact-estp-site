@@ -89,6 +89,7 @@
         try { window.localStorage.removeItem('impact-ecole-lien'); } catch (e) { /* rien */ }
         bloc.open = true;
         if (ok) bloc.scrollIntoView({ block: 'center' });
+        if (ok) retourAsso();
       }).catch(function () { dire(msg, txt('erreur'), 'erreur'); });
     }
     avant.then(afficher);
@@ -104,14 +105,50 @@
     });
   };
 
+  // Lien privé d'une asso en attente (assos-espace.js, mode rejoindre) : on y retourne, la demande part toute seule.
+  var retourAsso = function () {
+    var a = null;
+    try { a = JSON.parse(window.localStorage.getItem('impact-apres-connexion') || 'null'); } catch (e) { a = null; }
+    var m = a && typeof a.u === 'string' ? /^\/((?:en|it|de|es|pt|tr|sq|hi|pl)\/)?assos\/rejoindre\/\?c=([A-Za-z0-9]{10,40})$/.exec(a.u) : null;
+    if (!m) return;
+    var pre = { 'en/': 'en/', 'it/': 'it/', 'de/': 'de/', 'es/': 'es/', 'pt/': 'pt/', 'tr/': 'tr/', 'sq/': 'sq/', 'hi/': 'hi/', 'pl/': 'pl/' }[m[1]] || '';
+    window.setTimeout(function () { window.location.replace('/' + pre + 'assos/rejoindre/?c=' + encodeURIComponent(m[2])); }, 1200);
+  };
+  // Lien du mail ouvert sans être connecté (autre navigateur, appli de mail) : le jeton suffit (SQL 39).
+  // La page d'où la demande est partie continue alors toute seule.
+  var confirmerSansSession = function () {
+    if (!/^[0-9a-f]{48}$/.test(lien || '')) return;
+    fetch(cfg.url + '/rest/v1/rpc/ecole_confirmer', {
+      method: 'POST',
+      headers: { apikey: cfg.cle, Authorization: 'Bearer ' + cfg.cle, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_jeton: lien })
+    }).then(function (r) { return r.ok ? r.json() : false; }).then(function (ok) {
+      // Refusé (lien déjà utilisé, ou SQL 39 pas encore collé) : on garde le lien pour après la connexion, comme avant.
+      if (ok !== true) return;
+      // Pas connecté ici : le message va dans l'encart de connexion, qui est visible.
+      var zone = document.getElementById('c-msg-connexion');
+      if (zone) {
+        zone.textContent = txt('ok_lien');
+        zone.hidden = false;
+        zone.classList.add('ok');
+        zone.classList.remove('erreur');
+        zone.scrollIntoView({ block: 'center' });
+      }
+      nettoyer();
+      try { window.localStorage.removeItem('impact-ecole-lien'); } catch (e) { /* rien */ }
+    }).catch(function () { /* rien */ });
+  };
+
   // La session est rangée par compte.js (supabase-js) juste après l'arrivée sur la page : on l'attend un peu.
   var essais = 0;
   var attendre = function () {
     try { if (window.localStorage.getItem('impact-role') === 'entreprise') return; } catch (e) { /* rien */ }
     if (lire()) { demarrer(); return; }
     if (++essais > 30) {
+      confirmerSansSession();
       return;
     }
+    if (essais === 6 && params.get('ecole')) { confirmerSansSession(); return; }
     setTimeout(attendre, 500);
   };
   attendre();

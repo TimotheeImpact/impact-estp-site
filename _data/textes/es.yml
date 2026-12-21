@@ -2194,6 +2194,20 @@ assos_espace:
   r_expire: Este enlace ha caducado. Pide uno nuevo.
   r_inconnu: Enlace desconocido.
   r_connexion: Inicia sesión para continuar.
+  r_envoi: "Enviando…"
+  r_titre: "Recupera la página de %a"
+  r_mail: "Tu dirección @estp.fr"
+  r_mail_btn: "Recibir mi código"
+  r_pas_estp: "Usa tu dirección @estp.fr personal, no la de la asociación."
+  r_code: "Código recibido por correo"
+  r_code_btn: "Validar"
+  r_code_envoye: "Código enviado a %m. Mira también en spam."
+  r_code_faux: "Código incorrecto o caducado."
+  r_trop: "Espera un minuto antes de volver a pedirlo."
+  r_ecole_txt: "Último paso: confirma tu dirección @estp.fr."
+  r_ecole_btn: "Recibir el enlace"
+  r_ecole_attente: "Enlace enviado a %m. Tócalo en el correo: esta página sigue sola."
+  r_autre_mail: "Cambiar de dirección"
   ouvrir: Abrir mi asociación
   camp_cachan: Cachan
   camp_troyes: Troyes

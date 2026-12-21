@@ -2194,6 +2194,20 @@ assos_espace:
   r_expire: यह लिंक एक्सपायर हो गया। नया माँगो।
   r_inconnu: अज्ञात लिंक।
   r_connexion: जारी रखने के लिए लॉग इन करो।
+  r_envoi: "भेजा जा रहा है…"
+  r_titre: "%a का पेज संभालो"
+  r_mail: "तुम्हारा @estp.fr पता"
+  r_mail_btn: "मेरा कोड पाओ"
+  r_pas_estp: "अपना निजी @estp.fr पता डालो, क्लब का नहीं।"
+  r_code: "मेल में आया कोड"
+  r_code_btn: "पुष्टि करो"
+  r_code_envoye: "कोड %m पर भेजा गया। स्पैम भी देखो।"
+  r_code_faux: "कोड गलत है या उसकी अवधि खत्म हो गई।"
+  r_trop: "दोबारा मांगने से पहले एक मिनट रुको।"
+  r_ecole_txt: "आखिरी कदम: अपना @estp.fr पता पक्का करो।"
+  r_ecole_btn: "लिंक पाओ"
+  r_ecole_attente: "लिंक %m पर भेजा गया। मेल में उसे छुओ: यह पेज अपने आप आगे बढ़ेगा।"
+  r_autre_mail: "पता बदलो"
   ouvrir: मेरा क्लब खोलो
   camp_cachan: Cachan
   camp_troyes: Troyes
