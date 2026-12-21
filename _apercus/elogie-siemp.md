@@ -1,0 +1,21 @@
+---
+title: "Elogie-Siemp sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Elogie-Siemp sur Impact ESTP."
+nom: "Elogie-Siemp"
+de_nom: "d'Elogie-Siemp"
+nom_complet: ""
+secteur: "Logement social"
+ou: "Paris"
+site_web: ""
+logo: ""
+presentation: "Bailleur social de la Ville de Paris, avec environ 30 000 logements. Construction neuve, réhabilitation thermique et gestion d'un patrimoine qui loge des Parisiens au quotidien."
+tag_lieu: "Chez Elogie-Siemp"
+titre_episodes: "Le logement social parisien, raconté par ceux qui le construisent"
+episodes:
+  - titre: "Construire du logement social à Paris"
+    poste: "Chargé·e d'opérations maîtrise d'ouvrage"
+  - titre: "Rénover sans faire partir les habitants"
+    poste: "Chef·fe de projet réhabilitation"
+  - titre: "Faire vivre un patrimoine"
+    poste: "Responsable technique de patrimoine"
+---
