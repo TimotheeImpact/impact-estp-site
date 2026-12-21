@@ -1,0 +1,21 @@
+---
+title: "AccesSol sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page AccesSol sur Impact ESTP."
+nom: "AccesSol"
+de_nom: "d'AccesSol"
+nom_complet: ""
+secteur: "Consolidation des sols et fondations spéciales"
+ou: "Savigny-le-Temple (Seine-et-Marne)"
+site_web: ""
+logo: ""
+presentation: "Spécialiste de la consolidation des sols et des bâtiments fissurés : injection de résine expansive, micropieux et reprise en sous-œuvre, face au retrait-gonflement des sols argileux."
+tag_lieu: "Chez AccesSol"
+titre_episodes: "Sous les fondations, ceux qui sauvent les bâtiments"
+episodes:
+  - titre: "Sauver une maison qui se fissure"
+    poste: "Ingénieur·e diagnostic structure"
+  - titre: "Injecter sous les fondations"
+    poste: "Chef·fe de chantier injection"
+  - titre: "Les micropieux"
+    poste: "Conducteur·rice de travaux fondations spéciales"
+---
