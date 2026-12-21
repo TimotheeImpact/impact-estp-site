@@ -1,0 +1,21 @@
+---
+title: "Equans sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Equans sur Impact ESTP."
+nom: "Equans"
+de_nom: "d'Equans"
+nom_complet: ""
+secteur: "Services multi-techniques et énergie"
+ou: "Partout en France"
+site_web: "https://www.equans.fr/"
+logo: ""
+presentation: "Spécialiste des services multi-techniques, filiale du groupe Bouygues : génie électrique, génie climatique et maintenance des bâtiments, des usines et des infrastructures."
+tag_lieu: "Chez Equans"
+titre_episodes: "Les métiers qui font fonctionner les bâtiments"
+episodes:
+  - titre: "Électrifier un grand projet"
+    poste: "Ingénieur·e génie électrique"
+  - titre: "Chauffer, ventiler, climatiser"
+    poste: "Ingénieur·e génie climatique (CVC)"
+  - titre: "Tout faire tourner, chaque jour"
+    poste: "Responsable maintenance multi-technique"
+---
