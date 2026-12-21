@@ -2028,6 +2028,7 @@ assos_espace:
   trier: "Trier"
   tri_prochain: "Prochain évènement"
   tri_membres: "Membres"
+  tri_abonnes: "Abonnés"
   tri_domaine: "Domaine"
   tri_nom: "A → Z"
   annuler_evt: "Annuler"
@@ -2056,7 +2057,7 @@ types_compte:
   alumni: "Alumni"
   entreprise: "Entreprise"
   aria: "Type de compte"
-billets: {"prendre": "Prendre ma place", "mon_billet": "Mon billet", "complet": "Complet", "reste": "%n places", "reste1": "1 place", "payer": "Billetterie", "rendre": "Rendre ma place", "mes_billets": "Mes billets", "scanner": "Scanner les billets", "inscrits": "Inscrits", "entres": "%e / %n entrés", "ok": "Bienvenue", "deja": "Déjà scanné", "inconnu": "Billet inconnu", "autre": "Billet d'un autre évènement", "code": "Code du billet", "valider": "Valider", "camera_ko": "Caméra indisponible : tape le code sous le QR.", "connexion": "Connecte-toi pour prendre ta place.", "erreur": "Ça n'a pas marché. Réessaie.", "fermer": "Fermer", "aucun": "Personne pour l'instant.", "montrer": "Montre ce QR code à l'entrée."}
+billets: {"prendre": "Prendre ma place", "mon_billet": "Mon billet", "complet": "Complet", "reste": "%n places", "reste1": "1 place", "payer": "Billetterie", "rendre": "Rendre ma place", "mes_billets": "Mes billets", "scanner": "Scanner les billets", "inscrits": "Inscrits", "entres": "%e / %n entrés", "ok": "Bienvenue", "deja": "Déjà scanné", "inconnu": "Billet inconnu", "autre": "Billet d'un autre évènement", "code": "Code du billet", "valider": "Valider", "camera_ko": "Caméra indisponible : tape le code sous le QR.", "connexion": "Connecte-toi pour prendre ta place.", "erreur": "Ça n'a pas marché. Réessaie.", "fermer": "Fermer", "aucun": "Personne pour l'instant.", "montrer": "Montre ce QR code à l'entrée.", "ha_note": "Paiement sécurisé par HelloAsso, directement à l'asso. Ta confirmation arrive par mail."}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

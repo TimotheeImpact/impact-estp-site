@@ -2038,6 +2038,7 @@ assos_espace:
   trier: "Sort"
   tri_prochain: "Next event"
   tri_membres: "Members"
+  tri_abonnes: "Followers"
   tri_domaine: "Field"
   tri_nom: "A → Z"
   annuler_evt: "Cancel"
@@ -2066,7 +2067,7 @@ types_compte:
   alumni: "Alumni"
   entreprise: "Company"
   aria: "Account type"
-billets: {"prendre": "Get my spot", "mon_billet": "My ticket", "complet": "Full", "reste": "%n spots", "reste1": "1 spot", "payer": "Tickets", "rendre": "Give back my spot", "mes_billets": "My tickets", "scanner": "Scan tickets", "inscrits": "Attendees", "entres": "%e / %n in", "ok": "Welcome", "deja": "Already scanned", "inconnu": "Unknown ticket", "autre": "Ticket for another event", "code": "Ticket code", "valider": "Check", "camera_ko": "Camera unavailable: type the code under the QR.", "connexion": "Log in to get your spot.", "erreur": "That didn't work. Try again.", "fermer": "Close", "aucun": "Nobody yet.", "montrer": "Show this QR code at the entrance."}
+billets: {"prendre": "Get my spot", "mon_billet": "My ticket", "complet": "Full", "reste": "%n spots", "reste1": "1 spot", "payer": "Tickets", "rendre": "Give back my spot", "mes_billets": "My tickets", "scanner": "Scan tickets", "inscrits": "Attendees", "entres": "%e / %n in", "ok": "Welcome", "deja": "Already scanned", "inconnu": "Unknown ticket", "autre": "Ticket for another event", "code": "Ticket code", "valider": "Check", "camera_ko": "Camera unavailable: type the code under the QR.", "connexion": "Log in to get your spot.", "erreur": "That didn't work. Try again.", "fermer": "Close", "aucun": "Nobody yet.", "montrer": "Show this QR code at the entrance.", "ha_note": "Secure payment by HelloAsso, straight to the club. Your confirmation arrives by email."}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

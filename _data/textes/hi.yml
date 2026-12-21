@@ -2232,6 +2232,7 @@ assos_espace:
   trier: क्रम
   tri_prochain: अगला इवेंट
   tri_membres: सदस्य
+  tri_abonnes: "फ़ॉलोअर्स"
   tri_domaine: ज़मीनी काम
   tri_nom: A → Z
   annuler_evt: रद्द करो
@@ -2261,6 +2262,7 @@ types_compte:
   entreprise: कंपनी
   aria: खाते का प्रकार
 billets:
+  ha_note: "HelloAsso से सुरक्षित भुगतान, सीधे क्लब को। पुष्टि ईमेल पर आएगी।"
   prendre: मेरी सीट लो
   mon_billet: मेरा टिकट
   complet: भरा हुआ

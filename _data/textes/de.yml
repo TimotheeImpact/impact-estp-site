@@ -2039,6 +2039,7 @@ assos_espace:
   trier: "Sortieren"
   tri_prochain: "Nächste Veranstaltung"
   tri_membres: "Mitglieder"
+  tri_abonnes: "Follower"
   tri_domaine: "Bereich"
   tri_nom: "A → Z"
   annuler_evt: "Absagen"
@@ -2067,7 +2068,7 @@ types_compte:
   alumni: "Alumni"
   entreprise: "Unternehmen"
   aria: "Kontotyp"
-billets: {"prendre": "Platz sichern", "mon_billet": "Mein Ticket", "complet": "Ausgebucht", "reste": "%n Plätze", "reste1": "1 Platz", "payer": "Tickets", "rendre": "Platz zurückgeben", "mes_billets": "Meine Tickets", "scanner": "Tickets scannen", "inscrits": "Angemeldet", "entres": "%e / %n drin", "ok": "Willkommen", "deja": "Schon gescannt", "inconnu": "Unbekanntes Ticket", "autre": "Ticket für ein anderes Event", "code": "Ticketcode", "valider": "Prüfen", "camera_ko": "Kamera nicht verfügbar: Code unter dem QR eingeben.", "connexion": "Melde dich an, um deinen Platz zu sichern.", "erreur": "Das hat nicht geklappt. Versuch es nochmal.", "fermer": "Schließen", "aucun": "Noch niemand.", "montrer": "Zeig diesen QR-Code am Eingang."}
+billets: {"prendre": "Platz sichern", "mon_billet": "Mein Ticket", "complet": "Ausgebucht", "reste": "%n Plätze", "reste1": "1 Platz", "payer": "Tickets", "rendre": "Platz zurückgeben", "mes_billets": "Meine Tickets", "scanner": "Tickets scannen", "inscrits": "Angemeldet", "entres": "%e / %n drin", "ok": "Willkommen", "deja": "Schon gescannt", "inconnu": "Unbekanntes Ticket", "autre": "Ticket für ein anderes Event", "code": "Ticketcode", "valider": "Prüfen", "camera_ko": "Kamera nicht verfügbar: Code unter dem QR eingeben.", "connexion": "Melde dich an, um deinen Platz zu sichern.", "erreur": "Das hat nicht geklappt. Versuch es nochmal.", "fermer": "Schließen", "aucun": "Noch niemand.", "montrer": "Zeig diesen QR-Code am Eingang.", "ha_note": "Sichere Zahlung über HelloAsso, direkt an den Verein. Die Bestätigung kommt per E-Mail."}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

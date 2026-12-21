@@ -1,6 +1,6 @@
 /* Billetterie des assos (Timo, 14 déc. 2026). Base : supabase/25-billetterie.sql.
    Gratuit : l'élève prend sa place, reçoit un billet QR (dessiné avec lib/qrcode-1.4.4.js), l'asso le scanne à l'entrée.
-   Payant : simple lien vers la billetterie HelloAsso de l'asso (l'argent va directement à l'asso).
+   Payant : formulaire HelloAsso de l'asso ouvert dans l'appli (widget), sinon lien vers sa billetterie (l'argent va directement à l'asso).
    Utilisé par assos-espace.js (page de l'asso, gestion) et agenda.js (fiche d'un évènement) : window.ImpactBillets.
    Aucun HTML écrit (Trusted Types) : uniquement createElement et textContent. */
 (function () {
@@ -173,11 +173,53 @@
     ouvrir();
   };
 
+  /* ---------- HelloAsso dans l'appli (Timo, 21 déc. 2026) ----------
+     Le formulaire officiel de l'asso (widget HelloAsso) s'ouvre dans une fenêtre de l'appli : l'élève paie sans quitter Impact.
+     L'argent va directement à l'asso, Impact ne voit ni ne touche aucun paiement. */
+  var HA = /^https:\/\/www\.helloasso\.com\/associations\/([a-z0-9-]{1,120})\/(evenements|billetteries|adhesions|formulaires|collectes|boutiques|paiements)\/([a-z0-9-]{1,160})(?:\/widget[a-z-]{0,20})?\/?$/;
+  var widgetHA = function (u) {
+    var m = HA.exec(lienSur(u).split(/[?#]/)[0]);
+    var types = { evenements: 'evenements', billetteries: 'billetteries', adhesions: 'adhesions', formulaires: 'formulaires', collectes: 'collectes', boutiques: 'boutiques', paiements: 'paiements' };
+    return m && types[m[2]] ? 'https://www.helloasso.com/associations/' + encodeURIComponent(m[1]) + '/' + types[m[2]] + '/' + encodeURIComponent(m[3]) + '/widget' : '';
+  };
+  var payerHA = function (e, src) {
+    var boite = dialogue('billet-dlg-ha');
+    if (e.asso_nom) boite.appendChild(el('p', 'billet-asso', e.asso_nom));
+    boite.appendChild(el('h3', 'billet-t', e.titre || txt('payer')));
+    var f = document.createElement('iframe');
+    f.className = 'billet-ha';
+    f.title = 'HelloAsso';
+    f.setAttribute('allow', 'payment');
+    f.src = src;
+    // Le widget envoie sa hauteur : la fenêtre s'adapte au formulaire.
+    var haut = function (ev) {
+      if (ev.origin !== 'https://www.helloasso.com' || ev.source !== f.contentWindow) return;
+      var h = ev.data && typeof ev.data === 'object' ? Number(ev.data.height) : NaN;
+      if (h > 200 && h < 8000) f.style.height = Math.ceil(h) + 'px';
+    };
+    window.addEventListener('message', haut);
+    dlg.arret = function () { window.removeEventListener('message', haut); };
+    boite.appendChild(f);
+    boite.appendChild(el('p', 'billet-q billet-ha-note', txt('ha_note')));
+    ouvrir();
+  };
+
   /* ---------- Côté élève : boutons d'un évènement ---------- */
   // e : { id, titre, debut, lieu, places, prix, lien, asso_nom }. Renvoie true si la billetterie a pris la main
   // (sinon l'appelant garde son bouton « S'inscrire »).
   var boutons = function (e, zone) {
     var payant = Number(e.prix) > 0 && lienSur(e.lien);
+    var ha = payant && widgetHA(e.lien);
+    if (ha) {
+      var bh = el('button', 'btn primary small btn-billet');
+      bh.type = 'button';
+      bh.setAttribute('aria-label', txt('payer') + ' ' + prixTxt(e.prix));
+      bh.appendChild(ico('billet'));
+      bh.appendChild(el('span', '', prixTxt(e.prix)));
+      bh.addEventListener('click', function () { payerHA(e, ha); });
+      zone.appendChild(bh);
+      return true;
+    }
     if (payant) {
       var a = el('a', 'btn primary small btn-billet');
       a.href = payant; a.target = '_blank'; a.rel = 'noopener';
