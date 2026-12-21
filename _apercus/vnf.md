@@ -1,0 +1,21 @@
+---
+title: "VNF sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page VNF sur Impact ESTP."
+nom: "VNF"
+de_nom: "de VNF"
+nom_complet: "Voies navigables de France"
+secteur: "Transport fluvial et infrastructures"
+ou: "Partout en France"
+site_web: "https://www.vnf.fr"
+logo: "vnf.png"
+presentation: "Établissement public qui gère le réseau français de canaux et de rivières navigables : barrages et écluses, entretien des ouvrages, grands projets comme le canal Seine-Nord Europe, et transport fluvial bas carbone."
+tag_lieu: "Chez VNF"
+titre_episodes: "Le fleuve, raconté par ceux qui le font vivre"
+episodes:
+  - titre: "Faire vivre une écluse"
+    poste: "Ingénieur·e ouvrages hydrauliques"
+  - titre: "Le canal Seine-Nord Europe"
+    poste: "Chef·fe de projet grands travaux"
+  - titre: "Le fleuve, une route bas carbone"
+    poste: "Chargé·e de développement du transport fluvial"
+---
