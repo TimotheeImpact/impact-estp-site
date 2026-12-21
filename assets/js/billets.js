@@ -179,7 +179,8 @@
   var HA = /^https:\/\/www\.helloasso\.com\/associations\/([a-z0-9-]{1,120})\/(evenements|billetteries|adhesions|formulaires|collectes|boutiques|paiements)\/([a-z0-9-]{1,160})(?:\/widget[a-z-]{0,20})?\/?$/;
   var widgetHA = function (u) {
     var m = HA.exec(lienSur(u).split(/[?#]/)[0]);
-    return m ? 'https://www.helloasso.com/associations/' + m[1] + '/' + m[2] + '/' + m[3] + '/widget' : '';
+    var types = { evenements: 'evenements', billetteries: 'billetteries', adhesions: 'adhesions', formulaires: 'formulaires', collectes: 'collectes', boutiques: 'boutiques', paiements: 'paiements' };
+    return m && types[m[2]] ? 'https://www.helloasso.com/associations/' + encodeURIComponent(m[1]) + '/' + types[m[2]] + '/' + encodeURIComponent(m[3]) + '/widget' : '';
   };
   var payerHA = function (e, src) {
     var boite = dialogue('billet-dlg-ha');
