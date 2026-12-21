@@ -2232,6 +2232,7 @@ assos_espace:
   trier: Ordenar
   tri_prochain: Próximo evento
   tri_membres: Membros
+  tri_abonnes: "Seguidores"
   tri_domaine: Terreno
   tri_nom: A → Z
   annuler_evt: Cancelar
@@ -2261,6 +2262,7 @@ types_compte:
   entreprise: Empresa
   aria: Tipo de conta
 billets:
+  ha_note: "Pagamento seguro pela HelloAsso, direto para a associação. A confirmação chega por e-mail."
   prendre: Reservar o meu lugar
   mon_billet: O meu bilhete
   complet: Esgotado

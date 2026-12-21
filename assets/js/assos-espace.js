@@ -498,7 +498,7 @@
       if (/[?&]suivies\b/.test(window.location.search)) choisirPuce('suivies');
       rpc('mes_assos_gerees').then(function (m) { if ((m || []).length) $('ae-l-gerer').hidden = false; }).catch(function () { /* rien */ });
     }
-    // Tri : prochain évènement (par défaut), membres, domaine, A-Z. Gardé sur l'appareil.
+    // Tri : prochain évènement (par défaut), membres, abonnés (Timo, 21 déc.), domaine, A-Z. Gardé sur l'appareil.
     var CLE_TRI = 'impact-assos-tri';
     var tri = 'prochain';
     try { tri = window.localStorage.getItem(CLE_TRI) || 'prochain'; } catch (e) { /* rien */ }
@@ -510,6 +510,7 @@
         return (dx === dy ? 0 : dx < dy ? -1 : 1) || pop(y) - pop(x) || nomCmp(x, y);
       },
       membres: function (x, y) { return pop(y) - pop(x) || nomCmp(x, y); },
+      abonnes: function (x, y) { return (Number(y.abonnes) || 0) - (Number(x.abonnes) || 0) || pop(y) - pop(x) || nomCmp(x, y); },
       domaine: function (x, y) { return String(txt('cat_' + x.categorie)).localeCompare(String(txt('cat_' + y.categorie)), langue) || pop(y) - pop(x) || nomCmp(x, y); },
       nom: nomCmp
     };

@@ -2232,6 +2232,7 @@ assos_espace:
   trier: Sırala
   tri_prochain: Sıradaki etkinlik
   tri_membres: Üyeler
+  tri_abonnes: "Takipçiler"
   tri_domaine: Saha
   tri_nom: A → Z
   annuler_evt: İptal
@@ -2261,6 +2262,7 @@ types_compte:
   entreprise: Şirket
   aria: Hesap türü
 billets:
+  ha_note: "HelloAsso ile güvenli ödeme, doğrudan kulübe. Onay e-postayla gelir."
   prendre: Yerimi al
   mon_billet: Biletim
   complet: Dolu

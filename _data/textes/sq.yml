@@ -2232,6 +2232,7 @@ assos_espace:
   trier: Rendit
   tri_prochain: Eventi i radhës
   tri_membres: Anëtarët
+  tri_abonnes: "Ndjekësit"
   tri_domaine: Terren
   tri_nom: A → Z
   annuler_evt: Anulo
@@ -2261,6 +2262,7 @@ types_compte:
   entreprise: Kompani
   aria: Lloji i llogarisë
 billets:
+  ha_note: "Pagesë e sigurt me HelloAsso, drejtpërdrejt te shoqata. Konfirmimi vjen me email."
   prendre: Merr vendin tim
   mon_billet: Bileta ime
   complet: Plot
