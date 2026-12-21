@@ -46,6 +46,17 @@
   titre_hi: "ऑफ़र"
   titre_pl: "Oferty"
   lien: /stages/
+- titre: Parcours
+  titre_en: "Paths"
+  titre_it: "Percorsi"
+  titre_de: "Lernpfade"
+  titre_es: "Rutas"
+  titre_pt: "Percursos"
+  titre_tr: "Yollar"
+  titre_sq: "Rrugët"
+  titre_hi: "पाठ्यपथ"
+  titre_pl: "Ścieżki"
+  lien: /parcours/
 - titre: Évènements
   titre_en: "Events"
   titre_it: "Eventi"

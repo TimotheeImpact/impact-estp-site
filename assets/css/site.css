@@ -262,6 +262,8 @@ nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--leaf); }
 .rech-page, .rech-apropos { background-color: #687076; }
 .rech-profil { background-color: #d6409f; }
 .rech-podcast { background-color: #1db954; }
+.rech-parcours { background-color: #d9822b; }
+.rech-assos { background-color: #0091ff; }
 .rech-statut { margin: 0; padding: 10px 12px 0; font: 400 0.82rem/1.4 var(--rech-police); color: var(--ink-soft); }
 .rech-statut:empty { display: none; }
 .rech-statut.rech-rien { padding: 40px 16px 44px; text-align: center; font-size: 0.95rem; }
@@ -1000,8 +1002,8 @@ footer { padding-block: 72px 40px; }
 }
 .teaser .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Avec l'entrée Podcast et la loupe, le menu est plus long : « Mon profil » devient une icône dès 1400 px */
-@media (max-width: 1400px) {
+/* Avec Podcast, Parcours et la loupe, le menu est long : « Mon profil » est une icône à toutes les tailles */
+@media all {
   .profile-link { padding: 0; width: 36px; height: 36px; justify-content: center; }
   .profile-link .pl-text { display: none; }
 }
@@ -1206,9 +1208,9 @@ footer { padding-block: 72px 40px; }
 /* Écrans moyens (901 à 1180 px) : menu un peu plus serré pour que tout tienne sur une ligne avec la loupe */
 @media (min-width: 901px) and (max-width: 1180px) {
   .top .wrap { column-gap: 10px; }
-  nav ul { gap: 4px 10px; }
-  nav a { font-size: 0.86rem; }
-  .group-link { padding: 6px 11px; font-size: 0.84rem; }
+  nav ul { gap: 4px 8px; }
+  nav a { font-size: 0.82rem; }
+  .group-link { padding: 6px 10px; font-size: 0.8rem; }
   .lang-menu > summary { padding: 0 8px; gap: 4px; }
   .lang-menu .lang-code { display: none; }
 }
@@ -1220,11 +1222,12 @@ footer { padding-block: 72px 40px; }
   .js .profile-link { margin-left: 0; }
 }
 @media (min-width: 901px) and (max-width: 1000px) {
-  .top .wrap { column-gap: 8px; }
-  .brand img { height: 40px; }
-  nav ul { gap: 4px 8px; }
-  nav a { font-size: 0.8rem; }
-  .group-link { padding: 5px 9px; font-size: 0.78rem; }
+  .top .wrap { column-gap: 6px; }
+  .brand img { height: 36px; }
+  nav ul { gap: 4px 7px; }
+  nav a { font-size: 0.76rem; }
+  .group-link { padding: 5px 8px; font-size: 0.74rem; }
+  .search-toggle, .theme-toggle, .profile-link { width: 32px; height: 32px; }
 }
 
 /* ── Mon profil : comptes élèves (assets/js/compte.js) ───────── */

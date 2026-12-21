@@ -339,3 +339,9 @@ a.pc-matiere:hover { border-color: var(--brand); }
 .pc-note-v { font: 600 4rem/1 var(--font-mono); color: var(--pc, var(--brand)); }
 .pc-note-sur { font: 500 1.3rem/1 var(--font-mono); color: var(--ink-soft); }
 .pc-a-reviser { margin: 22px 0 10px; }
+
+/* Site sur ordinateur (hors appli) : les deux espaces côte à côte, sur une colonne plus large (Timo, 21 déc.) */
+@media (min-width: 901px) {
+  html:not(.en-appli) .parcours:has(.pc-deux) { max-width: 960px; }
+  html:not(.en-appli) .pc-deux { flex-direction: row; }
+}
