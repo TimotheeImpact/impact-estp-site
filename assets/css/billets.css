@@ -189,3 +189,28 @@
 .av-idee-non { border-left-color: var(--danger); }
 .av-idee .ico-billet { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; }
 .billets-avis { margin-top: 12px; }
+
+/* Inscrits : retirer ou ajouter quelqu'un (SQL 46) */
+.billet-dlg-inscrits .billet-q { margin: 0 0 4px; }
+.in-ajout { display: flex; gap: 8px; margin: 12px 0 4px; }
+.in-mail { flex: 1 1 auto; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font: inherit; }
+.in-mail:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.in-msg { margin: 6px 2px 0; font-size: 0.85rem; color: var(--danger); }
+.in-msg.in-msg-ok { color: var(--leaf, #1f9d55); }
+.in-msg:empty { display: none; }
+.in-liste { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; max-height: 52vh; overflow-y: auto; }
+.in-ligne { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
+.in-ligne::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent, #2d6cdf); }
+.in-ligne.in-entre::before { background: var(--leaf, #1f9d55); }
+.in-tag { padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.75rem; }
+.in-tag-entre { color: var(--leaf, #1f9d55); border-color: currentColor; }
+.in-retirer { flex: 0 0 auto; }
+.in-retirer.in-confirmer { width: auto; padding: 0 14px; border-color: var(--danger); color: var(--danger); font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; }
+.in-bas .bq-details { margin-top: 14px; }
+@media (max-width: 520px) { .in-ajout { flex-wrap: wrap; } .in-ajout .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* L'élève annule sa demande (bouton bien visible, pas un petit lien) */
+.billet-demande-annuler { flex: 0 0 auto; }
+.billet-ligne-demande .billet-ligne-btn { cursor: default; border-style: dashed; }
+.billet-ligne-demande .billet-ligne-btn .ico-billet { color: var(--accent, #2d6cdf); }
+.billet-demande-x { flex: 0 0 auto; margin-left: auto; width: 34px; height: 34px; min-height: 0; }
