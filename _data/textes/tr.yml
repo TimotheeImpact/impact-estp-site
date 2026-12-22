@@ -2075,6 +2075,12 @@ barre_appli:
     g0_d: Ücretsiz, bir dakikada. İlanlar, takvim ve kulüpler.
     g0_b: Hesabımı oluştur
 assos_espace:
+  on_recrute: "Ekip arıyoruz"
+  recrute_case: "Ekip arıyoruz: rozeti kulüp sayfasında göster"
+  recrute_qui: "Kimi arıyorsunuz?"
+  recrute_ex: "Örn. sayman, fotoğrafçılar"
+  recrute_candidater: "Başvur"
+  recrute_dlg: "Ekibe katıl"
   demo_titre: "Hazine: demo"
   demo_asso: "Demo kulüp"
   demo_bandeau: "Uydurma rakamlarla demo: hiçbir şey kaydedilmez."

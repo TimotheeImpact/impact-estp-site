@@ -54,6 +54,8 @@
       <button type="button" data-campus="dijon" aria-pressed="false">{{ a.camp_dijon }}</button>
       <button type="button" data-campus="orleans" aria-pressed="false">{{ a.camp_orleans }}</button>
       <button type="button" data-campus="aix" aria-pressed="false">{{ a.camp_aix }}</button>
+      {%- comment -%} « On recrute » (SQL 47) : se combine avec le campus. {%- endcomment %}
+      <button type="button" class="ae-puce-recrute pi pi-ajout-personne" id="ae-f-recrute" aria-pressed="false" hidden>{{ a.on_recrute }}</button>
     </div>
   </div>
   <ul class="ae-grille" id="ae-grille" aria-live="polite"></ul>
@@ -82,6 +84,11 @@
       </div>
     </header>
     <p class="ae-desc" id="ae-desc"></p>
+    <section class="ae-recrute" id="ae-recrute" hidden>
+      <p class="ae-recrute-t">{{ a.on_recrute }}</p>
+      <p class="ae-recrute-x" id="ae-recrute-x" hidden></p>
+      <p class="ae-recrute-act"><button type="button" class="btn primary small pi pi-ajout-personne" id="ae-recrute-btn" hidden>{{ a.recrute_candidater }}</button><span class="ae-petit" id="ae-recrute-att" hidden>{{ a.role_attente }}</span></p>
+    </section>
     <p class="ae-liens" id="ae-liens"></p>
     <div class="ae-site-boite" id="ae-site" hidden></div>
     <section class="ae-bloc" aria-labelledby="ae-t-evts"><h2 class="ae-bloc-t" id="ae-t-evts">{{ a.a_venir }}</h2><ul class="ae-evts" id="ae-evts"></ul></section>
@@ -154,6 +161,10 @@
         <label>LinkedIn<input type="url" id="ae-p-linkedin" maxlength="300" placeholder="https://www.linkedin.com/company/…"></label>
         <label>{{ a.site_web }}<input type="url" id="ae-p-site" maxlength="300" placeholder="https://"></label>
         <div class="full ae-site-boite" id="ae-p-site-apercu" hidden></div>
+        <div class="full ae-recrute-champ" id="ae-p-recrute-b" hidden>
+          <label class="ae-as-coche"><input type="checkbox" id="ae-p-recrute"> {{ a.recrute_case }}</label>
+          <label id="ae-p-recrute-l" hidden>{{ a.recrute_qui }}<input type="text" id="ae-p-recrute-t" maxlength="160" placeholder="{{ a.recrute_ex }}"></label>
+        </div>
         <label class="full">{{ a.whatsapp }}<input type="url" id="ae-p-wa" maxlength="200" placeholder="https://chat.whatsapp.com/…"></label>
         <label class="full">{{ a.lien_inscription }}<input type="url" id="ae-p-inscr" maxlength="400" placeholder="https://"></label>
         <p class="full"><button type="submit" class="btn primary small pi pi-valider">{{ a.enregistrer }}</button></p>

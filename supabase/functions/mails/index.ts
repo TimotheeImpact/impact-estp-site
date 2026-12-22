@@ -8,6 +8,7 @@
 //   mode "question_reponse"    : l'entreprise a répondu à la question d'un élève (SQL 16)
 //   mode "question_entreprise" : Impact a publié une question, l'entreprise est invitée à répondre (SQL 16)
 //   mode "abonnes"             : actualité ou recrutement d'une entreprise suivie, aux abonnés (SQL 16)
+//   mode "bilan"                : 28 janvier et 28 mai, bilan du semestre aux admins de chaque asso, sauf le BDE (SQL 47)
 //   mode "asso_demande" / "asso_valide" : demande d'accès asso (alerte à contact@), puis accès validé (mail au membre) (SQL 18)
 // Réglage : Edge Functions > Secrets.
 //   Envoi par Brevo (recommandé, domaine signé DKIM, accepté par iCloud) : BREVO_SMTP_USER = identifiant SMTP Brevo,
@@ -367,6 +368,56 @@ async function assoInvitation(id: number) {
   return 'envoye';
 }
 
+// Bilan du semestre (SQL 47, Timo 22 déc.) : fin janvier (depuis le 1er sept.) et fin mai (depuis le 1er févr.),
+// aux admins de chaque asso pour leur asso seulement. Jamais au BDE (catégorie « bde »).
+const BIL: Record<Langue, Record<string, string>> = {
+  fr: { s: 'Le bilan du semestre de %a', c: 'Voici ce que <b>%a</b> a fait sur Impact depuis le %d.', vues: 'vues de la page', ab: 'nouveaux abonnés', ab_t: '%n abonnés en tout', ev: 'évènements', ins: 'inscrits', venus: 'venus', avis: 'ont aimé', sp: 'sponsors signés', top: 'Évènement le plus suivi : %e', rien: 'Pas encore d’évènement ce semestre : publie le prochain dans Gérer mon asso, il arrive dans l’agenda des élèves.', prive: 'Ce bilan est envoyé seulement au bureau de l’asso.', b: 'Ouvrir le tableau de bord' },
+  en: { s: '%a: your semester report', c: 'Here is what <b>%a</b> did on Impact since %d.', vues: 'page views', ab: 'new followers', ab_t: '%n followers in total', ev: 'events', ins: 'sign-ups', venus: 'attended', avis: 'liked it', sp: 'sponsors signed', top: 'Most popular event: %e', rien: 'No event yet this semester: publish the next one in Manage my club, it goes straight to students’ calendars.', prive: 'This report is only sent to the club’s board.', b: 'Open the dashboard' },
+  it: { s: '%a: il bilancio del semestre', c: 'Ecco cosa ha fatto <b>%a</b> su Impact dal %d.', vues: 'visite alla pagina', ab: 'nuovi follower', ab_t: '%n follower in tutto', ev: 'eventi', ins: 'iscritti', venus: 'presenti', avis: 'è piaciuto', sp: 'sponsor firmati', top: 'Evento più seguito: %e', rien: 'Ancora nessun evento questo semestre: pubblica il prossimo in Gestisci la mia associazione, arriva nell’agenda degli studenti.', prive: 'Questo bilancio è inviato solo al direttivo dell’associazione.', b: 'Apri la dashboard' },
+  de: { s: '%a: dein Semesterbericht', c: 'Das hat <b>%a</b> seit dem %d auf Impact gemacht.', vues: 'Seitenaufrufe', ab: 'neue Follower', ab_t: '%n Follower insgesamt', ev: 'Veranstaltungen', ins: 'Anmeldungen', venus: 'erschienen', avis: 'hat es gefallen', sp: 'Sponsoren unterschrieben', top: 'Beliebteste Veranstaltung: %e', rien: 'Noch keine Veranstaltung in diesem Semester: Veröffentliche die nächste unter „Meinen Verein verwalten“, sie landet direkt im Kalender der Studierenden.', prive: 'Dieser Bericht geht nur an den Vorstand des Vereins.', b: 'Dashboard öffnen' },
+};
+const LOCALE: Record<Langue, string> = { fr: 'fr-FR', en: 'en-GB', it: 'it-IT', de: 'de-DE' };
+async function bilan() {
+  const maintenant = new Date();
+  const an = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric' }).format(maintenant));
+  const mois = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', month: 'numeric' }).format(maintenant));
+  // Janvier (et automne) : depuis le 1er septembre ; de février à août : depuis le 1er février.
+  const debut = mois >= 2 && mois <= 8 ? new Date(Date.UTC(an, 1, 1)) : new Date(Date.UTC(mois >= 9 ? an : an - 1, 8, 1));
+  const periode = `${an}-${String(mois).padStart(2, '0')}`;
+  const { data: assos } = await sb.from('assos').select('id, nom, categorie').eq('active', true);
+  let n = 0;
+  for (const a of assos ?? []) {
+    if (a.categorie === 'bde') continue;
+    const { data: admins } = await sb.from('assos_membres').select('membre_id').eq('asso_id', a.id).eq('admin', true);
+    if (!(admins ?? []).length) continue;
+    const { data: b, error } = await sb.rpc('asso_bilan', { p_asso: a.id, p_debut: debut.toISOString(), p_fin: maintenant.toISOString() });
+    if (error || !b) { console.error('bilan', a.id, error); continue; }
+    for (const m of admins ?? []) {
+      if (!(await reserver(`bilan:${a.id}:${periode}:${m.membre_id}`, m.membre_id))) continue;
+      const mail = await mailDe(m.membre_id);
+      if (!mail) continue;
+      const { data: e } = await sb.from('etudiants').select('prenom, langue').eq('id', m.membre_id).maybeSingle();
+      const l = langueDe(e?.langue);
+      const t = BIL[l];
+      const fmt = new Intl.NumberFormat(LOCALE[l]);
+      const case_ = (v: number, lib: string) => `<td style="padding:10px 8px;text-align:center;border-left:3px solid #7ac25b;background:#f3f5f4;border-radius:8px"><div style="font-size:24px;font-weight:700;color:#0e3b4a">${fmt.format(Number(v) || 0)}</div><div style="font-size:12px;color:#5b6b73">${echap(lib)}</div></td>`;
+      const lignes = [
+        [case_(b.vues, t.vues), case_(b.abonnes_gagnes, t.ab), case_(b.evenements, t.ev)],
+        [case_(b.inscrits, t.ins), case_(b.venus, t.venus), b.avis ? case_(Math.round((100 * b.avis_oui) / b.avis), '% ' + t.avis) : case_(b.sponsors, t.sp + ' (€)')],
+      ].map((r) => `<tr>${r.join('<td style="width:8px"></td>')}</tr>`).join('<tr><td style="height:8px"></td></tr>');
+      const dateDebut = new Intl.DateTimeFormat(LOCALE[l], { day: 'numeric', month: 'long' }).format(debut);
+      const corps = `<p style="margin:0 0 16px">${t.c.replace('%a', echap(a.nom)).replace('%d', echap(dateDebut))}</p>`
+        + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px">${lignes}</table>`
+        + `<p style="margin:0 0 8px;color:#5b6b73;font-size:14px">${echap(t.ab_t.replace('%n', fmt.format(Number(b.abonnes) || 0)))}</p>`
+        + (b.top ? `<p style="margin:0 0 16px">${echap(t.top.replace('%e', String(b.top)))}</p>` : `<p style="margin:0 0 16px">${echap(t.rien)}</p>`)
+        + `<p style="margin:0 0 8px;color:#5b6b73;font-size:13px">${echap(t.prive)}</p>`;
+      await envoyer(mail, t.s.replace('%a', a.nom), gabarit(l, e?.prenom ?? '', corps, { url: `${SITE}${prefixe(l)}/assos/gerer/`, texte: t.b }));
+      n++;
+    }
+  }
+  return `${n} bilan(s)`;
+}
+
 // Mentorat (pilote) : alerte à Impact pour chaque nouvelle demande d'un élève.
 async function mentorat(id: number) {
   if (!(await reserver(`mentorat:${id}`, null as unknown as string))) return 'deja';
@@ -511,6 +562,9 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'question_reponse' && corps.id) r = await questionReponse(Number(corps.id));
     else if (corps.mode === 'question_entreprise' && corps.id) r = await questionEntreprise(Number(corps.id));
     else if (corps.mode === 'abonnes' && corps.id) r = await abonnes(Number(corps.id));
+    else if (corps.mode === 'bilan') r = await bilan();
+    // Vérifie le relais (Brevo ou OVH) sans rien envoyer ni montrer de secret.
+    else if (corps.mode === 'verif') r = (BREVO_USER && BREVO_KEY ? 'brevo' : 'ovh') + ':' + (await smtp.verify().then(() => 'ok', (e) => 'refus ' + String((e as Error)?.message ?? '').slice(0, 80)));
     else if (corps.mode === 'asso_demande' && corps.id) r = await assoDemande(Number(corps.id));
     else if (corps.mode === 'asso_valide' && corps.id) r = await assoValide(Number(corps.id));
     else if (corps.mode === 'asso_invitation' && corps.id) r = await assoInvitation(Number(corps.id));

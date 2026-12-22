@@ -1881,6 +1881,12 @@ barre_appli:
     g0_b: "Konto erstellen"
 
 assos_espace:
+  on_recrute: "Wir suchen Leute"
+  recrute_case: "Wir suchen Leute: Abzeichen auf der Vereinsseite zeigen"
+  recrute_qui: "Wen sucht ihr?"
+  recrute_ex: "z. B. einen Kassenwart, Fotografen"
+  recrute_candidater: "Bewerben"
+  recrute_dlg: "Dem Team beitreten"
   demo_titre: "Kasse: Demo"
   demo_asso: "Demo-Verein"
   demo_bandeau: "Demo mit erfundenen Zahlen: nichts wird gespeichert."

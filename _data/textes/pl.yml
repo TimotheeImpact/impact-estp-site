@@ -2075,6 +2075,12 @@ barre_appli:
     g0_d: Za darmo, w minutę. Oferty, kalendarz i koła.
     g0_b: Załóż konto
 assos_espace:
+  on_recrute: "Rekrutujemy"
+  recrute_case: "Rekrutujemy: pokaż odznakę na stronie"
+  recrute_qui: "Kogo szukacie?"
+  recrute_ex: "Np. skarbnika, fotografów"
+  recrute_candidater: "Zgłaszam się"
+  recrute_dlg: "Dołącz do zespołu"
   demo_titre: "Skarbiec: demo"
   demo_asso: "Koło demo"
   demo_bandeau: "Demo z fikcyjnymi liczbami: nic nie jest zapisywane."

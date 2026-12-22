@@ -1880,6 +1880,12 @@ barre_appli:
     g0_b: "Crea il mio account"
 
 assos_espace:
+  on_recrute: "Cerchiamo persone"
+  recrute_case: "Cerchiamo persone: mostra il badge sulla pagina"
+  recrute_qui: "Chi cercate?"
+  recrute_ex: "Es. un tesoriere, fotografi"
+  recrute_candidater: "Mi candido"
+  recrute_dlg: "Entra nella squadra"
   demo_titre: "Tesoreria: demo"
   demo_asso: "Associazione demo"
   demo_bandeau: "Demo con cifre inventate: non si salva nulla."

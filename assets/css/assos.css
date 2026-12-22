@@ -797,3 +797,17 @@ button.tb-chiffre:hover { border-color: var(--brand); }
 .ae-conflit-t::before { content: "⚠ "; color: #e0a43a; }
 .ae-conflit-l { margin: 0; padding-left: 18px; color: var(--ink-soft); }
 @media (max-width: 600px) { .ae-evt-vignette { width: 44px; height: 55px; border-radius: 8px; } }
+
+/* « On recrute » (SQL 47) : badge sur la carte, filtre, bandeau sur la fiche, case dans Ma page. */
+.ae-badge-recrute { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 3px; padding: 2px 9px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-ink); font-size: .74rem; font-weight: 700; white-space: nowrap; }
+.ae-badge-recrute.pi::before { width: 12px; height: 12px; }
+.ae-puces .ae-puce-recrute { border-color: var(--leaf); color: var(--leaf-ink); }
+.ae-puces .ae-puce-recrute[aria-pressed="true"] { background: var(--leaf); color: #fff; }
+.ae-recrute { margin: 4px 0 16px; padding: 14px 16px; border-left: 4px solid var(--leaf); border-radius: 12px; background: var(--leaf-tint); max-width: 70ch; }
+.ae-recrute p { margin: 0; }
+.ae-recrute-t { font-family: var(--font-display); font-weight: 700; color: var(--leaf-ink); }
+.ae-recrute .ae-recrute-x { margin-top: 4px; }
+.ae-recrute .ae-recrute-act { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ae-recrute-champ { display: grid; gap: 8px; padding: 12px 14px; border-left: 4px solid var(--leaf); border-radius: 12px; background: var(--leaf-tint); }
+.ae-recrute-champ .ae-as-coche { display: flex; align-items: flex-start; margin-top: 0; }
+.ae-recrute-champ .ae-as-coche input { flex: none; margin-top: 2px; }

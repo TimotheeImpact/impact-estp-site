@@ -422,7 +422,9 @@
   var uneAsso = function (id) {
     var u = '/rest/v1/assos?id=eq.' + encodeURIComponent(id) + '&select=';
     var refus = function (er) { return er && er.statut >= 400 && er.statut < 500; };
-    return api(u + COLS_ASSO + ',linkedin,whatsapp')
+    // « On recrute » arrive avec le SQL 47.
+    return api(u + COLS_ASSO + ',linkedin,whatsapp,recrute,recrute_texte')
+      .catch(function (er) { if (!refus(er)) throw er; return api(u + COLS_ASSO + ',linkedin,whatsapp'); })
       .catch(function (er) { if (!refus(er)) throw er; return api(u + COLS_ASSO + ',linkedin'); })
       .catch(function (er) { if (!refus(er)) throw er; return api(u + COLS_ASSO); });
   };
@@ -472,10 +474,12 @@
     var grille = $('ae-grille');
     var tout = [];
     var campus = '';
+    var recruteSeul = false;
     var dessiner = function () {
       vider(grille);
       var q = normal($('ae-cherche').value.trim());
       var l = tout.filter(function (a) {
+        if (recruteSeul && !a.recrute) return false;
         if (campus === 'suivies') { if (!a.suivie) return false; }
         else if (campus && a.campus && a.campus !== campus && a.campus !== 'tous') return false;
         return !q || normal(a.nom + ' ' + (a.description || '') + ' ' + txt('cat_' + a.categorie)).indexOf(q) !== -1;
@@ -490,6 +494,7 @@
         var lg = el('span', 'ae-logo'); logo(lg, a); lien.appendChild(lg);
         var tx = el('span', 'ae-carte-txt');
         tx.appendChild(el('span', 'ae-carte-nom', a.nom));
+        if (a.recrute) tx.appendChild(el('span', 'ae-badge-recrute pi pi-ajout-personne', txt('on_recrute')));
         var meta = metaTxt(a);
         if (meta) tx.appendChild(el('span', 'ae-carte-meta', meta));
         var ch = el('span', 'ae-carte-chiffres');
@@ -514,16 +519,16 @@
       $('ae-vide').hidden = l.length > 0;
     };
     $('ae-cherche').addEventListener('input', dessiner);
-    $('ae-campus').querySelectorAll('button').forEach(function (b) {
+    $('ae-campus').querySelectorAll('button[data-campus]').forEach(function (b) {
       b.addEventListener('click', function () {
         campus = b.getAttribute('data-campus');
-        $('ae-campus').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        $('ae-campus').querySelectorAll('button[data-campus]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         dessiner();
       });
     });
     var choisirPuce = function (valeur) {
       campus = valeur;
-      $('ae-campus').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-campus') === valeur ? 'true' : 'false'); });
+      $('ae-campus').querySelectorAll('button[data-campus]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-campus') === valeur ? 'true' : 'false'); });
     };
     // Lien direct vers un campus : /assos/?campus=dijon (mails aux directeurs de campus)
     var campusLien = new URLSearchParams(window.location.search).get('campus');
@@ -561,8 +566,16 @@
         trier(); dessiner();
       });
     }
+    // Filtre « On recrute » (SQL 47) : seulement s'il y a au moins une asso qui recrute.
+    var fRecrute = $('ae-f-recrute');
+    if (fRecrute) fRecrute.addEventListener('click', function () {
+      recruteSeul = !recruteSeul;
+      fRecrute.setAttribute('aria-pressed', recruteSeul ? 'true' : 'false');
+      dessiner();
+    });
     listeAssos().then(function (l) {
       tout = (l || []).slice();
+      if (fRecrute) fRecrute.hidden = !tout.some(function (a) { return a.recrute; });
       trier();
       dessiner();
     }).catch(function () { $('ae-vide').hidden = false; });
@@ -700,6 +713,12 @@
       boutonMembre($('ae-membre'), idF);
       $('ae-desc').textContent = a.description || '';
       $('ae-desc').hidden = !a.description;
+      // « On recrute » (SQL 47) : bandeau et bouton « Je candidate » (demande de rôle, l'admin accepte).
+      if (a.recrute && $('ae-recrute')) {
+        var rx = String(a.recrute_texte || '').trim();
+        $('ae-recrute-x').textContent = rx; $('ae-recrute-x').hidden = !rx;
+        $('ae-recrute').hidden = false;
+      }
       var liens = $('ae-liens');
       [['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['site_web', txt('site')]].forEach(function (x) {
         var u = lienSur(a[x[0]]);
@@ -746,11 +765,13 @@
           montrerReclamer();
         });
       };
+      var enAttenteRecrute = function () { if ($('ae-recrute-btn')) { $('ae-recrute-btn').hidden = true; $('ae-recrute-att').hidden = false; } };
       var roleFiche = function () {
         if (!$('ae-role-b')) return;
         $('ae-role-b').hidden = false;
+        if ($('ae-recrute-btn')) $('ae-recrute-btn').hidden = false;
         if (session()) api('/rest/v1/assos_roles_demandes?select=titre&asso_id=eq.' + encodeURIComponent(idF)).then(function (l) {
-          if ((l || []).length) { $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; }
+          if ((l || []).length) { $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; enAttenteRecrute(); }
         }).catch(function () { /* SQL 42 pas encore collé */ });
       };
       var montrerReclamer = function () {
@@ -815,7 +836,15 @@
     if (dlgRole) {
       var roleDem = choixRole('', txt('role'));
       $('ae-role-l').appendChild(roleDem.node);
-      var fermerRole = function () { if (dlgRole.close) dlgRole.close(); else dlgRole.removeAttribute('open'); };
+      var titreRole = $('ae-role-t').textContent;
+      var fermerRole = function () { if (dlgRole.close) dlgRole.close(); else dlgRole.removeAttribute('open'); $('ae-role-t').textContent = titreRole; };
+      dlgRole.addEventListener('close', function () { $('ae-role-t').textContent = titreRole; });
+      // « Je candidate » du bandeau « On recrute » : la même demande de rôle, avec un autre titre.
+      if ($('ae-recrute-btn')) $('ae-recrute-btn').addEventListener('click', function () {
+        if (!session()) { connexion(); window.location.href = URL_COMPTE; return; }
+        $('ae-role-dem').click();
+        $('ae-role-t').textContent = txt('recrute_dlg');
+      });
       $('ae-role-dem').addEventListener('click', function () {
         if (!session()) { connexion(); window.location.href = URL_COMPTE; return; }
         if (dlgRole.showModal) dlgRole.showModal(); else dlgRole.setAttribute('open', '');
@@ -828,7 +857,7 @@
         if (!v) { roleDem.sel.focus(); return; }
         var b = $('ae-role-envoyer'); b.disabled = true;
         rpc('asso_role_demander', { p_asso: idF, p_titre: v }).then(function () {
-          fermerRole(); $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; message(txt('role_ok'), 'ok');
+          fermerRole(); $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; enAttenteRecrute(); message(txt('role_ok'), 'ok');
         }).catch(erreur).then(function () { b.disabled = false; });
       });
     }
@@ -1023,6 +1052,12 @@
     if ($('ae-p-linkedin')) $('ae-p-linkedin').value = asso.linkedin || '';
     $('ae-p-inscr').value = asso.lien_inscription || '';
     $('ae-p-wa').value = asso.whatsapp || '';
+    if ($('ae-p-recrute-b')) {
+      $('ae-p-recrute-b').hidden = !('recrute' in asso);
+      $('ae-p-recrute').checked = !!asso.recrute;
+      $('ae-p-recrute-t').value = asso.recrute_texte || '';
+      $('ae-p-recrute-l').hidden = !asso.recrute;
+    }
     $('ae-p-wa').closest('label').hidden = !('whatsapp' in asso);
     apercuSite($('ae-p-site-apercu'), asso);
     var v = $('ae-g-voir'); v.href = urlFiche(asso.id); v.hidden = false;
@@ -1057,6 +1092,10 @@
     }).catch(erreur);
   };
   choix.addEventListener('change', function () { ouvrir(choix.value); });
+  if ($('ae-p-recrute')) $('ae-p-recrute').addEventListener('change', function () {
+    $('ae-p-recrute-l').hidden = !$('ae-p-recrute').checked;
+    if ($('ae-p-recrute').checked) $('ae-p-recrute-t').focus();
+  });
 
   // Page : enregistrer
   var verifLien = function (id) { var v = $(id).value.trim(); if (v && !/^https:\/\//.test(v)) v = 'https://' + v.replace(/^http:\/\//, ''); $(id).value = v; return v; };
@@ -1072,6 +1111,10 @@
       var li = verifLien('ae-p-linkedin');
       if (li && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//.test(li)) { $('ae-p-linkedin').focus(); return; }
       corps.linkedin = li;
+    }
+    if ('recrute' in asso && $('ae-p-recrute')) {
+      corps.recrute = $('ae-p-recrute').checked;
+      corps.recrute_texte = $('ae-p-recrute-t').value.trim().slice(0, 160);
     }
     if ('whatsapp' in asso) {
       var wa = verifLien('ae-p-wa');
