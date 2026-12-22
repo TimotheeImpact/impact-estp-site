@@ -1234,7 +1234,9 @@
         z.appendChild(a);
         return;
       }
-      if (!admin) { if (d.compte) z.appendChild(el('span', 'ae-petit', txt('stripe_attente'))); else z.hidden = true; return; }
+      // Admin de la page ou trésorier de l'équipe (réponse « peut » de la fonction paiements).
+      var gere = typeof d.peut === 'boolean' ? d.peut : admin;
+      if (!gere) { if (d.compte) z.appendChild(el('span', 'ae-petit', txt('stripe_attente'))); else z.hidden = true; return; }
       var b = el('button', 'btn small pi pi-carte', d.compte ? txt('stripe_attente') : txt('stripe_activer'));
       b.type = 'button';
       b.addEventListener('click', function () {
