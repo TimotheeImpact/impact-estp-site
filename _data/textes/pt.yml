@@ -2075,6 +2075,12 @@ barre_appli:
     g0_d: Gratuito, num minuto. Ofertas, agenda e associações.
     g0_b: Criar a minha conta
 assos_espace:
+  on_recrute: "Estamos a recrutar"
+  recrute_case: "Estamos a recrutar: mostrar o selo na página"
+  recrute_qui: "Quem procuram?"
+  recrute_ex: "Ex. um tesoureiro, fotógrafos"
+  recrute_candidater: "Candidatar-me"
+  recrute_dlg: "Entrar na equipa"
   demo_titre: "Tesouraria: demo"
   demo_asso: "Associação demo"
   demo_bandeau: "Demo com números fictícios: nada é guardado."

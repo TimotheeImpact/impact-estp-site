@@ -4,6 +4,7 @@
 //   POST {mode:"asso_evt", id}       : nouvel évènement d'une asso, à ses abonnés (déclencheur SQL)
 //   POST {mode:"ent_evt", id}        : nouvel évènement d'une entreprise, à ses abonnés (SQL 24)
 //   POST {mode:"ent_actu", id}       : actualité ou recrutement d'une entreprise suivie (SQL 24)
+//   POST {mode:"asso_recrute", id}   : une asso coche « On recrute », à ses abonnés (SQL 47, une fois par mois au plus)
 //   POST {mode:"attente", id}        : place libérée, billet donné au premier de la liste d'attente (SQL 43)
 //   POST {mode:"accepte"|"refus", id} : inscription validée ou refusée par le bureau (SQL 44)
 //   POST {mode:"quotidien"}          : rappels du lendemain (abonnés et inscrits) + avis après l'évènement (SQL 45)
@@ -171,6 +172,21 @@ async function assoEvt(id: string) {
     if (!(await reserver(`asso_evt:${e.id}:${x.id}`))) continue;
     const t = tx(x.langue);
     if (await pousser(x, t.nouvel_asso.replace('%a', a?.nom ?? ''), `${e.titre} · ${quand}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`, iconeAsso(a?.logo))) n++;
+  }
+  return `${n} notif(s)`;
+}
+
+// « On recrute » (SQL 47) : les abonnés de l'asso, une seule fois par mois même si la case est recochée.
+async function assoRecrute(id: string) {
+  const { data: a } = await sb.from('assos').select('id, nom, logo, recrute, recrute_texte, active').eq('id', id).maybeSingle();
+  if (!a || !a.recrute || !a.active) return 'rien';
+  const mois = jourParis().slice(0, 7);
+  const { data: ab } = await sb.from('assos_abonnes').select('etudiant_id').eq('asso_id', a.id);
+  let n = 0;
+  for (const x of await abosDe(await eleves((ab ?? []).map((r) => r.etudiant_id as string)), 'assos')) {
+    if (!(await reserver(`asso_recrute:${a.id}:${mois}:${x.id}`))) continue;
+    const t = tx(x.langue);
+    if (await pousser(x, t.recrute.replace('%a', a.nom ?? ''), String(a.recrute_texte || ''), `${SITE}${prefixe(x.langue)}/assos/fiche/?id=${encodeURIComponent(a.id)}`, `recrute-${a.id}`, iconeAsso(a.logo))) n++;
   }
   return `${n} notif(s)`;
 }
@@ -571,6 +587,7 @@ Deno.serve(async (req) => {
     if (!bon || req.headers.get('x-impact-jeton') !== bon) return repondre({ erreur: 'non autorisé' }, 401);
     let r: unknown = 'mode inconnu';
     if (corps.mode === 'asso_evt' && corps.id) r = await assoEvt(String(corps.id));
+    else if (corps.mode === 'asso_recrute' && corps.id) r = await assoRecrute(String(corps.id));
     else if (corps.mode === 'asso_annule' && corps.id) r = await assoAnnule(String(corps.id));
     else if (corps.mode === 'ent_evt' && corps.id) r = await entEvt(String(corps.id));
     else if (corps.mode === 'ent_actu' && corps.id) r = await entActu(String(corps.id));

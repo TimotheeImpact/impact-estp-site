@@ -2075,6 +2075,12 @@ barre_appli:
     g0_d: Falas, në një minutë. Oferta, kalendar dhe klube.
     g0_b: Krijo llogarinë
 assos_espace:
+  on_recrute: "Po rekrutojmë"
+  recrute_case: "Po rekrutojmë: shfaq distinktivin në faqe"
+  recrute_qui: "Kë kërkoni?"
+  recrute_ex: "P.sh. një arkëtar, fotografë"
+  recrute_candidater: "Aplikoj"
+  recrute_dlg: "Bashkohu me ekipin"
   demo_titre: "Thesari: demo"
   demo_asso: "Shoqatë demo"
   demo_bandeau: "Demo me shifra të sajuara: asgjë nuk ruhet."

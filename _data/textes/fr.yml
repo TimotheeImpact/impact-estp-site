@@ -1870,6 +1870,12 @@ barre_appli:
     g0_b: "Créer mon compte"
 
 assos_espace:
+  on_recrute: "On recrute"
+  recrute_case: "On recrute : afficher le badge sur la page de l'asso"
+  recrute_qui: "Qui cherchez-vous ?"
+  recrute_ex: "Ex. un trésorier, des photographes"
+  recrute_candidater: "Je candidate"
+  recrute_dlg: "Rejoindre l'équipe"
   demo_titre: "Trésorerie : démo"
   demo_asso: "BDE Démo"
   demo_bandeau: "Démo avec des chiffres fictifs : rien n'est enregistré."

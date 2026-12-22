@@ -1880,6 +1880,12 @@ barre_appli:
     g0_b: "Create my account"
 
 assos_espace:
+  on_recrute: "We're recruiting"
+  recrute_case: "We're recruiting: show the badge on the club page"
+  recrute_qui: "Who are you looking for?"
+  recrute_ex: "E.g. a treasurer, photographers"
+  recrute_candidater: "Apply"
+  recrute_dlg: "Join the team"
   demo_titre: "Treasury: demo"
   demo_asso: "Demo club"
   demo_bandeau: "Demo with made-up figures: nothing is saved."
