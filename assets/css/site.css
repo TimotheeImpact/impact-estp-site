@@ -449,7 +449,9 @@ section.block { padding-block: 64px 24px; }
 }
 .foot-appli svg { color: var(--brand); }
 .en-appli .foot-appli, .en-appli .nav-appli, .en-appli .hero-appli, .appli-installee .foot-appli, .appli-installee .nav-appli, .appli-installee .hero-appli { display: none !important; }
-.appli-direct { display: none; margin: 22px 0 0; }
+.appli-play { margin: 22px 0 0; }
+.en-appli .appli-play { display: none; }
+.appli-direct { display: none; margin: 14px 0 0; }
 .installable .appli-direct { display: block; }
 .appli-deja { display: none; margin: 18px 0 0; font-weight: 600; color: var(--leaf-ink); }
 .en-appli .appli-deja, .appli-installee .appli-deja { display: block; }

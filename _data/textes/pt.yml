@@ -1138,8 +1138,9 @@ appli:
   bouton: Instalar a app
   label: Aplicação
   titre: O Impact ESTP no teu bolso
-  intro: 'Sem loja de aplicações: o site instala-se como uma app, com o ícone no teu ecrã inicial. Gratuito, sem conta.'
+  intro: "No Android, a app está no Google Play. No iPhone e no computador, o site instala-se como uma app, com o ícone no ecrã inicial."
   direct: Instalar agora
+  play: "Disponível no Google Play"
   deja: A aplicação está instalada neste aparelho. Aproveita!
   comment: Como a instalar
   note: A aplicação mostra os mesmos conteúdos que o site, sempre atualizados.
@@ -1151,9 +1152,8 @@ appli:
     - Escolhe «Adicionar ao ecrã principal» e depois «Adicionar».
   - t: Android
     etapes:
-    - Abre impactestp.fr no Chrome.
-    - Toca no menu ⋮ no canto superior direito.
-    - Escolhe «Instalar aplicação» ou «Adicionar ao ecrã principal».
+    - "Abre o Google Play e procura «Impact ESTP»."
+    - "Toca em «Instalar»."
   - t: Computador
     etapes:
     - Abre impactestp.fr no Chrome ou no Edge.

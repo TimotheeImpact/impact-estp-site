@@ -1138,8 +1138,9 @@ appli:
   bouton: Uygulamayı yükle
   label: Uygulama
   titre: Impact ESTP cebinde
-  intro: 'Uygulama mağazası gerekmez: site, ana ekranındaki simgesiyle bir uygulama gibi yüklenir. Ücretsiz, hesap gerekmez.'
+  intro: "Android'de uygulama Google Play'de. iPhone ve bilgisayarda site, ana ekranda simgesiyle bir uygulama gibi kurulur."
   direct: Şimdi yükle
+  play: "Google Play'den indir"
   deja: Uygulama bu cihazda yüklü. Keyfini çıkar!
   comment: Nasıl yüklenir
   note: Uygulama sitedeki içeriğin aynısını gösterir, her zaman güncel.
@@ -1151,9 +1152,8 @@ appli:
     - "“Ana Ekrana Ekle”yi, sonra “Ekle”yi seç."
   - t: Android
     etapes:
-    - impactestp.fr'yi Chrome'da aç.
-    - Sağ üstteki ⋮ menüsüne dokun.
-    - "“Uygulamayı yükle” veya “Ana ekrana ekle”yi seç."
+    - "Google Play'i aç ve «Impact ESTP» ara."
+    - "«Yükle»ye dokun."
   - t: Bilgisayar
     etapes:
     - impactestp.fr'yi Chrome'da veya Edge'de aç.

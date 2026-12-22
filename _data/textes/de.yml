@@ -1078,8 +1078,9 @@ appli:
   bouton: "App installieren"
   label: "App"
   titre: "Impact ESTP für die Hosentasche"
-  intro: "Kein App-Store nötig: Die Website lässt sich wie eine App installieren, mit eigenem Symbol auf dem Startbildschirm. Kostenlos, ohne Konto."
+  intro: "Auf Android gibt es die App bei Google Play. Auf iPhone und Computer lässt sich die Website wie eine App installieren, mit eigenem Symbol auf dem Startbildschirm."
   direct: "Jetzt installieren"
+  play: "Jetzt bei Google Play"
   deja: "Die App ist auf diesem Gerät installiert. Viel Spaß beim Lesen!"
   comment: "So wird sie installiert"
   note: "Die App zeigt dieselben Inhalte wie die Website, immer aktuell."
@@ -1091,9 +1092,8 @@ appli:
         - "Wähle „Zum Home-Bildschirm“ und dann „Hinzufügen“."
     - t: "Android"
       etapes:
-        - "Öffne impactestp.fr in Chrome."
-        - "Tippe oben rechts auf das Menü ⋮."
-        - "Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“."
+        - "Öffne Google Play und suche nach „Impact ESTP“."
+        - "Tippe auf „Installieren“."
     - t: "Computer"
       etapes:
         - "Öffne impactestp.fr in Chrome oder Edge."
