@@ -146,7 +146,7 @@
   var fJour = null, fHeure = null;
   try {
     fJour = new Intl.DateTimeFormat(langue, { weekday: 'short', day: 'numeric', month: 'short' });
-    fHeure = new Intl.DateTimeFormat(langue, { hour: '2-digit', minute: '2-digit' });
+    fHeure = new Intl.DateTimeFormat(langue, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   } catch (e) { /* rien */ }
   var jour = function (d) { return fJour ? fJour.format(d) : d.toLocaleDateString(); };
   var heure = function (d) { return fHeure ? fHeure.format(d) : d.toLocaleTimeString(); };
@@ -203,6 +203,15 @@
   };
 
   /* Évènement (page de l'asso et gestion) */
+  var voirAffiche = function (src) {
+    var d = el('dialog', 'ae-affiche-dlg');
+    var im = el('img'); im.src = src; im.alt = '';
+    var x = el('button', 'ae-affiche-x', '×'); x.type = 'button'; x.setAttribute('aria-label', txt('fermer'));
+    d.appendChild(im); d.appendChild(x);
+    d.addEventListener('click', function () { d.close(); });
+    d.addEventListener('close', function () { if (d.parentNode) d.parentNode.removeChild(d); });
+    document.body.appendChild(d); d.showModal();
+  };
   var carteEvt = function (e, asso, gestion, apercu) {
     var li = el('li', 'ae-evt');
     var d = new Date(e.debut), f = new Date(e.fin);
@@ -216,9 +225,14 @@
     var annule = e.statut === 'annule';
     if (annule) { li.classList.add('ae-evt-annule'); t.appendChild(el('span', 'agenda-etiq agenda-etiq-annule', txt('annule'))); }
     corps.appendChild(t);
+    // Affiche en vignette à droite (Timo, 22 déc. : en grand, elle prenait trop de place) ; un appui l'ouvre en entier.
     if (AFFICHE.test(e.affiche || '')) {
-      var img = el('img', 'ae-evt-affiche'); img.src = e.affiche; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-      corps.appendChild(img);
+      var vg = el('button', 'ae-evt-vignette'); vg.type = 'button';
+      vg.setAttribute('aria-label', txt('voir_affiche'));
+      var img = el('img'); img.src = e.affiche; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      vg.appendChild(img);
+      vg.addEventListener('click', function () { voirAffiche(e.affiche); });
+      li.appendChild(vg);
     }
     corps.appendChild(el('p', 'ae-evt-q', heure(d) + ' – ' + heure(f) + (e.lieu ? ' · ' + e.lieu : '')));
     if (e.description) {
@@ -1164,7 +1178,8 @@
     if (annule) tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-rouge', txt('annule')));
     if (e.visibilite === 'membres') tags.appendChild(el('span', 'ae-gc-tag', txt('e_vis_membres')));
     if (Number(e.prix) > 0) tags.appendChild(el('span', 'ae-gc-tag', String(e.prix).replace('.', ',') + ' €' + (e.paiement === 'impact' ? ' · ' + txt('e_paie_carte') : '')));
-    else if (e.places != null) tags.appendChild(el('span', 'ae-gc-tag', '0 €'));
+    else if (e.places != null) tags.appendChild(el('span', 'ae-gc-tag', txt('gratuit')));
+    if (e.places != null && e.places >= ILLIMITE) tags.appendChild(el('span', 'ae-gc-tag', txt('e_illimite')));
     if (e.admission === 'validation') tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-valide', txt('e_adm_tag')));
     if (e.inscriptions_fin) {
       var lf = new Date(e.inscriptions_fin);
@@ -1206,15 +1221,33 @@
       return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error((d && d.erreur) || String(r.status)); return d; });
     });
   };
-  var majPaie = function () {
-    var opt = $('ae-e-paie') && $('ae-e-paie').querySelector('option[value="carte"]');
-    if (opt) opt.disabled = !stripePret;
-    var ligne = $('ae-e-paie-l');
-    if (ligne) ligne.hidden = !STRIPE || (!stripePret && $('ae-e-paie').value !== 'carte');
-    var carte = STRIPE && $('ae-e-paie') && $('ae-e-paie').value === 'carte';
-    if ($('ae-e-paie')) $('ae-e-lien').closest('label').hidden = carte;
-    if (document.querySelector('.ae-helloasso')) document.querySelector('.ae-helloasso').hidden = carte;
+  /* Billetterie d'un évènement (Timo, 22 déc.) : un seul choix, puis seulement les champs utiles.
+     aucune : pas d'inscription ; appli : gratuit, billet QR ; carte : payant par carte dans l'appli ; lien : HelloAsso ou autre. */
+  var ILLIMITE = 5000; // « Places illimitées » = 5 000 places (les fonctions SQL comptent toujours des places)
+  var stripeEtat = {};
+  var modeEvt = function () { return $('ae-e-mode') ? $('ae-e-mode').value : 'aucune'; };
+  var nombreChamp = function (id) { return parseFloat(String($(id).value).replace(',', '.')); };
+  var majMode = function () {
+    var m = modeEvt();
+    var opt = $('ae-e-mode').querySelector('option[value="carte"]');
+    if (opt) { opt.hidden = !STRIPE; opt.disabled = !STRIPE; }
+    var billets = m === 'appli' || m === 'carte';
+    $('ae-e-places-l').hidden = !billets;
+    $('ae-e-prix-l').hidden = !(m === 'carte' || m === 'lien');
+    $('ae-e-adm-l').hidden = m !== 'appli';
+    $('ae-e-limite-l').hidden = !billets;
+    $('ae-e-lien-l').hidden = m !== 'lien';
+    // Carte choisie mais pas encore activée pour l'asso : on le dit, avec le bouton d'activation (admin ou trésorier).
+    var off = m === 'carte' && !stripePret;
+    $('ae-e-carte-off').hidden = !off;
+    var gere = typeof stripeEtat.peut === 'boolean' ? stripeEtat.peut : admin;
+    $('ae-e-carte-activer').hidden = !gere;
+    $('ae-e-carte-txt').textContent = stripeEtat.compte ? txt('stripe_attente') : gere ? txt('e_carte_off') : txt('e_carte_demander');
+    var il = $('ae-e-illimite').checked;
+    $('ae-e-places').disabled = il; $('ae-e-places').hidden = il;
+    if (il) $('ae-e-places').value = '';
   };
+  var majPaie = majMode;
   // Simulateur de frais (carte dans l'appli / HelloAsso) : estimation, le vrai calcul est fait par la fonction paiements.
   var simFrais = function () {
     var d = $('ae-frais'), inp = $('ae-frais-prix'), nbi = $('ae-frais-nb');
@@ -1249,6 +1282,17 @@
       if (!d.hidden) inp.focus();
     });
   };
+  // Lien d'inscription Stripe (adresse renvoyée par notre fonction, toujours connect.stripe.com).
+  // Depuis l'assistant « Nouvel évènement » : dans un nouvel onglet, pour ne pas perdre l'évènement en cours.
+  var activerStripe = function (b, onglet) {
+    b.disabled = true;
+    var fen = onglet ? window.open('', '_blank') : null;
+    if (fen) fen.opener = null;
+    paiements({ action: 'compte', asso: courante, langue: langue }).then(function (r) {
+      if (!(r && typeof r.url === 'string' && /^https:\/\/connect\.stripe\.com\/[A-Za-z0-9/_.~?=&%-]+$/.test(r.url))) throw new Error('stripe');
+      if (fen) { fen.location.href = r.url; b.disabled = false; } else window.location.assign(r.url);
+    }).catch(function (er) { if (fen) fen.close(); b.disabled = false; erreur(er); });
+  };
   var chargerStripe = function () {
     var z = $('ae-stripe');
     if (!z || !STRIPE) return;
@@ -1256,7 +1300,7 @@
     paiements({ action: 'etat', asso: id }).then(function (d) {
       if (id !== courante) return;
       vider(z); z.hidden = false;
-      stripePret = !!d.pret;
+      stripePret = !!d.pret; stripeEtat = d || {};
       majPaie();
       if (d.pret) {
         z.appendChild(el('span', 'ae-stripe-ok', '✓ ' + txt('stripe_ok')));
@@ -1270,14 +1314,7 @@
       if (!gere) { if (d.compte) z.appendChild(el('span', 'ae-petit', txt('stripe_attente'))); else z.hidden = true; return; }
       var b = el('button', 'btn small pi pi-carte', d.compte ? txt('stripe_attente') : txt('stripe_activer'));
       b.type = 'button';
-      b.addEventListener('click', function () {
-        b.disabled = true;
-        paiements({ action: 'compte', asso: id, langue: langue }).then(function (r) {
-          // Lien d'inscription Stripe (adresse renvoyée par notre fonction, toujours connect.stripe.com).
-          if (r && typeof r.url === 'string' && /^https:\/\/connect\.stripe\.com\/[A-Za-z0-9/_.~?=&%-]+$/.test(r.url)) window.location.assign(r.url);
-          else throw new Error('stripe');
-        }).catch(function (er) { b.disabled = false; erreur(er); });
-      });
+      b.addEventListener('click', function () { activerStripe(b, false); });
       z.appendChild(b);
     }).catch(function () { z.hidden = true; stripePret = false; majPaie(); });
   };
@@ -1305,28 +1342,28 @@
     if (f <= d) f = new Date(f.getTime() + 864e5);
     var corps = { asso_id: courante, titre: titre, debut: d.toISOString(), fin: f.toISOString(), lieu: $('ae-e-lieu').value.trim(), lien: verifLien('ae-e-lien'), description: $('ae-e-desc').value.trim() };
     if ($('ae-e-vis').value === 'membres') corps.visibilite = 'membres';
-    // Billetterie : places gratuites (billet QR) et prix affiché (payant = lien HelloAsso obligatoire).
-    var places = parseInt($('ae-e-places').value, 10), prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
-    if (places > 0) corps.places = Math.min(places, 5000);
-    // Carte dans l'appli (SQL 40) : prix d'au moins 1 € et nombre de places obligatoires, pas de lien HelloAsso.
-    if (STRIPE && $('ae-e-paie').value === 'carte' && prix > 0) {
-      if (!(prix >= 1)) { if (focus) $('ae-e-prix').focus(); return null; }
+    // Billetterie (Timo, 22 déc.) : selon le choix, places (ou illimitées), prix par personne, lien HelloAsso.
+    var m = modeEvt(), billets = m === 'appli' || m === 'carte';
+    var places = $('ae-e-illimite').checked ? ILLIMITE : parseInt($('ae-e-places').value, 10), prix = nombreChamp('ae-e-prix');
+    corps.lien = m === 'lien' ? verifLien('ae-e-lien') : null;
+    if (billets) {
       if (!(places > 0)) { if (focus) $('ae-e-places').focus(); return null; }
-      corps.paiement = 'impact';
+      corps.places = Math.min(places, ILLIMITE);
     }
-    if (prix > 0) {
-      if (!corps.lien && !corps.paiement) { if (focus) $('ae-e-lien').focus(); return null; }
+    // Carte dans l'appli (SQL 40) : prix d'au moins 1 €.
+    if (m === 'carte') {
+      if (!(prix >= 1)) { if (focus) $('ae-e-prix').focus(); return null; }
+      corps.paiement = 'impact';
       corps.prix = Math.min(Math.round(prix * 100) / 100, 1000);
     }
-    // Admission (SQL 44) : le bureau valide chaque inscription (gratuit seulement, places obligatoires), date limite.
-    var adm = admissionValide();
-    if (adm) {
-      if (!(places > 0)) { if (focus) $('ae-e-places').focus(); return null; }
-      corps.admission = 'validation';
+    if (m === 'lien') {
+      if (!corps.lien) { if (focus) $('ae-e-lien').focus(); return null; }
+      if (prix > 0) corps.prix = Math.min(Math.round(prix * 100) / 100, 1000);
     }
-    var lim = $('ae-e-limite') ? $('ae-e-limite').value : '';
+    // Admission (SQL 44) : le bureau valide chaque inscription (gratuit dans l'appli seulement), date limite.
+    if (admissionValide()) corps.admission = 'validation';
+    var lim = billets && $('ae-e-limite') ? $('ae-e-limite').value : '';
     if (lim) {
-      if (!(places > 0) && !corps.paiement) { if (focus) $('ae-e-places').focus(); return null; }
       var lf = new Date(lim + 'T23:59');
       if (lf > d) lf = d;
       corps.inscriptions_fin = lf.toISOString();
@@ -1356,41 +1393,24 @@
   var majQ = function () { $('ae-e-q-plus').hidden = champsQ().length >= 5; };
   var lireQ = function () { return champsQ().map(function (i) { return i.value.trim().slice(0, 200); }).filter(Boolean).slice(0, 5); };
   // Questions et avis n'ont de sens qu'avec des billets (places ou paiement par carte).
-  var avecBillets = function () { return parseInt($('ae-e-places').value, 10) > 0; };
+  var avecBillets = function () { var m = modeEvt(); return m === 'appli' || m === 'carte'; };
   $('ae-e-q-plus').addEventListener('click', function () { var i = ajouterQ(''); if (i) i.focus(); });
-  var admissionValide = function () {
-    var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
-    return !!$('ae-e-adm') && $('ae-e-adm').value === 'validation' && !(prix > 0);
-  };
-  // « Je valide » : seulement pour un évènement gratuit.
-  var majAdm = function () {
-    if (!$('ae-e-adm-l')) return;
-    var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
-    $('ae-e-adm-l').hidden = prix > 0;
-  };
+  var admissionValide = function () { return modeEvt() === 'appli' && !!$('ae-e-adm') && $('ae-e-adm').value === 'validation'; };
+  var majAdm = majMode;
   var etapeValide = function (nom) {
     if (nom === 'titre') return $('ae-e-titre').value.trim().length >= 3 || ($('ae-e-titre').focus(), false);
     if (nom === 'quand') {
       var v = ['ae-e-date', 'ae-e-h1', 'ae-e-h2'].filter(function (i) { return !$(i).value; })[0];
       if (v) { $(v).focus(); return false; }
     }
-    if (nom === 'billets') {
-      var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
-      if (STRIPE && $('ae-e-paie').value === 'carte' && prix > 0) {
-        if (!(prix >= 1)) { $('ae-e-prix').focus(); return false; }
-        if (!(parseInt($('ae-e-places').value, 10) > 0)) { $('ae-e-places').focus(); return false; }
-        return true;
-      }
-      if (prix > 0 && !verifLien('ae-e-lien')) { $('ae-e-lien').focus(); return false; }
-      if ((admissionValide() || ($('ae-e-limite') && $('ae-e-limite').value)) && !(parseInt($('ae-e-places').value, 10) > 0)) { $('ae-e-places').focus(); return false; }
-    }
+    if (nom === 'billets') return !!lireEvt(true);
     return true;
   };
   var vide = function (nom) {
     if (FACULTATIVES[nom]) return !$(FACULTATIVES[nom]).value.trim();
     if (nom === 'affiche') return !imageAs && !(edition && edition.affiche);
     if (nom === 'questions') return !lireQ().length && !$('ae-e-sondage').value.trim();
-    if (nom === 'billets') return !$('ae-e-places').value && !$('ae-e-prix').value && !$('ae-e-lien').value && $('ae-e-vis').value === 'public' && !admissionValide() && !($('ae-e-limite') && $('ae-e-limite').value);
+    if (nom === 'billets') return modeEvt() === 'aucune' && $('ae-e-vis').value === 'public';
     return false;
   };
   var montrerEtape = function (i, sens) {
@@ -1428,9 +1448,50 @@
     var champ = champsEtape(nom).querySelector('input:not([type="file"]), textarea');
     if (champ && window.matchMedia('(pointer: fine)').matches) champ.focus();
   };
+  /* Calendrier commun (Timo, 22 déc.) : en choisissant la date, on prévient si une autre asso du campus
+     ou les Alumni de la région ont déjà un évènement ce jour-là. Simple alerte, rien n'est bloqué. */
+  var REGIONS = {
+    cachan: /paris|cachan|[iî]le-de-france|idf|hauts-de-seine|val-de-marne|essonne|yvelines|seine/i,
+    troyes: /troyes|grand[ -]est|aube|champagne|reims/i,
+    dijon: /dijon|bourgogne|franche-comt/i,
+    orleans: /orl[ée]ans|centre|loiret|tours|blois/i,
+    aix: /aix|marseille|provence|paca|toulon|nice|azur/i
+  };
+  var conflitN = 0;
+  var conflits = function () {
+    var z = $('ae-e-conflit'); if (!z) return;
+    var v = $('ae-e-date').value, n = ++conflitN;
+    vider(z); z.hidden = true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    var d0 = new Date(v + 'T00:00'), d1 = new Date(d0.getTime() + 864e5);
+    var campus = asso && asso.campus, reg = REGIONS[campus] || null;
+    var entre = 'debut=gte.' + encodeURIComponent(d0.toISOString()) + '&debut=lt.' + encodeURIComponent(d1.toISOString());
+    Promise.all([
+      api('/rest/v1/assos_evenements?select=id,titre,debut,asso_id,assos!inner(nom,campus)&statut=eq.publie&' + entre + (campus ? '&assos.campus=eq.' + encodeURIComponent(campus) : '') + '&limit=20').catch(function () { return []; }),
+      reg ? api('/rest/v1/alumni_evenements?select=titre,debut,lieu,groupe&' + entre + '&limit=20').catch(function () { return []; }) : Promise.resolve([])
+    ]).then(function (r) {
+      if (n !== conflitN) return;
+      var l = [];
+      (r[0] || []).forEach(function (x) {
+        if (x.asso_id === courante || (edition && x.id === edition.id)) return;
+        l.push([x.titre, (x.assos && x.assos.nom) || '', x.debut]);
+      });
+      (r[1] || []).forEach(function (x) {
+        if (reg.test(String(x.lieu || '') + ' ' + String(x.groupe || ''))) l.push([x.titre, 'ESTP Alumni', x.debut]);
+      });
+      if (!l.length) return;
+      z.appendChild(el('p', 'ae-conflit-t', txt('conflit_titre')));
+      var ul = el('ul', 'ae-conflit-l');
+      l.slice(0, 4).forEach(function (x) { ul.appendChild(el('li', '', heure(new Date(x[2])) + ' · ' + x[0] + (x[1] ? ' (' + x[1] + ')' : ''))); });
+      z.appendChild(ul);
+      z.hidden = false;
+    });
+  };
+  $('ae-e-date').addEventListener('change', conflits);
   var reinitAs = function () {
     formEvt.reset(); imageAs = null; edition = null;
     vider($('ae-e-qs')); majQ();
+    vider($('ae-e-conflit')); $('ae-e-conflit').hidden = true;
     $('ae-as-apercu').hidden = true; $('ae-as-image').classList.remove('ae-as-image-ok');
     $('ae-as-img').hidden = true; $('ae-as-img').removeAttribute('src');
   };
@@ -1445,19 +1506,20 @@
       var d = new Date(e.debut), f = new Date(e.fin);
       $('ae-e-titre').value = e.titre || '';
       $('ae-e-date').value = dateLocale(d); $('ae-e-h1').value = heureLocale(d); $('ae-e-h2').value = heureLocale(f);
+      conflits();
       $('ae-e-lieu').value = e.lieu || ''; $('ae-e-desc').value = e.description || '';
       $('ae-e-vis').value = e.visibilite === 'membres' ? 'membres' : 'public';
-      $('ae-e-places').value = e.places != null ? e.places : '';
+      $('ae-e-mode').value = e.paiement === 'impact' ? 'carte' : e.places != null ? 'appli' : lienSur(e.lien) ? 'lien' : 'aucune';
+      $('ae-e-illimite').checked = e.places != null && e.places >= ILLIMITE;
+      $('ae-e-places').value = e.places != null && e.places < ILLIMITE ? e.places : '';
       $('ae-e-prix').value = Number(e.prix) > 0 ? e.prix : '';
       $('ae-e-lien').value = e.lien || '';
-      if ($('ae-e-paie')) $('ae-e-paie').value = e.paiement === 'impact' ? 'carte' : 'lien';
       if ($('ae-e-adm')) $('ae-e-adm').value = e.admission === 'validation' ? 'validation' : '';
       if ($('ae-e-limite') && e.inscriptions_fin) $('ae-e-limite').value = dateLocale(new Date(e.inscriptions_fin));
       (e.questions || []).forEach(function (q) { ajouterQ(q); });
       $('ae-e-sondage').value = e.sondage || '';
       if (AFFICHE.test(e.affiche || '')) { $('ae-as-img').src = e.affiche; $('ae-as-img').hidden = false; $('ae-as-image').classList.add('ae-as-image-ok'); }
     }
-    if ($('ae-e-paie') && !(e && e.id)) $('ae-e-paie').value = stripePret ? 'carte' : 'lien';
     majPaie(); majAdm();
     $('ae-as-titre').textContent = edition ? txt('modifier') : txt('nouvel_evt');
     montrerEtape(0); dlgAs.showModal(); document.documentElement.classList.add('ae-as-ouvert');
@@ -1467,8 +1529,9 @@
   $('ae-e-ouvrir').addEventListener('click', function () { ouvrirAs(); });
   $('ae-as-fermer').addEventListener('click', fermerAs);
   $('ae-as-retour').addEventListener('click', function () { montrerEtape(etapeAs - 1, -1); });
-  if ($('ae-e-paie')) $('ae-e-paie').addEventListener('change', majPaie);
-  $('ae-e-prix').addEventListener('input', majAdm);
+  $('ae-e-mode').addEventListener('change', function () { majMode(); if (modeEvt() === 'carte' && !stripePret) chargerStripe(); });
+  $('ae-e-illimite').addEventListener('change', majMode);
+  $('ae-e-carte-activer').addEventListener('click', function () { activerStripe($('ae-e-carte-activer'), true); });
   // Le bouton change entre « Suivant » et « Passer » pendant la saisie.
   formEvt.addEventListener('input', function () {
     var nom = ETAPES[etapeAs];

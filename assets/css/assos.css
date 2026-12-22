@@ -769,3 +769,31 @@ button.tb-chiffre:hover { border-color: var(--brand); }
 .ae-eq-carte .ae-membre-act { flex-wrap: wrap; gap: 8px; }
 .ae-eq-carte .ae-role-choix { min-width: 0; max-width: 100%; }
 .ae-eq-carte .ae-role-sel { flex: 1 1 200px; max-width: 100%; }
+
+/* Affiche d'un évènement en vignette (Timo, 22 déc.) : petite à droite, un appui l'ouvre en entier. */
+.ae-evt-vignette { flex: none; order: 3; align-self: center; width: 56px; height: 70px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper); cursor: zoom-in; }
+.ae-evt-vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ae-evt > .billet-zone, .ae-evt > .btn-billet, .ae-evt > .ae-evt-btn, .ae-evt > .billet-cal { order: 4; }
+.ae-affiche-dlg { padding: 0; border: 0; background: transparent; max-width: min(92vw, 560px); max-height: 92vh; overflow: visible; }
+.ae-affiche-dlg::backdrop { background: rgba(0, 0, 0, .82); }
+.ae-affiche-dlg img { display: block; max-width: 100%; max-height: 88vh; border-radius: 14px; object-fit: contain; }
+.ae-affiche-x { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--sheet); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+
+/* Billetterie de l'assistant : places illimitées, lien HelloAsso + bouton, carte pas encore activée. */
+.ae-as-coche { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: .9rem; cursor: pointer; }
+.ae-as-coche input { width: 20px; height: 20px; accent-color: var(--brand); }
+.ae-as-champ input:disabled { opacity: .45; }
+.ae-as-billets:has(> [hidden]) { grid-template-columns: 1fr; }
+.ae-lien-ligne { display: flex; gap: 8px; align-items: stretch; }
+.ae-lien-ligne input { flex: 1 1 auto; min-width: 0; }
+.ae-lien-ligne .btn { flex: none; align-self: center; white-space: nowrap; }
+.ae-carte-off { display: grid; gap: 8px; padding: 12px 14px; border-left: 4px solid #e0a43a; border-radius: 12px; background: var(--paper); }
+.ae-carte-off .btn { justify-self: start; }
+@media (max-width: 600px) { .ae-lien-ligne { flex-wrap: wrap; } .ae-lien-ligne .btn { width: 100%; } }
+
+/* Calendrier commun : un autre évènement le même jour dans la région. */
+.ae-conflit { margin-top: 12px; padding: 12px 14px; border-left: 4px solid #e0a43a; border-radius: 12px; background: var(--paper); font-size: .92rem; }
+.ae-conflit-t { margin: 0 0 4px; font-weight: 600; }
+.ae-conflit-t::before { content: "⚠ "; color: #e0a43a; }
+.ae-conflit-l { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+@media (max-width: 600px) { .ae-evt-vignette { width: 44px; height: 55px; border-radius: 8px; } }

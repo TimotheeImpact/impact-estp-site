@@ -265,7 +265,8 @@
       var corps = el('div', 'tb-evt-corps');
       corps.appendChild(el('p', 'tb-evt-t', e.titre));
       corps.appendChild(el('p', 'tb-evt-q', quand(e.debut)));
-      if (e.places != null) {
+      if (e.places != null && e.places >= 5000) corps.appendChild(el('p', 'tb-evt-q', txt('inscrits_n').replace('%b', nombre(e.billets || 0))));
+      else if (e.places != null) {
         var barre = el('span', 'tb-jauge');
         var plein = el('span', 'tb-jauge-plein');
         plein.style.width = Math.min(100, Math.round(100 * (e.billets || 0) / Math.max(1, e.places))) + '%';

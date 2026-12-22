@@ -422,6 +422,9 @@
     });
   };
 
+  // Places illimitées = 5 000 places (Timo, 22 déc.) : on n'affiche que le nombre d'inscrits.
+  var ILLIMITE = 5000;
+  var prisPlaces = function (x) { return x.places >= ILLIMITE ? String(x.pris) : x.pris + ' / ' + x.places; };
   var restes = function (boite, reste, limite) {
     var t = [];
     if (reste <= 50) t.push(reste === 1 ? txt('reste1') : txt('reste').replace('%n', reste));
@@ -843,7 +846,7 @@
         l = l || [];
         vider(ul);
         var entres = l.filter(function (x) { return x.scanne_le; }).length;
-        compte.textContent = (e.places != null ? txt('in_compte').replace('%n', l.length).replace('%p', e.places) : l.length + '')
+        compte.textContent = (e.places != null && e.places < ILLIMITE ? txt('in_compte').replace('%n', l.length).replace('%p', e.places) : txt('in_compte_illim').replace('%n', l.length))
           + (entres ? ' · ' + txt('entres').replace('%e', entres).replace('%n', l.length) : '');
         if (!l.length) ul.appendChild(el('li', 'billet-q', txt('aucun')));
         l.forEach(function (x) {
@@ -1042,7 +1045,7 @@
         var places = p.places != null ? p.places : e.places;
         var att = l.filter(function (x) { return x.statut === 'attente'; });
         var ref = l.filter(function (x) { return x.statut === 'refuse'; });
-        compte.textContent = txt('dm_compte').replace('%a', acceptes).replace('%p', places != null ? places : '∞').replace('%n', att.length);
+        compte.textContent = txt('dm_compte').replace('%a', acceptes).replace('%p', places != null && places < ILLIMITE ? places : '∞').replace('%n', att.length);
         vider(actions); vider(ul); vider(refuses);
         var libres = places != null ? Math.max(0, places - acceptes) : att.length;
         var n = Math.min(libres, att.length);
@@ -1082,11 +1085,11 @@
     if (e.places == null || !e.id) return;
     var boite = el('span', 'billet-zone billet-gestion');
     var n = el('span', 'billet-reste', '');
-    info(e.id).then(function (x) { if (x) n.textContent = x.pris + ' / ' + x.places; });
+    info(e.id).then(function (x) { if (x) n.textContent = prisPlaces(x); });
     var s = boutonIco('scan', txt('scanner'), 'primary');
     s.addEventListener('click', function () { scanner(e); });
     var l = boutonIco('liste', txt('inscrits'), '');
-    l.addEventListener('click', function () { liste(e, function () { info(e.id).then(function (x) { if (x) n.textContent = x.pris + ' / ' + x.places; }); }); });
+    l.addEventListener('click', function () { liste(e, function () { info(e.id).then(function (x) { if (x) n.textContent = prisPlaces(x); }); }); });
     boite.appendChild(n);
     // Le bureau valide les inscriptions : bouton « Demandes » avec leur nombre.
     if (e.admission === 'validation') {
@@ -1103,7 +1106,7 @@
         }).catch(function () { /* rien */ });
       };
       d.addEventListener('click', function () {
-        candidatures(e, function () { info(e.id).then(function (x) { if (x) n.textContent = x.pris + ' / ' + x.places; }); compter(); });
+        candidatures(e, function () { info(e.id).then(function (x) { if (x) n.textContent = prisPlaces(x); }); compter(); });
       });
       compter();
       boite.appendChild(d);

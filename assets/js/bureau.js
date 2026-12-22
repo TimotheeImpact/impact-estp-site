@@ -193,7 +193,7 @@
   var chargerBase = function () {
     return Promise.all([
       rpc('asso_equipe', { p_asso: asso }).catch(function () { return []; }),
-      api('/rest/v1/assos_evenements?select=id,titre,debut,places&asso_id=eq.' + encodeURIComponent(asso) + '&statut=neq.annule&order=debut.desc&limit=60').catch(function () { return []; })
+      api('/rest/v1/assos_evenements?select=id,titre,debut,places&asso_id=eq.' + encodeURIComponent(asso) + '&statut=not.in.(annule,retire)&order=debut.desc&limit=60').catch(function () { return []; })
     ]).then(function (r) {
       equipe = r[0] || [];
       evts = r[1] || [];
@@ -459,7 +459,7 @@
         var li = el('li', 'tr-op bu-venue ' + (!s.passe ? 'bu-venue-avenir' : taux >= 75 ? 'bu-venue-bien' : taux >= 50 ? 'bu-venue-moyen' : 'bu-venue-bas'));
         var g = el('div', 'tr-op-g');
         g.appendChild(el('span', 'tr-op-lib', s.titre));
-        var meta = [dateTxt(s.debut), s.places ? s.inscrits + ' / ' + s.places : String(s.inscrits)];
+        var meta = [dateTxt(s.debut), s.places && s.places < 5000 ? s.inscrits + ' / ' + s.places : String(s.inscrits)];
         if (s.attente) meta.push(txt('v_attente_n').replace('%n', s.attente));
         g.appendChild(el('span', 'tr-op-meta', meta.join(' · ')));
         if (s.passe) {

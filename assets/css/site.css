@@ -2400,3 +2400,19 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .pi-tableau { --pi: url("../img/pictos/tableau.svg"); }
 .pi-telecharger { --pi: url("../img/pictos/telecharger.svg"); }
 .pi-valider { --pi: url("../img/pictos/valider.svg"); }
+
+/* Dates et heures à la française (assets/js/dates-fr.js) : date en toutes lettres, heure en 24 h. */
+.dfr-date { position: relative; display: block; width: 100%; }
+.dfr-date .dfr-vu { width: 100%; cursor: pointer; }
+.dfr-date .dfr-natif { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+.dfr-heure { display: flex; align-items: center; gap: 6px; width: 100%; }
+.dfr-heure select { flex: 1 1 0; min-width: 0; }
+.dfr-sep { flex: none; color: var(--ink-soft); }
+
+/* Chatbot : liens de fin de réponse repliés derrière une flèche (Timo, 22 déc.). */
+.assistant-liens-d { margin-top: .8em; }
+.assistant-liens-s { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font: 600 .8rem/1.2 var(--font-display); color: var(--ink-soft); cursor: pointer; list-style: none; }
+.assistant-liens-s::-webkit-details-marker { display: none; }
+.assistant-liens-s::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.assistant-liens-d[open] > .assistant-liens-s::after { transform: translateY(1px) rotate(-135deg); }
+.assistant-liens-d > ul, .assistant-liens-d > ol { list-style: none; padding-left: 0; margin: .5em 0 0; }
