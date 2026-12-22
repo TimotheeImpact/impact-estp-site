@@ -869,7 +869,8 @@ compte:
     envoi_en_cours: Wysyłanie…
     trop_de_demandes: Za dużo żądań naraz. Poczekaj minutę i spróbuj ponownie.
     erreur_envoi: Nie udało się wysłać linku. Sprawdź adres i spróbuj ponownie.
-    lien_envoye: 'Gotowe: sprawdź skrzynkę (%mail%). Kliknij link lub wpisz kod poniżej. Zajrzyj też do spamu.'
+    lien_envoye: 'Mail wysłany na %mail%. W Outlooku ESTP może to potrwać do 5 min: zajrzyj też do „Inne” i do spamu. Użyj najnowszego maila.'
+    renvoyer_dans: 'Wyślij ponownie za %s s'
     code_faux: Ten kod nie działa lub wygasł. Sprawdź adres e-mail albo poproś o nowy link.
     code_court: Wpisz 6-cyfrowy kod z e-maila.
     erreur_reseau: Nie można się teraz połączyć. Sprawdź sieć i spróbuj ponownie.

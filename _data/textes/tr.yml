@@ -869,7 +869,8 @@ compte:
     envoi_en_cours: Gönderiliyor…
     trop_de_demandes: Aynı anda çok fazla istek. Bir dakika bekle ve tekrar dene.
     erreur_envoi: Bağlantı gönderilemedi. Adresini kontrol et ve tekrar dene.
-    lien_envoye: 'Tamam: e-posta kutuna bak (%mail%). Bağlantıya tıkla veya aşağıya kodu gir. Spam klasörüne bakmayı unutma.'
+    lien_envoye: 'E-posta %mail% adresine gönderildi. ESTP Outlook 5 dakikaya kadar sürebilir: «Diğer» ve gereksiz klasörüne de bak. Son gelen e-postayı kullan.'
+    renvoyer_dans: '%s sn sonra tekrar gönder'
     code_faux: Bu kod çalışmıyor veya süresi doldu. E-posta adresini kontrol et ya da yeni bir bağlantı iste.
     code_court: E-postadaki 6 haneli kodu gir.
     erreur_reseau: Şu an bağlanılamıyor. Bağlantını kontrol et ve tekrar dene.

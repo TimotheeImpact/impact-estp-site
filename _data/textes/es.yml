@@ -869,7 +869,8 @@ compte:
     envoi_en_cours: Enviando…
     trop_de_demandes: Demasiadas solicitudes a la vez. Espera un minuto y vuelve a intentarlo.
     erreur_envoi: No se ha podido enviar el enlace. Comprueba tu dirección y vuelve a intentarlo.
-    lien_envoye: 'Listo: mira tu bandeja de entrada (%mail%). Pulsa el enlace o introduce el código de abajo. Revisa también el correo no deseado.'
+    lien_envoye: 'Correo enviado a %mail%. Con Outlook de la ESTP puede tardar hasta 5 min: mira también en «Otros» y en no deseado. Usa el último correo.'
+    renvoyer_dans: 'Reenviar en %s s'
     code_faux: Este código no funciona o ha caducado. Comprueba el correo o pide un enlace nuevo.
     code_court: Introduce el código de 6 cifras del correo.
     erreur_reseau: No se puede conectar ahora mismo. Comprueba tu red y vuelve a intentarlo.

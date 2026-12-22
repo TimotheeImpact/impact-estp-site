@@ -129,6 +129,25 @@
     });
   }
 
+  // Après un envoi, le bouton attend avant de renvoyer : chaque nouveau mail annule le code du précédent,
+  // et Outlook ESTP met parfois plusieurs minutes à afficher le mail (Timo, 23 déc. 2026).
+  var minuteur = null;
+  var attendreRenvoi = function (bouton, secondes) {
+    if (!bouton.getAttribute('data-texte')) bouton.setAttribute('data-texte', bouton.textContent);
+    var reste = Math.max(1, Math.min(120, secondes || 60));
+    var maj = function () { bouton.textContent = txt('renvoyer_dans').replace('%s', String(reste)); };
+    window.clearInterval(minuteur);
+    bouton.disabled = true;
+    maj();
+    minuteur = window.setInterval(function () {
+      reste -= 1;
+      if (reste > 0) { maj(); return; }
+      window.clearInterval(minuteur);
+      bouton.disabled = false;
+      bouton.textContent = bouton.getAttribute('data-texte');
+    }, 1000);
+  };
+
   if (formConnexion) {
     formConnexion.addEventListener('focusin', function () { if (window.ImpactTs) window.ImpactTs.preparer('c-ts'); });
     formConnexion.addEventListener('submit', function (e) {
@@ -150,10 +169,18 @@
           if (window.ImpactTs) window.ImpactTs.reset('c-ts');
           if (r.error) {
             var trop = r.error.status === 429 || /rate limit|security purposes/i.test(r.error.message || '');
-            message(msgConnexion, (trop ? txt('trop_de_demandes') : txt('erreur_envoi')) + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
+            if (trop) {
+              var sec = /(\d+)\s*seconds?/i.exec(r.error.message || '');
+              attendreRenvoi(bouton, sec ? parseInt(sec[1], 10) : 60);
+              montrerCode();
+              message(msgConnexion, txt('trop_de_demandes'), 'erreur');
+              return;
+            }
+            message(msgConnexion, txt('erreur_envoi') + (r.error.message ? ' (' + r.error.message + ')' : ''), 'erreur');
             return;
           }
           memoMail(mail);
+          attendreRenvoi(bouton, 60);
           montrerCode();
           message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
         })

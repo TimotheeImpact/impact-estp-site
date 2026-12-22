@@ -869,7 +869,8 @@ compte:
     envoi_en_cours: Po dërgohet…
     trop_de_demandes: Shumë kërkesa njëherësh. Prit një minutë dhe provo sërish.
     erreur_envoi: Lidhja nuk u dërgua. Kontrollo adresën dhe provo sërish.
-    lien_envoye: 'U bë: shiko kutinë postare (%mail%). Kliko lidhjen ose shkruaj kodin më poshtë. Mos harro të shikosh te spam.'
+    lien_envoye: 'Emaili u dërgua te %mail%. Me Outlook të ESTP mund të zgjasë deri 5 min: shiko edhe te «Të tjera» dhe te posta e padëshiruar. Përdor emailin e fundit.'
+    renvoyer_dans: 'Dërgo sërish pas %s s'
     code_faux: Ky kod nuk funksionon ose ka skaduar. Kontrollo adresën email, ose kërko një lidhje të re.
     code_court: Shkruaj kodin 6-shifror nga email-i.
     erreur_reseau: Lidhja nuk është e mundur tani. Kontrollo rrjetin dhe provo sërish.
