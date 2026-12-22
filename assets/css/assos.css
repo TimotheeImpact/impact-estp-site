@@ -493,26 +493,31 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 
 /* Simulateur de frais billetterie (22 déc.) */
 .ae-frais[hidden] { display: none; }
-.ae-frais { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--sheet); font-size: 0.92rem; }
-.ae-frais-champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+.ae-frais { margin: 0 0 18px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--sheet); font-size: 0.92rem; }
+.ae-frais-champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; }
 .ae-frais-champ { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 .ae-frais-champ input { width: 100%; font: inherit; font-size: 1.15rem; font-weight: 700; color: var(--ink); padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
 .ae-frais-champ input:focus { outline: 2px solid var(--leaf); outline-offset: 1px; border-color: transparent; }
-.ae-frais-total-titre { margin: 0 0 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-.ae-frais-cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.ae-frais-carte { padding: 14px 16px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--line); }
+.ae-frais-total-titre { margin: 0 0 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.ae-frais-cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ae-frais-carte { padding: 18px 20px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--line); }
 .ae-frais-carte-impact { border-left-color: var(--leaf); }
 .ae-frais-carte p { margin: 0; }
 .ae-frais-carte-t { font-weight: 700; }
 .ae-frais-gros { margin-top: 10px !important; font-family: var(--font-display, inherit); font-size: 1.7rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .ae-frais-sous { font-size: 0.8rem; color: var(--ink-soft); }
-.ae-frais-dl { margin: 12px 0 0; display: grid; gap: 4px; font-size: 0.82rem; }
+.ae-frais-dl { margin: 16px 0 0; display: grid; gap: 8px; font-size: 0.85rem; }
 .ae-frais-dl div { display: flex; justify-content: space-between; gap: 10px; }
 .ae-frais-dl dt { color: var(--ink-soft); }
 .ae-frais-dl dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ae-frais-diff { display: inline-block; margin: 14px 0 0; padding: 6px 12px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-ink); font-weight: 700; }
+.ae-frais-diff { display: inline-block; margin: 20px 0 0; padding: 8px 16px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-ink); font-weight: 700; }
 @media (max-width: 520px) { .ae-frais-cartes { grid-template-columns: 1fr; } }
-.ae-frais-x { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.ae-frais-x { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ae-frais-x li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--paper); font-size: 0.86rem; line-height: 1.45; }
+:not(.btn).ae-frais-x li.pi::before { margin: 0.1em 0 0; color: var(--leaf-ink); }
+.ae-frais-pied { margin: 16px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+.ae-frais-pied a { color: inherit; }
+@media (max-width: 520px) { .ae-frais { padding: 16px; } .ae-frais-x { grid-template-columns: 1fr; } }
 
 /* ---------- Équipe refaite (Timo, 22 déc.) ---------- */
 .ae-eq { display: grid; gap: 10px; }
