@@ -203,14 +203,13 @@
           </div>
         </div>
         <p class="ae-frais-diff" id="ae-frais-diff"></p>
-        <p class="ae-petit">{{ a.frais_estim }}</p>
         <ul class="ae-frais-x">
-          <li>{{ a.frais_x_stripe }}</li>
-          <li>{{ a.frais_x_impact | replace: "%pc%", pc_aff }}</li>
-          <li>{{ a.frais_x_argent }}</li>
-          <li>{{ a.frais_x_ha }}</li>
+          <li class="pi pi-carte">{{ a.frais_x_stripe }}</li>
+          <li class="pi pi-valider">{{ a.frais_x_impact | replace: "%pc%", pc_aff }}</li>
+          <li class="pi pi-envoyer">{{ a.frais_x_argent }}</li>
+          <li class="pi pi-billet">{{ a.frais_x_ha }}</li>
         </ul>
-        <p class="ae-petit"><a href="{{ p | append: '/conditions-billetterie/' | relative_url }}">{{ a.frais_conditions }}</a></p>
+        <p class="ae-frais-pied">{{ a.frais_estim }} · <a href="{{ p | append: '/conditions-billetterie/' | relative_url }}">{{ a.frais_conditions }}</a></p>
       </div>
       {%- endif %}
       <p class="ae-e-ouvrir"><button type="button" class="btn primary" id="ae-e-ouvrir"><span aria-hidden="true">+</span> {{ a.nouvel_evt }}</button></p>
