@@ -2169,6 +2169,20 @@ assos_espace:
   stripe_attente: "Përfundo regjistrimin në Stripe"
   stripe_ok: "Pagesa me kartë aktive"
   stripe_tableau: "Pagesat e mia (Stripe)"
+  frais_titre: "Sa kushton? Kartë apo HelloAsso"
+  frais_prix: "Çmimi i biletës (€)"
+  frais_col_impact: "Kartë në aplikacion"
+  frais_col_ha: "HelloAsso"
+  frais_paie: "Studenti paguan"
+  frais_stripe: "Stripe (banka)"
+  frais_impact: "Impact (%pc%%)"
+  frais_recoit: "Shoqata jote merr"
+  frais_x_stripe: "Stripe arkëton kartën. Tarifat e saj (rreth 1,5% + 0,25 € për kartë evropiane) shkojnë te Stripe, jo te Impact."
+  frais_x_impact: "Impact merr %pc%% të biletës për të mbuluar kostot e aplikacionit (serverë, mirëmbajtje). Impact nuk fiton asgjë prej tyre."
+  frais_x_argent: "Paratë shkojnë drejtpërdrejt në llogarinë Stripe të shoqatës. Impact nuk i prek kurrë."
+  frais_x_ha: "HelloAsso është falas për shoqatën: blerësi ftohet të lërë bakshish për HelloAsso. Por pa biletë QR në aplikacion dhe pa skanim në hyrje."
+  frais_x_choix: "Zgjedh për çdo aktivitet."
+  frais_estim: "Vlerësim, kartë evropiane standarde."
   helloasso: Krijo biletarinë time HelloAsso
   e_desc: Përshkrimi
   publier: Publiko

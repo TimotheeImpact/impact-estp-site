@@ -2169,6 +2169,20 @@ assos_espace:
   stripe_attente: "Termina o registo na Stripe"
   stripe_ok: "Pagamento com cartão ativo"
   stripe_tableau: "Os meus pagamentos (Stripe)"
+  frais_titre: "Quanto custa? Cartão ou HelloAsso"
+  frais_prix: "Preço do bilhete (€)"
+  frais_col_impact: "Cartão na app"
+  frais_col_ha: "HelloAsso"
+  frais_paie: "O estudante paga"
+  frais_stripe: "Stripe (banco)"
+  frais_impact: "Impact (%pc% %)"
+  frais_recoit: "A tua associação recebe"
+  frais_x_stripe: "A Stripe processa o cartão. As suas taxas (cerca de 1,5 % + 0,25 € por cartão europeu) vão para a Stripe, não para a Impact."
+  frais_x_impact: "A Impact fica com %pc% % do bilhete para cobrir os custos da app (servidores, manutenção). A Impact não tem qualquer margem."
+  frais_x_argent: "O dinheiro vai diretamente para a conta Stripe da tua associação. A Impact nunca lhe toca."
+  frais_x_ha: "A HelloAsso é gratuita para a associação: o comprador é convidado a deixar uma gorjeta à HelloAsso. Mas sem bilhete QR na app nem leitura à entrada."
+  frais_x_choix: "Escolhes para cada evento."
+  frais_estim: "Estimativa, cartão europeu normal."
   helloasso: Criar a minha bilheteira HelloAsso
   e_desc: Descrição
   publier: Publicar

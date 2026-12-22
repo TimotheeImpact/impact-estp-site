@@ -2169,6 +2169,20 @@ assos_espace:
   stripe_attente: "Stripe पंजीकरण पूरा करें"
   stripe_ok: "कार्ड भुगतान चालू"
   stripe_tableau: "मेरे भुगतान (Stripe)"
+  frais_titre: "कितना खर्च? कार्ड या HelloAsso"
+  frais_prix: "टिकट की कीमत (€)"
+  frais_col_impact: "ऐप में कार्ड"
+  frais_col_ha: "HelloAsso"
+  frais_paie: "छात्र भुगतान करता है"
+  frais_stripe: "Stripe (बैंक)"
+  frais_impact: "Impact (%pc%%)"
+  frais_recoit: "तुम्हारे क्लब को मिलता है"
+  frais_x_stripe: "Stripe कार्ड भुगतान लेता है। उसकी फीस (हर यूरोपीय कार्ड पर लगभग 1.5% + €0.25) Stripe को जाती है, Impact को नहीं।"
+  frais_x_impact: "Impact ऐप के खर्च (सर्वर, रखरखाव) पूरे करने के लिए टिकट का %pc%% लेता है। Impact इस पर कोई मुनाफ़ा नहीं कमाता।"
+  frais_x_argent: "पैसा सीधे तुम्हारे क्लब के Stripe खाते में जाता है। Impact उसे कभी नहीं छूता।"
+  frais_x_ha: "HelloAsso क्लब के लिए मुफ़्त है: खरीदार से HelloAsso के लिए टिप माँगी जाती है। लेकिन ऐप में QR टिकट और प्रवेश पर स्कैन नहीं।"
+  frais_x_choix: "हर कार्यक्रम के लिए तुम चुनते हो।"
+  frais_estim: "अनुमान, सामान्य यूरोपीय कार्ड।"
   helloasso: मेरी HelloAsso टिकटिंग बनाओ
   e_desc: विवरण
   publier: प्रकाशित करो
