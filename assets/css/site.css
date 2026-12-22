@@ -2289,6 +2289,12 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .assistant-msg.attente .assistant-texte { color: var(--ink-soft); animation: assistant-pulse 1.4s ease-in-out infinite; }
 .assistant-msg.erreur .assistant-texte { border-color: var(--danger); }
 @keyframes assistant-pulse { 50% { opacity: 0.5; } }
+/* Bâti cherche la réponse (Timo 22 déc.) : la mascotte se dandine à côté de « L'Assistant cherche… ». */
+.assistant-msg.attente .assistant-texte { display: flex; align-items: center; gap: 10px; width: fit-content; animation: none; }
+.assistant-msg.attente .assistant-texte::before { content: ""; flex: none; width: 38px; height: 44px; background: url("../img/bati.svg") center / contain no-repeat; transform-origin: 50% 100%; animation: bati-cherche 0.9s ease-in-out infinite; }
+.assistant-msg.attente .assistant-texte p { margin: 0; animation: assistant-pulse 1.4s ease-in-out infinite; }
+@keyframes bati-cherche { 0%, 100% { transform: rotate(-6deg); } 50% { transform: translateY(-3px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .assistant-msg.attente .assistant-texte::before { animation: none; } }
 @keyframes assistant-entre { from { opacity: 0; transform: translateY(6px); } }
 .assistant-suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
 .assistant-sugg { font: 500 0.88rem/1.25 var(--font-display); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-align: left; animation: assistant-entre 0.3s ease-out; }
@@ -2296,7 +2302,7 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .assistant-form { display: flex; gap: 6px; align-items: flex-end; padding: 6px; background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; }
 .assistant:not(.bulle-as) .assistant-form { position: sticky; bottom: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
 .assistant-form:focus-within { border-color: var(--brand); }
-.assistant-form textarea { flex: 1; min-width: 0; min-height: 0; height: 38px; border: 0; background: transparent; resize: none; font: inherit; color: var(--ink); padding: 8px 8px; max-height: 140px; box-shadow: none; }
+.assistant-form textarea { flex: 1; min-width: 0; min-height: 38px; height: 38px; border: 0; border-radius: 0; background: transparent; resize: none; font: inherit; font-size: 0.98rem; line-height: 1.35; color: var(--ink); padding: 8px 8px; max-height: 140px; box-shadow: none; overflow-y: hidden; scrollbar-width: thin; box-sizing: border-box; }
 .assistant-form textarea:focus { outline: none; }
 .assistant-form .btn { width: 38px; height: 38px; padding: 0; border-radius: 999px; display: inline-grid; place-items: center; flex: none; }
 .assistant-micro { width: 38px; height: 38px; flex: none; border-radius: 999px; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; display: inline-grid; place-items: center; }

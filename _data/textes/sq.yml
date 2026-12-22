@@ -2479,3 +2479,24 @@ parcours:
   tous: "Të gjithë"
   pts: "{n} pikë"
   semestre_vide: "Së shpejti"
+
+# Ambassadeurs Impact (page /ambassadeurs/ et bulle de la page Associations)
+ambassadeurs:
+  bulle: "Ambasadorët"
+  bulle_sous: "Dikush në kampusin tënd"
+  label: "Impact në kampusin tënd"
+  titre: "Ambasadorët e Impact"
+  accroche: "Një fytyrë e njohur në çdo kampus. Dikush me të cilin të flasësh për shoqatën tënde, idetë e tua dhe kompanitë e zonës."
+  quoi_titre: "Çfarë bën për ty"
+  roles:
+    - t: "Shoqata jote në vitrinë"
+      p: "Ndihmon drejtimin tënd të marrë faqen dhe të publikojë eventet, me afishe."
+    - t: "Nuk të shpëton asgjë"
+      p: "Festa, turne, konferenca: ndan gjithçka që ndodh në kampusin tënd."
+    - t: "Kompanitë e zonës"
+      p: "Gjen kompanitë e rajonit që punësojnë dhe i sjell në Impact."
+    - t: "Zëri yt në Impact"
+      p: "Një ide, një gabim, një dëshirë? Thuaja, ekipi e merr brenda ditës."
+  campus_titre: "Në kampusin tënd"
+  bientot: "Vjen në janar"
+  fin: "Së shpejti do t'i shkruash drejtpërdrejt ambasadorit të kampusit tënd."

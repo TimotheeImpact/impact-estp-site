@@ -143,7 +143,7 @@
   conversation.forEach(function (m) { bulle(m.role, m.content); });
   etat();
 
-  var ajuster = function () { champ.style.height = 'auto'; champ.style.height = Math.min(champ.scrollHeight, 180) + 'px'; };
+  var ajuster = function () { champ.style.height = 'auto'; var h = champ.scrollHeight; champ.style.height = Math.max(38, Math.min(h, 140)) + 'px'; champ.style.overflowY = h > 140 ? 'auto' : 'hidden'; };
   champ.addEventListener('input', ajuster);
   champ.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); envoyer(); }
