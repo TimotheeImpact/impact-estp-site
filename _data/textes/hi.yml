@@ -1797,6 +1797,7 @@ page_entreprise:
       rencontrer: हमसे कहाँ मिलें
       liens: और जानो
 agenda:
+  cal_forums: "कंपनी मेले"
   cal_cours: क्लास
   cal_secteur: उद्योग
   cal_assos: फ़ॉलो किए
@@ -1828,6 +1829,7 @@ agenda:
   applis_note: 'Impact इन ऐप्स की जगह नहीं लेता: यह तुम्हें उन तक ले जाता है।'
   ouvrir: खोलो
   js:
+    forum: "मेला"
     entrainement: "अभ्यास"
     match: "मैच"
     contre: "बनाम"
@@ -2447,6 +2449,12 @@ billets:
   aucun: अभी कोई नहीं।
   montrer: प्रवेश पर यह QR कोड दिखाओ।
 retours:
+  carte: "इंटर्नशिप मानचित्र"
+  carte_aide: "समीक्षाएँ पढ़ने के लिए किसी शहर पर टैप करें।"
+  carte_1: "1 समीक्षा"
+  carte_n: "%n समीक्षाएँ"
+  carte_autres: "अन्य जगहें:"
+  passes_ici: "यहाँ इंटर्नशिप कर चुके छात्र"
   titre: इंटर्नशिप समीक्षाएँ
   ecrire: मेरी समीक्षा लिखो
   connexion_t: लॉग इन किए छात्रों के लिए

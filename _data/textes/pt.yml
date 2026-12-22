@@ -1797,6 +1797,7 @@ page_entreprise:
       rencontrer: Onde nos encontrar
       liens: Saber mais
 agenda:
+  cal_forums: "Feiras de empresas"
   cal_cours: Aulas
   cal_secteur: Setor
   cal_assos: A seguir
@@ -1828,6 +1829,7 @@ agenda:
   applis_note: 'O Impact não substitui estas aplicações: leva-te até elas.'
   ouvrir: Abrir
   js:
+    forum: "Feira"
     entrainement: "Treino"
     match: "Jogo"
     contre: "contra"
@@ -2447,6 +2449,12 @@ billets:
   aucun: Ainda ninguém.
   montrer: Mostra este código QR à entrada.
 retours:
+  carte: "Mapa de estágios"
+  carte_aide: "Toca numa cidade para ler as avaliações."
+  carte_1: "1 avaliação"
+  carte_n: "%n avaliações"
+  carte_autres: "Noutros sítios:"
+  passes_ici: "Alunos que passaram por aqui"
   titre: Opiniões de estágio
   ecrire: Escrever a minha opinião
   connexion_t: Para estudantes com sessão iniciada

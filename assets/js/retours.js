@@ -73,6 +73,19 @@
       encart.querySelector('.co-retours-n').textContent = txtN.replace('%n', String(n));
       if (x.note != null) encart.querySelector('.co-retours-note').textContent = ' · ' + etoiles(x.note) + ' ' + Number(x.note).toLocaleString(lang);
       encart.hidden = false;
+      // Élèves passés ici : ceux qui ont signé leur retour (jamais les anonymes), les plus récents d'abord.
+      var zp = document.getElementById('co-passes-l');
+      if (!zp) return;
+      rpc('retours_liste', { p_entreprise: slugE }).then(function (rl) {
+        var vus = {};
+        (rl || []).filter(function (r) { return r.auteur && !vus[r.auteur] && (vus[r.auteur] = 1); }).slice(0, 8).forEach(function (r) {
+          var li = el('li', 'co-passe');
+          li.appendChild(el('span', 'co-passe-n', r.auteur));
+          li.appendChild(el('span', 'co-passe-d', [r.poste, r.annee].filter(Boolean).join(' · ')));
+          zp.appendChild(li);
+        });
+        if (zp.firstChild) document.getElementById('co-passes').hidden = false;
+      }).catch(function () { /* rien */ });
     }).catch(function () { /* SQL 27 pas encore collé */ });
   }
 
@@ -246,6 +259,7 @@
       remplirSelect($('rt-annee'), Object.keys(annees).sort().reverse());
       montrerEntreprise();
       dessiner();
+      carteStages();
     }).catch(function (e) {
       if (e && e.statut === 401) { $('rt-zone').hidden = true; $('rt-connexion').hidden = false; return; }
       if (e && e.statut === 403) { verrouiller(); return; }
@@ -257,6 +271,77 @@
       $('rt-attente').hidden = !n;
     }).catch(function () { /* rien */ });
   };
+
+  /* ---------- Carte des stages (Timo 22 déc.) ----------
+     Un point par ville connue (_includes/carte-france.html), sa taille suit le nombre de retours.
+     Un appui choisit la ville dans les filtres et revient à la liste. Villes inconnues : listées sous la carte. */
+  var VILLES = {};
+  try { VILLES = JSON.parse(($('rt-villes') || {}).textContent || '{}'); } catch (er) { VILLES = {}; }
+  var sansAccent = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  // « Paris 15e », « Lyon (69) », « Nanterre Cedex », « Saint Denis » : on garde la ville.
+  var cleVille = function (s) {
+    var v = sansAccent(s).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/\bcedex\b.*$/, ' ').replace(/\b\d+\s*(e|er|eme)?\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (VILLES[v]) return v;
+    var t = v.replace(/ /g, '-');
+    if (VILLES[t]) return t;
+    if (/^paris\b/.test(v)) return 'paris';
+    if (/defense/.test(v)) return 'la defense';
+    return '';
+  };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var carteStages = function () {
+    var g = $('rt-carte-pts');
+    if (!g) return;
+    while (g.firstChild) g.removeChild(g.firstChild);
+    var parVille = {}, autres = {};
+    tout.forEach(function (r) {
+      if (!r.ville) return;
+      var k = cleVille(r.ville);
+      if (k) { parVille[k] = parVille[k] || { n: 0, nom: r.ville.trim(), filtre: normal(r.ville) }; parVille[k].n++; }
+      else { var a = r.ville.trim(); autres[a] = (autres[a] || 0) + 1; }
+    });
+    var cles = Object.keys(parVille);
+    $('rt-btn-carte').hidden = !cles.length && !Object.keys(autres).length;
+    cles.sort(function (a, b) { return parVille[b].n - parVille[a].n; }).forEach(function (k) {
+      var v = parVille[k], p = VILLES[k];
+      var a = document.createElementNS(SVGNS, 'g');
+      a.setAttribute('class', 'rt-pt');
+      a.setAttribute('tabindex', '0');
+      a.setAttribute('role', 'button');
+      var lib = v.nom + ' · ' + (v.n === 1 ? txt('carte_1') : txt('carte_n').replace('%n', String(v.n)));
+      a.setAttribute('aria-label', lib);
+      var titre = document.createElementNS(SVGNS, 'title'); titre.textContent = lib; a.appendChild(titre);
+      var c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('cx', String(p[0])); c.setAttribute('cy', String(p[1]));
+      c.setAttribute('r', String(Math.min(42, 16 + Math.sqrt(v.n) * 7)));
+      a.appendChild(c);
+      if (v.n > 1) {
+        var t = document.createElementNS(SVGNS, 'text');
+        t.setAttribute('x', String(p[0])); t.setAttribute('y', String(p[1] + 8));
+        t.textContent = String(v.n);
+        a.appendChild(t);
+      }
+      var choisir = function () {
+        $('rt-ville').value = v.filtre;
+        basculerCarte(false);
+        dessiner();
+      };
+      a.addEventListener('click', choisir);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(); } });
+      g.appendChild(a);
+    });
+    var la = Object.keys(autres).sort();
+    $('rt-carte-autres').textContent = la.length ? txt('carte_autres') + ' ' + la.map(function (x) { return x + ' (' + autres[x] + ')'; }).join(', ') : '';
+    $('rt-carte-autres').hidden = !la.length;
+  };
+  var basculerCarte = function (ouvrir) {
+    $('rt-carte').hidden = !ouvrir;
+    $('rt-btn-carte').setAttribute('aria-pressed', ouvrir ? 'true' : 'false');
+    $('rt-btn-carte').classList.toggle('primary', ouvrir);
+    $('rt-liste').hidden = ouvrir;
+    $('rt-compte').hidden = ouvrir;
+  };
+  $('rt-btn-carte').addEventListener('click', function () { basculerCarte($('rt-carte').hidden); });
 
   $('rt-zone').hidden = false;
   $('rt-btn-filtres').hidden = false;

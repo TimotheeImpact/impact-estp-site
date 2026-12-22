@@ -562,7 +562,7 @@
   };
 
   /* ---------- Côté élève : mes billets à venir (en tête de l'agenda) ---------- */
-  var mesBillets = function (zone) {
+  var mesBillets = function (zone, ouvrir) {
     if (!zone || !session()) return;
     Promise.all([
       billetsApi('/rest/v1/assos_billets?select=code,montant,evenement_id,scanne_le,assos_evenements(id,titre,debut,fin,lieu,asso_id)&order=cree_le.desc&limit=30'),
@@ -590,6 +590,8 @@
         tx.appendChild(el('span', 'billet-ligne-q', quand(e.debut)));
         btn.appendChild(tx);
         btn.addEventListener('click', function () { voir(b.code, e, function () { mesBillets(zone); }, !!b.montant); });
+        // Rappel de la veille : /mon-profil/?billet=<évènement> ouvre directement le QR code.
+        if (ouvrir && e.id === ouvrir) setTimeout(function () { btn.click(); }, 0);
         li.appendChild(btn);
         ul.appendChild(li);
       });
@@ -1180,8 +1182,11 @@
     var avisDemande = '';
     try { avisDemande = new URLSearchParams(window.location.search).get('avis') || ''; } catch (er) { avisDemande = ''; }
     if (!UUID.test(avisDemande)) avisDemande = '';
+    var billetDemande = '';
+    try { billetDemande = new URLSearchParams(window.location.search).get('billet') || ''; } catch (er) { billetDemande = ''; }
+    if (!UUID.test(billetDemande)) billetDemande = '';
     var essais = 0;
-    var attendre = function () { if (session()) { mesBillets(zone); avisAFaire(zAvis, avisDemande); } else if (++essais < 20) setTimeout(attendre, 500); };
+    var attendre = function () { if (session()) { mesBillets(zone, billetDemande); avisAFaire(zAvis, avisDemande); } else if (++essais < 20) setTimeout(attendre, 500); };
     attendre();
   }
 })();

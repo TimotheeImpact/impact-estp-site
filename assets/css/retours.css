@@ -19,3 +19,14 @@
 .assos-form label.rt-switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
 .assos-form label.rt-switch input { width: auto; padding: 0; }
+
+/* Carte des stages (Timo 22 déc.) : contour de la France, un point par ville. */
+.rt-carte { margin: 8px 0 16px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--sheet); }
+.rt-carte-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.rt-carte-fr { fill: color-mix(in srgb, var(--brand) 10%, transparent); stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 2.5; stroke-linejoin: round; }
+.rt-pt { cursor: pointer; outline: none; }
+.rt-pt circle { fill: var(--leaf); fill-opacity: 0.85; stroke: var(--sheet); stroke-width: 4; transition: fill-opacity .15s; }
+.rt-pt:hover circle, .rt-pt:focus-visible circle { fill-opacity: 1; stroke: var(--ink); }
+.rt-pt text { fill: #fff; font: 700 22px var(--font-display, sans-serif); text-anchor: middle; pointer-events: none; }
+.rt-carte-aide { margin: 8px 0 0; text-align: center; font-size: .86rem; color: var(--ink-soft); }
+.rt-carte-autres { margin: 6px 0 0; text-align: center; font-size: .86rem; color: var(--ink-soft); }

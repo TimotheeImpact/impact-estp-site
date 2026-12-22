@@ -1797,6 +1797,7 @@ page_entreprise:
       rencontrer: Ku të na takosh
       liens: Më shumë
 agenda:
+  cal_forums: "Panaire kompanish"
   cal_cours: Mësimet
   cal_secteur: Sektori
   cal_assos: Të ndjekura
@@ -1828,6 +1829,7 @@ agenda:
   applis_note: 'Impact nuk i zëvendëson këto aplikacione: të çon te ato.'
   ouvrir: Hap
   js:
+    forum: "Panair"
     entrainement: "Stërvitje"
     match: "Ndeshje"
     contre: "kundër"
@@ -2447,6 +2449,12 @@ billets:
   aucun: Ende askush.
   montrer: Trego këtë kod QR në hyrje.
 retours:
+  carte: "Harta e praktikave"
+  carte_aide: "Prek një qytet për të lexuar vlerësimet."
+  carte_1: "1 vlerësim"
+  carte_n: "%n vlerësime"
+  carte_autres: "Gjetkë:"
+  passes_ici: "Studentë që kanë qenë këtu"
   titre: Vlerësime praktikash
   ecrire: Shkruaj vlerësimin tim
   connexion_t: Për studentët e hyrë

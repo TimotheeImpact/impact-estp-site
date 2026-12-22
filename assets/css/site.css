@@ -2416,3 +2416,11 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .assistant-liens-s::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
 .assistant-liens-d[open] > .assistant-liens-s::after { transform: translateY(1px) rotate(-135deg); }
 .assistant-liens-d > ul, .assistant-liens-d > ol { list-style: none; padding-left: 0; margin: .5em 0 0; }
+
+/* Fiche entreprise : élèves passés ici (retours de stage signés, Timo 22 déc.). */
+.co-passes { margin-top: 12px; }
+.co-passes-t { margin: 0 0 8px; font-size: .95rem; }
+.co-passes-l { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.co-passe { display: flex; flex-direction: column; padding: 8px 12px; border-left: 3px solid var(--leaf); border-radius: 10px; background: var(--leaf-tint); }
+.co-passe-n { font-weight: 700; }
+.co-passe-d { font-size: .82rem; color: var(--ink-soft); }

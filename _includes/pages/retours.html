@@ -14,6 +14,7 @@
     <h1>{{ r.titre }}</h1>
     <span class="ae-tete-icos">
       <button type="button" class="btn btn-ico" id="rt-btn-filtres" aria-expanded="false" aria-controls="rt-filtres" aria-label="{{ r.filtres }}" title="{{ r.filtres }}" hidden><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button type="button" class="btn btn-ico" id="rt-btn-carte" aria-pressed="false" aria-controls="rt-carte" aria-label="{{ r.carte }}" title="{{ r.carte }}" hidden><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
       <button type="button" class="btn primary btn-ico" id="rt-ecrire" aria-label="{{ r.ecrire }}" title="{{ r.ecrire }}"><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </span>
   </div>
@@ -57,6 +58,13 @@
       <label class="regl-ligne rt-switch"><span>{{ r.recommande }}</span><input type="checkbox" role="switch" class="interrupteur" id="rt-reco"></label>
       <p class="full"><button type="button" class="btn small pi pi-recommencer" id="rt-reinit">{{ r.reinit }}</button></p>
     </div>
+    {%- comment -%} Carte des stages : un point par ville, sa taille suit le nombre de retours ; un appui filtre la liste. {%- endcomment %}
+    <section class="rt-carte" id="rt-carte" hidden>
+      <h2 class="visually-hidden" id="rt-carte-t">{{ r.carte }}</h2>
+      {% include carte-france.html %}
+      <p class="rt-carte-aide">{{ r.carte_aide }}</p>
+      <p class="rt-carte-autres" id="rt-carte-autres" hidden></p>
+    </section>
     <p class="rt-compte" id="rt-compte" aria-live="polite"></p>
     <ul class="rt-liste" id="rt-liste"></ul>
     <p class="ae-vide" id="rt-vide" hidden></p>
