@@ -1138,8 +1138,9 @@ appli:
   bouton: Instalo aplikacionin
   label: Aplikacioni
   titre: Impact ESTP në xhepin tënd
-  intro: 'Nuk duhet dyqan aplikacionesh: faqja instalohet si aplikacion, me ikonën e saj në ekranin kryesor. Falas, pa llogari.'
+  intro: "Në Android, aplikacioni është në Google Play. Në iPhone dhe kompjuter, faqja instalohet si aplikacion, me ikonën e saj në ekranin kryesor."
   direct: Instalo tani
+  play: "Shkarko nga Google Play"
   deja: Aplikacioni është i instaluar në këtë pajisje. Shijoje!
   comment: Si ta instalosh
   note: Aplikacioni shfaq të njëjtën përmbajtje si faqja, gjithmonë të përditësuar.
@@ -1151,9 +1152,8 @@ appli:
     - Zgjidh “Shto në ekranin kryesor”, pastaj “Shto”.
   - t: Android
     etapes:
-    - Hap impactestp.fr në Chrome.
-    - Prek menunë ⋮ lart djathtas.
-    - Zgjidh “Instalo aplikacionin” ose “Shto në ekranin kryesor”.
+    - "Hap Google Play dhe kërko «Impact ESTP»."
+    - "Prek «Instalo»."
   - t: Kompjuter
     etapes:
     - Hap impactestp.fr në Chrome ose Edge.

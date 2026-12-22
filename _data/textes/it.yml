@@ -1077,8 +1077,9 @@ appli:
   bouton: "Installa l'app"
   label: "App"
   titre: "Impact ESTP in tasca"
-  intro: "Nessuno store: il sito si installa come un'app, con la sua icona nella schermata Home. Gratis, senza creare un account."
+  intro: "Su Android l'app è su Google Play. Su iPhone e computer il sito si installa come un'app, con la sua icona nella schermata Home."
   direct: "Installa ora"
+  play: "Disponibile su Google Play"
   deja: "L'app è installata su questo dispositivo. Buona lettura!"
   comment: "Come installarla"
   note: "L'app mostra gli stessi contenuti del sito, sempre aggiornati."
@@ -1090,9 +1091,8 @@ appli:
         - "Scegli « Aggiungi alla schermata Home », poi « Aggiungi »."
     - t: "Android"
       etapes:
-        - "Apri impactestp.fr in Chrome."
-        - "Tocca il menu ⋮ in alto a destra."
-        - "Scegli « Installa app » o « Aggiungi a schermata Home »."
+        - "Apri Google Play e cerca « Impact ESTP »."
+        - "Tocca « Installa »."
     - t: "Computer"
       etapes:
         - "Apri impactestp.fr in Chrome o Edge."

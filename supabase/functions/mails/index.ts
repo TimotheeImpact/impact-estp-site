@@ -9,7 +9,9 @@
 //   mode "question_entreprise" : Impact a publié une question, l'entreprise est invitée à répondre (SQL 16)
 //   mode "abonnes"             : actualité ou recrutement d'une entreprise suivie, aux abonnés (SQL 16)
 //   mode "asso_demande" / "asso_valide" : demande d'accès asso (alerte à contact@), puis accès validé (mail au membre) (SQL 18)
-// Réglage : Edge Functions > Secrets > SMTP_PASS = mot de passe de la boîte contact@impactestp.fr (OVH).
+// Réglage : Edge Functions > Secrets.
+//   Envoi par Brevo (recommandé, domaine signé DKIM, accepté par iCloud) : BREVO_SMTP_USER = identifiant SMTP Brevo,
+//   BREVO_SMTP_KEY = clé SMTP Brevo (Brevo > SMTP & API > SMTP). Sans ces deux secrets : boîte OVH avec SMTP_PASS.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import nodemailer from 'npm:nodemailer@6.9.16';
 
@@ -17,12 +19,11 @@ const SITE = 'https://impactestp.fr';
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
-const smtp = nodemailer.createTransport({
-  host: 'ssl0.ovh.net',
-  port: 465,
-  secure: true,
-  auth: { user: 'contact@impactestp.fr', pass: Deno.env.get('SMTP_PASS') ?? '' },
-});
+const BREVO_USER = Deno.env.get('BREVO_SMTP_USER') ?? '';
+const BREVO_KEY = Deno.env.get('BREVO_SMTP_KEY') ?? '';
+const smtp = BREVO_USER && BREVO_KEY
+  ? nodemailer.createTransport({ host: 'smtp-relay.brevo.com', port: 587, secure: false, requireTLS: true, auth: { user: BREVO_USER, pass: BREVO_KEY } })
+  : nodemailer.createTransport({ host: 'ssl0.ovh.net', port: 465, secure: true, auth: { user: 'contact@impactestp.fr', pass: Deno.env.get('SMTP_PASS') ?? '' } });
 
 type Langue = 'fr' | 'en' | 'it' | 'de';
 const prefixe = (l: Langue) => (l === 'fr' ? '' : '/' + l);

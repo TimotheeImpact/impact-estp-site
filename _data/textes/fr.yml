@@ -1067,8 +1067,9 @@ appli:
   bouton: "Installer l'appli"
   label: "Appli"
   titre: "Impact ESTP dans ta poche"
-  intro: "Pas besoin de store : le site s'installe comme une appli, avec son icône sur ton écran d'accueil. Gratuit, sans compte à créer."
+  intro: "Sur Android, l'appli est sur Google Play. Sur iPhone et ordinateur, le site s'installe comme une appli, avec son icône sur ton écran d'accueil."
   direct: "Installer maintenant"
+  play: "Télécharger sur Google Play"
   deja: "L'appli est installée sur cet appareil. Bonne lecture !"
   comment: "Comment l'installer"
   note: "L'appli affiche le même contenu que le site, toujours à jour."
@@ -1080,9 +1081,8 @@ appli:
         - "Choisis « Sur l'écran d'accueil », puis « Ajouter »."
     - t: "Android"
       etapes:
-        - "Ouvre impactestp.fr dans Chrome."
-        - "Touche le menu ⋮ en haut à droite."
-        - "Choisis « Installer l'application » ou « Ajouter à l'écran d'accueil »."
+        - "Ouvre Google Play et cherche « Impact ESTP »."
+        - "Touche « Installer »."
     - t: "Ordinateur"
       etapes:
         - "Ouvre impactestp.fr dans Chrome ou Edge."

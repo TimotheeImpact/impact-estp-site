@@ -67,9 +67,12 @@
   // Bouton « Installer l'appli » : sur Chrome, Edge et Android, il ouvre directement la fenêtre d'installation.
   // Ailleurs (iPhone, Firefox…), le navigateur ne le permet pas : le lien mène à la page /appli/ qui explique comment faire.
   // L'évènement arrive parfois avant la fin du chargement de la page, d'où sa place ici, tout en haut.
+  // Sur Android, l'appli s'installe depuis Google Play : on n'ouvre pas la fenêtre d'installation du site.
   var invite = null;
+  var android = /Android/i.test(navigator.userAgent);
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
+    if (android) return;
     invite = e;
     racine.classList.add('installable');
   });
