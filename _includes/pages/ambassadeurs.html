@@ -1,4 +1,5 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
 {%- assign tm = t.ambassadeurs -%}
 {%- assign a = t.assos_espace -%}
 {%- comment -%}
@@ -56,5 +57,6 @@
     {%- endfor %}
   </ul>
   <p class="amb-fin">{{ tm.fin }}</p>
-  <p class="amb-devenir"><a class="btn primary" href="mailto:contact@impactestp.fr?subject={{ tm.devenir | uri_escape }}">{{ tm.devenir }}</a></p>
+  {%- assign obj = tm.devenir | url_encode %}
+  <p class="amb-devenir"><a class="btn primary pi pi-ajout-personne" href="{{ p | append: '/contact/?objet=' | append: obj | relative_url }}">{{ tm.devenir }}</a></p>
 </section>
