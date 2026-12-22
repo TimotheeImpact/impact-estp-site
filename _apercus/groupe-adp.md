@@ -14,10 +14,10 @@ cta_texte: "Envoie-nous ton CV et quelques mots sur toi : on transmet ta candida
 cta_btn: "Postuler au Groupe ADP"
 texte_offres: "Les offres de stage et d'alternance du Groupe ADP apparaîtront ici, juste sous ses interviews."
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Transformer un terminal sans jamais fermer l'aéroport"
     poste: "Chef(fe) de projet travaux"
   - titre: "Pistes et postes avions : le génie civil XXL"
     poste: "Ingénieur(e) infrastructures"
-  - titre: "L'aéroport qui consomme moins"
-    poste: "Ingénieur(e) énergie"
 ---

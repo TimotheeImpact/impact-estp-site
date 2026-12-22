@@ -12,10 +12,10 @@ presentation: "Investisseur qui développe, finance et gère des infrastructures
 tag_lieu: "Chez Meridiam"
 titre_episodes: "Les infrastructures, racontées par ceux qui les font naître"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Faire naître une infrastructure"
     poste: "Chargé(e) d'investissement"
   - titre: "D'ingénieur BTP à investisseur"
     poste: "Ingénieur(e) développement de projets"
-  - titre: "Faire vivre une infrastructure pendant 25 ans"
-    poste: "Gestionnaire d'actifs"
 ---

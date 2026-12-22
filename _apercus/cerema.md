@@ -15,10 +15,10 @@ cta_texte: "Envoie-nous ton CV et quelques mots sur toi : on transmet ta candida
 cta_btn: "Postuler au Cerema"
 titre_episodes: "Préparer les territoires au climat qui vient"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Ausculter et réparer les ponts"
     poste: "Ingénieur(e) ouvrages d'art"
   - titre: "Adapter les territoires aux risques naturels"
     poste: "Ingénieur(e) risques et climat"
-  - titre: "Construire et rénover bas carbone"
-    poste: "Ingénieur(e) bâtiment durable"
 ---

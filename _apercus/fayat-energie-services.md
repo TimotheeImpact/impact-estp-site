@@ -10,10 +10,10 @@ site_web: "https://energieservices.fayat.com/"
 logo: "fayat-energie-services.png"
 presentation: "La branche énergie et digitale du groupe Fayat. Ses filiales installent et font tourner l'électricité, le chauffage, la climatisation, les réseaux numériques et les bornes de recharge des villes, des bâtiments et des entreprises."
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Piloter un projet électrique de A à Z"
     poste: "Chargé(e) d'affaires"
   - titre: "Rendre les bâtiments plus sobres"
     poste: "Ingénieur(e) génie thermique"
-  - titre: "Déployer la recharge électrique"
-    poste: "Chef(fe) de projet mobilité durable"
 ---

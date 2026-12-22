@@ -12,10 +12,10 @@ presentation: "Groupe de construction et d'ingénierie d'origine suisse. En Savo
 tag_lieu: "Sur le chantier"
 titre_episodes: "Le Lyon-Turin raconté par ceux qui le creusent"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Creuser sans tunnelier"
     poste: "Ingénieur(e) travaux"
   - titre: "Quand la roche surprend"
     poste: "Géologue de chantier"
-  - titre: "La vie sous la montagne"
-    poste: "Chef(fe) de poste"
 ---

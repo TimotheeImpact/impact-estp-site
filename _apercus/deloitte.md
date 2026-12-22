@@ -12,10 +12,10 @@ presentation: "Le conseil, les élèves de l'ESTP n'y pensent pas. Trois épisod
 tag_lieu: "Chez Deloitte"
 titre_episodes: "Le conseil, raconté par ceux qui le font"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Conseiller les grands projets"
     poste: "Consultant(e) infrastructures"
   - titre: "Décarboner l'immobilier"
     poste: "Consultant(e) développement durable"
-  - titre: "De l'ingénieur au consultant"
-    poste: "Ancien(ne) de l'ESTP"
 ---

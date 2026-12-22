@@ -12,10 +12,10 @@ presentation: "Spécialiste des services multi-techniques, filiale du groupe Bou
 tag_lieu: "Chez Equans"
 titre_episodes: "Les métiers qui font fonctionner les bâtiments"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Électrifier un grand projet"
     poste: "Ingénieur·e génie électrique"
   - titre: "Chauffer, ventiler, climatiser"
     poste: "Ingénieur·e génie climatique (CVC)"
-  - titre: "Tout faire tourner, chaque jour"
-    poste: "Responsable maintenance multi-technique"
 ---

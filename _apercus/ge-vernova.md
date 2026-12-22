@@ -12,10 +12,10 @@ presentation: "Acteur mondial de l'énergie : réseaux électriques, turbines à
 tag_lieu: "Chez GE Vernova"
 titre_episodes: "L'électricité de demain, racontée par ceux qui la produisent et la transportent"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Transporter l'électricité à haute tension"
     poste: "Ingénieur(e) réseaux électriques"
   - titre: "Au cœur d'une turbine à gaz"
     poste: "Technicien(ne) de maintenance, Belfort"
-  - titre: "Construire l'éolien en mer"
-    poste: "Ingénieur(e) éolien en mer, Saint-Nazaire"
 ---

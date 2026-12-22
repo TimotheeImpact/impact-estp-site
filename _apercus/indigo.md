@@ -12,10 +12,10 @@ presentation: "Spécialiste du stationnement et de la mobilité urbaine. Indigo 
 tag_lieu: "Chez Indigo"
 titre_episodes: "La ville de demain, vue depuis ses parkings"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Rénover un parking souterrain sans le fermer"
     poste: "Ingénieur(e) travaux"
   - titre: "Faire tourner un grand parking : énergie, bornes de recharge, sécurité"
     poste: "Responsable exploitation et maintenance"
-  - titre: "Monter une concession avec une ville, des études au chantier"
-    poste: "Chargé(e) de développement"
 ---

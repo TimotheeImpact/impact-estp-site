@@ -12,10 +12,10 @@ presentation: "Concessionnaire et exploitant d'autoroutes en Hauts-de-France, da
 tag_lieu: "Chez Sanef"
 titre_episodes: "L'autoroute, racontée par ceux qui la font rouler"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Exploiter l'autoroute 24 h/24"
     poste: "Ingénieur(e) exploitation et viabilité"
   - titre: "Entretenir les ouvrages d'art"
     poste: "Ingénieur(e) ouvrages d'art et chaussées"
-  - titre: "L'autoroute de demain"
-    poste: "Chef(fe) de projet péage sans barrière et mobilités"
 ---

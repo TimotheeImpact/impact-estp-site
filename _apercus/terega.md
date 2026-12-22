@@ -12,10 +12,10 @@ presentation: "Opérateur du transport et du stockage de gaz dans le Sud-Ouest, 
 tag_lieu: "Chez Teréga"
 titre_episodes: "L'énergie qui circule, racontée par ceux qui la font circuler"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Faire circuler le gaz"
     poste: "Ingénieur(e) réseau et exploitation"
   - titre: "Stocker l'énergie sous terre"
     poste: "Ingénieur(e) stockage et géosciences"
-  - titre: "Les gaz de demain"
-    poste: "Chef(fe) de projet hydrogène et CO2"
 ---

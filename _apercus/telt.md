@@ -12,10 +12,10 @@ presentation: "Maître d'ouvrage public franco-italien de la section transfronta
 tag_lieu: "Chez TELT"
 titre_episodes: "Le Lyon-Turin, raconté par ceux qui le construisent"
 episodes:
+  - titre: "La vision du dirigeant"
+    poste: "Directeur·rice général·e"
   - titre: "Creuser sous les Alpes"
     poste: "Ingénieur(e) travaux souterrains"
   - titre: "Un chantier, deux pays"
     poste: "Chef(fe) de projet maîtrise d'ouvrage"
-  - titre: "Bâtir avec le territoire"
-    poste: "Ingénieur(e) environnement"
 ---
