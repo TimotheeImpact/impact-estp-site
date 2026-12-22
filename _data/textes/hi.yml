@@ -2162,6 +2162,13 @@ assos_espace:
   e_lien: HelloAsso या रजिस्ट्रेशन लिंक
   e_places: "सीटें"
   e_prix: कीमत (€)
+  e_paiement: "भुगतान"
+  e_paie_lien: "HelloAsso लिंक"
+  e_paie_carte: "ऐप में कार्ड से भुगतान"
+  stripe_activer: "कार्ड भुगतान चालू करें"
+  stripe_attente: "Stripe पंजीकरण पूरा करें"
+  stripe_ok: "कार्ड भुगतान चालू"
+  stripe_tableau: "मेरे भुगतान (Stripe)"
   helloasso: मेरी HelloAsso टिकटिंग बनाओ
   e_desc: विवरण
   publier: प्रकाशित करो
@@ -2276,6 +2283,9 @@ types_compte:
   entreprise: कंपनी
   aria: खाते का प्रकार
 billets:
+  carte_note: "Stripe से सुरक्षित भुगतान, सीधे संस्था को। भुगतान होते ही आपका टिकट यहाँ दिखेगा।"
+  paye: "भुगतान हो गया: यह रहा आपका टिकट।"
+  paye_mini: "भुगतान"
   ha_note: "HelloAsso से सुरक्षित भुगतान, सीधे क्लब को। पुष्टि ईमेल पर आएगी।"
   prendre: मेरी सीट लो
   mon_billet: मेरा टिकट

@@ -236,6 +236,10 @@ comptes_ouverts: true
 connexion_google: true
 # Espace entreprise (/espace-entreprise/, lot 3, supabase/04-comptes-entreprises.sql). false = visible seulement avec ?essai.
 comptes_entreprises_ouverts: false
+# Billets payés par carte dans l'appli (Stripe Connect, supabase/40-billetterie-stripe.sql, fonction « paiements »).
+# true = la page autorise Stripe ; le bouton « Payer » n'apparaît que pour les assos qui ont activé leur compte Stripe.
+# Les clés Stripe sont dans les secrets Supabase, jamais ici.
+paiements_stripe: true
 # Assistant de l'appli (/assistant/, chatbot Claude, supabase/functions/assistant, SQL 36). true une fois la clé ANTHROPIC_API_KEY
 # collée dans les secrets Supabase : lien depuis la bulle « Une question ? » et paragraphe Anthropic dans Confidentialité.
 assistant_ouvert: true
