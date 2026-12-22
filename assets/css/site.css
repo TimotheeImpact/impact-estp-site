@@ -450,6 +450,8 @@ section.block { padding-block: 64px 24px; }
 .foot-appli svg { color: var(--brand); }
 .en-appli .foot-appli, .en-appli .nav-appli, .en-appli .hero-appli, .appli-installee .foot-appli, .appli-installee .nav-appli, .appli-installee .hero-appli { display: none !important; }
 .appli-play { margin: 22px 0 0; }
+.appli-play a { display: inline-block; border-radius: 10px; }
+.appli-play img { display: block; width: 200px; height: auto; }
 .en-appli .appli-play { display: none; }
 .appli-direct { display: none; margin: 14px 0 0; }
 .installable .appli-direct { display: block; }
