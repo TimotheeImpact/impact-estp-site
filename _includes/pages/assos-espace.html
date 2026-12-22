@@ -36,7 +36,7 @@
       <label>{{ a.categorie }}<select id="ae-n-cat"><option value="fete">{{ a.cat_fete }}</option><option value="sport">{{ a.cat_sport }}</option><option value="culture">{{ a.cat_culture }}</option><option value="cuisine">{{ a.cat_cuisine }}</option><option value="pro">{{ a.cat_pro }}</option><option value="solidarite">{{ a.cat_solidarite }}</option><option value="international">{{ a.cat_international }}</option><option value="autre" selected>{{ a.cat_autre }}</option></select></label>
       <label class="full">{{ a.mail_asso }}<input type="email" id="ae-n-mail" maxlength="160" required autocomplete="email" placeholder="bureau@…"></label>
       <p class="full ae-petit"><a href="{{ p | append: '/contact/' | relative_url }}">{{ a.pas_de_mail }}</a></p>
-      <label class="full">{{ a.ton_role }}<input type="text" id="ae-n-role" maxlength="40" placeholder="{{ a.ton_role_ex }}"></label>
+      <label class="full">{{ a.ton_role }}<select id="ae-n-role">{% for r in a.roles_claim %}<option>{{ r }}</option>{% endfor %}</select></label>
       <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" id="ae-n-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small pi pi-envoyer" id="ae-n-envoyer">{{ a.envoyer }}</button></p>
     </form>
   </dialog>
@@ -90,14 +90,23 @@
     <section class="ae-bloc" aria-labelledby="ae-t-ann"><h2 class="ae-bloc-t" id="ae-t-ann">{{ a.annonces }}</h2><ul class="ae-annonces" id="ae-annonces"></ul></section>
     {%- comment -%} Réclamer la page : le président se déclare, Impact valide (Table Editor > assos_demandes > statut = valide). {%- endcomment %}
     <p class="ae-reclamer" id="ae-reclamer-b" hidden><button type="button" class="btn small pi pi-drapeau" id="ae-reclamer">{{ a.reclamer }}</button><span class="ae-petit" id="ae-reclamer-att" hidden>{{ a.reclamer_attente }}</span></p>
+    <p class="ae-reclamer" id="ae-role-b" hidden><button type="button" class="btn small pi pi-ajout-personne" id="ae-role-dem">{{ a.role_demander }}</button><span class="ae-petit" id="ae-role-att" hidden>{{ a.role_attente }}</span></p>
   </article>
+  <dialog class="billet-dlg ae-dlg" id="ae-dlg-role" aria-labelledby="ae-role-t">
+    <form class="assos-form ae-form" id="ae-f-role" method="dialog" novalidate>
+      <h2 class="full ae-bloc-t" id="ae-role-t">{{ a.role_t }}</h2>
+      <p class="full ae-petit">{{ a.role_aide }}</p>
+      <label class="full" id="ae-role-l">{{ a.role }}</label>
+      <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" id="ae-role-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small pi pi-envoyer" id="ae-role-envoyer">{{ a.envoyer }}</button></p>
+    </form>
+  </dialog>
   <dialog class="billet-dlg ae-dlg" id="ae-dlg-recl" aria-labelledby="ae-recl-t">
     <form class="assos-form ae-form" id="ae-f-recl" method="dialog" novalidate>
       <h2 class="full ae-bloc-t" id="ae-recl-t">{{ a.reclamer_t }}</h2>
       <p class="full ae-petit">{{ a.reclamer_aide }}</p>
       <label class="full">{{ a.mail_asso }}<input type="email" id="ae-r-mail" maxlength="160" required autocomplete="email" placeholder="bureau@…"></label>
       <p class="full ae-petit"><a href="{{ p | append: '/contact/' | relative_url }}">{{ a.pas_de_mail }}</a></p>
-      <label class="full">{{ a.ton_role }}<input type="text" id="ae-r-role" maxlength="40" placeholder="{{ a.ton_role_ex }}"></label>
+      <label class="full">{{ a.ton_role }}<select id="ae-r-role">{% for r in a.roles_claim %}<option>{{ r }}</option>{% endfor %}</select></label>
       <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" id="ae-r-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small pi pi-envoyer" id="ae-r-envoyer">{{ a.envoyer }}</button></p>
     </form>
   </dialog>
@@ -108,12 +117,14 @@
     <h1 id="ae-g-titre">{{ a.titre_gerer }}</h1>
     <a class="ent-compte" id="ae-g-voir" href="#" hidden>{{ a.voir_page }}</a>
   </div>
+  <p class="ae-demo" id="ae-demo" hidden><span class="pi pi-oeil">{{ a.demo_bandeau }}</span></p>
   <div class="ae-g" id="ae-g" hidden>
     <label class="visually-hidden" for="ae-g-choix">{{ a.titre_gerer }}</label>
     <select class="ae-g-choix" id="ae-g-choix" hidden></select>
     <div class="ae-onglets" role="tablist" id="ae-onglets">
       <button type="button" role="tab" data-onglet="page" aria-selected="true">{{ a.page }}</button>
       <button type="button" role="tab" data-onglet="evts" aria-selected="false">{{ a.evenements }}</button>
+      <button type="button" role="tab" data-onglet="tresor" aria-selected="false">{{ t.tresor.onglet }}</button>
       <button type="button" role="tab" data-onglet="ann" aria-selected="false">{{ a.annonces }}</button>
       <button type="button" role="tab" data-onglet="sond" aria-selected="false">{{ a.sondages }}</button>
       <button type="button" role="tab" data-onglet="sport" aria-selected="false" id="ae-onglet-sport" hidden>{{ a.sport }}</button>
@@ -257,6 +268,12 @@
       <ul class="ae-g-liste" id="ae-g-evts"></ul>
     </section>
 
+    {%- comment -%} Trésorerie (Timo, 22 déc.) : assets/js/tresorerie.js, SQL 42. {%- endcomment %}
+    <section class="ae-panneau" data-panneau="tresor" role="tabpanel" hidden>
+      <script type="application/json" id="tr-textes">{{ t.tresor | jsonify }}</script>
+      <div class="tr" id="tr" data-pc="{{ site.billetterie_frais_pourcent | default: 0.8 }}"></div>
+    </section>
+
     <section class="ae-panneau" data-panneau="ann" role="tabpanel" hidden>
       <form class="assos-form ae-form" id="ae-f-ann" novalidate>
         <label class="full">{{ a.a_texte }}<textarea id="ae-a-texte" maxlength="1000" rows="3" required></textarea></label>
@@ -284,9 +301,25 @@
       <ul class="ae-g-liste ae-sp-liste" id="ae-g-sports"></ul>
     </section>
 
+    {%- comment -%} Équipe (Timo, 22 déc.) : le bureau avec ses rôles, l'admin ajoute ses camarades, les élèves demandent un rôle (SQL 42). {%- endcomment %}
     <section class="ae-panneau" data-panneau="equipe" role="tabpanel" hidden>
-      <ul class="ae-g-liste" id="ae-g-equipe"></ul>
-      <p class="ae-s-actions"><button type="button" class="btn primary small pi pi-ajout-personne" id="ae-inviter" hidden>{{ a.inviter }}</button><button type="button" class="btn small pi pi-sortir" id="ae-quitter">{{ a.quitter }}</button></p>
+      <div class="ae-eq-bloc" id="ae-eq-demandes" hidden>
+        <h3 class="ae-bloc-t">{{ a.eq_demandes }}</h3>
+        <ul class="ae-g-liste ae-eq" id="ae-g-roles"></ul>
+      </div>
+      <h3 class="ae-bloc-t">{{ a.eq_bureau }}</h3>
+      <ul class="ae-g-liste ae-eq" id="ae-g-equipe"></ul>
+      <form class="ae-eq-ajout" id="ae-f-ajout" hidden novalidate>
+        <h3 class="ae-bloc-t">{{ a.eq_ajouter }}</h3>
+        <p class="ae-petit">{{ a.eq_ajouter_aide }}</p>
+        <div class="ae-eq-ajout-champs">
+          <label>{{ a.eq_mail }}<input type="email" id="ae-aj-mail" maxlength="160" inputmode="email" autocomplete="off" placeholder="prenom.nom@estp.fr" required></label>
+          <label id="ae-aj-role-l">{{ a.role }}</label>
+          <button class="btn primary small pi pi-ajout-personne" type="submit" id="ae-aj-btn">{{ a.eq_ajouter_btn }}</button>
+        </div>
+        <p class="ae-petit" id="ae-aj-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="ae-s-actions"><button type="button" class="btn small pi pi-lien" id="ae-inviter" hidden>{{ a.inviter }}</button><button type="button" class="btn small pi pi-sortir" id="ae-quitter">{{ a.quitter }}</button></p>
       <p class="ae-petit" id="ae-invite-lien" hidden></p>
       <div id="ae-adh-bloc" hidden>
         <h3 class="ae-bloc-t">{{ a.membres_titre }}</h3>
