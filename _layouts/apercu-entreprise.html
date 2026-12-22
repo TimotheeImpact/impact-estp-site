@@ -76,7 +76,7 @@ layout: default
       <h2 id="t-co-offres">{{ page.titre_offres | default: t.entreprise.stages }}</h2>
       <div class="empty">
         <p>{{ page.texte_offres | default: "Les offres de stage et d'alternance de %nom% apparaîtront ici, juste sous ses interviews." | replace: "%nom%", page.nom }}</p>
-        <p class="mt-14"><a class="btn" href="{{ '/stages/' | relative_url }}">{{ t.commun.rejoindre_vivier }}</a></p>
+        <p class="mt-14"><a class="btn pi pi-ajout-personne" href="{{ '/stages/' | relative_url }}">{{ t.commun.rejoindre_vivier }}</a></p>
       </div>
     </section>
   </div>

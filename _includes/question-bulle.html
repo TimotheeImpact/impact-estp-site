@@ -15,7 +15,7 @@
     <input id="bulle-q-email" type="email" name="email" autocomplete="email" placeholder="{{ tq.email }}">
     <input type="hidden" name="page" value="{{ page.url | absolute_url }}">
     {% include form-hidden.html sujet="Impact ESTP, question rapide" type="question" %}
-    <button class="btn primary" type="submit">{{ tq.envoyer }}</button>
+    <button class="btn primary pi pi-envoyer" type="submit">{{ tq.envoyer }}</button>
     {%- if site.assistant_ouvert %}
     <button type="button" class="bulle-q-assistant" id="bulle-q-vers-as">{{ site.data.textes[page.lang].assistant.bulle_lien | default: site.data.textes.fr.assistant.bulle_lien }}</button>
     {%- endif %}

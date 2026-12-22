@@ -254,7 +254,7 @@
         ta.maxLength = 3000;
         ta.rows = 4;
         ta.placeholder = txt('reponse_ex');
-        var b = el('button', 'btn primary', txt('envoyer'));
+        var b = el('button', 'btn primary pi pi-envoyer', txt('envoyer'));
         b.type = 'submit';
         var msg = el('p', 'compte-msg');
         msg.setAttribute('role', 'status');

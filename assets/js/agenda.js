@@ -659,10 +659,10 @@
     // Billetterie des assos (assets/js/billets.js) : billet QR gratuit ou lien HelloAsso ; sinon le lien d'inscription.
     var B = window.ImpactBillets;
     var billet = x.annule || (B && x.evtId && B.boutons({ id: x.evtId, titre: x.titre, debut: x.debut, lieu: x.lieu, places: x.places, prix: x.prix, lien: x.lienEvt, asso_nom: x.assoNom }, actions));
-    if (!billet && x.lien) { var a = el('a', 'btn primary small', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
+    if (!billet && x.lien) { var a = el('a', 'btn primary small pi pi-billet', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
     var base = (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
-    if (base && x.assoId) { var v = el('a', 'btn small', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
-    if (x.entreprise && /^[a-z0-9-]{1,120}$/.test(x.entreprise)) { var w = el('a', 'btn small', txt('voir_page')); var fi = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)]; if (fi === undefined) fi = '/en'; w.href = fi + '/entreprises/' + x.entreprise.replace(/[^a-z0-9-]/g, '') + '/'; actions.appendChild(w); }
+    if (base && x.assoId) { var v = el('a', 'btn small pi pi-oeil', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
+    if (x.entreprise && /^[a-z0-9-]{1,120}$/.test(x.entreprise)) { var w = el('a', 'btn small pi pi-oeil', txt('voir_page')); var fi = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)]; if (fi === undefined) fi = '/en'; w.href = fi + '/entreprises/' + x.entreprise.replace(/[^a-z0-9-]/g, '') + '/'; actions.appendChild(w); }
     // Ajouter CET évènement à son calendrier perso (un par un, jamais d'export groupé).
     if (!x.annule && B && B.calendrier) B.calendrier({ id: x.evtId || x.id, titre: x.titre, debut: x.debut, fin: x.fin, lieu: x.lieu, description: x.description, asso_nom: x.assoNom }, actions);
     boite.appendChild(actions);

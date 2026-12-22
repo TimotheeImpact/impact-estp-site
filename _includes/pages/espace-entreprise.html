@@ -42,8 +42,8 @@
     <div class="sheet compte-attente">
       <p class="form-closed">{{ e.bientot }}</p>
       <div class="profile-wait">
-        <a class="btn primary" href="{{ lien_rdv }}">{{ e.rdv }}</a>
-        <a class="btn ghost" href="{{ lien_offres }}">{{ e.voir_offres }}</a>
+        <a class="btn primary pi pi-agenda" href="{{ lien_rdv }}">{{ e.rdv }}</a>
+        <a class="btn ghost pi pi-offres" href="{{ lien_offres }}">{{ e.voir_offres }}</a>
       </div>
     </div>
   </div>
@@ -69,7 +69,7 @@
         <legend class="visually-hidden">{{ e.connexion_titre }}</legend>
         <div class="full compte-lien" id="e-lien-bloc" hidden>
           <p class="compte-lien-t">{{ e.lien_titre }}</p>
-          <button type="button" class="btn primary" id="e-lien-ok">{{ e.lien_bouton }}</button>
+          <button type="button" class="btn primary pi pi-mail" id="e-lien-ok">{{ e.lien_bouton }}</button>
         </div>
         <h2 class="full sheet-title">{{ e.connexion_titre }}</h2>
         <p class="full compte-aide">{{ e.connexion_texte }}</p>
@@ -79,7 +79,7 @@
         </div>
         {%- if site.turnstile_cle != "" %}<div class="full ts-boite" id="e-ts" data-cle="{{ site.turnstile_cle }}"></div>{% endif %}
         <div class="full actions">
-          <button type="submit" class="btn primary">{{ e.envoyer_lien }}</button>
+          <button type="submit" class="btn primary pi pi-mail">{{ e.envoyer_lien }}</button>
         </div>
         <p class="full compte-msg" id="e-msg-connexion" role="status" aria-live="polite" hidden></p>
         <p class="full compte-petit">{{ e.connexion_note | replace: "%lien%", lien_conf }}</p>
@@ -90,7 +90,7 @@
   {%- comment -%} Barre « connecté » commune aux états suivants {%- endcomment %}
   <div class="compte-barre" id="e-barre" hidden>
     <p><span class="label">{{ e.connecte }}</span> <b id="e-qui"></b></p>
-    <button type="button" class="btn small ghost" id="e-deconnexion">{{ e.deconnexion }}</button>
+    <button type="button" class="btn small ghost pi pi-sortir" id="e-deconnexion">{{ e.deconnexion }}</button>
   </div>
 
   {%- comment -%} 3. Demande d'accès (première connexion) {%- endcomment %}
@@ -124,7 +124,7 @@
         <textarea id="e-besoin" name="message" maxlength="1000" placeholder="{{ e.champ_besoin_exemple }}"></textarea>
       </div>
       <div class="full actions">
-        <button type="submit" class="btn primary" id="e-demander">{{ e.demander }}</button>
+        <button type="submit" class="btn primary pi pi-mail" id="e-demander">{{ e.demander }}</button>
       </div>
       <p class="full compte-msg" id="e-msg-demande" role="status" aria-live="polite" hidden></p>
     </fieldset>
@@ -136,8 +136,8 @@
     <h2 class="sheet-title" id="e-etat-titre"></h2>
     <p id="e-etat-texte"></p>
     <p class="compte-raccourcis">
-      <a class="btn primary" href="{{ lien_rdv }}">{{ e.rdv }}</a>
-      <a class="btn ghost" href="{{ lien_offres }}">{{ e.voir_offres }}</a>
+      <a class="btn primary pi pi-agenda" href="{{ lien_rdv }}">{{ e.rdv }}</a>
+      <a class="btn ghost pi pi-offres" href="{{ lien_offres }}">{{ e.voir_offres }}</a>
     </p>
   </div>
 
@@ -174,7 +174,7 @@
           <label>{{ ae.e_fin }}<input type="time" id="e-ev-h2" required></label>
           <label class="full">{{ ae.e_lien }}<input type="url" id="e-ev-lien" maxlength="400" placeholder="https://"></label>
           <label class="full">{{ ae.e_desc }}<textarea id="e-ev-desc" maxlength="600" rows="3"></textarea></label>
-          <p class="full"><button type="submit" class="btn primary small">{{ ae.publier }}</button></p>
+          <p class="full"><button type="submit" class="btn primary small pi pi-publier">{{ ae.publier }}</button></p>
         </form>
         <p class="compte-msg" id="e-ev-msg" role="status" aria-live="polite" hidden></p>
         <ul class="ae-g-liste" id="e-ev-liste"></ul>
@@ -187,11 +187,11 @@
       <div class="e-api" id="e-api">
         <h3 class="e-q-titre">{{ e.api_titre }}</h3>
         <p class="compte-aide">{{ e.api_texte }} <a href="{{ p | append: '/api/' | relative_url }}">{{ e.api_doc }}</a></p>
-        <button type="button" class="btn primary small" id="e-api-creer">{{ e.api_creer }}</button>
+        <button type="button" class="btn primary small pi pi-plus" id="e-api-creer">{{ e.api_creer }}</button>
         <div class="e-api-cle" id="e-api-cle" hidden>
           <label class="visually-hidden" for="e-api-valeur">{{ e.api_titre }}</label>
           <input type="text" id="e-api-valeur" readonly spellcheck="false">
-          <button type="button" class="btn small" id="e-api-copier">{{ e.api_copier }}</button>
+          <button type="button" class="btn small pi pi-copier" id="e-api-copier">{{ e.api_copier }}</button>
           <p class="compte-petit">{{ e.api_une_fois }}</p>
         </div>
         <p class="compte-msg" id="e-api-msg" role="status" aria-live="polite" hidden></p>

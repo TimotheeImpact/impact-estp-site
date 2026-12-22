@@ -245,7 +245,7 @@
     if (B && B.boutons(ev, li)) return li;
     var lien = lienSur(e.lien) || lienSur(asso && asso.lien_inscription);
     if (lien) {
-      var a = el('a', 'btn small primary ae-evt-btn', txt('inscrire'));
+      var a = el('a', 'btn small primary ae-evt-btn pi pi-billet', txt('inscrire'));
       a.href = lien; a.target = '_blank'; a.rel = 'noopener';
       li.appendChild(a);
     }
@@ -1125,13 +1125,13 @@
       majPaie();
       if (d.pret) {
         z.appendChild(el('span', 'ae-stripe-ok', '✓ ' + txt('stripe_ok')));
-        var a = el('a', 'lien-btn', txt('stripe_tableau') + ' ↗');
+        var a = el('a', 'lien-btn pi pi-tableau', txt('stripe_tableau') + ' ↗');
         a.href = 'https://dashboard.stripe.com/'; a.target = '_blank'; a.rel = 'noopener';
         z.appendChild(a);
         return;
       }
       if (!admin) { if (d.compte) z.appendChild(el('span', 'ae-petit', txt('stripe_attente'))); else z.hidden = true; return; }
-      var b = el('button', 'btn small', d.compte ? txt('stripe_attente') : txt('stripe_activer'));
+      var b = el('button', 'btn small pi pi-carte', d.compte ? txt('stripe_attente') : txt('stripe_activer'));
       b.type = 'button';
       b.addEventListener('click', function () {
         b.disabled = true;
@@ -1336,7 +1336,7 @@
     var hd = entree('time'), hf = entree('time'), lc = entree('text', 120);
     hd.value = '18:00'; hf.value = '20:00';
     fc.appendChild(champ(txt('sp_jour'), sj)); fc.appendChild(champ(txt('sp_debut'), hd)); fc.appendChild(champ(txt('sp_fin'), hf)); fc.appendChild(champ(txt('sp_lieu'), lc));
-    var bc = el('button', 'btn primary small', txt('sp_ajouter')); bc.type = 'submit'; fc.appendChild(bc);
+    var bc = el('button', 'btn primary small pi pi-plus', txt('sp_ajouter')); bc.type = 'submit'; fc.appendChild(bc);
     fc.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (!/^\d{2}:\d{2}$/.test(hd.value) || !/^\d{2}:\d{2}$/.test(hf.value) || hf.value <= hd.value) { hf.setAttribute('aria-invalid', 'true'); hf.focus(); return; }
@@ -1357,7 +1357,7 @@
     [['1', 'sp_domicile'], ['0', 'sp_exterieur']].forEach(function (x) { var o = el('option', '', txt(x[1])); o.value = x[0]; mdom.appendChild(o); });
     fm.appendChild(champ(txt('sp_date'), md)); fm.appendChild(champ(txt('sp_heure'), mh)); fm.appendChild(champ(txt('sp_adversaire'), ma));
     fm.appendChild(champ(txt('sp_lieu'), ml)); fm.appendChild(champ(' ', mdom));
-    var bm = el('button', 'btn primary small', txt('sp_ajouter')); bm.type = 'submit'; fm.appendChild(bm);
+    var bm = el('button', 'btn primary small pi pi-plus', txt('sp_ajouter')); bm.type = 'submit'; fm.appendChild(bm);
     fm.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var d = new Date(md.value + 'T' + (mh.value || '00:00'));

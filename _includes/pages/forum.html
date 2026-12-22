@@ -30,7 +30,7 @@
         <button type="button" class="chip-filtre" data-rubrique="{{ r[0] }}" aria-pressed="false">{{ r[1] }}</button>
         {%- endfor %}
       </nav>
-      <button type="button" class="btn primary" id="f-nouveau-btn">{{ fo.nouveau }}</button>
+      <button type="button" class="btn primary pi pi-plus" id="f-nouveau-btn">{{ fo.nouveau }}</button>
     </div>
 
     <form class="sheet forum-form" id="f-nouveau" hidden novalidate>
@@ -64,8 +64,8 @@
       </div>
       <p class="compte-petit" id="f-attente-note" hidden>{{ fo.f_attente_note }}</p>
       <div class="actions">
-        <button type="submit" class="btn primary">{{ fo.f_publier }}</button>
-        <button type="button" class="btn ghost" id="f-annuler">{{ fo.f_annuler }}</button>
+        <button type="submit" class="btn primary pi pi-publier">{{ fo.f_publier }}</button>
+        <button type="button" class="btn ghost pi pi-annuler" id="f-annuler">{{ fo.f_annuler }}</button>
       </div>
       <p class="compte-msg" id="f-msg-nouveau" role="status" aria-live="polite" hidden></p>
     </form>

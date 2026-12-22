@@ -148,9 +148,9 @@
     panneau.appendChild(labIdee);
     panneau.appendChild(zoneIdee);
     var actions = el('div', 'un-clic-actions');
-    var envoyer = el('button', 'btn primary', txt('envoyer'));
+    var envoyer = el('button', 'btn primary pi pi-envoyer', txt('envoyer'));
     envoyer.type = 'button';
-    var annuler = el('button', 'btn ghost', txt('annuler'));
+    var annuler = el('button', 'btn ghost pi pi-annuler', txt('annuler'));
     annuler.type = 'button';
     actions.appendChild(envoyer);
     actions.appendChild(annuler);
@@ -268,9 +268,9 @@
         ['fait_e1', 'fait_e2', 'fait_e3'].forEach(function (k) { etapes.appendChild(el('li', '', txt(k).replace('%cible%', nom))); });
         panneau.appendChild(etapes);
         var suite = el('div', 'un-clic-actions');
-        var voir = el('a', 'btn primary small', txt('voir_mes'));
+        var voir = el('a', 'btn primary small pi pi-offres', txt('voir_mes'));
         voir.href = cfg.profil + '#c-candidatures';
-        var autres = el('a', 'btn ghost small', txt('autres_offres'));
+        var autres = el('a', 'btn ghost small pi pi-offres', txt('autres_offres'));
         autres.href = cfg.profil.replace(/mon-profil\/?$/, 'stages/');
         suite.appendChild(voir);
         suite.appendChild(autres);

@@ -315,7 +315,7 @@
 
     var actions = el('div', 'eleve-actions');
     if (eleve.cv_nom) {
-      var cv = el('button', 'btn small', txt('voir_cv'));
+      var cv = el('button', 'btn small pi pi-oeil', txt('voir_cv'));
       cv.type = 'button';
       cv.addEventListener('click', function () { ouvrirCv(eleve); });
       actions.appendChild(cv);
@@ -333,7 +333,7 @@
   };
 
   var boutonInteret = function (eleve, actions) {
-    var b = el('button', 'btn small primary', txt('interesse'));
+    var b = el('button', 'btn small primary pi pi-valider', txt('interesse'));
     b.type = 'button';
     var fait = function () {
       b.textContent = txt('interesse_fait');
@@ -448,7 +448,7 @@
       ligne.appendChild(sel);
       bloc.appendChild(ligne);
       var li = carte(x, bloc);
-      var mail = el('a', 'btn small primary', txt('ecrire'));
+      var mail = el('a', 'btn small primary pi pi-mail', txt('ecrire'));
       mail.hidden = true;
       li.__actions.insertBefore(mail, li.__actions.firstChild);
       sb.rpc('email_candidat', { candidature: c.id }).then(function (r) {
@@ -511,8 +511,8 @@
     var lienTxt = el('input'); lienTxt.type = 'text'; lienTxt.maxLength = 60; lienTxt.placeholder = txt('page_champ_lien_texte_ex'); lienTxt.value = ex.lien_texte || '';
     champ(form, 'e-enc-lientxt-' + type, txt('page_champ_lien_texte'), lienTxt);
     var actions = el('div', 'full actions');
-    var ok = el('button', 'btn primary', txt('page_enregistrer')); ok.type = 'submit';
-    var vide = el('button', 'btn ghost', txt('page_vider')); vide.type = 'button';
+    var ok = el('button', 'btn primary pi pi-valider', txt('page_enregistrer')); ok.type = 'submit';
+    var vide = el('button', 'btn ghost pi pi-corbeille', txt('page_vider')); vide.type = 'button';
     actions.appendChild(ok);
     actions.appendChild(vide);
     form.appendChild(actions);

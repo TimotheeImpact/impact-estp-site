@@ -16,7 +16,7 @@
   {% include etudiants-grille.html %}
   <div class="contact-box">
     <p>{{ te.publier }}</p>
-    <a class="btn" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Publier mon profil' | uri_escape }}">{{ te.publier_btn }}</a>
+    <a class="btn pi pi-publier" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Publier mon profil' | uri_escape }}">{{ te.publier_btn }}</a>
   </div>
 </div></details>
 
@@ -26,5 +26,5 @@
 <div class="contact-box">
   <p>{{ t.entreprises.parlons }}</p>
   <a class="btn primary" href="{{ p | append: '/partenaires/' | relative_url }}">{{ t.entreprises.bandeau_btn }}</a>
-  <a class="btn" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Proposer une offre de stage' | uri_escape }}">{{ t.entreprises.proposer_offre }}</a>
+  <a class="btn pi pi-offres" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Proposer une offre de stage' | uri_escape }}">{{ t.entreprises.proposer_offre }}</a>
 </div>

@@ -27,7 +27,7 @@
         <label>{{ as.f_lieu }}<input type="text" id="as-lieu" maxlength="120"></label>
         <label class="full">{{ as.f_lien }}<input type="url" id="as-lien" maxlength="400" placeholder="https://"></label>
         <label class="full">{{ as.f_desc }}<textarea id="as-desc" maxlength="600" rows="3"></textarea></label>
-        <p class="full"><button type="submit" class="btn primary small">{{ as.publier }}</button></p>
+        <p class="full"><button type="submit" class="btn primary small pi pi-publier">{{ as.publier }}</button></p>
       </form>
       <p class="assos-t2">{{ as.a_venir }}</p>
       <ul class="assos-evts" id="as-evts"></ul>
@@ -42,7 +42,7 @@
         <label class="full">{{ as.d_asso }}<select id="as-d-asso"><option value="">{{ as.d_autre }}</option></select></label>
         <label class="full" id="as-d-nom-l">{{ as.d_nom }}<input type="text" id="as-d-nom" maxlength="80"></label>
         <label class="full">{{ as.d_role }}<input type="text" id="as-d-role" maxlength="60" placeholder="{{ as.d_role_ex }}"></label>
-        <p class="full"><button type="submit" class="btn small">{{ as.demander }}</button></p>
+        <p class="full"><button type="submit" class="btn small pi pi-mail">{{ as.demander }}</button></p>
       </form>
     </details>
     <p class="assos-petit" id="as-attente" hidden>{{ as.attente }}</p>

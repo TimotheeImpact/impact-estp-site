@@ -35,7 +35,7 @@
       <label class="full">{{ a.mail_asso }}<input type="email" id="ae-n-mail" maxlength="160" required autocomplete="email" placeholder="bureau@…"></label>
       <p class="full ae-petit"><a href="{{ p | append: '/contact/' | relative_url }}">{{ a.pas_de_mail }}</a></p>
       <label class="full">{{ a.ton_role }}<input type="text" id="ae-n-role" maxlength="40" placeholder="{{ a.ton_role_ex }}"></label>
-      <p class="full ae-s-actions"><button type="button" class="btn small" id="ae-n-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small" id="ae-n-envoyer">{{ a.envoyer }}</button></p>
+      <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" id="ae-n-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small pi pi-envoyer" id="ae-n-envoyer">{{ a.envoyer }}</button></p>
     </form>
   </dialog>
   <div class="ae-filtres">
@@ -89,7 +89,7 @@
     <section class="ae-bloc" aria-labelledby="ae-t-sond" id="ae-b-sond" hidden><h2 class="ae-bloc-t" id="ae-t-sond">{{ a.sondages }}</h2><div id="ae-sondages"></div></section>
     <section class="ae-bloc" aria-labelledby="ae-t-ann"><h2 class="ae-bloc-t" id="ae-t-ann">{{ a.annonces }}</h2><ul class="ae-annonces" id="ae-annonces"></ul></section>
     {%- comment -%} Réclamer la page : le président se déclare, Impact valide (Table Editor > assos_demandes > statut = valide). {%- endcomment %}
-    <p class="ae-reclamer" id="ae-reclamer-b" hidden><button type="button" class="btn small" id="ae-reclamer">{{ a.reclamer }}</button><span class="ae-petit" id="ae-reclamer-att" hidden>{{ a.reclamer_attente }}</span></p>
+    <p class="ae-reclamer" id="ae-reclamer-b" hidden><button type="button" class="btn small pi pi-drapeau" id="ae-reclamer">{{ a.reclamer }}</button><span class="ae-petit" id="ae-reclamer-att" hidden>{{ a.reclamer_attente }}</span></p>
   </article>
   <dialog class="billet-dlg ae-dlg" id="ae-dlg-recl" aria-labelledby="ae-recl-t">
     <form class="assos-form ae-form" id="ae-f-recl" method="dialog" novalidate>
@@ -98,7 +98,7 @@
       <label class="full">{{ a.mail_asso }}<input type="email" id="ae-r-mail" maxlength="160" required autocomplete="email" placeholder="bureau@…"></label>
       <p class="full ae-petit"><a href="{{ p | append: '/contact/' | relative_url }}">{{ a.pas_de_mail }}</a></p>
       <label class="full">{{ a.ton_role }}<input type="text" id="ae-r-role" maxlength="40" placeholder="{{ a.ton_role_ex }}"></label>
-      <p class="full ae-s-actions"><button type="button" class="btn small" id="ae-r-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small" id="ae-r-envoyer">{{ a.envoyer }}</button></p>
+      <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" id="ae-r-annuler">{{ a.annuler }}</button><button type="submit" class="btn primary small pi pi-envoyer" id="ae-r-envoyer">{{ a.envoyer }}</button></p>
     </form>
   </dialog>
   <p class="ae-vide" id="ae-vide" hidden>{{ a.introuvable }}</p>
@@ -137,7 +137,7 @@
         <div class="full ae-site-boite" id="ae-p-site-apercu" hidden></div>
         <label class="full">{{ a.whatsapp }}<input type="url" id="ae-p-wa" maxlength="200" placeholder="https://chat.whatsapp.com/…"></label>
         <label class="full">{{ a.lien_inscription }}<input type="url" id="ae-p-inscr" maxlength="400" placeholder="https://"></label>
-        <p class="full"><button type="submit" class="btn primary small">{{ a.enregistrer }}</button></p>
+        <p class="full"><button type="submit" class="btn primary small pi pi-valider">{{ a.enregistrer }}</button></p>
       </form>
     </section>
 
@@ -200,7 +200,7 @@
           <p class="ae-as-msg" id="ae-as-msg" role="status" aria-live="polite"></p>
           <div class="ae-as-bas">
             <button type="button" class="btn ae-as-retour" id="ae-as-retour" aria-label="{{ a.as_retour }}" title="{{ a.as_retour }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="submit" class="btn primary ae-as-suivant" id="ae-as-suivant">{{ a.as_suivant }}</button>
+            <button type="submit" class="btn primary ae-as-suivant pi pi-suivant" id="ae-as-suivant">{{ a.as_suivant }}</button>
           </div>
         </form>
       </dialog>
@@ -211,7 +211,7 @@
       <form class="assos-form ae-form" id="ae-f-ann" novalidate>
         <label class="full">{{ a.a_texte }}<textarea id="ae-a-texte" maxlength="1000" rows="3" required></textarea></label>
         <label class="full">{{ a.a_lien }}<input type="url" id="ae-a-lien" maxlength="400" placeholder="https://"></label>
-        <p class="full"><button type="submit" class="btn primary small">{{ a.publier }}</button></p>
+        <p class="full"><button type="submit" class="btn primary small pi pi-publier">{{ a.publier }}</button></p>
       </form>
       <ul class="ae-g-liste" id="ae-g-ann"></ul>
     </section>
@@ -220,7 +220,7 @@
       <form class="assos-form ae-form" id="ae-f-sond" novalidate>
         <label class="full">{{ a.s_question }}<input type="text" id="ae-s-q" maxlength="200" required></label>
         <div class="full ae-s-options" id="ae-s-options"></div>
-        <p class="full ae-s-actions"><button type="button" class="btn small" id="ae-s-plus">{{ a.s_ajouter }}</button><button type="submit" class="btn primary small">{{ a.publier }}</button></p>
+        <p class="full ae-s-actions"><button type="button" class="btn small pi pi-plus" id="ae-s-plus">{{ a.s_ajouter }}</button><button type="submit" class="btn primary small pi pi-publier">{{ a.publier }}</button></p>
       </form>
       <ul class="ae-g-liste" id="ae-g-sond"></ul>
     </section>
@@ -229,14 +229,14 @@
     <section class="ae-panneau" data-panneau="sport" role="tabpanel" hidden>
       <form class="assos-form ae-form" id="ae-f-sport" novalidate>
         <label class="full">{{ a.sp_nouveau }}<input type="text" id="ae-sp-nom" maxlength="40" required placeholder="{{ a.sp_nouveau_ex }}"></label>
-        <p class="full"><button type="submit" class="btn primary small">{{ a.sp_ajouter }}</button></p>
+        <p class="full"><button type="submit" class="btn primary small pi pi-plus">{{ a.sp_ajouter }}</button></p>
       </form>
       <ul class="ae-g-liste ae-sp-liste" id="ae-g-sports"></ul>
     </section>
 
     <section class="ae-panneau" data-panneau="equipe" role="tabpanel" hidden>
       <ul class="ae-g-liste" id="ae-g-equipe"></ul>
-      <p class="ae-s-actions"><button type="button" class="btn primary small" id="ae-inviter" hidden>{{ a.inviter }}</button><button type="button" class="btn small" id="ae-quitter">{{ a.quitter }}</button></p>
+      <p class="ae-s-actions"><button type="button" class="btn primary small pi pi-ajout-personne" id="ae-inviter" hidden>{{ a.inviter }}</button><button type="button" class="btn small pi pi-sortir" id="ae-quitter">{{ a.quitter }}</button></p>
       <p class="ae-petit" id="ae-invite-lien" hidden></p>
       <div id="ae-adh-bloc" hidden>
         <h3 class="ae-bloc-t">{{ a.membres_titre }}</h3>
@@ -257,13 +257,13 @@
       <label for="ae-r-mail-cnx" id="ae-r-mail-lbl">{{ a.r_mail }}</label>
       <input type="email" id="ae-r-mail-cnx" autocomplete="email" inputmode="email" maxlength="160" placeholder="prenom.nom@estp.fr" required>
       {%- if site.turnstile_cle != "" %}<div class="ts-boite" id="ae-r-ts" data-cle="{{ site.turnstile_cle }}"></div>{% endif %}
-      <button type="submit" class="btn primary" id="ae-r-mail-btn">{{ a.r_mail_btn }}</button>
+      <button type="submit" class="btn primary pi pi-mail" id="ae-r-mail-btn">{{ a.r_mail_btn }}</button>
     </form>
     <form class="ae-r-form" id="ae-r-code-form" hidden novalidate>
       <label for="ae-r-code">{{ a.r_code }}</label>
       <input type="text" id="ae-r-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
-      <button type="submit" class="btn primary" id="ae-r-code-btn">{{ a.r_code_btn }}</button>
-      <button type="button" class="btn ghost small" id="ae-r-autre">{{ a.r_autre_mail }}</button>
+      <button type="submit" class="btn primary pi pi-cle" id="ae-r-code-btn">{{ a.r_code_btn }}</button>
+      <button type="button" class="btn ghost small pi pi-mail" id="ae-r-autre">{{ a.r_autre_mail }}</button>
     </form>
     <p id="ae-r-msg" role="status" aria-live="polite"></p>
     <a class="btn primary" id="ae-r-btn" href="{{ p | append: '/assos/gerer/' | relative_url }}" hidden>{{ a.ouvrir }}</a>
