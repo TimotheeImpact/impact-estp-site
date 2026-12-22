@@ -71,7 +71,12 @@
     for (var i = 0; i < 30; i++) serie.push(Math.max(0, Math.round(18 + 10 * Math.sin(i / 3) + i * 0.8 + (i % 7 === 2 ? 25 : 0))));
     var noms = [['Léa', 'Martin', '2A', 'TP', 3, 0], ['Hugo', 'Bernard', '3A', 'GC', 0, 2], ['Inès', 'Petit', '1A', '', 1, 0], ['Yanis', 'Robert', '2A', 'TP', 0, 0], ['Chloé', 'Richard', '3A', 'MMB', 2, 1], ['Adam', 'Durand', '2A', 'GE', 0, 0]];
     var demandesDemo = noms.map(function (x, k) { return { etudiant_id: 'd' + k, prenom: x[0], nom: x[1], annee: x[2], specialite: x[3], statut: 'attente', venus: x[4], absents: x[5] }; });
-    rpc = function () {
+    var demoReseaux = { comptes: { instagram: 'finance.estp', linkedin: 'finance-estp' },
+      instagram: { n: 1240, avant: 1172, jour: J(0).slice(0, 10) }, linkedin: { n: 386, avant: 351, jour: J(-3).slice(0, 10) } };
+    var demoInscrits = noms.slice(0, 4).map(function (x, k) { return { etudiant_id: 'i' + k, prenom: x[0], nom: x[1], annee: x[2], specialite: x[3], scanne_le: null, montant: null }; });
+    rpc = function (nom, args) {
+      if (nom === 'asso_reseaux') return Promise.resolve(demoReseaux);
+      if (nom === 'asso_reseau_noter') { var r = demoReseaux[args.p_reseau] || (demoReseaux[args.p_reseau] = { avant: args.p_abonnes }); r.n = args.p_abonnes; return Promise.resolve(null); }
       return new Promise(function (ok) {
         setTimeout(function () {
           ok({
@@ -137,6 +142,71 @@
     if (DEMO && e.demo) ev.demo = demoDemandes;
     b.candidatures(ev, charger);
   };
+  var ouvrirInscrits = function (e) {
+    var b = B();
+    if (!b || !b.liste) { aller('evts'); return; }
+    var ev = { id: e.id, titre: e.titre, places: e.places };
+    if (DEMO) ev.demo = { inscrits: demoInscrits };
+    b.liste(ev, charger);
+  };
+  // Abonnés Instagram / LinkedIn (SQL 46) : notés par le bureau, évolution sur 30 jours.
+  var RES = null;
+  var carteReseaux = function (res, ch) {
+    var c = el('div', 'tb-chiffre tb-c-reseaux');
+    c.appendChild(el('span', 'tb-c-t pi pi-partager', txt('reseaux')));
+    var total = 0, vu = false;
+    var lignes = el('span', 'tb-res');
+    [['instagram', 'Instagram'], ['linkedin', 'LinkedIn']].forEach(function (k) {
+      var x = res[k[0]];
+      if (!x && !(res.comptes || {})[k[0]]) return;
+      var l = el('span', 'tb-res-l');
+      l.appendChild(el('span', 'tb-res-nom', k[1]));
+      if (x) {
+        vu = true; total += x.n;
+        l.appendChild(el('span', 'tb-res-n', nombre(x.n)));
+        if (x.avant != null && x.avant !== x.n) {
+          var dif = x.n - x.avant;
+          l.appendChild(el('span', 'tb-res-e ' + (dif >= 0 ? 'tb-hausse' : 'tb-baisse'), (dif >= 0 ? '+' : '−') + nombre(Math.abs(dif))));
+        }
+      } else l.appendChild(el('span', 'tb-res-n', '–'));
+      lignes.appendChild(l);
+    });
+    c.appendChild(el('span', 'tb-c-n', vu ? nombre(total) : '–'));
+    c.appendChild(lignes);
+    var maj = el('button', 'btn btn-ico tb-c-edit pi pi-stylo');
+    maj.type = 'button'; maj.setAttribute('aria-label', txt('reseaux_maj')); maj.title = txt('reseaux_maj');
+    c.appendChild(maj);
+    // Petit formulaire sous la ligne des chiffres.
+    var f = el('form', 'tb-res-f');
+    f.hidden = true; f.noValidate = true;
+    f.appendChild(el('p', 'tb-res-f-t', txt('reseaux_aide')));
+    var champs = {};
+    ['instagram', 'linkedin'].forEach(function (k) {
+      var lab = el('label', 'tb-res-champ');
+      lab.appendChild(el('span', '', k === 'instagram' ? 'Instagram' : 'LinkedIn'));
+      var i = el('input', '');
+      i.type = 'number'; i.min = '0'; i.max = '100000000'; i.inputMode = 'numeric';
+      if (res[k]) i.value = String(res[k].n);
+      lab.appendChild(i); champs[k] = i;
+      f.appendChild(lab);
+    });
+    var ok = el('button', 'btn small primary pi pi-valider', txt('reseaux_ok'));
+    ok.type = 'submit';
+    f.appendChild(ok);
+    maj.addEventListener('click', function () { f.hidden = !f.hidden; if (!f.hidden) champs.instagram.focus(); });
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      ok.disabled = true;
+      var envois = [];
+      Object.keys(champs).forEach(function (k) {
+        var v = champs[k].value.trim();
+        if (v !== '' && /^\d{1,9}$/.test(v) && (!res[k] || Number(v) !== res[k].n)) envois.push(rpc('asso_reseau_noter', { p_asso: asso, p_reseau: k, p_abonnes: Number(v) }));
+      });
+      Promise.all(envois).then(charger).catch(function () { ok.disabled = false; });
+    });
+    ch.appendChild(c);
+    return f;
+  };
 
   var afficher = function (d) {
     vider(racine);
@@ -155,7 +225,9 @@
     ch.appendChild(chiffre('venue', 'valider', txt('venue'), taux, d.inscrits_passes ? txt('venue_s').replace('%v', nombre(d.venus)).replace('%i', nombre(d.inscrits_passes)) : txt('venue_vide'), 'bureau'));
     if (d.tresorier && d.solde != null) ch.appendChild(chiffre('solde', 'calcul', txt('solde'), eur(d.solde), '', 'tresor'));
     if (d.sponsors_signes > 0) ch.appendChild(chiffre('sponsors', 'cle', txt('sponsors'), eur(d.sponsors_signes), d.sponsors_en_cours ? txt('sponsors_s').replace('%n', d.sponsors_en_cours) : '', 'bureau'));
+    var formRes = RES && (RES.instagram || RES.linkedin || (RES.comptes || {}).instagram || (RES.comptes || {}).linkedin) ? carteReseaux(RES, ch) : null;
     racine.appendChild(ch);
+    if (formRes) racine.appendChild(formRes);
 
     // 2. À faire
     var bloc = el('section', 'tb-bloc');
@@ -213,12 +285,20 @@
       if (e.attente > 0) tags.appendChild(el('span', 'tb-tag', txt('attente').replace('%n', e.attente)));
       if (tags.firstChild) corps.appendChild(tags);
       li.appendChild(corps);
+      var act = el('div', 'tb-evt-act');
       if (e.admission === 'validation') {
         var dm = el('button', 'btn small tb-demandes pi pi-valider' + (e.demandes > 0 ? ' primary' : ''), e.demandes > 0 ? txt('demandes').replace('%n', e.demandes) : txt('demandes_0'));
         dm.type = 'button';
         dm.addEventListener('click', function () { ouvrirDemandes(e); });
-        li.appendChild(dm);
+        act.appendChild(dm);
       }
+      if (e.places != null) {
+        var ins = el('button', 'btn small tb-inscrits pi pi-ajout-personne', txt('inscrits'));
+        ins.type = 'button';
+        ins.addEventListener('click', function () { ouvrirInscrits(e); });
+        act.appendChild(ins);
+      }
+      if (act.firstChild) li.appendChild(act);
       ue.appendChild(li);
     });
     if (!ue.firstChild) ue.appendChild(el('li', 'tb-rien', txt('aucun_evt')));
@@ -230,7 +310,9 @@
   var charger = function () {
     if (!asso) return;
     if (!racine.firstChild) racine.appendChild(el('p', 'tr-vide', '…'));
-    rpc('asso_tableau', { p_asso: asso }).then(function (d) {
+    Promise.all([rpc('asso_tableau', { p_asso: asso }), rpc('asso_reseaux', { p_asso: asso }).catch(function () { return null; })]).then(function (r) {
+      var d = r[0];
+      RES = r[1];
       if (!d) throw new Error('vide');
       if (DEMO && demoDemandes) {
         var att = demoDemandes.liste.filter(function (x) { return x.statut === 'attente'; }).length;

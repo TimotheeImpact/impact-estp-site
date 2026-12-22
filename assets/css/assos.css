@@ -669,7 +669,10 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 
 /* ---------- Tableau de bord du bureau (Timo, 22 déc., assets/js/tableau.js) ---------- */
 .tb { display: grid; gap: 22px; }
-.tb-chiffres { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.tb-chiffres { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; scrollbar-width: thin; }
+.tb-chiffres > .tb-chiffre { flex: 1 1 0; min-width: 128px; scroll-snap-align: start; }
+.tb-chiffres > .tb-c-vues { flex-grow: 1.6; min-width: 190px; }
+.tb-chiffres > .tb-c-reseaux { flex-grow: 1.3; min-width: 168px; }
 .tb-chiffre { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px 12px 12px 17px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; text-align: left; font: inherit; color: inherit; }
 button.tb-chiffre { cursor: pointer; }
 button.tb-chiffre:hover { border-color: var(--brand); }
@@ -682,7 +685,6 @@ button.tb-chiffre:hover { border-color: var(--brand); }
 .tb-c-t { font-size: 0.8rem; color: var(--ink-soft); }
 .tb-c-n { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .tb-c-s { font-size: 0.8rem; color: var(--ink-soft); }
-.tb-c-vues { grid-column: span 2; }
 .tb-tendance { position: absolute; top: 10px; right: 12px; font-size: 0.78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
 .tb-hausse { color: #1f7a45; background: rgba(31, 157, 85, 0.12); }
 .tb-baisse { color: var(--danger); background: rgba(180, 35, 24, 0.1); }
@@ -726,12 +728,28 @@ button.tb-chiffre:hover { border-color: var(--brand); }
 .tb-demandes { flex: 0 0 auto; }
 .tb-note { margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
 .ae-gc-tag-valide { border-color: var(--accent, #2d6cdf); color: var(--accent, #2d6cdf); }
+/* Réseaux (SQL 46) et boutons des évènements */
+.tb-c-reseaux::before { background: #d6458e; }
+.tb-c-edit { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; min-height: 0; }
+.tb-res { display: grid; gap: 2px; margin-top: 2px; font-size: 0.8rem; }
+.tb-res-l { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.tb-res-nom { color: var(--ink-soft); min-width: 62px; }
+.tb-res-n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tb-res-e { font-size: 0.72rem; font-weight: 700; padding: 0 6px; border-radius: 999px; }
+.tb-res-f { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: var(--radius); }
+.tb-res-f[hidden] { display: none; }
+.tb-res-f-t { flex: 1 1 100%; margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+.tb-res-champ { display: grid; gap: 4px; font-size: 0.8rem; color: var(--ink-soft); }
+.tb-res-champ input { width: 9em; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font: inherit; }
+.tb-evt-act { flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 @media (max-width: 600px) {
-  .tb-chiffres { grid-template-columns: 1fr 1fr; }
-  .tb-c-vues { grid-column: 1 / -1; }
+  .tb-chiffres { margin: 0 -16px; padding: 0 16px 4px; }
+  .tb-chiffres > .tb-chiffre { flex: 0 0 auto; width: 42%; min-width: 0; }
+  .tb-chiffres > .tb-c-vues { width: 72%; }
+  .tb-chiffres > .tb-c-reseaux { width: 58%; }
   .tb-c-n { font-size: 1.45rem; }
   .tb-evt { flex-wrap: wrap; }
-  .tb-demandes { margin-left: 58px; }
+  .tb-evt-act { flex: 1 1 100%; justify-content: flex-start; margin-left: 58px; }
 }
 /* Fiche : sur téléphone, « S'inscrire » / « Demande envoyée » passe sous le texte de l'évènement. */
 @media (max-width: 600px) {

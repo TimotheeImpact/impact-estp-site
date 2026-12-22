@@ -433,7 +433,7 @@
   var demande = function (e, x, boite, peindre, reste, limite) {
     if (x.demande === 'attente') {
       boite.appendChild(pastille('horloge', txt('demande_envoyee'), txt('validation_aide'), 'billet-demande'));
-      var q = el('button', 'billet-attente-quitter', txt('demande_annuler'));
+      var q = el('button', 'btn small billet-demande-annuler pi pi-annuler', txt('demande_annuler'));
       q.type = 'button';
       q.addEventListener('click', function () {
         q.disabled = true;
@@ -561,12 +561,19 @@
   /* ---------- Côté élève : mes billets à venir (en tête de l'agenda) ---------- */
   var mesBillets = function (zone) {
     if (!zone || !session()) return;
-    billetsApi('/rest/v1/assos_billets?select=code,montant,evenement_id,scanne_le,assos_evenements(id,titre,debut,fin,lieu,asso_id)&order=cree_le.desc&limit=30').then(function (l) {
+    Promise.all([
+      billetsApi('/rest/v1/assos_billets?select=code,montant,evenement_id,scanne_le,assos_evenements(id,titre,debut,fin,lieu,asso_id)&order=cree_le.desc&limit=30'),
+      // Demandes en attente de validation (SQL 44) : l'élève peut les annuler d'ici, en cas d'erreur.
+      billetsApi('/rest/v1/assos_candidatures?select=evenement_id,statut,assos_evenements(id,titre,debut,fin)&statut=eq.attente&limit=30').catch(function () { return []; })
+    ]).then(function (r) {
+      var l = r[0];
       var maintenant = Date.now();
       var futurs = (l || []).filter(function (b) { var e = b.assos_evenements; return e && new Date(e.fin).getTime() > maintenant; });
       futurs.sort(function (x, y) { return new Date(x.assos_evenements.debut) - new Date(y.assos_evenements.debut); });
+      var dem = (r[1] || []).filter(function (c) { var e = c.assos_evenements; return e && new Date(e.fin).getTime() > maintenant; });
       vider(zone);
-      if (!futurs.length) { zone.hidden = true; return; }
+      if (!futurs.length && !dem.length) { zone.hidden = true; return; }
+      if (!futurs.length) { mesDemandes(zone, dem); zone.hidden = false; return; }
       zone.appendChild(el('h3', 'billets-miens-t', txt('mes_billets')));
       var ul = el('ul', 'billets-liste');
       futurs.forEach(function (b) {
@@ -584,8 +591,36 @@
         ul.appendChild(li);
       });
       zone.appendChild(ul);
+      if (dem.length) mesDemandes(zone, dem);
       zone.hidden = false;
     }).catch(function () { zone.hidden = true; });
+  };
+  var mesDemandes = function (zone, dem) {
+    zone.appendChild(el('h3', 'billets-miens-t', txt('mes_demandes')));
+    var ul = el('ul', 'billets-liste');
+    dem.forEach(function (c) {
+      var e = c.assos_evenements;
+      var li = el('li', 'billet-ligne billet-ligne-demande');
+      var tx = el('span', 'billet-ligne-btn');
+      tx.appendChild(ico('horloge'));
+      var t = el('span', 'billet-ligne-tx');
+      t.appendChild(el('span', 'billet-ligne-t', e.titre));
+      t.appendChild(el('span', 'billet-ligne-q', quand(e.debut) + ' · ' + txt('demande_envoyee')));
+      tx.appendChild(t);
+      var a = boutonIco('non', txt('demande_annuler'), 'billet-demande-x');
+      tx.appendChild(a);
+      li.appendChild(tx);
+      a.addEventListener('click', function () {
+        a.disabled = true;
+        api('/rest/v1/assos_candidatures?evenement_id=eq.' + encodeURIComponent(e.id), { method: 'DELETE' }).then(function () {
+          delete cache[e.id];
+          li.parentNode.removeChild(li);
+          if (!ul.firstChild) { var h = ul.previousSibling; if (h) h.parentNode.removeChild(h); ul.parentNode.removeChild(ul); if (!zone.firstChild) zone.hidden = true; }
+        }).catch(function () { a.disabled = false; });
+      });
+      ul.appendChild(li);
+    });
+    zone.appendChild(ul);
   };
 
   /* ---------- Avis après l'évènement (SQL 45) ----------
@@ -754,48 +789,121 @@
   };
 
   /* ---------- Côté asso : compteur, liste des inscrits, scan à l'entrée ---------- */
-  var liste = function (e) {
-    var boite = dialogue('billet-dlg-large');
+  // Le bureau voit les inscrits, en retire un (deux touches) ou en ajoute un par son adresse (SQL 46).
+  // apres() est appelée à la fermeture si quelque chose a changé (compteurs).
+  var liste = function (e, apres) {
+    var boite = dialogue('billet-dlg-large billet-dlg-inscrits');
     boite.appendChild(el('h3', 'billet-t', e.titre));
     var compte = el('p', 'billet-q', '…');
     boite.appendChild(compte);
-    var ul = el('ul', 'billets-inscrits');
+    var D = e.demo;
+    var f = el('form', 'in-ajout');
+    f.noValidate = true;
+    var mail = el('input', 'in-mail');
+    mail.type = 'email'; mail.maxLength = 200; mail.autocomplete = 'off';
+    mail.placeholder = txt('in_mail'); mail.setAttribute('aria-label', txt('in_mail'));
+    var ajout = el('button', 'btn small primary pi pi-ajout-personne', txt('in_ajouter'));
+    ajout.type = 'submit';
+    f.appendChild(mail); f.appendChild(ajout);
+    boite.appendChild(f);
+    var msg = el('p', 'in-msg');
+    msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+    boite.appendChild(msg);
+    var ul = el('ul', 'in-liste');
     boite.appendChild(ul);
-    ouvrir();
-    rpc('asso_billets', { p_evt: e.id }).then(function (l) {
-      l = l || [];
-      var entres = l.filter(function (x) { return x.scanne_le; }).length;
-      compte.textContent = txt('entres').replace('%e', entres).replace('%n', l.length);
-      if (!l.length) ul.appendChild(el('li', 'billet-q', txt('aucun')));
-      l.forEach(function (x) {
-        var li = el('li', x.scanne_le ? 'entre' : '', (x.prenom || '?') + (x.nom ? ' ' + x.nom + '.' : ''));
-        if (x.montant) li.appendChild(el('span', 'billet-paye-mini', prixTxt(x.montant / 100)));
-        if (x.scanne_le) li.appendChild(el('span', 'billet-ok-mini', '✓'));
-        ul.appendChild(li);
-      });
-      // Questions à l'inscription (SQL 45) : les réponses de chacun, et un export pour le bureau.
-      return reponsesDe(e).then(function (R) {
-        if (!R.qs.length || !R.l.length) return;
-        var d = el('details', 'bq-details');
-        d.appendChild(el('summary', '', txt('reponses') + ' · ' + R.l.length));
-        var ur = el('ul', 'bq-liste');
-        R.l.forEach(function (x) {
-          var li = el('li', 'bq-ligne');
-          var t = el('p', 'bq-nom', ((x.prenom || '') + ' ' + (x.nom || '')).trim() || '?');
-          t.appendChild(el('span', 'ae-gc-tag', txt('etat_' + x.etat)));
-          li.appendChild(t);
-          li.appendChild(blocReponses(R.qs, x.reponses));
-          ur.appendChild(li);
+    var bas = el('div', 'in-bas');
+    boite.appendChild(bas);
+    var change = false;
+    dlg.arret = function () { if (change && apres) apres(); };
+    var dire = function (t, ok) { msg.textContent = t; msg.classList.toggle('in-msg-ok', !!ok); };
+    var nomDe = function (x) { return ((x.prenom || '') + ' ' + (x.nom || '')).trim() || '?'; };
+    var retirer = function (x, b) {
+      if (b.getAttribute('data-ok') !== '1') {
+        b.setAttribute('data-ok', '1');
+        b.classList.add('in-confirmer');
+        b.textContent = txt('in_retirer') + ' ?';
+        setTimeout(function () {
+          if (!b.isConnected || b.disabled) return;
+          b.removeAttribute('data-ok'); b.classList.remove('in-confirmer'); vider(b); b.appendChild(ico('non'));
+        }, 4000);
+        return;
+      }
+      b.disabled = true;
+      (D ? Promise.resolve(D.inscrits.splice(D.inscrits.indexOf(x), 1))
+        : rpc('billet_retirer', { p_evt: e.id, p_etudiant: x.etudiant_id })).then(function () {
+        change = true; delete cache[e.id];
+        dire(txt('in_retire').replace('%n', x.prenom || nomDe(x)), true);
+        charger();
+      }).catch(function (er) { b.disabled = false; dire(/paye/.test(er && er.message) ? txt('in_paye') : txt('erreur')); });
+    };
+    var reponsesFaites = false;
+    var charger = function () {
+      (D ? Promise.resolve(D.inscrits.slice())
+        : rpc('asso_inscrits', { p_evt: e.id }).catch(function () { return rpc('asso_billets', { p_evt: e.id }); })).then(function (l) {
+        l = l || [];
+        vider(ul);
+        var entres = l.filter(function (x) { return x.scanne_le; }).length;
+        compte.textContent = (e.places != null ? txt('in_compte').replace('%n', l.length).replace('%p', e.places) : l.length + '')
+          + (entres ? ' · ' + txt('entres').replace('%e', entres).replace('%n', l.length) : '');
+        if (!l.length) ul.appendChild(el('li', 'billet-q', txt('aucun')));
+        l.forEach(function (x) {
+          var li = el('li', 'in-ligne' + (x.scanne_le ? ' in-entre' : ''));
+          var tx = el('span', 'dm-tx');
+          tx.appendChild(el('span', 'dm-nom', nomDe(x)));
+          var meta = el('span', 'dm-meta');
+          var m = [x.annee, x.specialite].filter(Boolean).join(' · ');
+          if (m) meta.appendChild(el('span', '', m));
+          if (x.montant) meta.appendChild(el('span', 'in-tag in-tag-paye', prixTxt(x.montant / 100)));
+          if (x.scanne_le) meta.appendChild(el('span', 'in-tag in-tag-entre', txt('in_entre')));
+          if (meta.firstChild) tx.appendChild(meta);
+          li.appendChild(tx);
+          if (x.etudiant_id && !x.montant) {
+            var r = boutonIco('non', txt('in_retirer'), 'in-retirer');
+            r.addEventListener('click', function () { retirer(x, r); });
+            li.appendChild(r);
+          } else if (x.montant) li.setAttribute('title', txt('in_paye'));
+          ul.appendChild(li);
         });
-        d.appendChild(ur);
-        var a = el('a', 'btn small pi pi-telecharger', txt('exporter'));
-        var lignes = [['Prénom', 'Nom', '—'].concat(R.qs)].concat(R.l.map(function (x) { return [x.prenom, x.nom, txt('etat_' + x.etat)].concat(R.qs.map(function (q, i) { return (x.reponses || [])[i] || ''; })); }));
-        try { a.href = URL.createObjectURL(new Blob([csv(lignes)], { type: 'text/csv;charset=utf-8' })); } catch (er) { /* rien */ }
-        a.download = (String(e.titre || 'inscrits').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'inscrits') + '-reponses.csv';
-        d.appendChild(el('p', 'bq-bas')).appendChild(a);
-        boite.appendChild(d);
-      });
-    }).catch(function () { compte.textContent = txt('erreur'); });
+        if (reponsesFaites || D) return null;
+        reponsesFaites = true;
+        // Questions à l'inscription (SQL 45) : les réponses de chacun, et un export pour le bureau.
+        return reponsesDe(e).then(function (R) {
+          if (!R.qs.length || !R.l.length) return;
+          var d = el('details', 'bq-details');
+          d.appendChild(el('summary', '', txt('reponses') + ' · ' + R.l.length));
+          var ur = el('ul', 'bq-liste');
+          R.l.forEach(function (x) {
+            var li = el('li', 'bq-ligne');
+            var t = el('p', 'bq-nom', ((x.prenom || '') + ' ' + (x.nom || '')).trim() || '?');
+            t.appendChild(el('span', 'ae-gc-tag', txt('etat_' + x.etat)));
+            li.appendChild(t);
+            li.appendChild(blocReponses(R.qs, x.reponses));
+            ur.appendChild(li);
+          });
+          d.appendChild(ur);
+          var a = el('a', 'btn small pi pi-telecharger', txt('exporter'));
+          var lignes = [['Prénom', 'Nom', '—'].concat(R.qs)].concat(R.l.map(function (x) { return [x.prenom, x.nom, txt('etat_' + x.etat)].concat(R.qs.map(function (q, i) { return (x.reponses || [])[i] || ''; })); }));
+          try { a.href = URL.createObjectURL(new Blob([csv(lignes)], { type: 'text/csv;charset=utf-8' })); } catch (er) { /* rien */ }
+          a.download = (String(e.titre || 'inscrits').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'inscrits') + '-reponses.csv';
+          d.appendChild(el('p', 'bq-bas')).appendChild(a);
+          bas.appendChild(d);
+        });
+      }).catch(function () { compte.textContent = txt('erreur'); });
+    };
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = mail.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { dire(txt('in_mail_ko')); mail.focus(); return; }
+      ajout.disabled = true; dire('');
+      (D ? Promise.resolve('ajoute').then(function (r) { D.inscrits.push({ etudiant_id: 'n' + Date.now(), prenom: v.split('@')[0].split('.')[0], nom: '' }); return r; })
+        : rpc('billet_ajouter', { p_evt: e.id, p_email: v })).then(function (r) {
+        ajout.disabled = false;
+        if (r === 'ajoute') { change = true; delete cache[e.id]; mail.value = ''; dire(txt('in_ajoute'), true); charger(); }
+        else dire(r === 'deja' ? txt('in_deja') : txt('in_inconnu'));
+      }).catch(function (er) { ajout.disabled = false; dire(/complet/.test(er && er.message) ? txt('dm_complet') : txt('erreur')); });
+    });
+    ouvrir();
+    charger();
   };
 
   var scanner = function (e) {
@@ -978,7 +1086,7 @@
     var s = boutonIco('scan', txt('scanner'), 'primary');
     s.addEventListener('click', function () { scanner(e); });
     var l = boutonIco('liste', txt('inscrits'), '');
-    l.addEventListener('click', function () { liste(e); });
+    l.addEventListener('click', function () { liste(e, function () { info(e.id).then(function (x) { if (x) n.textContent = x.pris + ' / ' + x.places; }); }); });
     boite.appendChild(n);
     // Le bureau valide les inscriptions : bouton « Demandes » avec leur nombre.
     if (e.admission === 'validation') {
@@ -1057,7 +1165,7 @@
     return b;
   };
 
-  window.ImpactBillets = { boutons: boutons, gestion: gestion, candidatures: candidatures, mesBillets: mesBillets, prix: prixTxt, calendrier: calendrier, voirAvis: voirAvis, donnerAvis: donnerAvis };
+  window.ImpactBillets = { boutons: boutons, gestion: gestion, candidatures: candidatures, liste: liste, mesBillets: mesBillets, prix: prixTxt, calendrier: calendrier, voirAvis: voirAvis, donnerAvis: donnerAvis };
 
   // En tête de l'agenda : les billets à venir.
   var zone = document.getElementById('billets-miens');
