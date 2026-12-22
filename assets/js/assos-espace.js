@@ -1582,7 +1582,8 @@
         tete.appendChild(el('span', 'ae-membre-nom', m.nom + (m.moi ? ' (' + txt('moi') + ')' : '')));
         if (m.admin) tete.appendChild(el('span', 'ae-tag ae-tag-p', txt('admin')));
         li.appendChild(tete);
-        if (admin || m.moi) {
+        // Seul l'admin change les rôles : le rôle « trésorier » ouvre la trésorerie (SQL 42).
+        if (admin) {
           var r = choixRole(m.titre || '', txt('role') + ' · ' + m.nom);
           var garder = function () {
             var v = r.get();

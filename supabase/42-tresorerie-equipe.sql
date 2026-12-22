@@ -133,7 +133,7 @@ create policy "tresorerie depot equipe" on storage.objects for insert to authent
   with check (bucket_id = 'tresorerie' and (select public.est_membre_asso((storage.foldername(name))[1])));
 drop policy if exists "tresorerie retrait equipe" on storage.objects;
 create policy "tresorerie retrait equipe" on storage.objects for delete to authenticated
-  using (bucket_id = 'tresorerie' and (select public.est_membre_asso((storage.foldername(name))[1])));
+  using (bucket_id = 'tresorerie' and (select public.est_tresorier_asso((storage.foldername(name))[1])));
 
 -- ============================================================
 -- 6. Équipe (Timo, 22 déc) : l'admin nomme ses camarades et leur rôle ; un élève peut demander un rôle, l'admin valide.
@@ -229,3 +229,25 @@ end $$;
 
 revoke all on function public.asso_role_demander(text, text), public.asso_roles_demandes(text), public.asso_role_traiter(text, uuid, boolean), public.asso_ajouter(text, text, text) from public, anon;
 grant execute on function public.asso_role_demander(text, text), public.asso_roles_demandes(text), public.asso_role_traiter(text, uuid, boolean), public.asso_ajouter(text, text, text), public.asso_equipe(text) to authenticated;
+
+-- 7. Sécurité : le rôle donne l'accès à la trésorerie, donc seul un admin de la page peut changer un rôle
+--    (avant : un membre pouvait changer son propre titre). Un membre peut toujours quitter l'asso.
+create or replace function public.asso_membre(p_asso text, p_membre uuid, p_titre text default null, p_admin boolean default null, p_retirer boolean default false)
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_admins int;
+begin
+  if not public.est_admin_asso(p_asso) then raise exception 'reserve aux admins'; end if;
+  if not exists (select 1 from public.assos_membres where asso_id = p_asso and membre_id = p_membre) then raise exception 'membre inconnu'; end if;
+  select count(*) into v_admins from public.assos_membres where asso_id = p_asso and admin;
+  if (p_retirer or p_admin is false) and v_admins < 2
+     and exists (select 1 from public.assos_membres where asso_id = p_asso and membre_id = p_membre and admin) then
+    raise exception 'dernier admin';
+  end if;
+  if p_retirer then delete from public.assos_membres where asso_id = p_asso and membre_id = p_membre; return; end if;
+  update public.assos_membres set
+    titre = coalesce(nullif(left(btrim(p_titre), 40), ''), case when p_titre is not null then null else titre end),
+    admin = coalesce(p_admin, admin)
+  where asso_id = p_asso and membre_id = p_membre;
+end $$;
+revoke all on function public.asso_membre(text, uuid, text, boolean, boolean) from public, anon;
+grant execute on function public.asso_membre(text, uuid, text, boolean, boolean) to authenticated;
