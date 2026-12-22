@@ -1116,19 +1116,26 @@
   };
   // Simulateur de frais (carte dans l'appli / HelloAsso) : estimation, le vrai calcul est fait par la fonction paiements.
   var simFrais = function () {
-    var d = $('ae-frais'), inp = $('ae-frais-prix');
-    if (!d || !inp || d.getAttribute('data-ok')) return;
+    var d = $('ae-frais'), inp = $('ae-frais-prix'), nbi = $('ae-frais-nb');
+    if (!d || !inp || !nbi || d.getAttribute('data-ok')) return;
     d.setAttribute('data-ok', '1');
-    var pc = Number(d.getAttribute('data-pc')) || 3;
+    var pc = Number(d.getAttribute('data-pc'));
+    if (!(pc >= 0)) pc = 1.5;
     var eur = function (c) { return (c / 100).toLocaleString(document.documentElement.lang || 'fr', { style: 'currency', currency: 'EUR' }); };
+    var nombre = function (x, max) { return Math.min(max, Math.max(0, Number(String(x).replace(',', '.')) || 0)); };
     var maj = function () {
-      var p = Math.round(Math.min(1000, Math.max(0, Number(String(inp.value).replace(',', '.')) || 0)) * 100);
+      var p = Math.round(nombre(inp.value, 1000) * 100);
+      var n = Math.max(1, Math.round(nombre(nbi.value, 100000)));
+      // Par billet (en centimes), comme la fonction paiements ; puis multiplié par le nombre de billets.
       var st = p ? Math.round(p * 0.015 + 25) : 0;
       var im = Math.max(0, Math.min(Math.round(p * pc / 100), Math.floor(p / 2)));
-      var v = { paie: p, stripe: st, impact: im, asso: Math.max(0, p - st - im), zero: 0 };
+      var v = { paie: p * n, stripe: st * n, impact: im * n, asso: Math.max(0, p - st - im) * n, zero: 0 };
       d.querySelectorAll('[data-f]').forEach(function (td) { td.textContent = eur(v[td.getAttribute('data-f')]); });
+      $('ae-frais-total-titre').textContent = txt('frais_total').replace('%n%', n.toLocaleString(document.documentElement.lang || 'fr'));
+      $('ae-frais-diff').textContent = txt('frais_diff').replace('%d%', eur(v.paie - v.asso));
     };
     inp.addEventListener('input', maj);
+    nbi.addEventListener('input', maj);
     maj();
   };
   var chargerStripe = function () {

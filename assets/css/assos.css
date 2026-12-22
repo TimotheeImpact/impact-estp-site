@@ -493,7 +493,10 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 /* Simulateur de frais billetterie (22 déc.) */
 .ae-frais { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line, rgba(127,127,127,.3)); border-radius: 14px; font-size: 0.9rem; }
 .ae-frais summary { cursor: pointer; font-weight: 600; }
-.ae-frais-prix { display: flex; align-items: center; gap: 10px; margin: 12px 0 8px; }
+.ae-frais-champs { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 8px; }
+.ae-frais-prix { display: flex; align-items: center; gap: 10px; }
+.ae-frais-total-titre { margin: 4px 0; font-weight: 600; }
+.ae-frais-diff { margin: 8px 0 0; font-weight: 600; }
 .ae-frais-prix input { width: 7em; }
 .ae-frais-tab { width: 100%; border-collapse: collapse; }
 .ae-frais-tab th, .ae-frais-tab td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line, rgba(127,127,127,.2)); }

@@ -146,26 +146,32 @@
       <p class="ae-stripe" id="ae-stripe" hidden></p>
       {%- if site.paiements_stripe %}
       {%- comment -%} Transparence sur les frais (Timo, 22 déc.) : simulateur carte dans l'appli / HelloAsso. {%- endcomment %}
-      {%- assign pc = site.billetterie_frais_pourcent | default: 3 | append: "" %}
+      {%- assign pc = site.billetterie_frais_pourcent | default: 1.5 | append: "" %}
+      {%- assign pc_aff = pc %}
+      {%- unless page.lang == "en" or page.lang == "hi" %}{% assign pc_aff = pc | replace: ".", "," %}{% endunless %}
       <details class="ae-frais" id="ae-frais" data-pc="{{ pc }}">
         <summary class="pi pi-carte">{{ a.frais_titre }}</summary>
-        <label class="ae-frais-prix">{{ a.frais_prix }} <input type="number" id="ae-frais-prix" min="0" max="1000" step="0.5" value="5" inputmode="decimal"></label>
+        <div class="ae-frais-champs">
+          <label class="ae-frais-prix">{{ a.frais_prix }} <input type="number" id="ae-frais-prix" min="0" max="1000" step="0.5" value="5" inputmode="decimal"></label>
+          <label class="ae-frais-prix">{{ a.frais_nb }} <input type="number" id="ae-frais-nb" min="1" max="100000" step="1" value="100" inputmode="numeric"></label>
+        </div>
+        <p class="ae-frais-total-titre" id="ae-frais-total-titre"></p>
         <table class="ae-frais-tab">
           <thead><tr><th scope="col"></th><th scope="col">{{ a.frais_col_impact }}</th><th scope="col">{{ a.frais_col_ha }}</th></tr></thead>
           <tbody>
             <tr><th scope="row">{{ a.frais_paie }}</th><td data-f="paie"></td><td data-f="paie"></td></tr>
             <tr><th scope="row">{{ a.frais_stripe }}</th><td data-f="stripe"></td><td data-f="zero"></td></tr>
-            <tr><th scope="row">{{ a.frais_impact | replace: "%pc%", pc }}</th><td data-f="impact"></td><td data-f="zero"></td></tr>
+            <tr><th scope="row">{{ a.frais_impact | replace: "%pc%", pc_aff }}</th><td data-f="impact"></td><td data-f="zero"></td></tr>
             <tr class="ae-frais-total"><th scope="row">{{ a.frais_recoit }}</th><td data-f="asso"></td><td data-f="paie"></td></tr>
           </tbody>
         </table>
+        <p class="ae-frais-diff" id="ae-frais-diff"></p>
         <p class="ae-petit">{{ a.frais_estim }}</p>
         <ul class="ae-frais-x">
           <li>{{ a.frais_x_stripe }}</li>
-          <li>{{ a.frais_x_impact | replace: "%pc%", pc }}</li>
+          <li>{{ a.frais_x_impact | replace: "%pc%", pc_aff }}</li>
           <li>{{ a.frais_x_argent }}</li>
           <li>{{ a.frais_x_ha }}</li>
-          <li>{{ a.frais_x_choix }}</li>
         </ul>
       </details>
       {%- endif %}
