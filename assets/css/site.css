@@ -2295,13 +2295,13 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .assistant-msg.attente .assistant-texte { display: flex; align-items: center; gap: 10px; width: fit-content; animation: none; }
 .assistant-msg.attente .assistant-texte::before { content: ""; flex: none; width: 38px; height: 44px; background: url("../img/bati.svg") center / contain no-repeat; transform-origin: 50% 100%; animation: bati-cherche 0.9s ease-in-out infinite; }
 .assistant-msg.attente .assistant-texte p { margin: 0; }
-/* Dessin de chantier en fond du chat, tiré au hasard à chaque ouverture (assistant.js). */
-.assistant-chat[class*="fond-"] { background-repeat: no-repeat; background-position: 50% 0; background-size: min(92%, 360px) auto; }
-.assistant-chat.fond-1 { background-image: url("../img/chat-fonds/1.svg"); }
-.assistant-chat.fond-2 { background-image: url("../img/chat-fonds/2.svg"); }
-.assistant-chat.fond-3 { background-image: url("../img/chat-fonds/3.svg"); }
-.assistant-chat.fond-4 { background-image: url("../img/chat-fonds/4.svg"); }
-.assistant-chat.fond-5 { background-image: url("../img/chat-fonds/5.svg"); }
+/* Dessin de chantier en fond du chat, tiré au hasard à chaque ouverture (assistant.js). Illustrations Figma (22 déc.), transparence 32 % déjà dans le WebP. */
+.assistant-chat[class*="fond-"] { background-repeat: no-repeat; background-position: 50% 40%; background-size: min(94%, 420px) auto; }
+.assistant-chat.fond-1 { background-image: url("../img/chat-fonds/1.webp"); }
+.assistant-chat.fond-2 { background-image: url("../img/chat-fonds/2.webp"); }
+.assistant-chat.fond-3 { background-image: url("../img/chat-fonds/3.webp"); }
+.assistant-chat.fond-4 { background-image: url("../img/chat-fonds/4.webp"); }
+.assistant-chat.fond-5 { background-image: url("../img/chat-fonds/5.webp"); }
 @keyframes bati-cherche { 0%, 100% { transform: rotate(-6deg); } 50% { transform: translateY(-3px) rotate(6deg); } }
 @media (prefers-reduced-motion: reduce) { .assistant-msg.attente .assistant-texte::before { animation: none; } }
 @keyframes assistant-entre { from { opacity: 0; transform: translateY(6px); } }
