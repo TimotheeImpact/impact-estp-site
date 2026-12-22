@@ -1141,6 +1141,12 @@
     inp.addEventListener('input', maj);
     nbi.addEventListener('input', maj);
     maj();
+    var bt = $('ae-frais-btn');
+    if (bt) bt.addEventListener('click', function () {
+      d.hidden = !d.hidden;
+      bt.setAttribute('aria-expanded', d.hidden ? 'false' : 'true');
+      if (!d.hidden) inp.focus();
+    });
   };
   var chargerStripe = function () {
     var z = $('ae-stripe');

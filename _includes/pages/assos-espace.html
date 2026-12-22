@@ -143,14 +143,19 @@
 
     <section class="ae-panneau" data-panneau="evts" role="tabpanel" hidden>
       {%- comment -%} Nouvel évènement : assistant plein écran, une question par écran (Timo, 15 déc.). {%- endcomment %}
-      <p class="ae-stripe" id="ae-stripe" hidden></p>
+      {%- comment -%} Les 2 boutons (Stripe, simulateur) en haut à droite (Timo, 22 déc.). {%- endcomment %}
+      <div class="ae-paie-barre">
+        <p class="ae-stripe" id="ae-stripe" hidden></p>
+        {%- if site.paiements_stripe %}
+        <button type="button" class="btn small pi pi-calcul" id="ae-frais-btn" aria-expanded="false" aria-controls="ae-frais">{{ a.frais_titre }}</button>
+        {%- endif %}
+      </div>
       {%- if site.paiements_stripe %}
       {%- comment -%} Transparence sur les frais (Timo, 22 déc.) : simulateur carte dans l'appli / HelloAsso. {%- endcomment %}
       {%- assign pc = site.billetterie_frais_pourcent | default: 0.8 | append: "" %}
       {%- assign pc_aff = pc %}
       {%- unless page.lang == "en" or page.lang == "hi" %}{% assign pc_aff = pc | replace: ".", "," %}{% endunless %}
-      <details class="ae-frais" id="ae-frais" data-pc="{{ pc }}">
-        <summary class="pi pi-carte">{{ a.frais_titre }}</summary>
+      <div class="ae-frais" id="ae-frais" data-pc="{{ pc }}" hidden>
         <div class="ae-frais-champs">
           <label class="ae-frais-champ"><span>{{ a.frais_prix }}</span><input type="number" id="ae-frais-prix" min="0" max="1000" step="0.5" value="5" inputmode="decimal"></label>
           <label class="ae-frais-champ"><span>{{ a.frais_nb }}</span><input type="number" id="ae-frais-nb" min="1" max="100000" step="1" value="100" inputmode="numeric"></label>
@@ -187,7 +192,7 @@
           <li>{{ a.frais_x_ha }}</li>
         </ul>
         <p class="ae-petit"><a href="{{ p | append: '/conditions-billetterie/' | relative_url }}">{{ a.frais_conditions }}</a></p>
-      </details>
+      </div>
       {%- endif %}
       <p class="ae-e-ouvrir"><button type="button" class="btn primary" id="ae-e-ouvrir"><span aria-hidden="true">+</span> {{ a.nouvel_evt }}</button></p>
       <dialog class="ae-as" id="ae-as" aria-labelledby="ae-as-titre">
