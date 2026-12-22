@@ -141,6 +141,7 @@
 
     <section class="ae-panneau" data-panneau="evts" role="tabpanel" hidden>
       {%- comment -%} Nouvel évènement : assistant plein écran, une question par écran (Timo, 15 déc.). {%- endcomment %}
+      <p class="ae-stripe" id="ae-stripe" hidden></p>
       <p class="ae-e-ouvrir"><button type="button" class="btn primary" id="ae-e-ouvrir"><span aria-hidden="true">+</span> {{ a.nouvel_evt }}</button></p>
       <dialog class="ae-as" id="ae-as" aria-labelledby="ae-as-titre">
         <form class="ae-as-form" id="ae-f-evt" novalidate>
@@ -186,6 +187,7 @@
               <label class="ae-as-champ">{{ a.e_places }}<input type="number" id="ae-e-places" min="1" max="5000" inputmode="numeric"></label>
               <label class="ae-as-champ">{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="0 €"></label>
             </div>
+            <label class="ae-as-champ" id="ae-e-paie-l" hidden>{{ a.e_paiement }}<select id="ae-e-paie"><option value="lien">{{ a.e_paie_lien }}</option><option value="carte">{{ a.e_paie_carte }}</option></select></label>
             <label class="ae-as-champ">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
             <p class="ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>
           </div>

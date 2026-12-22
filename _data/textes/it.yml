@@ -1968,6 +1968,13 @@ assos_espace:
   e_lien: "Link HelloAsso o di iscrizione"
   e_places: "Posti"
   e_prix: "Prezzo (€)"
+  e_paiement: "Pagamento"
+  e_paie_lien: "Link HelloAsso"
+  e_paie_carte: "Carta nell'app"
+  stripe_activer: "Attiva il pagamento con carta"
+  stripe_attente: "Completa l'iscrizione a Stripe"
+  stripe_ok: "Pagamento con carta attivo"
+  stripe_tableau: "I miei pagamenti (Stripe)"
   helloasso: "Crea la mia biglietteria HelloAsso"
   e_desc: "Descrizione"
   publier: "Pubblica"
@@ -2081,7 +2088,7 @@ types_compte:
   alumni: "Alumni"
   entreprise: "Azienda"
   aria: "Tipo di account"
-billets: {"prendre": "Prendi il tuo posto", "mon_billet": "Il mio biglietto", "complet": "Completo", "reste": "%n posti", "reste1": "1 posto", "payer": "Biglietti", "rendre": "Restituisci il posto", "mes_billets": "I miei biglietti", "scanner": "Scansiona i biglietti", "inscrits": "Iscritti", "entres": "%e / %n entrati", "ok": "Benvenuto", "deja": "Già scansionato", "inconnu": "Biglietto sconosciuto", "autre": "Biglietto di un altro evento", "code": "Codice del biglietto", "valider": "Verifica", "camera_ko": "Fotocamera non disponibile: digita il codice sotto il QR.", "connexion": "Accedi per prendere il tuo posto.", "erreur": "Non ha funzionato. Riprova.", "fermer": "Chiudi", "aucun": "Ancora nessuno.", "montrer": "Mostra questo QR code all'ingresso.", "ha_note": "Pagamento sicuro con HelloAsso, direttamente all'associazione. La conferma arriva via email."}
+billets: {"prendre": "Prendi il tuo posto", "mon_billet": "Il mio biglietto", "complet": "Completo", "reste": "%n posti", "reste1": "1 posto", "payer": "Biglietti", "rendre": "Restituisci il posto", "mes_billets": "I miei biglietti", "scanner": "Scansiona i biglietti", "inscrits": "Iscritti", "entres": "%e / %n entrati", "ok": "Benvenuto", "deja": "Già scansionato", "inconnu": "Biglietto sconosciuto", "autre": "Biglietto di un altro evento", "code": "Codice del biglietto", "valider": "Verifica", "camera_ko": "Fotocamera non disponibile: digita il codice sotto il QR.", "connexion": "Accedi per prendere il tuo posto.", "erreur": "Non ha funzionato. Riprova.", "fermer": "Chiudi", "aucun": "Ancora nessuno.", "montrer": "Mostra questo QR code all'ingresso.", "ha_note": "Pagamento sicuro con HelloAsso, direttamente all'associazione. La conferma arriva via email.", "carte_note": "Pagamento sicuro con Stripe, direttamente all'associazione. Il biglietto compare qui appena pagato.", "paye": "Pagato: ecco il tuo biglietto.", "paye_mini": "pagato"}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

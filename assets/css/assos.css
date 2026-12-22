@@ -436,3 +436,10 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 #ae-r-code { letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
 #ae-r-msg { margin: 12px 0 0; }
 #ae-r-msg:empty { display: none; }
+
+/* Paiement par carte (Stripe, SQL 40) : état du compte Stripe de l'asso, en haut de l'onglet Évènements. */
+.ae-stripe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; font-size: 0.9rem; }
+
+.ae-stripe[hidden] { display: none; }
+
+.ae-stripe-ok { color: #3c8f7c; font-weight: 600; }

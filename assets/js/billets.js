@@ -1,6 +1,7 @@
 /* Billetterie des assos (Timo, 14 déc. 2026). Base : supabase/25-billetterie.sql.
    Gratuit : l'élève prend sa place, reçoit un billet QR (dessiné avec lib/qrcode-1.4.4.js), l'asso le scanne à l'entrée.
    Payant : formulaire HelloAsso de l'asso ouvert dans l'appli (widget), sinon lien vers sa billetterie (l'argent va directement à l'asso).
+   Payant par Impact (SQL 40, 22 déc.) : paiement par carte Stripe intégré à l'appli, sur le compte Stripe de l'asso (fonction « paiements »).
    Utilisé par assos-espace.js (page de l'asso, gestion) et agenda.js (fiche d'un évènement) : window.ImpactBillets.
    Aucun HTML écrit (Trusted Types) : uniquement createElement et textContent. */
 (function () {
@@ -79,6 +80,10 @@
     });
   };
   var rpc = function (nom, args) { return api('/rest/v1/rpc/' + nom, { method: 'POST', body: args || {} }); };
+  // Colonne « montant » (billets payés) : SQL 40 ; tant qu'il n'est pas collé, on relit sans elle.
+  var billetsApi = function (chemin) {
+    return api(chemin).catch(function (er) { if (er.statut !== 400) throw er; return api(chemin.replace(',montant', '')); });
+  };
 
   /* ---------- Places restantes, regroupées en un seul appel ---------- */
   var cache = {}, attente = {}, minuteur = null;
@@ -151,13 +156,15 @@
     return c;
   };
 
-  var voir = function (code, e, apres) {
+  var voir = function (code, e, apres, paye) {
     var boite = dialogue();
+    if (paye === 'neuf') boite.appendChild(el('p', 'billet-paye', txt('paye')));
     if (e && e.asso_nom) boite.appendChild(el('p', 'billet-asso', e.asso_nom));
     boite.appendChild(el('h3', 'billet-t', (e && e.titre) || txt('mon_billet')));
     if (e && e.debut) boite.appendChild(el('p', 'billet-q', quand(e.debut) + (e.lieu ? ' · ' + e.lieu : '')));
     boite.appendChild(dessinerQr('impact-billet:' + code));
     boite.appendChild(el('p', 'billet-code', code.slice(0, 8).toUpperCase()));
+    if (paye) { ouvrir(); return; }   // billet payé : remboursement par l'asso (Stripe), pas dans l'appli
     var rendre = el('button', 'lien-btn billet-rendre', txt('rendre'));
     rendre.type = 'button';
     rendre.addEventListener('click', function () {
@@ -204,6 +211,89 @@
     ouvrir();
   };
 
+  /* ---------- Paiement par carte dans l'appli (Stripe Connect, SQL 40, Timo 22 déc. 2026) ----------
+     La fonction Supabase « paiements » garde la place 35 min et prépare le paiement sur le compte Stripe de l'asso.
+     Le formulaire de carte de Stripe s'affiche dans une fenêtre de l'appli ; Stripe.js n'est chargé qu'au moment de payer. */
+  var STRIPE = !!document.getElementById('billets-stripe');
+  var URL_STRIPE = 'https://js.stripe.com/endive/stripe.js';
+  var STRIPE_OK = /^https:\/\/([a-z0-9-]+\.)*js\.stripe\.com\//;
+  var chargementStripe = null;
+  var chargerStripe = function () {
+    if (window.Stripe) return Promise.resolve(window.Stripe);
+    if (chargementStripe) return chargementStripe;
+    chargementStripe = new Promise(function (ok, ko) {
+      var tt = window.trustedTypes, src = URL_STRIPE;
+      if (tt && tt.createPolicy) {
+        // Stripe.js ajoute lui-même ses scripts : seule une adresse js.stripe.com est acceptée (CSP trusted-types).
+        try { if (!tt.defaultPolicy) tt.createPolicy('default', { createScriptURL: function (u) { return STRIPE_OK.test(u) ? u : null; } }); } catch (er) { /* déjà créée */ }
+        try { src = tt.createPolicy('impact-stripe', { createScriptURL: function (u) { return u === URL_STRIPE ? u : null; } }).createScriptURL(URL_STRIPE); } catch (er) { ko(er); return; }
+      }
+      var sc = document.createElement('script');
+      sc.async = true;
+      sc.onload = function () { if (window.Stripe) ok(window.Stripe); else ko(new Error('stripe')); };
+      sc.onerror = function () { chargementStripe = null; ko(new Error('stripe')); };
+      sc.src = src;
+      document.head.appendChild(sc);
+    });
+    return chargementStripe;
+  };
+  var paiements = function (corps) {
+    return jeton().then(function (s) {
+      if (!s) throw new Error('connexion');
+      return fetch(cfg.url + '/functions/v1/paiements', {
+        method: 'POST', headers: { apikey: cfg.cle, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify(corps)
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error((d && d.erreur) || String(r.status)); return d; });
+    });
+  };
+  var payerCarte = function (e, apres) {
+    var boite = dialogue('billet-dlg-carte');
+    if (e.asso_nom) boite.appendChild(el('p', 'billet-asso', e.asso_nom));
+    boite.appendChild(el('h3', 'billet-t', e.titre || txt('payer')));
+    var zone = el('div', 'billet-carte');
+    var etat = el('p', 'billet-q', '…');
+    etat.setAttribute('role', 'status');
+    zone.appendChild(etat);
+    boite.appendChild(zone);
+    boite.appendChild(el('p', 'billet-q billet-ha-note', txt('carte_note')));
+    var instance = null, fini = false;
+    dlg.arret = function () { if (instance) { try { instance.destroy(); } catch (er) { /* rien */ } instance = null; } if (!fini) apres(); };
+    ouvrir();
+    var erreur = function (er) {
+      etat.textContent = /complet/.test(er && er.message) ? txt('complet') : txt('erreur');
+      if (!etat.parentNode) { vider(zone); zone.appendChild(etat); }
+    };
+    // Juste après le paiement : la fonction crée le billet (le webhook Stripe le fait aussi, au cas où).
+    var confirmer = function (essai) {
+      return paiements({ action: 'confirmer', evt: e.id }).then(function (d) {
+        if (d && d.code) return d.code;
+        if (essai >= 6) throw new Error('attente');
+        return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return confirmer(essai + 1); });
+      });
+    };
+    Promise.all([paiements({ action: 'payer', evt: e.id }), chargerStripe()]).then(function (r) {
+      var d = r[0], S = r[1];
+      if (!d || !d.secret || !d.cle) throw new Error('stripe');
+      var stripe = S(d.cle, { stripeAccount: d.compte });
+      return stripe.createEmbeddedCheckoutPage({
+        fetchClientSecret: function () { return Promise.resolve(d.secret); },
+        onComplete: function () {
+          fini = true;
+          delete cache[e.id];
+          confirmer(0).then(function (code) {
+            apres();
+            voir(code, e, apres, 'neuf');
+          }).catch(function () { apres(); vider(zone); etat.textContent = txt('paye_mini') + ' ✓'; zone.appendChild(etat); });
+        }
+      }).then(function (inst) {
+        instance = inst;
+        vider(zone);
+        inst.mount(zone);
+      });
+    }).catch(erreur);
+  };
+
   /* ---------- Côté élève : boutons d'un évènement ---------- */
   // e : { id, titre, debut, lieu, places, prix, lien, asso_nom }. Renvoie true si la billetterie a pris la main
   // (sinon l'appelant garde son bouton « S'inscrire »).
@@ -240,8 +330,8 @@
         if (x.mien) {
           var b = boutonIco('qr', txt('mon_billet'), 'primary billet-mien');
           b.addEventListener('click', function () {
-            api('/rest/v1/assos_billets?select=code&evenement_id=eq.' + encodeURIComponent(e.id)).then(function (l) {
-              if (l && l[0]) voir(l[0].code, e, function () { peindre(); });
+            billetsApi('/rest/v1/assos_billets?select=code,montant&evenement_id=eq.' + encodeURIComponent(e.id)).then(function (l) {
+              if (l && l[0]) voir(l[0].code, e, function () { peindre(); }, !!l[0].montant);
             }).catch(function () { /* rien */ });
           });
           boite.appendChild(b);
@@ -249,6 +339,26 @@
         }
         var reste = Math.max(0, x.places - x.pris);
         if (!reste) { boite.appendChild(el('span', 'billet-complet', txt('complet'))); return; }
+        if (x.paiement === 'impact') {
+          // Payant par Impact : bouton avec le prix, paiement par carte dans l'appli.
+          var pc = el('button', 'btn primary small btn-billet billet-payer');
+          pc.type = 'button';
+          pc.setAttribute('aria-label', txt('payer') + ' ' + prixTxt(x.prix));
+          pc.appendChild(ico('billet'));
+          pc.appendChild(el('span', '', prixTxt(x.prix)));
+          pc.disabled = !STRIPE;
+          pc.addEventListener('click', function () {
+            if (!session()) {
+              try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); } catch (er) { /* rien */ }
+              window.location.href = PREFIXE + '/mon-profil/';
+              return;
+            }
+            payerCarte(e, function () { delete cache[e.id]; peindre(); });
+          });
+          boite.appendChild(pc);
+          if (reste <= 50) boite.appendChild(el('span', 'billet-reste', reste === 1 ? txt('reste1') : txt('reste').replace('%n', reste)));
+          return;
+        }
         var p = boutonIco('billet', txt('prendre'), 'primary billet-prendre');
         p.addEventListener('click', function () {
           if (!session()) {
@@ -278,7 +388,7 @@
   /* ---------- Côté élève : mes billets à venir (en tête de l'agenda) ---------- */
   var mesBillets = function (zone) {
     if (!zone || !session()) return;
-    api('/rest/v1/assos_billets?select=code,evenement_id,scanne_le,assos_evenements(id,titre,debut,fin,lieu,asso_id)&order=cree_le.desc&limit=30').then(function (l) {
+    billetsApi('/rest/v1/assos_billets?select=code,montant,evenement_id,scanne_le,assos_evenements(id,titre,debut,fin,lieu,asso_id)&order=cree_le.desc&limit=30').then(function (l) {
       var maintenant = Date.now();
       var futurs = (l || []).filter(function (b) { var e = b.assos_evenements; return e && new Date(e.fin).getTime() > maintenant; });
       futurs.sort(function (x, y) { return new Date(x.assos_evenements.debut) - new Date(y.assos_evenements.debut); });
@@ -296,7 +406,7 @@
         tx.appendChild(el('span', 'billet-ligne-t', e.titre));
         tx.appendChild(el('span', 'billet-ligne-q', quand(e.debut)));
         btn.appendChild(tx);
-        btn.addEventListener('click', function () { voir(b.code, e, function () { mesBillets(zone); }); });
+        btn.addEventListener('click', function () { voir(b.code, e, function () { mesBillets(zone); }, !!b.montant); });
         li.appendChild(btn);
         ul.appendChild(li);
       });
@@ -321,6 +431,7 @@
       if (!l.length) ul.appendChild(el('li', 'billet-q', txt('aucun')));
       l.forEach(function (x) {
         var li = el('li', x.scanne_le ? 'entre' : '', (x.prenom || '?') + (x.nom ? ' ' + x.nom + '.' : ''));
+        if (x.montant) li.appendChild(el('span', 'billet-paye-mini', prixTxt(x.montant / 100)));
         if (x.scanne_le) li.appendChild(el('span', 'billet-ok-mini', '✓'));
         ul.appendChild(li);
       });
