@@ -2,9 +2,9 @@
 // Chaque asso a SON compte Stripe : l'élève paie l'asso directement (« direct charge »), Impact prend seulement ses frais
 // de service (application_fee). Impact n'a jamais l'argent des billets sur son compte.
 //
-//   POST {action:"compte", asso, langue}  (admin de l'asso) : crée le compte Stripe de l'asso si besoin, renvoie le lien
+//   POST {action:"compte", asso, langue}  (admin ou trésorier) : crée le compte Stripe de l'asso si besoin, renvoie le lien
 //                                          d'inscription Stripe (Stripe demande les infos de l'asso et son RIB).
-//   POST {action:"etat", asso}             (équipe de l'asso) : relit le compte chez Stripe, renvoie { pret }.
+//   POST {action:"etat", asso}             (équipe de l'asso) : relit le compte chez Stripe, renvoie { pret, peut }.
 //   POST {action:"payer", evt}             (élève connecté) : garde une place 35 min et ouvre le paiement Stripe
 //                                          intégré à l'appli. Renvoie { secret, compte, cle } pour Stripe.js.
 //   POST {action:"confirmer", evt}         (élève) : juste après le paiement, crée le billet sans attendre Stripe.
@@ -191,11 +191,21 @@ Deno.serve(async (req) => {
     if (c.action === 'compte' || c.action === 'etat') {
       const asso = String(c.asso ?? '');
       if (!ASSO.test(asso)) return repondre({ erreur: 'asso' }, 400);
-      const droit = c.action === 'compte' ? 'est_admin_asso' : 'est_membre_asso';
-      const { data: ok } = await eleve.rpc(droit, { p_asso: asso });
-      if (ok !== true) return repondre({ erreur: 'interdit' }, 403);
+      // Activer le paiement par carte : admin de la page ou trésorier de l'équipe (Timo, 22 déc. ; SQL 42 du fil Appli).
+      // Tant que est_tresorier_asso n'existe pas dans la base, on retombe sur est_admin_asso.
+      const peutGerer = async () => {
+        const t = await eleve.rpc('est_tresorier_asso', { p_asso: asso });
+        if (!t.error) return t.data === true;
+        const a = await eleve.rpc('est_admin_asso', { p_asso: asso });
+        return a.data === true;
+      };
+      const ok = c.action === 'compte' ? await peutGerer() : (await eleve.rpc('est_membre_asso', { p_asso: asso })).data === true;
+      if (!ok) return repondre({ erreur: 'interdit' }, 403);
       let cs = await compteAsso(asso);
-      if (c.action === 'etat') return repondre(cs ? { compte: true, ...(await relireCompte(asso, cs.compte)) } : { compte: false, pret: false });
+      if (c.action === 'etat') {
+        const peut = await peutGerer();
+        return repondre(cs ? { compte: true, peut, ...(await relireCompte(asso, cs.compte)) } : { compte: false, pret: false, peut });
+      }
       if (!cs) {
         // Plateforme basée en France : Stripe refuse que notre serveur envoie l'identité de l'asso (nom, e-mail, site…),
         // seul le pays est accepté. L'asso remplit tout le reste dans le formulaire Stripe. (Testé en mode test le 22 déc.)
