@@ -2170,7 +2170,7 @@ assos_espace:
   frais_nb: "Participantes"
   frais_col_impact: "Tarjeta en la app"
   frais_col_ha: "HelloAsso"
-  frais_paie: "El estudiante paga"
+  frais_paie: "Pagado por los estudiantes"
   frais_stripe: "Stripe (banco)"
   frais_impact: "Impact (%pc% %)"
   frais_recoit: "Tu asociación recibe"
@@ -2179,6 +2179,7 @@ assos_espace:
   frais_x_argent: "El dinero va directamente a la cuenta de tu asociación."
   frais_x_ha: "HelloAsso es gratis para la asociación, pero sin entrada QR en la app."
   frais_estim: "Estimación, tarjeta europea."
+  frais_conditions: "Condiciones de la venta de entradas"
   helloasso: Crear mi venta de entradas en HelloAsso
   e_desc: Descripción
   publier: Publicar

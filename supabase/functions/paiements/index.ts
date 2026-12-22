@@ -15,7 +15,7 @@
 //   STRIPE_PUBLISHABLE_KEY  pk_test_… (clé publique, renvoyée à l'appli)
 //   STRIPE_WEBHOOK_SECRET   whsec_… (endpoint « Comptes connectés » créé dans Stripe)
 //   STRIPE_FRAIS_FIXE       facultatif : frais Impact fixes par billet, en centimes (défaut 0)
-//   STRIPE_FRAIS_POURCENT   facultatif : frais Impact en % du prix (défaut 1,5 : décision de Timo le 22 déc. 2026)
+//   STRIPE_FRAIS_POURCENT   facultatif : frais Impact en % du prix (défaut 0,8 : décision de Timo le 22 déc. 2026, après 3 puis 1,5)
 // À déployer avec « Verify JWT » décoché : la fonction vérifie elle-même la session de l'élève ou la signature Stripe.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -91,8 +91,8 @@ async function compteActif(compte: string) {
 // Frais Impact : fixe + pourcentage, jamais plus de la moitié du billet.
 const frais = (montant: number) => {
   const fixe = Number(Deno.env.get('STRIPE_FRAIS_FIXE') ?? '0');
-  const pc = Number(Deno.env.get('STRIPE_FRAIS_POURCENT') ?? '1.5');
-  const f = Math.round((Number.isFinite(fixe) ? fixe : 0) + montant * (Number.isFinite(pc) ? pc : 1.5) / 100);
+  const pc = Number(Deno.env.get('STRIPE_FRAIS_POURCENT') ?? '0.8');
+  const f = Math.round((Number.isFinite(fixe) ? fixe : 0) + montant * (Number.isFinite(pc) ? pc : 0.8) / 100);
   return Math.max(0, Math.min(f, Math.floor(montant / 2)));
 };
 

@@ -2170,7 +2170,7 @@ assos_espace:
   frais_nb: "Participantes"
   frais_col_impact: "Cartão na app"
   frais_col_ha: "HelloAsso"
-  frais_paie: "O estudante paga"
+  frais_paie: "Pago pelos estudantes"
   frais_stripe: "Stripe (banco)"
   frais_impact: "Impact (%pc% %)"
   frais_recoit: "A tua associação recebe"
@@ -2179,6 +2179,7 @@ assos_espace:
   frais_x_argent: "O dinheiro vai diretamente para a conta da tua associação."
   frais_x_ha: "A HelloAsso é gratuita para a associação, mas sem bilhete QR na app."
   frais_estim: "Estimativa, cartão europeu."
+  frais_conditions: "Condições da bilheteira"
   helloasso: Criar a minha bilheteira HelloAsso
   e_desc: Descrição
   publier: Publicar

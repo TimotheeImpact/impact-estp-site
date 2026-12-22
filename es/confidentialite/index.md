@@ -46,6 +46,10 @@ If you choose “Continue with Google”, Google (Google Ireland Ltd) only share
 
 Si usas el **Asistente** de la app, tu pregunta, la conversación en curso y tu horario de los próximos 14 días se envían a **Anthropic** (Anthropic PBC, Estados Unidos, en el marco de las cláusulas contractuales tipo de la Comisión Europea) para escribir la respuesta. Anthropic no los usa para entrenar sus modelos. Impact no guarda ni tus preguntas ni las respuestas: solo el número de preguntas por día, que se borra a los 30 días.
 {% endif %}
+{% if site.paiements_stripe %}
+
+Si pagas una entrada con tarjeta en la app, el pago lo procesa **Stripe** (Stripe Payments Europe Ltd, Irlanda) por cuenta de la asociación que organiza el evento. Stripe recibe tu e-mail y los datos de tu tarjeta; Impact nunca ve tu tarjeta. Solo guardamos tu entrada, su importe y la referencia del pago, para mostrártela y que la asociación pueda escanearla. Las asociaciones que venden entradas dan sus datos (SIREN o RNA, cuenta bancaria, identidad de su representante) directamente a Stripe.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Talent pool sign-ups are also saved automatically in a private **Google Sheets** spreadsheet that only the association's board can open. Google (Google Ireland Limited, and Google LLC in the United States under the EU-US Data Privacy Framework) hosts this spreadsheet on our behalf and does not use your data for its own purposes.
@@ -72,6 +76,9 @@ This website does not set **any cookies**.
 {% if site.comptes_ouverts %}
 If you sign in to your account, your browser keeps your session (in its local storage, not in a cookie) so that you stay signed in. It is erased when you sign out.
 {% endif %}
+{% if site.paiements_stripe %}
+Única excepción: cuando abres el pago con tarjeta de una entrada, Stripe instala cookies necesarias para la seguridad del pago y la lucha contra el fraude. No sirven para publicidad ni para seguirte.
+{% endif %}
 {% if site.cloudflare_analytics != "" %}
 To find out how many people read the website and which pages interest them, we use **Cloudflare Web Analytics**, a cookie-free audience measurement tool. It does not collect any data that could identify you and does not track you from one website to another: we only see overall figures (number of visits, page views, country, referring website). Cloudflare, Inc. may process this data in the United States, under the EU-US Data Privacy Framework.
 {% else %}
@@ -80,6 +87,6 @@ It does not use any audience measurement tool.
 
 Video thumbnails are displayed from YouTube's servers, which passes your IP address on to them. The YouTube video player itself only loads when you click play, in "privacy-enhanced mode" (youtube-nocookie.com).
 
-Last updated: 7 October 2026.
+Last updated: 22 December 2026.
 
 *This is a translation provided for convenience. The French version prevails.*

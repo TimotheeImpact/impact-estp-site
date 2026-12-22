@@ -240,7 +240,7 @@ comptes_entreprises_ouverts: false
 # true = la page autorise Stripe ; le bouton « Payer » n'apparaît que pour les assos qui ont activé leur compte Stripe.
 # Les clés Stripe sont dans les secrets Supabase, jamais ici.
 paiements_stripe: true
-billetterie_frais_pourcent: 1.5   # frais Impact affichés aux assos (Timo 22 déc ; doit suivre STRIPE_FRAIS_POURCENT de la fonction paiements)
+billetterie_frais_pourcent: 0.8   # frais Impact affichés aux assos (Timo 22 déc ; doit suivre STRIPE_FRAIS_POURCENT de la fonction paiements)
 # Assistant de l'appli (/assistant/, chatbot Claude, supabase/functions/assistant, SQL 36). true une fois la clé ANTHROPIC_API_KEY
 # collée dans les secrets Supabase : lien depuis la bulle « Une question ? » et paragraphe Anthropic dans Confidentialité.
 assistant_ouvert: true
