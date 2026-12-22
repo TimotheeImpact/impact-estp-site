@@ -1,0 +1,24 @@
+# Ambassadeurs Impact, un par campus (page /ambassadeurs/).
+# Laisser nom vide tant que personne n'est choisi : la carte affiche alors « arrive en janvier ».
+# photo : chemin d'une image du site (ex. /assets/img/ambassadeurs/prenom.jpg), carrée.
+# whatsapp : numéro au format international sans + ni espaces (ex. 33612345678). instagram : identifiant sans @.
+- campus: cachan
+  nom: ""
+  photo: ""
+  whatsapp: ""
+  instagram: ""
+- campus: troyes
+  nom: ""
+  photo: ""
+  whatsapp: ""
+  instagram: ""
+- campus: dijon
+  nom: ""
+  photo: ""
+  whatsapp: ""
+  instagram: ""
+- campus: orleans
+  nom: ""
+  photo: ""
+  whatsapp: ""
+  instagram: ""

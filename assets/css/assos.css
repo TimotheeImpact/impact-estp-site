@@ -436,3 +436,43 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 #ae-r-code { letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
 #ae-r-msg { margin: 12px 0 0; }
 #ae-r-msg:empty { display: none; }
+
+/* Ambassadeurs Impact : bulle sur la liste des assos (en bas à gauche, la bulle « Une question ? » est à droite) et page /ambassadeurs/ */
+.amb-bulle { position: fixed; left: 18px; bottom: 18px; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: #0b3e4a; color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.12); }
+.amb-bulle:hover { filter: brightness(1.12); }
+.amb-bulle-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #5c9d3d; }
+.amb-bulle-ico svg, .amb-pin svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.amb-bulle-txt { display: grid; line-height: 1.15; }
+.amb-bulle-txt b { font: 700 0.92rem/1.15 var(--font-display); }
+.amb-bulle-txt small { font-size: 0.72rem; opacity: 0.78; }
+.en-appli .amb-bulle { bottom: calc(76px + env(safe-area-inset-bottom)); }
+@media (max-width: 420px) { .amb-bulle-txt small { display: none; } }
+
+.amb-hero { position: relative; padding: 36px 0 8px; }
+.amb-hero h1 { max-width: 14ch; }
+.amb-accroche { max-width: 44ch; font-size: var(--step-1, 1.2rem); color: var(--ink-soft); margin: 12px 0 0; }
+.amb-pins { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.amb-pin { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--line); background: var(--sheet); }
+.amb-pin svg { color: var(--leaf); }
+.amb-h2 { font-size: var(--step-1); margin-bottom: 14px; }
+.amb-roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.amb-role { position: relative; padding: 18px 18px 18px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sheet); overflow: hidden; }
+.amb-role::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #5c9d3d; }
+.amb-role-2::before { background: #2f7d6d; }
+.amb-role-3::before { background: #c8902e; }
+.amb-role-4::before { background: #3c6fb0; }
+.amb-role-n { font: 800 0.8rem/1 var(--font-display); color: var(--ink-soft); letter-spacing: 0.08em; }
+.amb-role h3 { margin: 8px 0 6px; font-size: 1.08rem; }
+.amb-role p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.45; }
+.amb-campus { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.amb-carte { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+.amb-photo { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.amb-photo-vide { display: grid; place-items: center; border: 2px dashed var(--line); color: var(--ink-soft); font: 700 1.2rem/1 var(--font-display); }
+.amb-carte-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.amb-carte-campus { font: 700 1rem/1.2 var(--font-display); }
+.amb-carte-nom { font-size: 0.85rem; color: var(--ink-soft); }
+.amb-carte-vide .amb-carte-nom { color: var(--leaf); font-weight: 600; }
+.amb-carte-btns { display: flex; gap: 6px; }
+.amb-carte-btns svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.amb-fin { margin-top: 18px; color: var(--ink-soft); }
+@media (max-width: 700px) { .amb-roles, .amb-campus { grid-template-columns: minmax(0, 1fr); } }

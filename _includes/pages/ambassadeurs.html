@@ -1,0 +1,58 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign tm = t.ambassadeurs -%}
+{%- assign a = t.assos_espace -%}
+{%- comment -%}
+  Ambassadeurs Impact (Timo 22 déc. 2026) : un relais par campus. Présentation + une carte par campus (_data/ambassadeurs.yml).
+  Carte vide = « arrive en janvier » ; carte remplie = photo, prénom, boutons WhatsApp et Instagram.
+{%- endcomment %}
+<section class="amb-hero">
+  <p class="label">{{ tm.label }}</p>
+  <h1>{{ tm.titre }}</h1>
+  <p class="amb-accroche">{{ tm.accroche }}</p>
+  <div class="amb-pins" aria-hidden="true">
+    {%- for c in site.data.ambassadeurs %}
+    {%- assign ck = 'camp_' | append: c.campus %}
+    <span class="amb-pin amb-pin-{{ forloop.index }}"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>{{ a[ck] }}</span>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="block amb-bloc" aria-labelledby="amb-t-quoi">
+  <h2 id="amb-t-quoi" class="amb-h2">{{ tm.quoi_titre }}</h2>
+  <ol class="amb-roles">
+    {%- for r in tm.roles %}
+    <li class="amb-role amb-role-{{ forloop.index }}">
+      <span class="amb-role-n">{{ forloop.index }}</span>
+      <h3>{{ r.t }}</h3>
+      <p>{{ r.p }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="block amb-bloc" aria-labelledby="amb-t-campus">
+  <h2 id="amb-t-campus" class="amb-h2">{{ tm.campus_titre }}</h2>
+  <ul class="amb-campus">
+    {%- for c in site.data.ambassadeurs %}
+    {%- assign ck = 'camp_' | append: c.campus %}
+    <li class="amb-carte{% if c.nom == '' %} amb-carte-vide{% endif %}">
+      {%- if c.photo != "" %}
+      <img class="amb-photo" src="{{ c.photo | relative_url }}" alt="" width="64" height="64" loading="lazy">
+      {%- else %}
+      <span class="amb-photo amb-photo-vide" aria-hidden="true">?</span>
+      {%- endif %}
+      <span class="amb-carte-txt">
+        <span class="amb-carte-campus">{{ a[ck] }}</span>
+        <span class="amb-carte-nom">{% if c.nom != "" %}{{ c.nom }}{% else %}{{ tm.bientot }}{% endif %}</span>
+      </span>
+      {%- if c.nom != "" %}
+      <span class="amb-carte-btns">
+        {%- if c.whatsapp != "" %}<a class="btn btn-ico" href="https://wa.me/{{ c.whatsapp | uri_escape }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>{% endif %}
+        {%- if c.instagram != "" %}<a class="btn btn-ico" href="https://www.instagram.com/{{ c.instagram | uri_escape }}/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="0.6"/></svg></a>{% endif %}
+      </span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="amb-fin">{{ tm.fin }}</p>
+</section>

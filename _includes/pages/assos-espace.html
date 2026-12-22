@@ -56,6 +56,8 @@
   </div>
   <ul class="ae-grille" id="ae-grille" aria-live="polite"></ul>
   <p class="ae-vide" id="ae-vide" hidden>{{ a.aucune }}</p>
+  {%- assign tamb = t.ambassadeurs %}
+  <a class="amb-bulle" href="{{ p | append: '/ambassadeurs/' | relative_url }}"><span class="amb-bulle-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="amb-bulle-txt"><b>{{ tamb.bulle }}</b><small>{{ tamb.bulle_sous }}</small></span></a>
 
 {%- elsif mode == "fiche" %}
   <article class="ae-fiche" id="ae-fiche" hidden>
