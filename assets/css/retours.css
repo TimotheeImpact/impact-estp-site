@@ -30,3 +30,7 @@
 .rt-pt text { fill: #fff; font: 700 22px var(--font-display, sans-serif); text-anchor: middle; pointer-events: none; }
 .rt-carte-aide { margin: 8px 0 0; text-align: center; font-size: .86rem; color: var(--ink-soft); }
 .rt-carte-autres { margin: 6px 0 0; text-align: center; font-size: .86rem; color: var(--ink-soft); }
+/* Interrupteur dans un dialogue : garder sa taille (les champs du dialogue sont en pleine largeur). */
+.ae-dlg .assos-form input.interrupteur { width: 42px; height: 24px; min-height: 0; padding: 0; border: 0; border-radius: 999px; box-shadow: none; }
+.ae-dlg .assos-form input.interrupteur { background: radial-gradient(circle at 12px 50%, #fff 8px, transparent 9px), color-mix(in srgb, var(--ink) 28%, transparent); }
+.ae-dlg .assos-form input.interrupteur:checked { background: radial-gradient(circle at 30px 50%, #fff 8px, transparent 9px), var(--leaf); }

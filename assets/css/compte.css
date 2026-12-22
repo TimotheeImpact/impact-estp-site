@@ -613,3 +613,5 @@ html:not(.a-compte) .assos-creer { display: none; }
 }
 
 @keyframes jeu-entree { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cote-entraide-l { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.cote-entraide-l .cote-action { margin: 0; }

@@ -1,0 +1,134 @@
+{%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
+{%- assign p = page.prefixe | default: "" -%}
+{%- assign e = t.entraide -%}
+{%- assign types_log = "propose,cherche,coloc" | split: "," -%}
+{%- assign types_fic = "fiche,annale,corrige,exercices" | split: "," -%}
+{%- assign annees = "a1,a2,a3,bachelor,autre" | split: "," -%}
+{%- assign campus = "cachan,troyes,dijon,orleans,aix" | split: "," -%}
+{%- comment -%}
+  Entraide (Timo, 22 déc. 2026) : logements et colocs entre élèves, fiches et annales par matière.
+  Réservé aux élèves ESTP vérifiés (SQL 48, RLS). Tout paraît tout de suite, masqué après 3 signalements.
+  Rempli par assets/js/entraide.js (aucun HTML écrit depuis le script).
+{%- endcomment -%}
+<div class="ed" id="ed" data-langue="{{ page.lang | default: 'fr' }}">
+  <script type="application/json" id="ed-textes">{{ e | jsonify }}</script>
+  <script type="application/json" id="ed-matieres">[
+  {%- assign _vus = "" -%}{%- assign _premier = true -%}
+  {%- for c in site.data.cursus -%}{%- for s in c[1].semestres -%}{%- for m in s.matieres -%}
+    {%- assign _cle = "|" | append: m.titre | append: "|" -%}
+    {%- unless _vus contains _cle -%}{%- unless _premier %},{% endunless %}{{ m.titre | jsonify }}{%- assign _vus = _vus | append: _cle -%}{%- assign _premier = false -%}{%- endunless -%}
+  {%- endfor -%}{%- endfor -%}{%- endfor -%}
+  ]</script>
+  <div class="page-head ent-tete">
+    <h1>{{ e.titre }}</h1>
+    <span class="ae-tete-icos">
+      <button type="button" class="btn primary btn-ico" id="ed-ajouter" aria-label="{{ e.ajouter }}" title="{{ e.ajouter }}"><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </span>
+  </div>
+
+  <div class="contact-box ae-connexion" id="ed-connexion" hidden>
+    <p>{{ e.connexion_t }}</p>
+    <a class="btn primary pi pi-cle" href="{{ p | append: '/mon-profil/' | relative_url }}">{{ e.se_connecter }}</a>
+  </div>
+
+  {% include verrou-estp.html id="ed-verrou" %}
+
+  <div id="ed-zone" hidden>
+    <div class="ed-onglets" role="tablist" aria-label="{{ e.titre }}">
+      <button type="button" role="tab" class="ed-onglet" id="ed-o-log" aria-controls="ed-p-log" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg><span>{{ e.onglet_log }}</span>
+      </button>
+      <button type="button" role="tab" class="ed-onglet" id="ed-o-fic" aria-controls="ed-p-fic" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span>{{ e.onglet_fic }}</span>
+      </button>
+    </div>
+
+    <section id="ed-p-log" role="tabpanel" aria-labelledby="ed-o-log">
+      <div class="ae-filtres ed-filtres">
+        <div class="ae-puces" id="ed-types" role="group" aria-label="{{ e.f_type }}">
+          <button type="button" data-v="" aria-pressed="true">{{ e.tous }}</button>
+          {%- for ty in types_log %}{% assign cle = "t_" | append: ty %}
+          <button type="button" data-v="{{ ty }}" aria-pressed="false">{{ e[cle] }}</button>
+          {%- endfor %}
+        </div>
+        <label class="visually-hidden" for="ed-campus">{{ e.f_campus }}</label>
+        <select id="ed-campus" class="ed-select">
+          <option value="">{{ e.tous_campus }}</option>
+          {%- for c in campus %}{% assign cle = "c_" | append: c %}<option value="{{ c }}">{{ e[cle] }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="rt-compte" id="ed-log-n" aria-live="polite"></p>
+      <ul class="ed-liste" id="ed-log-liste"></ul>
+      <p class="ae-vide" id="ed-log-vide" hidden></p>
+    </section>
+
+    <section id="ed-p-fic" role="tabpanel" aria-labelledby="ed-o-fic" hidden>
+      <div class="ae-filtres ed-filtres">
+        <label class="visually-hidden" for="ed-cherche">{{ e.chercher_fic }}</label>
+        <input type="search" id="ed-cherche" placeholder="{{ e.chercher_fic }}" autocomplete="off">
+        <div class="ae-puces" id="ed-ftypes" role="group" aria-label="{{ e.f_type }}">
+          <button type="button" data-v="" aria-pressed="true">{{ e.tous }}</button>
+          {%- for ty in types_fic %}{% assign cle = "f_" | append: ty %}
+          <button type="button" data-v="{{ ty }}" aria-pressed="false">{{ e[cle] }}</button>
+          {%- endfor %}
+        </div>
+        <label class="visually-hidden" for="ed-annee">{{ e.annee }}</label>
+        <select id="ed-annee" class="ed-select">
+          <option value="">{{ e.toutes_annees }}</option>
+          {%- for a in annees %}{% assign cle = "a_" | append: a %}<option value="{{ a }}">{{ e[cle] }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="rt-compte" id="ed-fic-n" aria-live="polite"></p>
+      <ul class="ed-liste" id="ed-fic-liste"></ul>
+      <p class="ae-vide" id="ed-fic-vide" hidden></p>
+    </section>
+  </div>
+
+  <dialog class="ae-dlg rt-dlg ed-dlg" id="ed-dlg-log" aria-labelledby="ed-l-t">
+    <form class="assos-form ae-form" id="ed-form-log" method="dialog" novalidate>
+      <h2 class="full ae-bloc-t" id="ed-l-t">{{ e.dl_log }}</h2>
+      <div class="full ae-puces ed-choix" id="ed-l-type" role="radiogroup" aria-label="{{ e.f_type }}">
+        {%- for ty in types_log %}{% assign cle = "t_" | append: ty %}
+        <button type="button" role="radio" data-v="{{ ty }}" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ e[cle] }}</button>
+        {%- endfor %}
+      </div>
+      <label>{{ e.f_campus }}<select id="ed-l-campus">
+        {%- for c in campus %}{% assign cle = "c_" | append: c %}<option value="{{ c }}">{{ e[cle] }}</option>{% endfor -%}
+      </select></label>
+      <label>{{ e.f_ville }}<input type="text" id="ed-l-ville" maxlength="80"></label>
+      <label class="full">{{ e.f_titre }}<input type="text" id="ed-l-titre" maxlength="100" placeholder="{{ e.f_titre_ph_log }}" required></label>
+      <label class="full">{{ e.f_texte }}<textarea id="ed-l-texte" maxlength="1200" rows="3" placeholder="{{ e.f_texte_ph }}"></textarea></label>
+      <label>{{ e.f_loyer }}<input type="number" id="ed-l-loyer" min="0" max="5000" step="10" inputmode="numeric"></label>
+      <label>{{ e.f_debut }}<select id="ed-l-debut"><option value="">{{ e.f_debut_tout }}</option></select></label>
+      <label class="full regl-ligne rt-switch"><span>{{ e.f_meuble }}</span><input type="checkbox" role="switch" class="interrupteur" id="ed-l-meuble"></label>
+      <label class="full">{{ e.f_contact }}<input type="text" id="ed-l-contact" maxlength="120" placeholder="{{ e.f_contact_ph }}" required><small class="ed-aide">{{ e.f_contact_aide }}</small></label>
+      <p class="full compte-msg" id="ed-l-msg" role="status" aria-live="polite" hidden></p>
+      <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" data-fermer>{{ e.annuler }}</button><button type="submit" class="btn primary small pi pi-publier" id="ed-l-ok">{{ e.publier }}</button></p>
+    </form>
+  </dialog>
+
+  <dialog class="ae-dlg rt-dlg ed-dlg" id="ed-dlg-fic" aria-labelledby="ed-f-t">
+    <form class="assos-form ae-form" id="ed-form-fic" method="dialog" novalidate>
+      <h2 class="full ae-bloc-t" id="ed-f-t">{{ e.dl_fic }}</h2>
+      <div class="full ed-fichier">
+        <span class="ed-fichier-t">{{ e.f_fichier }}</span>
+        <input type="file" id="ed-f-fichier" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp">
+        <label for="ed-f-fichier" class="btn small pi pi-telecharger">{{ e.f_choisir }}</label>
+        <span class="compte-fichier-nom" id="ed-f-nom">{{ e.f_aucun }}</span>
+      </div>
+      <label class="full">{{ e.f_matiere }}<input type="text" id="ed-f-matiere" maxlength="100" list="ed-matieres-l" autocomplete="off" required></label>
+      <datalist id="ed-matieres-l"></datalist>
+      <label>{{ e.f_type }}<select id="ed-f-type">
+        {%- for ty in types_fic %}{% assign cle = "t_" | append: ty %}<option value="{{ ty }}">{{ e[cle] }}</option>{% endfor -%}
+      </select></label>
+      <label>{{ e.annee }}<select id="ed-f-annee">
+        {%- for a in annees %}{% assign cle = "a_" | append: a %}<option value="{{ a }}">{{ e[cle] }}</option>{% endfor -%}
+      </select></label>
+      <label class="full">{{ e.f_titre }}<input type="text" id="ed-f-titre" maxlength="120" placeholder="{{ e.f_titre_ph_fic }}" required></label>
+      <label class="full consent"><input type="checkbox" id="ed-f-droit" required> <span>{{ e.f_droit }}</span></label>
+      <p class="full compte-msg" id="ed-f-msg" role="status" aria-live="polite" hidden></p>
+      <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" data-fermer>{{ e.annuler }}</button><button type="submit" class="btn primary small pi pi-publier" id="ed-f-ok">{{ e.publier }}</button></p>
+    </form>
+  </dialog>
+  <p class="compte-msg ae-toast" id="ed-msg" role="status" aria-live="polite" hidden></p>
+</div>

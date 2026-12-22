@@ -394,6 +394,12 @@
         <a class="cote-itw" href="{{ tr.url | relative_url }}">{% if _ytid != "" %}<span class="cote-itw-vignette"><img src="https://i.ytimg.com/vi/{{ _ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" loading="lazy" width="480" height="360"></span>{% endif %}<b>{{ _itw.invite }}</b><span>{{ tr.title }}</span><span class="cote-petit">{{ _itw.entreprise }}</span></a>
       </section>
       {%- endif %}
+      {%- comment -%} Entraide (Timo 22 déc.) : logements et colocs, fiches et annales (/entraide/). {%- endcomment %}
+      <section class="cote-carte cote-entraide">
+        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg></span>
+        <h2 class="cote-t">{{ t.entraide.cote_t }}</h2>
+        <p class="cote-entraide-l"><a class="btn small cote-action pi pi-accueil" href="{{ p | append: '/entraide/' | relative_url }}">{{ t.entraide.cote_log }}</a> <a class="btn small cote-action pi pi-lecture" href="{{ p | append: '/entraide/' | relative_url }}?onglet=fiches">{{ t.entraide.cote_fic }}</a></p>
+      </section>
       <section class="cote-carte">
         <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>
         <h2 class="cote-t">{{ t.outils.liens_titre }}</h2>
