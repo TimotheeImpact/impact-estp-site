@@ -45,6 +45,15 @@
       if (!(points > 0)) return Promise.resolve(0);
       return rpc('points_ajouter', { p_source: source, p_points: Math.round(points), p_cursus: cursus() });
     },
-    top: function (c) { return rpc('classement_top', { p_cursus: c || '' }); }
+    top: function (c) { return rpc('classement_top', { p_cursus: c || '' }); },
+    // Élève ESTP vérifié (SQL 31) : true / false ; null si le serveur ne répond pas (hors connexion).
+    eleve: function () {
+      if (!session()) return Promise.resolve(false);
+      return rpc('est_eleve', {}).then(function (ok) {
+        if (ok === null) return null;
+        try { if (ok === true) window.localStorage.setItem('impact-eleve', '1'); else window.localStorage.removeItem('impact-eleve'); } catch (e) { /* rien */ }
+        return ok === true;
+      });
+    }
   };
 })();

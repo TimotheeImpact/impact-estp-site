@@ -1889,29 +1889,32 @@ jeux:
   jouer: Jugar
   fait: Hecho
   sudoku: Sudoku de obra
-  mot: Palabra de obra
   quiz: Pregunta misteriosa
   metier: Profesión misteriosa
   sudoku_s: 6 × 6
-  mot_s: 6 intentos
   quiz_s: 3 preguntas
+  ordre: "El orden correcto"
+  ordre_s: "5 pasos"
+  valider: "Comprobar"
+  essais: "Intentos: {k}"
+  k_etapes: "Del primero al último"
+  k_date: "Del más antiguo al más reciente"
+  k_hauteur: "Del más bajo al más alto"
+  k_masse: "Del más ligero al más pesado"
+  aide_ordre: "Toca las cartas en orden."
   metier_s: 5 pistas
   effacer: Borrar
-  entrer: Validar
   suivant: Siguiente
   resultat: Ver el resultado
   bravo: "¡Bien hecho!"
   perdu: Esta vez no.
-  c_etait: Era
   score: "{k}/3"
   partager: Compartir
   copie: Copiado.
   autres: Más juegos
   demain: Nueva partida en
-  trop_court: Demasiado corta
   chrono: Cronómetro
   grille: Cuadrícula
-  clavier: Teclado
   a_demain: "¡Hasta mañana!"
   fermer: "Cerrar"
   voir_jeu: "Ver el juego"
@@ -2556,6 +2559,7 @@ calendrier: {"ajouter": "Añadir a mi calendario", "google": "Google Calendar", 
 assistant: {"label": "Asistente", "titre": "Haz tu pregunta", "intro": "Estudios, horario, prácticas, eventos: el Asistente busca la respuesta por ti en la información de la escuela y de Impact.", "ferme_titre": "Solo para estudiantes", "ferme_texte": "Inicia sesión con tu cuenta Impact para hablar con el Asistente.", "ferme_btn": "Iniciar sesión", "ecole_texte": "El Asistente lee información reservada a los estudiantes: primero confirma tu correo de la escuela en Mi perfil.", "placeholder": "Escribe tu pregunta…", "envoyer": "Enviar", "nouvelle": "Nueva conversación", "suggestions": ["¿Cuándo es mi próxima clase?", "¿Cómo encuentro unas prácticas?", "¿Qué eventos hay esta semana?", "¿A quién contacto en secretaría?"], "avertissement": "Respuestas escritas por una IA (Claude) a partir de la información de la escuela y de Impact: puede equivocarse, la secretaría tiene la última palabra. Tus mensajes no se guardan.", "moi": "Tú", "bot": "Asistente", "reflechit": "El Asistente está buscando…", "restant": "Te quedan %n% pregunta(s) hoy.", "e_plafond": "Ya hiciste todas tus preguntas de hoy. Vuelve mañana o escribe al equipo con la burbuja «¿Una pregunta?».", "e_config": "El Asistente aún no está listo. Escribe al equipo con la burbuja «¿Una pregunta?».", "e_occupe": "El Asistente está muy solicitado. Inténtalo de nuevo en un minuto.", "e_ia": "No ha funcionado. Inténtalo de nuevo en un momento.", "e_refus": "No puedo responder a esa pregunta. Escribe al equipo con la burbuja «¿Una pregunta?».", "bulle_lien": "O pregunta ahora mismo al Asistente →", "equipe": "Escribir al equipo", "micro": "Hablar", "ecoute": "Te escucho…", "fermer": "Cerrar", "dicter": "Toca el micrófono del teclado para dictar", "liens": "Enlaces (%n)"}
 
 parcours:
+  reserve_texte: "Confirma tu dirección @estp.fr para repasar tus cursos y hacer los recorridos. Los recorridos de empresas siguen abiertos a todos."
   titre: "Rutas"
   jeux: "Juegos"
   examen_blanc: "Examen de prueba"

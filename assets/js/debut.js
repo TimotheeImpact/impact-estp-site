@@ -17,10 +17,10 @@
     }
   } catch (e) {}
 
-  // Thème : sombre par défaut (Timo, 2026-12-06). Le choix « Clair » des Paramètres est retenu dans ce navigateur.
+  // Thème : clair par défaut (Timo, 2026-12-22). Le choix « Sombre » des Paramètres est retenu dans ce navigateur.
   var choix = null;
   try { choix = window.localStorage.getItem('theme'); } catch (e) {}
-  if (choix !== 'clair') {
+  if (choix === 'sombre') {
     racine.setAttribute('data-theme', 'sombre');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', '#0b1a1f');

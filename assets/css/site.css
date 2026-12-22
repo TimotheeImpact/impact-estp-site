@@ -1110,7 +1110,9 @@ footer { padding-block: 72px 40px; }
   /* Textes et zones à toucher plus confortables */
   .tag { font-size: 0.75rem; }
   .teaser-flag { font-size: 0.7rem; }
-  .facts a, .head > a, .fact-link, .evt-t a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .facts a:not(.fact-link), .head > a, .evt-t a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  /* Lien LinkedIn de l'invité : sur sa propre ligne, sous le nom (Timo 22 déc : il était collé au nom) */
+  .fact-link { display: block; width: fit-content; padding-block: 8px; margin-block: -4px -8px; }
   .faq summary { padding-block: 10px; }
   .faq details { padding-block: 4px; }
   /* Sur téléphone, la date est déjà écrite en gras sous le titre : on rend la largeur au texte */
@@ -1747,7 +1749,7 @@ a.agenda-t:hover { text-decoration: underline; }
 
 .compte-barre { margin-bottom: 0; }
 
-/* ---------- Jeux du jour (/jeux/) : sudoku, mot du chantier, question mystère ---------- */
+/* ---------- Jeux du jour (/jeux/) : sudoku, le bon ordre, question mystère ---------- */
 .jeux { --j-bien: #5c9d3d; --j-mal: #f2b33d; --j-faux: #e86f51; max-width: 560px; margin: 28px auto 56px; display: grid; gap: 18px; }
 
 /* Écran de fin plein écran (Timo 14 déc., inspiré des jeux LinkedIn) */
@@ -1756,8 +1758,6 @@ a.agenda-t:hover { text-decoration: underline; }
 
  
   
-
-/* Mot du chantier */
 
 /* Question mystère */
 

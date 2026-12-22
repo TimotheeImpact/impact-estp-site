@@ -1,0 +1,95 @@
+# Le bon ordre : chaque jour, remettre 4, 5 ou 6 cartes dans l'ordre (facile, moyen, difficile).
+# k : type de consigne (etapes = du début à la fin, date = du plus ancien au plus récent,
+#     hauteur = du plus petit au plus grand, masse = du plus léger au plus lourd).
+# e : les 6 cartes DANS LE BON ORDRE (le jeu les mélange). v (facultatif) : la valeur de chaque carte, montrée à la fin
+#     (une liste, ou une liste par langue).
+# Langues : fr, en, it, de ; les autres langues affichent l'anglais.
+- k: etapes
+  fr: { t: "Construire une maison", e: ["Permis de construire", "Terrassement", "Fondations", "Murs", "Charpente", "Couverture"] }
+  en: { t: "Building a house", e: ["Building permit", "Earthworks", "Foundations", "Walls", "Roof frame", "Roofing"] }
+  it: { t: "Costruire una casa", e: ["Permesso di costruire", "Scavi", "Fondazioni", "Muri", "Struttura del tetto", "Copertura"] }
+  de: { t: "Ein Haus bauen", e: ["Baugenehmigung", "Erdarbeiten", "Fundament", "Mauern", "Dachstuhl", "Dacheindeckung"] }
+- k: etapes
+  fr: { t: "Couler une dalle en béton", e: ["Coffrage", "Ferraillage", "Coulage du béton", "Vibration", "Talochage", "Décoffrage"] }
+  en: { t: "Pouring a concrete slab", e: ["Formwork", "Reinforcement", "Pouring the concrete", "Vibrating", "Floating", "Stripping the formwork"] }
+  it: { t: "Gettare una soletta in calcestruzzo", e: ["Casseforme", "Armatura", "Getto del calcestruzzo", "Vibrazione", "Frattazzatura", "Disarmo"] }
+  de: { t: "Eine Betonplatte gießen", e: ["Schalung", "Bewehrung", "Betonieren", "Verdichten", "Abziehen und glätten", "Ausschalen"] }
+- k: etapes
+  fr: { t: "Les phases d'un projet", e: ["Esquisse", "Avant-projet sommaire", "Avant-projet définitif", "Projet", "Consultation des entreprises", "Réception des travaux"] }
+  en: { t: "The phases of a design project", e: ["Sketch design", "Outline design", "Detailed design", "Final design", "Contractor tender", "Handover"] }
+  it: { t: "Le fasi di un progetto", e: ["Schizzo", "Progetto preliminare", "Progetto definitivo", "Progetto esecutivo", "Gara d'appalto", "Collaudo"] }
+  de: { t: "Die Phasen eines Projekts", e: ["Vorplanung", "Entwurfsplanung", "Genehmigungsplanung", "Ausführungsplanung", "Ausschreibung", "Abnahme"] }
+- k: etapes
+  fr: { t: "Les couches d'une route, de bas en haut", e: ["Décapage de la terre végétale", "Terrassements", "Couche de forme", "Couche de fondation", "Couche de base", "Couche de roulement"] }
+  en: { t: "Road layers, from bottom to top", e: ["Topsoil stripping", "Earthworks", "Capping layer", "Sub-base", "Base course", "Wearing course"] }
+  it: { t: "Gli strati di una strada, dal basso in alto", e: ["Scotico", "Movimenti terra", "Sottofondo", "Strato di fondazione", "Strato di base", "Strato di usura"] }
+  de: { t: "Die Schichten einer Straße, von unten nach oben", e: ["Oberboden abtragen", "Erdarbeiten", "Planum", "Frostschutzschicht", "Tragschicht", "Deckschicht"] }
+- k: etapes
+  fr: { t: "Fabriquer du ciment", e: ["Extraction du calcaire et de l'argile", "Concassage", "Cuisson à 1 450 °C", "Refroidissement du clinker", "Broyage avec du gypse", "Expédition du ciment"] }
+  en: { t: "Making cement", e: ["Quarrying limestone and clay", "Crushing", "Firing at 1,450 °C", "Cooling the clinker", "Grinding with gypsum", "Shipping the cement"] }
+  it: { t: "Produrre il cemento", e: ["Estrazione di calcare e argilla", "Frantumazione", "Cottura a 1.450 °C", "Raffreddamento del clinker", "Macinazione con gesso", "Spedizione del cemento"] }
+  de: { t: "Zement herstellen", e: ["Abbau von Kalkstein und Ton", "Brechen", "Brennen bei 1.450 °C", "Klinker abkühlen", "Mahlen mit Gips", "Versand des Zements"] }
+- k: etapes
+  fr: { t: "Repeindre un mur", e: ["Protéger le sol", "Reboucher les trous", "Poncer", "Dépoussiérer", "Sous-couche", "Peinture de finition"] }
+  en: { t: "Repainting a wall", e: ["Protect the floor", "Fill the holes", "Sand", "Dust off", "Primer", "Top coat"] }
+  it: { t: "Ridipingere un muro", e: ["Proteggere il pavimento", "Stuccare i buchi", "Carteggiare", "Spolverare", "Fondo", "Pittura di finitura"] }
+  de: { t: "Eine Wand streichen", e: ["Boden abdecken", "Löcher spachteln", "Schleifen", "Entstauben", "Grundierung", "Deckanstrich"] }
+- k: etapes
+  fr: { t: "Poser du carrelage", e: ["Préparer le support", "Tracer le calepinage", "Étaler la colle", "Poser les carreaux", "Faire les joints", "Nettoyer"] }
+  en: { t: "Laying tiles", e: ["Prepare the surface", "Mark out the layout", "Spread the adhesive", "Lay the tiles", "Grout the joints", "Clean up"] }
+  it: { t: "Posare le piastrelle", e: ["Preparare il fondo", "Tracciare la posa", "Stendere la colla", "Posare le piastrelle", "Stuccare le fughe", "Pulire"] }
+  de: { t: "Fliesen verlegen", e: ["Untergrund vorbereiten", "Verlegeplan anzeichnen", "Kleber auftragen", "Fliesen legen", "Fugen verfüllen", "Reinigen"] }
+- k: etapes
+  fr: { t: "La vie d'un chantier", e: ["Installation de chantier", "Gros œuvre", "Clos et couvert", "Second œuvre", "Finitions", "Réception"] }
+  en: { t: "The life of a construction site", e: ["Site set-up", "Structural work", "Weathertight envelope", "Fit-out", "Finishes", "Handover"] }
+  it: { t: "La vita di un cantiere", e: ["Allestimento del cantiere", "Opere strutturali", "Chiusura dell'involucro", "Finiture interne e impianti", "Rifiniture", "Consegna"] }
+  de: { t: "Der Ablauf einer Baustelle", e: ["Baustelleneinrichtung", "Rohbau", "Gebäudehülle dicht", "Ausbau", "Feinarbeiten", "Abnahme"] }
+- k: etapes
+  fr: { t: "Construire un pont", e: ["Études de sol", "Fondations", "Piles", "Tablier", "Étanchéité et chaussée", "Mise en service"] }
+  en: { t: "Building a bridge", e: ["Ground investigation", "Foundations", "Piers", "Deck", "Waterproofing and road surface", "Opening to traffic"] }
+  it: { t: "Costruire un ponte", e: ["Indagini geotecniche", "Fondazioni", "Pile", "Impalcato", "Impermeabilizzazione e pavimentazione", "Apertura al traffico"] }
+  de: { t: "Eine Brücke bauen", e: ["Baugrunduntersuchung", "Gründung", "Pfeiler", "Überbau", "Abdichtung und Fahrbahn", "Verkehrsfreigabe"] }
+- k: etapes
+  fr: { t: "Creuser un tunnel au tunnelier", e: ["Études géologiques", "Puits d'entrée", "Montage du tunnelier", "Creusement et pose des voussoirs", "Percée", "Équipements du tunnel"] }
+  en: { t: "Boring a tunnel with a TBM", e: ["Geological surveys", "Launch shaft", "Assembling the TBM", "Boring and placing segments", "Breakthrough", "Tunnel fit-out"] }
+  it: { t: "Scavare una galleria con la TBM", e: ["Studi geologici", "Pozzo di partenza", "Montaggio della TBM", "Scavo e posa dei conci", "Abbattimento del diaframma", "Allestimento della galleria"] }
+  de: { t: "Einen Tunnel mit der Vortriebsmaschine bauen", e: ["Geologische Untersuchungen", "Startschacht", "Montage der Maschine", "Vortrieb und Tübbingeinbau", "Durchschlag", "Tunnelausrüstung"] }
+- k: date
+  v: { fr: ["vers −2560", "80", "1163", "1889", "1931", "2010"], en: ["c. 2560 BC", "AD 80", "1163", "1889", "1931", "2010"], it: ["ca. 2560 a.C.", "80 d.C.", "1163", "1889", "1931", "2010"], de: ["um 2560 v. Chr.", "80 n. Chr.", "1163", "1889", "1931", "2010"] }
+  fr: { t: "Ces monuments, par date de construction", e: ["Pyramide de Khéops", "Colisée", "Notre-Dame de Paris", "Tour Eiffel", "Empire State Building", "Burj Khalifa"] }
+  en: { t: "These landmarks, by construction date", e: ["Great Pyramid of Giza", "Colosseum", "Notre-Dame de Paris", "Eiffel Tower", "Empire State Building", "Burj Khalifa"] }
+  it: { t: "Questi monumenti, per data di costruzione", e: ["Piramide di Cheope", "Colosseo", "Notre-Dame de Paris", "Torre Eiffel", "Empire State Building", "Burj Khalifa"] }
+  de: { t: "Diese Bauwerke, nach Baujahr", e: ["Cheops-Pyramide", "Kolosseum", "Notre-Dame de Paris", "Eiffelturm", "Empire State Building", "Burj Khalifa"] }
+- k: hauteur
+  v: ["50 m", "93 m", "210 m", "330 m", "634 m", "828 m"]
+  fr: { t: "Ces ouvrages, par hauteur", e: ["Arc de Triomphe", "Statue de la Liberté", "Tour Montparnasse", "Tour Eiffel", "Tokyo Skytree", "Burj Khalifa"] }
+  en: { t: "These structures, by height", e: ["Arc de Triomphe", "Statue of Liberty", "Montparnasse Tower", "Eiffel Tower", "Tokyo Skytree", "Burj Khalifa"] }
+  it: { t: "Queste opere, per altezza", e: ["Arco di Trionfo", "Statua della Libertà", "Torre Montparnasse", "Torre Eiffel", "Tokyo Skytree", "Burj Khalifa"] }
+  de: { t: "Diese Bauwerke, nach Höhe", e: ["Triumphbogen", "Freiheitsstatue", "Tour Montparnasse", "Eiffelturm", "Tokyo Skytree", "Burj Khalifa"] }
+- k: date
+  v: { fr: ["Ier siècle", "1681", "1889", "1900", "1994", "2004"], en: ["1st century", "1681", "1889", "1900", "1994", "2004"], it: ["I secolo", "1681", "1889", "1900", "1994", "2004"], de: ["1. Jh.", "1681", "1889", "1900", "1994", "2004"] }
+  fr: { t: "Ces grands ouvrages, par date de mise en service", e: ["Pont du Gard", "Canal du Midi", "Tour Eiffel", "Métro de Paris, ligne 1", "Tunnel sous la Manche", "Viaduc de Millau"] }
+  en: { t: "These great works, by opening date", e: ["Pont du Gard", "Canal du Midi", "Eiffel Tower", "Paris Metro Line 1", "Channel Tunnel", "Millau Viaduct"] }
+  it: { t: "Queste grandi opere, per data di apertura", e: ["Pont du Gard", "Canal du Midi", "Torre Eiffel", "Metro di Parigi, linea 1", "Tunnel sotto la Manica", "Viadotto di Millau"] }
+  de: { t: "Diese Großbauwerke, nach Eröffnung", e: ["Pont du Gard", "Canal du Midi", "Eiffelturm", "Pariser Metro, Linie 1", "Eurotunnel", "Viadukt von Millau"] }
+- k: masse
+  v: ["≈ 450 kg/m³", "1 000 kg/m³", "≈ 2 400 kg/m³", "2 700 kg/m³", "7 850 kg/m³", "11 350 kg/m³"]
+  fr: { t: "Ces matériaux, par masse volumique", e: ["Bois de sapin", "Eau", "Béton", "Aluminium", "Acier", "Plomb"] }
+  en: { t: "These materials, by density", e: ["Fir wood", "Water", "Concrete", "Aluminium", "Steel", "Lead"] }
+  it: { t: "Questi materiali, per massa volumica", e: ["Legno di abete", "Acqua", "Calcestruzzo", "Alluminio", "Acciaio", "Piombo"] }
+  de: { t: "Diese Stoffe, nach Dichte", e: ["Tannenholz", "Wasser", "Beton", "Aluminium", "Stahl", "Blei"] }
+- k: etapes
+  fr: { t: "Monter un mur en parpaings", e: ["Implanter le mur", "Couler la semelle", "Poser la première rangée", "Monter les rangs", "Couler le chaînage", "Enduire"] }
+  en: { t: "Building a concrete block wall", e: ["Set out the wall", "Pour the footing", "Lay the first course", "Build up the courses", "Pour the ring beam", "Render"] }
+  it: { t: "Costruire un muro in blocchi", e: ["Tracciare il muro", "Gettare la fondazione", "Posare il primo corso", "Alzare i corsi", "Gettare il cordolo", "Intonacare"] }
+  de: { t: "Eine Mauer aus Betonsteinen bauen", e: ["Mauer einmessen", "Streifenfundament gießen", "Erste Reihe setzen", "Reihen aufmauern", "Ringanker gießen", "Verputzen"] }
+- k: etapes
+  fr: { t: "L'électricité d'une maison", e: ["Plan électrique", "Saignées dans les murs", "Pose des gaines", "Tirage des fils", "Raccordement au tableau", "Attestation de conformité"] }
+  en: { t: "Wiring a house", e: ["Wiring plan", "Chasing the walls", "Laying the conduits", "Pulling the cables", "Connecting the panel", "Compliance certificate"] }
+  it: { t: "L'impianto elettrico di una casa", e: ["Schema dell'impianto", "Tracce nei muri", "Posa dei corrugati", "Infilaggio dei cavi", "Collegamento al quadro", "Dichiarazione di conformità"] }
+  de: { t: "Die Elektrik eines Hauses", e: ["Elektroplan", "Schlitze stemmen", "Leerrohre verlegen", "Kabel einziehen", "Verteiler anschließen", "Abnahmeprotokoll"] }
+- k: etapes
+  fr: { t: "Le trajet de l'eau du robinet", e: ["Captage", "Traitement", "Château d'eau", "Réseau de distribution", "Consommation", "Station d'épuration"] }
+  en: { t: "The journey of tap water", e: ["Water intake", "Treatment", "Water tower", "Distribution network", "Use at home", "Wastewater treatment plant"] }
+  it: { t: "Il percorso dell'acqua del rubinetto", e: ["Captazione", "Potabilizzazione", "Serbatoio pensile", "Rete di distribuzione", "Consumo", "Depuratore"] }
+  de: { t: "Der Weg des Leitungswassers", e: ["Wassergewinnung", "Aufbereitung", "Wasserturm", "Verteilnetz", "Verbrauch", "Kläranlage"] }

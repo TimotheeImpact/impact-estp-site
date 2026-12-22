@@ -303,16 +303,56 @@
     window.addEventListener('resize', ajuster);
   };
   var contexte = function (c) { racine.className = 'parcours pc-v-' + c; };
+  /* ---------- Réservé aux élèves ESTP (Timo 22 déc.) : cours, partiels et classement ----------
+     Les parcours entreprises restent ouverts à tous. On montre l'encart « Réservé aux élèves ESTP » à la place. */
+  var RES = lireJson('parcours-reserve');
+  var dejaEleve = lireLs('impact-eleve') === '1';
+  var verrouiller = function (connecte) {
+    racine.replaceChildren();
+    contexte('reserve');
+    var sec = mk('section', 'sheet verrou-estp pc-reserve');
+    var ico = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ico.setAttribute('class', 'verrou-ico'); ico.setAttribute('viewBox', '0 0 24 24'); ico.setAttribute('aria-hidden', 'true');
+    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    [['x', '5'], ['y', '11'], ['width', '14'], ['height', '10'], ['rx', '2']].forEach(function (x) { r.setAttribute(x[0], x[1]); });
+    var pa = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pa.setAttribute('d', 'M8 11V8a4 4 0 0 1 8 0v3');
+    ico.appendChild(r); ico.appendChild(pa); sec.appendChild(ico);
+    sec.appendChild(mk('h2', 'sheet-title', RES.titre || ''));
+    sec.appendChild(mk('p', '', tx('reserve_texte')));
+    var a = mk('a', 'btn primary', connecte ? RES.btn : RES.connexion);
+    a.href = connecte ? '../mon-profil/#ecole' : '../mon-profil/';
+    // Après la connexion, retour sur l'onglet Parcours.
+    a.addEventListener('click', function () { ecrireLs('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); });
+    sec.appendChild(a);
+    var retour = mk('a', 'pc-reserve-retour', '← ' + tx('entreprises'));
+    retour.href = VUES.entreprise;
+    sec.appendChild(retour);
+    racine.appendChild(sec);
+  };
+  // suite() n'est lancée que pour un élève ESTP vérifié.
+  var reserve = function (suite) {
+    var IP = window.ImpactPoints;
+    if (!IP) return suite();
+    if (dejaEleve) {
+      suite();
+      IP.eleve().then(function (ok) { if (ok === false) { dejaEleve = false; verrouiller(IP.connecte()); } });
+      return;
+    }
+    if (!IP.connecte()) return verrouiller(false);
+    verrouiller(true);
+    IP.eleve().then(function (ok) { if (ok === true) { dejaEleve = true; racine.replaceChildren(); contexte(vue || 'accueil'); suite(); } });
+  };
+
   var accueil = function () {
     P = null;
     document.title = titrePage;
     racine.replaceChildren();
     contexte(vue || 'accueil');
-    if (vue === 'academique') return vueAcademique();
+    if (vue === 'academique') return reserve(vueAcademique);
     if (vue === 'entreprise') return vueEntreprise();
-    if (vue === 'partiels') return vuePartiels();
-    if (vue === 'cours') return vueCours();
-    if (vue === 'classement') return vueClassement();
+    if (vue === 'partiels') return reserve(vuePartiels);
+    if (vue === 'cours') return reserve(vueCours);
+    if (vue === 'classement') return reserve(vueClassement);
     var jeux = mk('a', 'pc-outil pc-outil-jeux');
     jeux.href = '../jeux/';
     jeux.appendChild(mk('span', '', '🎲'));
@@ -874,6 +914,9 @@
 
   /* ---------- Ouvrir un parcours ou l'accueil de l'onglet ---------- */
   var ouvrir = function (s) {
+    if (estAcademique(tous[s]) && !dejaEleve) {
+      return reserve(function () { ouvrir(s); });
+    }
     P = tous[s];
     prog = lireProg(P.slug);
     ecrireLs(DERNIER, P.slug);

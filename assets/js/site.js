@@ -545,7 +545,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuLangue.open) { menuLangue.open = false; menuLangue.querySelector('summary').focus(); } });
   }
 
-  // Paramètres du site : thème sombre / clair (sombre par défaut) et lecture auto des vidéos, retenus dans ce navigateur
+  // Paramètres du site : thème clair / sombre (clair par défaut) et lecture auto des vidéos, retenus dans ce navigateur
   var racineR = document.documentElement;
   var boutonsTheme = document.querySelectorAll('[data-theme-choix]');
   var majTheme = function () {

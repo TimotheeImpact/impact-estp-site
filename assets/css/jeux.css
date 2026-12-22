@@ -251,7 +251,7 @@ html.jf-ouvert { overflow: hidden; }
 
 .jf-rouvrir[hidden] { display: none; }
 
-.sdk-grille { display: grid; grid-template-columns: repeat(6, 1fr); width: min(100%, 420px); margin: 0 auto; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--sheet); }
+.sdk-grille { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(100%, 420px); margin: 0 auto; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--sheet); }
 
 .sdk-case { aspect-ratio: 1; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--leaf-ink); font: 700 clamp(1.3rem, 6vw, 1.9rem)/1 var(--font-display); cursor: pointer; padding: 0; }
 
@@ -287,54 +287,15 @@ html.jf-ouvert { overflow: hidden; }
 
 .sdk-grille.gagne .sdk-case:nth-child(6n) { animation-delay: .25s; }
 
-.sdk-pave { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; width: min(100%, 420px); margin: 0 auto; }
+.sdk-pave { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; width: min(100%, 420px); margin: 0 auto; }
 
 .sdk-pave button { height: 52px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); font: 700 1.25rem/1 var(--font-display); cursor: pointer; }
 
 .sdk-pave button:active { transform: translateY(2px); }
 
-.sdk-pave .sdk-effacer { font-size: .78rem; }
+.sdk-pave .sdk-effacer { font-size: 1.15rem; }
 
 .jeux.termine .sdk-pave { display: none; }
-
-.mot-grille { display: grid; gap: 6px; width: min(100%, calc(var(--lettres, 6) * 58px)); margin: 0 auto; }
-
-.mot-ligne { display: grid; grid-template-columns: repeat(var(--lettres, 6), 1fr); gap: 6px; }
-
-.mot-case { aspect-ratio: 1; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 10px; font: 800 clamp(1.1rem, 5vw, 1.6rem)/1 var(--font-display); text-transform: uppercase; }
-
-.mot-case.rempli { border-color: var(--ink-soft); }
-
-.mot-case.bien,
-.mot-case.mal,
-.mot-case.absent { color: #fff; border-color: transparent; animation: mot-tourne .4s ease both; }
-
-.mot-case.bien { background: var(--j-bien); }
-
-.mot-case.mal { background: var(--j-mal); color: #10262e; }
-
-.mot-case.absent { background: #7b8a8f; }
-
-.mot-ligne.secoue { animation: mot-secoue .35s; }
-
-.mot-msg { margin: 0; min-height: 1.4em; text-align: center; color: var(--j-faux); font-weight: 700; }
-
-.mot-clavier { display: grid; gap: 6px; width: min(100%, 520px); margin: 0 auto; }
-
-.mot-rang { display: flex; gap: 5px; justify-content: center; }
-
-.mot-touche { flex: 1 1 0; max-width: 46px; height: 52px; border: 0; border-radius: 8px; background: var(--brand-tint); color: var(--ink); font: 700 1rem/1 var(--font-display); cursor: pointer; padding: 0; }
-
-.mot-touche.large { flex: 1.6 1 0; max-width: 72px; font-size: .78rem; }
-
-.mot-touche.bien { background: var(--j-bien); color: #fff; }
-
-.mot-touche.mal { background: var(--j-mal); color: #10262e; }
-
-.mot-touche.absent { background: #7b8a8f; color: #fff; opacity: .7; }
-
-.jeux.termine .mot-clavier,
-.jeux.termine .mot-msg { display: none; }
 
 .quiz-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
@@ -365,9 +326,6 @@ html.jf-ouvert { overflow: hidden; }
 .quiz-suivant { justify-self: center; }
 
 @media (prefers-reduced-motion: reduce) {
-.mot-case,
-.sdk-grille.gagne .sdk-case,
-.mot-ligne.secoue { animation: none !important; }
 }
 
 .jeux-niveaux { display: inline-grid; grid-template-columns: repeat(3, auto); gap: 2px; margin: 10px auto 4px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
@@ -406,6 +364,49 @@ html.jf-ouvert { overflow: hidden; }
 
 @keyframes sdk-vague { 50% { background: var(--leaf-tint); transform: scale(.92); } }
 
-@keyframes mot-tourne { 0% { transform: rotateX(90deg); } 100% { transform: none; } }
 
-@keyframes mot-secoue { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+/* Rien ne dépasse de l'écran (Timo 22 déc : le sudoku débordait sur iPhone) */
+.jeux > * { min-width: 0; }
+
+.sdk-pave button { min-width: 0; padding: 0; }
+
+/* ---------- Le bon ordre ---------- */
+.ord-titre { margin: 0; text-align: center; font: 700 clamp(1.15rem, 4.6vw, 1.4rem)/1.25 var(--font-display); color: var(--ink); }
+
+.ord-consigne { margin: -10px 0 0; text-align: center; color: var(--ink-soft); font-size: .92rem; }
+
+.ord-cartes { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 10px; width: min(100%, 460px); }
+
+.ord-carte { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-left: 6px solid var(--brand-tint); border-radius: 14px; background: var(--sheet); color: var(--ink); cursor: pointer; font: 600 1rem/1.25 var(--font-display); transition: border-color .15s, background .15s, transform .08s; }
+
+.ord-carte:active { transform: scale(.98); }
+
+.ord-carte:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.ord-num { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 999px; border: 2px dashed var(--line); font: 800 1rem/1 var(--font-display); color: var(--ink-soft); box-sizing: border-box; }
+
+.ord-carte.choisie { border-left-color: var(--brand); }
+
+.ord-carte.choisie .ord-num { border: 0; background: var(--brand); color: #fff; }
+
+.ord-carte.juste { border-left-color: var(--j-bien); background: color-mix(in srgb, var(--j-bien) 12%, var(--sheet)); cursor: default; }
+
+.ord-carte.juste .ord-num { border: 0; background: var(--j-bien); color: #fff; }
+
+.ord-carte.faux { animation: jeu-secoue .4s; border-left-color: var(--j-faux); }
+
+.ord-val { font: 700 .85rem/1 var(--font-mono); color: var(--ink-soft); white-space: nowrap; }
+
+.ord-val:empty { display: none; }
+
+.ord-essais { margin: 0; min-height: 1.3em; text-align: center; color: var(--ink-soft); font-size: .9rem; }
+
+.ord-valider { justify-self: center; }
+
+.ord-valider[hidden] { display: none; }
+
+.ord-valider:disabled { filter: grayscale(.7); opacity: .55; cursor: default; box-shadow: none; transform: none; }
+
+.jeux.termine .ord-essais { display: none; }
+
+.jeux-ordre .jeux-detail { white-space: pre-line; text-align: left; font-family: var(--font-display); font-size: .95rem; letter-spacing: 0; line-height: 1.5; }

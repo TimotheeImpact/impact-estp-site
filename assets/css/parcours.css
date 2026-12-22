@@ -345,3 +345,8 @@ a.pc-matiere:hover { border-color: var(--brand); }
   html:not(.en-appli) .parcours:has(.pc-deux) { max-width: 960px; }
   html:not(.en-appli) .pc-deux { flex-direction: row; }
 }
+
+/* Encart « Réservé aux élèves ESTP » à la place des cours, partiels et classement (Timo 22 déc.) */
+.pc-reserve { margin-top: 8px; }
+
+.pc-reserve-retour { font-weight: 600; color: var(--brand); }

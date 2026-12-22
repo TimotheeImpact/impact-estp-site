@@ -1889,29 +1889,32 @@ jeux:
   jouer: Luaj
   fait: Kryer
   sudoku: Sudoku i kantierit
-  mot: Fjala e kantierit
   quiz: Pyetja misterioze
   metier: Profesioni misterioz
   sudoku_s: 6 × 6
-  mot_s: 6 prova
   quiz_s: 3 pyetje
+  ordre: "Rendi i duhur"
+  ordre_s: "5 hapa"
+  valider: "Kontrollo"
+  essais: "Përpjekje: {k}"
+  k_etapes: "Nga i pari te i fundit"
+  k_date: "Nga më i vjetri te më i riu"
+  k_hauteur: "Nga më i ulëti te më i larti"
+  k_masse: "Nga më i lehti te më i rëndi"
+  aide_ordre: "Prek kartat me radhë."
   metier_s: 5 të dhëna
   effacer: Fshi
-  entrer: Hyr
   suivant: Tjetra
   resultat: Shiko rezultatin
   bravo: Bravo!
   perdu: Jo këtë herë.
-  c_etait: Ishte
   score: "{k}/3"
   partager: Ndaj
   copie: U kopjua.
   autres: Më shumë lojëra
   demain: Lojë e re pas
-  trop_court: Shumë e shkurtër
   chrono: Kohëmatësi
   grille: Rrjeta
-  clavier: Tastiera
   a_demain: "Shihemi nesër!"
   fermer: "Mbyll"
   voir_jeu: "Shiko lojën"
@@ -2556,6 +2559,7 @@ calendrier: {"ajouter": "Shto në kalendarin tim", "google": "Google Calendar", 
 assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Studime, orar, praktika, evente: Asistenti kërkon përgjigjen për ty në informacionet e shkollës dhe të Impact.", "ferme_titre": "Vetëm për studentët", "ferme_texte": "Hyr me llogarinë tënde Impact për të folur me Asistentin.", "ferme_btn": "Hyr", "ecole_texte": "Asistenti lexon informacione të rezervuara për studentët: konfirmo fillimisht adresën e email-it të shkollës te Profili im.", "placeholder": "Shkruaj pyetjen tënde…", "envoyer": "Dërgo", "nouvelle": "Bisedë e re", "suggestions": ["Kur është mësimi im i radhës?", "Si të gjej një praktikë?", "Çfarë eventesh ka këtë javë?", "Kë të kontaktoj në sekretari?"], "avertissement": "Përgjigje të shkruara nga një IA (Claude) mbi bazën e informacioneve të shkollës dhe të Impact: mund të gabojë, fjalën e fundit e ka sekretaria. Mesazhet e tua nuk ruhen.", "moi": "Ti", "bot": "Asistenti", "reflechit": "Asistenti po kërkon…", "restant": "Edhe %n% pyetje sot.", "e_plafond": "I ke bërë të gjitha pyetjet e sotme. Kthehu nesër ose shkruaj ekipit me flluskën «Një pyetje?».", "e_config": "Asistenti nuk është ende gati. Shkruaj ekipit me flluskën «Një pyetje?».", "e_occupe": "Asistenti është shumë i kërkuar. Provo sërish pas një minute.", "e_ia": "Nuk funksionoi. Provo sërish pas pak.", "e_refus": "Nuk mund t'i përgjigjem kësaj pyetjeje. Shkruaj ekipit me flluskën «Një pyetje?».", "bulle_lien": "Ose pyet menjëherë Asistentin →", "equipe": "Shkruaj ekipit", "micro": "Fol", "ecoute": "Po të dëgjoj…", "fermer": "Mbyll", "dicter": "Prek mikrofonin e tastierës për të diktuar", "liens": "Lidhje (%n)"}
 
 parcours:
+  reserve_texte: "Konfirmo adresën tënde @estp.fr për të përsëritur lëndët dhe për të bërë shtigjet. Shtigjet e kompanive mbeten të hapura për të gjithë."
   titre: "Rrugët"
   jeux: "Lojëra"
   examen_blanc: "Provim prove"
