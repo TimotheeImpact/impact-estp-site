@@ -1781,7 +1781,7 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 
 /* Bulle « Une question ? » (bas à droite de chaque page) */
 .bulle-q { position: fixed; right: 18px; bottom: 18px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-.bulle-q > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); font: 600 0.95rem/1 var(--font-display); cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); order: 2; }
+.bulle-q > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 14px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); font: 600 0.95rem/1 var(--font-display); cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); order: 2; }
 .bulle-q > summary::-webkit-details-marker { display: none; }
 .bulle-q > summary:hover { filter: brightness(1.12); }
 .bulle-q[open] > summary span { display: none; }
@@ -1792,7 +1792,7 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .bulle-q-panneau textarea { resize: vertical; min-height: 90px; }
 .bulle-q-etat { margin: 0; font-size: 0.9rem; color: var(--ink-soft); min-height: 1.2em; }
 .bulle-q-etat:empty { display: none; }
-@media (max-width: 640px) { .bulle-q { right: 12px; bottom: 12px; } .bulle-q > summary { padding: 12px; } .bulle-q:not([open]) > summary span { display: none; } }
+@media (max-width: 640px) { .bulle-q { right: 12px; bottom: 12px; } .bulle-q > summary { padding: 13px; } }
 @media print { .bulle-q { display: none; } }
 
 /* ---------- Mon profil : ranger ses blocs (assets/js/blocs-perso.js) ---------- */
@@ -2292,7 +2292,14 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 /* Bâti cherche la réponse (Timo 22 déc.) : la mascotte se dandine à côté de « L'Assistant cherche… ». */
 .assistant-msg.attente .assistant-texte { display: flex; align-items: center; gap: 10px; width: fit-content; animation: none; }
 .assistant-msg.attente .assistant-texte::before { content: ""; flex: none; width: 38px; height: 44px; background: url("../img/bati.svg") center / contain no-repeat; transform-origin: 50% 100%; animation: bati-cherche 0.9s ease-in-out infinite; }
-.assistant-msg.attente .assistant-texte p { margin: 0; animation: assistant-pulse 1.4s ease-in-out infinite; }
+.assistant-msg.attente .assistant-texte p { margin: 0; }
+/* Dessin de chantier en fond du chat, tiré au hasard à chaque ouverture (assistant.js). */
+.assistant-chat[class*="fond-"] { background-repeat: no-repeat; background-position: 50% 38%; background-size: min(70%, 300px) auto; }
+.assistant-chat.fond-1 { background-image: url("../img/chat-fonds/1.svg"); }
+.assistant-chat.fond-2 { background-image: url("../img/chat-fonds/2.svg"); }
+.assistant-chat.fond-3 { background-image: url("../img/chat-fonds/3.svg"); }
+.assistant-chat.fond-4 { background-image: url("../img/chat-fonds/4.svg"); }
+.assistant-chat.fond-5 { background-image: url("../img/chat-fonds/5.svg"); }
 @keyframes bati-cherche { 0%, 100% { transform: rotate(-6deg); } 50% { transform: translateY(-3px) rotate(6deg); } }
 @media (prefers-reduced-motion: reduce) { .assistant-msg.attente .assistant-texte::before { animation: none; } }
 @keyframes assistant-entre { from { opacity: 0; transform: translateY(6px); } }

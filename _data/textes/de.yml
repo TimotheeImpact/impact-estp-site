@@ -2278,11 +2278,11 @@ ambassadeurs:
   bulle_sous: "Ansprechpartner auf deinem Campus"
   label: "Impact auf deinem Campus"
   titre: "Die Impact-Botschafter"
-  accroche: "Ein bekanntes Gesicht auf jedem Campus. Jemand, mit dem du über deinen Verein, deine Ideen und Firmen aus der Region sprechen kannst."
+  accroche: "Ein bekanntes Gesicht auf jedem Campus, das den Vereinen hilft, deine Ideen weitergibt und Firmen aus der Region findet."
   quoi_titre: "Was sie für dich tun"
   roles:
-    - t: "Dein Verein im Rampenlicht"
-      p: "Sie helfen deinem Vorstand, die Seite zu übernehmen und Veranstaltungen samt Plakat zu veröffentlichen."
+    - t: "Die Vereine im Rampenlicht"
+      p: "Sie helfen den Vorständen der Vereine auf ihrem Campus, ihre Seite zu übernehmen und Veranstaltungen samt Plakat zu veröffentlichen."
     - t: "Dir entgeht nichts"
       p: "Partys, Turniere, Vorträge: Sie melden alles, was auf deinem Campus passiert."
     - t: "Firmen aus der Region"
@@ -2292,3 +2292,15 @@ ambassadeurs:
   campus_titre: "Auf deinem Campus"
   bientot: "Kommt im Januar"
   fin: "Bald kannst du dem Botschafter deines Campus direkt schreiben."
+  devenir: "Botschafter werden"
+
+# Bâti pendant que l'Assistant cherche : une phrase tirée au hasard (assistant.js)
+assistant_anecdotes:
+  - "Ich suche… Wusstest du? Der Eiffelturm wächst im Sommer durch die Hitze um bis zu 15 cm."
+  - "Ich grabe… Eine Tunnelbohrmaschine schafft etwa 10 bis 20 m pro Tag. Ich bin schneller."
+  - "Ich prüfe… Die Kuppel des Pantheons in Rom hält seit fast 1.900 Jahren, ganz ohne Stahl."
+  - "Ich baue das Gerüst für deine Antwort auf…"
+  - "Ich suche… Der höchste Pylon des Viadukts von Millau ragt 343 m hoch, höher als der Eiffelturm."
+  - "Ich blättere in den Plänen… diesmal richtig herum."
+  - "Ich suche… An der Sagrada Família wird seit 1882 gebaut. Ich bin schneller, versprochen."
+  - "Helm zurechtrücken, gleich da…"

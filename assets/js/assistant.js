@@ -12,6 +12,7 @@
   var cfg = {}, T = {};
   try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
   try { T = JSON.parse(document.getElementById('assistant-textes').textContent) || {}; } catch (e) { T = {}; }
+  try { T.anecdotes = JSON.parse(document.getElementById('assistant-anecdotes').textContent); } catch (e) { T.anecdotes = []; }
   var txt = function (k) { return T[k] || ''; };
   if (!cfg.url || !cfg.cle) return;
   var ref = '';
@@ -169,7 +170,8 @@
     champ.value = ''; ajuster(); etat();
     sugg.hidden = true;
     var voix = parVoix; parVoix = false;
-    var attente = bulle('assistant', txt('reflechit'), 'attente');
+    var anec = Array.isArray(T.anecdotes) && T.anecdotes.length ? T.anecdotes[Math.floor(Math.random() * T.anecdotes.length)] : txt('reflechit');
+    var attente = bulle('assistant', anec, 'attente');
     jeton().then(function (s) {
       return fetch(cfg.url + '/functions/v1/assistant', {
         method: 'POST',
@@ -282,6 +284,14 @@
   if (!bulleQ) { demarrer(); return; }
 
   // Dans la bulle « Une question ? » : l'Assistant pour un élève connecté, sinon le message à l'équipe. On passe de l'un à l'autre sans changer de page.
+  // Un dessin de chantier différent en fond à chaque ouverture (5 dessins, jamais deux fois le même de suite).
+  var fondAvant = 0;
+  var changerFond = function () {
+    var chat = $('as-chat'); if (!chat) return;
+    var n; do { n = 1 + Math.floor(Math.random() * 5); } while (n === fondAvant);
+    if (fondAvant) chat.classList.remove('fond-' + fondAvant);
+    chat.classList.add('fond-' + n); fondAvant = n;
+  };
   var equipe = document.getElementById('bulle-q-equipe');
   var vue = null;
   var voir = function (v) {
@@ -290,7 +300,7 @@
     if (equipe) equipe.hidden = v === 'as';
     bulleQ.classList.toggle('avec-as', v === 'as');
     pleinEcran(v === 'as');
-    if (v === 'as') { demarrer(); if (!$('as-chat').hidden && !tactile) champ.focus(); }
+    if (v === 'as') { changerFond(); demarrer(); if (!$('as-chat').hidden && !tactile) champ.focus(); }
     else if (equipe) { var ta = equipe.querySelector('textarea'); if (ta) ta.focus(); }
   };
   var vv = window.visualViewport;

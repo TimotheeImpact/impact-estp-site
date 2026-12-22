@@ -2496,11 +2496,11 @@ ambassadeurs:
   bulle_sous: "Kampüsündeki temsilcin"
   label: "Kampüsünde Impact"
   titre: "Impact elçileri"
-  accroche: "Her kampüste tanıdık bir yüz. Kulübün, fikirlerin ve bölgedeki şirketler hakkında konuşabileceğin biri."
+  accroche: "Her kampüste kulüplere yardım eden, fikirlerini ileten ve bölgedeki şirketleri bulan tanıdık bir yüz."
   quoi_titre: "Senin için ne yapar"
   roles:
-    - t: "Kulübün vitrinde"
-      p: "Yönetimine sayfasını almasında ve etkinliklerini afişiyle birlikte yayınlamasında yardım eder."
+    - t: "Kulüpler vitrinde"
+      p: "Kampüsündeki kulüp yönetimlerine sayfalarını almalarında ve etkinliklerini afişiyle yayınlamalarında yardım eder."
     - t: "Hiçbir şeyi kaçırmazsın"
       p: "Partiler, turnuvalar, konferanslar: kampüsünde olan her şeyi duyurur."
     - t: "Bölgedeki şirketler"
@@ -2510,3 +2510,15 @@ ambassadeurs:
   campus_titre: "Kampüsünde"
   bientot: "Ocakta geliyor"
   fin: "Yakında kampüsünün elçisine doğrudan yazabileceksin."
+  devenir: "Elçi ol"
+
+# Bâti pendant que l'Assistant cherche : une phrase tirée au hasard (assistant.js)
+assistant_anecdotes:
+  - "Arıyorum… Biliyor muydun? Eyfel Kulesi yazın sıcakla 15 cm'ye kadar uzar."
+  - "Kazıyorum… Bir tünel açma makinesi günde yaklaşık 10-20 m ilerler. Ben daha hızlıyım."
+  - "Kontrol ediyorum… Roma'daki Pantheon'un kubbesi tek gram çelik olmadan yaklaşık 1.900 yıldır ayakta."
+  - "Cevabının iskelesini kuruyorum…"
+  - "Arıyorum… Millau Viyadüğü'nün en yüksek pilonu 343 m, Eyfel Kulesi'nden yüksek."
+  - "Planları karıştırıyorum… bu sefer düz tutarak."
+  - "Arıyorum… Sagrada Família 1882'den beri inşaat halinde. Söz, daha hızlı olacağım."
+  - "Baretimi düzeltiyorum, geliyorum…"

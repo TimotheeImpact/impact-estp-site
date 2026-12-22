@@ -2496,11 +2496,11 @@ ambassadeurs:
   bulle_sous: "Dikush në kampusin tënd"
   label: "Impact në kampusin tënd"
   titre: "Ambasadorët e Impact"
-  accroche: "Një fytyrë e njohur në çdo kampus. Dikush me të cilin të flasësh për shoqatën tënde, idetë e tua dhe kompanitë e zonës."
+  accroche: "Një fytyrë e njohur në çdo kampus, që ndihmon shoqatat, përcjell idetë e tua dhe gjen kompanitë e zonës."
   quoi_titre: "Çfarë bën për ty"
   roles:
-    - t: "Shoqata jote në vitrinë"
-      p: "Ndihmon drejtimin tënd të marrë faqen dhe të publikojë eventet, me afishe."
+    - t: "Shoqatat në vitrinë"
+      p: "Ndihmon drejtimet e shoqatave të kampusit të marrin faqen dhe të publikojnë eventet, me afishe."
     - t: "Nuk të shpëton asgjë"
       p: "Festa, turne, konferenca: ndan gjithçka që ndodh në kampusin tënd."
     - t: "Kompanitë e zonës"
@@ -2510,3 +2510,15 @@ ambassadeurs:
   campus_titre: "Në kampusin tënd"
   bientot: "Vjen në janar"
   fin: "Së shpejti do t'i shkruash drejtpërdrejt ambasadorit të kampusit tënd."
+  devenir: "Bëhu ambasador"
+
+# Bâti pendant que l'Assistant cherche : une phrase tirée au hasard (assistant.js)
+assistant_anecdotes:
+  - "Po kërkoj… E dije? Kulla Eiffel rritet deri në 15 cm në verë, nga nxehtësia."
+  - "Po gërmoj… Një makinë tunelesh përparon rreth 10 deri 20 m në ditë. Unë jam më i shpejtë."
+  - "Po kontrolloj… Kupola e Panteonit në Romë qëndron prej gati 1.900 vjetësh, pa asnjë gram çeliku."
+  - "Po ngre skelën e përgjigjes sate…"
+  - "Po kërkoj… Shtylla më e lartë e viaduktit të Millau arrin 343 m, më e lartë se Kulla Eiffel."
+  - "Po shfletoj planet… nga ana e duhur këtë herë."
+  - "Po kërkoj… Sagrada Família është në ndërtim që nga 1882. Premtoj të jem më i shpejtë."
+  - "Po rregulloj kaskën dhe vij…"

@@ -6,6 +6,7 @@
   Carte vide = « arrive en janvier » ; carte remplie = photo, prénom, boutons WhatsApp et Instagram.
 {%- endcomment %}
 <section class="amb-hero">
+  <img class="amb-logo" src="{{ '/assets/img/ambassadeurs.svg' | relative_url }}" alt="" width="88" height="88">
   <p class="label">{{ tm.label }}</p>
   <h1>{{ tm.titre }}</h1>
   <p class="amb-accroche">{{ tm.accroche }}</p>
@@ -55,4 +56,5 @@
     {%- endfor %}
   </ul>
   <p class="amb-fin">{{ tm.fin }}</p>
+  <p class="amb-devenir"><a class="btn primary" href="mailto:contact@impactestp.fr?subject={{ tm.devenir | uri_escape }}">{{ tm.devenir }}</a></p>
 </section>
