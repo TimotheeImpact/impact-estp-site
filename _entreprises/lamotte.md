@@ -1,0 +1,16 @@
+---
+title: "Groupe Lamotte : interviews, métiers et stages"
+description: "Le Groupe Lamotte sur Impact ESTP, le média étudiant de la construction et de l'énergie : métiers et offres de stage."
+nom: "Groupe Lamotte"
+nom_complet: ""
+secteur: "Promotion immobilière"
+pays: "France (Rennes)"
+siege: "Saint-Jacques-de-la-Lande (Rennes)"
+zone: "bretagne"
+site_web: "https://www.lamotte.fr/"
+logo: "lamotte.png"
+wikipedia: ""
+presentation: "Entreprise familiale et 100 % indépendante depuis 70 ans, Lamotte maîtrise tous les métiers de l'immobilier : construction, gestion, exploitation et investissement, en résidentiel comme en tertiaire. Né dans le Grand Ouest, le groupe est aussi présent en Île-de-France, en Auvergne-Rhône-Alpes et en Occitanie, avec 900 collaborateurs."
+fun_fact: "Lamotte sponsorise un bateau de course au large : l'Ocean Fifty du skipper Luke Berry."
+fun_fact_source: "https://www.lamotte.fr/groupe/"
+---
