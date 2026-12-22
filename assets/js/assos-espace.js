@@ -433,6 +433,23 @@
     });
   };
 
+  // Rôle : liste de rôles courants + « Autre » (texte libre). Renvoie { node, get }.
+  var choixRole = function (valeur, aria) {
+    var roles = (T.roles_bureau || []).slice();
+    var boite = el('span', 'ae-role-choix');
+    var sel = el('select', 'ae-role-sel');
+    if (aria) sel.setAttribute('aria-label', aria);
+    var vide = el('option', '', '—'); vide.value = ''; sel.appendChild(vide);
+    roles.forEach(function (r) { var o = el('option', '', r); o.value = r; sel.appendChild(o); });
+    var autre = el('option', '', txt('role_autre')); autre.value = '__autre'; sel.appendChild(autre);
+    var libre = el('input', 'ae-role-libre'); libre.type = 'text'; libre.maxLength = 40; libre.placeholder = txt('role'); libre.hidden = true;
+    if (aria) libre.setAttribute('aria-label', aria);
+    if (valeur && roles.indexOf(valeur) === -1) { sel.value = '__autre'; libre.value = valeur; libre.hidden = false; } else sel.value = valeur || '';
+    sel.addEventListener('change', function () { libre.hidden = sel.value !== '__autre'; if (!libre.hidden) libre.focus(); });
+    boite.appendChild(sel); boite.appendChild(libre);
+    return { node: boite, sel: sel, libre: libre, get: function () { return (sel.value === '__autre' ? libre.value : sel.value).trim().slice(0, 40); } };
+  };
+
   /* ---------- Liste (/assos/) ---------- */
   if (mode === 'liste') {
     var grille = $('ae-grille');
@@ -699,11 +716,19 @@
       // Lien « Mon asso » pour l'équipe ; sinon bouton « Je préside cette asso » (demande validée par Impact).
       var reclamer = function (geree) {
         if (geree) return;
+        roleFiche();
         // Président déjà validé par Impact (SQL 30) : plus de bouton. Sans le SQL 30, on l'affiche comme avant.
         rpc('asso_a_responsable', { p_asso: idF }).catch(function () { return false; }).then(function (deja) {
           if (deja === true) return;
           montrerReclamer();
         });
+      };
+      var roleFiche = function () {
+        if (!$('ae-role-b')) return;
+        $('ae-role-b').hidden = false;
+        if (session()) api('/rest/v1/assos_roles_demandes?select=titre&asso_id=eq.' + encodeURIComponent(idF)).then(function (l) {
+          if ((l || []).length) { $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; }
+        }).catch(function () { /* SQL 42 pas encore collé */ });
       };
       var montrerReclamer = function () {
         $('ae-reclamer-b').hidden = false;
@@ -762,6 +787,28 @@
         erreur(e);
       }).then(function () { b.disabled = false; });
     });
+    // « Je fais partie du bureau » (SQL 42) : l'élève choisit son rôle, l'admin de la page accepte ou refuse.
+    var dlgRole = $('ae-dlg-role');
+    if (dlgRole) {
+      var roleDem = choixRole('', txt('role'));
+      $('ae-role-l').appendChild(roleDem.node);
+      var fermerRole = function () { if (dlgRole.close) dlgRole.close(); else dlgRole.removeAttribute('open'); };
+      $('ae-role-dem').addEventListener('click', function () {
+        if (!session()) { connexion(); window.location.href = URL_COMPTE; return; }
+        if (dlgRole.showModal) dlgRole.showModal(); else dlgRole.setAttribute('open', '');
+        roleDem.sel.focus();
+      });
+      $('ae-role-annuler').addEventListener('click', fermerRole);
+      $('ae-f-role').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var v = roleDem.get();
+        if (!v) { roleDem.sel.focus(); return; }
+        var b = $('ae-role-envoyer'); b.disabled = true;
+        rpc('asso_role_demander', { p_asso: idF, p_titre: v }).then(function () {
+          fermerRole(); $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; message(txt('role_ok'), 'ok');
+        }).catch(erreur).then(function () { b.disabled = false; });
+      });
+    }
     return;
   }
 
@@ -894,8 +941,21 @@
 
   /* ---------- Gestion (/assos/gerer/) ---------- */
   if (mode !== 'gerer') return;
+  // Démo de la trésorerie, sans compte (Timo, 22 déc.) : /assos/gerer/?demo=tresorerie. Données fictives, rien n'est enregistré.
+  if (/(?:^|[?&])demo=tresorerie(?:&|$)/.test(window.location.search)) {
+    $('ae-g-titre').textContent = txt('demo_titre');
+    $('ae-onglets').hidden = true;
+    racine.querySelectorAll('.ae-panneau').forEach(function (p) { p.hidden = p.getAttribute('data-panneau') !== 'tresor'; });
+    $('ae-g').hidden = false;
+    var bandeau = $('ae-demo'); if (bandeau) bandeau.hidden = false;
+    // tresorerie.js (chargé après ce script) lance la démo lui-même avec ce nom.
+    if ($('tr')) $('tr').setAttribute('data-nom', txt('demo_asso'));
+    document.dispatchEvent(new CustomEvent('ae-tresor', { detail: { asso: 'demo', admin: true, nom: txt('demo_asso') } }));
+    return;
+  }
   if (!session()) { connexion(); return; }
-  var mes = [], courante = null, asso = null, admin = false;
+  var mes = [], courante = null, asso = null, admin = false, tresorier = false;
+  var TRESORIER = /(tr[eé]sor|treasur|tesor|schatz|sayman|arkëtar|skarbnik|कोषाध्यक्ष)/i;
   var choix = $('ae-g-choix');
 
   var onglet = function (nom) {
@@ -906,6 +966,8 @@
     if (nom === 'sport') chargerSports();
     if (nom === 'sond') chargerSond();
     if (nom === 'equipe') { chargerEquipe(); chargerAdherents(); }
+    // Trésorerie : assets/js/tresorerie.js remplit l'onglet pour l'asso choisie.
+    if (nom === 'tresor') document.dispatchEvent(new CustomEvent('ae-tresor', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
   };
   $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) {
     b.addEventListener('click', function () { onglet(b.getAttribute('data-onglet')); });
@@ -942,6 +1004,14 @@
       $('ae-onglet-sport').hidden = ['sport', 'bde'].indexOf(asso.categorie) === -1;
       $('ae-g').hidden = false;
       onglet('page'); chargerAdherents();
+      // Le trésorier de l'équipe arrive directement sur la Trésorerie (Timo, 22 déc.).
+      tresorier = false;
+      var direct = !nouvelDemande && !retourStripe;
+      rpc('asso_equipe', { p_asso: id }).then(function (l) {
+        var m = (l || []).filter(function (x) { return x.moi; })[0];
+        tresorier = !!(m && TRESORIER.test(m.titre || ''));
+        if (tresorier && direct && courante === id) onglet('tresor');
+      }).catch(function () { /* rien */ });
       // Depuis « Mes assos » du profil (?nouvel=1) : l'assistant d'évènement s'ouvre tout de suite.
       if (nouvelDemande) { nouvelDemande = false; onglet('evts'); ouvrirAs(); }
       else if (retourStripe) { retourStripe = false; onglet('evts'); }
@@ -1497,43 +1567,99 @@
   // Équipe : chaque asso nomme ses rôles comme elle veut (titre libre) ; les admins gèrent l'équipe.
   var chargerEquipe = function () {
     $('ae-inviter').hidden = !admin;
+    $('ae-f-ajout').hidden = !admin;
     rpc('asso_equipe', { p_asso: courante }).then(function (l) {
       var ul = $('ae-g-equipe'); vider(ul);
       (l || []).forEach(function (m) {
-        var li = el('li', 'ae-membre');
+        var li = el('li', 'ae-membre ae-eq-carte' + (m.admin ? ' ae-eq-admin' : ''));
         var tete = el('div', 'ae-membre-tete');
-        tete.appendChild(el('span', 'ae-membre-nom', m.nom));
+        tete.appendChild(el('span', 'ae-membre-nom', m.nom + (m.moi ? ' (' + txt('moi') + ')' : '')));
         if (m.admin) tete.appendChild(el('span', 'ae-tag ae-tag-p', txt('admin')));
         li.appendChild(tete);
         if (admin || m.moi) {
-          var champ = el('input', 'ae-membre-titre');
-          champ.type = 'text'; champ.maxLength = 40; champ.value = m.titre || ''; champ.placeholder = txt('role');
-          champ.setAttribute('aria-label', txt('role') + ' · ' + m.nom);
-          champ.addEventListener('change', function () {
-            rpc('asso_membre', { p_asso: courante, p_membre: m.membre_id, p_titre: champ.value.trim() }).then(function () { message(txt('enregistre'), 'ok'); }).catch(erreur);
-          });
-          li.appendChild(champ);
-        } else if (m.titre) {
-          li.appendChild(el('span', 'ae-membre-role', m.titre));
+          var r = choixRole(m.titre || '', txt('role') + ' · ' + m.nom);
+          var garder = function () {
+            var v = r.get();
+            if (v === (m.titre || '')) return;
+            rpc('asso_membre', { p_asso: courante, p_membre: m.membre_id, p_titre: v }).then(function () { m.titre = v; message(txt('enregistre'), 'ok'); }).catch(erreur);
+          };
+          r.sel.addEventListener('change', function () { if (r.sel.value !== '__autre') garder(); });
+          r.libre.addEventListener('change', garder);
+          li.appendChild(r.node);
+        } else {
+          li.appendChild(el('span', 'ae-membre-role', m.titre || '—'));
         }
         if (admin && !m.moi) {
           var act = el('span', 'ae-membre-act');
-          var faire = function (texte, args, confirmer) {
-            var b = el('button', 'ae-petit-btn', texte); b.type = 'button';
+          var faire = function (texte, cls, args, confirmer) {
+            var b = el('button', 'btn small ' + cls, texte); b.type = 'button';
             b.addEventListener('click', function () {
-              if (confirmer && b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = txt('confirmer'); return; }
+              if (confirmer && b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = txt('confirmer'); b.classList.add('ae-danger'); return; }
               rpc('asso_membre', Object.assign({ p_asso: courante, p_membre: m.membre_id }, args)).then(chargerEquipe).catch(erreur);
             });
             act.appendChild(b);
           };
-          faire(m.admin ? txt('retirer_admin') : txt('rendre_admin'), { p_admin: !m.admin }, false);
-          faire(txt('retirer_membre'), { p_retirer: true }, true);
+          faire(m.admin ? txt('retirer_admin') : txt('rendre_admin'), 'pi pi-cle', { p_admin: !m.admin }, false);
+          faire(txt('retirer_membre'), 'pi pi-corbeille', { p_retirer: true }, true);
           li.appendChild(act);
         }
         ul.appendChild(li);
       });
     }).catch(erreur);
+    chargerRoles();
   };
+  // Demandes de rôle envoyées depuis la page de l'asso (SQL 42) : l'admin accepte ou refuse.
+  var nbRoles = 0;
+  var chargerRoles = function () {
+    var ul = $('ae-g-roles');
+    if (!ul || !admin) { if ($('ae-eq-demandes')) $('ae-eq-demandes').hidden = true; nbRoles = 0; pastilleEquipe(); return; }
+    rpc('asso_roles_demandes', { p_asso: courante }).then(function (l) {
+      vider(ul);
+      nbRoles = (l || []).length;
+      (l || []).forEach(function (x) {
+        var li = el('li', 'ae-membre ae-eq-carte ae-eq-demande');
+        var tete = el('div', 'ae-membre-tete');
+        tete.appendChild(el('span', 'ae-membre-nom', x.nom));
+        tete.appendChild(el('span', 'ae-tag', x.titre));
+        li.appendChild(tete);
+        var act = el('span', 'ae-membre-act');
+        [[true, txt('eq_accepter'), 'primary pi pi-valider'], [false, txt('eq_refuser'), 'pi pi-annuler']].forEach(function (c) {
+          var b = el('button', 'btn small ' + c[2], c[1]); b.type = 'button';
+          b.addEventListener('click', function () {
+            b.disabled = true;
+            rpc('asso_role_traiter', { p_asso: courante, p_etudiant: x.etudiant_id, p_ok: c[0] }).then(chargerEquipe).catch(erreur);
+          });
+          act.appendChild(b);
+        });
+        li.appendChild(act);
+        ul.appendChild(li);
+      });
+      $('ae-eq-demandes').hidden = !nbRoles;
+      pastilleEquipe();
+    }).catch(function () { $('ae-eq-demandes').hidden = true; });
+  };
+  var nbAdh = 0;
+  var pastilleEquipe = function () {
+    var pastille = document.querySelector('[data-onglet="equipe"] .ae-pastille');
+    var n = nbAdh + nbRoles;
+    if (pastille) { pastille.textContent = n ? String(n) : ''; pastille.hidden = !n; }
+  };
+  // Ajouter un camarade par son adresse @estp.fr ; sans compte : lien d'invitation à lui envoyer.
+  var roleAjout = choixRole('', txt('role'));
+  if ($('ae-aj-role-l')) $('ae-aj-role-l').appendChild(roleAjout.node);
+  if ($('ae-f-ajout')) $('ae-f-ajout').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var mail = $('ae-aj-mail').value.trim().toLowerCase();
+    var msg = $('ae-aj-msg');
+    if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail) || mail.length > 160) { $('ae-aj-mail').focus(); return; }
+    var b = $('ae-aj-btn'); b.disabled = true; msg.textContent = '';
+    rpc('asso_ajouter', { p_asso: courante, p_email: mail, p_titre: roleAjout.get() }).then(function (r) {
+      if (r === 'inconnu') { msg.textContent = txt('eq_inconnu'); $('ae-inviter').click(); return; }
+      msg.textContent = r === 'deja' ? txt('eq_deja') : txt('eq_ajoute');
+      $('ae-aj-mail').value = ''; roleAjout.sel.value = ''; roleAjout.libre.hidden = true;
+      chargerEquipe();
+    }).catch(erreur).then(function () { b.disabled = false; });
+  });
   // Membres (supabase/28) : demandes à valider, puis membres validés.
   var chargerAdherents = function () {
     var ul = $('ae-g-adh');
@@ -1565,8 +1691,7 @@
         ul.appendChild(li);
       });
       $('ae-adh-bloc').hidden = !ul.children.length;
-      var pastille = document.querySelector('[data-onglet="equipe"] .ae-pastille');
-      if (pastille) { pastille.textContent = n ? String(n) : ''; pastille.hidden = !n; }
+      nbAdh = n; pastilleEquipe();
     }).catch(function () { var b = $('ae-adh-bloc'); if (b) b.hidden = true; });
   };
 
