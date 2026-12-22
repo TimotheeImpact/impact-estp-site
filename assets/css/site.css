@@ -2377,6 +2377,7 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .pi-ajout-personne { --pi: url("../img/pictos/ajout-personne.svg"); }
 .pi-annuler { --pi: url("../img/pictos/annuler.svg"); }
 .pi-billet { --pi: url("../img/pictos/billet.svg"); }
+.pi-calcul { --pi: url("../img/pictos/calcul.svg"); }
 .pi-carte { --pi: url("../img/pictos/carte.svg"); }
 .pi-cle { --pi: url("../img/pictos/cle.svg"); }
 .pi-copier { --pi: url("../img/pictos/copier.svg"); }
