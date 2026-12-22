@@ -2162,6 +2162,13 @@ assos_espace:
   e_lien: HelloAsso lub link do zapisów
   e_places: "Miejsca"
   e_prix: Cena (€)
+  e_paiement: "Płatność"
+  e_paie_lien: "Link HelloAsso"
+  e_paie_carte: "Karta w aplikacji"
+  stripe_activer: "Włącz płatność kartą"
+  stripe_attente: "Dokończ rejestrację w Stripe"
+  stripe_ok: "Płatność kartą włączona"
+  stripe_tableau: "Moje płatności (Stripe)"
   helloasso: Utwórz moją bileterię HelloAsso
   e_desc: Opis
   publier: Opublikuj
@@ -2276,6 +2283,9 @@ types_compte:
   entreprise: Firma
   aria: Typ konta
 billets:
+  carte_note: "Bezpieczna płatność przez Stripe, bezpośrednio do stowarzyszenia. Bilet pojawi się tu zaraz po opłaceniu."
+  paye: "Opłacone: oto twój bilet."
+  paye_mini: "opłacony"
   ha_note: "Bezpieczna płatność przez HelloAsso, bezpośrednio do stowarzyszenia. Potwierdzenie przyjdzie mailem."
   prendre: Zarezerwuj miejsce
   mon_billet: Mój bilet

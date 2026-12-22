@@ -193,7 +193,8 @@
     var repli = function (er) { if (er.statut !== 400) throw er; };
     // affiche et annulés : SQL 29 ; sans lui, on ne garde que les évènements publiés.
     var publies = filtre.replace('statut=in.(publie,annule)', 'statut=eq.publie');
-    return api(base + ',places,prix,visibilite,affiche,statut&' + filtre)
+    return api(base + ',places,prix,visibilite,affiche,statut,paiement&' + filtre)
+      .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite,affiche,statut&' + filtre); })
       .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite&' + publies); })
       .catch(function (er) { repli(er); return api(base + ',places,prix&' + publies); })
       .catch(function (er) { repli(er); return api(base + '&' + publies); });
@@ -929,6 +930,7 @@
     rpc('abonnes_asso', { p_asso: asso.id }).then(function (n) { if (n != null) $('ae-g-abonnes').textContent = abonnesTxt(n); }).catch(function () { /* rien */ });
   };
   var nouvelDemande = new URLSearchParams(window.location.search).get('nouvel') === '1';
+  var retourStripe = !!new URLSearchParams(window.location.search).get('stripe');
   var ouvrir = function (id) {
     courante = id;
     admin = !!(mes.filter(function (m) { return m.asso_id === id; })[0] || {}).admin;
@@ -942,6 +944,7 @@
       onglet('page'); chargerAdherents();
       // Depuis « Mes assos » du profil (?nouvel=1) : l'assistant d'évènement s'ouvre tout de suite.
       if (nouvelDemande) { nouvelDemande = false; onglet('evts'); ouvrirAs(); }
+      else if (retourStripe) { retourStripe = false; onglet('evts'); }
     }).catch(erreur);
   };
   choix.addEventListener('change', function () { ouvrir(choix.value); });
@@ -1065,7 +1068,7 @@
     var tags = el('p', 'ae-gc-tags');
     if (annule) tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-rouge', txt('annule')));
     if (e.visibilite === 'membres') tags.appendChild(el('span', 'ae-gc-tag', txt('e_vis_membres')));
-    if (Number(e.prix) > 0) tags.appendChild(el('span', 'ae-gc-tag', String(e.prix).replace('.', ',') + ' €'));
+    if (Number(e.prix) > 0) tags.appendChild(el('span', 'ae-gc-tag', String(e.prix).replace('.', ',') + ' €' + (e.paiement === 'impact' ? ' · ' + txt('e_paie_carte') : '')));
     else if (e.places != null) tags.appendChild(el('span', 'ae-gc-tag', '0 €'));
     if (tags.children.length) corps.appendChild(tags);
     li.appendChild(corps);
@@ -1088,7 +1091,61 @@
     li.appendChild(bas);
     return li;
   };
+  /* Paiement par carte dans l'appli (Stripe Connect, SQL 40, 22 déc.) : l'asso relie SON compte Stripe une fois,
+     puis choisit « Carte bancaire dans l'appli » dans la billetterie d'un évènement. L'argent va sur son compte Stripe. */
+  var STRIPE = !!document.getElementById('billets-stripe');
+  var stripePret = false;
+  var paiements = function (corps) {
+    return jeton().then(function (s) {
+      if (!s) throw new Error('connexion');
+      return fetch(cfg.url + '/functions/v1/paiements', {
+        method: 'POST', headers: { apikey: cfg.cle, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify(corps)
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error((d && d.erreur) || String(r.status)); return d; });
+    });
+  };
+  var majPaie = function () {
+    var opt = $('ae-e-paie') && $('ae-e-paie').querySelector('option[value="carte"]');
+    if (opt) opt.disabled = !stripePret;
+    var ligne = $('ae-e-paie-l');
+    if (ligne) ligne.hidden = !STRIPE || (!stripePret && $('ae-e-paie').value !== 'carte');
+    var carte = STRIPE && $('ae-e-paie') && $('ae-e-paie').value === 'carte';
+    if ($('ae-e-paie')) $('ae-e-lien').closest('label').hidden = carte;
+    if (document.querySelector('.ae-helloasso')) document.querySelector('.ae-helloasso').hidden = carte;
+  };
+  var chargerStripe = function () {
+    var z = $('ae-stripe');
+    if (!z || !STRIPE) return;
+    var id = courante;
+    paiements({ action: 'etat', asso: id }).then(function (d) {
+      if (id !== courante) return;
+      vider(z); z.hidden = false;
+      stripePret = !!d.pret;
+      majPaie();
+      if (d.pret) {
+        z.appendChild(el('span', 'ae-stripe-ok', '✓ ' + txt('stripe_ok')));
+        var a = el('a', 'lien-btn', txt('stripe_tableau') + ' ↗');
+        a.href = 'https://dashboard.stripe.com/'; a.target = '_blank'; a.rel = 'noopener';
+        z.appendChild(a);
+        return;
+      }
+      if (!admin) { if (d.compte) z.appendChild(el('span', 'ae-petit', txt('stripe_attente'))); else z.hidden = true; return; }
+      var b = el('button', 'btn small', d.compte ? txt('stripe_attente') : txt('stripe_activer'));
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        paiements({ action: 'compte', asso: id, langue: langue }).then(function (r) {
+          // Lien d'inscription Stripe (adresse renvoyée par notre fonction, toujours connect.stripe.com).
+          if (r && typeof r.url === 'string' && /^https:\/\/connect\.stripe\.com\/[A-Za-z0-9/_.-]+$/.test(r.url)) window.location.assign(r.url);
+          else throw new Error('stripe');
+        }).catch(function (er) { b.disabled = false; erreur(er); });
+      });
+      z.appendChild(b);
+    }).catch(function () { z.hidden = true; stripePret = false; majPaie(); });
+  };
   var chargerEvts = function () {
+    chargerStripe();
     evts('asso_id=eq.' + encodeURIComponent(courante) + '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=40').then(function (l) {
       var ul = $('ae-g-evts'); vider(ul);
       (l || []).forEach(function (e) { ul.appendChild(carteGestion(e)); });
@@ -1113,8 +1170,14 @@
     // Billetterie : places gratuites (billet QR) et prix affiché (payant = lien HelloAsso obligatoire).
     var places = parseInt($('ae-e-places').value, 10), prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
     if (places > 0) corps.places = Math.min(places, 5000);
+    // Carte dans l'appli (SQL 40) : prix d'au moins 1 € et nombre de places obligatoires, pas de lien HelloAsso.
+    if (STRIPE && $('ae-e-paie').value === 'carte' && prix > 0) {
+      if (!(prix >= 1)) { if (focus) $('ae-e-prix').focus(); return null; }
+      if (!(places > 0)) { if (focus) $('ae-e-places').focus(); return null; }
+      corps.paiement = 'impact';
+    }
     if (prix > 0) {
-      if (!corps.lien) { if (focus) $('ae-e-lien').focus(); return null; }
+      if (!corps.lien && !corps.paiement) { if (focus) $('ae-e-lien').focus(); return null; }
       corps.prix = Math.min(Math.round(prix * 100) / 100, 1000);
     }
     return corps;
@@ -1127,6 +1190,11 @@
     }
     if (nom === 'billets') {
       var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
+      if (STRIPE && $('ae-e-paie').value === 'carte' && prix > 0) {
+        if (!(prix >= 1)) { $('ae-e-prix').focus(); return false; }
+        if (!(parseInt($('ae-e-places').value, 10) > 0)) { $('ae-e-places').focus(); return false; }
+        return true;
+      }
       if (prix > 0 && !verifLien('ae-e-lien')) { $('ae-e-lien').focus(); return false; }
     }
     return true;
@@ -1182,8 +1250,11 @@
       $('ae-e-places').value = e.places != null ? e.places : '';
       $('ae-e-prix').value = Number(e.prix) > 0 ? e.prix : '';
       $('ae-e-lien').value = e.lien || '';
+      if ($('ae-e-paie')) $('ae-e-paie').value = e.paiement === 'impact' ? 'carte' : 'lien';
       if (AFFICHE.test(e.affiche || '')) { $('ae-as-img').src = e.affiche; $('ae-as-img').hidden = false; $('ae-as-image').classList.add('ae-as-image-ok'); }
     }
+    if ($('ae-e-paie') && !(e && e.id)) $('ae-e-paie').value = stripePret ? 'carte' : 'lien';
+    majPaie();
     $('ae-as-titre').textContent = edition ? txt('modifier') : txt('nouvel_evt');
     montrerEtape(0); dlgAs.showModal(); document.documentElement.classList.add('ae-as-ouvert');
   };
@@ -1192,6 +1263,7 @@
   $('ae-e-ouvrir').addEventListener('click', function () { ouvrirAs(); });
   $('ae-as-fermer').addEventListener('click', fermerAs);
   $('ae-as-retour').addEventListener('click', function () { montrerEtape(etapeAs - 1); });
+  if ($('ae-e-paie')) $('ae-e-paie').addEventListener('change', majPaie);
   // Le bouton change entre « Suivant » et « Passer » pendant la saisie.
   formEvt.addEventListener('input', function () {
     var nom = ETAPES[etapeAs];
@@ -1220,7 +1292,7 @@
     var b = $('ae-as-suivant'); b.disabled = true;
     var fAff = $('ae-e-affiche').files && $('ae-e-affiche').files[0];
     (fAff ? envoyerAffiche(fAff).then(function (url) { corps.affiche = url; }) : Promise.resolve()).then(function () {
-      if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; }
+      if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; if (STRIPE && !corps.paiement) corps.paiement = null; }
       return edition
         ? api('/rest/v1/assos_evenements?id=eq.' + edition.id, { method: 'PATCH', body: corps, prefer: 'return=minimal' })
         : api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' });

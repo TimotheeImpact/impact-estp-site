@@ -105,3 +105,16 @@
 .billet-dlg-ha .billet-asso { text-align: left; }
 .billet-ha { display: block; width: 100%; height: 760px; flex: none; border: 0; border-radius: 14px; background: #fff; }
 .billet-ha-note { margin-top: 6px; text-align: center; }
+
+/* Paiement par carte dans l'appli (Stripe, SQL 40) : le formulaire de Stripe prend toute la largeur de la fenêtre. */
+.billet-dlg.billet-dlg-carte { width: min(560px, 100%); }
+
+.billet-dlg-carte .billet-boite { align-items: stretch; max-height: 92vh; box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+.billet-carte { width: 100%; min-height: 140px; border-radius: 14px; overflow: hidden; background: #fff; }
+
+.billet-carte > .billet-q { padding: 40px 12px; text-align: center; color: #5a6b70; }
+
+.billet-paye { margin: 0; font-family: var(--font-display); font-weight: 700; color: #3c8f7c; }
+
+.billet-paye-mini { margin-left: 8px; font-size: 0.8rem; color: var(--ink-soft); }

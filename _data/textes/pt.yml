@@ -2162,6 +2162,13 @@ assos_espace:
   e_lien: Ligação HelloAsso ou de inscrição
   e_places: "Lugares"
   e_prix: Preço (€)
+  e_paiement: "Pagamento"
+  e_paie_lien: "Link HelloAsso"
+  e_paie_carte: "Cartão na app"
+  stripe_activer: "Ativar o pagamento com cartão"
+  stripe_attente: "Termina o registo na Stripe"
+  stripe_ok: "Pagamento com cartão ativo"
+  stripe_tableau: "Os meus pagamentos (Stripe)"
   helloasso: Criar a minha bilheteira HelloAsso
   e_desc: Descrição
   publier: Publicar
@@ -2276,6 +2283,9 @@ types_compte:
   entreprise: Empresa
   aria: Tipo de conta
 billets:
+  carte_note: "Pagamento seguro pela Stripe, diretamente à associação. O teu bilhete aparece aqui assim que pagares."
+  paye: "Pago: aqui está o teu bilhete."
+  paye_mini: "pago"
   ha_note: "Pagamento seguro pela HelloAsso, direto para a associação. A confirmação chega por e-mail."
   prendre: Reservar o meu lugar
   mon_billet: O meu bilhete

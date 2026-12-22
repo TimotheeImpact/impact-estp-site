@@ -2162,6 +2162,13 @@ assos_espace:
   e_lien: HelloAsso ose lidhje regjistrimi
   e_places: "Vende"
   e_prix: Çmimi (€)
+  e_paiement: "Pagesa"
+  e_paie_lien: "Lidhje HelloAsso"
+  e_paie_carte: "Kartë në aplikacion"
+  stripe_activer: "Aktivizo pagesën me kartë"
+  stripe_attente: "Përfundo regjistrimin në Stripe"
+  stripe_ok: "Pagesa me kartë aktive"
+  stripe_tableau: "Pagesat e mia (Stripe)"
   helloasso: Krijo biletarinë time HelloAsso
   e_desc: Përshkrimi
   publier: Publiko
@@ -2276,6 +2283,9 @@ types_compte:
   entreprise: Kompani
   aria: Lloji i llogarisë
 billets:
+  carte_note: "Pagesë e sigurt me Stripe, drejtpërdrejt te shoqata. Bileta shfaqet këtu sapo të paguash."
+  paye: "U pagua: ja bileta jote."
+  paye_mini: "paguar"
   ha_note: "Pagesë e sigurt me HelloAsso, drejtpërdrejt te shoqata. Konfirmimi vjen me email."
   prendre: Merr vendin tim
   mon_billet: Bileta ime

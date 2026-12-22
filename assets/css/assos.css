@@ -476,3 +476,9 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .amb-carte-btns svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .amb-fin { margin-top: 18px; color: var(--ink-soft); }
 @media (max-width: 700px) { .amb-roles, .amb-campus { grid-template-columns: minmax(0, 1fr); } }
+/* Paiement par carte (Stripe, SQL 40) : état du compte Stripe de l'asso, en haut de l'onglet Évènements. */
+.ae-stripe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; font-size: 0.9rem; }
+
+.ae-stripe[hidden] { display: none; }
+
+.ae-stripe-ok { color: #3c8f7c; font-weight: 600; }

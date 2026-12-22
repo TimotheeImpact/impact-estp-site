@@ -1958,6 +1958,13 @@ assos_espace:
   e_lien: "Lien HelloAsso ou d'inscription"
   e_places: "Places"
   e_prix: "Prix (€)"
+  e_paiement: "Paiement"
+  e_paie_lien: "Lien HelloAsso"
+  e_paie_carte: "Carte bancaire dans l'appli"
+  stripe_activer: "Activer le paiement par carte"
+  stripe_attente: "Inscription Stripe à terminer"
+  stripe_ok: "Paiement par carte activé"
+  stripe_tableau: "Mes paiements (Stripe)"
   helloasso: "Créer ma billetterie HelloAsso"
   e_desc: "Description"
   publier: "Publier"
@@ -2071,7 +2078,7 @@ types_compte:
   alumni: "Alumni"
   entreprise: "Entreprise"
   aria: "Type de compte"
-billets: {"prendre": "Prendre ma place", "mon_billet": "Mon billet", "complet": "Complet", "reste": "%n places", "reste1": "1 place", "payer": "Billetterie", "rendre": "Rendre ma place", "mes_billets": "Mes billets", "scanner": "Scanner les billets", "inscrits": "Inscrits", "entres": "%e / %n entrés", "ok": "Bienvenue", "deja": "Déjà scanné", "inconnu": "Billet inconnu", "autre": "Billet d'un autre évènement", "code": "Code du billet", "valider": "Valider", "camera_ko": "Caméra indisponible : tape le code sous le QR.", "connexion": "Connecte-toi pour prendre ta place.", "erreur": "Ça n'a pas marché. Réessaie.", "fermer": "Fermer", "aucun": "Personne pour l'instant.", "montrer": "Montre ce QR code à l'entrée.", "ha_note": "Paiement sécurisé par HelloAsso, directement à l'asso. Ta confirmation arrive par mail."}
+billets: {"prendre": "Prendre ma place", "mon_billet": "Mon billet", "complet": "Complet", "reste": "%n places", "reste1": "1 place", "payer": "Billetterie", "rendre": "Rendre ma place", "mes_billets": "Mes billets", "scanner": "Scanner les billets", "inscrits": "Inscrits", "entres": "%e / %n entrés", "ok": "Bienvenue", "deja": "Déjà scanné", "inconnu": "Billet inconnu", "autre": "Billet d'un autre évènement", "code": "Code du billet", "valider": "Valider", "camera_ko": "Caméra indisponible : tape le code sous le QR.", "connexion": "Connecte-toi pour prendre ta place.", "erreur": "Ça n'a pas marché. Réessaie.", "fermer": "Fermer", "aucun": "Personne pour l'instant.", "montrer": "Montre ce QR code à l'entrée.", "ha_note": "Paiement sécurisé par HelloAsso, directement à l'asso. Ta confirmation arrive par mail.", "carte_note": "Paiement sécurisé par Stripe, directement à l'asso. Ton billet apparaît ici dès que c'est payé.", "paye": "Payé : voici ton billet.", "paye_mini": "payé"}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

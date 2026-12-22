@@ -2162,6 +2162,13 @@ assos_espace:
   e_lien: HelloAsso veya kayıt bağlantısı
   e_places: "Kontenjan"
   e_prix: Fiyat (€)
+  e_paiement: "Ödeme"
+  e_paie_lien: "HelloAsso bağlantısı"
+  e_paie_carte: "Uygulamada kartla ödeme"
+  stripe_activer: "Kartla ödemeyi aç"
+  stripe_attente: "Stripe kaydını tamamla"
+  stripe_ok: "Kartla ödeme açık"
+  stripe_tableau: "Ödemelerim (Stripe)"
   helloasso: HelloAsso biletimi oluştur
   e_desc: Açıklama
   publier: Yayınla
@@ -2276,6 +2283,9 @@ types_compte:
   entreprise: Şirket
   aria: Hesap türü
 billets:
+  carte_note: "Stripe ile güvenli ödeme, doğrudan kulübe. Biletin ödeme yapılır yapılmaz burada görünür."
+  paye: "Ödendi: işte biletin."
+  paye_mini: "ödendi"
   ha_note: "HelloAsso ile güvenli ödeme, doğrudan kulübe. Onay e-postayla gelir."
   prendre: Yerimi al
   mon_billet: Biletim
