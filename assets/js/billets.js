@@ -451,7 +451,7 @@
     var form = el('form', 'billet-manuel');
     var champ = el('input');
     champ.type = 'text'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', txt('code')); champ.placeholder = txt('code');
-    var ok = el('button', 'btn small', txt('valider')); ok.type = 'submit';
+    var ok = el('button', 'btn small pi pi-valider', txt('valider')); ok.type = 'submit';
     form.appendChild(champ); form.appendChild(ok);
     boite.appendChild(form);
     var occupe = false, dernier = '', flux = null, boucle = null;

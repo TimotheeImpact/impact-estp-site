@@ -2365,3 +2365,35 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 /* Bouton « Envoyer un essai » des notifications (roue) */
 .regl-sujets .regl-essai { width: 100%; background: none; border: 0; text-align: left; color: var(--accent, var(--ink)); }
 .regl-sujets .regl-essai:disabled { opacity: 0.5; }
+
+/* Pictos devant le texte des boutons (Timo 22 déc. : « pour que l'acquisition visuelle soit plus rapide »).
+   Ajouter « pi pi-<nom> » à un bouton ; dessins dans assets/img/pictos/, couleur = celle du texte. */
+.pi::before { content: ""; flex: none; display: inline-block; width: 1.15em; height: 1.15em; background: currentColor; -webkit-mask: var(--pi) center / contain no-repeat; mask: var(--pi) center / contain no-repeat; }
+:not(.btn).pi::before { margin-right: 0.4em; vertical-align: -0.2em; }
+.pi-accueil { --pi: url("../img/pictos/accueil.svg"); }
+.pi-agenda { --pi: url("../img/pictos/agenda.svg"); }
+.pi-ajout-personne { --pi: url("../img/pictos/ajout-personne.svg"); }
+.pi-annuler { --pi: url("../img/pictos/annuler.svg"); }
+.pi-billet { --pi: url("../img/pictos/billet.svg"); }
+.pi-carte { --pi: url("../img/pictos/carte.svg"); }
+.pi-cle { --pi: url("../img/pictos/cle.svg"); }
+.pi-copier { --pi: url("../img/pictos/copier.svg"); }
+.pi-corbeille { --pi: url("../img/pictos/corbeille.svg"); }
+.pi-drapeau { --pi: url("../img/pictos/drapeau.svg"); }
+.pi-ecouter { --pi: url("../img/pictos/ecouter.svg"); }
+.pi-envoyer { --pi: url("../img/pictos/envoyer.svg"); }
+.pi-lecture { --pi: url("../img/pictos/lecture.svg"); }
+.pi-lien { --pi: url("../img/pictos/lien.svg"); }
+.pi-mail { --pi: url("../img/pictos/mail.svg"); }
+.pi-oeil { --pi: url("../img/pictos/oeil.svg"); }
+.pi-offres { --pi: url("../img/pictos/offres.svg"); }
+.pi-partager { --pi: url("../img/pictos/partager.svg"); }
+.pi-plus { --pi: url("../img/pictos/plus.svg"); }
+.pi-publier { --pi: url("../img/pictos/publier.svg"); }
+.pi-recommencer { --pi: url("../img/pictos/recommencer.svg"); }
+.pi-sortir { --pi: url("../img/pictos/sortir.svg"); }
+.pi-stylo { --pi: url("../img/pictos/stylo.svg"); }
+.pi-suivant { --pi: url("../img/pictos/suivant.svg"); }
+.pi-tableau { --pi: url("../img/pictos/tableau.svg"); }
+.pi-telecharger { --pi: url("../img/pictos/telecharger.svg"); }
+.pi-valider { --pi: url("../img/pictos/valider.svg"); }

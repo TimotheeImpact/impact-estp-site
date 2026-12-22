@@ -103,7 +103,7 @@
         </div>
         {%- capture lien_conf %}{{ p | append: '/confidentialite/' | relative_url }}{% endcapture %}
         <label class="consent full"><input type="checkbox"{% unless nl_brevo %} name="consentement" value="oui"{% endunless %} required> <span>{{ t.newsletter.consent | replace: "%lien%", lien_conf }}</span></label>
-        <div class="full"><button class="btn primary" type="submit">{{ t.newsletter.bouton }}</button></div>
+        <div class="full"><button class="btn primary pi pi-mail" type="submit">{{ t.newsletter.bouton }}</button></div>
       </fieldset>
       <p class="form-note error" data-err hidden></p>
     </form>

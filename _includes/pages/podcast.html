@@ -58,7 +58,7 @@
     <li>
       <span class="pod-num">#{{ i.episode | default: i.numero }}</span>
       <span class="pod-txt"><span><b>{% if i.invite and i.invite != "" %}{{ i.invite }}{% else %}{{ tr.poste | default: i.poste }}{% endif %}</b>{% if i.entreprise and i.entreprise != "" %}, {{ i.entreprise }}{% endif %}</span><a href="{{ tr.url | relative_url }}">{{ tr.title }}</a></span>
-      <a class="btn primary" href="{{ i.audio }}">{{ tp.ecouter_btn }}</a>
+      <a class="btn primary pi pi-ecouter" href="{{ i.audio }}">{{ tp.ecouter_btn }}</a>
     </li>
     {%- endfor %}
   </ul>
@@ -80,7 +80,7 @@
     <li>
       <span class="pod-num">{{ c.duree }}</span>
       <span class="pod-txt"><b>{% include tr.html o=c k="titre" %}</b>{% if c.auteur and c.auteur != "" %} <span class="pod-auteur">{{ tp.par }} {{ c.auteur }}</span>{% endif %}{% capture c_resume %}{% include tr.html o=c k="resume" %}{% endcapture %}{% if c_resume != "" %}<span class="pod-resume">{{ c_resume }}</span>{% endif %}</span>
-      {%- if c.lien and c.lien != "" %}<a class="btn primary" href="{{ c.lien }}">{{ tp.ecouter_btn }}</a>{% endif %}
+      {%- if c.lien and c.lien != "" %}<a class="btn primary pi pi-ecouter" href="{{ c.lien }}">{{ tp.ecouter_btn }}</a>{% endif %}
     </li>
     {%- endfor %}
   </ul>
@@ -92,7 +92,7 @@
   {%- endif %}
   <div class="contact-box">
     <p>{{ tp.chroniquer }}</p>
-    <a class="btn" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Chronique audio' | uri_escape }}">{{ tp.chroniquer_btn }}</a>
+    <a class="btn pi pi-stylo" href="{{ p | append: '/contact/' | relative_url }}?objet={{ 'Chronique audio' | uri_escape }}">{{ tp.chroniquer_btn }}</a>
   </div>
 </div></details>
 {%- endif %}

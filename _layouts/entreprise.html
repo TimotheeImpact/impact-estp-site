@@ -121,7 +121,7 @@ layout: default
         {%- else %}
         <p>{{ t.entreprise.pas_offre | replace: "%nom%", src.nom }}</p>
         {%- endif %}
-        <p class="mt-14"><a class="btn" href="{{ p | append: '/stages/' | relative_url }}">{{ t.commun.rejoindre_vivier }}</a></p>
+        <p class="mt-14"><a class="btn pi pi-ajout-personne" href="{{ p | append: '/stages/' | relative_url }}">{{ t.commun.rejoindre_vivier }}</a></p>
       </div>
       {%- endif %}
     </section>
@@ -142,7 +142,7 @@ layout: default
       <h2 id="t-co-forum">{{ t.postuler.forum_titre }}</h2>
       <ol class="forum-liste forum-encart-liste"></ol>
       <p class="forum-encart-vide" hidden>{{ t.postuler.forum_vide | replace: "%nom%", src.nom }}</p>
-      <p class="forum-encart-actions"><a class="btn" href="{{ p | append: '/forum/' | relative_url }}?nouveau&amp;entreprise={{ src.slug }}">{{ t.postuler.forum_partager }}</a></p>
+      <p class="forum-encart-actions"><a class="btn pi pi-partager" href="{{ p | append: '/forum/' | relative_url }}?nouveau&amp;entreprise={{ src.slug }}">{{ t.postuler.forum_partager }}</a></p>
     </section>
     {%- endif %}
   </div>

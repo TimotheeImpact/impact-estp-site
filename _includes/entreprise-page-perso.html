@@ -18,7 +18,7 @@
       <label for="co-q-champ-{{ include.slug }}">{{ pe.question_label | replace: "%nom%", include.nom }}</label>
       <textarea id="co-q-champ-{{ include.slug }}" maxlength="500" minlength="10" placeholder="{{ pe.question_exemple }}"></textarea>
       <p class="compte-petit">{{ pe.question_note }}</p>
-      <button type="submit" class="btn primary">{{ pe.question_envoyer }}</button>
+      <button type="submit" class="btn primary pi pi-envoyer">{{ pe.question_envoyer }}</button>
       <p class="compte-msg" role="status" aria-live="polite" hidden></p>
     </form>
     <p class="co-q-connexion"><a href="{{ p | append: '/mon-profil/' | relative_url }}">{{ pe.question_connexion }}</a></p>

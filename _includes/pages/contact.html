@@ -68,7 +68,7 @@
       <p class="hint full">{{ f.pieces_jointes }}</p>
       {%- capture lien_conf %}{{ p | append: '/confidentialite/' | relative_url }}{% endcapture %}
       <label class="consent full"><input type="checkbox" name="consentement" value="oui" required> <span>{{ f.consent_contact | replace: "%lien%", lien_conf }}</span></label>
-      <div class="full"><button class="btn primary" type="submit">{{ f.envoyer }}</button></div>
+      <div class="full"><button class="btn primary pi pi-envoyer" type="submit">{{ f.envoyer }}</button></div>
     </fieldset>
     <p class="form-note error" data-err hidden></p>
   </form>

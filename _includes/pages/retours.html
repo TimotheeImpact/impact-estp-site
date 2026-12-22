@@ -55,7 +55,7 @@
       <label>{{ r.teletravail }}<select id="rt-tt"><option value="">{{ r.toutes }}</option><option value="oui">{{ r.tt_oui }}</option><option value="non">{{ r.tt_non }}</option></select></label>
       <label class="rt-grat-min" id="rt-grat-min-l">{{ r.grat_min }}<input type="number" id="rt-grat-min" min="0" max="10000" step="100" inputmode="numeric"></label>
       <label class="regl-ligne rt-switch"><span>{{ r.recommande }}</span><input type="checkbox" role="switch" class="interrupteur" id="rt-reco"></label>
-      <p class="full"><button type="button" class="btn small" id="rt-reinit">{{ r.reinit }}</button></p>
+      <p class="full"><button type="button" class="btn small pi pi-recommencer" id="rt-reinit">{{ r.reinit }}</button></p>
     </div>
     <p class="rt-compte" id="rt-compte" aria-live="polite"></p>
     <ul class="rt-liste" id="rt-liste"></ul>
@@ -89,7 +89,7 @@
       <label class="full regl-ligne rt-switch"><span>{{ r.f_recommande }}</span><input type="checkbox" role="switch" class="interrupteur" id="rt-f-reco" checked></label>
       <label class="full regl-ligne rt-switch"><span>{{ r.f_anonyme }}</span><input type="checkbox" role="switch" class="interrupteur" id="rt-f-anonyme" checked></label>
       <p class="full compte-msg" id="rt-f-msg" role="status" aria-live="polite" hidden></p>
-      <p class="full ae-s-actions"><button type="button" class="btn small" id="rt-f-annuler">{{ r.annuler }}</button><button type="submit" class="btn primary small" id="rt-f-envoyer">{{ r.envoyer }}</button></p>
+      <p class="full ae-s-actions"><button type="button" class="btn small pi pi-annuler" id="rt-f-annuler">{{ r.annuler }}</button><button type="submit" class="btn primary small pi pi-envoyer" id="rt-f-envoyer">{{ r.envoyer }}</button></p>
     </form>
   </dialog>
   <p class="compte-msg ae-toast" id="rt-msg" role="status" aria-live="polite" hidden></p>
