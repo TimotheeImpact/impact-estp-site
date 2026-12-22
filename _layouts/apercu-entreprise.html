@@ -61,7 +61,7 @@ layout: default
         <p class="postuler-s">{{ page.cta_texte | default: t.interview.postuler_texte | replace: "%entreprise%", page.nom }}</p>
       </div>
       <div class="postuler-actions">
-        <a class="btn primary" href="{{ '/contact/' | relative_url }}?objet={{ page.cta_objet | default: 'Candidature spontanée' | uri_escape }}&amp;offre={{ page.nom | uri_escape }}">{{ page.cta_btn | default: t.interview.postuler_btn | replace: "%entreprise%", page.nom }}</a>
+        <a class="btn primary" href="{% if page.cta_lien %}{{ page.cta_lien | relative_url }}{% else %}{{ '/contact/' | relative_url }}?objet={{ page.cta_objet | default: 'Candidature spontanée' | uri_escape }}&amp;offre={{ page.nom | uri_escape }}{% endif %}">{{ page.cta_btn | default: t.interview.postuler_btn | replace: "%entreprise%", page.nom }}</a>
       </div>
     </div>
 
