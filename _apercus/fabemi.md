@@ -1,0 +1,21 @@
+---
+title: "Fabemi sur Impact ESTP (aperçu)"
+description: "Aperçu privé de la page Fabemi sur Impact ESTP."
+nom: "Fabemi"
+de_nom: "de Fabemi"
+nom_complet: ""
+secteur: "Produits en béton et préfabrication"
+ou: "Usines partout en France"
+site_web: ""
+logo: ""
+presentation: "Fabricant français de produits en béton : blocs, éléments préfabriqués et aménagement extérieur, fabriqués dans des usines partout en France."
+tag_lieu: "Chez Fabemi"
+titre_episodes: "Le béton, de l'usine au chantier"
+episodes:
+  - titre: "Produire en usine de préfabrication"
+    poste: "Ingénieur·e production"
+  - titre: "Inventer le béton bas carbone"
+    poste: "Responsable qualité et innovation béton"
+  - titre: "Accompagner les chantiers"
+    poste: "Ingénieur·e méthodes ou commercial·e technique"
+---
