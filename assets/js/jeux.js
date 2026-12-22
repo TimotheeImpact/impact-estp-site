@@ -83,8 +83,8 @@
 
   /* ---------- Accueil des jeux ---------- */
   if (type === 'hub') {
-    var sousMot = document.querySelector('[data-tuile="mot"] .jeux-sous');
-    if (sousMot) sousMot.textContent = sousMot.textContent.replace(/\d+/, String({ facile: 8, moyen: 6, difficile: 4 }[niveau]));
+    var sousOrdre = document.querySelector('[data-tuile="ordre"] .jeux-sous');
+    if (sousOrdre) sousOrdre.textContent = sousOrdre.textContent.replace(/\d+/, String({ facile: 4, moyen: 5, difficile: 6 }[niveau]));
     marquer();
     return;
   }
@@ -284,102 +284,106 @@
   }
 
   /* ---------- Mot du chantier ---------- */
-  if (type === 'mot') {
-    var MOTS = [];
-    try { MOTS = JSON.parse($('mot-liste').textContent) || []; } catch (e) { MOTS = []; }
-    if (!MOTS.length) return;
-    var mot = String(MOTS[(n - 1) % MOTS.length]).toUpperCase();
-    var L = mot.length, ESSAIS = { facile: 8, moyen: 6, difficile: 4 }[niveau];
+  /* ---------- Le bon ordre (Timo 22 déc : remplace le mot du chantier, que les joueurs ne comprenaient pas) ----------
+     On touche les cartes dans l'ordre : chacune prend le numéro suivant ; on la touche encore pour la retirer.
+     « Valider » : les cartes bien placées passent au vert et restent ; les autres reviennent sans numéro. */
+  if (type === 'ordre') {
+    var LISTE = [];
+    try { LISTE = JSON.parse($('ordre-liste').textContent) || []; } catch (e) { LISTE = []; }
+    if (!LISTE.length) return;
+    var decal = { facile: 0, moyen: 5, difficile: 11 }[niveau];
+    var serieO = LISTE[(n - 1 + decal) % LISTE.length];
+    var garde = { facile: [0, 1, 3, 5], moyen: [0, 1, 2, 3, 5], difficile: [0, 1, 2, 3, 4, 5] }[niveau];
+    var cartesO = garde.filter(function (i) { return i < serieO.e.length; }).map(function (i) {
+      return { t: serieO.e[i], v: serieO.v && serieO.v[i] ? String(serieO.v[i]) : '' };
+    });
+    var N = cartesO.length, ESSAIS_O = { facile: 4, moyen: 3, difficile: 3 }[niveau];
+    var hO = graineDe(31 + decal);
+    var vue = melanger(cartesO.map(function (_, i) { return i; }), hO);
+    // Jamais dans le bon ordre au départ.
+    if (vue.every(function (x, i) { return x === i; })) vue.push(vue.shift());
     etat.essais = etat.essais || [];
-    var saisie = '';
-    var grilleMot = $('mot-grille');
-    grilleMot.style.setProperty('--lettres', L);
-    var lignesMot = [];
-    for (var a = 0; a < ESSAIS; a++) {
-      var ligne = el('div', 'mot-ligne');
-      var cs = [];
-      for (var b2 = 0; b2 < L; b2++) { var cc = el('span', 'mot-case'); ligne.appendChild(cc); cs.push(cc); }
-      grilleMot.appendChild(ligne); lignesMot.push(cs);
-    }
-    var noter = function (g) {
-      var res = Array(L).fill('absent'), reste = {};
-      for (var i = 0; i < L; i++) { if (g[i] === mot[i]) res[i] = 'bien'; else reste[mot[i]] = (reste[mot[i]] || 0) + 1; }
-      for (i = 0; i < L; i++) { if (res[i] !== 'bien' && reste[g[i]]) { res[i] = 'mal'; reste[g[i]]--; } }
-      return res;
-    };
-    var touches = {};
-    var clavier = $('mot-clavier');
-    (clavier.getAttribute('data-dispo') || '').split(' ').forEach(function (rang, ri, tous) {
-      var rg = el('div', 'mot-rang');
-      if (ri === tous.length - 1) {
-        var ent = el('button', 'mot-touche large', T.entrer); ent.type = 'button'; ent.setAttribute('data-t', 'ENTRER'); rg.appendChild(ent);
-      }
-      rang.split('').forEach(function (ch) {
-        var k = el('button', 'mot-touche', ch); k.type = 'button'; k.setAttribute('data-t', ch); rg.appendChild(k); touches[ch] = k;
-      });
-      if (ri === tous.length - 1) {
-        var ef = el('button', 'mot-touche large', '⌫'); ef.type = 'button'; ef.setAttribute('data-t', 'EFFACER'); ef.setAttribute('aria-label', T.effacer); rg.appendChild(ef);
-      }
-      clavier.appendChild(rg);
+    etat.fixes = etat.fixes || [];
+    var places = Array(N).fill(null); // places[rang] = numéro de la carte
+    etat.fixes.forEach(function (c, r) { if (c !== null && c !== undefined) places[r] = c; });
+    $('ord-titre').textContent = serieO.t;
+    $('ord-consigne').textContent = (T['k_' + serieO.k] || '') + ' · ' + (T.aide_ordre || '');
+    var zoneO = $('ord-cartes'), valider = $('ord-valider'), infoO = $('ord-essais');
+    var boutons = [];
+    vue.forEach(function (ci) {
+      var li = el('li', 'ord-li');
+      var b = el('button', 'ord-carte');
+      b.type = 'button';
+      b.setAttribute('data-c', String(ci));
+      b.appendChild(el('span', 'ord-num', ''));
+      b.appendChild(el('span', 'ord-txt', cartesO[ci].t));
+      b.appendChild(el('span', 'ord-val', ''));
+      li.appendChild(b); zoneO.appendChild(li); boutons[ci] = b;
     });
-    var rang = { absent: 1, mal: 2, bien: 3 };
-    var dessinerMot = function () {
-      etat.essais.forEach(function (g, i) {
-        var res = noter(g);
-        for (var k = 0; k < L; k++) {
-          var c = lignesMot[i][k]; c.textContent = g[k]; c.className = 'mot-case ' + res[k];
-          var tch = touches[g[k]];
-          if (tch) {
-            var avant = tch.getAttribute('data-r') || '';
-            if (!avant || rang[res[k]] > rang[avant]) { tch.setAttribute('data-r', res[k]); tch.className = 'mot-touche ' + res[k]; }
-          }
-        }
+    var fixe = function (ci) { return etat.fixes.indexOf(ci) !== -1; };
+    var dessinerO = function (fin) {
+      boutons.forEach(function (b, ci) {
+        var r = places.indexOf(ci);
+        b.querySelector('.ord-num').textContent = r === -1 ? '' : String(r + 1);
+        b.classList.toggle('choisie', r !== -1);
+        b.classList.toggle('juste', fixe(ci) || !!fin);
+        if (fin || r !== -1) b.classList.remove('faux');
+        b.disabled = !!etat.fini || fixe(ci);
+        b.setAttribute('aria-pressed', r === -1 ? 'false' : 'true');
+        var v = b.querySelector('.ord-val');
+        v.textContent = fin && cartesO[ci].v ? cartesO[ci].v : '';
       });
-      var lc = etat.essais.length;
-      if (lc < ESSAIS && !etat.fini) {
-        for (var k = 0; k < L; k++) { var c = lignesMot[lc][k]; c.textContent = saisie[k] || ''; c.className = 'mot-case' + (saisie[k] ? ' rempli' : ''); }
+      if (fin) {
+        // À la fin, les cartes se rangent dans le bon ordre.
+        cartesO.forEach(function (_, ci) { zoneO.appendChild(boutons[ci].parentNode); });
       }
+      var reste = ESSAIS_O - etat.essais.length;
+      var termine = !!etat.fini || !!fin;
+      infoO.textContent = termine ? '' : String(T.essais || '{k}').replace('{k}', reste);
+      valider.disabled = termine || places.indexOf(null) !== -1;
+      valider.hidden = termine;
     };
-    var msgMot = $('mot-msg');
-    var detailMot = function () { return T.c_etait + ' : ' + mot; };
-    var partageMot = function () { return (etat.gagne ? etat.essais.length : 'X') + '/' + ESSAIS; };
-    var frapper = function (t) {
-      if (etat.fini) return;
+    var detailO = function () { return cartesO.map(function (c, i) { return (i + 1) + '. ' + c.t; }).join('\n'); };
+    var partageO = function () {
+      return etat.essais.map(function (bons) { var l = ''; for (var i = 0; i < N; i++) l += bons.indexOf(i) !== -1 ? '🟩' : '⬜'; return l; }).join('\n');
+    };
+    zoneO.addEventListener('click', function (e) {
+      var b = e.target.closest('.ord-carte');
+      if (!b || etat.fini) return;
+      var ci = Number(b.getAttribute('data-c'));
+      if (fixe(ci)) return;
       lancer();
-      msgMot.textContent = '';
-      if (t === 'ENTRER') {
-        if (saisie.length < L) {
-          msgMot.textContent = T.trop_court;
-          var lg2 = grilleMot.children[etat.essais.length];
-          if (lg2) { lg2.classList.remove('secoue'); void lg2.offsetWidth; lg2.classList.add('secoue'); }
-          return;
+      var r = places.indexOf(ci);
+      if (r !== -1) places[r] = null;
+      else { var libre = places.indexOf(null); if (libre !== -1) places[libre] = ci; }
+      dessinerO();
+    });
+    valider.addEventListener('click', function () {
+      if (etat.fini || places.indexOf(null) !== -1) return;
+      var bons = [];
+      places.forEach(function (ci, r) { if (ci === r) bons.push(r); });
+      etat.essais.push(bons);
+      places.forEach(function (ci, r) {
+        if (ci === r) { etat.fixes[r] = ci; }
+        else {
+          var b = boutons[ci];
+          b.classList.remove('faux'); void b.offsetWidth; b.classList.add('faux');
+          places[r] = null;
         }
-        etat.essais.push(saisie); saisie = '';
-        dessinerMot(); sauver();
-        if (etat.essais[etat.essais.length - 1] === mot) finir(true, detailMot(), partageMot());
-        else if (etat.essais.length >= ESSAIS) finir(false, detailMot(), partageMot());
-      } else if (t === 'EFFACER') {
-        saisie = saisie.slice(0, -1); dessinerMot();
-      } else if (/^[A-Z]$/.test(t) && saisie.length < L) {
-        saisie += t; dessinerMot();
-      }
-    };
-    clavier.addEventListener('click', function (e) {
-      var k = e.target.closest('[data-t]'); if (k) frapper(k.getAttribute('data-t'));
+      });
+      sauver();
+      if (bons.length === N) { dessinerO(true); finir(true, detailO(), partageO()); }
+      else if (etat.essais.length >= ESSAIS_O) {
+        etat.fixes = cartesO.map(function (_, i) { return i; });
+        places = cartesO.map(function (_, i) { return i; });
+        dessinerO(true); finir(false, detailO(), partageO());
+      } else dessinerO();
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      var tg = e.target && e.target.tagName;
-      if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
-      if (e.key === 'Enter') { frapper('ENTRER'); e.preventDefault(); }
-      else if (e.key === 'Backspace') { frapper('EFFACER'); e.preventDefault(); }
-      else {
-        var ch = (e.key || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
-        if (/^[A-Z]$/.test(ch)) frapper(ch);
-      }
-    });
-    dessinerMot();
-    if (etat.fini) montrerFin(detailMot(), partageMot());
+    if (etat.fini) {
+      places = cartesO.map(function (_, i) { return i; });
+      dessinerO(true);
+      montrerFin(detailO(), partageO());
+    } else dessinerO();
     return;
   }
 

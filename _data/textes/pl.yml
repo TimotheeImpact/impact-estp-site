@@ -1889,29 +1889,32 @@ jeux:
   jouer: Graj
   fait: Zrobione
   sudoku: Sudoku budowlane
-  mot: Słowo z budowy
   quiz: Tajemnicze pytanie
   metier: Tajemniczy zawód
   sudoku_s: 6 × 6
-  mot_s: 6 prób
   quiz_s: 3 pytania
+  ordre: "Właściwa kolejność"
+  ordre_s: "5 kroków"
+  valider: "Sprawdź"
+  essais: "Próby: {k}"
+  k_etapes: "Od pierwszego do ostatniego"
+  k_date: "Od najstarszego do najnowszego"
+  k_hauteur: "Od najniższego do najwyższego"
+  k_masse: "Od najlżejszego do najcięższego"
+  aide_ordre: "Dotykaj kart po kolei."
   metier_s: 5 wskazówek
   effacer: Usuń
-  entrer: Enter
   suivant: Dalej
   resultat: Zobacz wynik
   bravo: Brawo!
   perdu: Tym razem nie.
-  c_etait: To było
   score: "{k}/3"
   partager: Udostępnij
   copie: Skopiowano.
   autres: Więcej gier
   demain: Nowa gra za
-  trop_court: Za krótkie
   chrono: Czas
   grille: Siatka
-  clavier: Klawiatura
   a_demain: "Do jutra!"
   fermer: "Zamknij"
   voir_jeu: "Zobacz grę"
@@ -2556,6 +2559,7 @@ calendrier: {"ajouter": "Dodaj do mojego kalendarza", "google": "Kalendarz Googl
 assistant: {"label": "Asystent", "titre": "Zadaj pytanie", "intro": "Studia, plan zajęć, praktyki, wydarzenia: Asystent szuka dla ciebie odpowiedzi w informacjach uczelni i Impact.", "ferme_titre": "Tylko dla studentów", "ferme_texte": "Zaloguj się na swoje konto Impact, aby porozmawiać z Asystentem.", "ferme_btn": "Zaloguj się", "ecole_texte": "Asystent czyta informacje przeznaczone dla studentów: najpierw potwierdź swój uczelniany adres e-mail w Moim profilu.", "placeholder": "Napisz swoje pytanie…", "envoyer": "Wyślij", "nouvelle": "Nowa rozmowa", "suggestions": ["Kiedy mam następne zajęcia?", "Jak znaleźć praktyki?", "Jakie wydarzenia są w tym tygodniu?", "Z kim się kontaktować w dziekanacie?"], "avertissement": "Odpowiedzi pisze AI (Claude) na podstawie informacji uczelni i Impact: może się mylić, ostatnie słowo należy do dziekanatu. Twoje wiadomości nie są przechowywane.", "moi": "Ty", "bot": "Asystent", "reflechit": "Asystent szuka…", "restant": "Zostało ci dziś %n% pytań.", "e_plafond": "Zadałeś już wszystkie dzisiejsze pytania. Wróć jutro albo napisz do zespołu przez dymek „Masz pytanie?”.", "e_config": "Asystent nie jest jeszcze gotowy. Napisz do zespołu przez dymek „Masz pytanie?”.", "e_occupe": "Asystent jest teraz bardzo zajęty. Spróbuj ponownie za minutę.", "e_ia": "Nie udało się. Spróbuj ponownie za chwilę.", "e_refus": "Nie mogę odpowiedzieć na to pytanie. Napisz do zespołu przez dymek „Masz pytanie?”.", "bulle_lien": "Albo zapytaj od razu Asystenta →", "equipe": "Napisz do zespołu", "micro": "Mów", "ecoute": "Słucham…", "fermer": "Zamknij", "dicter": "Dotknij mikrofonu na klawiaturze, aby dyktować", "liens": "Linki (%n)"}
 
 parcours:
+  reserve_texte: "Potwierdź swój adres @estp.fr, aby powtarzać kursy i przechodzić ścieżki. Ścieżki firm pozostają otwarte dla wszystkich."
   titre: "Ścieżki"
   jeux: "Gry"
   examen_blanc: "Egzamin próbny"

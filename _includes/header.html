@@ -51,8 +51,8 @@
         </ul>
         <p class="reglages-site-t">{{ t.commun.theme }}</p>
         <div class="reglages-choix" role="group" aria-label="{{ t.commun.theme }}">
-          <button type="button" data-theme-choix="sombre" aria-pressed="true">{{ t.commun.sombre }}</button>
-          <button type="button" data-theme-choix="clair" aria-pressed="false">{{ t.commun.clair }}</button>
+          <button type="button" data-theme-choix="sombre" aria-pressed="false">{{ t.commun.sombre }}</button>
+          <button type="button" data-theme-choix="clair" aria-pressed="true">{{ t.commun.clair }}</button>
         </div>
         {%- assign rg = t.commun.reglages %}
         {%- capture chev %}<svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>{% endcapture %}

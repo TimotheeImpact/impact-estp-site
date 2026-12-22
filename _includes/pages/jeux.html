@@ -4,9 +4,9 @@
 {%- assign lg = page.lang | default: "fr" -%}
 {%- assign type = page.jeux | default: "hub" -%}
 {%- comment -%}
-  Les jeux du jour (assets/js/jeux.js) : sudoku 6 × 6, mot du chantier, question mystère, plus le métier mystère (/jeu/).
+  Les jeux du jour (assets/js/jeux.js) : sudoku 6 × 6, le bon ordre, question mystère, plus le métier mystère (/jeu/).
   Un jeu par jour, le même pour tout le monde ; les résultats restent sur l'appareil.
-  Mots : _data/jeux_mots.yml ; questions : _data/jeux_quiz.yml.
+  Le bon ordre : _data/jeux_ordre.yml ; questions : _data/jeux_quiz.yml.
 {%- endcomment %}
 {%- assign liste_niv = "facile,moyen,difficile" | split: "," -%}
 {%- capture niveaux %}<div class="jeux-niveaux" role="group" aria-label="{{ j.niveau }}">{% for nv in liste_niv %}<button type="button" data-niveau="{{ nv }}" aria-pressed="false">{{ j[nv] }}</button>{% endfor %}</div>{% endcapture -%}
@@ -20,7 +20,7 @@
     {{ niveaux }}
   </header>
   <ul class="jeux-tuiles">
-    {%- assign liste = "sudoku,mot,quiz,metier" | split: "," -%}
+    {%- assign liste = "sudoku,ordre,quiz,metier" | split: "," -%}
     {%- for k in liste %}
     {%- if k == "metier" %}{% capture lien %}{{ p | append: '/jeu/' | relative_url }}{% endcapture %}{% else %}{% capture lien %}{{ p | append: '/jeux/' | append: k | append: '/' | relative_url }}{% endcapture %}{% endif %}
     {%- assign sous = k | append: "_s" %}
@@ -43,13 +43,17 @@
   <div class="sdk-grille" id="sdk-grille" role="grid" aria-label="{{ j.grille }}"></div>
   <div class="sdk-pave" id="sdk-pave" role="group">
     {%- for c in (1..6) %}<button type="button" data-chiffre="{{ c }}">{{ c }}</button>{% endfor %}
-    <button type="button" data-chiffre="0" class="sdk-effacer">{{ j.effacer }}</button>
+    <button type="button" data-chiffre="0" class="sdk-effacer" aria-label="{{ j.effacer }}">⌫</button>
   </div>
-  {%- elsif type == "mot" %}
-  <script type="application/json" id="mot-liste">{{ site.data.jeux_mots[lg] | default: site.data.jeux_mots.fr | jsonify }}</script>
-  <div class="mot-grille" id="mot-grille" aria-live="polite"></div>
-  <p class="mot-msg" id="mot-msg" role="status"></p>
-  <div class="mot-clavier" id="mot-clavier" role="group" aria-label="{{ j.clavier }}" data-dispo="{% if lg == 'fr' %}AZERTYUIOP QSDFGHJKLM WXCVBN{% elsif lg == 'de' %}QWERTZUIOP ASDFGHJKL YXCVBNM{% else %}QWERTYUIOP ASDFGHJKL ZXCVBNM{% endif %}"></div>
+  {%- elsif type == "ordre" %}
+  <script type="application/json" id="ordre-liste">[
+  {%- for x in site.data.jeux_ordre -%}{%- assign l = x[lg] | default: x.en -%}{%- if x.v -%}{%- assign vv = x.v[lg] | default: x.v.en | default: x.v -%}{%- else -%}{%- assign vv = nil -%}{%- endif -%}{"k": {{ x.k | jsonify }}, "t": {{ l.t | jsonify }}, "e": {{ l.e | jsonify }}, "v": {{ vv | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+  ]</script>
+  <p class="ord-titre" id="ord-titre"></p>
+  <p class="ord-consigne" id="ord-consigne"></p>
+  <ol class="ord-cartes" id="ord-cartes" aria-describedby="ord-consigne"></ol>
+  <p class="ord-essais" id="ord-essais" role="status"></p>
+  <button type="button" class="jeu-go ord-valider pi pi-valider" id="ord-valider" disabled>{{ j.valider }}</button>
   {%- elsif type == "quiz" %}
   <script type="application/json" id="quiz-liste">[
   {%- for x in site.data.jeux_quiz -%}{%- assign l = x[lg] | default: x.fr -%}{"q": {{ l.q | jsonify }}, "r": {{ l.r | jsonify }}, "bref": {{ l.bref | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
@@ -82,7 +86,7 @@
     <div class="jf-autres">
       <p class="jf-sous">{{ j.du_jour }}</p>
       <ul>
-      {%- assign liste = "sudoku,mot,quiz,metier" | split: "," -%}
+      {%- assign liste = "sudoku,ordre,quiz,metier" | split: "," -%}
       {%- for k in liste %}{% if k != type %}
       {%- if k == "metier" %}{% capture lien %}{{ p | append: '/jeu/' | relative_url }}{% endcapture %}{% else %}{% capture lien %}{{ p | append: '/jeux/' | append: k | append: '/' | relative_url }}{% endcapture %}{% endif %}
         <li><a href="{{ lien | strip }}" data-tuile="{{ k }}"><img src="{{ '/assets/img/ico/jeu-' | append: k | append: '.svg' | relative_url }}" alt="" width="32" height="32"><span class="jeux-nom">{{ j[k] }}</span><span class="jeux-etat" data-etat-libre="{{ j.jouer }}" data-etat-fait="✓ {{ j.fait }}">{{ j.jouer }}</span></a></li>
