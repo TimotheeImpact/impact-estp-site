@@ -2489,3 +2489,24 @@ parcours:
   tous: "Wszyscy"
   pts: "{n} pkt"
   semestre_vide: "Wkrótce"
+
+# Ambassadeurs Impact (page /ambassadeurs/ et bulle de la page Associations)
+ambassadeurs:
+  bulle: "Ambasadorzy"
+  bulle_sous: "Ktoś na twoim kampusie"
+  label: "Impact na twoim kampusie"
+  titre: "Ambasadorzy Impact"
+  accroche: "Znajoma twarz na każdym kampusie. Ktoś, z kim porozmawiasz o swoim kole, pomysłach i firmach z okolicy."
+  quoi_titre: "Co dla ciebie robi"
+  roles:
+    - t: "Twoje koło na widoku"
+      p: "Pomaga zarządowi przejąć stronę i publikować wydarzenia, z plakatem."
+    - t: "Nic cię nie ominie"
+      p: "Imprezy, turnieje, konferencje: przekazuje wszystko, co dzieje się na kampusie."
+    - t: "Firmy z okolicy"
+      p: "Szuka firm z twojego regionu, które rekrutują, i przyprowadza je do Impact."
+    - t: "Twój głos w Impact"
+      p: "Pomysł, błąd, życzenie? Powiedz mu, zespół dowie się tego samego dnia."
+  campus_titre: "Na twoim kampusie"
+  bientot: "Już w styczniu"
+  fin: "Wkrótce napiszesz bezpośrednio do ambasadora swojego kampusu."

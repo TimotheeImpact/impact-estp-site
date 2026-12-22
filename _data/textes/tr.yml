@@ -2489,3 +2489,24 @@ parcours:
   tous: "Tümü"
   pts: "{n} puan"
   semestre_vide: "Yakında"
+
+# Ambassadeurs Impact (page /ambassadeurs/ et bulle de la page Associations)
+ambassadeurs:
+  bulle: "Elçiler"
+  bulle_sous: "Kampüsündeki temsilcin"
+  label: "Kampüsünde Impact"
+  titre: "Impact elçileri"
+  accroche: "Her kampüste tanıdık bir yüz. Kulübün, fikirlerin ve bölgedeki şirketler hakkında konuşabileceğin biri."
+  quoi_titre: "Senin için ne yapar"
+  roles:
+    - t: "Kulübün vitrinde"
+      p: "Yönetimine sayfasını almasında ve etkinliklerini afişiyle birlikte yayınlamasında yardım eder."
+    - t: "Hiçbir şeyi kaçırmazsın"
+      p: "Partiler, turnuvalar, konferanslar: kampüsünde olan her şeyi duyurur."
+    - t: "Bölgedeki şirketler"
+      p: "Bölgende işe alım yapan şirketleri bulur ve Impact'e getirir."
+    - t: "Impact'te senin sesin"
+      p: "Bir fikir, bir hata, bir istek mi? Ona söyle, ekip aynı gün öğrenir."
+  campus_titre: "Kampüsünde"
+  bientot: "Ocakta geliyor"
+  fin: "Yakında kampüsünün elçisine doğrudan yazabileceksin."
