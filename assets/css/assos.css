@@ -437,16 +437,24 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 #ae-r-msg { margin: 12px 0 0; }
 #ae-r-msg:empty { display: none; }
 
-/* Ambassadeurs Impact : bulle sur la liste des assos (en bas à gauche, la bulle « Une question ? » est à droite) et page /ambassadeurs/ */
-.amb-bulle { position: fixed; left: 18px; bottom: 18px; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: #0b3e4a; color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.12); }
+/* Ambassadeurs Impact. Bulle de la liste des assos : au-dessus de la grille (elle ne cache aucune asso) ;
+   sur grand écran, logo rond dans la marge gauche, le nom apparaît au survol. Page /ambassadeurs/ en dessous. */
+.amb-bulle { display: flex; width: fit-content; align-items: center; gap: 10px; margin: 0 0 14px; padding: 6px 16px 6px 6px; border-radius: 999px; background: #0b3e4a; color: #fff; text-decoration: none; }
 .amb-bulle:hover { filter: brightness(1.12); }
-.amb-bulle-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #5c9d3d; }
-.amb-bulle-ico svg, .amb-pin svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.amb-bulle-ico { flex: none; width: 40px; height: 40px; display: block; }
 .amb-bulle-txt { display: grid; line-height: 1.15; }
 .amb-bulle-txt b { font: 700 0.92rem/1.15 var(--font-display); }
 .amb-bulle-txt small { font-size: 0.72rem; opacity: 0.78; }
-.en-appli .amb-bulle { bottom: calc(76px + env(safe-area-inset-bottom)); }
-@media (max-width: 420px) { .amb-bulle-txt small { display: none; } }
+@media (min-width: 1320px) {
+  .amb-bulle { position: fixed; left: 22px; bottom: 22px; z-index: 3; margin: 0; padding: 0; background: none; box-shadow: none; }
+  .amb-bulle-ico { width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); transition: transform 0.2s; }
+  .amb-bulle:hover .amb-bulle-ico { transform: scale(1.06); }
+  .amb-bulle-txt { position: absolute; left: 66px; bottom: 8px; white-space: nowrap; padding: 8px 14px; border-radius: 12px; background: #0b3e4a; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+  .amb-bulle:hover .amb-bulle-txt, .amb-bulle:focus-visible .amb-bulle-txt { opacity: 1; transform: none; }
+}
+.amb-pin svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.amb-logo { display: block; width: 88px; height: 88px; margin: 0 0 14px; }
+.amb-devenir { margin: 18px 0 0; }
 
 .amb-hero { position: relative; padding: 36px 0 8px; }
 .amb-hero h1 { max-width: 14ch; }

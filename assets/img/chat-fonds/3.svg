@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#7fae6a" stroke-opacity=".2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- immeuble en construction avec échafaudage -->
+<path d="M50 220V70h90v150M50 100h90M50 130h90M50 160h90M50 190h90"/>
+<path d="M65 80h15v12H65zM110 80h15v12h-15zM65 110h15v12H65zM110 110h15v12h-15zM65 140h15v12H65z"/>
+<path d="M140 220V40h50v180M140 70h50M140 100h50M140 130h50M140 160h50M140 190h50"/>
+<path d="M140 40l50 30M190 40l-50 30M140 100l50 30M190 100l-50 30M140 160l50 30M190 160l-50 30"/>
+<path d="M90 70V50h20v20M100 50V36"/>
+<path d="M20 220h200"/>
+</svg>

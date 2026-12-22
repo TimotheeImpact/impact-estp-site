@@ -2496,11 +2496,11 @@ ambassadeurs:
   bulle_sous: "Alguien en tu campus"
   label: "Impact en tu campus"
   titre: "Los embajadores Impact"
-  accroche: "Una cara conocida en cada campus. Alguien con quien hablar de tu asociación, tus ideas y las empresas de la zona."
+  accroche: "Una cara conocida en cada campus, que ayuda a las asociaciones, transmite tus ideas y busca empresas de la zona."
   quoi_titre: "Lo que hace por ti"
   roles:
-    - t: "Tu asociación, en el escaparate"
-      p: "Ayuda a tu junta a recuperar su página y publicar sus eventos, cartel incluido."
+    - t: "Las asociaciones, en el escaparate"
+      p: "Ayuda a las juntas de las asociaciones de su campus a recuperar su página y publicar sus eventos, cartel incluido."
     - t: "No te pierdes nada"
       p: "Fiestas, torneos, conferencias: comparte todo lo que pasa en tu campus."
     - t: "Las empresas de la zona"
@@ -2510,3 +2510,15 @@ ambassadeurs:
   campus_titre: "En tu campus"
   bientot: "Llega en enero"
   fin: "Pronto podrás escribir directamente al embajador de tu campus."
+  devenir: "Ser embajador"
+
+# Bâti pendant que l'Assistant cherche : une phrase tirée au hasard (assistant.js)
+assistant_anecdotes:
+  - "Busco… ¿Sabías que la torre Eiffel crece hasta 15 cm en verano por el calor?"
+  - "Excavo… Una tuneladora avanza unos 10 a 20 m al día. Yo voy más rápido."
+  - "Compruebo… La cúpula del Panteón de Roma aguanta desde hace casi 1.900 años, sin un gramo de acero."
+  - "Monto el andamio de tu respuesta…"
+  - "Busco… El pilón más alto del viaducto de Millau alcanza 343 m, más que la torre Eiffel."
+  - "Hojeo los planos… del derecho, esta vez."
+  - "Busco… La Sagrada Família está en obras desde 1882. Prometo ser más rápido."
+  - "Me ajusto el casco y voy…"

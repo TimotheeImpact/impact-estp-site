@@ -2267,11 +2267,11 @@ ambassadeurs:
   bulle_sous: "Un relais sur ton campus"
   label: "Impact sur ton campus"
   titre: "Les ambassadeurs Impact"
-  accroche: "Une tête connue sur chaque campus. Quelqu'un à qui parler pour ton asso, tes idées et les entreprises du coin."
+  accroche: "Une tête connue sur chaque campus, qui aide les assos, fait remonter tes idées et repère les entreprises du coin."
   quoi_titre: "Ce qu'il fait pour toi"
   roles:
-    - t: "Ton asso, en vitrine"
-      p: "Il aide ton bureau à récupérer sa page et à publier ses évènements, affiche comprise."
+    - t: "Les assos, en vitrine"
+      p: "Il aide les bureaux des assos de son campus à récupérer leur page et à publier leurs évènements, affiche comprise."
     - t: "Rien ne t'échappe"
       p: "Soirées, tournois, conférences : il fait remonter tout ce qui se passe sur ton campus."
     - t: "Les entreprises du coin"
@@ -2281,3 +2281,15 @@ ambassadeurs:
   campus_titre: "Sur ton campus"
   bientot: "Arrive en janvier"
   fin: "Bientôt, tu pourras écrire directement à l'ambassadeur de ton campus."
+  devenir: "Devenir ambassadeur"
+
+# Bâti pendant que l'Assistant cherche : une phrase tirée au hasard (assistant.js)
+assistant_anecdotes:
+  - "Je cherche… Le savais-tu ? La tour Eiffel prend jusqu'à 15 cm en été, avec la chaleur."
+  - "Je creuse… Un tunnelier avance d'environ 10 à 20 m par jour. Moi, je vais plus vite."
+  - "Je vérifie… Le dôme du Panthéon de Rome tient depuis près de 1 900 ans, sans un gramme d'acier."
+  - "Je monte l'échafaudage de ta réponse…"
+  - "Je cherche… Le plus haut pylône du viaduc de Millau culmine à 343 m, plus haut que la tour Eiffel."
+  - "Je feuillette les plans… à l'endroit, cette fois."
+  - "Je cherche… La Sagrada Família est en chantier depuis 1882. Promis, je serai plus rapide."
+  - "Je resserre mon casque et j'arrive…"

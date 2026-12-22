@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ambassadeurs Impact">
+  <circle cx="32" cy="32" r="31" fill="#0b3e4a"/>
+  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#5c9d3d" stroke-width="2" stroke-dasharray="3 3.2" opacity=".75"/>
+  <path d="M32 54s-14-12.4-14-24.2a14 14 0 0 1 28 0C46 41.6 32 54 32 54z" fill="#5c9d3d"/>
+  <circle cx="32" cy="25" r="4.6" fill="#fff"/>
+  <path d="M23.6 39.5c.9-5.2 4.3-8 8.4-8s7.5 2.8 8.4 8" fill="#fff"/>
+  <path d="M39.4 33.5l3.2-15.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M42.6 18.3l6.6 2.6-7.6 3.1z" fill="#f2a93b"/>
+</svg>

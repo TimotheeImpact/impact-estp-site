@@ -7,6 +7,8 @@
 {%- assign _p = page.prefixe | default: "" -%}
 <section id="assistant" class="assistant{% if include.bulle %} bulle-q-panneau bulle-as{% endif %}" data-langue="{{ page.lang | default: 'fr' }}"{% if include.bulle %} hidden{% endif %}>
   <script type="application/json" id="assistant-textes">{{ _as | jsonify }}</script>
+  {%- assign _anec = site.data.textes[page.lang].assistant_anecdotes | default: site.data.textes.fr.assistant_anecdotes %}
+  <script type="application/json" id="assistant-anecdotes">{{ _anec | jsonify }}</script>
   <div class="bulle-as-tete">
     <p class="bulle-q-titre">{{ _as.label }}</p>
     <button type="button" class="bulle-as-icone" id="as-nouvelle" aria-label="{{ _as.nouvelle }}" title="{{ _as.nouvelle }}" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>

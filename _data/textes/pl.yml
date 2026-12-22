@@ -2496,11 +2496,11 @@ ambassadeurs:
   bulle_sous: "Ktoś na twoim kampusie"
   label: "Impact na twoim kampusie"
   titre: "Ambasadorzy Impact"
-  accroche: "Znajoma twarz na każdym kampusie. Ktoś, z kim porozmawiasz o swoim kole, pomysłach i firmach z okolicy."
+  accroche: "Znajoma twarz na każdym kampusie, która pomaga kołom, przekazuje twoje pomysły i szuka firm z okolicy."
   quoi_titre: "Co dla ciebie robi"
   roles:
-    - t: "Twoje koło na widoku"
-      p: "Pomaga zarządowi przejąć stronę i publikować wydarzenia, z plakatem."
+    - t: "Koła na widoku"
+      p: "Pomaga zarządom kół na swoim kampusie przejąć stronę i publikować wydarzenia, z plakatem."
     - t: "Nic cię nie ominie"
       p: "Imprezy, turnieje, konferencje: przekazuje wszystko, co dzieje się na kampusie."
     - t: "Firmy z okolicy"
@@ -2510,3 +2510,15 @@ ambassadeurs:
   campus_titre: "Na twoim kampusie"
   bientot: "Już w styczniu"
   fin: "Wkrótce napiszesz bezpośrednio do ambasadora swojego kampusu."
+  devenir: "Zostań ambasadorem"
+
+# Bâti pendant que l'Assistant cherche : une phrase tirée au hasard (assistant.js)
+assistant_anecdotes:
+  - "Szukam… Wiesz, że wieża Eiffla latem rośnie nawet o 15 cm przez upał?"
+  - "Kopię… Maszyna TBM drąży około 10–20 m dziennie. Ja jestem szybszy."
+  - "Sprawdzam… Kopuła Panteonu w Rzymie stoi od prawie 1900 lat bez grama stali."
+  - "Stawiam rusztowanie pod twoją odpowiedź…"
+  - "Szukam… Najwyższy pylon wiaduktu Millau ma 343 m, więcej niż wieża Eiffla."
+  - "Kartkuję plany… tym razem nie do góry nogami."
+  - "Szukam… Sagrada Família jest w budowie od 1882 roku. Obiecuję być szybszy."
+  - "Poprawiam kask i już jestem…"

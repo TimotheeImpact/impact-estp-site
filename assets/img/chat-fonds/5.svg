@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#7fae6a" stroke-opacity=".2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- éolienne et maisons -->
+<path d="M150 220L156 80h4l6 140"/>
+<circle cx="158" cy="76" r="6"/>
+<path d="M158 70c-4-20-2-40 4-56M164 79c18 8 34 20 44 36M152 80c-16 12-34 18-52 20"/>
+<path d="M30 220v-50l30-24 30 24v50M52 220v-26h16v26M40 180h10v10H40zM70 180h10v10H70z"/>
+<path d="M90 220v-36l22-18 22 18v36"/>
+<path d="M10 220h220"/>
+<path d="M190 200c4-10 16-10 20 0M200 190v30"/>
+</svg>

@@ -2277,11 +2277,11 @@ ambassadeurs:
   bulle_sous: "Someone on your campus"
   label: "Impact on your campus"
   titre: "Impact ambassadors"
-  accroche: "A familiar face on every campus. Someone to talk to about your club, your ideas and local companies."
+  accroche: "A familiar face on every campus who helps the clubs, passes on your ideas and spots local companies."
   quoi_titre: "What they do for you"
   roles:
-    - t: "Your club, in the spotlight"
-      p: "They help your board claim its page and post its events, poster included."
+    - t: "Clubs, in the spotlight"
+      p: "They help the boards of their campus clubs claim their pages and post their events, poster included."
     - t: "Never miss a thing"
       p: "Parties, tournaments, talks: they share everything happening on your campus."
     - t: "Local companies"
@@ -2291,3 +2291,15 @@ ambassadeurs:
   campus_titre: "On your campus"
   bientot: "Coming in January"
   fin: "Soon you'll be able to message your campus ambassador directly."
+  devenir: "Become an ambassador"
+
+# Bâti pendant que l'Assistant cherche : une phrase tirée au hasard (assistant.js)
+assistant_anecdotes:
+  - "Searching… Did you know? The Eiffel Tower grows up to 15 cm in summer, with the heat."
+  - "Digging… A tunnel boring machine moves about 10 to 20 m a day. I'm faster."
+  - "Checking… The Pantheon's dome in Rome has stood for nearly 1,900 years without a gram of steel."
+  - "Putting up the scaffolding for your answer…"
+  - "Searching… The tallest pylon of the Millau Viaduct reaches 343 m, taller than the Eiffel Tower."
+  - "Flipping through the plans… the right way up this time."
+  - "Searching… The Sagrada Família has been under construction since 1882. I'll be quicker, promise."
+  - "Tightening my hard hat, almost there…"
