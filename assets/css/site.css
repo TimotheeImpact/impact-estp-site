@@ -538,6 +538,7 @@ a.card:hover h3, a.teaser:hover .teaser-t, .door:hover h3 { text-decoration: und
 .card .when { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-soft); }
 .card .when svg { width: 15px; height: 15px; flex: none; }
 .card .when.soon { color: var(--leaf-ink); }
+.card .ep-texte { margin: 0; font-size: 0.95rem; line-height: 1.45; color: var(--ink-soft); }
 .card .tags { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); }

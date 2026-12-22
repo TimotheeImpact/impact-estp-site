@@ -30,22 +30,27 @@ layout: default
 <div class="split">
   <div>
     <section class="co-section" aria-labelledby="t-co-interviews">
-      <h2 id="t-co-interviews">{{ page.titre_episodes | default: "Les interviews" }}</h2>
+      <h2 id="t-co-interviews">{% if page.titre_episodes %}{{ page.titre_episodes }}{% elsif page.themes %}Trois interviews pour raconter {{ page.nom }}{% else %}Les interviews{% endif %}</h2>
       <div class="grid two">
+        {%- if page.themes and page.themes != "" %}
+        {%- comment -%} Modèle par défaut (Timo, 22 déc.) : dans une PME ou une ETI, trois interviews du dirigeant. Champs : dirigeant (sinon « Dirigeant·e »), themes (les trois savoir-faire en une phrase). {%- endcomment -%}
+        {%- assign ep_qui = page.dirigeant | default: "Dirigeant·e" -%}
+        {%- assign ep_lieu = page.tag_lieu -%}
+        {%- if page.tag_lieu == nil or page.tag_lieu == "" %}{% assign ep_lieu = "Chez " | append: page.nom %}{% endif -%}
+        {%- assign ep_lieu_1 = ep_lieu | slice: 0 | downcase -%}{%- assign ep_lieu_r = ep_lieu | slice: 1, 300 -%}{%- assign ep_chez = ep_lieu_1 | append: ep_lieu_r -%}
+        {%- assign ep_de = page.de_nom | default: page.nom -%}
+        {%- capture ep_t1 %}De l'école à la tête {{ ep_de }} : les choix, les chantiers, les rencontres.{% endcapture -%}
+        {%- capture ep_t2 %}{{ page.themes }} : ce qui se joue au quotidien {{ ep_chez }}.{% endcapture -%}
+        {%- capture ep_t3 %}Ses attentes envers les jeunes ingénieurs, et comment on évolue {{ ep_chez }}.{% endcapture -%}
+        {%- capture ep_m %}Le métier {{ ep_de }}{% endcapture -%}
+        {% include apercu-episode.html titre="Son parcours" poste=ep_qui texte=ep_t1 %}
+        {% include apercu-episode.html titre=ep_m poste=ep_qui texte=ep_t2 %}
+        {% include apercu-episode.html titre="Recruter la relève" poste=ep_qui texte=ep_t3 %}
+        {%- else %}
         {%- for e in page.episodes %}
-        <a class="card" href="#postuler" data-statut="a-venir">
-          <div class="thumb upcoming">
-            <span class="plate">{% if page.logo and page.logo != "" %}<img src="{{ logo }}" alt="{{ page.nom }}" loading="lazy">{% else %}<span class="plate-nom">{{ page.nom }}</span>{% endif %}</span>
-            <span class="stamp">{{ e.statut | default: t.carte.a_venir }}</span>
-          </div>
-          <div class="body">
-            <h3>{{ e.titre }}</h3>
-            <p class="who"><span class="who-role">{{ e.poste }}, {{ page.nom }}</span></p>
-            <p class="when soon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3" width="12.5" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.75 6.5h12.5M5 1.5v3M11 1.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{{ e.quand | default: "Bientôt" }}</p>
-            <div class="tags"><span class="tag pod"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13" width="4.5" height="7" rx="2" fill="currentColor"/></svg>Podcast</span><span class="tag studio">{{ page.tag_lieu | default: t.carte.en_studio }}</span></div>
-          </div>
-        </a>
+        {% include apercu-episode.html titre=e.titre poste=e.poste texte=e.texte quand=e.quand statut=e.statut %}
         {%- endfor %}
+        {%- endif %}
       </div>
     </section>
 
@@ -82,7 +87,7 @@ layout: default
     {%- if page.ou and page.ou != "" %}<div><p class="label">{{ t.entreprise.ou }}</p><div class="v">{{ page.ou }}</div></div>{% endif %}
     {%- if page.quand and page.quand != "" %}<div><p class="label">Quand</p><div class="v">{{ page.quand }}</div></div>{% endif %}
     {%- if page.site_web != "" %}<div><p class="label">{{ t.entreprise.site_web }}</p><div class="v"><a href="{{ page.site_web }}">{{ site_court }}</a></div></div>{% endif %}
-    <div><p class="label">{{ t.entreprise.sur_impact }}</p><div class="v">{{ page.episodes.size }} {{ page.sur_impact | default: "interviews à venir" }}</div></div>
+    <div><p class="label">{{ t.entreprise.sur_impact }}</p><div class="v">{% if page.themes and page.themes != "" %}3{% else %}{{ page.episodes.size }}{% endif %} {{ page.sur_impact | default: "interviews à venir" }}</div></div>
     <div><p class="label">{{ t.commun.tu_cherches_stage }}</p><div class="v"><a href="{{ '/stages/' | relative_url }}">{{ t.commun.rejoins_vivier }}</a></div></div>
   </aside>
 </div>
