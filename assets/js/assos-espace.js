@@ -1114,6 +1114,23 @@
     if ($('ae-e-paie')) $('ae-e-lien').closest('label').hidden = carte;
     if (document.querySelector('.ae-helloasso')) document.querySelector('.ae-helloasso').hidden = carte;
   };
+  // Simulateur de frais (carte dans l'appli / HelloAsso) : estimation, le vrai calcul est fait par la fonction paiements.
+  var simFrais = function () {
+    var d = $('ae-frais'), inp = $('ae-frais-prix');
+    if (!d || !inp || d.getAttribute('data-ok')) return;
+    d.setAttribute('data-ok', '1');
+    var pc = Number(d.getAttribute('data-pc')) || 3;
+    var eur = function (c) { return (c / 100).toLocaleString(document.documentElement.lang || 'fr', { style: 'currency', currency: 'EUR' }); };
+    var maj = function () {
+      var p = Math.round(Math.min(1000, Math.max(0, Number(String(inp.value).replace(',', '.')) || 0)) * 100);
+      var st = p ? Math.round(p * 0.015 + 25) : 0;
+      var im = Math.max(0, Math.min(Math.round(p * pc / 100), Math.floor(p / 2)));
+      var v = { paie: p, stripe: st, impact: im, asso: Math.max(0, p - st - im), zero: 0 };
+      d.querySelectorAll('[data-f]').forEach(function (td) { td.textContent = eur(v[td.getAttribute('data-f')]); });
+    };
+    inp.addEventListener('input', maj);
+    maj();
+  };
   var chargerStripe = function () {
     var z = $('ae-stripe');
     if (!z || !STRIPE) return;
@@ -1146,6 +1163,7 @@
   };
   var chargerEvts = function () {
     chargerStripe();
+    simFrais();
     evts('asso_id=eq.' + encodeURIComponent(courante) + '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=40').then(function (l) {
       var ul = $('ae-g-evts'); vider(ul);
       (l || []).forEach(function (e) { ul.appendChild(carteGestion(e)); });
