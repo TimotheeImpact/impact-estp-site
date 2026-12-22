@@ -254,7 +254,7 @@
   };
   var gratifications = function () {
     var afficher = function () {
-      rpc('barometre', {}).then(function (d) {
+      rpc('barometre', {}, true).then(function (d) {
         vider(res);
         d = d || {};
         res.appendChild(el('p', 'outil-compteur', txt('g_total', d.total || 0)));
@@ -270,7 +270,7 @@
             pe.map(function (x) { return [nomEnt(x.id) || x.nom, euros(x.moyenne), nf(x.n)]; })));
         }
         res.appendChild(el('p', 'outil-unite', txt('g_mois_unite')));
-      }).catch(function () { vider(res); res.appendChild(el('p', 'outil-vide', txt('erreur'))); });
+      }).catch(function () { vider(res); res.appendChild(el('p', 'outil-vide', txt('g_vide'))); });
     };
     afficher();
     if (!session) return;
@@ -282,14 +282,14 @@
     var metier = el('input'); metier.type = 'text'; metier.maxLength = 120; metier.required = true;
     var ville = el('input'); ville.type = 'text'; ville.maxLength = 80; ville.required = true;
     var annee = el('input'); annee.type = 'number'; annee.min = '2015'; annee.max = String(ANNEE + 1); annee.value = String(ANNEE); annee.required = true;
-    var mois = el('input'); mois.type = 'number'; mois.min = '1'; mois.max = '24'; mois.value = '2'; mois.required = true;
+    var semaines = el('input'); semaines.type = 'number'; semaines.min = '1'; semaines.max = '156'; semaines.value = '8'; semaines.required = true; semaines.inputMode = 'numeric';
     var montant = el('input'); montant.type = 'number'; montant.min = '0'; montant.max = '15000'; montant.step = '1'; montant.required = true; montant.inputMode = 'numeric';
     var avantages = el('input'); avantages.type = 'text'; avantages.maxLength = 200;
     var lEnt = champ(txt('g_f_entreprise'), ent.node); lEnt.className += ' outil-large';
     f.appendChild(lEnt);
     var g1 = el('div', 'outil-grille');
     [champ(txt('g_f_type'), type), champ(txt('g_f_montant'), montant), champ(txt('g_f_metier'), metier), champ(txt('g_f_ville'), ville),
-      champ(txt('g_f_mois'), mois), champ(txt('g_f_annee'), annee)]
+      champ(txt('g_f_semaines'), semaines), champ(txt('g_f_annee'), annee)]
       .forEach(function (c) { g1.appendChild(c); });
     f.appendChild(g1);
     var lav = champ(txt('g_f_avantages'), avantages); lav.className += ' outil-large';
@@ -300,7 +300,7 @@
     var mes = el('div', 'outil-carte outil-mes'); mes.hidden = true;
     form.appendChild(mes);
     var chargerMes = function () {
-      api('gratifications?select=id,entreprise_id,entreprise_nom,type_stage,annee_stage,mois,montant&order=cree_le.desc', { connecte: true }).then(function (l) {
+      api('gratifications?select=id,entreprise_id,entreprise_nom,type_stage,annee_stage,semaines,montant&order=cree_le.desc', { connecte: true }).then(function (l) {
         vider(mes);
         if (!l || !l.length) { mes.hidden = true; return; }
         mes.hidden = false;
@@ -331,7 +331,7 @@
         body: {
           entreprise_id: String(c.id).slice(0, 80), entreprise_nom: c.nom.slice(0, 120), type_stage: type.value,
           metier: metier.value.trim().slice(0, 120), ville: ville.value.trim().slice(0, 80),
-          annee_stage: Number(annee.value), mois: Number(mois.value), montant: Math.round(Number(montant.value)),
+          annee_stage: Number(annee.value), semaines: Number(semaines.value), montant: Math.round(Number(montant.value)),
           avantages: avantages.value.trim().slice(0, 200)
         }
       }).then(function () {

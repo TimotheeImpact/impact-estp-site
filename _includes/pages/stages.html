@@ -158,7 +158,7 @@
 
 
 {%- assign exemple = site.etudiants | sort: "ordre" | first %}
-{% include fold-ouvre.html id="profils" label=te.stages.profils_label titre=te.stages.profils_titre compte=site.etudiants.size %}
+{% include fold-ouvre.html id="profils" label=te.stages.profils_label titre=te.stages.profils_titre %}
   <p class="fold-intro">{{ te.stages.profils_intro }}</p>
   {%- if exemple %}
   {%- include trad.html doc=exemple %}

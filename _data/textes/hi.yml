@@ -1138,27 +1138,20 @@ appli:
   bouton: ऐप इंस्टॉल करो
   label: ऐप
   titre: Impact ESTP तुम्हारी जेब में
-  intro: "Android पर ऐप Google Play पर है। iPhone और कंप्यूटर पर साइट एक ऐप की तरह इंस्टॉल होती है, होम स्क्रीन पर अपने आइकन के साथ।"
+  intro: "Google Play पर उपलब्ध। जल्द ही App Store पर।"
+  apple: "ऐप जल्द ही App Store पर आ रहा है।"
+  ordi: "कंप्यूटर पर सीधे impactestp.fr का उपयोग करें।"
   direct: अभी इंस्टॉल करो
   play: "Google Play से डाउनलोड करें"
   deja: ऐप इस डिवाइस पर इंस्टॉल है। मज़े करो!
   comment: इसे कैसे इंस्टॉल करें
   note: ऐप वेबसाइट जैसी ही सामग्री दिखाता है, हमेशा अपडेट।
   appareils:
-  - t: iPhone और iPad
+  - t: "तब तक, iPhone पर"
     etapes:
     - Safari में impactestp.fr खोलो।
     - शेयर बटन दबाओ (ऊपर तीर वाला चौकोर), कभी-कभी “⋯” मेनू में होता है।
     - "“होम स्क्रीन में जोड़ें” चुनो, फिर “जोड़ें”।"
-  - t: Android
-    etapes:
-    - "Google Play खोलें और “Impact ESTP” खोजें।"
-    - "“इंस्टॉल करें” पर टैप करें।"
-  - t: कंप्यूटर
-    etapes:
-    - Chrome या Edge में impactestp.fr खोलो।
-    - एड्रेस बार के दाईं ओर इंस्टॉल आइकन पर क्लिक करो।
-    - "“इंस्टॉल करें” से पुष्टि करो।"
 recherche:
   bouton: खोजो
   titre: वेबसाइट में खोजो
@@ -1696,6 +1689,7 @@ outils:
   g_f_metier: पद
   g_f_ville: शहर
   g_f_annee: वर्ष
+  g_f_semaines: "अवधि (सप्ताह)"
   g_f_mois: अवधि (महीने, स्थायी नौकरी के लिए 24)
   g_f_montant: सकल मासिक वेतन (€)
   g_f_avantages: 'लाभ (वैकल्पिक): आवास, भोजन वाउचर, बोनस…'

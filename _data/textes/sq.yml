@@ -1138,27 +1138,20 @@ appli:
   bouton: Instalo aplikacionin
   label: Aplikacioni
   titre: Impact ESTP në xhepin tënd
-  intro: "Në Android, aplikacioni është në Google Play. Në iPhone dhe kompjuter, faqja instalohet si aplikacion, me ikonën e saj në ekranin kryesor."
+  intro: "E disponueshme në Google Play. Së shpejti në App Store."
+  apple: "Aplikacioni vjen së shpejti në App Store."
+  ordi: "Në kompjuter, përdor drejtpërdrejt impactestp.fr."
   direct: Instalo tani
   play: "Shkarko nga Google Play"
   deja: Aplikacioni është i instaluar në këtë pajisje. Shijoje!
   comment: Si ta instalosh
   note: Aplikacioni shfaq të njëjtën përmbajtje si faqja, gjithmonë të përditësuar.
   appareils:
-  - t: iPhone dhe iPad
+  - t: "Ndërkohë, në iPhone"
     etapes:
     - Hap impactestp.fr në Safari.
     - Prek butonin Ndaj (katrori me shigjetë lart), ndonjëherë në menunë “⋯”.
     - Zgjidh “Shto në ekranin kryesor”, pastaj “Shto”.
-  - t: Android
-    etapes:
-    - "Hap Google Play dhe kërko «Impact ESTP»."
-    - "Prek «Instalo»."
-  - t: Kompjuter
-    etapes:
-    - Hap impactestp.fr në Chrome ose Edge.
-    - Kliko ikonën e instalimit në të djathtë të shiritit të adresës.
-    - Konfirmo me “Instalo”.
 recherche:
   bouton: Kërko
   titre: Kërko në faqe
@@ -1696,6 +1689,7 @@ outils:
   g_f_metier: Pozicioni
   g_f_ville: Qyteti
   g_f_annee: Viti
+  g_f_semaines: "Kohëzgjatja (javë)"
   g_f_mois: Kohëzgjatja (muaj, 24 për punë të përhershme)
   g_f_montant: Paga bruto mujore (€)
   g_f_avantages: 'Përfitime (opsionale): strehim, kupona ushqimi, bonus…'
