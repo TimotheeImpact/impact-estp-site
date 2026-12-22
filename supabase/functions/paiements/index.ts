@@ -197,19 +197,13 @@ Deno.serve(async (req) => {
       let cs = await compteAsso(asso);
       if (c.action === 'etat') return repondre(cs ? { compte: true, ...(await relireCompte(asso, cs.compte)) } : { compte: false, pret: false });
       if (!cs) {
-        const { data: a } = await admin.from('assos').select('nom, email').eq('id', asso).maybeSingle();
+        // Plateforme basée en France : Stripe refuse que notre serveur envoie l'identité de l'asso (nom, e-mail, site…),
+        // seul le pays est accepté. L'asso remplit tout le reste dans le formulaire Stripe. (Testé en mode test le 22 déc.)
         const nouveau = await stripeV2('POST', '/core/accounts', {
-          display_name: a?.nom || asso,
-          contact_email: a?.email || undefined,
-          dashboard: 'full',
           identity: { country: 'fr' },
+          dashboard: 'full',
           configuration: { merchant: { mcc: '8641', capabilities: { card_payments: { requested: true } } } },
-          defaults: {
-            currency: 'eur',
-            locales: ['fr-FR'],
-            profile: { business_url: SITE + '/assos/fiche/?id=' + asso },
-            responsibilities: { fees_collector: 'stripe', losses_collector: 'stripe' },
-          },
+          defaults: { currency: 'eur', locales: ['fr-FR'], responsibilities: { fees_collector: 'stripe', losses_collector: 'stripe' } },
           metadata: { asso_id: asso },
         });
         const { error } = await admin.from('assos_stripe').insert({ asso_id: asso, compte: nouveau.id });
@@ -217,14 +211,10 @@ Deno.serve(async (req) => {
         else cs = { compte: nouveau.id, pret: false };
       }
       const retour = SITE + prefixe(c.langue) + '/assos/gerer/?stripe=';
-      const onboarding = { refresh_url: retour + 'refaire', return_url: retour + 'retour' };
-      let lien;
-      try {
-        lien = await stripeV2('POST', '/core/account_links', { account: cs.compte, use_case: { type: 'account_onboarding', account_onboarding: { configurations: ['merchant'], ...onboarding } } });
-      } catch (e) {
-        if (!/configurations/.test((e as Error).message)) throw e;
-        lien = await stripeV2('POST', '/core/account_links', { account: cs.compte, use_case: { type: 'account_onboarding', account_onboarding: onboarding } });
-      }
+      const lien = await stripeV2('POST', '/core/account_links', {
+        account: cs.compte,
+        use_case: { type: 'account_onboarding', account_onboarding: { refresh_url: retour + 'refaire', return_url: retour + 'retour' } },
+      });
       return repondre({ url: lien.url });
     }
 
