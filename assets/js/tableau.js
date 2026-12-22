@@ -88,7 +88,9 @@
         }, 120);
       });
     };
-    var demoDemandes = { liste: demandesDemo, pris: 9 };
+    var demoDemandes = { liste: demandesDemo, pris: 9, questions: ['Année et spécialité ?', 'Pourquoi cette visite ?'],
+      reponses: { d0: ['2A TP', 'Je vise un stage en fusions-acquisitions.'], d1: ['3A GC', 'Découvrir le métier de banquier d’affaires.'], d2: ['1A', 'Curiosité !'],
+                  d3: ['2A TP', 'Préparer ma césure.'], d4: ['3A MMB', 'Rencontrer l’équipe avant de postuler.'], d5: ['2A GE', 'Comprendre les levées de fonds.'] } };
   }
 
   /* ---------- Affichage ---------- */

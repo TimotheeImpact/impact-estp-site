@@ -157,3 +157,35 @@
 .dm-msg { margin: 8px 0 0; font-size: 0.85rem; color: var(--danger); }
 .dm-msg:empty { display: none; }
 .dm-aide { margin: 10px 0 0; font-size: 0.78rem; color: var(--ink-soft); }
+
+/* Questions à l'inscription et avis après l'évènement (SQL 45, 22 déc.) */
+.billet-dlg-questions, .billet-dlg-avis { width: min(520px, calc(100vw - 24px)); }
+.bq-form, .av-form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; text-align: left; }
+.bq-champ { display: flex; flex-direction: column; gap: 6px; }
+.bq-q { font-weight: 600; }
+.bq-r { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--sheet); color: var(--ink); resize: vertical; }
+.bq-bas { display: flex; justify-content: flex-end; gap: 8px; margin: 4px 0 0; flex-wrap: wrap; }
+.bq-reps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 6px 0 0; font-size: 0.85rem; }
+.bq-reps dt { color: var(--ink-soft); font-size: 0.78rem; }
+.bq-reps dd { margin: 0 0 4px; overflow-wrap: anywhere; }
+.bq-details { margin-top: 14px; text-align: left; border-top: 1px solid var(--line); padding-top: 10px; }
+.bq-details summary { cursor: pointer; font-weight: 600; }
+.bq-liste { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bq-ligne { border-left: 3px solid var(--brand); padding: 4px 0 4px 10px; }
+.bq-nom { margin: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-weight: 600; }
+.billet-dlg-avis .billet-sous { margin: 0; color: var(--ink-soft); font-size: 0.85rem; padding-inline: 28px; }
+.av-choix { display: flex; gap: 10px; justify-content: center; margin: 16px 0 0; }
+.av-b { display: inline-flex; align-items: center; gap: 8px; min-width: 120px; justify-content: center; padding: 12px 18px; font-size: 1rem; }
+.av-b .ico-billet { width: 22px; height: 22px; }
+.av-oui[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.av-non[aria-pressed="true"] { background: var(--danger); border-color: var(--danger); color: #fff; }
+.av-merci { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 18px 0 8px; font-size: 1.1rem; font-weight: 600; }
+.av-merci .ico-billet { width: 40px; height: 40px; color: var(--leaf); }
+.av-barre { height: 10px; border-radius: 999px; background: var(--danger); overflow: hidden; margin: 10px 0 0; }
+.av-barre-oui { display: block; height: 100%; width: 0; background: var(--leaf); }
+.av-idees-t { margin: 16px 0 6px; font-weight: 600; text-align: left; }
+.av-idees { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.av-idee { display: flex; gap: 10px; align-items: flex-start; border-left: 3px solid var(--leaf); padding: 4px 0 4px 10px; }
+.av-idee-non { border-left-color: var(--danger); }
+.av-idee .ico-billet { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; }
+.billets-avis { margin-top: 12px; }
