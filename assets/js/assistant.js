@@ -104,9 +104,30 @@
       var p = el('p', (/^\*{0,2}(liens|links|link|collegamenti|link utili|enlaces|ligações|bağlantılar|lidhje|लिंक|linki)\s*:?\*{0,2}\s*:?$/i.test(l) ? 'assistant-liens' : '') + espace);
       enLigne(p, l); f.appendChild(p);
     });
+    replierLiens(f);
     return f;
   };
-
+  /* Les liens de fin de réponse restent derrière une flèche (Timo, 22 déc. : affichés d'office, ils encombrent le chat).
+     Bloc « Liens : » et tout ce qui suit ; sans titre, une dernière liste faite seulement de liens. */
+  var replierLiens = function (f) {
+    var titre = f.querySelector('.assistant-liens'), debut = titre;
+    if (!debut) {
+      var der = f.lastChild;
+      var queDesLiens = der && /^(UL|OL)$/.test(der.nodeName) && der.children.length && Array.prototype.every.call(der.children, function (li) {
+        var a = li.querySelector('a'); return a && li.textContent.replace(a.textContent, '').replace(/[\s:–—-]/g, '').length < 40;
+      });
+      if (!queDesLiens) return;
+      debut = der;
+    }
+    var boite = el('details', 'assistant-liens-d'), resume = el('summary', 'assistant-liens-s');
+    boite.appendChild(resume);
+    var x = titre ? titre.nextSibling : debut, n = 0;
+    if (titre) titre.parentNode.removeChild(titre);
+    while (x) { var suiv = x.nextSibling; if (x.querySelectorAll) n += x.querySelectorAll('a').length; boite.appendChild(x); x = suiv; }
+    if (!n) return;
+    resume.textContent = (txt('liens') || 'Liens (%n)').replace('%n', String(n));
+    f.appendChild(boite);
+  };
   var enCours = false;
   var conversation = [];
   try { conversation = JSON.parse(window.sessionStorage.getItem(MEMOIRE) || '[]') || []; } catch (e) { conversation = []; }

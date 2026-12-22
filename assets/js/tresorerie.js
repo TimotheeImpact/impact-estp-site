@@ -243,7 +243,7 @@
       api('/rest/v1/tresor_lignes?select=id,date_op,libelle,montant,categorie,evenement_id,justificatif,note_id,cree_par&asso_id=eq.' + encodeURIComponent(id) + '&order=date_op.desc,cree_le.desc&limit=2000'),
       rpc('tresor_billets', { p_asso: id }).catch(function () { return []; }),
       api('/rest/v1/tresor_notes?select=id,demandeur,demandeur_nom,date_achat,libelle,montant,evenement_id,justificatif,statut,cree_le&asso_id=eq.' + encodeURIComponent(id) + '&order=cree_le.desc&limit=200'),
-      api('/rest/v1/assos_evenements?select=id,titre,debut&asso_id=eq.' + encodeURIComponent(id) + '&order=debut.desc&limit=80').catch(function () { return []; })
+      api('/rest/v1/assos_evenements?select=id,titre,debut&asso_id=eq.' + encodeURIComponent(id) + '&statut=neq.retire&order=debut.desc&limit=80').catch(function () { return []; })
     ]).then(function (r) {
       if (id !== asso) return;
       lignes = r[0] || []; billets = r[1] || []; notes = r[2] || []; evts = r[3] || [];

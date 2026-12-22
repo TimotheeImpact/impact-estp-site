@@ -232,6 +232,8 @@
               <label class="ae-as-champ">{{ a.e_debut }}<input type="time" id="ae-e-h1" required></label>
               <label class="ae-as-champ">{{ a.e_fin }}<input type="time" id="ae-e-h2" required></label>
             </div>
+            {%- comment -%} Calendrier commun (Timo, 22 déc.) : autre évènement d'une asso ou des Alumni de la région le même jour. {%- endcomment %}
+            <div class="ae-conflit" id="ae-e-conflit" role="status" aria-live="polite" hidden></div>
           </div>
           <div class="ae-as-etape" data-etape="lieu" hidden>
             <label class="ae-as-q" for="ae-e-lieu">{{ a.as_ou }}</label>
@@ -253,16 +255,35 @@
           <div class="ae-as-etape" data-etape="billets" hidden>
             <p class="ae-as-q">{{ a.as_billets }}</p>
             <label class="ae-as-champ">{{ a.e_vis }}<select id="ae-e-vis"><option value="public">{{ a.e_vis_public }}</option><option value="membres">{{ a.e_vis_membres }}</option></select></label>
-            <div class="ae-as-deux">
-              <label class="ae-as-champ">{{ a.e_places }}<input type="number" id="ae-e-places" min="1" max="5000" inputmode="numeric"></label>
-              <label class="ae-as-champ">{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="0 €"></label>
+            {%- comment -%} Billetterie en un choix (Timo, 22 déc.) : sans inscription, gratuit dans l'appli, carte dans l'appli, HelloAsso. {%- endcomment %}
+            <label class="ae-as-champ">{{ a.e_mode }}<select id="ae-e-mode">
+              <option value="aucune">{{ a.e_mode_aucune }}</option>
+              <option value="appli">{{ a.e_mode_appli }}</option>
+              <option value="carte">{{ a.e_mode_carte }}</option>
+              <option value="lien">{{ a.e_mode_lien }}</option>
+            </select></label>
+            <div class="ae-carte-off" id="ae-e-carte-off" hidden>
+              <p class="ae-as-aide" id="ae-e-carte-txt">{{ a.e_carte_off }}</p>
+              <button type="button" class="btn small primary pi pi-carte" id="ae-e-carte-activer">{{ a.stripe_activer }} ↗</button>
+            </div>
+            <div class="ae-as-deux ae-as-billets">
+              <div class="ae-as-champ" id="ae-e-places-l">
+                <label for="ae-e-places">{{ a.e_places }}</label>
+                <input type="number" id="ae-e-places" min="1" max="4999" inputmode="numeric">
+                <label class="ae-as-coche"><input type="checkbox" id="ae-e-illimite"> {{ a.e_illimite }}</label>
+              </div>
+              <label class="ae-as-champ" id="ae-e-prix-l">{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="{{ a.e_prix_ex }}"></label>
             </div>
             {%- comment -%} Admission et date limite (Timo, 22 déc., SQL 44). {%- endcomment %}
             <label class="ae-as-champ" id="ae-e-adm-l">{{ a.e_admission }}<select id="ae-e-adm"><option value="">{{ a.e_adm_libre }}</option><option value="validation">{{ a.e_adm_valide }}</option></select></label>
-            <label class="ae-as-champ">{{ a.e_limite }}<input type="date" id="ae-e-limite"></label>
-            <label class="ae-as-champ" id="ae-e-paie-l" hidden>{{ a.e_paiement }}<select id="ae-e-paie"><option value="lien">{{ a.e_paie_lien }}</option><option value="carte">{{ a.e_paie_carte }}</option></select></label>
-            <label class="ae-as-champ">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
-            <p class="ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>
+            <label class="ae-as-champ" id="ae-e-limite-l">{{ a.e_limite }}<input type="date" id="ae-e-limite"></label>
+            <div class="ae-as-champ" id="ae-e-lien-l">
+              <label for="ae-e-lien">{{ a.e_lien }}</label>
+              <div class="ae-lien-ligne">
+                <input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…">
+                <a class="btn small pi pi-lien ae-helloasso" href="https://www.helloasso.com/associations" target="_blank" rel="noopener">{{ a.helloasso_creer }} ↗</a>
+              </div>
+            </div>
           </div>
           {%- comment -%} Questions à l'inscription et avis après l'évènement (Timo, 22 déc., SQL 45). {%- endcomment %}
           <div class="ae-as-etape" data-etape="questions" hidden>
