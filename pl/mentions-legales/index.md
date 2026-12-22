@@ -50,7 +50,7 @@ When content is produced as part of a paid partnership, it is labelled "Commerci
 
 ## Personal data and cookies
 
-This website does not set any cookies{% if site.cloudflare_analytics != "" %}; it measures its audience with a cookie-free tool that cannot identify you{% else %} and does not use any audience measurement tool{% endif %}. Information sent through the forms is processed as explained in our [privacy policy]({{ '/en/confidentialite/' | relative_url }}).
+This website does not set any cookies{% if site.paiements_stripe %} (except Stripe's, during a card payment){% endif %}{% if site.cloudflare_analytics != "" %}; it measures its audience with a cookie-free tool that cannot identify you{% else %} and does not use any audience measurement tool{% endif %}. Information sent through the forms is processed as explained in our [privacy policy]({{ '/en/confidentialite/' | relative_url }}).
 
 ## Credits
 

@@ -47,6 +47,10 @@ Se scegli « Continua con Google », Google (Google Ireland Ltd) ci trasmette so
 
 Se usi l'**Assistente** dell'app, la tua domanda, la conversazione in corso e il tuo orario dei prossimi 14 giorni vengono inviati ad **Anthropic** (Anthropic PBC, Stati Uniti, nel quadro delle clausole contrattuali tipo della Commissione europea) per scrivere la risposta. Anthropic non li usa per addestrare i suoi modelli. Impact non conserva né le tue domande né le risposte: solo il numero di domande al giorno, cancellato dopo 30 giorni.
 {% endif %}
+{% if site.paiements_stripe %}
+
+Se paghi un biglietto con la carta nell'app, il pagamento è gestito da **Stripe** (Stripe Payments Europe Ltd, Irlanda) per conto dell'associazione che organizza l'evento. Stripe riceve la tua e-mail e i dati della tua carta; Impact non vede mai la tua carta. Conserviamo solo il tuo biglietto, il suo importo e il riferimento del pagamento, per mostrartelo e permettere all'associazione di scansionarlo. Le associazioni che vendono biglietti forniscono i loro dati (SIREN o RNA, IBAN, identità del rappresentante) direttamente a Stripe.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Le iscrizioni al bacino di talenti vengono anche salvate automaticamente in un foglio **Google Sheets** privato, che solo il direttivo dell'associazione può aprire. Google (Google Ireland Limited, e Google LLC negli Stati Uniti nell'ambito del Data Privacy Framework UE-USA) ospita questo foglio per nostro conto, senza usare i tuoi dati per fini propri.
@@ -73,6 +77,9 @@ Questo sito non installa **alcun cookie**.
 {% if site.comptes_ouverts %}
 Se accedi al tuo account, il browser conserva la tua sessione (nella sua memoria locale, non in un cookie) per lasciarti connesso. Viene cancellata quando esci.
 {% endif %}
+{% if site.paiements_stripe %}
+Unica eccezione: quando apri il pagamento con carta di un biglietto, Stripe installa cookie necessari alla sicurezza del pagamento e alla lotta contro le frodi. Non servono né per la pubblicità né per seguirti.
+{% endif %}
 {% if site.cloudflare_analytics != "" %}
 Per sapere quante persone leggono il sito e quali pagine le interessano, utilizziamo **Cloudflare Web Analytics**, uno strumento di misurazione dell'audience senza cookie. Non raccoglie alcun dato che permetta di identificarti e non ti segue da un sito all'altro: vediamo solo dati aggregati (numero di visite, pagine viste, paese, sito di provenienza). Cloudflare, Inc. può trattare questi dati negli Stati Uniti, nell'ambito del Data Privacy Framework UE-USA.
 {% else %}
@@ -81,6 +88,6 @@ Non utilizza alcuno strumento di misurazione dell'audience.
 
 Le miniature dei video vengono caricate dai server di YouTube, che ricevono così il tuo indirizzo IP. Il player video di YouTube, invece, si carica solo quando clicchi su play, in modalità «privacy avanzata» (youtube-nocookie.com).
 
-Ultimo aggiornamento: 7 ottobre 2026.
+Ultimo aggiornamento: 22 dicembre 2026.
 
 *Traduzione fornita per comodità. Fa fede la versione francese.*

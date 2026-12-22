@@ -46,6 +46,10 @@ Si tu choisis « Continuer avec Google », Google (Google Ireland Ltd) nous tran
 
 Si tu utilises l'**Assistant** de l'appli, ta question, la conversation en cours et ton emploi du temps des 14 prochains jours sont envoyés à **Anthropic** (Anthropic PBC, États-Unis, dans le cadre de clauses contractuelles types de la Commission européenne) pour écrire la réponse. Anthropic ne s'en sert pas pour entraîner ses modèles. Impact ne garde ni tes questions ni les réponses : seulement le nombre de questions posées par jour, effacé au bout de 30 jours.
 {% endif %}
+{% if site.paiements_stripe %}
+
+Si tu paies un billet par carte dans l'appli, le paiement est traité par **Stripe** (Stripe Payments Europe Ltd, Irlande) pour le compte de l'asso qui organise l'évènement. Stripe reçoit ton e-mail et les données de ta carte ; Impact ne voit jamais ta carte. Nous gardons seulement ton billet, son montant et la référence du paiement, pour te l'afficher et permettre à l'asso de le scanner. Les assos qui vendent des billets donnent leurs informations (SIREN ou RNA, RIB, identité de leur représentant) directement à Stripe.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Les inscriptions au vivier sont aussi enregistrées automatiquement dans un tableau **Google Sheets** privé, que seul le bureau de l'association peut ouvrir. Google (Google Ireland Limited, et Google LLC aux États-Unis dans le cadre du Data Privacy Framework UE-États-Unis) héberge ce tableau pour notre compte, sans utiliser tes données à ses propres fins.
@@ -72,6 +76,9 @@ Ce site ne dépose **aucun cookie**.
 {% if site.comptes_ouverts %}
 Si tu te connectes à ton compte, ton navigateur garde ta session (dans son stockage local, pas dans un cookie) pour que tu restes connecté. Elle s'efface quand tu te déconnectes.
 {% endif %}
+{% if site.paiements_stripe %}
+Seule exception : quand tu ouvres le paiement par carte d'un billet, Stripe dépose des cookies nécessaires à la sécurité du paiement et à la lutte contre la fraude. Ils ne servent ni à la publicité ni à te suivre.
+{% endif %}
 {% if site.cloudflare_analytics != "" %}
 Pour savoir combien de personnes lisent le site et quelles pages les intéressent, nous utilisons **Cloudflare Web Analytics**, un outil de mesure d'audience sans cookie. Il ne collecte aucune donnée permettant de t'identifier et ne te suit pas d'un site à l'autre : nous voyons seulement des chiffres globaux (nombre de visites, pages vues, pays, site d'origine). Cloudflare, Inc. peut traiter ces données aux États-Unis, dans le cadre du Data Privacy Framework UE-États-Unis.
 {% else %}
@@ -80,4 +87,4 @@ Il n'utilise aucun outil de mesure d'audience.
 
 Les vignettes des vidéos sont affichées depuis les serveurs de YouTube, ce qui leur transmet ton adresse IP. Le lecteur vidéo YouTube, lui, ne se charge que lorsque tu cliques sur lecture, en mode « confidentialité renforcée » (youtube-nocookie.com).
 
-Dernière mise à jour : 7 octobre 2026.
+Dernière mise à jour : 22 décembre 2026.

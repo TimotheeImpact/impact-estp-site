@@ -46,6 +46,10 @@ Wenn du „Weiter mit Google“ wählst, übermittelt uns Google (Google Ireland
 
 Wenn du den **Assistenten** der App nutzt, werden deine Frage, das laufende Gespräch und dein Stundenplan der nächsten 14 Tage an **Anthropic** (Anthropic PBC, USA, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission) gesendet, um die Antwort zu schreiben. Anthropic nutzt sie nicht zum Training seiner Modelle. Impact speichert weder deine Fragen noch die Antworten: nur die Zahl der Fragen pro Tag, die nach 30 Tagen gelöscht wird.
 {% endif %}
+{% if site.paiements_stripe %}
+
+Wenn du ein Ticket in der App mit Karte bezahlst, wird die Zahlung von **Stripe** (Stripe Payments Europe Ltd, Irland) im Auftrag des Vereins abgewickelt, der die Veranstaltung organisiert. Stripe erhält deine E-Mail-Adresse und deine Kartendaten; Impact sieht deine Karte nie. Wir speichern nur dein Ticket, den Betrag und die Zahlungsreferenz, um es dir anzuzeigen und dem Verein das Scannen zu ermöglichen. Vereine, die Tickets verkaufen, geben ihre Angaben (SIREN- oder RNA-Nummer, Bankverbindung, Identität ihres Vertreters) direkt an Stripe.
+{% endif %}
 {% if site.vivier_sheets != "" %}
 
 Anmeldungen für den Talentpool werden außerdem automatisch in einer privaten **Google-Sheets**-Tabelle gespeichert, die nur der Vorstand des Vereins öffnen kann. Google (Google Ireland Limited sowie Google LLC in den USA auf Grundlage des EU-US Data Privacy Framework) hostet diese Tabelle in unserem Auftrag und nutzt deine Daten nicht für eigene Zwecke.
@@ -72,6 +76,9 @@ Diese Website setzt **keine Cookies**.
 {% if site.comptes_ouverts %}
 Wenn du dich in deinem Konto anmeldest, speichert dein Browser deine Sitzung (im lokalen Speicher, nicht in einem Cookie), damit du angemeldet bleibst. Sie wird gelöscht, wenn du dich abmeldest.
 {% endif %}
+{% if site.paiements_stripe %}
+Einzige Ausnahme: Wenn du die Kartenzahlung für ein Ticket öffnest, setzt Stripe Cookies, die für die Sicherheit der Zahlung und die Betrugsbekämpfung nötig sind. Sie dienen weder der Werbung noch dazu, dich zu verfolgen.
+{% endif %}
 {% if site.cloudflare_analytics != "" %}
 Um zu wissen, wie viele Menschen die Website lesen und welche Seiten sie interessieren, nutzen wir **Cloudflare Web Analytics**, einen Dienst zur Reichweitenmessung ohne Cookies. Er erhebt keine Daten, mit denen du identifiziert werden kannst, und verfolgt dich nicht von Website zu Website: Wir sehen nur Gesamtzahlen (Anzahl der Besuche, Seitenaufrufe, Land, verweisende Website). Cloudflare, Inc. kann diese Daten in den USA verarbeiten, auf Grundlage des EU-US Data Privacy Framework.
 {% else %}
@@ -80,6 +87,6 @@ Die Website nutzt keine Reichweitenmessung.
 
 Die Vorschaubilder der Videos werden von den Servern von YouTube geladen, wodurch deine IP-Adresse an YouTube übermittelt wird. Der YouTube-Videoplayer selbst wird erst geladen, wenn du auf Abspielen klickst, und zwar im „erweiterten Datenschutzmodus“ (youtube-nocookie.com).
 
-Letzte Aktualisierung: 7. Oktober 2026.
+Letzte Aktualisierung: 22. Dezember 2026.
 
 *Diese Übersetzung dient nur der Information. Maßgeblich ist die französische Fassung.*

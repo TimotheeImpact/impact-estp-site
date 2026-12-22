@@ -2170,7 +2170,7 @@ assos_espace:
   frais_nb: "Katılımcı"
   frais_col_impact: "Uygulamada kart"
   frais_col_ha: "HelloAsso"
-  frais_paie: "Öğrenci öder"
+  frais_paie: "Öğrencilerin ödediği"
   frais_stripe: "Stripe (banka)"
   frais_impact: "Impact (%%pc%)"
   frais_recoit: "Kulübün alır"
@@ -2179,6 +2179,7 @@ assos_espace:
   frais_x_argent: "Para doğrudan kulübünün hesabına gider."
   frais_x_ha: "HelloAsso kulüp için ücretsizdir ama uygulamada QR bilet yoktur."
   frais_estim: "Tahmini, Avrupa kartı."
+  frais_conditions: "Biletleme koşulları"
   helloasso: HelloAsso biletimi oluştur
   e_desc: Açıklama
   publier: Yayınla

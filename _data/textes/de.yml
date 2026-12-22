@@ -1985,6 +1985,7 @@ assos_espace:
   frais_x_argent: "Das Geld geht direkt auf das Konto deines Vereins."
   frais_x_ha: "HelloAsso ist für den Verein kostenlos, aber ohne QR-Ticket in der App."
   frais_estim: "Schätzung, europäische Karte."
+  frais_conditions: "Ticketbedingungen"
   helloasso: "Mein HelloAsso-Ticketing erstellen"
   e_desc: "Beschreibung"
   publier: "Veröffentlichen"

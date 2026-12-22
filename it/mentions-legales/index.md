@@ -51,7 +51,7 @@ Quando un contenuto è realizzato nell'ambito di una partnership retribuita, rip
 
 ## Dati personali e cookie
 
-Questo sito non installa alcun cookie{% if site.cloudflare_analytics != "" %}; misura la sua audience con uno strumento senza cookie che non permette di identificarti{% else %} e non utilizza alcuno strumento di misurazione dell'audience{% endif %}. Le informazioni inviate tramite i moduli sono trattate come spiegato nella nostra [informativa sulla privacy]({{ '/it/confidentialite/' | relative_url }}).
+Questo sito non installa alcun cookie{% if site.paiements_stripe %} (tranne quelli di Stripe durante un pagamento con carta){% endif %}{% if site.cloudflare_analytics != "" %}; misura la sua audience con uno strumento senza cookie che non permette di identificarti{% else %} e non utilizza alcuno strumento di misurazione dell'audience{% endif %}. Le informazioni inviate tramite i moduli sono trattate come spiegato nella nostra [informativa sulla privacy]({{ '/it/confidentialite/' | relative_url }}).
 
 ## Crediti
 

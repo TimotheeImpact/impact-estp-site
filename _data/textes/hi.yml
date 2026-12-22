@@ -2170,7 +2170,7 @@ assos_espace:
   frais_nb: "प्रतिभागी"
   frais_col_impact: "ऐप में कार्ड"
   frais_col_ha: "HelloAsso"
-  frais_paie: "छात्र भुगतान करता है"
+  frais_paie: "छात्रों द्वारा भुगतान"
   frais_stripe: "Stripe (बैंक)"
   frais_impact: "Impact (%pc%%)"
   frais_recoit: "तुम्हारे क्लब को मिलता है"
@@ -2179,6 +2179,7 @@ assos_espace:
   frais_x_argent: "पैसा सीधे तुम्हारे क्लब के खाते में जाता है।"
   frais_x_ha: "HelloAsso क्लब के लिए मुफ़्त है, लेकिन ऐप में QR टिकट नहीं।"
   frais_estim: "अनुमान, यूरोपीय कार्ड।"
+  frais_conditions: "टिकट बिक्री की शर्तें"
   helloasso: मेरी HelloAsso टिकटिंग बनाओ
   e_desc: विवरण
   publier: प्रकाशित करो

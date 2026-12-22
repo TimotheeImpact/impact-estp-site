@@ -50,7 +50,7 @@ Wenn ein Inhalt im Rahmen einer bezahlten Partnerschaft entsteht, trägt er den 
 
 ## Personenbezogene Daten und Cookies
 
-Diese Website setzt keine Cookies{% if site.cloudflare_analytics != "" %}; sie misst ihre Reichweite mit einem Dienst ohne Cookies, der dich nicht identifizieren kann{% else %} und nutzt keine Reichweitenmessung{% endif %}. Daten, die du über die Formulare sendest, verarbeiten wir wie in unserer [Datenschutzerklärung]({{ '/de/confidentialite/' | relative_url }}) beschrieben.
+Diese Website setzt keine Cookies{% if site.paiements_stripe %} (außer denen von Stripe bei einer Kartenzahlung){% endif %}{% if site.cloudflare_analytics != "" %}; sie misst ihre Reichweite mit einem Dienst ohne Cookies, der dich nicht identifizieren kann{% else %} und nutzt keine Reichweitenmessung{% endif %}. Daten, die du über die Formulare sendest, verarbeiten wir wie in unserer [Datenschutzerklärung]({{ '/de/confidentialite/' | relative_url }}) beschrieben.
 
 ## Nachweise
 

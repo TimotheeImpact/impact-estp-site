@@ -2170,7 +2170,7 @@ assos_espace:
   frais_nb: "Pjesëmarrës"
   frais_col_impact: "Kartë në aplikacion"
   frais_col_ha: "HelloAsso"
-  frais_paie: "Studenti paguan"
+  frais_paie: "Paguar nga studentët"
   frais_stripe: "Stripe (banka)"
   frais_impact: "Impact (%pc%%)"
   frais_recoit: "Shoqata jote merr"
@@ -2179,6 +2179,7 @@ assos_espace:
   frais_x_argent: "Paratë shkojnë drejtpërdrejt në llogarinë e shoqatës."
   frais_x_ha: "HelloAsso është falas për shoqatën, por pa biletë QR në aplikacion."
   frais_estim: "Vlerësim, kartë evropiane."
+  frais_conditions: "Kushtet e biletarisë"
   helloasso: Krijo biletarinë time HelloAsso
   e_desc: Përshkrimi
   publier: Publiko
