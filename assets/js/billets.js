@@ -28,7 +28,11 @@
     qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 20h6M18 17v1',
     scan: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
     liste: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
-    agenda: 'M4 6.5h16v13.5H4zM4 10.5h16M8 4v4M16 4v4M12 13v5M9.5 15.5h5'
+    agenda: 'M4 6.5h16v13.5H4zM4 10.5h16M8 4v4M16 4v4M12 13v5M9.5 15.5h5',
+    horloge: 'M12 7.5V12l3 2M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z',
+    oui: 'M5 12.5l4.5 4.5L19 7.5',
+    non: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
+    verrou: 'M6.5 11h11v9h-11zM9 11V8a3 3 0 0 1 6 0v3'
   };
   var ico = function (nom) {
     var s = document.createElementNS(NS, 'svg');
@@ -111,6 +115,18 @@
     var n = Number(p);
     if (!n) return '';
     try { return new Intl.NumberFormat(document.documentElement.lang || 'fr', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch (e) { return n + ' €'; }
+  };
+  var jourCourt = function (d) {
+    try { return new Intl.DateTimeFormat(document.documentElement.lang || 'fr', { day: 'numeric', month: 'short' }).format(new Date(d)); } catch (e) { return String(d).slice(0, 10); }
+  };
+  // Date limite d'inscription (SQL 44) : null, ou passée.
+  var clos = function (x) { return !!(x && x.inscriptions_fin && new Date(x.inscriptions_fin).getTime() < Date.now()); };
+  var pastille = function (nom, texte, titre, cls) {
+    var s = el('span', 'billet-complet ' + (cls || ''));
+    if (titre) s.setAttribute('title', titre);
+    s.appendChild(ico(nom));
+    s.appendChild(el('span', '', texte));
+    return s;
   };
   var quand = function (d) {
     d = new Date(d);
@@ -331,6 +347,48 @@
     }).catch(complet);
   };
 
+  // Sous le bouton : places restantes et date limite, en une ligne.
+  var restes = function (boite, reste, limite) {
+    var t = [];
+    if (reste <= 50) t.push(reste === 1 ? txt('reste1') : txt('reste').replace('%n', reste));
+    if (limite) t.push(limite);
+    if (t.length) boite.appendChild(el('span', 'billet-reste', t.join(' · ')));
+  };
+
+  /* ---------- Inscription validée par le bureau (SQL 44) ---------- */
+  var demande = function (e, x, boite, peindre, reste, limite) {
+    if (x.demande === 'attente') {
+      boite.appendChild(pastille('horloge', txt('demande_envoyee'), txt('validation_aide'), 'billet-demande'));
+      var q = el('button', 'billet-attente-quitter', txt('demande_annuler'));
+      q.type = 'button';
+      q.addEventListener('click', function () {
+        q.disabled = true;
+        api('/rest/v1/assos_candidatures?evenement_id=eq.' + encodeURIComponent(e.id), { method: 'DELETE' }).then(function () { delete cache[e.id]; peindre(); }).catch(function () { q.disabled = false; });
+      });
+      boite.appendChild(q);
+      return;
+    }
+    if (x.demande === 'refuse') { boite.appendChild(pastille('non', txt('demande_refusee'), '', 'billet-refuse')); return; }
+    if (clos(x)) { boite.appendChild(pastille('verrou', txt('clos'), '', 'billet-clos')); return; }
+    if (!reste) { boite.appendChild(el('span', 'billet-complet', txt('complet'))); return; }
+    var b = el('button', 'btn primary small billet-demander');
+    b.type = 'button';
+    b.setAttribute('title', txt('validation_aide'));
+    b.appendChild(ico('billet'));
+    b.appendChild(el('span', '', txt('demander')));
+    b.addEventListener('click', function () {
+      if (!session()) {
+        try { window.localStorage.setItem('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); } catch (er) { /* rien */ }
+        window.location.href = PREFIXE + '/mon-profil/';
+        return;
+      }
+      b.disabled = true;
+      rpc('candidature_envoyer', { p_evt: e.id }).then(function () { delete cache[e.id]; peindre(); }).catch(function () { b.disabled = false; delete cache[e.id]; peindre(); });
+    });
+    boite.appendChild(b);
+    if (limite) boite.appendChild(el('span', 'billet-reste', limite));
+  };
+
   /* ---------- Côté élève : boutons d'un évènement ---------- */
   // e : { id, titre, debut, lieu, places, prix, lien, asso_nom }. Renvoie true si la billetterie a pris la main
   // (sinon l'appelant garde son bouton « S'inscrire »).
@@ -375,6 +433,10 @@
           return;
         }
         var reste = Math.max(0, x.places - x.pris);
+        var limite = x.inscriptions_fin && !clos(x) ? txt('jusquau').replace('%d', jourCourt(x.inscriptions_fin)) : '';
+        // Le bureau valide chaque inscription (SQL 44) : l'élève envoie une demande.
+        if (x.admission === 'validation') { demande(e, x, boite, peindre, reste, limite); return; }
+        if (clos(x)) { boite.appendChild(pastille('verrou', txt('clos'), '', 'billet-clos')); return; }
         if (!reste) { listeAttente(e, x, boite, peindre); return; }
         if (x.paiement === 'impact') {
           // Payant par Impact : bouton avec le prix, paiement par carte dans l'appli.
@@ -393,7 +455,7 @@
             payerCarte(e, function () { delete cache[e.id]; peindre(); });
           });
           boite.appendChild(pc);
-          if (reste <= 50) boite.appendChild(el('span', 'billet-reste', reste === 1 ? txt('reste1') : txt('reste').replace('%n', reste)));
+          restes(boite, reste, limite);
           return;
         }
         var p = boutonIco('billet', txt('prendre'), 'primary billet-prendre');
@@ -411,11 +473,11 @@
           }).catch(function (er) {
             p.disabled = false;
             delete cache[e.id];
-            if (/complet/.test(er.message)) peindre();
+            if (/complet|clos|validation/.test(er.message)) peindre();
           });
         });
         boite.appendChild(p);
-        if (reste <= 50) boite.appendChild(el('span', 'billet-reste', reste === 1 ? txt('reste1') : txt('reste').replace('%n', reste)));
+        restes(boite, reste, limite);
       });
     };
     peindre();
@@ -539,6 +601,104 @@
     });
   };
 
+  /* ---------- Côté asso : valider les demandes d'inscription (SQL 44) ---------- */
+  // e : { id, titre, places }. apres() est appelée à la fermeture (pour rafraîchir les compteurs).
+  var candidatures = function (e, apres) {
+    var boite = dialogue('billet-dlg-large billet-dlg-demandes');
+    boite.appendChild(el('h3', 'billet-t', e.titre));
+    var compte = el('p', 'billet-q', '…');
+    boite.appendChild(compte);
+    var actions = el('p', 'dm-actions');
+    boite.appendChild(actions);
+    var msg = el('p', 'dm-msg');
+    msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+    boite.appendChild(msg);
+    var ul = el('ul', 'dm-liste');
+    boite.appendChild(ul);
+    var refuses = el('details', 'dm-refuses');
+    refuses.hidden = true;
+    boite.appendChild(refuses);
+    boite.appendChild(el('p', 'dm-aide', txt('dm_aide')));
+    var change = false;
+    dlg.arret = function () { if (change && apres) apres(); };
+    var acceptes = 0;
+    // Démo du tableau de bord (?demo=tableau) : e.demo = { liste, pris }, rien n'est envoyé.
+    var D = e.demo;
+    var decider = function (x, ok) {
+      msg.textContent = '';
+      if (D) {
+        if (ok && e.places != null && D.pris >= e.places) { msg.textContent = txt('dm_complet'); return Promise.reject(new Error('complet')); }
+        if (ok) { D.pris++; D.liste = D.liste.filter(function (y) { return y !== x; }); } else x.statut = 'refuse';
+        change = true;
+        return Promise.resolve();
+      }
+      return rpc('candidature_decider', { p_evt: e.id, p_etudiant: x.etudiant_id, p_ok: ok }).then(function () {
+        change = true; delete cache[e.id];
+      }).catch(function (er) {
+        msg.textContent = /complet/.test(er.message) ? txt('dm_complet') : txt('erreur');
+        throw er;
+      });
+    };
+    var ligne = function (x, refuse) {
+      var li = el('li', 'dm-ligne' + (refuse ? ' dm-ligne-refuse' : ''));
+      var tx = el('span', 'dm-tx');
+      tx.appendChild(el('span', 'dm-nom', ((x.prenom || '') + ' ' + (x.nom || '')).trim() || '?'));
+      var meta = el('span', 'dm-meta');
+      var m = [x.annee, x.specialite].filter(Boolean).join(' · ');
+      if (m) meta.appendChild(el('span', '', m));
+      if (x.venus) meta.appendChild(el('span', 'dm-venus', txt('dm_venus').replace('%n', x.venus)));
+      if (x.absents) meta.appendChild(el('span', 'dm-absents', txt('dm_absents').replace('%n', x.absents)));
+      if (!x.venus && !x.absents) meta.appendChild(el('span', 'dm-nouveau', txt('dm_nouveau')));
+      tx.appendChild(meta);
+      li.appendChild(tx);
+      var oui = boutonIco('oui', refuse ? txt('dm_reprendre') : txt('dm_accepter'), 'primary dm-oui');
+      oui.addEventListener('click', function () { oui.disabled = true; decider(x, true).then(charger).catch(function () { oui.disabled = false; }); });
+      if (!refuse) {
+        var non = boutonIco('non', txt('dm_refuser'), 'dm-non');
+        non.addEventListener('click', function () { non.disabled = true; decider(x, false).then(charger).catch(function () { non.disabled = false; }); });
+        li.appendChild(non);
+      }
+      li.appendChild(oui);
+      return li;
+    };
+    var charger = function () {
+      (D ? Promise.resolve([D.liste.slice(), [{ pris: D.pris, places: e.places }]])
+        : Promise.all([rpc('asso_candidatures', { p_evt: e.id }), rpc('billets_places', { p_ids: [e.id] })])).then(function (r) {
+        var l = r[0] || [], p = (r[1] || [])[0] || {};
+        acceptes = p.pris || 0;
+        var places = p.places != null ? p.places : e.places;
+        var att = l.filter(function (x) { return x.statut === 'attente'; });
+        var ref = l.filter(function (x) { return x.statut === 'refuse'; });
+        compte.textContent = txt('dm_compte').replace('%a', acceptes).replace('%p', places != null ? places : '∞').replace('%n', att.length);
+        vider(actions); vider(ul); vider(refuses);
+        var libres = places != null ? Math.max(0, places - acceptes) : att.length;
+        var n = Math.min(libres, att.length);
+        if (n > 1) {
+          var tous = el('button', 'btn small pi pi-valider', txt('dm_premiers').replace('%n', n));
+          tous.type = 'button';
+          tous.addEventListener('click', function () {
+            tous.disabled = true;
+            att.slice(0, n).reduce(function (pr, x) { return pr.then(function () { return decider(x, true); }); }, Promise.resolve())
+              .then(charger).catch(charger);
+          });
+          actions.appendChild(tous);
+        }
+        actions.hidden = !actions.firstChild;
+        if (!att.length) ul.appendChild(el('li', 'billet-q', txt('dm_aucune')));
+        att.forEach(function (x) { ul.appendChild(ligne(x, false)); });
+        refuses.hidden = !ref.length;
+        if (ref.length) {
+          refuses.appendChild(el('summary', '', txt('dm_refuses').replace('%n', ref.length)));
+          var ur = el('ul', 'dm-liste');
+          ref.forEach(function (x) { ur.appendChild(ligne(x, true)); });
+          refuses.appendChild(ur);
+        }
+      }).catch(function () { compte.textContent = txt('erreur'); });
+    };
+    ouvrir();
+    charger();
+  };
+
   var gestion = function (e, zone) {
     if (Number(e.prix) > 0 && lienSur(e.lien)) {
       var pa = el('span', 'billet-zone billet-gestion');
@@ -554,7 +714,28 @@
     s.addEventListener('click', function () { scanner(e); });
     var l = boutonIco('liste', txt('inscrits'), '');
     l.addEventListener('click', function () { liste(e); });
-    boite.appendChild(n); boite.appendChild(l); boite.appendChild(s);
+    boite.appendChild(n);
+    // Le bureau valide les inscriptions : bouton « Demandes » avec leur nombre.
+    if (e.admission === 'validation') {
+      var d = el('button', 'btn small billet-demandes');
+      d.type = 'button';
+      d.appendChild(ico('horloge'));
+      var dn = el('span', '', txt('demandes'));
+      d.appendChild(dn);
+      var compter = function () {
+        rpc('asso_candidatures', { p_evt: e.id }).then(function (l2) {
+          var k = (l2 || []).filter(function (x) { return x.statut === 'attente'; }).length;
+          dn.textContent = k ? txt('demandes_n').replace('%n', k) : txt('demandes');
+          d.classList.toggle('primary', k > 0);
+        }).catch(function () { /* rien */ });
+      };
+      d.addEventListener('click', function () {
+        candidatures(e, function () { info(e.id).then(function (x) { if (x) n.textContent = x.pris + ' / ' + x.places; }); compter(); });
+      });
+      compter();
+      boite.appendChild(d);
+    }
+    boite.appendChild(l); boite.appendChild(s);
     zone.appendChild(boite);
   };
 
@@ -605,7 +786,7 @@
     return b;
   };
 
-  window.ImpactBillets = { boutons: boutons, gestion: gestion, mesBillets: mesBillets, prix: prixTxt, calendrier: calendrier };
+  window.ImpactBillets = { boutons: boutons, gestion: gestion, candidatures: candidatures, mesBillets: mesBillets, prix: prixTxt, calendrier: calendrier };
 
   // En tête de l'agenda : les billets à venir.
   var zone = document.getElementById('billets-miens');

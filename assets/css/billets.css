@@ -123,3 +123,37 @@
 .billet-zone:has(.billet-attente-rejoindre), .billet-zone:has(.billet-attente) { flex-wrap: wrap; justify-content: flex-end; flex: 0 1 auto; }
 .billet-attente-rejoindre { display: inline-flex; align-items: center; gap: 6px; }
 .billet-attente-quitter { background: none; border: 0; padding: 4px; color: var(--ink-soft); cursor: pointer; font: inherit; font-size: 0.8rem; text-decoration: underline; }
+
+/* ---------- Inscriptions validées par le bureau (Timo, 22 déc.) ---------- */
+.billet-demander { display: inline-flex; align-items: center; gap: 6px; }
+.billet-demande, .billet-refuse, .billet-clos { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); }
+.billet-demande { color: var(--ink); border-color: var(--accent, #2d6cdf); }
+.billet-refuse { color: var(--ink-soft); }
+.billet-clos { color: var(--ink-soft); border-style: dashed; }
+.billet-zone:has(.billet-demande), .billet-zone:has(.billet-demander) { flex-wrap: wrap; justify-content: flex-end; flex: 0 1 auto; }
+.billet-demandes { display: inline-flex; align-items: center; gap: 6px; }
+.billet-dlg-demandes { width: min(640px, calc(100vw - 24px)); }
+.dm-tx { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.billet-dlg-demandes .billet-q { font-variant-numeric: tabular-nums; }
+.dm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.dm-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: min(55vh, 520px); overflow: auto; }
+.dm-ligne { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
+.dm-ligne::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent, #2d6cdf); }
+.dm-ligne-refuse::before { background: var(--line); }
+.dm-nom { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; color: var(--ink-soft); }
+.dm-venus, .dm-absents, .dm-nouveau { font-size: 0.74rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.dm-venus { border-color: #1f9d55; color: #1f7a45; }
+.dm-absents { border-color: #d64545; color: var(--danger); }
+.dm-nouveau { border-color: #e0a100; }
+.dm-oui, .dm-non { flex: 0 0 auto; width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.dm-oui { border-color: #1f9d55; color: #1f9d55; }
+.dm-oui:hover { background: rgba(31, 157, 85, 0.12); }
+.dm-non:hover { background: rgba(214, 69, 69, 0.1); color: #d64545; border-color: #d64545; }
+.dm-oui:disabled, .dm-non:disabled { opacity: 0.4; cursor: default; }
+.dm-refuses { margin-top: 12px; }
+.dm-refuses summary { cursor: pointer; color: var(--ink-soft); font-size: 0.9rem; }
+.dm-refuses .dm-liste { margin-top: 8px; }
+.dm-msg { margin: 8px 0 0; font-size: 0.85rem; color: var(--danger); }
+.dm-msg:empty { display: none; }
+.dm-aide { margin: 10px 0 0; font-size: 0.78rem; color: var(--ink-soft); }

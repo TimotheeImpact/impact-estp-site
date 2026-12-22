@@ -122,7 +122,8 @@
     <label class="visually-hidden" for="ae-g-choix">{{ a.titre_gerer }}</label>
     <select class="ae-g-choix" id="ae-g-choix" hidden></select>
     <div class="ae-onglets" role="tablist" id="ae-onglets">
-      <button type="button" role="tab" data-onglet="page" aria-selected="true">{{ a.page }}</button>
+      <button type="button" role="tab" data-onglet="tableau" aria-selected="true">{{ t.tableau.onglet }}</button>
+      <button type="button" role="tab" data-onglet="page" aria-selected="false">{{ a.page }}</button>
       <button type="button" role="tab" data-onglet="evts" aria-selected="false">{{ a.evenements }}</button>
       <button type="button" role="tab" data-onglet="tresor" aria-selected="false">{{ t.tresor.onglet }}</button>
       <button type="button" role="tab" data-onglet="bureau" aria-selected="false">{{ t.bureau.onglet }}</button>
@@ -132,7 +133,13 @@
       <button type="button" role="tab" data-onglet="equipe" aria-selected="false">{{ a.equipe }}<span class="ae-pastille" hidden></span></button>
     </div>
 
-    <section class="ae-panneau" data-panneau="page" role="tabpanel">
+    {%- comment -%} Tableau de bord du bureau (Timo, 22 déc.) : assets/js/tableau.js, SQL 44. {%- endcomment %}
+    <section class="ae-panneau" data-panneau="tableau" role="tabpanel">
+      <script type="application/json" id="tb-textes">{{ t.tableau | jsonify }}</script>
+      <div class="tb" id="tb"></div>
+    </section>
+
+    <section class="ae-panneau" data-panneau="page" role="tabpanel" hidden>
       <form class="assos-form ae-form" id="ae-f-page" novalidate>
         <div class="full ae-logo-ligne">
           <span class="ae-logo ae-logo-grand" id="ae-g-logo" aria-hidden="true"></span>
@@ -251,6 +258,9 @@
               <label class="ae-as-champ">{{ a.e_places }}<input type="number" id="ae-e-places" min="1" max="5000" inputmode="numeric"></label>
               <label class="ae-as-champ">{{ a.e_prix }}<input type="number" id="ae-e-prix" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="0 €"></label>
             </div>
+            {%- comment -%} Admission et date limite (Timo, 22 déc., SQL 44). {%- endcomment %}
+            <label class="ae-as-champ" id="ae-e-adm-l">{{ a.e_admission }}<select id="ae-e-adm"><option value="">{{ a.e_adm_libre }}</option><option value="validation">{{ a.e_adm_valide }}</option></select></label>
+            <label class="ae-as-champ">{{ a.e_limite }}<input type="date" id="ae-e-limite"></label>
             <label class="ae-as-champ" id="ae-e-paie-l" hidden>{{ a.e_paiement }}<select id="ae-e-paie"><option value="lien">{{ a.e_paie_lien }}</option><option value="carte">{{ a.e_paie_carte }}</option></select></label>
             <label class="ae-as-champ">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
             <p class="ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>

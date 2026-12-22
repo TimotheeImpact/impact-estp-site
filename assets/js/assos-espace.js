@@ -193,7 +193,8 @@
     var repli = function (er) { if (er.statut !== 400) throw er; };
     // affiche et annulés : SQL 29 ; sans lui, on ne garde que les évènements publiés.
     var publies = filtre.replace('statut=in.(publie,annule)', 'statut=eq.publie');
-    return api(base + ',places,prix,visibilite,affiche,statut,paiement&' + filtre)
+    return api(base + ',places,prix,visibilite,affiche,statut,paiement,admission,inscriptions_fin&' + filtre)
+      .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite,affiche,statut,paiement&' + filtre); })
       .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite,affiche,statut&' + filtre); })
       .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite&' + publies); })
       .catch(function (er) { repli(er); return api(base + ',places,prix&' + publies); })
@@ -603,6 +604,12 @@
     var idF = new URLSearchParams(window.location.search).get('id') || '';
     if (!/^[a-z0-9][a-z0-9-]{1,59}$/.test(idF)) { $('ae-vide').hidden = false; return; }
     var assoF = null;
+    // Vues de la page (SQL 44) : une par jour et par téléphone, pour le tableau de bord du bureau.
+    (function () {
+      var cleVue = 'impact-vue-asso-' + idF, auj = new Date().toISOString().slice(0, 10);
+      try { if (window.localStorage.getItem(cleVue) === auj) return; window.localStorage.setItem(cleVue, auj); } catch (e) { return; }
+      rpc('asso_vue', { p_asso: idF }).catch(function () { /* SQL 44 pas encore collé */ });
+    })();
     var attenteRecl = function () { $('ae-reclamer').hidden = true; $('ae-reclamer-att').hidden = false; };
     var chargerSondages = function () {
       Promise.all([
@@ -943,9 +950,9 @@
   if (mode !== 'gerer') return;
   // Démo de la trésorerie, sans compte (Timo, 22 déc.) : /assos/gerer/?demo=tresorerie. Données fictives, rien n'est enregistré.
   // Même principe pour les outils du bureau : /assos/gerer/?demo=bureau.
-  var demo = (/(?:^|[?&])demo=(tresorerie|bureau)(?:&|$)/.exec(window.location.search) || [])[1];
+  var demo = (/(?:^|[?&])demo=(tresorerie|bureau|tableau)(?:&|$)/.exec(window.location.search) || [])[1];
   if (demo) {
-    var panneauDemo = demo === 'bureau' ? 'bureau' : 'tresor';
+    var panneauDemo = demo === 'bureau' ? 'bureau' : demo === 'tableau' ? 'tableau' : 'tresor';
     $('ae-g-titre').textContent = txt('demo_titre');
     $('ae-onglets').hidden = true;
     racine.querySelectorAll('.ae-panneau').forEach(function (p) { p.hidden = p.getAttribute('data-panneau') !== panneauDemo; });
@@ -954,6 +961,7 @@
     // tresorerie.js (chargé après ce script) lance la démo lui-même avec ce nom.
     if ($('tr')) $('tr').setAttribute('data-nom', txt('demo_asso'));
     if ($('bu')) $('bu').setAttribute('data-nom', txt('demo_asso'));
+    if ($('tb')) $('tb').setAttribute('data-nom', txt('demo_asso'));
     return;
   }
   if (!session()) { connexion(); return; }
@@ -965,6 +973,8 @@
     $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-onglet') === nom ? 'true' : 'false'); });
     racine.querySelectorAll('.ae-panneau').forEach(function (p) { p.hidden = p.getAttribute('data-panneau') !== nom; });
     if (nom === 'evts') chargerEvts();
+    // Tableau de bord : assets/js/tableau.js (vues, abonnés, billets, à faire, prochains évènements).
+    if (nom === 'tableau') document.dispatchEvent(new CustomEvent('ae-tableau', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
     if (nom === 'ann') chargerAnn();
     if (nom === 'sport') chargerSports();
     if (nom === 'sond') chargerSond();
@@ -976,6 +986,14 @@
   };
   $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) {
     b.addEventListener('click', function () { onglet(b.getAttribute('data-onglet')); });
+  });
+  // Le tableau de bord envoie vers un onglet (et peut ouvrir un nouvel évènement).
+  document.addEventListener('ae-aller', function (ev) {
+    var d = ev.detail || {};
+    if (!courante || !/^(page|evts|tresor|bureau|ann|sond|sport|equipe)$/.test(d.onglet || '')) return;
+    onglet(d.onglet);
+    if (d.onglet === 'evts' && d.nouvel) ouvrirAs();
+    var o = $('ae-onglets'); if (o && o.scrollIntoView) o.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
 
   var remplirPage = function () {
@@ -1008,14 +1026,14 @@
       remplirPage();
       $('ae-onglet-sport').hidden = ['sport', 'bde'].indexOf(asso.categorie) === -1;
       $('ae-g').hidden = false;
-      onglet('page'); chargerAdherents();
-      // Le trésorier de l'équipe arrive directement sur la Trésorerie (Timo, 22 déc.).
+      chargerAdherents();
+      // Tout le bureau arrive sur le tableau de bord (Timo, 22 déc. : « tout voir, super rapidement »).
       tresorier = false;
       var direct = !nouvelDemande && !retourStripe;
+      if (direct) onglet('tableau');
       rpc('asso_equipe', { p_asso: id }).then(function (l) {
         var m = (l || []).filter(function (x) { return x.moi; })[0];
         tresorier = !!(m && TRESORIER.test(m.titre || ''));
-        if (tresorier && direct && courante === id) onglet('tresor');
       }).catch(function () { /* rien */ });
       // Depuis « Mes assos » du profil (?nouvel=1) : l'assistant d'évènement s'ouvre tout de suite.
       if (nouvelDemande) { nouvelDemande = false; onglet('evts'); ouvrirAs(); }
@@ -1145,11 +1163,16 @@
     if (e.visibilite === 'membres') tags.appendChild(el('span', 'ae-gc-tag', txt('e_vis_membres')));
     if (Number(e.prix) > 0) tags.appendChild(el('span', 'ae-gc-tag', String(e.prix).replace('.', ',') + ' €' + (e.paiement === 'impact' ? ' · ' + txt('e_paie_carte') : '')));
     else if (e.places != null) tags.appendChild(el('span', 'ae-gc-tag', '0 €'));
+    if (e.admission === 'validation') tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-valide', txt('e_adm_tag')));
+    if (e.inscriptions_fin) {
+      var lf = new Date(e.inscriptions_fin);
+      tags.appendChild(el('span', 'ae-gc-tag', lf < new Date() ? txt('e_clos_tag') : txt('e_limite_tag').replace('%d', jour(lf))));
+    }
     if (tags.children.length) corps.appendChild(tags);
     li.appendChild(corps);
     var bas = el('div', 'ae-gc-bas');
     var B = window.ImpactBillets;
-    if (B && !annule && e.places != null) B.gestion({ id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: null, lien: e.lien, asso_nom: asso && asso.nom }, bas);
+    if (B && !annule && e.places != null) B.gestion({ id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: null, lien: e.lien, asso_nom: asso && asso.nom, admission: e.admission }, bas);
     var acts = el('span', 'ae-gc-acts');
     if (!annule) {
       var m = boutonG('modifier', txt('modifier'), 'ae-g-modifier');
@@ -1292,7 +1315,30 @@
       if (!corps.lien && !corps.paiement) { if (focus) $('ae-e-lien').focus(); return null; }
       corps.prix = Math.min(Math.round(prix * 100) / 100, 1000);
     }
+    // Admission (SQL 44) : le bureau valide chaque inscription (gratuit seulement, places obligatoires), date limite.
+    var adm = admissionValide();
+    if (adm) {
+      if (!(places > 0)) { if (focus) $('ae-e-places').focus(); return null; }
+      corps.admission = 'validation';
+    }
+    var lim = $('ae-e-limite') ? $('ae-e-limite').value : '';
+    if (lim) {
+      if (!(places > 0) && !corps.paiement) { if (focus) $('ae-e-places').focus(); return null; }
+      var lf = new Date(lim + 'T23:59');
+      if (lf > d) lf = d;
+      corps.inscriptions_fin = lf.toISOString();
+    }
     return corps;
+  };
+  var admissionValide = function () {
+    var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
+    return !!$('ae-e-adm') && $('ae-e-adm').value === 'validation' && !(prix > 0);
+  };
+  // « Je valide » : seulement pour un évènement gratuit.
+  var majAdm = function () {
+    if (!$('ae-e-adm-l')) return;
+    var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
+    $('ae-e-adm-l').hidden = prix > 0;
   };
   var etapeValide = function (nom) {
     if (nom === 'titre') return $('ae-e-titre').value.trim().length >= 3 || ($('ae-e-titre').focus(), false);
@@ -1308,13 +1354,14 @@
         return true;
       }
       if (prix > 0 && !verifLien('ae-e-lien')) { $('ae-e-lien').focus(); return false; }
+      if ((admissionValide() || ($('ae-e-limite') && $('ae-e-limite').value)) && !(parseInt($('ae-e-places').value, 10) > 0)) { $('ae-e-places').focus(); return false; }
     }
     return true;
   };
   var vide = function (nom) {
     if (FACULTATIVES[nom]) return !$(FACULTATIVES[nom]).value.trim();
     if (nom === 'affiche') return !imageAs && !(edition && edition.affiche);
-    if (nom === 'billets') return !$('ae-e-places').value && !$('ae-e-prix').value && !$('ae-e-lien').value && $('ae-e-vis').value === 'public';
+    if (nom === 'billets') return !$('ae-e-places').value && !$('ae-e-prix').value && !$('ae-e-lien').value && $('ae-e-vis').value === 'public' && !admissionValide() && !($('ae-e-limite') && $('ae-e-limite').value);
     return false;
   };
   var montrerEtape = function (i) {
@@ -1335,6 +1382,14 @@
         var li = carteEvt(Object.assign({ statut: 'publie' }, e), asso, false, true);
         if (!imageAs && edition && AFFICHE.test(edition.affiche || '')) { var im = el('img', 'ae-evt-affiche'); im.src = edition.affiche; im.alt = ''; li.querySelector('.ae-evt-corps').insertBefore(im, li.querySelector('.ae-evt-q')); }
         if (imageAs) { var c = el('canvas', 'ae-evt-affiche'); c.width = imageAs.width; c.height = imageAs.height; c.getContext('2d').drawImage(imageAs, 0, 0); li.querySelector('.ae-evt-corps').insertBefore(c, li.querySelector('.ae-evt-q')); }
+        var tg = [];
+        if (e.admission === 'validation') tg.push(txt('e_adm_tag'));
+        if (e.inscriptions_fin) tg.push(txt('e_limite_tag').replace('%d', jour(new Date(e.inscriptions_fin))));
+        if (tg.length) {
+          var pt = el('p', 'ae-gc-tags');
+          tg.forEach(function (x) { pt.appendChild(el('span', 'ae-gc-tag', x)); });
+          (li.querySelector('.ae-evt-corps') || li).appendChild(pt);
+        }
         ul.appendChild(li);
       }
     }
@@ -1363,10 +1418,12 @@
       $('ae-e-prix').value = Number(e.prix) > 0 ? e.prix : '';
       $('ae-e-lien').value = e.lien || '';
       if ($('ae-e-paie')) $('ae-e-paie').value = e.paiement === 'impact' ? 'carte' : 'lien';
+      if ($('ae-e-adm')) $('ae-e-adm').value = e.admission === 'validation' ? 'validation' : '';
+      if ($('ae-e-limite') && e.inscriptions_fin) $('ae-e-limite').value = dateLocale(new Date(e.inscriptions_fin));
       if (AFFICHE.test(e.affiche || '')) { $('ae-as-img').src = e.affiche; $('ae-as-img').hidden = false; $('ae-as-image').classList.add('ae-as-image-ok'); }
     }
     if ($('ae-e-paie') && !(e && e.id)) $('ae-e-paie').value = stripePret ? 'carte' : 'lien';
-    majPaie();
+    majPaie(); majAdm();
     $('ae-as-titre').textContent = edition ? txt('modifier') : txt('nouvel_evt');
     montrerEtape(0); dlgAs.showModal(); document.documentElement.classList.add('ae-as-ouvert');
   };
@@ -1376,6 +1433,7 @@
   $('ae-as-fermer').addEventListener('click', fermerAs);
   $('ae-as-retour').addEventListener('click', function () { montrerEtape(etapeAs - 1); });
   if ($('ae-e-paie')) $('ae-e-paie').addEventListener('change', majPaie);
+  $('ae-e-prix').addEventListener('input', majAdm);
   // Le bouton change entre « Suivant » et « Passer » pendant la saisie.
   formEvt.addEventListener('input', function () {
     var nom = ETAPES[etapeAs];
@@ -1404,7 +1462,7 @@
     var b = $('ae-as-suivant'); b.disabled = true;
     var fAff = $('ae-e-affiche').files && $('ae-e-affiche').files[0];
     (fAff ? envoyerAffiche(fAff).then(function (url) { corps.affiche = url; }) : Promise.resolve()).then(function () {
-      if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; if (STRIPE && !corps.paiement) corps.paiement = null; }
+      if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; if (STRIPE && !corps.paiement) corps.paiement = null; if (!corps.admission) corps.admission = null; if (!corps.inscriptions_fin) corps.inscriptions_fin = null; }
       return edition
         ? api('/rest/v1/assos_evenements?id=eq.' + edition.id, { method: 'PATCH', body: corps, prefer: 'return=minimal' })
         : api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' });
@@ -1669,7 +1727,7 @@
     var b = $('ae-aj-btn'); b.disabled = true; msg.textContent = '';
     rpc('asso_ajouter', { p_asso: courante, p_email: mail, p_titre: roleAjout.get() }).then(function (r) {
       if (r === 'inconnu') { msg.textContent = txt('eq_inconnu'); $('ae-inviter').click(); return; }
-      msg.textContent = r === 'deja' ? txt('eq_deja') : txt('eq_ajoute');
+      msg.textContent = r === 'invite' ? txt('eq_invite').replace('%m', mail) : r === 'invite_deja' ? txt('eq_invite_deja') : r === 'deja' ? txt('eq_deja') : txt('eq_ajoute');
       $('ae-aj-mail').value = ''; roleAjout.sel.value = ''; roleAjout.libre.hidden = true;
       chargerEquipe();
     }).catch(erreur).then(function () { b.disabled = false; });

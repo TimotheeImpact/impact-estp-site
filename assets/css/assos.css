@@ -661,3 +661,76 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 /* Une tâche reste sur une ligne, même sur téléphone : case, texte, outils. */
 .tr-op.bu-tache { display: flex; flex-wrap: nowrap; align-items: center; }
 .tr-op.bu-tache .tr-op-outils { width: auto; flex: 0 0 auto; }
+
+/* ---------- Tableau de bord du bureau (Timo, 22 déc., assets/js/tableau.js) ---------- */
+.tb { display: grid; gap: 22px; }
+.tb-chiffres { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.tb-chiffre { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px 12px 12px 17px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; text-align: left; font: inherit; color: inherit; }
+button.tb-chiffre { cursor: pointer; }
+button.tb-chiffre:hover { border-color: var(--brand); }
+.tb-chiffre::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--line); }
+.tb-c-vues::before { background: var(--accent, #2d6cdf); }
+.tb-c-abonnes::before { background: #8e5bd6; }
+.tb-c-billets::before { background: #e0a100; }
+.tb-c-venue::before, .tb-c-solde::before { background: #1f9d55; }
+.tb-c-sponsors::before { background: var(--brand); }
+.tb-c-t { font-size: 0.8rem; color: var(--ink-soft); }
+.tb-c-n { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tb-c-s { font-size: 0.8rem; color: var(--ink-soft); }
+.tb-c-vues { grid-column: span 2; }
+.tb-tendance { position: absolute; top: 10px; right: 12px; font-size: 0.78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.tb-hausse { color: #1f7a45; background: rgba(31, 157, 85, 0.12); }
+.tb-baisse { color: var(--danger); background: rgba(180, 35, 24, 0.1); }
+.tb-courbe { display: flex; align-items: flex-end; gap: 2px; height: 44px; margin-top: 6px; }
+.tb-barre { flex: 1 1 0; min-width: 2px; border-radius: 2px 2px 0 0; background: var(--brand-tint); }
+.tb-barre-7 { background: var(--accent, #2d6cdf); opacity: 0.75; }
+.tb-bloc { display: grid; gap: 10px; }
+.tb-h { margin: 0; font-size: 1.05rem; }
+.tb-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tb-faire, .tb-evts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tb-faire-l { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
+.tb-faire-l::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--line); }
+.tb-f-demandes::before { background: var(--accent, #2d6cdf); }
+.tb-f-retard::before { background: #d64545; }
+.tb-f-miennes::before { background: #e0a100; }
+.tb-f-roles::before { background: #8e5bd6; }
+.tb-f-notes::before { background: #1f9d55; }
+.tb-faire-b { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px 12px 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 48px; }
+.tb-faire-b:hover { background: var(--brand-tint); }
+.tb-faire-fl { font-size: 1.4rem; line-height: 1; color: var(--ink-soft); }
+.tb-rien { padding: 12px 14px; color: var(--ink-soft); }
+.tb-evt { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 17px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
+.tb-evt::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: #e0a100; }
+.tb-evt-valide::before { background: var(--accent, #2d6cdf); }
+.tb-evt-date { flex: 0 0 auto; display: grid; justify-items: center; width: 46px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--brand-tint); line-height: 1.1; }
+.tb-evt-j { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+.tb-evt-m { font-size: 0.72rem; text-transform: uppercase; color: var(--ink-soft); }
+.tb-evt-corps { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.tb-evt-corps p { margin: 0; }
+.tb-evt-t { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-evt-q { font-size: 0.82rem; color: var(--ink-soft); }
+.tb-evt-places { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
+.tb-jauge { flex: 1 1 auto; max-width: 220px; height: 7px; border-radius: 999px; background: var(--brand-tint); overflow: hidden; }
+.tb-jauge-plein { display: block; height: 100%; border-radius: 999px; background: #1f9d55; }
+.tb-jauge-complet .tb-jauge-plein { background: #e0a100; }
+.tb-evt-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tb-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-tag { font-size: 0.74rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); }
+.tb-tag-valide { border-color: var(--accent, #2d6cdf); color: var(--accent, #2d6cdf); }
+.tb-tag-clos { border-color: var(--danger); color: var(--danger); }
+.tb-demandes { flex: 0 0 auto; }
+.tb-note { margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
+.ae-gc-tag-valide { border-color: var(--accent, #2d6cdf); color: var(--accent, #2d6cdf); }
+@media (max-width: 600px) {
+  .tb-chiffres { grid-template-columns: 1fr 1fr; }
+  .tb-c-vues { grid-column: 1 / -1; }
+  .tb-c-n { font-size: 1.45rem; }
+  .tb-evt { flex-wrap: wrap; }
+  .tb-demandes { margin-left: 58px; }
+}
+/* Fiche : sur téléphone, « S'inscrire » / « Demande envoyée » passe sous le texte de l'évènement. */
+@media (max-width: 600px) {
+  .ae-evt:has(> .billet-zone .billet-demande), .ae-evt:has(> .billet-zone .billet-demander),
+  .ae-evt:has(> .billet-zone .billet-refuse), .ae-evt:has(> .billet-zone .billet-clos) { flex-wrap: wrap; }
+  .ae-evt > .billet-zone:has(.billet-demande, .billet-demander, .billet-refuse, .billet-clos) { flex: 1 1 100%; justify-content: flex-end; }
+}

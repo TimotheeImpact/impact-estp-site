@@ -332,6 +332,41 @@ async function assoValide(id: number) {
   return 'envoye';
 }
 
+// « Ajouter un camarade » (SQL 44) : invitation avec lien (pas encore de compte) ou ajout direct.
+const INV: Record<string, { s: string; c: string; r: string; b: string; s2: string; c2: string; b2: string }> = {
+  fr: { s: '%p t’ajoute à l’équipe de %a', c: '%p t’ajoute à l’équipe de <b>%a</b> sur Impact ESTP%r. Ouvre le lien et connecte-toi avec ton adresse @estp.fr : tu arrives directement dans l’équipe. Le lien est valable 7 jours.', r: ' (rôle : %t)', b: 'Rejoindre l’équipe', s2: 'Tu fais partie de l’équipe de %a', c2: '%p t’a ajouté(e) à l’équipe de <b>%a</b> sur Impact ESTP%r. Tu retrouves l’asso dans Gérer mon asso.', b2: 'Gérer mon asso' },
+  en: { s: '%p adds you to the %a team', c: '%p adds you to the <b>%a</b> team on Impact ESTP%r. Open the link and sign in with your @estp.fr address: you go straight into the team. The link is valid for 7 days.', r: ' (role: %t)', b: 'Join the team', s2: 'You are on the %a team', c2: '%p added you to the <b>%a</b> team on Impact ESTP%r. You will find the club in Manage my club.', b2: 'Manage my club' },
+  it: { s: '%p ti aggiunge al team di %a', c: '%p ti aggiunge al team di <b>%a</b> su Impact ESTP%r. Apri il link e accedi con il tuo indirizzo @estp.fr: entri direttamente nel team. Il link è valido 7 giorni.', r: ' (ruolo: %t)', b: 'Entra nel team', s2: 'Fai parte del team di %a', c2: '%p ti ha aggiunto al team di <b>%a</b> su Impact ESTP%r. Trovi l’associazione in Gestisci la mia associazione.', b2: 'Gestisci la mia associazione' },
+  de: { s: '%p fügt dich zum Team von %a hinzu', c: '%p fügt dich zum Team von <b>%a</b> auf Impact ESTP hinzu%r. Öffne den Link und melde dich mit deiner @estp.fr-Adresse an: Du landest direkt im Team. Der Link ist 7 Tage gültig.', r: ' (Rolle: %t)', b: 'Dem Team beitreten', s2: 'Du bist im Team von %a', c2: '%p hat dich zum Team von <b>%a</b> auf Impact ESTP hinzugefügt%r. Du findest den Verein unter Meinen Verein verwalten.', b2: 'Meinen Verein verwalten' },
+};
+async function assoInvitation(id: number) {
+  if (!(await reserver(`asso_invitation:${id}`, null as unknown as string))) return 'deja';
+  const { data: m } = await sb.from('assos_invitations_mails').select('*').eq('id', id).maybeSingle();
+  if (!m) return 'introuvable';
+  const { data: a } = await sb.from('assos').select('nom').eq('id', m.asso_id).maybeSingle();
+  const { data: qui } = m.cree_par ? await sb.from('etudiants').select('prenom, nom').eq('id', m.cree_par).maybeSingle() : { data: null };
+  const nomQui = [qui?.prenom, qui?.nom].filter(Boolean).join(' ') || 'Le bureau';
+  const asso = a?.nom || m.asso_id;
+  let l: Langue = 'fr', prenom = '', mail = m.email as string;
+  if (m.type === 'ajout' && m.membre_id) {
+    const { data: e } = await sb.from('etudiants').select('prenom, langue').eq('id', m.membre_id).maybeSingle();
+    l = langueDe(e?.langue); prenom = e?.prenom ?? '';
+    mail = (await mailDe(m.membre_id)) || mail;
+  }
+  const t = INV[l] ?? INV.fr;
+  const role = m.titre ? t.r.replace('%t', echap(m.titre)) : '';
+  const fin = (x: string) => x.replace('%p', echap(nomQui)).replace('%a', echap(asso)).replace('%r', role);
+  if (m.type === 'invitation') {
+    if (!m.code || !/^[A-Za-z0-9]{10,40}$/.test(m.code)) return 'sans code';
+    await envoyer(mail, t.s.replace('%p', nomQui).replace('%a', asso), gabarit(l, '', `<p style="margin:0 0 16px">${fin(t.c)}</p>`,
+      { url: `${SITE}/assos/rejoindre/?c=${encodeURIComponent(m.code)}`, texte: t.b }));
+  } else {
+    await envoyer(mail, t.s2.replace('%a', asso), gabarit(l, prenom, `<p style="margin:0 0 16px">${fin(t.c2)}</p>`,
+      { url: `${SITE}${prefixe(l)}/assos/gerer/`, texte: t.b2 }));
+  }
+  return 'envoye';
+}
+
 // Mentorat (pilote) : alerte à Impact pour chaque nouvelle demande d'un élève.
 async function mentorat(id: number) {
   if (!(await reserver(`mentorat:${id}`, null as unknown as string))) return 'deja';
@@ -478,6 +513,7 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'abonnes' && corps.id) r = await abonnes(Number(corps.id));
     else if (corps.mode === 'asso_demande' && corps.id) r = await assoDemande(Number(corps.id));
     else if (corps.mode === 'asso_valide' && corps.id) r = await assoValide(Number(corps.id));
+    else if (corps.mode === 'asso_invitation' && corps.id) r = await assoInvitation(Number(corps.id));
     return new Response(JSON.stringify({ ok: true, r }), { headers: { 'Content-Type': 'application/json' } });
   } catch (err) {
     console.error(err);
