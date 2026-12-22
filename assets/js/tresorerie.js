@@ -185,6 +185,7 @@
       return api('/storage/v1/object/tresorerie/' + chemin, { method: 'POST', body: p.blob, type: p.type }).then(function () { return chemin; });
     });
   };
+  var SUPA = { 'https://unongkmijrgveiwumrmt.supabase.co': 'https://unongkmijrgveiwumrmt.supabase.co' };
   var voirJustif = function (chemin) {
     // Lien signé de 5 minutes ; le chemin vient de la base, découpé et réencodé morceau par morceau.
     var propre = String(chemin).split('/').filter(function (x) { return /^[\w.-]+$/.test(x); }).map(encodeURIComponent).join('/');
@@ -193,7 +194,10 @@
     api('/storage/v1/object/sign/tresorerie/' + propre, { method: 'POST', body: { expiresIn: 300 } }).then(function (d) {
       var u = d && (d.signedURL || d.signedUrl);
       if (!u || !/^\/object\/sign\/tresorerie\/[\w./%-]+\?token=[\w.-]+$/.test(u)) throw new Error('lien');
-      if (fen) fen.location.href = cfg.url + '/storage/v1' + u; else window.location.href = cfg.url + '/storage/v1' + u;
+      // Adresse du stockage prise dans une liste fixe (pas construite à partir du texte de la page, CodeQL).
+      var base = SUPA[cfg.url];
+      if (!base) throw new Error('base');
+      if (fen) { fen.opener = null; fen.location.href = base + '/storage/v1' + u; } else window.location.href = base + '/storage/v1' + u;
     }).catch(function () { if (fen) fen.close(); });
   };
   var boutonJustif = function (chemin) {
