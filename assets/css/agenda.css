@@ -395,3 +395,10 @@
 /* Évaluations en rouge (Timo, 20 déc.) */
 .agenda-item.agenda-eval { background: color-mix(in srgb, #e5484d 9%, var(--sheet)); }
 .agenda-point-eval { background: #e5484d; }
+
+/* Forums entreprises et job datings (Timo 22 déc) : leur propre couleur, violet. */
+.agenda-forum { --ag: #7a5cad; }
+.agenda-point-forum { background: #7a5cad; }
+.agenda-g-forum { --c: #7a5cad; }
+.agenda-badge-forum { background: rgba(122, 92, 173, 0.16); color: #5d3f92; }
+[data-theme="sombre"] .agenda-badge-forum { color: #c4aaf0; }

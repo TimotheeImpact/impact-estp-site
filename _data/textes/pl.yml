@@ -1797,6 +1797,7 @@ page_entreprise:
       rencontrer: Gdzie nas spotkać
       liens: Więcej informacji
 agenda:
+  cal_forums: "Targi firm"
   cal_cours: Zajęcia
   cal_secteur: Branża
   cal_assos: Obserwowane
@@ -1828,6 +1829,7 @@ agenda:
   applis_note: 'Impact nie zastępuje tych aplikacji: prowadzi cię do nich.'
   ouvrir: Otwórz
   js:
+    forum: "Targi"
     entrainement: "Trening"
     match: "Mecz"
     contre: "vs"
@@ -2447,6 +2449,12 @@ billets:
   aucun: Na razie nikogo.
   montrer: Pokaż ten kod QR przy wejściu.
 retours:
+  carte: "Mapa praktyk"
+  carte_aide: "Dotknij miasta, aby przeczytać opinie."
+  carte_1: "1 opinia"
+  carte_n: "%n opinii"
+  carte_autres: "Gdzie indziej:"
+  passes_ici: "Studenci, którzy tu byli"
   titre: Opinie o stażach
   ecrire: Napisz opinię
   connexion_t: Dla zalogowanych studentów

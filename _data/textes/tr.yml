@@ -1797,6 +1797,7 @@ page_entreprise:
       rencontrer: Bizimle nerede tanışabilirsin
       liens: Daha fazlası
 agenda:
+  cal_forums: "Şirket fuarları"
   cal_cours: Dersler
   cal_secteur: Sektör
   cal_assos: Takip edilenler
@@ -1828,6 +1829,7 @@ agenda:
   applis_note: 'Impact bu uygulamaların yerini almaz: seni onlara yönlendirir.'
   ouvrir: Aç
   js:
+    forum: "Fuar"
     entrainement: "Antrenman"
     match: "Maç"
     contre: "karşı"
@@ -2447,6 +2449,12 @@ billets:
   aucun: Henüz kimse yok.
   montrer: Bu QR kodu girişte göster.
 retours:
+  carte: "Staj haritası"
+  carte_aide: "Yorumları okumak için bir şehre dokun."
+  carte_1: "1 yorum"
+  carte_n: "%n yorum"
+  carte_autres: "Diğer yerler:"
+  passes_ici: "Burada staj yapan öğrenciler"
   titre: Staj yorumları
   ecrire: Yorumumu yaz
   connexion_t: Giriş yapmış öğrenciler için

@@ -1610,6 +1610,7 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  cal_forums: "Firmenmessen"
   cal_cours: "Kurse"
   cal_secteur: "Branche"
   cal_assos: "Abonniert"
@@ -1641,6 +1642,7 @@ agenda:
   applis_note: "Impact ersetzt diese Apps nicht: Es leitet dich zu ihnen weiter."
   ouvrir: "Öffnen"
   js:
+    forum: "Messe"
     entrainement: "Training"
     match: "Spiel"
     contre: "gegen"
@@ -2168,6 +2170,12 @@ billets: {"attente": "Warteliste", "attente_rang": "Warteliste: Nr. %r", "attent
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:
+  carte: "Praktikumskarte"
+  carte_aide: "Tippe auf eine Stadt, um ihre Erfahrungsberichte zu lesen."
+  carte_1: "1 Bericht"
+  carte_n: "%n Berichte"
+  carte_autres: "Anderswo:"
+  passes_ici: "Studierende, die hier waren"
   titre: "Praktikumsberichte"
   ecrire: "Meinen Bericht schreiben"
   connexion_t: "Nur für angemeldete Studierende"

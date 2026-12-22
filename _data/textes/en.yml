@@ -1609,6 +1609,7 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  cal_forums: "Company fairs"
   cal_cours: "Classes"
   cal_secteur: "Industry"
   cal_assos: "Following"
@@ -1640,6 +1641,7 @@ agenda:
   applis_note: "Impact does not replace these apps: it points you to them."
   ouvrir: "Open"
   js:
+    forum: "Fair"
     entrainement: "Training"
     match: "Match"
     contre: "vs"
@@ -2167,6 +2169,12 @@ billets: {"attente": "Waiting list", "attente_rang": "Waiting list: #%r", "atten
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:
+  carte: "Internship map"
+  carte_aide: "Tap a city to read its reviews."
+  carte_1: "1 review"
+  carte_n: "%n reviews"
+  carte_autres: "Elsewhere:"
+  passes_ici: "Students who interned here"
   titre: "Internship reviews"
   ecrire: "Write my review"
   connexion_t: "For signed-in students"

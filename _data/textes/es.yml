@@ -1797,6 +1797,7 @@ page_entreprise:
       rencontrer: Dónde encontrarnos
       liens: Saber más
 agenda:
+  cal_forums: "Foros de empresas"
   cal_cours: Clases
   cal_secteur: Sector
   cal_assos: Siguiendo
@@ -1828,6 +1829,7 @@ agenda:
   applis_note: 'Impact no sustituye a estas aplicaciones: te lleva a ellas.'
   ouvrir: Abrir
   js:
+    forum: "Foro"
     entrainement: "Entrenamiento"
     match: "Partido"
     contre: "contra"
@@ -2447,6 +2449,12 @@ billets:
   aucun: Aún no hay nadie.
   montrer: Muestra este código QR en la entrada.
 retours:
+  carte: "Mapa de prácticas"
+  carte_aide: "Toca una ciudad para leer sus opiniones."
+  carte_1: "1 opinión"
+  carte_n: "%n opiniones"
+  carte_autres: "En otros lugares:"
+  passes_ici: "Estudiantes que pasaron por aquí"
   titre: Opiniones de prácticas
   ecrire: Escribir mi opinión
   connexion_t: Para estudiantes conectados

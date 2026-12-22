@@ -131,6 +131,8 @@ layout: default
     <section class="co-section co-retours" data-retours-entreprise="{{ src.slug }}" data-n="{{ t.retours.fe_n }}" data-n1="{{ t.retours.fe_n1 }}" aria-labelledby="t-co-retours" hidden>
       <h2 id="t-co-retours">{{ t.retours.titre }}</h2>
       <a class="co-retours-lien" href="{{ p | append: '/retours/' | relative_url }}?e={{ src.slug }}"><span class="co-retours-n"></span><span class="co-retours-note"></span><svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      {%- comment -%} Élèves passés ici (Timo 22 déc.) : prénom + initiale de ceux qui ont signé leur retour, jamais les anonymes. {%- endcomment %}
+      <div class="co-passes" id="co-passes" hidden><h3 class="co-passes-t">{{ t.retours.passes_ici }}</h3><ul class="co-passes-l" id="co-passes-l"></ul></div>
     </section>
     {%- endif %}
 

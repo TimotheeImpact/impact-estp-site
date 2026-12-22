@@ -161,7 +161,8 @@
         if (!m) return null;
         var d = new Date(+m[1], +m[2] - 1, +m[3]);
         return {
-          debut: d, fin: ajoute(d, 1), journee: true, impact: true, vais: !!vais[e.id],
+          // Forums entreprises et job datings : leur propre couleur et leur calendrier dans « Voir » (Timo 22 déc).
+          debut: d, fin: ajoute(d, 1), journee: true, impact: true, forum: e.type === 'forum-etudiant' || e.type === 'job-dating', vais: !!vais[e.id],
           titre: (e.titre && (e.titre[langue] || e.titre.fr)) || '', lieu: [e.lieu, e.ville].filter(Boolean).join(', '), ville: e.ville || '',
           lien: page + '#' + e.id
         };
@@ -292,7 +293,7 @@
 
   // Calendriers affichés (cases à cocher) : cours MyESTP, évènements du secteur, assos suivies.
   var CLE_CALS = 'impact-agenda-cals';
-  var cals = { cours: true, secteur: true, assos: true, autres: true, alumni: true, sport: true, perso: true };
+  var cals = { cours: true, secteur: true, forums: true, assos: true, autres: true, alumni: true, sport: true, perso: true };
   try { var c0 = JSON.parse(window.localStorage.getItem(CLE_CALS) || 'null'); if (c0) Object.keys(cals).forEach(function (k) { if (c0[k] === false) cals[k] = false; }); } catch (e) { /* rien */ }
   var CLE_FILTRE = 'impact-agenda-asso';
   var filtreAsso = '';
@@ -302,6 +303,7 @@
     if (x.perso) return cals.perso;
     if (x.alumni) return cals.alumni;
     if (x.sport) return cals.sport;
+    if (x.forum) return cals.forums;
     return x.asso ? (x.suivie ? cals.assos : cals.autres) : x.impact ? cals.secteur : cals.cours;
   };
   // Choix d'une asso (Timo 14 déc) : toutes les assos, les siennes d'abord, avec logo, recherche et nombre d'évènements à venir.
@@ -443,7 +445,8 @@
         if (nCours) points.appendChild(el('span', 'agenda-point'));
         if (items.some(estEval)) points.appendChild(el('span', 'agenda-point agenda-point-eval'));
         if (items.some(function (x) { return x.asso && x.suivie; })) points.appendChild(el('span', 'agenda-point agenda-point-asso'));
-        if (items.some(function (x) { return x.impact; })) points.appendChild(el('span', 'agenda-point agenda-point-impact'));
+        if (items.some(function (x) { return x.impact && !x.forum; })) points.appendChild(el('span', 'agenda-point agenda-point-impact'));
+        if (items.some(function (x) { return x.forum; })) points.appendChild(el('span', 'agenda-point agenda-point-forum'));
         b.appendChild(points);
         b.addEventListener('click', function () {
           choisi = d;
@@ -475,7 +478,7 @@
   var debutMois = function (d) { return new Date(d.getFullYear(), d.getMonth(), 1); };
 
   var ligne = function (x, maintenant) {
-    var li = el('li', 'agenda-item ' + (x.perso ? 'agenda-perso' : x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.sport ? 'agenda-asso agenda-sport' : x.asso ? 'agenda-asso' : couleur(x)));
+    var li = el('li', 'agenda-item ' + (x.perso ? 'agenda-perso' : x.forum ? 'agenda-impact agenda-forum' : x.impact ? 'agenda-impact' : x.alumni ? 'agenda-asso agenda-alumni' : x.sport ? 'agenda-asso agenda-sport' : x.asso ? 'agenda-asso' : couleur(x)));
     if (!x.journee && x.fin <= maintenant) li.classList.add('agenda-fini');
     if (!x.journee && x.debut <= maintenant && x.fin > maintenant) li.classList.add('agenda-encours');
     var h = el('span', 'agenda-heures');
@@ -490,7 +493,7 @@
     etiquettes(x, corps);
     if (x.annule) li.classList.add('agenda-annule');
     li.appendChild(corps);
-    if (x.impact) li.appendChild(el('span', 'agenda-badge' + (x.vais ? ' agenda-badge-vais' : ''), x.vais ? txt('jy_vais') : 'Impact'));
+    if (x.impact) li.appendChild(el('span', 'agenda-badge' + (x.vais ? ' agenda-badge-vais' : x.forum ? ' agenda-badge-forum' : ''), x.vais ? txt('jy_vais') : x.forum ? txt('forum') : 'Impact'));
     else if (x.asso) {
       var bx = el('span', 'agenda-badge agenda-badge-asso', x.assoNom || txt('asso'));
       if (x.membres) { bx.classList.add('agenda-badge-membres'); bx.title = txt('membres'); bx.setAttribute('aria-label', (x.assoNom || txt('asso')) + ' · ' + txt('membres')); }
@@ -577,7 +580,7 @@
         n += evs.length;
         var ul = el('span', 'agenda-g-evts');
         evs.slice(0, 3).forEach(function (x) {
-          var e = el('span', 'agenda-g-evt ' + (x.perso ? 'agenda-g-perso' : x.impact ? 'agenda-g-impact' : x.suivie ? 'agenda-g-asso' : 'agenda-g-autre'));
+          var e = el('span', 'agenda-g-evt ' + (x.perso ? 'agenda-g-perso' : x.forum ? 'agenda-g-forum' : x.impact ? 'agenda-g-impact' : x.suivie ? 'agenda-g-asso' : 'agenda-g-autre'));
           if (x.annule) e.classList.add('agenda-annule');
           e.appendChild(el('span', 'agenda-g-h', x.journee ? '' : heure(x.debut)));
           e.appendChild(el('span', 'agenda-g-t', x.titre));

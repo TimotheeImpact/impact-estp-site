@@ -1599,6 +1599,7 @@ page_entreprise:
 
 # Mon agenda (Mon profil, assets/js/agenda.js, supabase/15-agenda-eleves.sql)
 agenda:
+  cal_forums: "Forums entreprises"
   cal_cours: "Cours"
   cal_secteur: "Secteur"
   cal_assos: "Mes abonnements"
@@ -1630,6 +1631,7 @@ agenda:
   applis_note: "Impact ne remplace pas ces applis : il te renvoie vers elles."
   ouvrir: "Ouvrir"
   js:
+    forum: "Forum"
     entrainement: "Entraînement"
     match: "Match"
     contre: "contre"
@@ -2157,6 +2159,12 @@ billets: {"attente": "Liste d'attente", "attente_rang": "Liste d'attente : n° %
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:
+  carte: "Carte des stages"
+  carte_aide: "Touche une ville pour lire ses retours."
+  carte_1: "1 retour"
+  carte_n: "%n retours"
+  carte_autres: "Ailleurs :"
+  passes_ici: "Élèves passés ici"
   titre: "Retours de stage"
   ecrire: "Écrire mon retour"
   connexion_t: "Réservé aux élèves connectés"
