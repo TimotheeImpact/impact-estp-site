@@ -118,3 +118,8 @@
 .billet-paye { margin: 0; font-family: var(--font-display); font-weight: 700; color: #3c8f7c; }
 
 .billet-paye-mini { margin-left: 8px; font-size: 0.8rem; color: var(--ink-soft); }
+/* Liste d'attente (SQL 43) */
+.billet-attente { color: var(--ink); border-color: #e0a100; display: inline-flex; align-items: center; gap: 5px; }
+.billet-zone:has(.billet-attente-rejoindre), .billet-zone:has(.billet-attente) { flex-wrap: wrap; justify-content: flex-end; flex: 0 1 auto; }
+.billet-attente-rejoindre { display: inline-flex; align-items: center; gap: 6px; }
+.billet-attente-quitter { background: none; border: 0; padding: 4px; color: var(--ink-soft); cursor: pointer; font: inherit; font-size: 0.8rem; text-decoration: underline; }

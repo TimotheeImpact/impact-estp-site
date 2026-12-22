@@ -125,6 +125,7 @@
       <button type="button" role="tab" data-onglet="page" aria-selected="true">{{ a.page }}</button>
       <button type="button" role="tab" data-onglet="evts" aria-selected="false">{{ a.evenements }}</button>
       <button type="button" role="tab" data-onglet="tresor" aria-selected="false">{{ t.tresor.onglet }}</button>
+      <button type="button" role="tab" data-onglet="bureau" aria-selected="false">{{ t.bureau.onglet }}</button>
       <button type="button" role="tab" data-onglet="ann" aria-selected="false">{{ a.annonces }}</button>
       <button type="button" role="tab" data-onglet="sond" aria-selected="false">{{ a.sondages }}</button>
       <button type="button" role="tab" data-onglet="sport" aria-selected="false" id="ae-onglet-sport" hidden>{{ a.sport }}</button>
@@ -272,6 +273,12 @@
     <section class="ae-panneau" data-panneau="tresor" role="tabpanel" hidden>
       <script type="application/json" id="tr-textes">{{ t.tresor | jsonify }}</script>
       <div class="tr" id="tr" data-pc="{{ site.billetterie_frais_pourcent | default: 0.8 }}"></div>
+    </section>
+
+    {%- comment -%} Outils du bureau (Timo, 22 déc.) : assets/js/bureau.js, SQL 43. {%- endcomment %}
+    <section class="ae-panneau" data-panneau="bureau" role="tabpanel" hidden>
+      <script type="application/json" id="bu-textes">{{ t.bureau | jsonify }}</script>
+      <div class="tr bu" id="bu"></div>
     </section>
 
     <section class="ae-panneau" data-panneau="ann" role="tabpanel" hidden>

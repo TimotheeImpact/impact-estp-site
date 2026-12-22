@@ -602,6 +602,43 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
   .tr-op-outils { width: 100%; justify-content: space-between; }
 }
 /* Rapport PDF : seule la page du rapport s'imprime. */
+/* Outils du bureau (bureau.js, SQL 43) : mêmes cartes à bande de couleur que la trésorerie */
+.bu-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.bu-nav-b { font: inherit; font-size: 0.9rem; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.bu-nav-b[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bu-corps { display: grid; gap: 14px; }
+.bu-prog { display: grid; gap: 4px; min-width: 140px; font-size: 0.82rem; color: var(--ink-soft); }
+.bu-barre { display: block; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bu-barre-plein { display: block; height: 100%; border-radius: 999px; background: #1f9d55; }
+.tr-op .bu-coche, .bu-coche-l input { width: 22px; height: 22px; min-height: 0; flex: 0 0 22px; margin: 0; padding: 0; accent-color: #1f9d55; }
+.bu-tache .tr-op-g { text-align: left; }
+.bu-tache::before { background: var(--accent, #2d6cdf); }
+.bu-tache.bu-fait::before { background: #1f9d55; }
+.bu-tache.bu-fait .tr-op-lib { text-decoration: line-through; color: var(--ink-soft); }
+.bu-tache.bu-retard::before { background: #d64545; }
+.bu-modeles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bu-modele-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 10px; }
+.bu-modele-form .tr-champ { flex: 1 1 200px; }
+.bu-sp-piste::before { background: var(--line); }
+.bu-sp-discussion::before { background: #e0a100; }
+.bu-sp-signe::before { background: var(--accent, #2d6cdf); }
+.bu-sp-paye::before { background: #1f9d55; }
+.bu-sp-perdu::before { background: var(--line); }
+.bu-sp-perdu .tr-op-lib { color: var(--ink-soft); text-decoration: line-through; }
+.bu-statut { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); }
+.bu-venue .bu-barre { margin-top: 4px; max-width: 260px; }
+.bu-venue-bien::before { background: #1f9d55; }
+.bu-venue-moyen::before { background: #e0a100; }
+.bu-venue-bas::before { background: #d64545; }
+.bu-venue-avenir::before { background: var(--accent, #2d6cdf); }
+.bu-venue-moyen .bu-barre-plein { background: #e0a100; }
+.bu-venue-bas .bu-barre-plein { background: #d64545; }
+.bu-passation::before { background: #e0a100; }
+.bu-coche-l { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+@media (max-width: 560px) {
+  .bu-sp { flex-wrap: wrap; }
+  .bu-sp .tr-op-outils { width: 100%; }
+}
 .tr-rapport { display: none; }
 @media print {
   html.tr-impression body > *:not(#tr-rapport) { display: none !important; }
@@ -621,3 +658,6 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 }
 .tr-tete .tr-exo { width: auto; max-width: 100%; flex: 0 1 auto; }
 .tr-op-g .tr-op-outils { justify-content: flex-start; }
+/* Une tâche reste sur une ligne, même sur téléphone : case, texte, outils. */
+.tr-op.bu-tache { display: flex; flex-wrap: nowrap; align-items: center; }
+.tr-op.bu-tache .tr-op-outils { width: auto; flex: 0 0 auto; }

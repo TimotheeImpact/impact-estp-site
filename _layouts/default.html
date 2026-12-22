@@ -104,6 +104,7 @@
   {%- if page.assos_espace and site.supabase_url != "" %}
   <script src="{{ '/assets/js/assos-espace.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- if page.assos_espace == "gerer" %}<script src="{{ '/assets/js/tresorerie.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {%- if page.assos_espace == "gerer" %}<script src="{{ '/assets/js/bureau.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- endif %}
   {%- if page.agenda and site.supabase_url != "" %}
   {%- comment -%} Onglet Agenda de l'appli : l'agenda de l'élève en tête de la page Évènements. {%- endcomment %}
