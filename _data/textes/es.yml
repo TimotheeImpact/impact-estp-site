@@ -1138,27 +1138,20 @@ appli:
   bouton: Instalar la app
   label: Aplicación
   titre: Impact ESTP en tu bolsillo
-  intro: "En Android, la app está en Google Play. En iPhone y ordenador, la web se instala como una app, con su icono en la pantalla de inicio."
+  intro: "Disponible en Google Play. Pronto en el App Store."
+  apple: "La app llega pronto al App Store."
+  ordi: "En el ordenador, usa directamente impactestp.fr."
   direct: Instalar ahora
   play: "Disponible en Google Play"
   deja: La aplicación está instalada en este dispositivo. ¡Disfrútala!
   comment: Cómo instalarla
   note: La aplicación muestra los mismos contenidos que la web, siempre al día.
   appareils:
-  - t: iPhone y iPad
+  - t: "Mientras tanto, en iPhone"
     etapes:
     - Abre impactestp.fr en Safari.
     - Pulsa el botón Compartir (el cuadrado con una flecha hacia arriba), a veces en el menú «⋯».
     - Elige «Añadir a pantalla de inicio» y luego «Añadir».
-  - t: Android
-    etapes:
-    - "Abre Google Play y busca «Impact ESTP»."
-    - "Toca «Instalar»."
-  - t: Ordenador
-    etapes:
-    - Abre impactestp.fr en Chrome o Edge.
-    - Haz clic en el icono de instalación a la derecha de la barra de direcciones.
-    - Confirma con «Instalar».
 recherche:
   bouton: Buscar
   titre: Buscar en la web
@@ -1696,6 +1689,7 @@ outils:
   g_f_metier: Cargo
   g_f_ville: Ciudad
   g_f_annee: Curso
+  g_f_semaines: "Duración (semanas)"
   g_f_mois: Duración (meses, 24 para un indefinido)
   g_f_montant: Sueldo bruto mensual (€)
   g_f_avantages: 'Ventajas (opcional): alojamiento, tickets restaurante, prima…'

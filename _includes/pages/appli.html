@@ -1,22 +1,19 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign ta = t.appli -%}
 {%- comment -%}
-  Page « Installer l'appli ». Android : l'appli Google Play (fr.impactestp.app). iPhone et ordinateur : le site s'ajoute à l'écran d'accueil.
-  Le bouton « Installer maintenant » n'apparaît que si le navigateur sait ouvrir la fenêtre d'installation (Chrome, Edge ; pas sur Android, qui passe par Google Play).
+  Page « Installer l'appli ». Android : badge Google Play (fr.impactestp.app). iPhone : App Store bientôt (aucune date), en attendant raccourci Safari. Ordinateur : pas d'appli, le site suffit (Timo, 22 déc).
 {%- endcomment %}
 <div class="page-head">
   <p class="label">{{ ta.label }}</p>
   <h1>{{ ta.titre }}</h1>
-  <p class="intro">{{ ta.intro }}</p>
   {%- assign badge = 'en' -%}{%- if page.lang == 'fr' or page.lang == 'it' -%}{%- assign badge = page.lang -%}{%- endif %}
   <p class="appli-play"><a href="https://play.google.com/store/apps/details?id=fr.impactestp.app" rel="noopener"><img src="{{ '/assets/img/badges/google-play-' | append: badge | append: '.svg' | relative_url }}" alt="{{ ta.play }}" width="200" height="59"></a></p>
-  <p class="appli-direct"><a class="btn primary" href="#comment" data-installer>{{ ta.direct }}</a></p>
+  <p class="appli-apple"><span class="pi pi-telecharger">{{ ta.apple }}</span></p>
   <p class="appli-deja">{{ ta.deja }}</p>
 </div>
 
-<section class="block pt-32" id="comment" aria-labelledby="t-comment">
-  <h2 id="t-comment" class="appli-h2">{{ ta.comment }}</h2>
-  <div class="appli-etapes">
+<section class="block pt-32" aria-label="iPhone">
+  <div class="appli-etapes appli-etapes-1">
     {%- for a in ta.appareils %}
     <div class="appli-carte">
       <h3>{{ a.t }}</h3>
@@ -28,5 +25,5 @@
     </div>
     {%- endfor %}
   </div>
-  <p class="appli-note">{{ ta.note }}</p>
+  <p class="appli-note">{{ ta.ordi }}</p>
 </section>

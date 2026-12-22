@@ -453,8 +453,9 @@ section.block { padding-block: 64px 24px; }
 .appli-play a { display: inline-block; border-radius: 10px; }
 .appli-play img { display: block; width: 200px; height: auto; }
 .en-appli .appli-play { display: none; }
-.appli-direct { display: none; margin: 14px 0 0; }
-.installable .appli-direct { display: block; }
+.appli-apple { margin: 12px 0 0; }
+.appli-apple span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; color: var(--ink-soft); }
+.en-appli .appli-apple { display: none; }
 .appli-deja { display: none; margin: 18px 0 0; font-weight: 600; color: var(--leaf-ink); }
 .en-appli .appli-deja, .appli-installee .appli-deja { display: block; }
 .appli-h2 { font-size: var(--step-1); margin-bottom: 16px; }
@@ -463,6 +464,7 @@ section.block { padding-block: 64px 24px; }
 .appli-carte h3 { font-size: var(--step-0); margin-bottom: 10px; }
 .appli-carte ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
 .appli-note { margin-top: 18px; color: var(--ink-soft); max-width: 60ch; }
+.appli-etapes-1 { grid-template-columns: minmax(0, 520px); }
 @media (max-width: 900px) { .appli-etapes { grid-template-columns: minmax(0, 1fr); } }
 /* Fun fact en haut des fiches entreprises : une ligne sobre, filet de couleur à gauche */
 .fun-fact { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 6px; padding: 14px 18px; border-radius: var(--radius-lg); background: var(--sheet); border: 1px solid var(--line); border-left: 3px solid var(--brand); }

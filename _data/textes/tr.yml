@@ -1138,27 +1138,20 @@ appli:
   bouton: Uygulamayı yükle
   label: Uygulama
   titre: Impact ESTP cebinde
-  intro: "Android'de uygulama Google Play'de. iPhone ve bilgisayarda site, ana ekranda simgesiyle bir uygulama gibi kurulur."
+  intro: "Google Play'de mevcut. Yakında App Store'da."
+  apple: "Uygulama yakında App Store'da."
+  ordi: "Bilgisayarda doğrudan impactestp.fr'yi kullan."
   direct: Şimdi yükle
   play: "Google Play'den indir"
   deja: Uygulama bu cihazda yüklü. Keyfini çıkar!
   comment: Nasıl yüklenir
   note: Uygulama sitedeki içeriğin aynısını gösterir, her zaman güncel.
   appareils:
-  - t: iPhone ve iPad
+  - t: "O zamana kadar iPhone'da"
     etapes:
     - impactestp.fr'yi Safari'de aç.
     - Paylaş düğmesine dokun (yukarı ok olan kare), bazen “⋯” menüsünde bulunur.
     - "“Ana Ekrana Ekle”yi, sonra “Ekle”yi seç."
-  - t: Android
-    etapes:
-    - "Google Play'i aç ve «Impact ESTP» ara."
-    - "«Yükle»ye dokun."
-  - t: Bilgisayar
-    etapes:
-    - impactestp.fr'yi Chrome'da veya Edge'de aç.
-    - Adres çubuğunun sağındaki yükleme simgesine tıkla.
-    - "“Yükle” ile onayla."
 recherche:
   bouton: Ara
   titre: Sitede ara
@@ -1696,6 +1689,7 @@ outils:
   g_f_metier: Pozisyon
   g_f_ville: Şehir
   g_f_annee: Sınıf
+  g_f_semaines: "Süre (hafta)"
   g_f_mois: Süre (ay, süresiz iş için 24)
   g_f_montant: Brüt aylık ücret (€)
   g_f_avantages: 'Yan haklar (isteğe bağlı): konut, yemek kartı, prim…'
