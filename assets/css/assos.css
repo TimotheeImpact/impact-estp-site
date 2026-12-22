@@ -809,3 +809,5 @@ button.tb-chiffre:hover { border-color: var(--brand); }
 .ae-recrute .ae-recrute-x { margin-top: 4px; }
 .ae-recrute .ae-recrute-act { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ae-recrute-champ { display: grid; gap: 8px; padding: 12px 14px; border-left: 4px solid var(--leaf); border-radius: 12px; background: var(--leaf-tint); }
+.ae-recrute-champ .ae-as-coche { display: flex; align-items: flex-start; margin-top: 0; }
+.ae-recrute-champ .ae-as-coche input { flex: none; margin-top: 2px; }
