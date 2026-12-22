@@ -4,7 +4,8 @@
 //   POST {mode:"asso_evt", id}       : nouvel évènement d'une asso, à ses abonnés (déclencheur SQL)
 //   POST {mode:"ent_evt", id}        : nouvel évènement d'une entreprise, à ses abonnés (SQL 24)
 //   POST {mode:"ent_actu", id}       : actualité ou recrutement d'une entreprise suivie (SQL 24)
-//   POST {mode:"quotidien"}          : rappels du lendemain + nouvelles offres + cours (pg_cron, 18 h à Paris)
+//   POST {mode:"attente", id}        : place libérée, billet donné au premier de la liste d'attente (SQL 43)
+//   POST {mode:"quotidien"}          : rappels du lendemain + nouvelles offres + cours + tâches du bureau (pg_cron, 18 h à Paris)
 //                                      cours (SQL 30) : premier cours du lendemain matin, et emploi du temps modifié 2 jours avant
 // Chaque élève choisit ce qu'il reçoit (notifs_reglages, SQL 24 ; pas de ligne = tout).
 // Les appels de la base portent le jeton secret x-impact-jeton (le même que la fonction « mails »).
@@ -27,10 +28,10 @@ const repondre = (corps: unknown, statut = 200) =>
 type Langue = 'fr' | 'en' | 'it' | 'de';
 const prefixe = (l: string) => (l === 'fr' ? '' : '/' + l);
 const T: Record<Langue, Record<string, string>> = {
-  fr: { cours_t: 'Demain %h : %c', salle: 'Salle %s', change_t: 'Emploi du temps modifié : %j', annule_c: 'annulé', ajoute_c: 'nouveau', test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute', annule: '%a : évènement annulé' },
-  en: { cours_t: 'Tomorrow %h: %c', salle: 'Room %s', change_t: 'Timetable changed: %j', annule_c: 'cancelled', ajoute_c: 'new', test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring', annule: '%a: event cancelled' },
-  it: { cours_t: 'Domani %h: %c', salle: 'Aula %s', change_t: 'Orario modificato: %j', annule_c: 'annullato', ajoute_c: 'nuovo', test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume', annule: '%a: evento annullato' },
-  de: { cours_t: 'Morgen %h: %c', salle: 'Raum %s', change_t: 'Stundenplan geändert: %j', annule_c: 'entfällt', ajoute_c: 'neu', test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein', annule: '%a: Veranstaltung abgesagt' },
+  fr: { cours_t: 'Demain %h : %c', salle: 'Salle %s', change_t: 'Emploi du temps modifié : %j', annule_c: 'annulé', ajoute_c: 'nouveau', test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute', annule: '%a : évènement annulé', place_t: 'Une place s’est libérée', place_c: '%e : ton billet est prêt', tache_t: 'À faire avant demain : %t', tache_c: '%a' },
+  en: { cours_t: 'Tomorrow %h: %c', salle: 'Room %s', change_t: 'Timetable changed: %j', annule_c: 'cancelled', ajoute_c: 'new', test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring', annule: '%a: event cancelled', place_t: 'A spot opened up', place_c: '%e: your ticket is ready', tache_t: 'Due tomorrow: %t', tache_c: '%a' },
+  it: { cours_t: 'Domani %h: %c', salle: 'Aula %s', change_t: 'Orario modificato: %j', annule_c: 'annullato', ajoute_c: 'nuovo', test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume', annule: '%a: evento annullato', place_t: 'Si è liberato un posto', place_c: '%e: il tuo biglietto è pronto', tache_t: 'Da fare entro domani: %t', tache_c: '%a' },
+  de: { cours_t: 'Morgen %h: %c', salle: 'Raum %s', change_t: 'Stundenplan geändert: %j', annule_c: 'entfällt', ajoute_c: 'neu', test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein', annule: '%a: Veranstaltung abgesagt', place_t: 'Ein Platz ist frei geworden', place_c: '%e: dein Ticket ist bereit', tache_t: 'Bis morgen fällig: %t', tache_c: '%a' },
 };
 const tx = (l: string) => T[(['fr', 'en', 'it', 'de'].includes(l) ? l : 'fr') as Langue];
 
@@ -465,6 +466,42 @@ async function offres() {
   return n;
 }
 
+// Liste d'attente (SQL 43) : l'élève a reçu le billet d'une place libérée.
+async function attente(id: string) {
+  const { data: b } = await sb.from('assos_billets').select('id, etudiant_id, evenement_id').eq('id', id).maybeSingle();
+  if (!b) return 'rien';
+  const { data: e } = await sb.from('assos_evenements').select('id, asso_id, titre').eq('id', b.evenement_id).maybeSingle();
+  if (!e) return 'rien';
+  const { data: a } = await sb.from('assos').select('nom, logo').eq('id', e.asso_id).maybeSingle();
+  let n = 0;
+  for (const x of await abosDe(await eleves([b.etudiant_id]))) {
+    if (!(await reserver(`attente:${b.id}:${x.id}`))) continue;
+    const t = tx(x.langue);
+    if (await pousser(x, t.place_t, t.place_c.replace('%e', e.titre), `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`, iconeAsso(a?.logo))) n++;
+  }
+  return `${n} notif(s)`;
+}
+
+// Tâches du bureau (SQL 43) : la veille de l'échéance, au responsable.
+async function taches() {
+  const demain = jourParis(1);
+  const { data: l, error } = await sb.from('assos_taches').select('id, asso_id, titre, responsable, evenement_id').eq('echeance', demain).eq('fait', false).not('responsable', 'is', null).limit(2000);
+  if (error || !l?.length) return 0;
+  const noms: Record<string, string> = {};
+  const { data: lesAssos } = await sb.from('assos').select('id, nom').in('id', [...new Set(l.map((x) => x.asso_id))]);
+  for (const a of lesAssos ?? []) noms[a.id] = a.nom;
+  const abos = await abosDe(await eleves(l.map((x) => x.responsable as string)), 'assos');
+  let n = 0;
+  for (const tache of l) {
+    for (const x of abos.filter((a) => a.etudiant_id === tache.responsable)) {
+      if (!(await reserver(`tache:${tache.id}:${demain}:${x.id}`))) continue;
+      const t = tx(x.langue);
+      if (await pousser(x, t.tache_t.replace('%t', tache.titre), t.tache_c.replace('%a', noms[tache.asso_id] ?? ''), `${SITE}${prefixe(x.langue)}/assos/gerer/`, `tache-${tache.id}`)) n++;
+    }
+  }
+  return n;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('', { headers: ENTETES });
   const url = new URL(req.url);
@@ -487,7 +524,8 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'asso_annule' && corps.id) r = await assoAnnule(String(corps.id));
     else if (corps.mode === 'ent_evt' && corps.id) r = await entEvt(String(corps.id));
     else if (corps.mode === 'ent_actu' && corps.id) r = await entActu(String(corps.id));
-    else if (corps.mode === 'quotidien') r = { rappels: await rappels(), offres: await offres(), cours: await cours() };
+    else if (corps.mode === 'attente' && corps.id) r = await attente(String(corps.id));
+    else if (corps.mode === 'quotidien') r = { rappels: await rappels(), offres: await offres(), taches: await taches(), cours: await cours() };
     else if (corps.mode === 'cours') r = { cours: await cours() };
     return repondre({ ok: true, r });
   } catch (err) {

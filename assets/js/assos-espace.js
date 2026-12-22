@@ -942,15 +942,18 @@
   /* ---------- Gestion (/assos/gerer/) ---------- */
   if (mode !== 'gerer') return;
   // Démo de la trésorerie, sans compte (Timo, 22 déc.) : /assos/gerer/?demo=tresorerie. Données fictives, rien n'est enregistré.
-  if (/(?:^|[?&])demo=tresorerie(?:&|$)/.test(window.location.search)) {
+  // Même principe pour les outils du bureau : /assos/gerer/?demo=bureau.
+  var demo = (/(?:^|[?&])demo=(tresorerie|bureau)(?:&|$)/.exec(window.location.search) || [])[1];
+  if (demo) {
+    var panneauDemo = demo === 'bureau' ? 'bureau' : 'tresor';
     $('ae-g-titre').textContent = txt('demo_titre');
     $('ae-onglets').hidden = true;
-    racine.querySelectorAll('.ae-panneau').forEach(function (p) { p.hidden = p.getAttribute('data-panneau') !== 'tresor'; });
+    racine.querySelectorAll('.ae-panneau').forEach(function (p) { p.hidden = p.getAttribute('data-panneau') !== panneauDemo; });
     $('ae-g').hidden = false;
     var bandeau = $('ae-demo'); if (bandeau) bandeau.hidden = false;
     // tresorerie.js (chargé après ce script) lance la démo lui-même avec ce nom.
     if ($('tr')) $('tr').setAttribute('data-nom', txt('demo_asso'));
-    document.dispatchEvent(new CustomEvent('ae-tresor', { detail: { asso: 'demo', admin: true, nom: txt('demo_asso') } }));
+    if ($('bu')) $('bu').setAttribute('data-nom', txt('demo_asso'));
     return;
   }
   if (!session()) { connexion(); return; }
@@ -968,6 +971,8 @@
     if (nom === 'equipe') { chargerEquipe(); chargerAdherents(); }
     // Trésorerie : assets/js/tresorerie.js remplit l'onglet pour l'asso choisie.
     if (nom === 'tresor') document.dispatchEvent(new CustomEvent('ae-tresor', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
+    // Outils du bureau : assets/js/bureau.js (tâches, sponsors, venue, passation).
+    if (nom === 'bureau') document.dispatchEvent(new CustomEvent('ae-bureau', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
   };
   $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) {
     b.addEventListener('click', function () { onglet(b.getAttribute('data-onglet')); });

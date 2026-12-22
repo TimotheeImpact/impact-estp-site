@@ -294,6 +294,43 @@
     }).catch(erreur);
   };
 
+  /* ---------- Liste d'attente (SQL 43, Timo 22 déc.) : évènement gratuit complet ----------
+     L'élève s'inscrit ; si une place se libère, la base lui donne le billet et le prévient. */
+  var listeAttente = function (e, x, boite, peindre) {
+    var complet = function () { boite.appendChild(el('span', 'billet-complet', txt('complet'))); };
+    if (x.paiement || !session()) { complet(); return; }
+    rpc('attente_places', { p_ids: [e.id] }).then(function (l) {
+      var a = (l || [])[0];
+      if (!a) { complet(); return; }
+      if (a.rang > 0) {
+        var pas = el('span', 'billet-complet billet-attente');
+        pas.setAttribute('title', txt('attente_rang').replace('%r', a.rang) + ' · ' + txt('attente_aide'));
+        pas.appendChild(ico('liste'));
+        pas.appendChild(el('span', '', '#' + a.rang));
+        boite.appendChild(pas);
+        var q = el('button', 'billet-attente-quitter', txt('attente_quitter'));
+        q.type = 'button';
+        q.addEventListener('click', function () {
+          q.disabled = true;
+          api('/rest/v1/assos_liste_attente?evenement_id=eq.' + encodeURIComponent(e.id), { method: 'DELETE' }).then(function () { delete cache[e.id]; peindre(); }).catch(function () { q.disabled = false; });
+        });
+        boite.appendChild(q);
+        return;
+      }
+      // Complet : le bouton « Liste d'attente » le dit déjà (Timo : le moins de texte possible).
+      var b = el('button', 'btn small billet-attente-rejoindre');
+      b.type = 'button';
+      b.setAttribute('title', txt('complet') + ' · ' + (a.total ? txt('attente_n').replace('%n', a.total) + ' · ' : '') + txt('attente_aide'));
+      b.appendChild(ico('liste'));
+      b.appendChild(el('span', '', txt('attente')));
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        rpc('attente_rejoindre', { p_evt: e.id }).then(function () { delete cache[e.id]; peindre(); }).catch(function () { b.disabled = false; });
+      });
+      boite.appendChild(b);
+    }).catch(complet);
+  };
+
   /* ---------- Côté élève : boutons d'un évènement ---------- */
   // e : { id, titre, debut, lieu, places, prix, lien, asso_nom }. Renvoie true si la billetterie a pris la main
   // (sinon l'appelant garde son bouton « S'inscrire »).
@@ -338,7 +375,7 @@
           return;
         }
         var reste = Math.max(0, x.places - x.pris);
-        if (!reste) { boite.appendChild(el('span', 'billet-complet', txt('complet'))); return; }
+        if (!reste) { listeAttente(e, x, boite, peindre); return; }
         if (x.paiement === 'impact') {
           // Payant par Impact : bouton avec le prix, paiement par carte dans l'appli.
           var pc = el('button', 'btn primary small btn-billet billet-payer');
