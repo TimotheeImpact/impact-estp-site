@@ -32,7 +32,11 @@
     horloge: 'M12 7.5V12l3 2M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z',
     oui: 'M5 12.5l4.5 4.5L19 7.5',
     non: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
-    verrou: 'M6.5 11h11v9h-11zM9 11V8a3 3 0 0 1 6 0v3'
+    verrou: 'M6.5 11h11v9h-11zM9 11V8a3 3 0 0 1 6 0v3',
+    pouce: 'M7.5 11v9h-3.5v-9zM7.5 11l3.8-6.8c1.5 0 2.6 1.1 2.3 2.6l-.7 3.2h5.4a1.9 1.9 0 0 1 1.9 2.2l-1.1 6.2a1.9 1.9 0 0 1-1.9 1.6H7.5',
+    pouce_bas: 'M7.5 13V4h-3.5v9zM7.5 13l3.8 6.8c1.5 0 2.6-1.1 2.3-2.6l-.7-3.2h5.4a1.9 1.9 0 0 0 1.9-2.2l-1.1-6.2A1.9 1.9 0 0 0 17.2 4H7.5',
+    avis: 'M12 3.8l2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.6-5 2.6 1-5.6-4.1-4 5.6-.8z',
+    question: 'M4 5h16v11H9.5L5 19.5V16H4zM10 8.8a2 2 0 1 1 2.9 1.8c-.6.3-.9.7-.9 1.3M12 13.6v.01'
   };
   var ico = function (nom) {
     var s = document.createElementNS(NS, 'svg');
@@ -341,13 +345,83 @@
       b.appendChild(el('span', '', txt('attente')));
       b.addEventListener('click', function () {
         b.disabled = true;
-        rpc('attente_rejoindre', { p_evt: e.id }).then(function () { delete cache[e.id]; peindre(); }).catch(function () { b.disabled = false; });
+        avecReponses(e, function () { return rpc('attente_rejoindre', { p_evt: e.id }); }).then(function () { delete cache[e.id]; peindre(); }).catch(function () { b.disabled = false; });
       });
       boite.appendChild(b);
     }).catch(complet);
   };
 
   // Sous le bouton : places restantes et date limite, en une ligne.
+  /* ---------- Questions à l'inscription (SQL 45) ----------
+     Avant un billet, une demande, la liste d'attente ou un paiement par carte : si l'asso pose des questions
+     et que l'élève n'a pas encore répondu, on les lui pose. Résout quand c'est bon, rejette si l'élève annule. */
+  var questionsDe = {};
+  var questions = function (id) {
+    if (!questionsDe[id]) {
+      questionsDe[id] = api('/rest/v1/assos_evenements?select=questions&id=eq.' + encodeURIComponent(id))
+        .then(function (l) { return ((l && l[0] && l[0].questions) || []).filter(Boolean); })
+        .catch(function () { delete questionsDe[id]; return []; });
+    }
+    return questionsDe[id];
+  };
+  var repondre = function (e, forcer) {
+    return questions(e.id).then(function (qs) {
+      if (!qs.length) return null;
+      return (forcer ? Promise.resolve([]) : api('/rest/v1/assos_reponses?select=reponses&evenement_id=eq.' + encodeURIComponent(e.id)).catch(function () { return []; }))
+        .then(function (l) {
+          var avant = (l && l[0] && l[0].reponses) || null;
+          if (avant && avant.length === qs.length && !forcer) return null;
+          return new Promise(function (ok, ko) {
+            var boite = dialogue('billet-dlg-questions');
+            boite.appendChild(el('h3', 'billet-t', txt('q_titre')));
+            boite.appendChild(el('p', 'billet-q', e.titre || ''));
+            var f = el('form', 'bq-form');
+            f.noValidate = true;
+            var champs = qs.map(function (q, i) {
+              var lab = el('label', 'bq-champ');
+              lab.appendChild(el('span', 'bq-q', q));
+              var c = el('textarea', 'bq-r');
+              c.rows = 2; c.maxLength = 500; c.required = true;
+              if (avant && avant[i]) c.value = avant[i];
+              lab.appendChild(c);
+              f.appendChild(lab);
+              return c;
+            });
+            var msg = el('p', 'dm-msg');
+            msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+            f.appendChild(msg);
+            var bas = el('p', 'bq-bas');
+            var non = el('button', 'btn small pi pi-annuler', txt('q_annuler')); non.type = 'button';
+            var oui = el('button', 'btn primary small pi pi-suivant', txt('q_envoyer')); oui.type = 'submit';
+            bas.appendChild(non); bas.appendChild(oui);
+            f.appendChild(bas);
+            boite.appendChild(f);
+            var fini = false;
+            dlg.arret = function () { if (!fini) ko(new Error('annule')); };
+            non.addEventListener('click', function () { dlg.close(); });
+            f.addEventListener('submit', function (ev) {
+              ev.preventDefault();
+              var vide = champs.filter(function (c) { return !c.value.trim(); })[0];
+              if (vide) { vide.focus(); return; }
+              oui.disabled = true; msg.textContent = '';
+              rpc('reponses_envoyer', { p_evt: e.id, p_reponses: champs.map(function (c) { return c.value.trim().slice(0, 500); }) }).then(function () {
+                fini = true; dlg.close(); ok(true);
+              }).catch(function () { oui.disabled = false; msg.textContent = txt('erreur'); });
+            });
+            ouvrir();
+            if (champs[0] && window.matchMedia('(pointer: fine)').matches) champs[0].focus();
+          });
+        });
+    });
+  };
+  // Lance une inscription ; si la base répond « questions » (réponses manquantes), on les pose puis on réessaie une fois.
+  var avecReponses = function (e, action) {
+    return repondre(e, false).then(action).catch(function (er) {
+      if (!er || !/questions/.test(er.message || '')) throw er;
+      return repondre(e, true).then(action);
+    });
+  };
+
   var restes = function (boite, reste, limite) {
     var t = [];
     if (reste <= 50) t.push(reste === 1 ? txt('reste1') : txt('reste').replace('%n', reste));
@@ -383,7 +457,7 @@
         return;
       }
       b.disabled = true;
-      rpc('candidature_envoyer', { p_evt: e.id }).then(function () { delete cache[e.id]; peindre(); }).catch(function () { b.disabled = false; delete cache[e.id]; peindre(); });
+      avecReponses(e, function () { return rpc('candidature_envoyer', { p_evt: e.id }); }).then(function () { delete cache[e.id]; peindre(); }).catch(function (er) { b.disabled = false; if (er && er.message === 'annule') return; delete cache[e.id]; peindre(); });
     });
     boite.appendChild(b);
     if (limite) boite.appendChild(el('span', 'billet-reste', limite));
@@ -452,7 +526,7 @@
               window.location.href = PREFIXE + '/mon-profil/';
               return;
             }
-            payerCarte(e, function () { delete cache[e.id]; peindre(); });
+            repondre(e, false).then(function () { payerCarte(e, function () { delete cache[e.id]; peindre(); }); }).catch(function () { /* questions annulées */ });
           });
           boite.appendChild(pc);
           restes(boite, reste, limite);
@@ -466,7 +540,7 @@
             return;
           }
           p.disabled = true;
-          rpc('billet_prendre', { p_evt: e.id }).then(function (code) {
+          avecReponses(e, function () { return rpc('billet_prendre', { p_evt: e.id }); }).then(function (code) {
             delete cache[e.id];
             peindre();
             if (typeof code === 'string' && code) voir(code, e, function () { peindre(); });
@@ -514,6 +588,171 @@
     }).catch(function () { zone.hidden = true; });
   };
 
+  /* ---------- Avis après l'évènement (SQL 45) ----------
+     « Tu as aimé ? » oui / non, puis « Quoi améliorer ? » (facultatif). Seulement avec un billet, jusqu'à 30 jours après. */
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  var donnerAvis = function (e, apres) {
+    var boite = dialogue('billet-dlg-avis');
+    boite.appendChild(el('p', 'billet-sous', e.titre || ''));
+    boite.appendChild(el('h3', 'billet-t', e.sondage || txt('avis_q')));
+    var choix = el('p', 'av-choix');
+    var f = el('form', 'av-form');
+    f.noValidate = true; f.hidden = true;
+    var aime = null;
+    var boutonsAvis = [[true, 'pouce', txt('avis_oui'), 'av-oui'], [false, 'pouce_bas', txt('avis_non'), 'av-non']].map(function (c) {
+      var b = el('button', 'btn av-b ' + c[3]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.appendChild(ico(c[1]));
+      b.appendChild(el('span', '', c[2]));
+      b.addEventListener('click', function () {
+        aime = c[0];
+        boutonsAvis.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        f.hidden = false;
+        if (window.matchMedia('(pointer: fine)').matches) zone.focus();
+      });
+      choix.appendChild(b);
+      return b;
+    });
+    boite.appendChild(choix);
+    var lab = el('label', 'bq-champ');
+    lab.appendChild(el('span', 'bq-q', txt('avis_ameliorer')));
+    var zone = el('textarea', 'bq-r');
+    zone.rows = 3; zone.maxLength = 1000;
+    lab.appendChild(zone);
+    f.appendChild(lab);
+    var msg = el('p', 'dm-msg');
+    msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+    f.appendChild(msg);
+    var bas = el('p', 'bq-bas');
+    var env = el('button', 'btn primary small pi pi-envoyer', txt('avis_envoyer')); env.type = 'submit';
+    bas.appendChild(env);
+    f.appendChild(bas);
+    boite.appendChild(f);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (aime === null) return;
+      env.disabled = true; msg.textContent = '';
+      (e.demo ? Promise.resolve() : rpc('avis_donner', { p_evt: e.id, p_aime: aime, p_texte: zone.value.trim().slice(0, 1000) })).then(function () {
+        vider(boite);
+        var x = el('button', 'billet-x', '×');
+        x.type = 'button'; x.setAttribute('aria-label', txt('fermer'));
+        x.addEventListener('click', function () { dlg.close(); });
+        boite.appendChild(x);
+        var m = el('p', 'av-merci');
+        m.appendChild(ico(aime ? 'pouce' : 'avis'));
+        m.appendChild(el('span', '', txt('avis_merci')));
+        boite.appendChild(m);
+        if (apres) apres();
+      }).catch(function () { env.disabled = false; msg.textContent = txt('erreur'); });
+    });
+    ouvrir();
+  };
+  // Sous les billets à venir : les évènements passés (30 jours) où l'élève avait un billet et n'a pas encore donné son avis.
+  var avisAFaire = function (zone, ouvrirId) {
+    if (!zone || !session()) return;
+    var depuis = new Date(Date.now() - 30 * 864e5).toISOString();
+    Promise.all([
+      api('/rest/v1/assos_billets?select=evenement_id,assos_evenements!inner(id,titre,debut,fin,sondage,statut)&assos_evenements.fin=gt.' + encodeURIComponent(depuis) + '&order=cree_le.desc&limit=30'),
+      api('/rest/v1/assos_avis?select=evenement_id&limit=200')
+    ]).then(function (r) {
+      var faits = {};
+      (r[1] || []).forEach(function (a) { faits[a.evenement_id] = true; });
+      var maintenant = Date.now();
+      var l = (r[0] || []).map(function (b) { return b.assos_evenements; }).filter(function (e) {
+        return e && e.statut === 'publie' && new Date(e.debut).getTime() < maintenant && new Date(e.fin).getTime() < maintenant + 36e5;
+      });
+      var reste = l.filter(function (e) { return !faits[e.id]; });
+      vider(zone);
+      zone.hidden = !reste.length;
+      if (reste.length) {
+        zone.appendChild(el('h3', 'billets-miens-t', txt('avis_t')));
+        var ul = el('ul', 'billets-liste');
+        reste.forEach(function (e) {
+          var li = el('li', 'billet-ligne');
+          var btn = el('button', 'billet-ligne-btn');
+          btn.type = 'button';
+          btn.appendChild(ico('avis'));
+          var tx = el('span', 'billet-ligne-tx');
+          tx.appendChild(el('span', 'billet-ligne-t', e.titre));
+          tx.appendChild(el('span', 'billet-ligne-q', e.sondage || txt('avis_q')));
+          btn.appendChild(tx);
+          btn.addEventListener('click', function () { donnerAvis(e, function () { avisAFaire(zone); }); });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+        zone.appendChild(ul);
+      }
+      // Lien de la notification : /mon-profil/?avis=<évènement>.
+      if (ouvrirId) {
+        var e = l.filter(function (x) { return x.id === ouvrirId; })[0];
+        if (e && !faits[e.id]) donnerAvis(e, function () { avisAFaire(zone); });
+      }
+    }).catch(function () { zone.hidden = true; });
+  };
+
+  // Côté asso : les avis d'un évènement passé, sans les noms.
+  var voirAvis = function (e) {
+    var boite = dialogue('billet-dlg-large billet-dlg-avis-asso');
+    boite.appendChild(el('h3', 'billet-t', e.titre));
+    var compte = el('p', 'billet-q', '…');
+    boite.appendChild(compte);
+    var barre = el('p', 'av-barre');
+    barre.hidden = true;
+    var plein = el('span', 'av-barre-oui');
+    barre.appendChild(plein);
+    boite.appendChild(barre);
+    var ul = el('ul', 'av-idees');
+    boite.appendChild(ul);
+    boite.appendChild(el('p', 'dm-aide', txt('avis_anonyme')));
+    ouvrir();
+    (e.demo ? Promise.resolve(e.demo.avis) : rpc('asso_avis', { p_evt: e.id })).then(function (a) {
+      a = a || {};
+      var oui = a.oui || 0, non = a.non || 0, n = oui + non;
+      if (!n) { compte.textContent = txt('avis_aucun'); return; }
+      compte.textContent = txt('avis_compte').replace('%o', oui).replace('%n', non).replace('%r', n).replace('%b', a.billets || n);
+      barre.hidden = false;
+      plein.style.width = Math.round(oui / n * 100) + '%';
+      var idees = a.idees || [];
+      if (idees.length) {
+        boite.insertBefore(el('p', 'av-idees-t', txt('avis_idees')), ul);
+        idees.forEach(function (x) {
+          var li = el('li', 'av-idee' + (x.aime ? '' : ' av-idee-non'));
+          li.appendChild(ico(x.aime ? 'pouce' : 'pouce_bas'));
+          li.appendChild(el('span', '', x.texte));
+          ul.appendChild(li);
+        });
+      }
+    }).catch(function () { compte.textContent = txt('erreur'); });
+  };
+
+  // Réponses aux questions d'inscription, rangées par élève : { etudiant_id: { reponses, etat, prenom, nom } }.
+  var reponsesDe = function (e) {
+    if (e.demo) return Promise.resolve({ qs: e.demo.questions || [], par: e.demo.reponses || {} , l: [] });
+    return Promise.all([questions(e.id), rpc('asso_reponses', { p_evt: e.id }).catch(function () { return []; })]).then(function (r) {
+      var par = {};
+      (r[1] || []).forEach(function (x) { par[x.etudiant_id] = x; });
+      return { qs: r[0] || [], par: par, l: r[1] || [] };
+    });
+  };
+  var blocReponses = function (qs, reps) {
+    var dl = el('dl', 'bq-reps');
+    qs.forEach(function (q, i) {
+      dl.appendChild(el('dt', '', q));
+      dl.appendChild(el('dd', '', (reps && reps[i]) || '—'));
+    });
+    return dl;
+  };
+  var csv = function (lignes) {
+    return '\ufeff' + lignes.map(function (l) {
+      return l.map(function (c) {
+        var v = String(c == null ? '' : c);
+        if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+        return '"' + v.replace(/"/g, '""') + '"';
+      }).join(';');
+    }).join('\r\n');
+  };
+
   /* ---------- Côté asso : compteur, liste des inscrits, scan à l'entrée ---------- */
   var liste = function (e) {
     var boite = dialogue('billet-dlg-large');
@@ -533,6 +772,28 @@
         if (x.montant) li.appendChild(el('span', 'billet-paye-mini', prixTxt(x.montant / 100)));
         if (x.scanne_le) li.appendChild(el('span', 'billet-ok-mini', '✓'));
         ul.appendChild(li);
+      });
+      // Questions à l'inscription (SQL 45) : les réponses de chacun, et un export pour le bureau.
+      return reponsesDe(e).then(function (R) {
+        if (!R.qs.length || !R.l.length) return;
+        var d = el('details', 'bq-details');
+        d.appendChild(el('summary', '', txt('reponses') + ' · ' + R.l.length));
+        var ur = el('ul', 'bq-liste');
+        R.l.forEach(function (x) {
+          var li = el('li', 'bq-ligne');
+          var t = el('p', 'bq-nom', ((x.prenom || '') + ' ' + (x.nom || '')).trim() || '?');
+          t.appendChild(el('span', 'ae-gc-tag', txt('etat_' + x.etat)));
+          li.appendChild(t);
+          li.appendChild(blocReponses(R.qs, x.reponses));
+          ur.appendChild(li);
+        });
+        d.appendChild(ur);
+        var a = el('a', 'btn small pi pi-telecharger', txt('exporter'));
+        var lignes = [['Prénom', 'Nom', '—'].concat(R.qs)].concat(R.l.map(function (x) { return [x.prenom, x.nom, txt('etat_' + x.etat)].concat(R.qs.map(function (q, i) { return (x.reponses || [])[i] || ''; })); }));
+        try { a.href = URL.createObjectURL(new Blob([csv(lignes)], { type: 'text/csv;charset=utf-8' })); } catch (er) { /* rien */ }
+        a.download = (String(e.titre || 'inscrits').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'inscrits') + '-reponses.csv';
+        d.appendChild(el('p', 'bq-bas')).appendChild(a);
+        boite.appendChild(d);
       });
     }).catch(function () { compte.textContent = txt('erreur'); });
   };
@@ -639,6 +900,7 @@
         throw er;
       });
     };
+    var REP = { qs: [], par: {} };
     var ligne = function (x, refuse) {
       var li = el('li', 'dm-ligne' + (refuse ? ' dm-ligne-refuse' : ''));
       var tx = el('span', 'dm-tx');
@@ -650,6 +912,8 @@
       if (x.absents) meta.appendChild(el('span', 'dm-absents', txt('dm_absents').replace('%n', x.absents)));
       if (!x.venus && !x.absents) meta.appendChild(el('span', 'dm-nouveau', txt('dm_nouveau')));
       tx.appendChild(meta);
+      var rx = REP.par[x.etudiant_id];
+      if (REP.qs.length && rx) tx.appendChild(blocReponses(REP.qs, rx.reponses || rx));
       li.appendChild(tx);
       var oui = boutonIco('oui', refuse ? txt('dm_reprendre') : txt('dm_accepter'), 'primary dm-oui');
       oui.addEventListener('click', function () { oui.disabled = true; decider(x, true).then(charger).catch(function () { oui.disabled = false; }); });
@@ -663,7 +927,8 @@
     };
     var charger = function () {
       (D ? Promise.resolve([D.liste.slice(), [{ pris: D.pris, places: e.places }]])
-        : Promise.all([rpc('asso_candidatures', { p_evt: e.id }), rpc('billets_places', { p_ids: [e.id] })])).then(function (r) {
+        : Promise.all([rpc('asso_candidatures', { p_evt: e.id }), rpc('billets_places', { p_ids: [e.id] }), reponsesDe(e).then(function (x) { REP = x; })])).then(function (r) {
+        if (D) REP = { qs: D.questions || [], par: D.reponses || {} };
         var l = r[0] || [], p = (r[1] || [])[0] || {};
         acceptes = p.pris || 0;
         var places = p.places != null ? p.places : e.places;
@@ -735,6 +1000,12 @@
       compter();
       boite.appendChild(d);
     }
+    // Évènement passé : les avis des inscrits (SQL 45).
+    if (e.fin && new Date(e.fin).getTime() < Date.now()) {
+      var av = boutonIco('avis', txt('avis'), 'billet-avis-b');
+      av.addEventListener('click', function () { voirAvis(e); });
+      boite.appendChild(av);
+    }
     boite.appendChild(l); boite.appendChild(s);
     zone.appendChild(boite);
   };
@@ -786,13 +1057,20 @@
     return b;
   };
 
-  window.ImpactBillets = { boutons: boutons, gestion: gestion, candidatures: candidatures, mesBillets: mesBillets, prix: prixTxt, calendrier: calendrier };
+  window.ImpactBillets = { boutons: boutons, gestion: gestion, candidatures: candidatures, mesBillets: mesBillets, prix: prixTxt, calendrier: calendrier, voirAvis: voirAvis, donnerAvis: donnerAvis };
 
   // En tête de l'agenda : les billets à venir.
   var zone = document.getElementById('billets-miens');
   if (zone) {
+    // Juste sous les billets : les avis à donner. ?avis=<évènement> (lien de la notification) ouvre la question.
+    var zAvis = el('div', 'billets-miens billets-avis');
+    zAvis.hidden = true;
+    zone.parentNode.insertBefore(zAvis, zone.nextSibling);
+    var avisDemande = '';
+    try { avisDemande = new URLSearchParams(window.location.search).get('avis') || ''; } catch (er) { avisDemande = ''; }
+    if (!UUID.test(avisDemande)) avisDemande = '';
     var essais = 0;
-    var attendre = function () { if (session()) mesBillets(zone); else if (++essais < 20) setTimeout(attendre, 500); };
+    var attendre = function () { if (session()) { mesBillets(zone); avisAFaire(zAvis, avisDemande); } else if (++essais < 20) setTimeout(attendre, 500); };
     attendre();
   }
 })();

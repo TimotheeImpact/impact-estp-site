@@ -1898,6 +1898,20 @@ assos_espace:
   eq_ajoute: "Added to the team. They got an email."
   eq_invite: "Email sent to %m: they join the team by opening the link."
   eq_invite_deja: "An invitation was already sent to this address today."
+  e_questions: "Questions at sign-up?"
+  e_q_aide: "Each student answers before signing up. Up to 5 questions."
+  e_q_ajouter: "Add a question"
+  e_q_ex: "E.g. link to your CV"
+  e_q_retirer: "Remove the question"
+  e_sondage: "Question after the event"
+  e_sondage_aide: "Sent that evening to ticket holders, with “What could be better?”."
+  e_q_tag: "%n sign-up question(s)"
+  role_creer: "+ Create a role"
+  role_nom: "Role name (e.g. Head of interviews)"
+  mon_titre: "Your title"
+  tresor_donner: "Treasury access"
+  tresor_retirer: "Remove treasury access"
+  tag_tresor: "Treasury"
   roles_bureau: ["President", "Vice-president", "Treasurer", "Secretary general", "Communications lead", "Events lead", "Partnerships lead", "Board member"]
   roles_claim: ["President", "Vice-president"]
   role_autre: "Other…"
@@ -2130,7 +2144,7 @@ types_compte:
   alumni: "Alumni"
   entreprise: "Company"
   aria: "Account type"
-billets: {"attente": "Waiting list", "attente_rang": "Waiting list: #%r", "attente_n": "%n waiting", "attente_quitter": "Leave", "attente_aide": "If a spot opens up, your ticket arrives by itself.", "prendre": "Get my spot", "mon_billet": "My ticket", "complet": "Full", "reste": "%n spots", "reste1": "1 spot", "payer": "Tickets", "rendre": "Give back my spot", "mes_billets": "My tickets", "scanner": "Scan tickets", "inscrits": "Attendees", "entres": "%e / %n in", "ok": "Welcome", "deja": "Already scanned", "inconnu": "Unknown ticket", "autre": "Ticket for another event", "code": "Ticket code", "valider": "Check", "camera_ko": "Camera unavailable: type the code under the QR.", "connexion": "Log in to get your spot.", "erreur": "That didn't work. Try again.", "fermer": "Close", "aucun": "Nobody yet.", "montrer": "Show this QR code at the entrance.", "ha_note": "Secure payment by HelloAsso, straight to the club. Your confirmation arrives by email.", "carte_note": "Secure payment by Stripe, straight to the society. Your ticket shows up here as soon as it's paid.", "paye": "Paid: here is your ticket.", "paye_mini": "paid", "jusquau": "Until %d", "clos": "Registration closed", "demander": "Register", "validation_aide": "The board approves registrations.", "demande_envoyee": "Request sent", "demande_annuler": "Cancel", "demande_refusee": "Not selected this time", "demandes": "Requests", "demandes_n": "%n requests", "dm_compte": "%a accepted out of %p seats · %n pending", "dm_accepter": "Accept", "dm_refuser": "Decline", "dm_reprendre": "Accept anyway", "dm_premiers": "Accept the first %n", "dm_refuses": "Declined (%n)", "dm_venus": "came %n time(s)", "dm_absents": "%n no-show(s)", "dm_nouveau": "First time", "dm_complet": "No seats left: add seats to the event to accept.", "dm_aucune": "No pending requests.", "dm_aide": "Attendance and no-shows: at the club's past events, from tickets scanned at the door."}
+billets: {"attente": "Waiting list", "attente_rang": "Waiting list: #%r", "attente_n": "%n waiting", "attente_quitter": "Leave", "attente_aide": "If a spot opens up, your ticket arrives by itself.", "prendre": "Get my spot", "mon_billet": "My ticket", "complet": "Full", "reste": "%n spots", "reste1": "1 spot", "payer": "Tickets", "rendre": "Give back my spot", "mes_billets": "My tickets", "scanner": "Scan tickets", "inscrits": "Attendees", "entres": "%e / %n in", "ok": "Welcome", "deja": "Already scanned", "inconnu": "Unknown ticket", "autre": "Ticket for another event", "code": "Ticket code", "valider": "Check", "camera_ko": "Camera unavailable: type the code under the QR.", "connexion": "Log in to get your spot.", "erreur": "That didn't work. Try again.", "fermer": "Close", "aucun": "Nobody yet.", "montrer": "Show this QR code at the entrance.", "ha_note": "Secure payment by HelloAsso, straight to the club. Your confirmation arrives by email.", "carte_note": "Secure payment by Stripe, straight to the society. Your ticket shows up here as soon as it's paid.", "paye": "Paid: here is your ticket.", "paye_mini": "paid", "jusquau": "Until %d", "clos": "Registration closed", "demander": "Register", "validation_aide": "The board approves registrations.", "demande_envoyee": "Request sent", "demande_annuler": "Cancel", "demande_refusee": "Not selected this time", "demandes": "Requests", "demandes_n": "%n requests", "dm_compte": "%a accepted out of %p seats · %n pending", "dm_accepter": "Accept", "dm_refuser": "Decline", "dm_reprendre": "Accept anyway", "dm_premiers": "Accept the first %n", "dm_refuses": "Declined (%n)", "dm_venus": "came %n time(s)", "dm_absents": "%n no-show(s)", "dm_nouveau": "First time", "dm_complet": "No seats left: add seats to the event to accept.", "dm_aucune": "No pending requests.", "dm_aide": "Attendance and no-shows: at the club's past events, from tickets scanned at the door.", "q_titre": "Before you sign up", "q_envoyer": "Continue", "q_annuler": "Cancel", "avis_q": "Did you enjoy it?", "avis_oui": "Yes", "avis_non": "No", "avis_ameliorer": "What could be better?", "avis_envoyer": "Send", "avis_merci": "Thanks for your feedback!", "avis_t": "Your feedback", "avis": "Feedback", "avis_compte": "%o yes · %n no · %r replies from %b attendees", "avis_idees": "Ideas for next time", "avis_aucun": "No feedback yet. Attendees get the question that evening.", "avis_anonyme": "Feedback is anonymous.", "reponses": "Answers", "exporter": "Export", "etat_billet": "Registered", "etat_demande": "Request", "etat_attente": "Waiting list", "etat_autre": "Unregistered"}
 
 # Retours de stage (14 déc. 2026) : _includes/pages/retours.html, assets/js/retours.js
 retours:

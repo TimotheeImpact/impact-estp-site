@@ -193,7 +193,8 @@
     var repli = function (er) { if (er.statut !== 400) throw er; };
     // affiche et annulés : SQL 29 ; sans lui, on ne garde que les évènements publiés.
     var publies = filtre.replace('statut=in.(publie,annule)', 'statut=eq.publie');
-    return api(base + ',places,prix,visibilite,affiche,statut,paiement,admission,inscriptions_fin&' + filtre)
+    return api(base + ',places,prix,visibilite,affiche,statut,paiement,admission,inscriptions_fin,questions,sondage&' + filtre)
+      .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite,affiche,statut,paiement,admission,inscriptions_fin&' + filtre); })
       .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite,affiche,statut,paiement&' + filtre); })
       .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite,affiche,statut&' + filtre); })
       .catch(function (er) { repli(er); return api(base + ',places,prix,visibilite&' + publies); })
@@ -434,16 +435,17 @@
     });
   };
 
-  // Rôle : liste de rôles courants + « Autre » (texte libre). Renvoie { node, get }.
-  var choixRole = function (valeur, aria) {
+  // Rôle : liste de rôles courants + rôles déjà créés par l'asso + « Autre » / « Créer un rôle » (texte libre).
+  var choixRole = function (valeur, aria, creer, perso) {
     var roles = (T.roles_bureau || []).slice();
+    (perso || []).concat(valeur ? [valeur] : []).forEach(function (r) { if (r && roles.indexOf(r) === -1) roles.push(r); });
     var boite = el('span', 'ae-role-choix');
     var sel = el('select', 'ae-role-sel');
     if (aria) sel.setAttribute('aria-label', aria);
     var vide = el('option', '', '—'); vide.value = ''; sel.appendChild(vide);
     roles.forEach(function (r) { var o = el('option', '', r); o.value = r; sel.appendChild(o); });
-    var autre = el('option', '', txt('role_autre')); autre.value = '__autre'; sel.appendChild(autre);
-    var libre = el('input', 'ae-role-libre'); libre.type = 'text'; libre.maxLength = 40; libre.placeholder = txt('role'); libre.hidden = true;
+    var autre = el('option', '', creer ? txt('role_creer') : txt('role_autre')); autre.value = '__autre'; sel.appendChild(autre);
+    var libre = el('input', 'ae-role-libre'); libre.type = 'text'; libre.maxLength = 40; libre.placeholder = creer ? txt('role_nom') : txt('role'); libre.hidden = true;
     if (aria) libre.setAttribute('aria-label', aria);
     if (valeur && roles.indexOf(valeur) === -1) { sel.value = '__autre'; libre.value = valeur; libre.hidden = false; } else sel.value = valeur || '';
     sel.addEventListener('change', function () { libre.hidden = sel.value !== '__autre'; if (!libre.hidden) libre.focus(); });
@@ -1168,11 +1170,12 @@
       var lf = new Date(e.inscriptions_fin);
       tags.appendChild(el('span', 'ae-gc-tag', lf < new Date() ? txt('e_clos_tag') : txt('e_limite_tag').replace('%d', jour(lf))));
     }
+    if (e.questions && e.questions.length) tags.appendChild(el('span', 'ae-gc-tag', txt('e_q_tag').replace('%n', e.questions.length)));
     if (tags.children.length) corps.appendChild(tags);
     li.appendChild(corps);
     var bas = el('div', 'ae-gc-bas');
     var B = window.ImpactBillets;
-    if (B && !annule && e.places != null) B.gestion({ id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: null, lien: e.lien, asso_nom: asso && asso.nom, admission: e.admission }, bas);
+    if (B && !annule && e.places != null) B.gestion({ id: e.id, titre: e.titre, debut: e.debut, fin: e.fin, lieu: e.lieu, places: e.places, prix: null, lien: e.lien, asso_nom: asso && asso.nom, admission: e.admission }, bas);
     var acts = el('span', 'ae-gc-acts');
     if (!annule) {
       var m = boutonG('modifier', txt('modifier'), 'ae-g-modifier');
@@ -1289,7 +1292,7 @@
   };
   /* Assistant « Nouvel évènement » (Timo, 15 déc.) : plein écran, une question par écran, Suivant, puis Publier. */
   var dlgAs = $('ae-as'), formEvt = $('ae-f-evt');
-  var ETAPES = ['titre', 'quand', 'lieu', 'affiche', 'desc', 'billets', 'recap'];
+  var ETAPES = ['titre', 'quand', 'lieu', 'affiche', 'desc', 'billets', 'questions', 'recap'];
   var FACULTATIVES = { lieu: 'ae-e-lieu', desc: 'ae-e-desc' };
   var etapeAs = 0, imageAs = null, edition = null;
   var champsEtape = function (nom) { return formEvt.querySelector('[data-etape="' + nom + '"]'); };
@@ -1328,8 +1331,33 @@
       if (lf > d) lf = d;
       corps.inscriptions_fin = lf.toISOString();
     }
+    var qs = lireQ(), sond = $('ae-e-sondage').value.trim().slice(0, 160);
+    if (corps.places && qs.length) corps.questions = qs;
+    if (corps.places && sond) corps.sondage = sond;
     return corps;
   };
+  // Questions à l'inscription (SQL 45) : jusqu'à 5 champs, et la question posée après l'évènement.
+  var champsQ = function () { return Array.prototype.slice.call($('ae-e-qs').querySelectorAll('input')); };
+  var ajouterQ = function (v) {
+    if (champsQ().length >= 5) return null;
+    var l = el('div', 'ae-q-ligne');
+    var i = el('input', 'ae-q');
+    i.type = 'text'; i.maxLength = 200; i.autocomplete = 'off'; i.placeholder = txt('e_q_ex');
+    i.setAttribute('aria-label', txt('e_questions'));
+    if (v) i.value = v;
+    var x = el('button', 'ae-petit-btn ae-q-x', '×'); x.type = 'button';
+    x.setAttribute('aria-label', txt('e_q_retirer')); x.title = txt('e_q_retirer');
+    x.addEventListener('click', function () { l.parentNode.removeChild(l); majQ(); formEvt.dispatchEvent(new Event('input')); });
+    l.appendChild(i); l.appendChild(x);
+    $('ae-e-qs').appendChild(l);
+    majQ();
+    return i;
+  };
+  var majQ = function () { $('ae-e-q-plus').hidden = champsQ().length >= 5; };
+  var lireQ = function () { return champsQ().map(function (i) { return i.value.trim().slice(0, 200); }).filter(Boolean).slice(0, 5); };
+  // Questions et avis n'ont de sens qu'avec des billets (places ou paiement par carte).
+  var avecBillets = function () { return parseInt($('ae-e-places').value, 10) > 0; };
+  $('ae-e-q-plus').addEventListener('click', function () { var i = ajouterQ(''); if (i) i.focus(); });
   var admissionValide = function () {
     var prix = parseFloat(String($('ae-e-prix').value).replace(',', '.'));
     return !!$('ae-e-adm') && $('ae-e-adm').value === 'validation' && !(prix > 0);
@@ -1361,10 +1389,13 @@
   var vide = function (nom) {
     if (FACULTATIVES[nom]) return !$(FACULTATIVES[nom]).value.trim();
     if (nom === 'affiche') return !imageAs && !(edition && edition.affiche);
+    if (nom === 'questions') return !lireQ().length && !$('ae-e-sondage').value.trim();
     if (nom === 'billets') return !$('ae-e-places').value && !$('ae-e-prix').value && !$('ae-e-lien').value && $('ae-e-vis').value === 'public' && !admissionValide() && !($('ae-e-limite') && $('ae-e-limite').value);
     return false;
   };
-  var montrerEtape = function (i) {
+  var montrerEtape = function (i, sens) {
+    // Pas de billets : l'étape des questions ne sert à rien, on la saute.
+    if (ETAPES[i] === 'questions' && !avecBillets()) i += (sens || 1);
     etapeAs = Math.max(0, Math.min(ETAPES.length - 1, i));
     $('ae-as-msg').textContent = '';
     var nom = ETAPES[etapeAs];
@@ -1385,6 +1416,7 @@
         var tg = [];
         if (e.admission === 'validation') tg.push(txt('e_adm_tag'));
         if (e.inscriptions_fin) tg.push(txt('e_limite_tag').replace('%d', jour(new Date(e.inscriptions_fin))));
+        if (e.questions && e.questions.length) tg.push(txt('e_q_tag').replace('%n', e.questions.length));
         if (tg.length) {
           var pt = el('p', 'ae-gc-tags');
           tg.forEach(function (x) { pt.appendChild(el('span', 'ae-gc-tag', x)); });
@@ -1398,6 +1430,7 @@
   };
   var reinitAs = function () {
     formEvt.reset(); imageAs = null; edition = null;
+    vider($('ae-e-qs')); majQ();
     $('ae-as-apercu').hidden = true; $('ae-as-image').classList.remove('ae-as-image-ok');
     $('ae-as-img').hidden = true; $('ae-as-img').removeAttribute('src');
   };
@@ -1420,6 +1453,8 @@
       if ($('ae-e-paie')) $('ae-e-paie').value = e.paiement === 'impact' ? 'carte' : 'lien';
       if ($('ae-e-adm')) $('ae-e-adm').value = e.admission === 'validation' ? 'validation' : '';
       if ($('ae-e-limite') && e.inscriptions_fin) $('ae-e-limite').value = dateLocale(new Date(e.inscriptions_fin));
+      (e.questions || []).forEach(function (q) { ajouterQ(q); });
+      $('ae-e-sondage').value = e.sondage || '';
       if (AFFICHE.test(e.affiche || '')) { $('ae-as-img').src = e.affiche; $('ae-as-img').hidden = false; $('ae-as-image').classList.add('ae-as-image-ok'); }
     }
     if ($('ae-e-paie') && !(e && e.id)) $('ae-e-paie').value = stripePret ? 'carte' : 'lien';
@@ -1431,7 +1466,7 @@
   dlgAs.addEventListener('close', function () { document.documentElement.classList.remove('ae-as-ouvert'); });
   $('ae-e-ouvrir').addEventListener('click', function () { ouvrirAs(); });
   $('ae-as-fermer').addEventListener('click', fermerAs);
-  $('ae-as-retour').addEventListener('click', function () { montrerEtape(etapeAs - 1); });
+  $('ae-as-retour').addEventListener('click', function () { montrerEtape(etapeAs - 1, -1); });
   if ($('ae-e-paie')) $('ae-e-paie').addEventListener('change', majPaie);
   $('ae-e-prix').addEventListener('input', majAdm);
   // Le bouton change entre « Suivant » et « Passer » pendant la saisie.
@@ -1462,7 +1497,7 @@
     var b = $('ae-as-suivant'); b.disabled = true;
     var fAff = $('ae-e-affiche').files && $('ae-e-affiche').files[0];
     (fAff ? envoyerAffiche(fAff).then(function (url) { corps.affiche = url; }) : Promise.resolve()).then(function () {
-      if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; if (STRIPE && !corps.paiement) corps.paiement = null; if (!corps.admission) corps.admission = null; if (!corps.inscriptions_fin) corps.inscriptions_fin = null; }
+      if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; if (STRIPE && !corps.paiement) corps.paiement = null; if (!corps.admission) corps.admission = null; if (!corps.inscriptions_fin) corps.inscriptions_fin = null; if (!corps.questions) corps.questions = null; if (!corps.sondage) corps.sondage = null; }
       return edition
         ? api('/rest/v1/assos_evenements?id=eq.' + edition.id, { method: 'PATCH', body: corps, prefer: 'return=minimal' })
         : api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' });
@@ -1636,28 +1671,49 @@
   });
 
   // Équipe : chaque asso nomme ses rôles comme elle veut (titre libre) ; les admins gèrent l'équipe.
+  var rolesPerso = [];
   var chargerEquipe = function () {
     $('ae-inviter').hidden = !admin;
     $('ae-f-ajout').hidden = !admin;
     rpc('asso_equipe', { p_asso: courante }).then(function (l) {
       var ul = $('ae-g-equipe'); vider(ul);
+      // Rôles créés par l'asso (Timo, 22 déc. : « chaque asso est différente ») : proposés ensuite dans toutes les listes.
+      rolesPerso = [];
+      (l || []).forEach(function (m) { if (m.titre && (T.roles_bureau || []).indexOf(m.titre) === -1 && rolesPerso.indexOf(m.titre) === -1) rolesPerso.push(m.titre); });
+      majRoleAjout();
       (l || []).forEach(function (m) {
         var li = el('li', 'ae-membre ae-eq-carte' + (m.admin ? ' ae-eq-admin' : ''));
         var tete = el('div', 'ae-membre-tete');
         tete.appendChild(el('span', 'ae-membre-nom', m.nom + (m.moi ? ' (' + txt('moi') + ')' : '')));
         if (m.admin) tete.appendChild(el('span', 'ae-tag ae-tag-p', txt('admin')));
+        else if (m.tresorier) tete.appendChild(el('span', 'ae-tag ae-tag-tresor', txt('tag_tresor')));
         li.appendChild(tete);
-        // Seul l'admin change les rôles : le rôle « trésorier » ouvre la trésorerie (SQL 42).
         if (admin) {
-          var r = choixRole(m.titre || '', txt('role') + ' · ' + m.nom);
+          // L'admin choisit un rôle de la liste ou en crée un. Choisir « Trésorier(e) » ouvre la trésorerie (SQL 45).
+          var r = choixRole(m.titre || '', txt('role') + ' · ' + m.nom, true, rolesPerso);
           var garder = function () {
             var v = r.get();
             if (v === (m.titre || '')) return;
-            rpc('asso_membre', { p_asso: courante, p_membre: m.membre_id, p_titre: v }).then(function () { m.titre = v; message(txt('enregistre'), 'ok'); }).catch(erreur);
+            var nouveau = v && (T.roles_bureau || []).indexOf(v) === -1 && rolesPerso.indexOf(v) === -1;
+            rpc('asso_membre', { p_asso: courante, p_membre: m.membre_id, p_titre: v }).then(function () {
+              m.titre = v; message(txt('enregistre'), 'ok');
+              if (nouveau || /tr[eé]sor|treasur|tesor|schatz|sayman|arkëtar|skarbnik/i.test(v)) chargerEquipe();
+            }).catch(erreur);
           };
           r.sel.addEventListener('change', function () { if (r.sel.value !== '__autre') garder(); });
           r.libre.addEventListener('change', garder);
           li.appendChild(r.node);
+        } else if (m.moi) {
+          // Chaque membre écrit son propre titre (Timo, 22 déc.). Ça ne change pas ses accès.
+          var mt = el('input', 'ae-role-libre ae-mon-titre');
+          mt.type = 'text'; mt.maxLength = 40; mt.value = m.titre || ''; mt.placeholder = txt('mon_titre');
+          mt.setAttribute('aria-label', txt('mon_titre'));
+          mt.addEventListener('change', function () {
+            var v = mt.value.trim().slice(0, 40);
+            if (v === (m.titre || '')) return;
+            rpc('mon_titre', { p_asso: courante, p_titre: v }).then(function () { m.titre = v; message(txt('enregistre'), 'ok'); }).catch(erreur);
+          });
+          li.appendChild(mt);
         } else {
           li.appendChild(el('span', 'ae-membre-role', m.titre || '—'));
         }
@@ -1672,6 +1728,12 @@
             act.appendChild(b);
           };
           faire(m.admin ? txt('retirer_admin') : txt('rendre_admin'), 'pi pi-cle', { p_admin: !m.admin }, false);
+          // Accès à la trésorerie pour n'importe quel rôle (les admins l'ont déjà).
+          if (!m.admin && m.tresorier != null) {
+            var tb = el('button', 'btn small pi pi-calcul' + (m.tresorier ? ' ae-actif' : ''), m.tresorier ? txt('tresor_retirer') : txt('tresor_donner')); tb.type = 'button';
+            tb.addEventListener('click', function () { tb.disabled = true; rpc('asso_tresorier', { p_asso: courante, p_membre: m.membre_id, p_ok: !m.tresorier }).then(chargerEquipe).catch(function (er) { tb.disabled = false; erreur(er); }); });
+            act.appendChild(tb);
+          }
           faire(txt('retirer_membre'), 'pi pi-corbeille', { p_retirer: true }, true);
           li.appendChild(act);
         }
@@ -1717,8 +1779,16 @@
     if (pastille) { pastille.textContent = n ? String(n) : ''; pastille.hidden = !n; }
   };
   // Ajouter un camarade par son adresse @estp.fr ; sans compte : lien d'invitation à lui envoyer.
-  var roleAjout = choixRole('', txt('role'));
+  var roleAjout = choixRole('', txt('role'), true);
   if ($('ae-aj-role-l')) $('ae-aj-role-l').appendChild(roleAjout.node);
+  // La liste « Rôle » du formulaire d'ajout reprend les rôles créés par l'asso.
+  var majRoleAjout = function () {
+    var lab = $('ae-aj-role-l');
+    if (!lab || roleAjout.sel.value) return;
+    var neuf = choixRole('', txt('role'), true, rolesPerso);
+    lab.replaceChild(neuf.node, roleAjout.node);
+    roleAjout = neuf;
+  };
   if ($('ae-f-ajout')) $('ae-f-ajout').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var mail = $('ae-aj-mail').value.trim().toLowerCase();

@@ -265,6 +265,15 @@
             <label class="ae-as-champ">{{ a.e_lien }}<input type="url" id="ae-e-lien" maxlength="400" placeholder="https://www.helloasso.com/…"></label>
             <p class="ae-helloasso"><a href="https://www.helloasso.com/" target="_blank" rel="noopener">{{ a.helloasso }} ↗</a></p>
           </div>
+          {%- comment -%} Questions à l'inscription et avis après l'évènement (Timo, 22 déc., SQL 45). {%- endcomment %}
+          <div class="ae-as-etape" data-etape="questions" hidden>
+            <p class="ae-as-q">{{ a.e_questions }}</p>
+            <p class="ae-as-aide">{{ a.e_q_aide }}</p>
+            <div class="ae-qs" id="ae-e-qs"></div>
+            <p><button type="button" class="btn small pi pi-plus" id="ae-e-q-plus">{{ a.e_q_ajouter }}</button></p>
+            <label class="ae-as-champ">{{ a.e_sondage }}<input type="text" id="ae-e-sondage" maxlength="160" autocomplete="off" placeholder="{{ t.billets.avis_q }}"></label>
+            <p class="ae-as-aide">{{ a.e_sondage_aide }}</p>
+          </div>
           <div class="ae-as-etape" data-etape="recap" hidden>
             <p class="ae-as-q">{{ a.as_recap }}</p>
             <ul class="ae-evts ae-as-recap" id="ae-as-recap"></ul>

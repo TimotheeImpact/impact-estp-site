@@ -734,3 +734,15 @@ button.tb-chiffre:hover { border-color: var(--brand); }
   .ae-evt:has(> .billet-zone .billet-refuse), .ae-evt:has(> .billet-zone .billet-clos) { flex-wrap: wrap; }
   .ae-evt > .billet-zone:has(.billet-demande, .billet-demander, .billet-refuse, .billet-clos) { flex: 1 1 100%; justify-content: flex-end; }
 }
+
+/* Questions à l'inscription, avis, titres libres (SQL 45, 22 déc.) */
+.ae-as-aide { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+.ae-qs { display: flex; flex-direction: column; gap: 8px; }
+.ae-q-ligne { display: flex; gap: 8px; align-items: center; }
+.ae-q { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--sheet); color: var(--ink); }
+.ae-q-x { flex: 0 0 auto; width: 40px; height: 40px; font-size: 1.3rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); text-decoration: none; }
+.ae-tag-tresor { color: var(--brand); border-color: var(--brand); }
+.ae-mon-titre { width: 100%; }
+.ae-eq-carte .ae-membre-act { flex-wrap: wrap; gap: 8px; }
+.ae-eq-carte .ae-role-choix { min-width: 0; max-width: 100%; }
+.ae-eq-carte .ae-role-sel { flex: 1 1 200px; max-width: 100%; }
