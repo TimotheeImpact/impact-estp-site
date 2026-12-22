@@ -1137,7 +1137,7 @@
         b.disabled = true;
         paiements({ action: 'compte', asso: id, langue: langue }).then(function (r) {
           // Lien d'inscription Stripe (adresse renvoyée par notre fonction, toujours connect.stripe.com).
-          if (r && typeof r.url === 'string' && /^https:\/\/connect\.stripe\.com\/[A-Za-z0-9/_.-]+$/.test(r.url)) window.location.assign(r.url);
+          if (r && typeof r.url === 'string' && /^https:\/\/connect\.stripe\.com\/[A-Za-z0-9/_.~?=&%-]+$/.test(r.url)) window.location.assign(r.url);
           else throw new Error('stripe');
         }).catch(function (er) { b.disabled = false; erreur(er); });
       });

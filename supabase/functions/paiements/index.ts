@@ -66,6 +66,27 @@ async function stripe(methode: 'GET' | 'POST', chemin: string, params?: Record<s
   if (!r.ok) { console.error('stripe', chemin, r.status, d?.error?.message); throw new Error('stripe_' + (d?.error?.code || r.status)); }
   return d;
 }
+// API v2 de Stripe (comptes des assos) : corps en JSON. Stripe refuse les comptes v1 pour les nouvelles plateformes Connect.
+async function stripeV2(methode: 'GET' | 'POST', chemin: string, corps?: Record<string, unknown>) {
+  const cle = Deno.env.get('STRIPE_SECRET_KEY');
+  if (!cle) throw new Error('stripe_non_configure');
+  const h: Record<string, string> = { Authorization: 'Bearer ' + cle, 'Stripe-Version': VERSION_STRIPE };
+  if (corps) h['Content-Type'] = 'application/json';
+  const r = await fetch('https://api.stripe.com/v2' + chemin, { method: methode, headers: h, body: corps ? JSON.stringify(corps) : undefined });
+  const d = await r.json();
+  if (!r.ok) { console.error('stripe v2', chemin, r.status, d?.error?.message); throw new Error('stripe_' + (d?.error?.code || r.status) + ':' + (d?.error?.message || '')); }
+  return d;
+}
+// Paiement par carte actif pour le compte de l'asso (compte v2, ou ancien compte v1).
+async function compteActif(compte: string) {
+  try {
+    const a = await stripeV2('GET', '/core/accounts/' + compte + '?include[0]=configuration.merchant');
+    return a?.configuration?.merchant?.capabilities?.card_payments?.status === 'active';
+  } catch {
+    const a = await stripe('GET', '/accounts/' + compte);
+    return !!a.charges_enabled;
+  }
+}
 
 // Frais Impact : fixe + pourcentage, jamais plus de la moitié du billet.
 const frais = (montant: number) => {
@@ -86,10 +107,9 @@ async function compteAsso(asso: string) {
   return data as { compte: string; pret: boolean } | null;
 }
 async function relireCompte(asso: string, compte: string) {
-  const a = await stripe('GET', '/accounts/' + compte);
-  const pret = !!a.charges_enabled;
+  const pret = await compteActif(compte);
   await admin.from('assos_stripe').update({ pret, maj_le: new Date().toISOString() }).eq('asso_id', asso);
-  return { pret, infos_envoyees: !!a.details_submitted };
+  return { pret };
 }
 
 // Paiement réussi : la réservation devient un billet. Paiement en double (déjà un billet) : remboursé tout de suite.
@@ -178,12 +198,18 @@ Deno.serve(async (req) => {
       if (c.action === 'etat') return repondre(cs ? { compte: true, ...(await relireCompte(asso, cs.compte)) } : { compte: false, pret: false });
       if (!cs) {
         const { data: a } = await admin.from('assos').select('nom, email').eq('id', asso).maybeSingle();
-        const nouveau = await stripe('POST', '/accounts', {
-          country: 'FR',
-          email: a?.email || undefined,
-          business_profile: { name: a?.nom || asso, url: SITE + '/assos/fiche/?id=' + asso, mcc: '8641' },
-          controller: { fees: { payer: 'account' }, losses: { payments: 'stripe' }, stripe_dashboard: { type: 'full' }, requirement_collection: 'stripe' },
-          capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
+        const nouveau = await stripeV2('POST', '/core/accounts', {
+          display_name: a?.nom || asso,
+          contact_email: a?.email || undefined,
+          dashboard: 'full',
+          identity: { country: 'fr' },
+          configuration: { merchant: { mcc: '8641', capabilities: { card_payments: { requested: true } } } },
+          defaults: {
+            currency: 'eur',
+            locales: ['fr-FR'],
+            profile: { business_url: SITE + '/assos/fiche/?id=' + asso },
+            responsibilities: { fees_collector: 'stripe', losses_collector: 'stripe' },
+          },
           metadata: { asso_id: asso },
         });
         const { error } = await admin.from('assos_stripe').insert({ asso_id: asso, compte: nouveau.id });
@@ -191,9 +217,14 @@ Deno.serve(async (req) => {
         else cs = { compte: nouveau.id, pret: false };
       }
       const retour = SITE + prefixe(c.langue) + '/assos/gerer/?stripe=';
-      const lien = await stripe('POST', '/account_links', {
-        account: cs.compte, type: 'account_onboarding', refresh_url: retour + 'refaire', return_url: retour + 'retour',
-      });
+      const onboarding = { refresh_url: retour + 'refaire', return_url: retour + 'retour' };
+      let lien;
+      try {
+        lien = await stripeV2('POST', '/core/account_links', { account: cs.compte, use_case: { type: 'account_onboarding', account_onboarding: { configurations: ['merchant'], ...onboarding } } });
+      } catch (e) {
+        if (!/configurations/.test((e as Error).message)) throw e;
+        lien = await stripeV2('POST', '/core/account_links', { account: cs.compte, use_case: { type: 'account_onboarding', account_onboarding: onboarding } });
+      }
       return repondre({ url: lien.url });
     }
 
