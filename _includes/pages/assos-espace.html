@@ -20,6 +20,8 @@
   <div class="page-head ent-tete">
     <h1>{{ page.title }}</h1>
     <span class="ae-tete-icos">
+      {%- assign tamb = t.ambassadeurs %}
+      <a class="amb-bulle" href="{{ p | append: '/ambassadeurs/' | relative_url }}" title="{{ tamb.bulle_sous }}"><img class="amb-bulle-ico" src="{{ '/assets/img/ambassadeurs.svg' | relative_url }}" alt="" width="40" height="40"><span class="amb-bulle-txt"><b>{{ tamb.bulle }}</b><small>{{ tamb.bulle_sous }}</small></span></a>
       <a class="btn btn-ico" id="ae-l-gerer" href="{{ p | append: '/assos/gerer/' | relative_url }}" aria-label="{{ a.gerer }}" title="{{ a.gerer }}" hidden><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></a>
       <button type="button" class="btn primary btn-ico" id="ae-ajouter" aria-label="{{ a.ajouter }}" title="{{ a.ajouter }}"><svg class="ico-trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </span>
@@ -54,8 +56,6 @@
       <button type="button" data-campus="aix" aria-pressed="false">{{ a.camp_aix }}</button>
     </div>
   </div>
-  {%- assign tamb = t.ambassadeurs %}
-  <a class="amb-bulle" href="{{ p | append: '/ambassadeurs/' | relative_url }}" title="{{ tamb.bulle_sous }}"><img class="amb-bulle-ico" src="{{ '/assets/img/ambassadeurs.svg' | relative_url }}" alt="" width="40" height="40"><span class="amb-bulle-txt"><b>{{ tamb.bulle }}</b><small>{{ tamb.bulle_sous }}</small></span></a>
   <ul class="ae-grille" id="ae-grille" aria-live="polite"></ul>
   <p class="ae-vide" id="ae-vide" hidden>{{ a.aucune }}</p>
 
