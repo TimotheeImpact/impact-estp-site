@@ -78,7 +78,7 @@
       var d = /^(\d{4})(\d{2})(\d{2})/.exec(champ('DTPOSTED'));
       var nom = champ('NAME'), memo = champ('MEMO');
       var lib = nom && memo && sansAccent(memo).indexOf(sansAccent(nom)) < 0 ? nom + ' ' + memo : memo && nom ? memo : nom || memo;
-      lib = lib.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      lib = lib.replace(/&(amp|lt|gt);/g, function (_, k) { return { amp: '&', lt: '<', gt: '>' }[k]; });
       ops.push({ date: d ? lireDate(d[1] + '-' + d[2] + '-' + d[3]) : '', libelle: lib, montant: lireMontant(champ('TRNAMT')) });
     });
     return finir(ops);
