@@ -143,7 +143,6 @@ accueil:
     reponses: "%n përgjigje"
     une: 1 përgjigje
     premiers: Bëhu ndër të parët që përgjigjen.
-    merci: "Faleminderit! Një pyetje tjetër në vizitën e ardhshme."
     erreur: Vota jote nuk u regjistrua. Provo sërish pas pak.
     jeu: "Loja e ditës"
     jouer: "Luaj"
@@ -994,6 +993,7 @@ merci:
   newsletter: 'U bë: buletini i radhës do të vijë direkt në kutinë tënde postare.'
   inscription: "Edhe një hap: hap emailin që sapo të dërguam dhe kliko lidhjen për të konfirmuar regjistrimin."
   equipe: Aplikimi yt arriti. Do të të kontaktojmë shumë shpejt për të folur.
+  alumni: "Propozimi juaj arriti. Do t'ju përgjigjemi në adresën e dhënë."
   contact: Mesazhi yt arriti. Do të përgjigjemi shumë shpejt në adresën që na dhe.
   question: Pyetja jote arriti. Do të të kthejmë përgjigje shpejt, me email nëse e ke lënë adresën.
 erreur:
@@ -1601,7 +1601,7 @@ jeu:
   cote_btn: Luaj
 verrou:
   label: Vetëm për anëtarët
-  titre: "%n% oferta të presin"
+  titre: "Ka oferta që të presin"
   texte: Ofertat e praktikave dhe punës janë të rezervuara për studentët e regjistruar. Llogaria është falas dhe krijohet në një minutë, me email ose Google.
   btn: Krijo llogarinë falas
   connexion: Je regjistruar tashmë? Hyr
@@ -2380,7 +2380,7 @@ assos_espace:
 
 types_compte:
   eleve: Student
-  asso: Klubi
+  asso_note: "Klubin e menaxhon nga llogaria jote e studentit."
   alumni: "Alumni"
   entreprise: Kompani
   aria: Lloji i llogarisë
@@ -2933,3 +2933,18 @@ entraide:
 # Matériel et évènements déclarés à l'école, côté asso (assets/js/bureau.js, SQL 57). do_note remplace celle de « bureau ».
 demarches: {"s_materiel": "Pajisje", "s_declaration": "Deklaro", "dm_vide": "Asnjë pajisje e kërkuar.", "dm_nouveau": "Kërko pajisje", "dm_retrait": "Marrja", "dm_retour": "Kthimi", "dm_libre": "%n të lira", "dm_envoyer": "Dërgoja shkollës", "dm_err_vide": "Zgjidh të paktën një pajisje.", "dm_err_date": "Zgjidh data të ardhshme, me fundin pas fillimit.", "dm_limite": "Shumë kërkesa sot. Provo përsëri nesër.", "dm_rendue": "U kthye", "de_vide": "Asnjë aktivitet i deklaruar.", "de_nouveau": "Deklaro një aktivitet", "de_debut": "Fillimi", "de_fin": "Fundi", "de_lieu": "Vendi", "de_alcool": "Do të ketë alkool", "de_ext": "I hapur për persona jashtë shkollës", "de_secu": "Siguria e parashikuar", "de_secu_ex": "Ndihma e parë, roje, transport", "de_resp": "Përgjegjësi në vend", "de_tel": "Telefoni i tij", "de_err": "Plotëso vendin, numrin e personave, përgjegjësin dhe telefonin.", "do_note": "Këto dokumente i hap vetëm ekipi i shoqatës. Shkolla sheh vetëm nëse ekzistojnë dhe datën e tyre. Gjithçka mbetet pas dorëzimit."}
 presentation: {"carte_titre": "Faqja në një minutë", "carte_texte": "Timothée të shoqëron.", "titre": "Zbulo Impact ESTP në një minutë", "revoir": "Shiko sërish prezantimin", "fermer": "Mbyll", "plus_tard": "Më vonë", "mention_ia": "Avatar IA i Timothée de Varax, krijuar me pëlqimin e tij. Titra të disponueshme.", "a_venir": "Videoja vjen shumë shpejt."}
+
+# Page Alumni (23 déc. 2026) : _includes/pages/alumni.html. « v » = valeur reçue par mail, toujours en français.
+alumni:
+  intro: "Tri mënyra për të ndihmuar studentët e ESTP-së."
+  reseau: "Ngjarjet dhe rrjeti i të diplomuarve janë në faqen e ESTP Alumni."
+  bouton: "Shko te ESTP Alumni"
+  choix_titre: "Dëshironi"
+  choix:
+    - { v: "Inviter des élèves", t: "Të ftoni studentë", s: "Në një konferencë, vizitë ose drekë." }
+    - { v: "Proposer un stage ou un emploi", t: "Të propozoni praktikë ose punë", s: "Oferta kontrollohet, pastaj publikohet." }
+    - { v: "Échanger 20 minutes avec un élève", t: "Të bisedoni me një student", s: "20 minuta, me telefon ose video." }
+  promo: "Viti i diplomimit"
+  promo_exemple: "TP 2015"
+  entreprise: "Kompania (opsionale)"
+  message: "Mesazhi juaj"

@@ -22,7 +22,7 @@
     var d = el('div', 'adm-vide');
     d.appendChild(el('h1', '', titre));
     d.appendChild(el('p', '', texte));
-    if (lien) { var a = el('a', 'btn primary', 'Se connecter'); a.href = '/mon-profil/'; d.appendChild(a); }
+    if (lien) { var a = el('a', 'btn primary', 'Se connecter'); a.href = '/mon-profil/?espace=administration'; d.appendChild(a); }
     racine.appendChild(d);
   };
   var session = function () {

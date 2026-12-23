@@ -24,7 +24,7 @@ Tes réponses aux questions de l'accueil et au baromètre des salaires : montré
 
 Si tu gères une asso : ton rôle, ses documents, ses comptes, ses demandes de salle et de matériel, et les évènements déclarés à l'école, avec le nom et le téléphone du responsable.
 
-Sans compte : ce que tu écris dans nos formulaires (vivier de stages, candidature à l'équipe, contact, newsletter).
+Sans compte : ce que tu écris dans nos formulaires (vivier de stages, candidature à l'équipe, contact, alumni, newsletter).
 
 Ces données servent à faire marcher l'appli, à te répondre et à te proposer des stages. Nous les utilisons avec ton accord, que tu peux retirer à tout moment. Nous ne les vendons jamais.
 

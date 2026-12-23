@@ -143,7 +143,6 @@ accueil:
     reponses: "%n respuestas"
     une: 1 respuesta
     premiers: Sé de los primeros en responder.
-    merci: "¡Gracias! Otra pregunta en tu próxima visita."
     erreur: Tu voto no se ha registrado. Inténtalo de nuevo en un momento.
     jeu: "Juego del día"
     jouer: "Jugar"
@@ -994,6 +993,7 @@ merci:
   newsletter: 'Listo: la próxima newsletter llegará directamente a tu correo.'
   inscription: "Un último paso: abre el correo que te acabamos de enviar y haz clic en el enlace para confirmar tu suscripción."
   equipe: Tu candidatura ha llegado. Te contactaremos muy pronto para hablar de ella.
+  alumni: "Su propuesta ha llegado. Le responderemos a la dirección indicada."
   contact: Tu mensaje ha llegado. Te responderemos muy pronto a la dirección que has indicado.
   question: Tu pregunta ha llegado. Te responderemos pronto, por correo si nos has dejado tu dirección.
 erreur:
@@ -1601,7 +1601,7 @@ jeu:
   cote_btn: Jugar
 verrou:
   label: Solo para miembros
-  titre: "%n% ofertas te esperan"
+  titre: "Hay ofertas esperándote"
   texte: Las ofertas de prácticas y empleo están reservadas a los estudiantes registrados. La cuenta es gratuita y se crea en un minuto, con tu correo o Google.
   btn: Crear mi cuenta gratis
   connexion: "¿Ya estás registrado? Inicia sesión"
@@ -2380,7 +2380,7 @@ assos_espace:
 
 types_compte:
   eleve: Estudiante
-  asso: Asociación
+  asso_note: "Tu asociación se gestiona desde tu cuenta de estudiante."
   alumni: "Alumni"
   entreprise: Empresa
   aria: Tipo de cuenta
@@ -2933,3 +2933,18 @@ entraide:
 # Matériel et évènements déclarés à l'école, côté asso (assets/js/bureau.js, SQL 57). do_note remplace celle de « bureau ».
 demarches: {"s_materiel": "Material", "s_declaration": "Declarar", "dm_vide": "Ningún material solicitado.", "dm_nouveau": "Solicitar material", "dm_retrait": "Recogida", "dm_retour": "Devolución", "dm_libre": "%n disponibles", "dm_envoyer": "Enviar a la escuela", "dm_err_vide": "Elige al menos un objeto.", "dm_err_date": "Elige fechas futuras, con el final después del inicio.", "dm_limite": "Demasiadas solicitudes hoy. Inténtalo mañana.", "dm_rendue": "Devuelto", "de_vide": "Ningún evento declarado.", "de_nouveau": "Declarar un evento", "de_debut": "Inicio", "de_fin": "Fin", "de_lieu": "Lugar", "de_alcool": "Habrá alcohol", "de_ext": "Abierto a personas de fuera de la escuela", "de_secu": "Seguridad prevista", "de_secu_ex": "Socorristas, vigilantes, lanzaderas", "de_resp": "Responsable en el lugar", "de_tel": "Su teléfono", "de_err": "Indica el lugar, el número de personas, el responsable y su teléfono.", "do_note": "Solo el equipo de la asociación abre estos documentos. La escuela solo ve si existen y su fecha. Todo queda tras el relevo."}
 presentation: {"carte_titre": "El sitio en un minuto", "carte_texte": "Timothée te lo enseña.", "titre": "Descubre Impact ESTP en un minuto", "revoir": "Ver de nuevo la presentación", "fermer": "Cerrar", "plus_tard": "Más tarde", "mention_ia": "Avatar IA de Timothée de Varax, creado con su consentimiento. Subtítulos disponibles.", "a_venir": "El vídeo llega muy pronto."}
+
+# Page Alumni (23 déc. 2026) : _includes/pages/alumni.html. « v » = valeur reçue par mail, toujours en français.
+alumni:
+  intro: "Tres formas de ayudar a los estudiantes de la ESTP."
+  reseau: "Los eventos y la red de titulados están en el sitio de ESTP Alumni."
+  bouton: "Ir a ESTP Alumni"
+  choix_titre: "Usted desea"
+  choix:
+    - { v: "Inviter des élèves", t: "Invitar a estudiantes", s: "A una conferencia, una visita o una comida." }
+    - { v: "Proposer un stage ou un emploi", t: "Proponer unas prácticas o un empleo", s: "Revisamos la oferta y luego la publicamos." }
+    - { v: "Échanger 20 minutes avec un élève", t: "Hablar con un estudiante", s: "20 minutos, por teléfono o videollamada." }
+  promo: "Promoción"
+  promo_exemple: "TP 2015"
+  entreprise: "Empresa (opcional)"
+  message: "Su mensaje"

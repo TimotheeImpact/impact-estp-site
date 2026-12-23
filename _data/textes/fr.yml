@@ -145,7 +145,6 @@ accueil:
     reponses: "%n réponses"
     une: "1 réponse"
     premiers: "Sois parmi les premiers à répondre."
-    merci: "Merci ! Une autre question à ta prochaine visite."
     erreur: "Le vote n'a pas marché. Réessaie dans un instant."
     jeu: "Jeu du jour"
     jouer: "Jouer"
@@ -916,6 +915,7 @@ merci:
   newsletter: "C'est noté : la prochaine newsletter arrivera directement dans ta boîte mail."
   inscription: "Plus qu'une étape : ouvre le mail qu'on vient de t'envoyer et clique sur le lien pour confirmer ton inscription."
   equipe: "Ta candidature est bien arrivée. On te recontacte très vite pour en discuter."
+  alumni: "Votre proposition est bien arrivée. On vous répond à l'adresse indiquée."
   contact: "Ton message est bien arrivé. On te répond très vite à l'adresse que tu as indiquée."
   question: "Ta question est bien arrivée. On te répond très vite, par mail si tu as laissé ton adresse."
 
@@ -1526,7 +1526,7 @@ jeu:
   cote_btn: Jouer
 verrou:
   label: "Réservé aux membres"
-  titre: "%n% offres t'attendent"
+  titre: "Des offres t'attendent"
   texte: "Les offres de stage et d'emploi sont réservées aux élèves inscrits. Le compte est gratuit et se crée en une minute, avec ton adresse mail ou Google."
   btn: "Créer mon compte gratuit"
   connexion: "Déjà inscrit ? Me connecter"
@@ -2181,7 +2181,7 @@ assos_espace:
 
 types_compte:
   eleve: "Élève"
-  asso: "Asso"
+  asso_note: "Ton asso se gère depuis ton compte élève."
   alumni: "Alumni"
   entreprise: "Entreprise"
   aria: "Type de compte"
@@ -2649,3 +2649,18 @@ entraide:
 # Matériel et évènements déclarés à l'école, côté asso (assets/js/bureau.js, SQL 57). do_note remplace celle de « bureau ».
 demarches: {"s_materiel": "Matériel", "s_declaration": "Déclarer", "dm_vide": "Aucun matériel demandé.", "dm_nouveau": "Demander du matériel", "dm_retrait": "Retrait", "dm_retour": "Retour", "dm_libre": "%n libre(s)", "dm_envoyer": "Envoyer à l'école", "dm_err_vide": "Choisis au moins un objet.", "dm_err_date": "Choisis des dates à venir, la fin après le début.", "dm_limite": "Trop de demandes aujourd'hui. Réessaie demain.", "dm_rendue": "Rendu", "de_vide": "Aucun évènement déclaré.", "de_nouveau": "Déclarer un évènement", "de_debut": "Début", "de_fin": "Fin", "de_lieu": "Lieu", "de_alcool": "Il y a de l'alcool", "de_ext": "Ouvert à des personnes hors de l'école", "de_secu": "Sécurité prévue", "de_secu_ex": "Secouristes, vigiles, navettes", "de_resp": "Responsable sur place", "de_tel": "Son téléphone", "de_err": "Remplis le lieu, le nombre de personnes, le responsable et son téléphone.", "do_note": "Seule l'équipe de l'asso ouvre ces documents. L'école voit seulement s'ils existent et leur date. Tout reste après la passation."}
 presentation: {"carte_titre": "Le site en une minute", "carte_texte": "Timothée te fait la visite.", "titre": "Découvre Impact ESTP en une minute", "revoir": "Revoir la présentation", "fermer": "Fermer", "plus_tard": "Plus tard", "mention_ia": "Avatar IA de Timothée de Varax, créé avec son accord. Sous-titres disponibles.", "a_venir": "La vidéo arrive très bientôt."}
+
+# Page Alumni (23 déc. 2026) : _includes/pages/alumni.html. « v » = valeur reçue par mail, toujours en français.
+alumni:
+  intro: "Trois façons d'aider les élèves de l'ESTP."
+  reseau: "Les évènements et le réseau des diplômés sont sur le site d'ESTP Alumni."
+  bouton: "Aller sur ESTP Alumni"
+  choix_titre: "Vous souhaitez"
+  choix:
+    - { v: "Inviter des élèves", t: "Inviter des élèves", s: "À une conférence, une visite ou un repas." }
+    - { v: "Proposer un stage ou un emploi", t: "Proposer un stage ou un emploi", s: "L'offre est relue, puis publiée." }
+    - { v: "Échanger 20 minutes avec un élève", t: "Échanger avec un élève", s: "20 minutes, par téléphone ou en visio." }
+  promo: "Promotion"
+  promo_exemple: "TP 2015"
+  entreprise: "Entreprise (facultatif)"
+  message: "Votre message"

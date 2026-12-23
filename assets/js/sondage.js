@@ -104,7 +104,7 @@
       boite.appendChild(b);
     });
     zone.classList.toggle('resultats', montrer);
-    total.textContent = vote ? txt('merci') : (montrer && n ? (n === 1 ? txt('une') : txt('reponses').replace('%n', n)) : '');
+    total.textContent = !vote && montrer && n ? (n === 1 ? txt('une') : txt('reponses').replace('%n', n)) : '';
     zone.hidden = false;
   };
 

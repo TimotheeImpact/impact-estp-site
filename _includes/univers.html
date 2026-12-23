@@ -2,7 +2,7 @@
   Dans quelle partie est la page ? _univers = "appli" (l'appli étudiante), "media" (le média) ou "admin" (l'administration, SQL 52). Sert à la bande du haut et à la barre du bas.
   Nouvelle page de l'appli = l'ajouter à cette liste.
 {%- endcomment -%}
-{%- assign _pages_appli = "evenements,assos,ambassadeurs,stages,parcours,entraide,annonces,jeux,jeu,forum,mentorat,gratifications,classement,retours,mon-profil,appli,assistant" | split: "," -%}
+{%- assign _pages_appli = "evenements,assos,ambassadeurs,stages,parcours,entraide,annonces,alumni,jeux,jeu,forum,mentorat,gratifications,classement,retours,mon-profil,appli,assistant" | split: "," -%}
 {%- assign _seg = page.url | remove_first: p | split: "/" -%}
 {%- assign _univers = "media" -%}
 {%- if _seg[1] and _pages_appli contains _seg[1] -%}{%- assign _univers = "appli" -%}{%- endif -%}

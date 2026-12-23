@@ -146,7 +146,6 @@ accueil:
     reponses: "%n Antworten"
     une: "1 Antwort"
     premiers: "Sei unter den Ersten, die antworten."
-    merci: "Danke! Beim nächsten Besuch kommt eine neue Frage."
     erreur: "Die Abstimmung hat nicht geklappt. Versuch es gleich noch einmal."
     jeu: "Spiel des Tages"
     jouer: "Spielen"
@@ -927,6 +926,7 @@ merci:
   newsletter: "Erledigt: Der nächste Newsletter landet direkt in deinem Postfach."
   inscription: "Nur noch ein Schritt: Öffne die E-Mail, die wir dir gerade geschickt haben, und klicke auf den Link, um deine Anmeldung zu bestätigen."
   equipe: "Deine Bewerbung ist angekommen. Wir melden uns ganz bald, um darüber zu sprechen."
+  alumni: "Ihr Vorschlag ist angekommen. Wir antworten Ihnen an die angegebene Adresse."
   contact: "Deine Nachricht ist angekommen. Wir antworten dir ganz bald an die Adresse, die du angegeben hast."
   question: "Deine Frage ist angekommen. Wir antworten dir bald, per Mail, wenn du deine Adresse angegeben hast."
 
@@ -1537,7 +1537,7 @@ jeu:
   cote_btn: Spielen
 verrou:
   label: "Nur für Mitglieder"
-  titre: "%n% Angebote warten auf dich"
+  titre: "Angebote warten auf dich"
   texte: "Praktikums- und Stellenangebote sind registrierten Studierenden vorbehalten. Das Konto ist kostenlos und in einer Minute erstellt, mit deiner E-Mail oder Google."
   btn: "Kostenloses Konto erstellen"
   connexion: "Schon registriert? Anmelden"
@@ -2192,7 +2192,7 @@ assos_espace:
 
 types_compte:
   eleve: "Studierende"
-  asso: "Verein"
+  asso_note: "Deinen Verein verwaltest du über dein Studierendenkonto."
   alumni: "Alumni"
   entreprise: "Unternehmen"
   aria: "Kontotyp"
@@ -2660,3 +2660,18 @@ entraide:
 # Matériel et évènements déclarés à l'école, côté asso (assets/js/bureau.js, SQL 57). do_note remplace celle de « bureau ».
 demarches: {"s_materiel": "Material", "s_declaration": "Anmelden", "dm_vide": "Kein Material angefragt.", "dm_nouveau": "Material anfragen", "dm_retrait": "Abholung", "dm_retour": "Rückgabe", "dm_libre": "%n verfügbar", "dm_envoyer": "An die Schule senden", "dm_err_vide": "Wähle mindestens einen Gegenstand.", "dm_err_date": "Wähle künftige Termine, das Ende nach dem Beginn.", "dm_limite": "Zu viele Anfragen heute. Versuche es morgen wieder.", "dm_rendue": "Zurückgegeben", "de_vide": "Keine Veranstaltung angemeldet.", "de_nouveau": "Veranstaltung anmelden", "de_debut": "Beginn", "de_fin": "Ende", "de_lieu": "Ort", "de_alcool": "Es gibt Alkohol", "de_ext": "Offen für Personen außerhalb der Schule", "de_secu": "Geplante Sicherheit", "de_secu_ex": "Sanitäter, Sicherheitsdienst, Shuttles", "de_resp": "Verantwortliche Person vor Ort", "de_tel": "Ihre Telefonnummer", "de_err": "Gib Ort, Personenzahl, verantwortliche Person und deren Telefonnummer an.", "do_note": "Nur das Vereinsteam kann diese Dokumente öffnen. Die Schule sieht nur, ob sie vorhanden sind, und ihr Datum. Alles bleibt nach der Übergabe."}
 presentation: {"carte_titre": "Die Seite in einer Minute", "carte_texte": "Timothée führt dich herum.", "titre": "Entdecke Impact ESTP in einer Minute", "revoir": "Vorstellung erneut ansehen", "fermer": "Schließen", "plus_tard": "Später", "mention_ia": "KI-Avatar von Timothée de Varax, mit seiner Zustimmung erstellt. Untertitel verfügbar.", "a_venir": "Das Video kommt in Kürze."}
+
+# Page Alumni (23 déc. 2026) : _includes/pages/alumni.html. « v » = valeur reçue par mail, toujours en français.
+alumni:
+  intro: "Drei Wege, den Studierenden der ESTP zu helfen."
+  reseau: "Veranstaltungen und Absolventennetzwerk finden Sie auf der Website von ESTP Alumni."
+  bouton: "Zu ESTP Alumni"
+  choix_titre: "Sie möchten"
+  choix:
+    - { v: "Inviter des élèves", t: "Studierende einladen", s: "Zu einem Vortrag, einer Besichtigung oder einem Essen." }
+    - { v: "Proposer un stage ou un emploi", t: "Ein Praktikum oder eine Stelle anbieten", s: "Wir prüfen das Angebot und veröffentlichen es dann." }
+    - { v: "Échanger 20 minutes avec un élève", t: "Mit Studierenden sprechen", s: "20 Minuten, per Telefon oder Video." }
+  promo: "Abschlussjahrgang"
+  promo_exemple: "TP 2015"
+  entreprise: "Unternehmen (optional)"
+  message: "Ihre Nachricht"

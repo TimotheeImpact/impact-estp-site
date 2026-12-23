@@ -25,7 +25,7 @@ Your answers to the home page questions and the salary barometer: shown only as 
 
 If you run a club: your role, its documents, its accounts, its room and equipment requests, and the events declared to the school, with the name and phone number of the person in charge.
 
-Without an account: what you write in our forms (internship talent pool, team application, contact, newsletter).
+Without an account: what you write in our forms (internship talent pool, team application, contact, alumni, newsletter).
 
 We use this data to run the app, reply to you and suggest internships. We use it with your consent, which you can withdraw at any time. We never sell it.
 

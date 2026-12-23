@@ -141,7 +141,7 @@
       if (e) {
         var dt = new Date(e.debut + 'T00:00:00');
         carte('ajd-evt', (fCourt ? fCourt.format(dt) : e.debut) + ' · ' + txt('evenement'), (e.titre && (e.titre[langue] || e.titre.fr)) || '', e.ville || '',
-          bloc.getAttribute('data-evts-page') + '#' + e.id);
+          bloc.getAttribute('data-evts-page') + '#evt-' + e.id);
       }
       bloc.hidden = !cartes.children.length;
     });

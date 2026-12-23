@@ -24,7 +24,7 @@ Deine Antworten auf die Fragen der Startseite und im Gehaltsbarometer: nur als S
 
 Wenn du einen Verein leitest: deine Rolle, seine Dokumente, seine Kasse, seine Raum- und Materialanfragen und die bei der Hochschule angemeldeten Veranstaltungen, mit Name und Telefonnummer der verantwortlichen Person.
 
-Ohne Konto: was du in unsere Formulare schreibst (Talentpool, Bewerbung fürs Team, Kontakt, Newsletter).
+Ohne Konto: was du in unsere Formulare schreibst (Talentpool, Bewerbung fürs Team, Kontakt, Alumni, Newsletter).
 
 Mit diesen Daten betreiben wir die App, antworten dir und schlagen dir Praktika vor. Wir nutzen sie mit deiner Einwilligung, die du jederzeit widerrufen kannst. Wir verkaufen sie nie.
 

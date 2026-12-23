@@ -181,7 +181,7 @@
           // Forums entreprises et job datings : leur propre couleur et leur calendrier dans « Voir » (Timo 22 déc).
           debut: d, fin: ajoute(d, 1), journee: true, impact: true, forum: e.type === 'forum-etudiant' || e.type === 'job-dating', vais: !!vais[e.id],
           titre: (e.titre && (e.titre[langue] || e.titre.fr)) || '', lieu: [e.lieu, e.ville].filter(Boolean).join(', '), ville: e.ville || '',
-          lien: page + '#' + e.id
+          lien: page + '#evt-' + e.id
         };
       }).filter(Boolean);
     });
@@ -812,7 +812,7 @@
       g.appendChild(el('span', 'ae-coin'));
       jours.forEach(function (j) {
         var c = el('div', 'ae-journee'), l = (parJour[cleJour(j)] || []).filter(function (x) { return x.journee; });
-        l.slice(0, 2).forEach(function (x) { var t = titreDe(x, 'ae-jt ' + type(x)); t.title = x.titre; c.appendChild(t); });
+        l.slice(0, 2).forEach(function (x) { var t = titreDe(x, 'ae-jt ' + type(x)); t.title = x.titre; if (orgaDe(x)) t.insertBefore(el('b', 'ae-jo', orgaDe(x)), t.firstChild); c.appendChild(t); });
         if (l.length > 2) { var p = el('button', 'ae-plus', txt('plus').replace('%n', l.length - 2)); p.type = 'button'; p.addEventListener('click', function () { allerA(j); }); c.appendChild(p); }
         g.appendChild(c);
       });

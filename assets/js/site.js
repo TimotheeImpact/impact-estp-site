@@ -477,7 +477,7 @@
     for (var d = cible.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
       if (!d.open) { d.open = true; ouvert = true; }
     }
-    if (ouvert) cible.scrollIntoView({ block: cible.classList.contains('job') ? 'center' : 'start' });
+    if (ouvert) cible.scrollIntoView({ block: cible.classList.contains('job') || cible.classList.contains('evt') ? 'center' : 'start' });
   };
   ouvrirDepuisAdresse();
   window.addEventListener('hashchange', ouvrirDepuisAdresse);
@@ -1056,7 +1056,24 @@
     var nAVenir = agenda.querySelectorAll('.evt:not(.evt-passe)').length;
     var pastille = document.querySelector('#rdv-secteur .fold-n');
     if (pastille) pastille.textContent = nAVenir;
-    if (cibleEvt && cibleEvt.classList.contains('evt')) cibleEvt.scrollIntoView({ block: 'center' });
+    // Arrivée sur un évènement précis (accueil, agenda) : on y reste pendant que l'agenda se remplit au-dessus (Timo, 23 déc. 2026).
+    if (cibleEvt && cibleEvt.classList.contains('evt')) {
+      var pli = cibleEvt.closest('details');
+      if (pli) pli.open = true;
+      var allerEvt = function () { cibleEvt.scrollIntoView({ block: 'center', behavior: 'instant' }); };
+      allerEvt();
+      if (window.ResizeObserver) {
+        var suiviEvt = new ResizeObserver(allerEvt);
+        var gestes = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+        var lacher = function () {
+          suiviEvt.disconnect();
+          gestes.forEach(function (g) { window.removeEventListener(g, lacher); });
+        };
+        gestes.forEach(function (g) { window.addEventListener(g, lacher, { passive: true }); });
+        suiviEvt.observe(document.body);
+        setTimeout(lacher, 6000);
+      }
+    }
   }
 
   // Bouton « Apple, Outlook (.ics) » : fichier d'agenda créé dans le navigateur
@@ -1183,7 +1200,7 @@
     stuSelects.forEach(function (sel) { sel.addEventListener('change', stuMaj); });
   }
 
-  // Connexion : choix Élève / Asso / Entreprise (Mon profil). « Asso » : après la connexion, on ouvre la gestion de l'asso.
+  // Connexion (Mon profil) : retour, une fois connecté, sur la page d'où l'on venait.
   // La page voulue est gardée 30 minutes (le temps de recevoir le mail ou le code).
   var CLE_APRES = 'impact-apres-connexion';
   var apres = null;
@@ -1198,36 +1215,20 @@
     if (!a) return;
     try { window.localStorage.setItem(CLE_APRES, JSON.stringify({ u: window.location.pathname + (a.getAttribute('data-retour') === 'agenda' ? '#agenda-relier' : ''), t: Date.now() })); } catch (e) { /* rien */ }
   });
-  var types = document.getElementById('c-types');
-  if (types) {
-    var boutonsTypes = types.querySelectorAll('button[data-type]');
-    var choisirType = function (type) {
-      boutonsTypes.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-type') === type ? 'true' : 'false'); });
-    };
-    if (apres && /\/assos\/(gerer|rejoindre)\//.test(apres.u)) choisirType('asso');
-    else { try { if (window.localStorage.getItem('impact-type-compte') === 'alumni') choisirType('alumni'); } catch (e) { /* rien */ } }
-    boutonsTypes.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var type = b.getAttribute('data-type');
-        choisirType(type);
-        // Compte Alumni : un compte élève dont l'année est « Alumni » (préremplie dans Mon profil, assets/js/compte.js).
-        try { if (type === 'alumni') window.localStorage.setItem('impact-type-compte', 'alumni'); else window.localStorage.removeItem('impact-type-compte'); } catch (e) { /* rien */ }
-        try {
-          // Arrivé depuis le lien privé d'une asso : on garde ce lien (sinon « Tu ne gères aucune asso », 21 déc. 2026).
-          if (type === 'asso' && apres && /\/assos\/(gerer|rejoindre|fiche)\//.test(apres.u)) {
-            apres.t = Date.now();
-            window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
-          } else if (type === 'asso') {
-            apres = { u: (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[langue] || '') + '/assos/gerer/', t: Date.now() };
-            window.localStorage.setItem(CLE_APRES, JSON.stringify(apres));
-          } else {
-            apres = null;
-            window.localStorage.removeItem(CLE_APRES);
-          }
-        } catch (e) { /* rien */ }
-        surveiller();
-      });
-    });
+  // Compte administration (Timo, 23 déc. 2026) : proposé seulement en venant de /administration/ (?espace=administration), jamais aux autres.
+  var blocAdmin = document.getElementById('c-admin');
+  if (blocAdmin) {
+    var parAdmin = /[?&]espace=administration(?:&|$)/.test(window.location.search);
+    if (parAdmin && !(apres && /^\/administration\//.test(apres.u))) {
+      apres = { u: '/administration/', t: Date.now() };
+      try { window.localStorage.setItem(CLE_APRES, JSON.stringify(apres)); } catch (e) { /* rien */ }
+    }
+    if (parAdmin) {
+      blocAdmin.hidden = false;
+      document.getElementById('c-tete-label').textContent = 'Administration';
+      document.getElementById('c-tete-titre').textContent = 'Votre compte';
+      ['#c-types', '.compte-aide', '#c-asso-note'].forEach(function (x) { var n = document.querySelector('#c-form-connexion ' + x); if (n) n.hidden = true; });
+    }
   }
   var connecte = function () {
     try { var s = JSON.parse(window.localStorage.getItem('sb-unongkmijrgveiwumrmt-auth-token') || 'null'); return !!(s && s.access_token); } catch (e) { return false; }
@@ -1239,8 +1240,8 @@
     var aller = function () {
       clearInterval(minuteurApres);
       // Seulement une page interne connue (pas d'adresse lue telle quelle).
-      // Pages permises : gestion ou fiche d'une asso, liste des assos, agenda, fiche d'une entreprise.
-      var m = /^\/((?:en|it|de|es|pt|tr|sq|hi|pl)\/)?(assos\/(?:gerer|fiche|rejoindre)\/|assos\/|evenements\/|entreprises\/[a-z0-9-]{1,80}\/)(\?(?:id|c)=[A-Za-z0-9-]{1,60})?(#agenda-relier)?$/.exec(apres.u);
+      // Pages permises : administration, gestion ou fiche d'une asso, liste des assos, agenda, fiche d'une entreprise.
+      var m = /^\/((?:en|it|de|es|pt|tr|sq|hi|pl)\/)?(administration\/(?:[a-z]{1,20}\/)?|assos\/(?:gerer|fiche|rejoindre)\/|assos\/|evenements\/|entreprises\/[a-z0-9-]{1,80}\/)(\?(?:id|c)=[A-Za-z0-9-]{1,60})?(#agenda-relier)?$/.exec(apres.u);
       try { window.localStorage.removeItem(CLE_APRES); } catch (e) { /* rien */ }
       if (!m) return;
       window.location.replace('/' + ({ 'en/': 'en/', 'it/': 'it/', 'de/': 'de/', 'es/': 'es/', 'pt/': 'pt/', 'tr/': 'tr/', 'sq/': 'sq/', 'hi/': 'hi/', 'pl/': 'pl/' }[m[1]] || '') + m[2].replace(/[^a-z0-9\/-]/g, '') + (m[3] ? m[3].replace(/[^?=A-Za-z0-9-]/g, '') : '') + (m[4] ? '#agenda-relier' : ''));

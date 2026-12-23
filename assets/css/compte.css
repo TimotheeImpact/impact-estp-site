@@ -384,15 +384,16 @@ a.bienvenue-item:hover { border-color: var(--brand); transform: translateX(2px);
 
 html:not(.a-compte) .assos-creer { display: none; }
 
-.types-compte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 6px; }
+.types-compte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 6px; }
 
-.types-compte button,
+.types-compte span,
 .types-compte a { all: unset; cursor: pointer; text-align: center; padding: 8px 6px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); }
 
-.types-compte [aria-pressed="true"] { background: var(--cta-bg); color: var(--cta-fg); }
+.types-compte [aria-current="true"] { background: var(--cta-bg); color: var(--cta-fg); }
 
-.types-compte button:focus-visible,
 .types-compte a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.compte-admin p { margin: 0 0 6px; }
 
 @keyframes jeu-entree { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 

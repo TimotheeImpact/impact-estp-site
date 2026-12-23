@@ -129,7 +129,7 @@
   // Ouvre une page d'outil : session, puis droit sur l'outil, puis la page.
   function ouvrir(racine, outil, suite) {
     var nom = OUTILS[outil][1];
-    if (!session()) { message(racine, nom, 'Connectez-vous avec le compte qui a reçu un accès.', ['Se connecter', '/mon-profil/']); return; }
+    if (!session()) { message(racine, nom, 'Connectez-vous avec le compte qui a reçu un accès.', ['Se connecter', '/mon-profil/?espace=administration']); return; }
     rpc('admin_mes_outils').then(function (r) {
       var o = r && r.outils && Object.prototype.hasOwnProperty.call(r.outils, outil) ? r.outils[outil] : null;
       memoriser(r);

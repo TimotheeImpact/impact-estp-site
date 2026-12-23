@@ -846,7 +846,7 @@
     t.style.left = Math.min(window.innerWidth - 270, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 16) + 'px';
   });
 
-  if (!session()) { message('Administration', 'Connectez-vous avec le compte qui a reçu un accès.', ['Se connecter', '/mon-profil/']); return; }
+  if (!session()) { message('Administration', 'Connectez-vous avec le compte qui a reçu un accès.', ['Se connecter', '/mon-profil/?espace=administration']); return; }
   message('Administration', 'Chargement…');
   rpc('admin_role', {}).then(function (r) {
     ROLE = r || null;

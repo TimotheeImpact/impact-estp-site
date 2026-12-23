@@ -234,6 +234,10 @@ async function relance() {
       // Les comptes entreprises n'ont pas de profil élève : on ne les relance pas.
       const { data: ent } = await sb.from('entreprises_comptes').select('id').eq('id', u.id).maybeSingle();
       if (ent) continue;
+      // Équipes de l'école (partie Administration) : pas de profil élève à compléter.
+      const { data: adr } = await sb.from('admin_roles').select('user_id').eq('user_id', u.id).limit(1);
+      const { data: add } = await sb.from('admin_demandes').select('user_id').eq('user_id', u.id).limit(1);
+      if (adr?.length || add?.length) continue;
       const complet = e && e.prenom && e.nom && e.presentation && e.cv_nom;
       if (complet) continue;
       if (!(await reserver(`relance:${u.id}`, u.id))) continue;
