@@ -738,6 +738,20 @@ profil:
   creer: खाता बनाओ
   attente: "<b>तब तक</b> टैलेंट पूल में अपनी प्रोफ़ाइल छोड़ो: यह तुम्हारे भावी खाते में आ जाएगी।"
 compte:
+  perso:
+    bouton: "अपना बनाओ"
+    decor: "तुम्हारी सजावट"
+    effet: "जब तुम क्लिक करो"
+    aucun: "कोई नहीं"
+    chateau: "क़िला"
+    chantier: "निर्माण स्थल"
+    montagne: "पहाड़"
+    mer: "समुद्र"
+    espace: "अंतरिक्ष"
+    eclair: "बिजली"
+    etoile: "तारे"
+    confetti: "कंफ़ेटी"
+    flocon: "बर्फ़ के फाहे"
   bv_fermer: बंद करो
   label: सदस्य क्षेत्र
   titre: तुम्हारा Impact खाता

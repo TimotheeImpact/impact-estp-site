@@ -738,6 +738,20 @@ profil:
   creer: Krijo një llogari
   attente: "<b>Ndërkohë</b>, lër profilin në grupin e talenteve: do të kalojë në llogarinë tënde të ardhshme."
 compte:
+  perso:
+    bouton: "Personalizo"
+    decor: "Sfondi yt"
+    effet: "Kur klikon"
+    aucun: "Asnjë"
+    chateau: "Kështjellë"
+    chantier: "Kantier"
+    montagne: "Mal"
+    mer: "Det"
+    espace: "Hapësirë"
+    eclair: "Vetëtima"
+    etoile: "Yje"
+    confetti: "Konfeti"
+    flocon: "Flokë bore"
   bv_fermer: Mbyll
   label: Hapësira e anëtarëve
   titre: Llogaria jote Impact

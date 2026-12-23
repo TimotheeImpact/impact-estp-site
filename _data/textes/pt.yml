@@ -738,6 +738,20 @@ profil:
   creer: Criar uma conta
   attente: "<b>Entretanto</b>, deixa o teu perfil na bolsa de talentos: será transferido para a tua futura conta."
 compte:
+  perso:
+    bouton: "Personalizar"
+    decor: "O teu cenário"
+    effet: "Quando clicas"
+    aucun: "Nenhum"
+    chateau: "Castelo"
+    chantier: "Obra"
+    montagne: "Montanha"
+    mer: "Mar"
+    espace: "Espaço"
+    eclair: "Relâmpagos"
+    etoile: "Estrelas"
+    confetti: "Confetes"
+    flocon: "Flocos de neve"
   bv_fermer: Fechar
   label: Área de membros
   titre: A tua conta Impact

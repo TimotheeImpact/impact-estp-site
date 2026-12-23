@@ -535,3 +535,93 @@ a.assos-chip { display: inline-block; text-decoration: none; font-family: var(--
 
 /* Visiteur sans compte : le formulaire de connexion seul (Timo, 23 déc. 2026) */
 .compte-connexion { max-width: 620px; }
+
+/* ---------- Personnaliser son profil : décor et effet au clic (assets/js/profil-style.js, 23 déc. 2026) ---------- */
+.page-head:has(#mp-perso:not([hidden])) { position: relative; padding-right: 0; }
+
+.mp-perso-btn { position: absolute; right: 0; top: 28px; }
+
+.mp-perso-btn[hidden] { display: none; }
+
+[data-decor="chateau"] { --ciel: #cfe6f2; background-image: url("../img/decors/chateau.svg"); }
+
+[data-decor="chantier"] { --ciel: #dcebf2; background-image: url("../img/decors/chantier.svg"); }
+
+[data-decor="montagne"] { --ciel: #d5e7f3; background-image: url("../img/decors/montagne.svg"); }
+
+[data-decor="mer"] { --ciel: #d3edf6; background-image: url("../img/decors/mer.svg"); }
+
+[data-decor="espace"] { --ciel: #142036; background-image: url("../img/decors/espace.svg"); }
+
+[data-theme="sombre"] [data-decor]:not([data-decor="espace"]) { --ciel: #16323f; }
+
+.page-head[data-decor] { box-sizing: border-box; min-height: 190px; margin-top: 16px; padding: 18px 20px 116px; border: 0; border-radius: var(--radius-lg); background-color: var(--ciel); background-position: bottom center; background-repeat: repeat-x; background-size: auto 110px; }
+
+.noel .page-head[data-decor] { margin-top: 34px; }
+
+.page-head[data-decor] .mp-perso-btn { right: 16px; top: 18px; background: var(--sheet); }
+
+.page-head[data-decor="espace"] h1,
+.page-head[data-decor="espace"] .label { color: #fff; }
+
+.compte:has(#c-espace:not([hidden])) { margin-top: 0; }
+
+.page-head[data-decor] ~ .compte { padding-top: 16px; }
+
+.mp-perso { display: grid; gap: 18px; margin-bottom: 16px; }
+
+.mp-perso[hidden] { display: none; }
+
+.mp-perso fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.mp-perso legend { padding: 0; margin-bottom: 10px; font-family: var(--font-display); font-weight: 700; }
+
+.mp-choix { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+
+.mp-choix-effets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.mp-choix-1 { position: relative; display: grid; gap: 6px; padding: 6px 6px 8px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--paper); text-align: center; font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; line-height: 1.25; cursor: pointer; }
+
+.mp-choix-effets .mp-choix-1 { padding: 8px 16px; border-radius: 999px; }
+
+.mp-choix-1:hover { border-color: var(--ink-soft); }
+
+.mp-choix-1:has(:checked) { border-color: var(--leaf); background: var(--leaf-tint); }
+
+.mp-choix-1:has(:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.mp-choix-1 input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+.mp-vignette { height: 58px; border-radius: 8px; background-color: var(--ciel, var(--sheet)); background-position: bottom center; background-repeat: no-repeat; background-size: auto 52px; }
+
+.mp-vignette[data-decor=""] { border: 1px dashed var(--line); box-sizing: border-box; }
+
+@media (max-width: 700px) {
+  .page-head[data-decor] { min-height: 170px; padding: 14px 14px 104px; background-size: auto 98px; }
+  .page-head:has(#mp-perso:not([hidden])) h1 { padding-right: 56px; overflow-wrap: anywhere; }
+  .btn.mp-perso-btn { top: 14px; width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .mp-perso-btn::before { margin: 0; font-size: 1rem; }
+  .page-head[data-decor] .mp-perso-btn { right: 12px; top: 10px; }
+  .mp-choix { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mp-choix-effets { display: flex; }
+}
+
+.mp-eclair { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; animation: mp-eclair 0.5s ease-out forwards; }
+
+.mp-eclair polyline { fill: none; stroke: #ffd43b; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+
+.mp-eclair .fin { stroke-width: 2; }
+
+.mp-eclair .halo { stroke: rgba(255, 212, 59, 0.35); stroke-width: 12; }
+
+@keyframes mp-eclair { 0% { opacity: 0; } 12%, 45% { opacity: 1; } 100% { opacity: 0; } }
+
+.mp-grain { position: fixed; z-index: 60; width: 9px; height: 9px; margin: -5px 0 0 -5px; pointer-events: none; animation: mp-grain 0.9s cubic-bezier(0.15, 0.7, 0.4, 1) forwards; }
+
+.mp-grain-etoile, .mp-grain-flocon { width: auto; height: auto; margin: -10px 0 0 -8px; font: 18px/1 var(--font-display); color: #f0b429; }
+
+.mp-grain-flocon { color: #58a9d6; }
+
+.mp-grain-confetti { height: 6px; border-radius: 1px; }
+
+@keyframes mp-grain { from { transform: translate(0, 0) rotate(0); opacity: 1; } 65% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--tour)); opacity: 0; } }

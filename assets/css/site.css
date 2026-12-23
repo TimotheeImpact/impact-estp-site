@@ -2421,6 +2421,7 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .pi-recommencer { --pi: url("../img/pictos/recommencer.svg"); }
 .pi-sortir { --pi: url("../img/pictos/sortir.svg"); }
 .pi-stylo { --pi: url("../img/pictos/stylo.svg"); }
+.pi-pinceau { --pi: url("../img/pictos/pinceau.svg"); }
 .pi-suivant { --pi: url("../img/pictos/suivant.svg"); }
 .pi-tableau { --pi: url("../img/pictos/tableau.svg"); }
 .pi-telecharger { --pi: url("../img/pictos/telecharger.svg"); }
@@ -2467,3 +2468,20 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
   .en-appli .hero-side { width: 100%; max-width: 620px; justify-self: center; }
   .en-appli .assistant:not(.bulle-as), .en-appli .compte-connexion { margin-inline: auto; }
 }
+
+/* ---------- Noël (Timo, 23 déc. 2026) : classe « noel » posée par debut.js du 1er décembre au 3 janvier ---------- */
+.noel .top::before,
+.noel .top::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 100%; height: 28px; background: url("../img/decors/noel-guirlande.svg") repeat-x top left / 240px 28px; pointer-events: none; }
+.noel .top::before { background-image: url("../img/decors/noel-halos.svg"); animation: noel-lueur 3.2s ease-in-out infinite; }
+@keyframes noel-lueur { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.noel .bande { background-image: url("../img/decors/noel-neige.svg"); background-size: 240px 120px; animation: noel-neige 14s linear infinite; }
+@keyframes noel-neige { from { background-position: 0 0; } to { background-position: 60px 120px; } }
+.noel body:not(.plein-ecran) .top { margin-bottom: 14px; }
+.noel .top .brand { position: relative; }
+.noel .top .brand::after { content: ""; position: absolute; left: calc(100% + 4px); bottom: 1px; width: 26px; height: 37px; background: url("../img/decors/noel-sapin.svg") no-repeat center / contain; pointer-events: none; }
+.noel .bulle-q > summary { position: relative; }
+.noel .bulle-q > summary::before { content: ""; position: absolute; left: -7px; top: -13px; width: 34px; height: 26px; transform: rotate(-14deg); background: url("../img/decors/noel-bonnet.svg") no-repeat center / contain; pointer-events: none; }
+.noel body:not(.plein-ecran) main::after { content: ""; display: block; height: 100px; margin-top: 40px; background: url("../img/decors/noel-sapins.svg") repeat-x bottom center / 720px 100px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); pointer-events: none; }
+@media (min-width: 700px) { .noel.en-appli .bande { background-image: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .noel .top::before, .noel .bande { animation: none; } }
+@media print { .noel .top::before, .noel .top::after, .noel main::after { display: none; } }

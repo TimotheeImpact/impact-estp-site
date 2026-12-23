@@ -672,6 +672,20 @@ profil:
 
 # Mon profil : comptes élèves (lot 1, Supabase, assets/js/compte.js)
 compte:
+  perso:
+    bouton: "Personnaliser"
+    decor: "Ton décor"
+    effet: "Quand tu cliques"
+    aucun: "Aucun"
+    chateau: "Château fort"
+    chantier: "Chantier"
+    montagne: "Montagne"
+    mer: "Mer"
+    espace: "Espace"
+    eclair: "Éclairs"
+    etoile: "Étoiles"
+    confetti: "Confettis"
+    flocon: "Flocons"
   bv_fermer: "Fermer"
   label: Espace membre
   titre: Ton compte Impact

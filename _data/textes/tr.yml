@@ -738,6 +738,20 @@ profil:
   creer: Hesap oluştur
   attente: "<b>Bu arada</b> profilini yetenek havuzuna bırak: gelecekteki hesabına aktarılacak."
 compte:
+  perso:
+    bouton: "Kişiselleştir"
+    decor: "Arka planın"
+    effet: "Tıkladığında"
+    aucun: "Yok"
+    chateau: "Kale"
+    chantier: "Şantiye"
+    montagne: "Dağ"
+    mer: "Deniz"
+    espace: "Uzay"
+    eclair: "Şimşekler"
+    etoile: "Yıldızlar"
+    confetti: "Konfeti"
+    flocon: "Kar taneleri"
   bv_fermer: Kapat
   label: Üye alanı
   titre: Impact hesabın

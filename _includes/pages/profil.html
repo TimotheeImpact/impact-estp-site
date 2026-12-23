@@ -11,6 +11,8 @@
   {%- if site.comptes_ouverts %}
   <p class="label" id="c-tete-label">{{ c.label }}</p>
   <h1 id="c-tete-titre">{{ c.titre }}</h1>
+  {%- comment -%} Décor et effet au clic, choisis par l'élève connecté (assets/js/profil-style.js) {%- endcomment %}
+  <button type="button" class="btn small pi pi-pinceau mp-perso-btn" id="mp-perso" aria-expanded="false" aria-controls="mp-perso-panneau" hidden>{{ c.perso.bouton }}</button>
   {%- else %}
   <p class="label" id="c-tete-label">{{ t.profil.label }}</p>
   <h1 id="c-tete-titre">{{ t.profil.titre }}</h1>
@@ -108,6 +110,26 @@
   {%- endcomment %}
   {%- assign o = c.onglets %}
   <div class="compte-espace" id="c-espace" hidden>
+    <div class="mp-carte mp-perso" id="mp-perso-panneau" hidden>
+      <fieldset>
+        <legend>{{ c.perso.decor }}</legend>
+        <div class="mp-choix">
+          {%- assign _decors = ",chateau,chantier,montagne,mer,espace" | split: "," %}
+          {%- for d in _decors %}{% assign _k = d %}{% if d == "" %}{% assign _k = "aucun" %}{% endif %}
+          <label class="mp-choix-1"><input type="radio" name="mp-decor" value="{{ d }}"{% if d == "" %} checked{% endif %}><span class="mp-vignette" data-decor="{{ d }}" aria-hidden="true"></span><span>{{ c.perso[_k] }}</span></label>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{{ c.perso.effet }}</legend>
+        <div class="mp-choix mp-choix-effets">
+          {%- assign _effets = ",eclair,etoile,confetti,flocon" | split: "," %}
+          {%- for d in _effets %}{% assign _k = d %}{% if d == "" %}{% assign _k = "aucun" %}{% endif %}
+          <label class="mp-choix-1"><input type="radio" name="mp-effet" value="{{ d }}"{% if d == "" %} checked{% endif %}><span>{{ c.perso[_k] }}</span></label>
+          {%- endfor %}
+        </div>
+      </fieldset>
+    </div>
     <div class="mp-onglets" role="tablist" aria-label="{{ c.nav_aria }}">
       <button type="button" role="tab" id="mp-o-accueil" data-onglet="accueil" aria-controls="mp-accueil" aria-selected="true">{{ o.accueil }}</button>
       <button type="button" role="tab" id="mp-o-stages" data-onglet="stages" aria-controls="mp-stages" aria-selected="false" tabindex="-1">{{ o.stages }}</button>
