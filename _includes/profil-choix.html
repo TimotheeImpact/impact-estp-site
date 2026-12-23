@@ -1,0 +1,13 @@
+{%- comment -%}
+  Un choix du panneau « Personnaliser » de Mon profil. type : decor ou effet. choix : « nom » ou « nom:points:100 » / « nom:evts:3 ».
+  Verrouillé, il mène là où on le débloque : Parcours pour les points, Associations pour les évènements.
+{%- endcomment -%}
+{%- assign _x = include.choix | split: ":" -%}
+{%- assign _n = _x[0] | default: "" -%}
+{%- assign _k = _n -%}{%- if _n == "" -%}{%- assign _k = "aucun" -%}{%- endif -%}
+{%- if _x[1] == "points" -%}{%- assign _cond = c.perso.points_n | replace: "%n", _x[2] -%}{%- assign _ou = "/parcours/" -%}
+{%- elsif _x[2] == "1" -%}{%- assign _cond = c.perso.evts_1 -%}{%- assign _ou = "/assos/" -%}
+{%- elsif _x[1] -%}{%- assign _cond = c.perso.evts_n | replace: "%n", _x[2] -%}{%- assign _ou = "/assos/" -%}{%- endif -%}
+          <label class="mp-choix-1"{% if _x[1] %} data-verrou="{{ _x[1] }}" data-seuil="{{ _x[2] }}"{% endif %}><input type="radio" name="mp-{{ include.type }}" value="{{ _n }}"{% if _n == "" %} checked{% endif %}{% if _x[1] %} disabled{% endif %}>
+            {%- if include.type == "decor" %}<span class="mp-vignette" data-decor="{{ _n }}" aria-hidden="true"></span>{% endif %}<span>{{ c.perso[_k] }}</span>
+            {%- if _x[1] %}<a class="mp-verrou" href="{{ page.prefixe | default: "" | append: _ou | relative_url }}" aria-label="{{ c.perso[_k] | escape }} : {{ _cond | escape }}"><span class="mp-cond">{{ _cond }}</span></a>{% endif %}</label>

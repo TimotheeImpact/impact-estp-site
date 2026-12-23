@@ -9,8 +9,8 @@
   var panneau = document.getElementById('mp-perso-panneau');
   if (!tete || !bouton || !panneau) return;
 
-  var DECORS = ['', 'chateau', 'chantier', 'montagne', 'mer', 'espace'];
-  var EFFETS = ['', 'eclair', 'etoile', 'confetti', 'flocon'];
+  var DECORS = ['', 'chateau', 'chantier', 'montagne', 'mer', 'espace', 'pont', 'ville', 'festival'];
+  var EFFETS = ['', 'eclair', 'etoile', 'confetti', 'flocon', 'artifice'];
   var style = { decor: '', effet: '' };
   var connecte = false;
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,6 +28,44 @@
     connecte = true;
     bouton.hidden = false;
     appliquer();
+  });
+
+  /* ---------- Décors à débloquer (Timo, 23 déc. 2026) ----------
+     Points de Parcours et jeux, évènements passés où l'élève avait un billet : compte.js envoie « impact:acquis ».
+     Les XP gardés sur l'appareil comptent aussi, pour un élève sans pseudo de classement. */
+  var VUS = 'impact-decors-vus';
+  var xpLocal = function () {
+    var n = 0;
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (/^impact-parcours-/.test(k)) n += Number((JSON.parse(window.localStorage.getItem(k)) || {}).xp) || 0;
+      }
+    } catch (e) { /* rien */ }
+    return n;
+  };
+  document.addEventListener('impact:acquis', function (e) {
+    var d = e.detail || {};
+    var acquis = { points: Math.max(Number(d.points) || 0, xpLocal()), evts: Number(d.evts) || 0 };
+    var vus = [];
+    try { vus = JSON.parse(window.localStorage.getItem(VUS) || '[]') || []; } catch (x) { vus = []; }
+    var neufs = [];
+    panneau.querySelectorAll('[data-verrou]').forEach(function (l) {
+      var i = l.querySelector('input');
+      // Un décor déjà porté reste ouvert, même si le compte ne répond pas.
+      var ouvert = acquis[l.getAttribute('data-verrou')] >= Number(l.getAttribute('data-seuil')) || i.value === style.decor || i.value === style.effet;
+      i.disabled = !ouvert;
+      l.classList.toggle('ouvert', ouvert);
+      if (ouvert && vus.indexOf(i.value) < 0) neufs.push(i.value);
+    });
+    if (!neufs.length) return;
+    bouton.classList.add('nouveau');
+    bouton.title = panneau.getAttribute('data-nouveau') || '';
+    bouton.addEventListener('click', function () {
+      bouton.classList.remove('nouveau');
+      bouton.removeAttribute('title');
+      try { window.localStorage.setItem(VUS, JSON.stringify(vus.concat(neufs))); } catch (x) { /* rien */ }
+    }, { once: true });
   });
 
   bouton.addEventListener('click', function () {
@@ -96,9 +134,9 @@
       s.style.setProperty('left', x + 'px');
       s.style.setProperty('top', y + 'px');
       s.style.setProperty('--dx', (Math.cos(angle) * force).toFixed(0) + 'px');
-      s.style.setProperty('--dy', (Math.sin(angle) * force + (nom === 'etoile' ? 0 : 46)).toFixed(0) + 'px');
+      s.style.setProperty('--dy', (Math.sin(angle) * force + (nom === 'etoile' || nom === 'artifice' ? 0 : 46)).toFixed(0) + 'px');
       s.style.setProperty('--tour', hasard(-260, 260).toFixed(0) + 'deg');
-      if (nom === 'confetti') s.style.setProperty('background-color', COULEURS[i % COULEURS.length]);
+      if (nom === 'confetti' || nom === 'artifice') s.style.setProperty('background-color', COULEURS[i % COULEURS.length]);
       document.body.appendChild(s);
       retirer(s, 950);
     }
@@ -108,7 +146,12 @@
     if (!connecte || !style.effet || calme) return;
     if (style.effet === 'eclair') eclair(x, y);
     else if (style.effet === 'etoile') pluie(x, y, 'etoile', '★', 9);
-    else if (style.effet === 'flocon') pluie(x, y, 'flocon', '❄\uFE0E', 9);
+    else if (style.effet === 'artifice') {
+      // Trois gerbes, l'une après l'autre, autour du doigt.
+      [[0, 0], [-46, -58], [50, -40]].forEach(function (d, k) {
+        window.setTimeout(function () { pluie(x + d[0], y + d[1], 'artifice', '', 14); }, k * 170);
+      });
+    } else if (style.effet === 'flocon') pluie(x, y, 'flocon', '❄\uFE0E', 9);
     else pluie(x, y, 'confetti', '', 16);
   };
 

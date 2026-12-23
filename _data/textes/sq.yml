@@ -28,7 +28,7 @@ commun:
   univers:
     aria: "Dy anët e Impact ESTP"
     media: "Media"
-    appli: "Aplikacioni i studentëve"
+    appli: "Aplikacioni"
     admin: "Administrata"
     appli_reserve: "Vetëm për studentët e ESTP"
     admin_reserve: "Vetëm për llogaritë e autorizuara"
@@ -755,6 +755,14 @@ compte:
     etoile: "Yje"
     confetti: "Konfeti"
     flocon: "Flokë bore"
+    pont: "Urë"
+    ville: "Qyteti natën"
+    festival: "Festival"
+    artifice: "Fishekzjarrë"
+    points_n: "%n pikë"
+    evts_1: "1 aktivitet"
+    evts_n: "%n aktivitete"
+    nouveau: "U zhbllokua një dekor i ri"
   bv_fermer: Mbyll
   label: Hapësira e anëtarëve
   titre: Llogaria jote Impact
@@ -2032,6 +2040,10 @@ barre_appli:
     g_passer: Kapërce
     g_suivant: Tjetra
     g_plus_tard: Më vonë
+    a_titre: "Zgjidh tre klube"
+    a_texte: "Aktivitetet e tyre vijnë në kalendarin tënd."
+    a_fini: "U krye"
+    a_erreur: "Nuk funksionoi. Provo përsëri."
     g_fin: Ec
     g1_t: Përshëndetje, jam Bâti!
     g1_d: Të tregoj përreth në 30 sekonda.

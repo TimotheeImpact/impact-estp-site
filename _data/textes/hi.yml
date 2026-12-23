@@ -28,7 +28,7 @@ commun:
   univers:
     aria: "Impact ESTP के दो हिस्से"
     media: "मीडिया"
-    appli: "छात्र ऐप"
+    appli: "ऐप"
     admin: "प्रशासन"
     appli_reserve: "सिर्फ़ ESTP के छात्रों के लिए"
     admin_reserve: "सिर्फ़ अधिकृत खातों के लिए"
@@ -755,6 +755,14 @@ compte:
     etoile: "तारे"
     confetti: "कंफ़ेटी"
     flocon: "बर्फ़ के फाहे"
+    pont: "पुल"
+    ville: "रात का शहर"
+    festival: "उत्सव"
+    artifice: "आतिशबाज़ी"
+    points_n: "%n अंक"
+    evts_1: "1 कार्यक्रम"
+    evts_n: "%n कार्यक्रम"
+    nouveau: "नया दृश्य खुला"
   bv_fermer: बंद करो
   label: सदस्य क्षेत्र
   titre: तुम्हारा Impact खाता
@@ -2032,6 +2040,10 @@ barre_appli:
     g_passer: छोड़ो
     g_suivant: अगला
     g_plus_tard: बाद में
+    a_titre: "तीन क्लब चुनो"
+    a_texte: "उनके कार्यक्रम तुम्हारे कैलेंडर में आएँगे।"
+    a_fini: "हो गया"
+    a_erreur: "काम नहीं हुआ। फिर से कोशिश करो।"
     g_fin: चलो
     g1_t: नमस्ते, मैं Bâti हूँ!
     g1_d: 30 सेकंड में तुम्हें सब दिखाता हूँ।

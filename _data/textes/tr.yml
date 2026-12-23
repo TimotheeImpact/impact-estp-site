@@ -28,7 +28,7 @@ commun:
   univers:
     aria: "Impact ESTP'nin iki yönü"
     media: "Medya"
-    appli: "Öğrenci uygulaması"
+    appli: "Uygulama"
     admin: "Yönetim"
     appli_reserve: "Yalnızca ESTP öğrencileri için"
     admin_reserve: "Yalnızca yetkili hesaplar için"
@@ -755,6 +755,14 @@ compte:
     etoile: "Yıldızlar"
     confetti: "Konfeti"
     flocon: "Kar taneleri"
+    pont: "Köprü"
+    ville: "Gece şehir"
+    festival: "Festival"
+    artifice: "Havai fişek"
+    points_n: "%n puan"
+    evts_1: "1 etkinlik"
+    evts_n: "%n etkinlik"
+    nouveau: "Yeni dekor açıldı"
   bv_fermer: Kapat
   label: Üye alanı
   titre: Impact hesabın
@@ -2032,6 +2040,10 @@ barre_appli:
     g_passer: Geç
     g_suivant: Sonraki
     g_plus_tard: Sonra
+    a_titre: "Üç kulüp seç"
+    a_texte: "Etkinlikleri takvimine gelir."
+    a_fini: "Tamam"
+    a_erreur: "Olmadı. Tekrar dene."
     g_fin: Hadi
     g1_t: Merhaba, ben Bâti!
     g1_d: 30 saniyede sana etrafı göstereyim.
