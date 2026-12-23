@@ -40,6 +40,17 @@
     try { var c = JSON.parse(window.localStorage.getItem('impact-cursus') || 'null'); return c && /^[a-z0-9-]{1,20}$/.test(c.cursus) ? c.cursus : ''; } catch (e) { return ''; }
   };
   window.ImpactPoints = {
+    // Une partie finie, avec ou sans compte (supabase/58-agenda-perso-et-visiteurs.sql) : seul le nombre est gardé.
+    partie: function (jeu, gagne) {
+      if (!cfg.url || !cfg.cle) return Promise.resolve();
+      return jeton().then(function (s) {
+        return fetch(cfg.url + '/rest/v1/rpc/jeu_compter', {
+          method: 'POST', keepalive: true,
+          headers: { apikey: cfg.cle, Authorization: 'Bearer ' + (s ? s.access_token : cfg.cle), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_jeu: jeu, p_gagne: !!gagne })
+        });
+      }).then(function () { /* compté */ }, function () { /* hors connexion */ });
+    },
     connecte: function () { return !!session(); },
     ajouter: function (source, points) {
       if (!(points > 0)) return Promise.resolve(0);

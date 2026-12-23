@@ -183,7 +183,7 @@ accueil:
   presse_texte: një artikull për të kuptuar kantieret dhe energjinë që ndërtojnë të nesërmen, shkruar nga studentë inxhinierie.
   presse_tous: Të gjithë artikujt
   presse_decouvrir: Zbulo artikujt tanë
-  presse_bientot: 'Artikulli i parë më %date%: shpjegime, profesione, debate dhe vazhdimi i intervistave tona.'
+  presse_bientot: 'Artikulli i parë në %date%: shpjegime, profesione, debate dhe vazhdimi i intervistave tona.'
   presse_bientot_sans_date: 'Redaksia po përgatit artikullin e parë: shpjegime, profesione, debate dhe vazhdimi i intervistave tona.'
   portes_label: Me Impact
   portes_titre: Tre mënyra për t'u bashkuar
@@ -541,7 +541,7 @@ presse:
   rubrique: Section
   rubrique_aria: Filtro sipas rubrikës
   toutes: Të gjitha
-  vide: Artikulli i parë del më %date%.
+  vide: Artikulli i parë del në %date%.
   vide_sans_date: 'Redaksia po përgatit artikullin e parë, me një qëllim: një artikull i ri çdo muaj.'
   formats_label: Artikujt tanë
   formats_titre: Katër lloje artikujsh
@@ -1240,8 +1240,8 @@ partenaires:
   rdv: "Cakto një telefonatë"
   pourquoi:
     - "Të të shohin ata që rekruton"
-    - "Një video e dobishme gjithë vitin"
-    - "Kandidatë të prezantuar me pëlqimin e tyre"
+    - "Dukshmëri gjatë gjithë vitit"
+    - "Qasje në një grup talentesh"
   chiffres_aria: "Impact ESTP në shifra"
   formats_titre: "Formatet tona"
   confiance_titre: "Punojnë me ne"
@@ -1801,7 +1801,23 @@ agenda:
   applis_titre: Aplikacionet e shkollës
   applis_note: 'Impact nuk i zëvendëson këto aplikacione: të çon te ato.'
   ouvrir: Hap
+  relier_cours: "Lidh mësimet e mia"
+  a_titre: "Titulli"
+  a_date: "Data"
+  a_debut: "Fillimi"
+  a_fin: "Mbarimi"
+  a_journee: "Gjithë ditën"
+  a_hebdo: "Çdo javë"
+  a_lieu: "Vendi (opsional)"
+  a_enregistrer: "Ruaj"
+  a_supprimer: "Fshi"
   js:
+    ajouter: "Shto një ngjarje"
+    nouvel: "Ngjarje e re"
+    modifier: "Ndrysho ngjarjen"
+    champs_manquants: "Mungon titulli, data ose ora."
+    partiel: "Provim"
+    evaluation: "Vlerësim"
     forum: "Panair"
     entrainement: "Stërvitje"
     match: "Ndeshje"

@@ -15,13 +15,13 @@ The association {{ site.association }} (SIREN {{ site.siren }}, registered offic
 
 Your account: email, first name, last name, school, campus, year, specialisation and what you are looking for. Your LinkedIn, introduction and CV, if you add them.
 
-Your calendar: the link to your timetable and to your personal calendar, if you connect them.
+Your calendar: the link to your timetable and to your personal calendar, if you connect them, and the events you add. Only you can see them.
 
 Your activity: clubs and companies you follow, sign-ups and tickets, learning paths and games, settings and notifications.
 
 What you post: messages, comments, housing ads, notes and past papers, internship reviews, questions.
 
-Your answers to the home page questions and the salary barometer: shown only as statistics, without your name. We may present the home page ones to companies.
+Your answers to the home page questions and the salary barometer: shown only as statistics, without your name. We may present the home page ones to companies. Without an account too: a random number on your device stops us counting you twice, and a fingerprint of your connection, erased the next day, limits abuse.
 
 If you run a club: your role, its documents, its accounts, its room and equipment requests, and the events declared to the school, with the name and phone number of the person in charge.
 
