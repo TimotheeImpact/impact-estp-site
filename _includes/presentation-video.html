@@ -17,12 +17,13 @@
   <button class="pv-bulle-fermer" type="button" aria-label="{{ t.presentation.plus_tard }}" data-presentation-non><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="{{ t.presentation.titre }}" hidden{% if page.presentation_test %} data-test{% endif %}
-  data-src="{{ _pv_v }}.mp4" data-src-vertical="{{ _pv_v }}-vertical.mp4"
-  data-poster="{{ '/assets/img/presentation.jpg' | relative_url }}" data-poster-vertical="{{ '/assets/img/presentation-vertical.jpg' | relative_url }}"
   data-revoir="{{ t.presentation.revoir }}">
   <div class="pv-boite">
     <button class="pv-fermer" type="button" aria-label="{{ t.presentation.fermer }}" data-presentation-fermer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    {%- comment -%} Le navigateur choisit la vidéo verticale sur un téléphone tenu droit (attribut media). {%- endcomment %}
     <video class="pv-video" controls playsinline preload="none">
+      <source src="{{ _pv_v }}-vertical.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
+      <source src="{{ _pv_v }}.mp4" type="video/mp4">
       <track kind="subtitles" src="{{ _pv_v }}.vtt" srclang="{{ _pv_l }}" label="{{ _pv_l | upcase }}">
     </video>
     <p class="pv-mention">{{ t.presentation.mention_ia }}</p>

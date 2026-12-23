@@ -23,13 +23,8 @@
   };
   var ouvrir = function () {
     bulle.hidden = true;
-    var v = vertical();
-    var src = v ? fond.getAttribute('data-src-vertical') : fond.getAttribute('data-src');
-    if (video.getAttribute('src') !== src) {
-      video.setAttribute('src', src);
-      video.setAttribute('poster', v ? fond.getAttribute('data-poster-vertical') : fond.getAttribute('data-poster'));
-    }
-    fond.classList.toggle('pv-vertical', v);
+    // La vidéo (verticale ou 16:9) est choisie par le navigateur grâce à l'attribut media des <source>.
+    fond.classList.toggle('pv-vertical', vertical());
     avant = document.activeElement;
     fond.hidden = false;
     document.body.classList.add('pv-ouvert');
