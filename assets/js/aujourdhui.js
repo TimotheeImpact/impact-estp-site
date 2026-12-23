@@ -52,6 +52,7 @@
   var fmt = function (o) { try { return new Intl.DateTimeFormat(langue, o); } catch (e) { return null; } };
   var fHeure = fmt({ hour: '2-digit', minute: '2-digit' });
   var fJour = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
+  var fProche = fmt({ weekday: 'short', day: 'numeric', month: 'short' });
   var fCourt = fmt({ day: 'numeric', month: 'short' });
   var heure = function (d) { return fHeure ? fHeure.format(d) : d.toTimeString().slice(0, 5); };
   var cap = function (s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
@@ -105,7 +106,7 @@
           else if (cle(proch.debut) === cle(maintenant)) {
             var min = Math.round((proch.debut - maintenant) / 60000);
             q = min < 60 ? txt('dans_min').replace('%n', min) : txt('a').replace('%h', heure(proch.debut));
-          } else q = cap(fJour ? fJour.format(proch.debut) : '') + ', ' + heure(proch.debut);
+          } else q = cap(fProche ? fProche.format(proch.debut) : '') + ', ' + heure(proch.debut);
           carte('ajd-cours ' + teinte(proch.titre), q, proch.titre, proch.lieu);
         }
         var restants = duJour.filter(function (x) { return x.fin > maintenant; });
@@ -139,7 +140,7 @@
       var e = evts.filter(function (x) { return new Date(x.debut + 'T00:00:00') >= auj && dansZone(x.ville); }).sort(function (a, b) { return a.debut < b.debut ? -1 : 1; })[0];
       if (e) {
         var dt = new Date(e.debut + 'T00:00:00');
-        carte('ajd-evt', txt('evenement') + ' · ' + (fCourt ? fCourt.format(dt) : e.debut), (e.titre && (e.titre[langue] || e.titre.fr)) || '', e.ville || '',
+        carte('ajd-evt', (fCourt ? fCourt.format(dt) : e.debut) + ' · ' + txt('evenement'), (e.titre && (e.titre[langue] || e.titre.fr)) || '', e.ville || '',
           bloc.getAttribute('data-evts-page') + '#' + e.id);
       }
       bloc.hidden = !cartes.children.length;
