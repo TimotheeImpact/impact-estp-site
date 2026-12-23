@@ -28,9 +28,10 @@ commun:
   univers:
     aria: "Impact ESTP'nin iki yönü"
     media: "Medya"
-    media_sous: "Röportajlar, podcast, basın"
     appli: "Öğrenci uygulaması"
-    appli_sous: "Takvim, kulüpler, stajlar"
+    admin: "Yönetim"
+    appli_reserve: "Yalnızca ESTP öğrencileri için"
+    admin_reserve: "Yalnızca yetkili hesaplar için"
   mon_profil: Profilim
   menu: Menü
   menu_fermer: Menüyü kapat
@@ -1764,6 +1765,9 @@ agenda:
   cal_assos: Takip edilenler
   cal_autres: Diğer kulüpler
   cal_sport: "Spor"
+  puce_assos: "Kulüpler"
+  puce_forums: "Fuarlar"
+  a_venir: "Yaklaşanlar"
   cals_aria: Takvimler
   zone_titre: Yakındaki etkinlikler
   reglages: Takvim ayarları
@@ -1807,6 +1811,8 @@ agenda:
     rien_semaine: Bu hafta planlanmış bir şey yok.
     vue_jour: Bir gün göster
     vue_semaine: Tüm haftayı göster
+    affichage: "Görünüm"
+    plan: "Kampüs planında göster"
     membres: Üyelere özel
     nouveau: Yeni
     annule: İptal edildi
@@ -1825,6 +1831,15 @@ agenda:
     aujourdhui: bugün
     demain: yarın
     journee: Tüm gün
+    jusqua: "bitiş %h"
+    un_cours: "1 ders"
+    n_cours: "%n ders"
+    un_exam: "1 sınav"
+    n_exam: "%n sınav"
+    un_evt: "1 etkinlik"
+    n_evt: "%n etkinlik"
+    et: "ve"
+    rien: "Planlanmış bir şey yok."
     jy_vais: Katılıyorum
     prochain: 'Sırada: %h, %t'
     demain_a: Yarın %h itibarıyla
@@ -2512,6 +2527,17 @@ calendrier: {"ajouter": "Takvimime ekle", "google": "Google Takvim", "outlook": 
 assistant: {"label": "Asistan", "titre": "Sorunu sor", "intro": "Eğitim, ders programı, stajlar, etkinlikler: Asistan cevabı senin için okulun ve Impact'in bilgilerinde arar.", "ferme_titre": "Sadece öğrenciler için", "ferme_texte": "Asistanla konuşmak için Impact hesabınla giriş yap.", "ferme_btn": "Giriş yap", "ecole_texte": "Asistan öğrencilere ayrılmış bilgileri okur: önce Profilim'de okul e-posta adresini onayla.", "placeholder": "Sorunu yaz…", "envoyer": "Gönder", "nouvelle": "Yeni sohbet", "suggestions": ["Bir sonraki dersim ne zaman?", "Nasıl staj bulurum?", "Bu hafta hangi etkinlikler var?", "Öğrenci işlerinde kime ulaşmalıyım?"], "avertissement": "Cevaplar okulun ve Impact'in bilgilerine dayanarak bir yapay zekâ (Claude) tarafından yazılır: hata yapabilir, son söz öğrenci işlerinindir. Mesajların saklanmaz.", "moi": "Sen", "bot": "Asistan", "reflechit": "Asistan arıyor…", "restant": "Bugün %n% soru hakkın kaldı.", "e_plafond": "Bugünkü tüm sorularını sordun. Yarın tekrar gel ya da «Bir sorun mu var?» balonuyla ekibe yaz.", "e_config": "Asistan henüz hazır değil. «Bir sorun mu var?» balonuyla ekibe yaz.", "e_occupe": "Asistan şu an çok yoğun. Bir dakika sonra tekrar dene.", "e_ia": "Olmadı. Birazdan tekrar dene.", "e_refus": "Bu soruya cevap veremem. «Bir sorun mu var?» balonuyla ekibe yaz.", "bulle_lien": "Ya da hemen Asistana sor →", "equipe": "Ekibe yaz", "micro": "Konuş", "ecoute": "Dinliyorum…", "fermer": "Kapat", "dicter": "Dikte için klavyedeki mikrofona dokun", "liens": "Bağlantılar (%n)", "acc_oui": "Kabul ediyorum", "acc_retirer": "Onayımı geri çek", "acc_avant": "Kabul ediyorum: ", "acc_lien": "gizlilik politikası", "acc_apres": ". Sorularımı Anthropic'in yapay zekâsı Claude işler."}
 
 parcours:
+  puce_matieres: "Derslerim"
+  puce_entreprises: "Şirketler"
+  du_jour: "Bugün, 5 dakika"
+  du_jour_fait: "Bugünlük tamam"
+  encore: "Bir tane daha"
+  raison_partiel: "Sınav: {d}"
+  raison_cours: "Sonraki ders: {d}"
+  n_sur: "{n}/{t}"
+  a_commencer: "başlanmadı"
+  fini: "bitti"
+  prepa_partiel: "Sınav için"
   reserve_texte: "Derslerini tekrar etmek ve yolları tamamlamak için @estp.fr adresini doğrula. Şirket yolları herkese açık kalır."
   titre: "Yollar"
   jeux: "Oyunlar"

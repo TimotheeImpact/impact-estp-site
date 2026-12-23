@@ -1,6 +1,6 @@
 /* Onglet Parcours de l'appli, façon Duolingo (Timo, 16 et 17 déc. 2026).
-   - Accueil de l'onglet : « Mes cours » (l'élève choisit son année et son cursus, voit les matières par semestre,
-     touche une matière pour lancer son parcours) et « Parcours entreprises ».
+   - Accueil de l'onglet (Timo, 23 déc.) : une seule leçon à faire aujourd'hui, choisie selon le prochain partiel ou le prochain
+     cours de l'agenda, puis « Mes matières » et leurs leçons. Une puce en haut pour passer aux parcours entreprises.
    - Le pilote MAF (cache: true) reste caché : il ne s'ouvre qu'avec le lien secret /parcours/?test=<CODE>
      (le téléphone s'en souvient). ?test=fin le retire.
    - Un parcours : carte avec modules en chemin, XP, niveaux, badges. Chaque module = suite d'étapes plein écran
@@ -13,7 +13,6 @@
   var CODE = 'maf-pilote-27';
   var ACCES = 'impact-parcours-test';
   var CURSUS = 'impact-cursus';
-  var SEM = 'impact-cursus-semestre';
   var lireLs = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
   var ecrireLs = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* rien */ } };
   var oublierLs = function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* rien */ } };
@@ -41,10 +40,11 @@
   var visible = function (s) { var x = SLUG_OK.test(s) && tous[s]; return !!(x && x.modules && x.titre && (!x.cache || acces)); };
   // Liens relatifs à la page de l'onglet (/parcours/, /en/parcours/…) : « ./ » pour l'accueil de l'onglet, « ?p= » pour un parcours.
   var ici = './';
-  // Deux espaces (Timo, 20 déc.) : académique (cours, partiels, classement) et entreprise. ?vue=academique / ?vue=entreprise
-  // Puis, dans l'académique, deux moitiés d'écran : partiels et cours (Timo, 20 déc.). Le classement a son bouton.
-  var VUES = { academique: '?vue=academique', entreprise: '?vue=entreprise', partiels: '?vue=partiels', cours: '?vue=cours', classement: '?vue=classement' };
+  // Anciennes adresses gardées : ?vue=academique, ?vue=partiels et ?vue=cours ouvrent « Mes matières ».
+  var VUES = { academique: '?vue=cours', partiels: '?vue=cours', cours: '?vue=cours', entreprise: '?vue=entreprise', classement: '?vue=classement' };
   var vue = Object.prototype.hasOwnProperty.call(VUES, params.get('vue') || '') ? params.get('vue') : '';
+  if (vue === 'academique' || vue === 'partiels') vue = 'cours';
+  var depuisAccueil = false; // une leçon lancée depuis l'accueil y revient
   var estAcademique = function (x) { return x && (x.type === 'cours' || x.type === 'partiel'); };
   var lienParcours = function (s) { var m = /^([a-z0-9-]{1,60})$/.exec(String(s)); return m ? '?p=' + encodeURIComponent(m[1]) : './'; };
   var titrePage = document.title;
@@ -61,8 +61,9 @@
     return x;
   };
   var prog = null;
-  // Partiels : filtres (matière, niveau) et dernier parcours ouvert (bulle « Reprendre »).
+  // Partiels : filtres (matière, niveau) et dernier parcours ouvert (repris par la leçon du jour).
   var FILTRES = 'impact-partiel-filtres';
+  var DU_JOUR = 'impact-parcours-jour'; // jour de la dernière leçon terminée
   var DERNIER = 'impact-parcours-dernier';
   var filtres = (function () { try { return JSON.parse(lireLs(FILTRES) || 'null') || {}; } catch (e) { return {}; } })();
   var garderFiltres = function () { ecrireLs(FILTRES, JSON.stringify(filtres)); };
@@ -131,82 +132,186 @@
     });
     zone.appendChild(liste);
   };
-  var mesCours = function (zone, choix) {
-    var C = cursusData[choix.cursus];
+  /* ---------- L'agenda gardé sur l'appareil (agenda.js) : prochain cours et prochain partiel de chaque matière ---------- */
+  var langue = document.documentElement.lang || 'fr';
+  var fmt = function (o) { try { return new Intl.DateTimeFormat(langue, o); } catch (e) { return new Intl.DateTimeFormat('fr', o); } };
+  var fHeure = fmt({ hour: '2-digit', minute: '2-digit' }), fJour = fmt({ weekday: 'long' }), fDate = fmt({ day: 'numeric', month: 'short' });
+  var minuit = function (d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+  var dansJours = function (d) { return Math.round((minuit(d) - minuit(new Date())) / 864e5); };
+  var quand = function (d) {
+    var n = dansJours(d);
+    if (n <= 0) return fHeure.format(d);
+    if (n === 1) { try { return new Intl.RelativeTimeFormat(langue, { numeric: 'auto' }).format(1, 'day') + ', ' + fHeure.format(d); } catch (e) { /* rien */ } }
+    return n < 7 ? fJour.format(d) + ', ' + fHeure.format(d) : fDate.format(d);
+  };
+  var VIDES = /^(and|the|for|other|with|des|les|une|dans|pour|avec|cm|td|tp|ed|cours|class|lecture|exam|examen|partiel|ds|final|midterm|principles|principes|introduction|project|projects|projet|structures?)$/;
+  var EVAL = /\b(exam(en)?s?|[ée]valuations?|partiels?|ds|contr[ôo]les?|soutenances?|rattrapages?|midterm|assessment)\b/i;
+  var mots = function (t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(function (x) { return x.length > 2 && !VIDES.test(x); });
+  };
+  var lireCours = function () {
+    try {
+      var c = JSON.parse(lireLs('impact-agenda-cours') || 'null');
+      var l = (c && c.d && c.d.evenements) || [], t = Date.now();
+      return l.map(function (e) { return { d: new Date(e.debut), titre: String(e.titre || ''), mots: mots(e.titre) }; })
+        .filter(function (e) { return e.d.getTime() > t && e.mots.length; }).sort(function (a, b) { return a.d - b.d; });
+    } catch (e) { return []; }
+  };
+  // Un cours de l'agenda va avec une matière quand la plupart de ses mots s'y retrouvent (« TD - Geotechnics »).
+  var pourMatiere = function (cours, m) {
+    var ref = mots(m.titre + ' ' + m.id);
+    return cours.filter(function (c) { return c.mots.filter(function (x) { return ref.indexOf(x) !== -1; }).length / c.mots.length >= 0.6; });
+  };
+
+  /* ---------- Mes matières ---------- */
+  // Les leçons d'une matière : le cours, puis la préparation du partiel.
+  var lecons = function (m) {
+    var l = [];
+    ['cours-' + m.id, 'partiel-' + m.id].forEach(function (s) {
+      if (!visible(s)) return;
+      var pr = lireProg(s);
+      tous[s].modules.forEach(function (x) { l.push({ slug: s, partiel: tous[s].type === 'partiel', mod: x, fait: !!pr.fait[x.id] }); });
+    });
+    return l;
+  };
+  var matieresDe = function (choix) {
+    var C = cursusData[choix.cursus], cours = lireCours();
+    var S = (C.semestres || []).filter(function (x) { return x.id === C.semestre_actuel; })[0] || (C.semestres || [])[0] || { matieres: [] };
+    return S.matieres.map(function (m) {
+      var l = lecons(m), dates = pourMatiere(cours, m);
+      return {
+        id: m.id, titre: m.titre, lecons: l, faites: l.filter(function (x) { return x.fait; }).length,
+        cours: dates.filter(function (c) { return !EVAL.test(c.titre); })[0] || null,
+        partiel: dates.filter(function (c) { return EVAL.test(c.titre); })[0] || null
+      };
+    });
+  };
+  // La leçon du jour : un partiel dans les trois semaines, sinon le prochain cours, sinon là où l'élève s'était arrêté.
+  var duJour = function (liste) {
+    var l = liste.filter(function (m) { return m.faites < m.lecons.length; });
+    if (!l.length) return null;
+    var par = function (k, max) {
+      return l.filter(function (m) { return m[k] && dansJours(m[k].d) <= max; }).sort(function (a, b) { return a[k].d - b[k].d; })[0];
+    };
+    var x = par('partiel', 21), raison = '';
+    if (x) raison = tx('raison_partiel', { d: quand(x.partiel.d) });
+    else if ((x = par('cours', 7))) raison = tx('raison_cours', { d: quand(x.cours.d) });
+    else {
+      var dernier = String(lireLs(DERNIER) || '').replace(/^(cours|partiel)-/, '');
+      x = l.filter(function (m) { return m.id === dernier; })[0] || l.filter(function (m) { return m.faites; })[0] || l[0];
+    }
+    var reste = x.lecons.filter(function (y) { return !y.fait; });
+    // Partiel proche : d'abord les leçons de partiel.
+    return { m: x, l: (raison && x.partiel && dansJours(x.partiel.d) <= 21 && reste.filter(function (y) { return y.partiel; })[0]) || reste[0], raison: raison };
+  };
+  var lancer = function (l) {
+    P = tous[l.slug];
+    prog = lireProg(P.slug);
+    ecrireLs(DERNIER, P.slug);
+    depuisAccueil = true;
+    lecon(l.mod);
+  };
+  var aujourdhui = function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  var carteDuJour = function (j) {
+    var fait = lireLs(DU_JOUR) === aujourdhui();
+    var c = mk('section', 'pc-jour' + (fait ? ' pc-jour-fait' : ''));
+    var t = mk('div', 'pc-jour-mots');
+    t.appendChild(mk('p', 'pc-jour-l', tx(fait ? 'du_jour_fait' : 'du_jour')));
+    t.appendChild(mk('h2', 'pc-jour-t', j.l.mod.titre));
+    t.appendChild(mk('p', 'pc-jour-s', [j.m.titre, j.raison].filter(Boolean).join(' · ')));
+    c.appendChild(t);
+    var b = bouton('pc-jour-b', tx(fait ? 'encore' : 'commencer'));
+    b.addEventListener('click', function () { lancer(j.l); });
+    c.appendChild(b);
+    return c;
+  };
+  var large = window.matchMedia('(min-width: 860px)');
+  var ouverte = null; // matière dont on voit les leçons
+  var mesMatieres = function (zone, choix) {
+    var C = cursusData[choix.cursus], liste = matieresDe(choix);
+    var prets = liste.filter(function (m) { return m.lecons.length; }), attente = liste.filter(function (m) { return !m.lecons.length; });
+    var j = duJour(prets);
+    if (j) zone.appendChild(carteDuJour(j));
     var tete = mk('div', 'pc-cursus');
-    tete.appendChild(mk('span', 'pc-classe', C.classe + ' · ' + C.nom));
+    tete.appendChild(mk('h2', 'pc-soustitre', tx('puce_matieres')));
+    tete.appendChild(mk('span', 'pc-classe', C.classe));
     var ch = bouton('pc-changer', tx('changer'));
     ch.addEventListener('click', function () { oublierLs(CURSUS); accueil(); });
     tete.appendChild(ch);
     zone.appendChild(tete);
-    var sems = C.semestres || [];
-    var semId = lireLs(SEM);
-    if (!sems.some(function (x) { return x.id === semId; })) semId = C.semestre_actuel || (sems[0] && sems[0].id);
-    var onglets = mk('div', 'pc-puces pc-semestres');
-    var grille = mk('div', 'pc-matieres');
-    var montrer = function (id) {
-      semId = id; ecrireLs(SEM, id);
-      Array.prototype.forEach.call(onglets.children, function (b) { b.setAttribute('aria-pressed', String(b._id === id)); });
-      grille.replaceChildren();
-      var S = sems.filter(function (x) { return x.id === id; })[0];
-      if (!S) return;
-      var slugDe = function (m) { return visible('cours-' + m.id) ? 'cours-' + m.id : visible('partiel-' + m.id) ? 'partiel-' + m.id : ''; };
-      var prets = S.matieres.filter(function (m) { return slugDe(m); });
-      var plusTard = S.matieres.filter(function (m) { return !slugDe(m); });
-      if (!S.matieres.length) grille.appendChild(mk('p', 'pc-vide', tx('semestre_vide')));
-      prets.forEach(function (m) { grille.appendChild(carteMini(slugDe(m), m.emoji, m.titre, '')); });
-      plusTard.forEach(function (m) {
-        var d = mk('div', 'pc-matiere bientot');
-        d.appendChild(mk('span', 'pc-m-emoji', m.emoji));
-        var mots = mk('span', 'pc-m-mots');
-        mots.appendChild(mk('span', 'pc-m-titre', m.titre));
-        d.appendChild(mots);
-        d.appendChild(mk('span', 'pc-m-compte', tx('bientot')));
-        grille.appendChild(d);
+    var deux = mk('div', 'pc-duo'), ul = mk('ul', 'pc-liste'), fil = mk('section', 'pc-fil');
+    var lignes = {};
+    // Les partiels qui arrivent en premier, puis l'ordre du programme.
+    prets.sort(function (a, b) { return (a.partiel ? a.partiel.d.getTime() : 9e15) - (b.partiel ? b.partiel.d.getTime() : 9e15); });
+    var placer = function () {
+      Object.keys(lignes).forEach(function (id) { lignes[id].b.setAttribute('aria-expanded', String(id === ouverte)); });
+      fil.hidden = !lignes[ouverte];
+      if (fil.hidden) return;
+      if (large.matches) deux.appendChild(fil); else lignes[ouverte].li.appendChild(fil);
+      fil.replaceChildren();
+      var m = lignes[ouverte].m, suivante = m.lecons.filter(function (x) { return !x.fait; })[0], n = 0;
+      if (large.matches) fil.appendChild(mk('h3', 'pc-soustitre', m.titre));
+      [false, true].forEach(function (part) {
+        var l = m.lecons.filter(function (x) { return x.partiel === part; });
+        if (!l.length) return;
+        if (part) fil.appendChild(mk('p', 'pc-fil-p', tx('prepa_partiel')));
+        var ol = mk('ol', 'pc-fil-l');
+        l.forEach(function (x) {
+          n++;
+          var li = mk('li', x.fait ? 'fait' : x === suivante ? 'actuel' : '');
+          var b = bouton('pc-fil-b');
+          b.appendChild(mk('span', 'pc-fil-r', x.fait ? '✓' : x === suivante ? '▶' : String(n)));
+          b.appendChild(mk('span', 'pc-fil-t', x.mod.titre));
+          if (x.fait) b.setAttribute('aria-label', x.mod.titre + ' ' + tx('termine'));
+          b.addEventListener('click', function () { lancer(x); });
+          li.appendChild(b);
+          ol.appendChild(li);
+        });
+        fil.appendChild(ol);
       });
     };
-    sems.forEach(function (x) {
-      var b = bouton('pc-puce', x.id);
-      b._id = x.id;
-      b.addEventListener('click', function () { montrer(x.id); });
-      onglets.appendChild(b);
+    prets.forEach(function (m) {
+      var li = mk('li'), b = bouton('pc-mat');
+      b.appendChild(mk('span', 'pc-mat-t', m.titre));
+      var fini = m.faites === m.lecons.length;
+      b.appendChild(m.partiel && !fini ? mk('span', 'pc-mat-e pc-mat-partiel', tx('raison_partiel', { d: dansJours(m.partiel.d) < 7 ? quand(m.partiel.d) : fDate.format(m.partiel.d) }))
+        : mk('span', 'pc-mat-e', fini ? tx('fini') : m.faites ? tx('n_sur', { n: m.faites, t: m.lecons.length }) : tx('a_commencer')));
+      var barre = mk('span', 'pc-barre'), r = mk('span');
+      r.style.width = Math.round(m.faites / m.lecons.length * 100) + '%';
+      barre.appendChild(r);
+      b.appendChild(barre);
+      b.addEventListener('click', function () { ouverte = ouverte === m.id && !large.matches ? null : m.id; placer(); });
+      li.appendChild(b);
+      ul.appendChild(li);
+      lignes[m.id] = { li: li, b: b, m: m };
     });
-    zone.appendChild(onglets);
-    zone.appendChild(grille);
-    if (semId) montrer(semId);
+    if (!prets.length) zone.appendChild(mk('p', 'pc-vide', tx('bientot_cursus')));
+    var gauche = mk('div');
+    gauche.appendChild(ul);
+    if (listePartiels(choix).length) {
+      var eb = bouton('pc-mat pc-examen');
+      eb.appendChild(mk('span', 'pc-mat-t', tx('examen_blanc')));
+      eb.appendChild(mk('span', 'pc-mat-s', tx('examen_d')));
+      eb.addEventListener('click', function () { examenBlanc(choix); });
+      gauche.appendChild(eb);
+    }
+    if (attente.length) {
+      var d = mk('details', 'pc-attente');
+      d.appendChild(mk('summary', '', tx('bientot') + ' (' + attente.length + ')'));
+      var ua = mk('ul');
+      attente.forEach(function (m) { ua.appendChild(mk('li', '', m.titre)); });
+      d.appendChild(ua);
+      gauche.appendChild(d);
+    }
+    deux.appendChild(gauche);
+    zone.appendChild(deux);
+    if (!lignes[ouverte]) ouverte = large.matches && prets.length ? (j ? j.m.id : prets[0].id) : null;
+    placer();
+    surLargeur = function () { if (deux.isConnected) { if (!ouverte && large.matches && prets.length) ouverte = prets[0].id; placer(); } };
   };
-  var choixSelect = function (cls, options, val, fn) {
-    var sel = mk('select', cls);
-    options.forEach(function (o) { var op = mk('option', '', o[1]); op.value = o[0]; sel.appendChild(op); });
-    sel.value = val;
-    sel.addEventListener('change', function () { fn(sel.value); });
-    return sel;
-  };
+  var surLargeur = null;
+  if (large.addEventListener) large.addEventListener('change', function () { if (surLargeur) surLargeur(); });
   var listePartiels = function (choix) { return choix ? Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'partiel' && tous[s].cursus === choix.cursus; }) : []; };
-  var partiels = function (sec, choix) {
-    var liste = listePartiels(choix);
-    if (!liste.length) return;
-    var C = cursusData[choix.cursus];
-    var info = {};
-    (C.semestres || []).forEach(function (S) { S.matieres.forEach(function (m) { info[m.id] = m; }); });
-    var g = mk('div', 'pc-matieres');
-    var dessiner = function () {
-      g.replaceChildren();
-      liste.filter(function (s) { return !filtres.matiere || tous[s].matiere === filtres.matiere; }).forEach(function (s) {
-        var x = tous[s], m = info[x.matiere] || {};
-        var a = (x.annales || []).join(' · ');
-        g.appendChild(carteMini(s, m.emoji || (x.badge_final && x.badge_final.emoji) || '📝', m.titre || x.titre, a ? tx('annales', { a: a }) : ''));
-      });
-    };
-    var barre = mk('div', 'pc-filtres');
-    var mats = [['', tx('toutes_matieres')]].concat(liste.map(function (s) { var m = info[tous[s].matiere] || {}; return [tous[s].matiere, m.titre || tous[s].titre]; }));
-    if (!mats.some(function (o) { return o[0] === filtres.matiere; })) filtres.matiere = '';
-    barre.appendChild(choixSelect('pc-filtre', mats, filtres.matiere || '', function (v) { filtres.matiere = v; garderFiltres(); dessiner(); }));
-    barre.appendChild(choixSelect('pc-filtre', [['0', tx('niveau_tous')], ['1', tx('niveau1')], ['2', tx('niveau2')]], String(Number(filtres.niveau) || 0), function (v) { filtres.niveau = Number(v); garderFiltres(); dessiner(); }));
-    sec.appendChild(barre);
-    sec.appendChild(g);
-    dessiner();
-  };
   // Classement : podium par pseudo, mon cursus ou tous ; points des parcours et des jeux.
   var classement = function (zone, choix) {
     var IP = window.ImpactPoints;
@@ -255,57 +360,46 @@
     var charger = function () { IP.top(tousCursus || !choix ? '' : choix.cursus).then(dessiner); };
     charger();
   };
-  var reprendre = function () {
-    var s = lireLs(DERNIER) || '';
-    if (!visible(s)) return;
-    var x = tous[s], pr = lireProg(s);
-    if (nbFaitsDe(x, pr) >= parNiveau(x).length) return;
-    var a = mk('a', 'pc-reprendre');
-    a.href = lienParcours(s);
-    a.appendChild(mk('span', 'pc-reprendre-ico', '▶'));
-    var mots = mk('span', 'pc-reprendre-mots');
-    mots.appendChild(mk('span', 'pc-reprendre-t', tx('reprendre')));
-    mots.appendChild(mk('span', 'pc-reprendre-n', x.titre));
-    a.appendChild(mots);
-    var faits = nbFaitsDe(x, pr), total = parNiveau(x).length;
-    a.appendChild(mk('span', 'pc-reprendre-ou', faits + '/' + total));
-    racine.appendChild(a);
-  };
-  var enTete = function (titre, retour, outil) {
-    var ret = mk('a', 'pc-retour', '← ' + (retour === VUES.academique ? tx('academiques') : tx('retour')));
-    ret.href = retour;
+  var enTete = function (titre) {
+    var ret = mk('a', 'pc-retour', '← ' + tx('retour'));
+    ret.href = VUES.cours;
     racine.appendChild(ret);
+    racine.appendChild(mk('h1', 'pc-accueil-t', titre));
+  };
+  // Le haut de l'onglet : titre, « Mes matières » ou « Entreprises », jeux et classement.
+  var haut = function (active) {
     var t = mk('div', 'pc-vue-tete');
-    t.appendChild(mk('h1', 'pc-accueil-t', titre));
-    if (outil) t.appendChild(outil);
+    t.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
+    var p = mk('div', 'pc-choix');
+    p.setAttribute('role', 'group');
+    [['cours', 'puce_matieres'], ['entreprise', 'puce_entreprises']].forEach(function (o) {
+      var b = bouton('pc-puce', tx(o[1]));
+      b.setAttribute('aria-pressed', String(active === o[0]));
+      b.addEventListener('click', function () {
+        vue = o[0];
+        try { window.history.replaceState(null, '', VUES[vue]); } catch (e) { /* rien */ }
+        accueil();
+      });
+      p.appendChild(b);
+    });
+    t.appendChild(p);
+    var outils = mk('div', 'pc-outils');
+    if (active === 'cours' && window.ImpactPoints && window.ImpactPoints.connecte()) {
+      var coupe = mk('a', 'pc-outil', '🏆');
+      coupe.href = VUES.classement;
+      coupe.setAttribute('aria-label', tx('classement'));
+      coupe.title = tx('classement');
+      outils.appendChild(coupe);
+    }
+    var jeux = mk('a', 'pc-outil', '🎲');
+    jeux.href = '../jeux/';
+    jeux.setAttribute('aria-label', tx('jeux'));
+    jeux.title = tx('jeux');
+    outils.appendChild(jeux);
+    t.appendChild(outils);
     racine.appendChild(t);
   };
   var listeEntreprises = function () { return Object.keys(tous).filter(function (s) { return visible(s) && !estAcademique(tous[s]); }); };
-  var nbCours = function (choix) { return choix ? Object.keys(tous).filter(function (s) { return visible(s) && tous[s].type === 'cours' && tous[s].cursus === choix.cursus; }).length : 0; };
-  // Deux grandes tuiles qui se partagent la hauteur de l'écran, entre le titre et la barre d'onglets (Timo, 20 déc.).
-  var tuiles = function (items) {
-    var deux = mk('div', 'pc-deux');
-    items.forEach(function (o, i) {
-      var a = mk('a', 'pc-espace pc-espace-' + o.cle);
-      a.href = VUES[o.cle];
-      a.appendChild(mk('span', 'pc-espace-num', String(i + 1).padStart(2, '0') + (o.n ? ' · ' + o.n : '')));
-      a.appendChild(mk('span', 'pc-espace-t', o.titre));
-      if (o.d) a.appendChild(mk('span', 'pc-espace-d', o.d));
-      a.appendChild(mk('span', 'pc-espace-fleche', '→'));
-      deux.appendChild(a);
-    });
-    racine.appendChild(deux);
-    var ajuster = function () {
-      // Tablette et ordinateur : cartes à taille normale (feuille parcours.css), pas étirées sur tout l'écran.
-      if (window.innerWidth >= (document.documentElement.classList.contains('en-appli') ? 700 : 901)) { deux.style.height = ''; return; }
-      var barre = document.querySelector('.barre-appli');
-      var bas = barre && barre.getClientRects().length ? barre.getBoundingClientRect().height : 0;
-      var haut = deux.getBoundingClientRect().top + window.scrollY;
-      deux.style.height = Math.max(340, window.innerHeight - haut - bas - 18) + 'px';
-    };
-    ajuster();
-    window.addEventListener('resize', ajuster);
-  };
   var contexte = function (c) { racine.className = 'parcours pc-v-' + c; };
   /* ---------- Réservé aux élèves ESTP (Timo 22 déc.) : cours, partiels et classement ----------
      Les parcours entreprises restent ouverts à tous. On montre l'encart « Réservé aux élèves ESTP » à la place. */
@@ -314,6 +408,7 @@
   var verrouiller = function (connecte) {
     racine.replaceChildren();
     contexte('reserve');
+    haut('cours');
     var sec = mk('section', 'sheet verrou-estp pc-reserve');
     var ico = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     ico.setAttribute('class', 'verrou-ico'); ico.setAttribute('viewBox', '0 0 24 24'); ico.setAttribute('aria-hidden', 'true');
@@ -328,9 +423,6 @@
     // Après la connexion, retour sur l'onglet Parcours.
     a.addEventListener('click', function () { ecrireLs('impact-apres-connexion', JSON.stringify({ u: window.location.pathname + window.location.search, t: Date.now() })); });
     sec.appendChild(a);
-    var retour = mk('a', 'pc-reserve-retour', '← ' + tx('entreprises'));
-    retour.href = VUES.entreprise;
-    sec.appendChild(retour);
     racine.appendChild(sec);
   };
   // suite() n'est lancée que pour un élève ESTP vérifié.
@@ -344,91 +436,50 @@
     }
     if (!IP.connecte()) return verrouiller(false);
     verrouiller(true);
-    IP.eleve().then(function (ok) { if (ok === true) { dejaEleve = true; racine.replaceChildren(); contexte(vue || 'accueil'); suite(); } });
+    IP.eleve().then(function (ok) { if (ok === true) { dejaEleve = true; racine.replaceChildren(); suite(); } });
   };
 
   var accueil = function () {
     P = null;
     document.title = titrePage;
     racine.replaceChildren();
-    contexte(vue || 'accueil');
-    if (vue === 'academique') return reserve(vueAcademique);
+    depuisAccueil = false;
     if (vue === 'entreprise') return vueEntreprise();
-    if (vue === 'partiels') return reserve(vuePartiels);
-    if (vue === 'cours') return reserve(vueCours);
     if (vue === 'classement') return reserve(vueClassement);
-    var jeux = mk('a', 'pc-outil pc-outil-jeux');
-    jeux.href = '../jeux/';
-    jeux.appendChild(mk('span', '', '🎲'));
-    jeux.appendChild(mk('span', 'pc-outil-mot', tx('jeux')));
-    var t0 = mk('div', 'pc-vue-tete');
-    t0.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
-    t0.appendChild(jeux);
-    racine.appendChild(t0);
-    reprendre();
-    tuiles([
-      { cle: 'academique', titre: tx('academiques'), d: tx('academiques_d') },
-      { cle: 'entreprise', titre: tx('entreprises'), d: tx('entreprises_d'), n: listeEntreprises().length }
-    ]);
-  };
-  var vueAcademique = function () {
-    var choix = lireCursus();
-    var coupe = null;
-    if (window.ImpactPoints && window.ImpactPoints.connecte()) {
-      coupe = mk('a', 'pc-outil', '🏆');
-      coupe.href = VUES.classement;
-      coupe.setAttribute('aria-label', tx('classement'));
-    }
-    enTete(tx('academiques'), './', coupe);
-    var C = choix ? cursusData[choix.cursus] : null;
-    tuiles([
-      { cle: 'partiels', titre: tx('partiels'), n: listePartiels(choix).length || '' },
-      { cle: 'cours', titre: tx('mes_cours'), d: C ? C.classe + ' · ' + C.nom : tx('ton_cursus'), n: nbCours(choix) || '' }
-    ]);
-  };
-  var vuePartiels = function () {
-    enTete(tx('partiels'), VUES.academique);
-    var choix = lireCursus();
-    var zone = mk('div', 'pc-zone-cours');
-    racine.appendChild(zone);
-    if (!choix) { choisirCursus(zone, null); return; }
-    if (!listePartiels(choix).length) { zone.appendChild(mk('p', 'pc-vide', tx('bientot_cursus'))); return; }
-    var eb = bouton('pc-matiere pc-examen-carte');
-    eb.appendChild(mk('span', 'pc-m-emoji', '📝'));
-    var ebm = mk('span', 'pc-m-mots');
-    ebm.appendChild(mk('span', 'pc-m-titre', tx('examen_blanc')));
-    ebm.appendChild(mk('span', 'pc-m-sous', tx('examen_d')));
-    eb.appendChild(ebm);
-    eb.appendChild(mk('span', 'pc-bulle', tx('commencer')));
-    eb.addEventListener('click', function () { examenBlanc(choix); });
-    zone.appendChild(eb);
-    partiels(zone, choix);
+    if (vue === 'cours' || dejaEleve) return reserve(vueCours);
+    // Visiteur ou compte pas encore vérifié : les parcours entreprises, ouverts à tous. Un élève vérifié passe à ses matières.
+    vueEntreprise();
+    var IP = window.ImpactPoints;
+    if (IP && IP.connecte()) IP.eleve().then(function (ok) { if (ok === true && !vue && !P) { dejaEleve = true; accueil(); } });
   };
   var vueCours = function () {
-    enTete(tx('mes_cours'), VUES.academique);
+    contexte('cours');
+    haut('cours');
     var choix = lireCursus();
     var zone = mk('div', 'pc-zone-cours');
     racine.appendChild(zone);
-    if (choix) mesCours(zone, choix); else choisirCursus(zone, null);
+    if (choix) mesMatieres(zone, choix); else choisirCursus(zone, null);
   };
   var vueClassement = function () {
-    enTete(tx('classement'), VUES.academique);
+    contexte('classement');
+    enTete(tx('classement'));
     var zone = mk('div', 'pc-zone-classement');
     racine.appendChild(zone);
     classement(zone, lireCursus());
   };
   var vueEntreprise = function () {
-    enTete(tx('entreprises'), './');
+    contexte('entreprise');
+    haut('entreprise');
     var liste = listeEntreprises();
     if (!liste.length) { racine.appendChild(mk('p', 'pc-vide', tx('entreprises_vide'))); return; }
-    var g = mk('div', 'pc-matieres');
+    var g = mk('div', 'pc-matieres pc-matieres-duo');
     liste.forEach(function (s) { g.appendChild(carteMini(s, tous[s].badge_final ? tous[s].badge_final.emoji : '🏗️', tous[s].titre, tous[s].guide ? tous[s].guide.nom : '')); });
     racine.appendChild(g);
   };
 
   /* ---------- La carte du parcours ---------- */
   var carte = function () {
-    ici = P.type === 'partiel' ? VUES.partiels : P.type === 'cours' ? VUES.cours : VUES.entreprise;
+    ici = estAcademique(P) ? VUES.cours : VUES.entreprise;
     racine.replaceChildren();
     contexte(P.type === 'partiel' ? 'partiels' : P.type === 'cours' ? 'cours' : 'entreprise');
     var tete = mk('header', 'pc-tete');
@@ -724,7 +775,7 @@
     var fermer = function () {
       fond.remove();
       document.documentElement.classList.remove('pc-lecon-ouverte');
-      if (m.libre) accueil(); else carte();
+      if (m.libre || depuisAccueil) accueil(); else carte();
       window.scrollTo(0, 0);
     };
     quitter.addEventListener('click', fermer);
@@ -891,6 +942,7 @@
         prog.xp += gagne + bonus;
         prog.fait[m.id] = true;
         sauver();
+        ecrireLs(DU_JOUR, aujourdhui());
       }
       // Classement : les XP comptent aussi en points (supabase/38-classement.sql).
       if (window.ImpactPoints) window.ImpactPoints.ajouter('parcours', gagne + bonus);
@@ -922,6 +974,7 @@
       return reserve(function () { ouvrir(s); });
     }
     P = tous[s];
+    depuisAccueil = false;
     prog = lireProg(P.slug);
     ecrireLs(DERNIER, P.slug);
     document.title = P.titre + ' · Impact ESTP';

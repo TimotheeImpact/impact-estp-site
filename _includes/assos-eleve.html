@@ -21,18 +21,8 @@
     <div class="assos-gerer" id="as-gerer" hidden>
       <h3 class="assos-t" id="as-gerer-t"></h3>
       <p class="assos-petit" id="as-abonnes"></p>
-      {%- comment -%} Publier : l'assistant pas à pas de la page Gérer (Timo, 17 déc.). L'ancien formulaire reste caché. {%- endcomment %}
+      {%- comment -%} Publier : l'assistant pas à pas de la page Gérer (Timo, 17 déc.). {%- endcomment %}
       <a class="btn primary assos-nouvel" id="as-nouvel" href="{{ _p_as | append: '/assos/gerer/' | relative_url }}"><span aria-hidden="true">+</span> {{ _ta.assos_espace.nouvel_evt }}</a>
-      <form class="assos-form" id="as-form" novalidate hidden>
-        <label class="full">{{ as.f_titre }}<input type="text" id="as-titre" maxlength="120" required></label>
-        <label>{{ as.f_date }}<input type="date" id="as-date" required></label>
-        <label>{{ as.f_debut }}<input type="time" id="as-h1" required></label>
-        <label>{{ as.f_fin }}<input type="time" id="as-h2" required></label>
-        <label>{{ as.f_lieu }}<input type="text" id="as-lieu" maxlength="120"></label>
-        <label class="full">{{ as.f_lien }}<input type="url" id="as-lien" maxlength="400" placeholder="https://"></label>
-        <label class="full">{{ as.f_desc }}<textarea id="as-desc" maxlength="600" rows="3"></textarea></label>
-        <p class="full"><button type="submit" class="btn primary small pi pi-publier">{{ as.publier }}</button></p>
-      </form>
       <p class="assos-t2">{{ as.a_venir }}</p>
       <ul class="assos-evts" id="as-evts"></ul>
       <p class="assos-petit" id="as-evts-vide">{{ as.aucun_evt }}</p>

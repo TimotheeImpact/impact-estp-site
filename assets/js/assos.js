@@ -181,40 +181,6 @@
     chargerEvts();
   };
 
-  var deuxChiffres = function (n) { return String(n).padStart(2, '0'); };
-  // Date du jour par défaut au format AAAA-MM-JJ local.
-  var aujourdhui = function () { var d = new Date(); return d.getFullYear() + '-' + deuxChiffres(d.getMonth() + 1) + '-' + deuxChiffres(d.getDate()); };
-  $('as-date').min = aujourdhui();
-  $('as-form').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var titre = $('as-titre').value.trim();
-    var jour = $('as-date').value, h1 = $('as-h1').value, h2 = $('as-h2').value;
-    var lien = $('as-lien').value.trim();
-    if (titre.length < 3) { message(txt('manque_titre'), 'erreur'); $('as-titre').focus(); return; }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(jour) || !/^\d{2}:\d{2}/.test(h1) || !/^\d{2}:\d{2}/.test(h2)) { message(txt('manque_date'), 'erreur'); $('as-date').focus(); return; }
-    if (lien && !/^https:\/\/[^\s<>"]+$/i.test(lien)) { message(txt('lien_invalide'), 'erreur'); $('as-lien').focus(); return; }
-    var debut = new Date(jour + 'T' + h1);
-    var fin = new Date(jour + 'T' + h2);
-    if (fin <= debut) fin.setDate(fin.getDate() + 1); // Soirée qui finit après minuit.
-    if (isNaN(debut) || debut < new Date(Date.now() - 86400000)) { message(txt('manque_date'), 'erreur'); return; }
-    var b = $('as-form').querySelector('button');
-    b.disabled = true;
-    message(txt('envoi'));
-    api('/rest/v1/assos_evenements', {
-      method: 'POST', headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ asso_id: courante, titre: titre, debut: debut.toISOString(), fin: fin.toISOString(), lieu: $('as-lieu').value.trim(), lien: lien, description: $('as-desc').value.trim() })
-    }).then(function (r) {
-      b.disabled = false;
-      if (!r.ok) {
-        return r.text().then(function (t) { message(/limite/.test(t) ? txt('limite') : txt('erreur'), 'erreur'); });
-      }
-      $('as-form').reset();
-      message(txt('publie_ok'), 'ok');
-      chargerEvts();
-      prevenirAgenda();
-    }).catch(function () { b.disabled = false; message(txt('erreur'), 'erreur'); });
-  });
-
   /* ---------- Demande d'accès ---------- */
   var majNomLibre = function () { $('as-d-nom-l').hidden = !!$('as-d-asso').value; };
   $('as-d-asso').addEventListener('change', majNomLibre);
