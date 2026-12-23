@@ -484,38 +484,43 @@
 
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Chiffres de l'accueil qui défilent jusqu'à leur valeur
-  // (ils démarrent quand ils arrivent à l'écran, sinon on ne verrait jamais l'effet plus bas dans la page)
+  // Chiffres qui défilent jusqu'à leur valeur, l'un après l'autre (Timo, 23 déc. 2026), quand leur bandeau arrive à l'écran.
+  // Le texte autour du nombre est gardé (« +50 000 », « ×2,7 »), avec ses séparateurs.
   if (!calme) {
-    var compter = function (el) {
-      var fin = parseInt(el.getAttribute('data-count'), 10);
-      var texte = el.textContent;
-      var debut = null;
-      var duree = 1200;
-      el.textContent = texte.replace(String(fin), '0');
-      var pas = function (ts) {
-        if (debut === null) debut = ts;
-        var k = Math.min(1, (ts - debut) / duree);
-        var v = Math.round(fin * (1 - Math.pow(1 - k, 3)));
-        el.textContent = texte.replace(String(fin), String(v));
-        if (k < 1) window.requestAnimationFrame(pas);
+    var preparer = function (el) {
+      var texte = el.textContent, m = texte.match(/\d[\d\s.,\u00a0\u202f]*/);
+      if (!m) return null;
+      var brut = m[0].trim(), dec = brut.match(/^\d+[.,](\d{1,2})$/);
+      var fin = dec ? Number(brut.replace(',', '.')) : Number(brut.replace(/\D/g, ''));
+      var sep = dec ? '' : (brut.match(/\D/) || [''])[0], virgule = dec ? brut.replace(/\d/g, '') : '';
+      if (!(fin > 1)) return null;
+      var ecrire = function (v) {
+        var t = dec ? v.toFixed(dec[1].length).replace('.', virgule) : String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, sep);
+        el.textContent = texte.replace(brut, t);
       };
-      window.setTimeout(function () { window.requestAnimationFrame(pas); }, 450);
+      el.setAttribute('aria-label', texte);
+      ecrire(0);
+      return function (suite) {
+        var debut = null, duree = 800;
+        var pas = function (ts) {
+          if (debut === null) debut = ts;
+          var k = Math.min(1, (ts - debut) / duree);
+          if (k < 1) { ecrire(fin * (1 - Math.pow(1 - k, 3))); window.requestAnimationFrame(pas); return; }
+          el.textContent = texte;
+          suite();
+        };
+        window.requestAnimationFrame(pas);
+      };
     };
-    var aCompter = [].filter.call(document.querySelectorAll('[data-count]'), function (el) {
-      var n = parseInt(el.getAttribute('data-count'), 10);
-      return n && n >= 2;
-    });
-    if ('IntersectionObserver' in window) {
+    document.querySelectorAll('.stats').forEach(function (bande) {
+      if (!('IntersectionObserver' in window)) return;
+      var suite = [].map.call(bande.querySelectorAll('.num'), preparer).filter(Boolean);
+      var suivant = function () { var f = suite.shift(); if (f) f(suivant); };
       var obsChiffres = new IntersectionObserver(function (entrees) {
-        entrees.forEach(function (e) {
-          if (e.isIntersecting) { obsChiffres.unobserve(e.target); compter(e.target); }
-        });
-      }, { threshold: 0.6 });
-      aCompter.forEach(function (el) { obsChiffres.observe(el); });
-    } else {
-      aCompter.forEach(compter);
-    }
+        if (entrees.some(function (e) { return e.isIntersecting; })) { obsChiffres.disconnect(); window.setTimeout(suivant, 200); }
+      }, { threshold: 0.4 });
+      obsChiffres.observe(bande);
+    });
   }
 
   // Rangées de filtres qu'on fait glisser sur téléphone : le fondu à droite disparaît quand on est au bout

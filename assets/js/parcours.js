@@ -267,7 +267,9 @@
     mots.appendChild(mk('span', 'pc-reprendre-t', tx('reprendre')));
     mots.appendChild(mk('span', 'pc-reprendre-n', x.titre));
     a.appendChild(mots);
-    racine.insertBefore(a, racine.firstChild);
+    var faits = nbFaitsDe(x, pr), total = parNiveau(x).length;
+    a.appendChild(mk('span', 'pc-reprendre-ou', faits + '/' + total));
+    racine.appendChild(a);
   };
   var enTete = function (titre, retour, outil) {
     var ret = mk('a', 'pc-retour', '← ' + (retour === VUES.academique ? tx('academiques') : tx('retour')));
@@ -294,8 +296,8 @@
     });
     racine.appendChild(deux);
     var ajuster = function () {
-      // Tablette : cartes à taille normale (feuille parcours.css), pas étirées sur tout l'écran.
-      if (document.documentElement.classList.contains('en-appli') && window.innerWidth >= 700) { deux.style.height = ''; return; }
+      // Tablette et ordinateur : cartes à taille normale (feuille parcours.css), pas étirées sur tout l'écran.
+      if (window.innerWidth >= (document.documentElement.classList.contains('en-appli') ? 700 : 901)) { deux.style.height = ''; return; }
       var barre = document.querySelector('.barre-appli');
       var bas = barre && barre.getClientRects().length ? barre.getBoundingClientRect().height : 0;
       var haut = deux.getBoundingClientRect().top + window.scrollY;
@@ -363,11 +365,11 @@
     t0.appendChild(mk('h1', 'pc-accueil-t', tx('titre')));
     t0.appendChild(jeux);
     racine.appendChild(t0);
+    reprendre();
     tuiles([
       { cle: 'academique', titre: tx('academiques'), d: tx('academiques_d') },
       { cle: 'entreprise', titre: tx('entreprises'), d: tx('entreprises_d'), n: listeEntreprises().length }
     ]);
-    reprendre();
   };
   var vueAcademique = function () {
     var choix = lireCursus();

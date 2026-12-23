@@ -136,14 +136,16 @@ accueil:
       lien: "/podcast/"
       titre: Podcast już dostępny
   sondage:
-    label: Pytanie tygodnia
+    label: "Pytanie"
     connexion: Głosuj kontem studenckim →
     forum: Dyskutuj na forum →
     reponses: "%n odpowiedzi"
     une: 1 odpowiedź
     premiers: Bądź jednym z pierwszych, którzy odpowiedzą.
-    merci: Dzięki, twój głos został policzony! Możesz go zmienić.
+    merci: "Dzięki! Następne pytanie przy kolejnej wizycie."
     erreur: Nie udało się zapisać głosu. Spróbuj za chwilę.
+    jeu: "Gra dnia"
+    jouer: "Graj"
   label: Studenckie medium budownictwa i energetyki
   titre: Inżynieria <em>z ust tych, którzy ją tworzą.</em>
   lede: Wywiady wideo z liderami, inżynierami i przedsiębiorcami z budownictwa i energetyki. Żebyś wybierał staż i karierę, wiedząc, jak to wygląda naprawdę.
@@ -1224,37 +1226,20 @@ amis:
   pied_n: 'Koła partnerskie:'
 partenaires:
   label: "Dla MŚP z budownictwa i energetyki"
-  titre: "Duże grupy mają swoich headhunterów. Ty masz Impact."
-  intro: "Impact ESTP to medium wideo studentów ESTP, wiodącej francuskiej szkoły inżynierskiej w dziedzinie budownictwa i energetyki. Pokazujemy małe i średnie firmy z branży przyszłym inżynierom i pomagamy im rekrutować, bez kosztów agencji rekrutacyjnej."
-  rdv: Umów rozmowę
-  voir_interview: Obejrzyj wywiad
-  pourquoi_label: Dlaczego Impact
-  pourquoi_titre: Co zyskujesz
+  titre: "Daj się poznać przyszłym inżynierom."
+  intro: "Impact ESTP to medium wideo studentów ESTP."
+  rdv: "Umów rozmowę"
   pourquoi:
-  - l: Ukierunkowana widoczność
-    t: Bądź widoczny dla tych, których chcesz zatrudnić
-    p: 'Nasi widzowie to studenci inżynierii i młodzi absolwenci z budownictwa i energetyki: twoi przyszli stażyści i inżynierowie, a nie przypadkowa publiczność.'
-  - l: Trwałe treści
-    t: Film, który działa przez cały rok
-    p: Targi pracy trwają jeden dzień. Wywiad zostaje online, jest udostępniany na LinkedIn i pojawia się w Google. Możesz też wykorzystać go we własnych kanałach.
-  - l: Rekrutacja
-    t: Bezpośredni dostęp do talentów
-    p: Twoje oferty trafiają najpierw do puli talentów Impact, a my przedstawiamy ci zmotywowanych kandydatów, zawsze za zgodą studentów.
-  chiffres_label: W liczbach
-  chiffres_titre: Szybko rosnąca publiczność
-  chiffres_aria: Impact ESTP w liczbach
-  formats_label: Nasze formaty
-  formats_titre: Cztery sposoby współpracy
-  formats_texte: Każda propozycja jest wyceniana indywidualnie, w zależności od tego, co chcesz pokazać i jakich profili szukasz.
-  confiance_label: Referencje
-  confiance_titre: Współpracują z nami
-  confiance: "<b>Zaufali nam.</b> MAF (Mutuelle des Architectes Français) jest naszym rocznym partnerem. Kaufman &amp; Broad zamówił serię filmów, Eiffage Route wywiad studyjny ze swoim dyrektorem technicznym, a Contech France jest partnerem Impact ESTP."
-  micro: Byli przed naszym mikrofonem
-  exemples_label: Przykłady
-  exemples_titre: Nasze najnowsze wywiady
-  exemples_tout: Wszystkie wywiady
-  fin: "<b>Porozmawiajmy o twoim projekcie.</b> Wystarczy 15-minutowa rozmowa wideo, by zobaczyć, co możemy zrobić razem."
-  annuaire: Zobacz katalog firm
+    - "Zobaczą cię ci, których zatrudniasz"
+    - "Jedno wideo przydatne cały rok"
+    - "Kandydaci przedstawieni za ich zgodą"
+  chiffres_aria: "Impact ESTP w liczbach"
+  formats_titre: "Nasze formaty"
+  confiance_titre: "Pracują z nami"
+  micro: "Byli przed naszym mikrofonem"
+  exemples_titre: "Nasze najnowsze wywiady"
+  exemples_tout: "Wszystkie wywiady"
+  fin: "15 minut na wideo, żeby o tym porozmawiać."
 postuler:
   un_clic: Aplikuj jednym kliknięciem
   evt_y_aller: Będę
@@ -2524,7 +2509,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Dodaj do mojego kalendarza", "google": "Kalendarz Google", "outlook": "Outlook", "ics": "Kalendarz Apple i inne", "perso_titre": "Mój kalendarz prywatny", "perso_texte": "Wklej tajny link do Kalendarza Google, Outlooka lub iCloud: twoje prywatne wydarzenia dodadzą się do agendy. Pozostaje prywatny.", "perso_champ": "Tajny link (iCal)", "perso_ajouter": "Dodaj", "perso": "Prywatne", "perso_invalide": "Ten link nie jest akceptowany: tylko Kalendarz Google, Outlook lub iCloud.", "perso_ok": "Kalendarz prywatny połączony.", "perso_retire": "Kalendarz prywatny usunięty.", "perso_erreur": "Twój kalendarz prywatny nie odpowiada."}
-assistant: {"label": "Asystent", "titre": "Zadaj pytanie", "intro": "Studia, plan zajęć, praktyki, wydarzenia: Asystent szuka dla ciebie odpowiedzi w informacjach uczelni i Impact.", "ferme_titre": "Tylko dla studentów", "ferme_texte": "Zaloguj się na swoje konto Impact, aby porozmawiać z Asystentem.", "ferme_btn": "Zaloguj się", "ecole_texte": "Asystent czyta informacje przeznaczone dla studentów: najpierw potwierdź swój uczelniany adres e-mail w Moim profilu.", "placeholder": "Napisz swoje pytanie…", "envoyer": "Wyślij", "nouvelle": "Nowa rozmowa", "suggestions": ["Kiedy mam następne zajęcia?", "Jak znaleźć praktyki?", "Jakie wydarzenia są w tym tygodniu?", "Z kim się kontaktować w dziekanacie?"], "avertissement": "Odpowiedzi pisze AI (Claude) na podstawie informacji uczelni i Impact: może się mylić, ostatnie słowo należy do dziekanatu. Twoje wiadomości nie są przechowywane.", "moi": "Ty", "bot": "Asystent", "reflechit": "Asystent szuka…", "restant": "Zostało ci dziś %n% pytań.", "e_plafond": "Zadałeś już wszystkie dzisiejsze pytania. Wróć jutro albo napisz do zespołu przez dymek „Masz pytanie?”.", "e_config": "Asystent nie jest jeszcze gotowy. Napisz do zespołu przez dymek „Masz pytanie?”.", "e_occupe": "Asystent jest teraz bardzo zajęty. Spróbuj ponownie za minutę.", "e_ia": "Nie udało się. Spróbuj ponownie za chwilę.", "e_refus": "Nie mogę odpowiedzieć na to pytanie. Napisz do zespołu przez dymek „Masz pytanie?”.", "bulle_lien": "Albo zapytaj od razu Asystenta →", "equipe": "Napisz do zespołu", "micro": "Mów", "ecoute": "Słucham…", "fermer": "Zamknij", "dicter": "Dotknij mikrofonu na klawiaturze, aby dyktować", "liens": "Linki (%n)", "acc_titre": "Zanim zadasz pierwsze pytanie", "acc_texte": "Aby Ci odpowiedzieć, Asystent wysyła Twoje pytanie, bieżącą rozmowę i plan zajęć na najbliższe 14 dni do Anthropic, amerykańskiej firmy tworzącej AI Claude. Twoje imię, nazwisko i adres e-mail nie są dołączane.", "acc_oui": "Zgadzam się", "acc_non": "Nie, dziękuję", "acc_refus": "OK, nic nie jest wysyłane. Możesz zmienić zdanie w każdej chwili.", "acc_retirer": "Wycofaj zgodę"}
+assistant: {"label": "Asystent", "titre": "Zadaj pytanie", "intro": "Studia, plan zajęć, praktyki, wydarzenia: Asystent szuka dla ciebie odpowiedzi w informacjach uczelni i Impact.", "ferme_titre": "Tylko dla studentów", "ferme_texte": "Zaloguj się na swoje konto Impact, aby porozmawiać z Asystentem.", "ferme_btn": "Zaloguj się", "ecole_texte": "Asystent czyta informacje przeznaczone dla studentów: najpierw potwierdź swój uczelniany adres e-mail w Moim profilu.", "placeholder": "Napisz swoje pytanie…", "envoyer": "Wyślij", "nouvelle": "Nowa rozmowa", "suggestions": ["Kiedy mam następne zajęcia?", "Jak znaleźć praktyki?", "Jakie wydarzenia są w tym tygodniu?", "Z kim się kontaktować w dziekanacie?"], "avertissement": "Odpowiedzi pisze AI (Claude) na podstawie informacji uczelni i Impact: może się mylić, ostatnie słowo należy do dziekanatu. Twoje wiadomości nie są przechowywane.", "moi": "Ty", "bot": "Asystent", "reflechit": "Asystent szuka…", "restant": "Zostało ci dziś %n% pytań.", "e_plafond": "Zadałeś już wszystkie dzisiejsze pytania. Wróć jutro albo napisz do zespołu przez dymek „Masz pytanie?”.", "e_config": "Asystent nie jest jeszcze gotowy. Napisz do zespołu przez dymek „Masz pytanie?”.", "e_occupe": "Asystent jest teraz bardzo zajęty. Spróbuj ponownie za minutę.", "e_ia": "Nie udało się. Spróbuj ponownie za chwilę.", "e_refus": "Nie mogę odpowiedzieć na to pytanie. Napisz do zespołu przez dymek „Masz pytanie?”.", "bulle_lien": "Albo zapytaj od razu Asystenta →", "equipe": "Napisz do zespołu", "micro": "Mów", "ecoute": "Słucham…", "fermer": "Zamknij", "dicter": "Dotknij mikrofonu na klawiaturze, aby dyktować", "liens": "Linki (%n)", "acc_oui": "Zgadzam się", "acc_retirer": "Wycofaj zgodę", "acc_avant": "Akceptuję ", "acc_lien": "politykę prywatności", "acc_apres": ": moje pytania przetwarza Claude, AI firmy Anthropic."}
 
 parcours:
   reserve_texte: "Potwierdź swój adres @estp.fr, aby powtarzać kursy i przechodzić ścieżki. Ścieżki firm pozostają otwarte dla wszystkich."

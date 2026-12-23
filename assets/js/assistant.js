@@ -252,12 +252,8 @@
     if (!s) { fermer(false); return; }
     accordSession = true;
     try { window.localStorage.setItem(ACCORD, String(s.user.id)); } catch (e) { /* rien */ }
-    $('as-accord-msg').hidden = true;
     majAccord();
     champ.focus();
-  });
-  $('as-accord-non').addEventListener('click', function () {
-    $('as-accord-msg').hidden = false;
   });
   $('as-retirer').addEventListener('click', function () {
     if (enCours) return;

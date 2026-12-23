@@ -136,14 +136,16 @@ accueil:
       lien: "/podcast/"
       titre: Podcasti është online
   sondage:
-    label: Pyetja e javës
+    label: "Pyetja"
     connexion: Voto me llogarinë tënde studentore →
     forum: Diskuto në forum →
     reponses: "%n përgjigje"
     une: 1 përgjigje
     premiers: Bëhu ndër të parët që përgjigjen.
-    merci: Faleminderit, vota jote u numërua! Mund ta ndryshosh.
+    merci: "Faleminderit! Një pyetje tjetër në vizitën e ardhshme."
     erreur: Vota jote nuk u regjistrua. Provo sërish pas pak.
+    jeu: "Loja e ditës"
+    jouer: "Luaj"
   label: Media studentore e ndërtimit dhe energjisë
   titre: Inxhinieria, <em>nga ata që e bëjnë.</em>
   lede: Intervista video me drejtues, inxhinierë dhe sipërmarrës nga ndërtimi dhe energjia. Që ta zgjedhësh praktikën dhe karrierën duke ditur si është realisht.
@@ -1224,37 +1226,20 @@ amis:
   pied_n: 'Klube partnere:'
 partenaires:
   label: "Për NVM-të e ndërtimit dhe energjisë"
-  titre: "Grupet e mëdha kanë agjencitë e tyre të rekrutimit. Ti ke Impact."
-  intro: "Impact ESTP është media video e studentëve të ESTP, shkolla kryesore franceze e inxhinierisë për ndërtimin dhe energjinë. I bëjmë të njohura ndërmarrjet e vogla dhe të mesme të sektorit te inxhinierët e ardhshëm dhe i ndihmojmë të rekrutojnë, pa koston e një agjencie."
-  rdv: Cakto një telefonatë
-  voir_interview: Shiko një intervistë
-  pourquoi_label: Pse Impact
-  pourquoi_titre: Çfarë fiton
+  titre: "Bëhu i njohur te inxhinierët e ardhshëm."
+  intro: "Impact ESTP është media video e studentëve të ESTP."
+  rdv: "Cakto një telefonatë"
   pourquoi:
-  - l: Dukshmëri e synuar
-    t: Bëhu i dukshëm për ata që do të punësosh
-    p: 'Shikuesit tanë janë studentë inxhinierie dhe të diplomuar të rinj në ndërtim dhe energji: praktikantët dhe inxhinierët e tu të ardhshëm, jo një audiencë e rastësishme.'
-  - l: Përmbajtje e qëndrueshme
-    t: Një video që punon gjithë vitin
-    p: Një forum zgjat një ditë. Një intervistë mbetet online, ndahet në LinkedIn dhe del në Google. Mund ta ripërdorësh edhe në kanalet e tua.
-  - l: Rekrutimi
-    t: Qasje direkte te talentet
-    p: Ofertat e tua ndahen fillimisht me grupin e talenteve Impact dhe të prezantojmë kandidatë të motivuar, gjithmonë me pëlqimin e studentëve.
-  chiffres_label: Në shifra
-  chiffres_titre: Një audiencë që rritet shpejt
-  chiffres_aria: Impact ESTP në shifra
-  formats_label: Formatet tona
-  formats_titre: Katër mënyra për të punuar bashkë
-  formats_texte: Çdo propozim ka ofertë individuale, sipas asaj që do të tregosh dhe profileve që kërkon.
-  confiance_label: Referencat
-  confiance_titre: Punojnë me ne
-  confiance: "<b>Na besojnë.</b> MAF (Mutuelle des Architectes Français) është partneri ynë vjetor. Kaufman &amp; Broad porositi një seri videosh, Eiffage Route një intervistë në studio me drejtorin e tyre teknik, dhe Contech France është partner i Impact ESTP."
-  micro: Ishin para mikrofonit tonë
-  exemples_label: Shembuj
-  exemples_titre: Intervistat tona të fundit
-  exemples_tout: Të gjitha intervistat
-  fin: "<b>Le të flasim për projektin tënd.</b> Mjafton një telefonatë video 15 minuta për të parë çfarë mund të bëjmë bashkë."
-  annuaire: Shiko listën e kompanive
+    - "Të të shohin ata që rekruton"
+    - "Një video e dobishme gjithë vitin"
+    - "Kandidatë të prezantuar me pëlqimin e tyre"
+  chiffres_aria: "Impact ESTP në shifra"
+  formats_titre: "Formatet tona"
+  confiance_titre: "Punojnë me ne"
+  micro: "Ishin para mikrofonit tonë"
+  exemples_titre: "Intervistat tona të fundit"
+  exemples_tout: "Të gjitha intervistat"
+  fin: "15 minuta në videotelefonatë për të folur."
 postuler:
   un_clic: Apliko me një klik
   evt_y_aller: Do të marr pjesë
@@ -2524,7 +2509,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Shto në kalendarin tim", "google": "Google Calendar", "outlook": "Outlook", "ics": "Kalendari Apple dhe të tjerë", "perso_titre": "Kalendari im personal", "perso_texte": "Ngjit lidhjen sekrete të Google Calendar, Outlook ose iCloud: ngjarjet e tua personale shtohen në axhendë. Mbetet private.", "perso_champ": "Lidhje sekrete (iCal)", "perso_ajouter": "Shto", "perso": "Personale", "perso_invalide": "Kjo lidhje nuk pranohet: vetëm Google Calendar, Outlook ose iCloud.", "perso_ok": "Kalendari personal u lidh.", "perso_retire": "Kalendari personal u hoq.", "perso_erreur": "Kalendari yt personal nuk përgjigjet."}
-assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Studime, orar, praktika, evente: Asistenti kërkon përgjigjen për ty në informacionet e shkollës dhe të Impact.", "ferme_titre": "Vetëm për studentët", "ferme_texte": "Hyr me llogarinë tënde Impact për të folur me Asistentin.", "ferme_btn": "Hyr", "ecole_texte": "Asistenti lexon informacione të rezervuara për studentët: konfirmo fillimisht adresën e email-it të shkollës te Profili im.", "placeholder": "Shkruaj pyetjen tënde…", "envoyer": "Dërgo", "nouvelle": "Bisedë e re", "suggestions": ["Kur është mësimi im i radhës?", "Si të gjej një praktikë?", "Çfarë eventesh ka këtë javë?", "Kë të kontaktoj në sekretari?"], "avertissement": "Përgjigje të shkruara nga një IA (Claude) mbi bazën e informacioneve të shkollës dhe të Impact: mund të gabojë, fjalën e fundit e ka sekretaria. Mesazhet e tua nuk ruhen.", "moi": "Ti", "bot": "Asistenti", "reflechit": "Asistenti po kërkon…", "restant": "Edhe %n% pyetje sot.", "e_plafond": "I ke bërë të gjitha pyetjet e sotme. Kthehu nesër ose shkruaj ekipit me flluskën «Një pyetje?».", "e_config": "Asistenti nuk është ende gati. Shkruaj ekipit me flluskën «Një pyetje?».", "e_occupe": "Asistenti është shumë i kërkuar. Provo sërish pas një minute.", "e_ia": "Nuk funksionoi. Provo sërish pas pak.", "e_refus": "Nuk mund t'i përgjigjem kësaj pyetjeje. Shkruaj ekipit me flluskën «Një pyetje?».", "bulle_lien": "Ose pyet menjëherë Asistentin →", "equipe": "Shkruaj ekipit", "micro": "Fol", "ecoute": "Po të dëgjoj…", "fermer": "Mbyll", "dicter": "Prek mikrofonin e tastierës për të diktuar", "liens": "Lidhje (%n)", "acc_titre": "Para pyetjes së parë", "acc_texte": "Për të të përgjigjur, Asistenti ia dërgon pyetjen tënde, bisedën në vazhdim dhe orarin e 14 ditëve të ardhshme Anthropic-ut, kompanisë amerikane që krijon IA-në Claude. Emri dhe emaili yt nuk bashkëngjiten.", "acc_oui": "Pranoj", "acc_non": "Jo, faleminderit", "acc_refus": "Në rregull, nuk dërgohet asgjë. Mund të ndryshosh mendim kur të duash.", "acc_retirer": "Tërhiq pëlqimin"}
+assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Studime, orar, praktika, evente: Asistenti kërkon përgjigjen për ty në informacionet e shkollës dhe të Impact.", "ferme_titre": "Vetëm për studentët", "ferme_texte": "Hyr me llogarinë tënde Impact për të folur me Asistentin.", "ferme_btn": "Hyr", "ecole_texte": "Asistenti lexon informacione të rezervuara për studentët: konfirmo fillimisht adresën e email-it të shkollës te Profili im.", "placeholder": "Shkruaj pyetjen tënde…", "envoyer": "Dërgo", "nouvelle": "Bisedë e re", "suggestions": ["Kur është mësimi im i radhës?", "Si të gjej një praktikë?", "Çfarë eventesh ka këtë javë?", "Kë të kontaktoj në sekretari?"], "avertissement": "Përgjigje të shkruara nga një IA (Claude) mbi bazën e informacioneve të shkollës dhe të Impact: mund të gabojë, fjalën e fundit e ka sekretaria. Mesazhet e tua nuk ruhen.", "moi": "Ti", "bot": "Asistenti", "reflechit": "Asistenti po kërkon…", "restant": "Edhe %n% pyetje sot.", "e_plafond": "I ke bërë të gjitha pyetjet e sotme. Kthehu nesër ose shkruaj ekipit me flluskën «Një pyetje?».", "e_config": "Asistenti nuk është ende gati. Shkruaj ekipit me flluskën «Një pyetje?».", "e_occupe": "Asistenti është shumë i kërkuar. Provo sërish pas një minute.", "e_ia": "Nuk funksionoi. Provo sërish pas pak.", "e_refus": "Nuk mund t'i përgjigjem kësaj pyetjeje. Shkruaj ekipit me flluskën «Një pyetje?».", "bulle_lien": "Ose pyet menjëherë Asistentin →", "equipe": "Shkruaj ekipit", "micro": "Fol", "ecoute": "Po të dëgjoj…", "fermer": "Mbyll", "dicter": "Prek mikrofonin e tastierës për të diktuar", "liens": "Lidhje (%n)", "acc_oui": "Pranoj", "acc_retirer": "Tërhiq pëlqimin", "acc_avant": "Pranoj ", "acc_lien": "politikën e privatësisë", "acc_apres": ": pyetjet e mia trajtohen nga Claude, IA e Anthropic-ut."}
 
 parcours:
   reserve_texte: "Konfirmo adresën tënde @estp.fr për të përsëritur lëndët dhe për të bërë shtigjet. Shtigjet e kompanive mbeten të hapura për të gjithë."

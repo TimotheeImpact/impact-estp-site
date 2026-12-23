@@ -232,6 +232,7 @@
       h('label', { class: 'adm-s adm-row' }, h('input', { type: 'checkbox', checked: etat.passees, onchange: function (e) { etat.passees = e.target.checked; charger(); } }), 'Montrer les jours passés'));
     var outils = ROLE === 'salles' ? null : h('nav', { class: 'adm-nav', 'aria-label': 'Outils' },
       h('a', { href: '/administration/' }, 'Classements'),
+      ROLE === 'admin' ? h('a', { href: '/administration/questions/' }, 'Réponses des élèves') : null,
       h('a', { href: '/administration/salles/', 'aria-current': 'page' }, 'Salles'));
     ajouter(racine, [
       h('header', { class: 'adm-tete' },

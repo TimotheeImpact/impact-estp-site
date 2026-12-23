@@ -151,9 +151,9 @@
   <script src="{{ '/assets/js/notifs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- if site.comptes_ouverts %}<script src="{{ '/assets/js/favoris.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.layout == "entreprise" %}<script src="{{ '/assets/js/fiche-entreprise.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
-  {%- if site.comptes_ouverts %}{% assign _u = page.url %}{% if _u == "/" or _u == "/en/" or _u == "/it/" or _u == "/de/" %}<script src="{{ '/assets/js/sondage.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script><script src="{{ '/assets/js/aujourdhui.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
+  {%- if site.comptes_ouverts %}{% assign _u = page.url %}{% if _u == "/" or _u == "/en/" or _u == "/it/" or _u == "/de/" %}<script src="{{ '/assets/js/aujourdhui.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
   {%- endif %}
-  {%- assign _acc2 = page.prefixe | default: "" | append: "/" %}{% if page.url == _acc2 %}<script src="{{ '/assets/js/reels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {%- assign _acc2 = page.prefixe | default: "" | append: "/" %}{% if page.url == _acc2 %}{% if site.comptes_ouverts %}<script src="{{ '/assets/js/sondage.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}<script src="{{ '/assets/js/reels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.reels %}<script src="{{ '/assets/js/fil-reels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.jeu %}<script src="{{ '/assets/js/jeu.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.parcours or page.jeux %}<script src="{{ '/assets/js/points.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}

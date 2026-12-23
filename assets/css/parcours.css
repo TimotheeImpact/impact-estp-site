@@ -201,17 +201,18 @@
 
 .pc-vide { margin: 10px 0 0; color: var(--ink-soft); }
 
-.pc-reprendre { position: absolute; top: 2px; right: 0; z-index: 2; display: flex; align-items: center; gap: 8px; max-width: 58%; padding: 7px 12px 7px 8px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); text-decoration: none; animation: pc-bulle-in .35s ease-out both; }
+/* Reprendre : une ligne à elle, sous le titre. Elle se superposait au bouton Jeux (Timo, 23 déc.). */
+.pc-reprendre { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px 16px 10px 10px; border-radius: var(--radius); background: var(--cta-bg); color: var(--cta-fg); text-decoration: none; }
 
 .pc-reprendre-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.22); font-size: .75rem; }
 
-.pc-reprendre-mots { display: grid; min-width: 0; line-height: 1.15; }
+.pc-reprendre-mots { flex: 1; display: grid; min-width: 0; line-height: 1.15; }
 
 .pc-reprendre-t { font: 700 .85rem/1.2 var(--font-display); }
 
 .pc-reprendre-n { font-size: .72rem; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.pc-reprendre + .pc-accueil-t { padding-right: 44%; }
+.pc-reprendre-ou { flex: none; font: 500 .85rem/1 var(--font-mono); }
 
 .pc-filtres { display: flex; gap: 8px; margin: 0 0 10px; }
 
@@ -257,10 +258,6 @@
 .pc-rang-nom { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .pc-rang-pts { color: var(--ink-soft); font-size: .85rem; }
-
-@media (prefers-reduced-motion: reduce) {
-.pc-reprendre { animation: none; }
-}
 
 .pc-puces { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
 
@@ -343,7 +340,7 @@ a.pc-matiere:hover { border-color: var(--brand); }
 /* Site sur ordinateur (hors appli) : les deux espaces côte à côte, sur une colonne plus large (Timo, 21 déc.) */
 @media (min-width: 901px) {
   html:not(.en-appli) .parcours:has(.pc-deux) { max-width: 960px; }
-  html:not(.en-appli) .pc-deux { flex-direction: row; }
+  html:not(.en-appli) .pc-deux { flex-direction: row; min-height: 300px; }
 }
 /* Appli sur tablette : pareil, avec des cartes à taille normale. */
 @media (min-width: 700px) {

@@ -138,14 +138,16 @@ accueil:
         lien: /podcast/
         titre: "The podcast is live"
   sondage:
-    label: "Question of the week"
+    label: "Quick question"
     connexion: "Vote with your student account →"
     forum: "Discuss it on the forum →"
     reponses: "%n answers"
     une: "1 answer"
     premiers: "Be among the first to answer."
-    merci: "Thanks, your vote counts! You can change it."
+    merci: "Thanks! Another question next time you visit."
     erreur: "Your vote did not go through. Try again in a moment."
+    jeu: "Daily game"
+    jouer: "Play"
   label: "The student media for construction and energy"
   titre: "Engineering, told by <em>the people who do it.</em>"
   lede: "Video interviews with leaders, engineers and entrepreneurs from construction and energy. So you can choose your internship and your career knowing what they're really like."
@@ -1165,31 +1167,20 @@ amis:
 
 partenaires:
   label: "For construction and energy SMEs"
-  titre: "Big groups have their recruitment agencies. You have Impact."
-  intro: "Impact ESTP is the video media of ESTP students, the leading French engineering school for construction and energy. We make the sector's small and mid-sized companies known to future engineers, and help them hire, without the cost of an agency."
+  titre: "Get known by future engineers."
+  intro: "Impact ESTP is the video media of ESTP students."
   rdv: "Book a call"
-  voir_interview: "Watch an interview"
-  pourquoi_label: "Why Impact"
-  pourquoi_titre: "What you get"
   pourquoi:
-    - { l: "Targeted visibility", t: "Be seen by the people you want to hire", p: "Our viewers are engineering students and young graduates in construction and energy: your future interns and engineers, not a random audience." }
-    - { l: "Lasting content", t: "A video that works all year round", p: "A career fair lasts a day. An interview stays online, gets shared on LinkedIn and shows up on Google. You can also reuse it on your own channels." }
-    - { l: "Recruitment", t: "Direct access to talent", p: "Your offers are shared first with the Impact talent pool, and we introduce you to motivated candidates, always with the students' consent." }
-  chiffres_label: "In numbers"
-  chiffres_titre: "An audience that is growing fast"
+    - "Be seen by the people you hire"
+    - "One video, useful all year"
+    - "Candidates introduced with their consent"
   chiffres_aria: "Impact ESTP in numbers"
-  formats_label: "Our formats"
-  formats_titre: "Four ways to work together"
-  formats_texte: "Every proposal is quoted individually, based on what you want to show and the profiles you are looking for."
-  confiance_label: "References"
+  formats_titre: "Our formats"
   confiance_titre: "They work with us"
-  confiance: "<b>They trust us.</b> MAF (Mutuelle des Architectes Français) is our annual partner. Kaufman &amp; Broad has commissioned a series of videos, Eiffage Route a studio interview with its technical director, and Contech France is a partner of Impact ESTP."
   micro: "They have been on our mic"
-  exemples_label: "Examples"
   exemples_titre: "Our latest interviews"
   exemples_tout: "All interviews"
-  fin: "<b>Let's talk about your project.</b> A 15-minute video call is enough to see what we can do together."
-  annuaire: "See the company directory"
+  fin: "15 minutes on a call to talk about it."
 
 postuler:
   un_clic: "Apply in one click"
@@ -2244,7 +2235,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Add to my calendar", "google": "Google Calendar", "outlook": "Outlook", "ics": "Apple Calendar and others", "perso_titre": "My personal calendar", "perso_texte": "Paste the secret link of your Google Calendar, Outlook or iCloud: your personal events are added to the calendar. It stays private.", "perso_champ": "Secret link (iCal)", "perso_ajouter": "Add", "perso": "Personal", "perso_invalide": "This link isn't accepted: Google Calendar, Outlook or iCloud only.", "perso_ok": "Personal calendar linked.", "perso_retire": "Personal calendar removed.", "perso_erreur": "Your personal calendar isn't responding."}
-assistant: {"label": "Assistant", "titre": "Ask your question", "intro": "Studies, timetable, internships, events: the Assistant looks for the answer in the school's and Impact's information.", "ferme_titre": "For students only", "ferme_texte": "Log in with your Impact account to talk to the Assistant.", "ferme_btn": "Log in", "ecole_texte": "The Assistant reads information reserved for students: first confirm your school email address in My profile.", "placeholder": "Type your question…", "envoyer": "Send", "nouvelle": "New conversation", "suggestions": ["When is my next class?", "How do I find an internship?", "What events are on this week?", "Who should I contact at the registrar?"], "avertissement": "Answers written by an AI (Claude) from the school's and Impact's information: it can make mistakes, the registrar has the final word. Your messages are not stored.", "moi": "You", "bot": "Assistant", "reflechit": "The Assistant is looking…", "restant": "%n% question(s) left today.", "e_plafond": "You've asked all your questions for today. Come back tomorrow, or write to the team with the “A question?” bubble.", "e_config": "The Assistant isn't ready yet. Write to the team with the “A question?” bubble.", "e_occupe": "The Assistant is very busy. Try again in a minute.", "e_ia": "That didn't work. Try again in a moment.", "e_refus": "I can't answer that question. Write to the team with the “A question?” bubble.", "bulle_lien": "Or ask the Assistant right now →", "equipe": "Write to the team", "micro": "Speak", "ecoute": "Listening…", "fermer": "Close", "dicter": "Tap the keyboard mic to dictate", "liens": "Links (%n)", "acc_titre": "Before your first question", "acc_texte": "To answer you, the Assistant sends your question, the current conversation and your timetable for the next 14 days to Anthropic, the US company behind the Claude AI. Your name and email address are not attached.", "acc_oui": "I agree", "acc_non": "No thanks", "acc_refus": "OK, nothing is sent. You can change your mind any time.", "acc_retirer": "Withdraw my consent"}
+assistant: {"label": "Assistant", "titre": "Ask your question", "intro": "Studies, timetable, internships, events: the Assistant looks for the answer in the school's and Impact's information.", "ferme_titre": "For students only", "ferme_texte": "Log in with your Impact account to talk to the Assistant.", "ferme_btn": "Log in", "ecole_texte": "The Assistant reads information reserved for students: first confirm your school email address in My profile.", "placeholder": "Type your question…", "envoyer": "Send", "nouvelle": "New conversation", "suggestions": ["When is my next class?", "How do I find an internship?", "What events are on this week?", "Who should I contact at the registrar?"], "avertissement": "Answers written by an AI (Claude) from the school's and Impact's information: it can make mistakes, the registrar has the final word. Your messages are not stored.", "moi": "You", "bot": "Assistant", "reflechit": "The Assistant is looking…", "restant": "%n% question(s) left today.", "e_plafond": "You've asked all your questions for today. Come back tomorrow, or write to the team with the “A question?” bubble.", "e_config": "The Assistant isn't ready yet. Write to the team with the “A question?” bubble.", "e_occupe": "The Assistant is very busy. Try again in a minute.", "e_ia": "That didn't work. Try again in a moment.", "e_refus": "I can't answer that question. Write to the team with the “A question?” bubble.", "bulle_lien": "Or ask the Assistant right now →", "equipe": "Write to the team", "micro": "Speak", "ecoute": "Listening…", "fermer": "Close", "dicter": "Tap the keyboard mic to dictate", "liens": "Links (%n)", "acc_oui": "I agree", "acc_retirer": "Withdraw my consent", "acc_avant": "I accept the ", "acc_lien": "privacy policy", "acc_apres": ": my questions are handled by Claude, Anthropic's AI."}
 
 parcours:
   reserve_texte: "Confirm your @estp.fr address to revise your courses and do the learning paths. Company paths stay open to everyone."

@@ -136,14 +136,16 @@ accueil:
       lien: "/podcast/"
       titre: O podcast está no ar
   sondage:
-    label: Pergunta da semana
+    label: "A pergunta"
     connexion: Vota com a tua conta de estudante →
     forum: Discute no fórum →
     reponses: "%n respostas"
     une: 1 resposta
     premiers: Sê dos primeiros a responder.
-    merci: Obrigado, o teu voto conta! Podes alterá-lo.
+    merci: "Obrigado! Outra pergunta na próxima visita."
     erreur: O teu voto não foi registado. Tenta daqui a pouco.
+    jeu: "Jogo do dia"
+    jouer: "Jogar"
   label: O media estudantil da construção e da energia
   titre: A engenharia, contada <em>por quem a faz.</em>
   lede: Entrevistas em vídeo com dirigentes, engenheiros e empreendedores da construção e da energia. Para escolheres o teu estágio e a tua carreira a saber como é na realidade.
@@ -1224,37 +1226,20 @@ amis:
   pied_n: 'Associações parceiras:'
 partenaires:
   label: "Para PME da construção e da energia"
-  titre: "Os grandes grupos têm os seus headhunters. Tu tens o Impact."
-  intro: "O Impact ESTP é o media em vídeo dos estudantes da ESTP, a escola de engenharia francesa de referência na construção e na energia. Damos a conhecer as PME do setor aos futuros engenheiros e ajudamo-las a recrutar, sem o custo de um headhunter."
-  rdv: Marcar uma chamada
-  voir_interview: Ver uma entrevista
-  pourquoi_label: Porquê o Impact
-  pourquoi_titre: O que ganhas
+  titre: "Dá-te a conhecer aos futuros engenheiros."
+  intro: "O Impact ESTP é o media em vídeo dos estudantes da ESTP."
+  rdv: "Marcar uma chamada"
   pourquoi:
-  - l: Visibilidade direcionada
-    t: Ser visto por quem queres contratar
-    p: 'O nosso público são estudantes de engenharia e jovens diplomados em construção e energia: os teus futuros estagiários e engenheiros, não um público qualquer.'
-  - l: Conteúdo duradouro
-    t: Um vídeo que trabalha o ano inteiro
-    p: Um fórum de emprego dura um dia. Uma entrevista fica online, é partilhada no LinkedIn e aparece no Google. Também a podes reutilizar nos teus próprios canais.
-  - l: Recrutamento
-    t: Acesso direto ao talento
-    p: As tuas ofertas são divulgadas primeiro na bolsa de talentos Impact, e apresentamos-te candidatos motivados, sempre com o acordo dos estudantes.
-  chiffres_label: Em números
-  chiffres_titre: Um público que cresce depressa
-  chiffres_aria: O Impact ESTP em números
-  formats_label: Os nossos formatos
-  formats_titre: Quatro formas de trabalhar juntos
-  formats_texte: Cada proposta é orçamentada à medida, consoante o que queres mostrar e os perfis que procuras.
-  confiance_label: Referências
-  confiance_titre: Trabalham connosco
-  confiance: "<b>Confiam em nós.</b> A MAF (Mutuelle des Architectes Français) é a nossa parceira anual. A Kaufman &amp; Broad encomendou-nos uma série de vídeos, a Eiffage Route uma entrevista em estúdio com o seu diretor técnico, e a Contech France é parceira do Impact ESTP."
-  micro: Passaram pelo nosso microfone
-  exemples_label: Exemplos
-  exemples_titre: As nossas últimas entrevistas
-  exemples_tout: Todas as entrevistas
-  fin: "<b>Vamos falar do teu projeto.</b> Basta uma videochamada de 15 minutos para ver o que podemos fazer juntos."
-  annuaire: Ver o diretório de empresas
+    - "Ser visto por quem recrutas"
+    - "Um vídeo útil o ano inteiro"
+    - "Candidatos apresentados com o seu acordo"
+  chiffres_aria: "O Impact ESTP em números"
+  formats_titre: "Os nossos formatos"
+  confiance_titre: "Trabalham connosco"
+  micro: "Passaram pelo nosso microfone"
+  exemples_titre: "As nossas últimas entrevistas"
+  exemples_tout: "Todas as entrevistas"
+  fin: "15 minutos por videochamada para falar disso."
 postuler:
   un_clic: Candidatar-me num clique
   evt_y_aller: Vou
@@ -2524,7 +2509,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Adicionar ao meu calendário", "google": "Google Agenda", "outlook": "Outlook", "ics": "Calendário da Apple e outros", "perso_titre": "O meu calendário pessoal", "perso_texte": "Cola o link secreto do teu Google Agenda, Outlook ou iCloud: os teus eventos pessoais juntam-se à agenda. Fica privado.", "perso_champ": "Link secreto (iCal)", "perso_ajouter": "Adicionar", "perso": "Pessoal", "perso_invalide": "Este link não é aceite: só Google Agenda, Outlook ou iCloud.", "perso_ok": "Calendário pessoal ligado.", "perso_retire": "Calendário pessoal removido.", "perso_erreur": "O teu calendário pessoal não responde."}
-assistant: {"label": "Assistente", "titre": "Faz a tua pergunta", "intro": "Estudos, horário, estágios, eventos: o Assistente procura a resposta por ti nas informações da escola e da Impact.", "ferme_titre": "Só para estudantes", "ferme_texte": "Inicia sessão com a tua conta Impact para falar com o Assistente.", "ferme_btn": "Iniciar sessão", "ecole_texte": "O Assistente lê informações reservadas aos estudantes: confirma primeiro o teu e-mail da escola em O meu perfil.", "placeholder": "Escreve a tua pergunta…", "envoyer": "Enviar", "nouvelle": "Nova conversa", "suggestions": ["Quando é a minha próxima aula?", "Como encontro um estágio?", "Que eventos há esta semana?", "Quem contacto na secretaria?"], "avertissement": "Respostas escritas por uma IA (Claude) a partir das informações da escola e da Impact: pode enganar-se, a secretaria tem a última palavra. As tuas mensagens não são guardadas.", "moi": "Tu", "bot": "Assistente", "reflechit": "O Assistente está a procurar…", "restant": "Ainda %n% pergunta(s) hoje.", "e_plafond": "Já fizeste todas as perguntas de hoje. Volta amanhã ou escreve à equipa com a bolha «Uma pergunta?».", "e_config": "O Assistente ainda não está pronto. Escreve à equipa com a bolha «Uma pergunta?».", "e_occupe": "O Assistente está muito solicitado. Tenta de novo daqui a um minuto.", "e_ia": "Não funcionou. Tenta de novo daqui a pouco.", "e_refus": "Não posso responder a essa pergunta. Escreve à equipa com a bolha «Uma pergunta?».", "bulle_lien": "Ou pergunta já ao Assistente →", "equipe": "Escrever para a equipa", "micro": "Falar", "ecoute": "Estou a ouvir…", "fermer": "Fechar", "dicter": "Toca no microfone do teclado para ditar", "liens": "Links (%n)", "acc_titre": "Antes da tua primeira pergunta", "acc_texte": "Para te responder, o Assistente envia a tua pergunta, a conversa em curso e o teu horário dos próximos 14 dias à Anthropic, a empresa americana que cria a IA Claude. O teu nome e o teu e-mail não são anexados.", "acc_oui": "Aceito", "acc_non": "Não, obrigado", "acc_refus": "Está bem, nada é enviado. Podes mudar de ideias quando quiseres.", "acc_retirer": "Retirar o meu acordo"}
+assistant: {"label": "Assistente", "titre": "Faz a tua pergunta", "intro": "Estudos, horário, estágios, eventos: o Assistente procura a resposta por ti nas informações da escola e da Impact.", "ferme_titre": "Só para estudantes", "ferme_texte": "Inicia sessão com a tua conta Impact para falar com o Assistente.", "ferme_btn": "Iniciar sessão", "ecole_texte": "O Assistente lê informações reservadas aos estudantes: confirma primeiro o teu e-mail da escola em O meu perfil.", "placeholder": "Escreve a tua pergunta…", "envoyer": "Enviar", "nouvelle": "Nova conversa", "suggestions": ["Quando é a minha próxima aula?", "Como encontro um estágio?", "Que eventos há esta semana?", "Quem contacto na secretaria?"], "avertissement": "Respostas escritas por uma IA (Claude) a partir das informações da escola e da Impact: pode enganar-se, a secretaria tem a última palavra. As tuas mensagens não são guardadas.", "moi": "Tu", "bot": "Assistente", "reflechit": "O Assistente está a procurar…", "restant": "Ainda %n% pergunta(s) hoje.", "e_plafond": "Já fizeste todas as perguntas de hoje. Volta amanhã ou escreve à equipa com a bolha «Uma pergunta?».", "e_config": "O Assistente ainda não está pronto. Escreve à equipa com a bolha «Uma pergunta?».", "e_occupe": "O Assistente está muito solicitado. Tenta de novo daqui a um minuto.", "e_ia": "Não funcionou. Tenta de novo daqui a pouco.", "e_refus": "Não posso responder a essa pergunta. Escreve à equipa com a bolha «Uma pergunta?».", "bulle_lien": "Ou pergunta já ao Assistente →", "equipe": "Escrever para a equipa", "micro": "Falar", "ecoute": "Estou a ouvir…", "fermer": "Fechar", "dicter": "Toca no microfone do teclado para ditar", "liens": "Links (%n)", "acc_oui": "Aceito", "acc_retirer": "Retirar o meu acordo", "acc_avant": "Aceito a ", "acc_lien": "política de privacidade", "acc_apres": ": as minhas perguntas são tratadas pelo Claude, a IA da Anthropic."}
 
 parcours:
   reserve_texte: "Confirma o teu endereço @estp.fr para rever as aulas e fazer os percursos. Os percursos de empresas continuam abertos a todos."

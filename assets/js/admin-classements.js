@@ -851,7 +851,8 @@
     ajouter(racine, [
       h('header', { class: 'adm-tete' },
         h('div', { class: 'adm-row adm-sp' }, h('div', null, h('p', { class: 'adm-sur' }, 'Administration · ', h('span', { class: 'adm-role ' + ROLE }, nom)), h('h1', null, 'Classements ' + (D.ecole || ''))),
-          h('div', { class: 'adm-row' }, SALLES ? h('a', { class: 'btn', href: '/administration/salles/' }, 'Demandes de salle') : null,
+          h('div', { class: 'adm-row' }, ROLE === 'admin' ? h('a', { class: 'btn', href: '/administration/questions/' }, 'Réponses des élèves') : null,
+            SALLES ? h('a', { class: 'btn', href: '/administration/salles/' }, 'Demandes de salle') : null,
             h('label', { class: 'adm-row adm-s' }, 'Classement ', choix))), nav),
       app, h('div', { id: 'adm-tip', role: 'status' })]);
     dessiner();

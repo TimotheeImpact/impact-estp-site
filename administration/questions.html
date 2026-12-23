@@ -1,0 +1,17 @@
+---
+layout: default
+title: "Réponses des élèves"
+description: "Espace d'administration d'Impact ESTP, réservé aux comptes autorisés."
+permalink: /administration/questions/
+admin: true
+admin_script: admin-questions
+noindex: true
+sitemap: false
+---
+{%- comment -%}
+  Réponses aux questions de l'accueil (Timo, 23 déc. 2026), à présenter aux entreprises.
+  Tout vient de Supabase après vérification du rôle « admin » (assets/js/admin-questions.js, supabase/54-questions-eleves.sql).
+{%- endcomment %}
+<div class="wrap adm" id="adm" aria-live="polite">
+  <div class="adm-vide"><h1>Réponses des élèves</h1><p>Chargement…</p></div>
+</div>
