@@ -125,7 +125,7 @@ async function billetPaye(session: Record<string, any>, compte: string) {
   if (!code && pi) {
     const { data: deja } = await admin.from('assos_billets').select('code').eq('stripe_paiement', pi).maybeSingle();
     if (deja?.code) return deja.code;
-    await stripe('POST', '/refunds', { payment_intent: pi, refund_application_fee: true, metadata: { motif: 'billet_en_double' } }, compte);
+    await stripe('POST', '/refunds', { payment_intent: pi, refund_application_fee: frais(session.amount_total || 0) > 0 ? true : undefined, metadata: { motif: 'billet_en_double' } }, compte);
   }
   return code || null;
 }
