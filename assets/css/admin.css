@@ -78,7 +78,7 @@
 .adm-mini { min-height: 36px !important; padding: 4px 10px !important; }
 .adm-sl { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 0 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .adm-sl input[type=range], .adm-sl .adm-s { grid-column: 1 / 3; }
-.adm-stick { position: sticky; top: 0; background: var(--paper); z-index: 2; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.adm-stick { position: sticky; top: var(--adm-haut, 76px); background: var(--paper); z-index: 2; padding-block: 10px; border-bottom: 1px solid var(--line); }
 .adm-big { font: 500 36px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .adm-sol { background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .adm-sol ul { margin: 0; padding: 0; list-style: none; }

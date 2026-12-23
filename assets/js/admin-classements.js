@@ -839,6 +839,8 @@
           h('label', { class: 'adm-row adm-s' }, 'Classement ', choix)), nav),
       app, h('div', { id: 'adm-tip', role: 'status' })]);
     dessiner();
+    var haut = function () { var t = document.querySelector('header.top'); if (t) racine.style.setProperty('--adm-haut', Math.max(0, t.getBoundingClientRect().bottom > 0 ? t.offsetHeight - (document.documentElement.classList.contains('en-appli') ? 0 : 38) : 0) + 'px'); };
+    haut(); window.addEventListener('resize', haut);
   }
 
   window.addEventListener('hashchange', function () { if (M) { dessiner(); window.scrollTo(0, 0); } });
