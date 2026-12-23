@@ -10,7 +10,7 @@
 {%- assign alt_de = "/de" | append: base_url -%}
 {%- assign traduit = true -%}
 {%- assign alt_mode = "page" -%}
-{%- if page.sans_traduction -%}
+{%- if page.sans_traduction or page.admin -%}
   {%- assign traduit = false -%}
   {%- if page.collection == "posts" -%}{%- assign alt_mode = "presse" -%}{%- else -%}{%- assign alt_mode = "racine" -%}{%- endif -%}
   {%- if page.collection == "posts" -%}{%- assign alt_en = "/en/presse/" -%}{%- assign alt_it = "/it/presse/" -%}{%- assign alt_de = "/de/presse/" -%}{%- else -%}{%- assign alt_en = "/en/" -%}{%- assign alt_it = "/it/" -%}{%- assign alt_de = "/de/" -%}{%- endif -%}

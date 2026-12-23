@@ -17,6 +17,8 @@
   try { s = JSON.parse(window.localStorage.getItem(CLE) || 'null'); } catch (e) { s = null; }
   try { m = JSON.parse(window.localStorage.getItem(MEMO) || 'null'); } catch (e) { m = null; }
   if (!s || !s.access_token) { try { window.localStorage.removeItem(MEMO); } catch (e) { /* rien */ } return; }
+  // Connecté avec son adresse de l'école : elle est confirmée par le code reçu, pas besoin d'attendre la réponse de la base.
+  if (appli && /@([a-z0-9-]+\.)*estp\.fr$/i.test((s.user && s.user.email) || '')) ouvrir(appli, true);
   if (m && m.u === s.user.id && m.r) ouvrir(lien, true);
   if (m && m.u === s.user.id && Date.now() - m.t < 12 * 3600 * 1000) return;
   if (s.expires_at && s.expires_at * 1000 < Date.now()) return;
