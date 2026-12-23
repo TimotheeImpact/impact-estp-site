@@ -32,32 +32,33 @@ instagram: "https://www.instagram.com/impact.estp/"
 chiffres:
   # auto : calculé tout seul (filmees = publiées + en montage, total = toutes les interviews, publiees, montage, tournages,
   # entreprises = fiches entreprises, evenements = évènements à venir de l'agenda) ; sinon valeur à la main.
-  - auto: total   # toutes les interviews (publiées, en montage, tournages à venir) : 24 au 2026-12-05, demande de Timo
-    legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
-    legende_en: "filmed interviews with leaders, engineers and entrepreneurs"
-    legende_it: "interviste filmate con dirigenti, ingegneri e imprenditori"
-    legende_de: "gefilmte Interviews mit Führungskräften, Ingenieuren und Gründern"
-  - auto: entreprises
-    legende: "entreprises du BTP et de l'énergie à découvrir"
-    legende_en: "construction and energy companies to discover"
-    legende_it: "aziende dell'edilizia e dell'energia da scoprire"
-    legende_de: "Bau- und Energieunternehmen zum Entdecken"
-  - valeur: "+30 000"             # chiffre des présentations aux entreprises (Timo, 2026-12-04)
-    valeur_en: "+30,000"
-    valeur_it: "+30.000"
-    valeur_de: "+30.000"
-    legende: "impressions sur LinkedIn en trois mois"
-    legende_en: "LinkedIn impressions in three months"
-    legende_it: "visualizzazioni su LinkedIn in tre mesi"
-    legende_de: "Impressionen auf LinkedIn in drei Monaten"
-  - valeur: "+85 %"               # chiffre des présentations aux entreprises (Timo, 2026-12-04)
-    valeur_en: "+85%"
-    valeur_it: "+85%"
-    valeur_de: "+85 %"
-    legende: "d'abonnés sur Instagram"
-    legende_en: "more Instagram followers"
-    legende_it: "di follower su Instagram"
-    legende_de: "mehr Instagram-Follower"
+  # Mis à jour le 23 décembre 2026 (demande de Timo : plus actuels, plus forts). À revoir fin mars 2027.
+  - valeur: "+50 000"             # 1er oct. au 22 déc. 2026 (Windsor) : Instagram 30 656, LinkedIn 12 255, YouTube 8 690 = 51 601
+    valeur_en: "+50,000"
+    valeur_it: "+50.000"
+    valeur_de: "+50.000"
+    legende: "vues et impressions sur nos réseaux en trois mois"
+    legende_en: "views and impressions on our channels in three months"
+    legende_it: "visualizzazioni e impression sui nostri canali in tre mesi"
+    legende_de: "Aufrufe und Impressionen auf unseren Kanälen in drei Monaten"
+  - auto: total   # toutes les interviews : publiées, en montage et tournages à venir
+    legende: "interviews de dirigeants et d'ingénieurs, publiées ou à venir"
+    legende_en: "interviews with leaders and engineers, published or upcoming"
+    legende_it: "interviste a dirigenti e ingegneri, pubblicate o in arrivo"
+    legende_de: "Interviews mit Führungskräften und Ingenieuren, veröffentlicht oder geplant"
+  - valeur: "77"                  # table assos de Supabase, 23 déc. 2026
+    legende: "assos de l'ESTP réunies dans l'appli"
+    legende_en: "ESTP student societies together in the app"
+    legende_it: "associazioni dell'ESTP riunite nell'app"
+    legende_de: "ESTP-Vereine in einer App"
+  - valeur: "×2,7"                # abonnés Instagram : environ 226 le 1er déc., 624 le 23 déc. 2026 (Windsor)
+    valeur_en: "×2.7"
+    valeur_it: "×2,7"
+    valeur_de: "×2,7"
+    legende: "abonnés Instagram en décembre 2026"
+    legende_en: "Instagram followers in December 2026"
+    legende_it: "follower su Instagram a dicembre 2026"
+    legende_de: "Instagram-Follower im Dezember 2026"
 
 # Chiffres de la page « Pour les entreprises » (/partenaires/). Mêmes règles que « chiffres » au-dessus.
 # Chiffres repris des présentations aux entreprises (Timo, 2026-12-04) : pas de chiffres d'abonnés bruts.
