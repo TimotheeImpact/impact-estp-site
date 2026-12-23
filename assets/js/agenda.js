@@ -982,7 +982,9 @@
   var demarrer = function () {
     var role = '';
     try { role = window.localStorage.getItem('impact-role') || ''; } catch (e) { /* rien */ }
+    var verrou = $('agenda-verrou');
     if (lire() && role !== 'entreprise') {
+      if (verrou) verrou.hidden = true;
       // Réservé aux élèves ESTP vérifiés (SQL 31). Le serveur ne renvoie rien aux autres ; ici on affiche l'encart.
       var deja = false;
       try { deja = window.localStorage.getItem('impact-eleve') === '1'; } catch (e) { /* rien */ }
@@ -1000,6 +1002,12 @@
       return;
     }
     if (role === 'entreprise') return;
+    // Page Évènements sans compte : dire que l'agenda existe et comment l'ouvrir.
+    if (!essais && verrou && verrou.closest('.evts-agenda')) {
+      var bv = verrou.querySelector('[data-verrou-btn]');
+      if (bv) bv.textContent = bv.getAttribute('data-connexion');
+      verrou.hidden = false;
+    }
     if (++essais < 20) window.setTimeout(demarrer, 500);
   };
   demarrer();

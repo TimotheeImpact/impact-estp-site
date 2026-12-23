@@ -1,5 +1,5 @@
 /* Entraide (Timo, 22 déc. 2026) : page /entraide/.
-   Logements et colocs entre élèves, fiches et annales par matière. Réservé aux élèves ESTP vérifiés (SQL 48).
+   Logements et colocs entre élèves, fiches et annales rangées par spécialité, matière et dossier. Réservé aux élèves ESTP vérifiés (SQL 48 et 49).
    Tout paraît tout de suite ; masqué après 3 signalements. Fichiers dans le seau privé « entraide » (un dossier par élève).
    Aucun HTML écrit depuis ce script (Trusted Types) : createElement et textContent seulement. */
 (function () {
@@ -218,7 +218,7 @@
     var li = el('li', 'ed-carte ed-f-' + (/^(fiche|annale|corrige|exercices)$/.test(x.type) ? x.type : 'fiche'));
     var haut = el('p', 'ed-haut');
     haut.appendChild(el('span', 'ed-badge', txt('t_' + x.type)));
-    haut.appendChild(el('span', 'ed-lieu', [x.matiere, txt('a_' + x.annee)].filter(Boolean).join(' · ')));
+    haut.appendChild(el('span', 'ed-lieu', [cheminDe(x.dossier_id).slice(-2).map(function (d) { return d.nom; }).join(' › ') || x.matiere, txt('a_' + x.annee)].filter(Boolean).join(' · ')));
     li.appendChild(haut);
     li.appendChild(el('h3', 'ed-titre', x.titre));
     var c = el('p', 'ed-contact');
@@ -238,37 +238,106 @@
     }));
     return li;
   };
+  /* Rangement : spécialité > matière > dossier. Tout élève peut en créer ; « ici » = dossier ouvert (0 = racine). */
+  var dossiers = [], parId = {}, ici = 0;
+  var ENFANT = { '': 'specialite', specialite: 'matiere', matiere: 'dossier' };
+  var enfants = function (id) { return dossiers.filter(function (d) { return (d.parent_id || 0) === id; }); };
+  var cheminDe = function (id) {
+    var l = [], d = parId[id], n = 0;
+    while (d && n < 4) { l.unshift(d); d = parId[d.parent_id]; n += 1; }
+    return l;
+  };
+  var compter = function (id) {
+    return fics.filter(function (x) { return cheminDe(x.dossier_id).some(function (d) { return d.id === id; }); }).length;
+  };
+  var aller = function (id, ecrire) {
+    ici = parId[id] ? id : 0;
+    $('ed-cherche').value = '';
+    dessinerFic();
+    if (ecrire) {
+      try { window.history.pushState({ d: ici }, '', window.location.pathname + '?onglet=fiches' + (ici ? '&d=' + ici : '')); } catch (e) { /* rien */ }
+    }
+  };
+  var dessinerFil = function () {
+    var nav = $('ed-fil');
+    vider(nav);
+    var pas = cheminDe(ici);
+    nav.hidden = !pas.length;
+    [{ id: 0, nom: txt('toutes_spe') }].concat(pas).forEach(function (d, i, l) {
+      if (i === l.length - 1) { var s = el('span', 'ed-fil-ici', d.nom); s.setAttribute('aria-current', 'page'); nav.appendChild(s); return; }
+      var b = el('button', 'ed-fil-b', d.nom);
+      b.type = 'button';
+      b.addEventListener('click', function () { aller(d.id, true); });
+      nav.appendChild(b);
+    });
+    var d = parId[ici];
+    if (!d) return;
+    if (d.mien && !enfants(ici).length && !compter(ici)) {
+      nav.appendChild(boutonConfirme('pi pi-corbeille ed-fil-act', txt('retirer'), function () {
+        return rpc('entraide_dossier_retirer', { p_id: ici }).then(function () { ici = d.parent_id || 0; return chargerFic(); });
+      }));
+    } else if (d.signalable) {
+      nav.appendChild(boutonConfirme('pi pi-drapeau ed-signaler ed-fil-act', txt('signaler'), function () {
+        return rpc('entraide_signaler', { p_cible: 'dossier', p_id: ici }).then(function () { message(txt('signale')); return chargerFic(); });
+      }));
+    }
+  };
+  var tuile = function (d, avecChemin) {
+    var li = el('li');
+    var b = el('button', 'ed-dossier ed-n-' + d.niveau);
+    b.type = 'button';
+    b.appendChild(el('span', 'ed-dossier-t', d.nom));
+    var n = compter(d.id);
+    var sous = avecChemin ? cheminDe(d.parent_id).map(function (x) { return x.nom; }).join(' › ') : '';
+    b.appendChild(el('span', 'ed-dossier-n', [sous, n === 1 ? txt('n_fic1') : n ? txt('n_fic').replace('%n', nf.format(n)) : ''].filter(Boolean).join(' · ')));
+    b.addEventListener('click', function () { aller(d.id, true); });
+    li.appendChild(b);
+    return li;
+  };
   var dessinerFic = function () {
     var q = normal($('ed-cherche').value.trim());
     var an = $('ed-annee').value;
-    var l = fics.filter(function (x) {
-      if (ff.type && x.type !== ff.type) return false;
-      if (an && x.annee !== an) return false;
-      if (q && normal(x.matiere + ' ' + x.titre).indexOf(q) === -1) return false;
-      return true;
-    });
+    var d = parId[ici];
+    dessinerFil();
+    if (q) $('ed-fil').hidden = true;
+    // Dossiers : ceux d'ici, ou tous ceux qui portent le mot cherché.
+    var ud = $('ed-dossiers');
+    vider(ud);
+    var ld = q ? dossiers.filter(function (x) { return normal(x.nom).indexOf(q) !== -1; }).slice(0, 12) : enfants(ici);
+    ld.forEach(function (x) { ud.appendChild(tuile(x, !!q)); });
+    var niveau = q ? '' : ENFANT[d ? d.niveau : ''];
+    if (niveau) {
+      var li = el('li'), plus = el('button', 'ed-dossier ed-dossier-plus pi pi-plus', txt('n_' + niveau));
+      plus.type = 'button';
+      plus.addEventListener('click', function () { creerIci(niveau); });
+      li.appendChild(plus);
+      ud.appendChild(li);
+    }
+    // Documents : ceux du dossier ouvert ; à la racine, les derniers déposés.
+    var base = q ? fics.filter(function (x) { return normal(cheminDe(x.dossier_id).map(function (y) { return y.nom; }).join(' ') + ' ' + x.titre).indexOf(q) !== -1; })
+      : ici ? fics.filter(function (x) { return x.dossier_id === ici; }) : fics.slice(0, 4);
+    var filtrable = !!(q || ici) && base.length > 1;
+    $('ed-fic-filtres').hidden = !filtrable;
+    var l = filtrable ? base.filter(function (x) { return (!ff.type || x.type === ff.type) && (!an || x.annee === an); }) : base;
     var ul = $('ed-fic-liste');
     vider(ul);
     l.forEach(function (x) { ul.appendChild(carteFic(x)); });
-    $('ed-fic-n').textContent = l.length === 1 ? txt('n_fic1') : txt('n_fic').replace('%n', nf.format(l.length));
-    $('ed-fic-n').hidden = !fics.length;
-    $('ed-fic-vide').textContent = fics.length ? txt('vide_filtre') : txt('vide_fic');
-    $('ed-fic-vide').hidden = l.length > 0;
-  };
-  var matieres = [];
-  try { matieres = JSON.parse($('ed-matieres').textContent) || []; } catch (e) { matieres = []; }
-  var remplirMatieres = function () {
-    var vus = {}, l = [];
-    fics.map(function (x) { return x.matiere; }).concat(matieres).forEach(function (m) {
-      var k = normal(m);
-      if (m && !vus[k]) { vus[k] = 1; l.push(m); }
-    });
-    var dl = $('ed-matieres-l');
-    vider(dl);
-    l.sort(function (a, b) { return a.localeCompare(b, langue); }).forEach(function (m) { var o = el('option'); o.value = m; dl.appendChild(o); });
+    var rangeable = !!d && d.niveau !== 'specialite';
+    $('ed-fic-n').textContent = !q && !ici ? txt('derniers') : l.length === 1 ? txt('n_fic1') : txt('n_fic').replace('%n', nf.format(l.length));
+    $('ed-fic-n').hidden = !base.length;
+    $('ed-fic-vide').textContent = q || base.length ? txt('vide_filtre') : rangeable ? txt('vide_fic') : ici ? txt('vide_spe') : '';
+    $('ed-fic-vide').hidden = l.length > 0 || (q ? ld.length > 0 : !rangeable && (!ici || ld.length > 0));
+    $('ed-deposer-p').hidden = !!q || !rangeable;
   };
   var chargerFic = function () {
-    return rpc('entraide_fiches_liste', {}).then(function (l) { fics = l || []; dessinerFic(); remplirMatieres(); }).catch(erreurListe);
+    return Promise.all([rpc('entraide_dossiers_liste', {}), rpc('entraide_fiches_liste', {})]).then(function (r) {
+      dossiers = r[0] || [];
+      fics = r[1] || [];
+      parId = {};
+      dossiers.sort(function (a, b) { return a.nom.localeCompare(b.nom, langue, { numeric: true }); }).forEach(function (d) { parId[d.id] = d; });
+      if (!parId[ici]) ici = 0;
+      dessinerFic();
+    }).catch(erreurListe);
   };
 
   /* ---------- Accès ---------- */
@@ -287,7 +356,14 @@
   };
 
   /* ---------- Onglets (?onglet=fiches) ---------- */
-  var onglet = new URLSearchParams(window.location.search).get('onglet') === 'fiches' ? 'fic' : 'log';
+  var params = new URLSearchParams(window.location.search);
+  var onglet = params.get('onglet') === 'fiches' ? 'fic' : 'log';
+  ici = Number(params.get('d')) || 0;
+  window.addEventListener('popstate', function () {
+    var q = new URLSearchParams(window.location.search);
+    montrer(q.get('onglet') === 'fiches' ? 'fic' : 'log', false);
+    aller(Number(q.get('d')) || 0, false);
+  });
   var montrer = function (o, ecrire) {
     onglet = o;
     ['log', 'fic'].forEach(function (k) {
@@ -300,7 +376,7 @@
     $('ed-ajouter').setAttribute('aria-label', titre);
     $('ed-ajouter').title = titre;
     if (ecrire) {
-      try { window.history.replaceState(null, '', window.location.pathname + (o === 'fic' ? '?onglet=fiches' : '')); } catch (e) { /* rien */ }
+      try { window.history.replaceState(null, '', window.location.pathname + (o === 'fic' ? '?onglet=fiches' + (ici ? '&d=' + ici : '') : '')); } catch (e) { /* rien */ }
     }
   };
   ['log', 'fic'].forEach(function (k) {
@@ -352,8 +428,7 @@
 
   $('ed-ajouter').addEventListener('click', function () {
     if (onglet === 'fic') {
-      $('ed-form-fic').reset(); $('ed-f-nom').textContent = txt('f_aucun'); msgDlg('ed-f-msg', '');
-      ouvrirDlg($('ed-dlg-fic'));
+      ouvrirDepot();
     } else {
       msgDlg('ed-l-msg', '');
       var c = $('ed-campus').value;
@@ -384,10 +459,66 @@
     }).then(function () { b.disabled = false; });
   });
 
-  $('ed-f-fichier').addEventListener('change', function () {
-    var f = this.files && this.files[0];
-    $('ed-f-nom').textContent = f ? f.name : txt('f_aucun');
+  /* Créer une spécialité, une matière ou un dossier à l'endroit ouvert. Un nom déjà pris ouvre simplement l'existant. */
+  var creerIci = function (niveau) {
+    $('ed-form-dos').reset(); msgDlg('ed-d-msg', '');
+    $('ed-d-t').textContent = txt('n_' + niveau);
+    $('ed-d-nom').placeholder = txt('d_ph_' + niveau);
+    ouvrirDlg($('ed-dlg-dos'));
+    $('ed-d-nom').focus();
+  };
+  var creerDossier = function (parent, nom) { return rpc('entraide_dossier_creer', { p_parent: parent || null, p_nom: nom }); };
+  var erreurDossier = function (e) { return e && /limite/.test(e.message) ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'); };
+  $('ed-form-dos').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var nom = $('ed-d-nom').value.trim();
+    if (nom.length < 2) { msgDlg('ed-d-msg', txt('err_nom'), 'erreur'); return; }
+    var b = $('ed-d-ok');
+    b.disabled = true;
+    creerDossier(ici, nom).then(function (id) {
+      fermerDlg($('ed-dlg-dos'));
+      return chargerFic().then(function () { aller(Number(id), true); });
+    }).catch(function (e) { msgDlg('ed-d-msg', erreurDossier(e), 'erreur'); }).then(function () { b.disabled = false; });
   });
+
+  /* Dépôt : on part du dossier ouvert ; « + Nouvelle… » dans une liste fait apparaître un champ. */
+  var NIVEAUX = ['specialite', 'matiere', 'dossier'];
+  var remplirNiveau = function (i, parent, valeur) {
+    var k = NIVEAUX[i], sel = $('ed-s-' + k);
+    vider(sel);
+    var opt = function (v, t) { var o = el('option', '', t); o.value = v; sel.appendChild(o); };
+    opt('', txt(k === 'dossier' ? 'sans_dossier' : 'choisir_opt'));
+    if (parent !== null) enfants(parent).forEach(function (d) { opt(String(d.id), d.nom); });
+    opt('+', '+ ' + txt('n_' + k));
+    sel.value = valeur || '';
+  };
+  var majNiveaux = function (depuis) {
+    NIVEAUX.forEach(function (k, i) {
+      var v = i ? $('ed-s-' + NIVEAUX[i - 1]).value : '0';
+      if (i > depuis) remplirNiveau(i, v === '+' || v === '' ? null : Number(v), v === '+' && k === 'matiere' ? '+' : '');
+      $('ed-n-' + k).hidden = i > 0 && (!v || $('ed-n-' + NIVEAUX[i - 1]).hidden);
+      $('ed-nl-' + k).hidden = $('ed-s-' + k).value !== '+';
+    });
+  };
+  NIVEAUX.forEach(function (k, i) {
+    $('ed-s-' + k).addEventListener('change', function () { majNiveaux(i); if (this.value === '+') $('ed-ni-' + k).focus(); });
+  });
+  var majFichiers = function () {
+    var n = ($('ed-f-fichier').files || []).length;
+    $('ed-f-nom').textContent = n === 1 ? $('ed-f-fichier').files[0].name : n ? txt('n_fichiers').replace('%n', n) : txt('f_aucun');
+    $('ed-f-titre-l').hidden = n > 1;
+    $('ed-f-multi').hidden = n < 2;
+  };
+  var ouvrirDepot = function () {
+    $('ed-form-fic').reset(); majFichiers(); msgDlg('ed-f-msg', '');
+    var pas = cheminDe(ici);
+    remplirNiveau(0, 0, pas[0] ? String(pas[0].id) : '');
+    majNiveaux(0);
+    [1, 2].forEach(function (i) { if (pas[i]) { $('ed-s-' + NIVEAUX[i]).value = String(pas[i].id); majNiveaux(i); } });
+    ouvrirDlg($('ed-dlg-fic'));
+  };
+  $('ed-deposer').addEventListener('click', ouvrirDepot);
+  $('ed-f-fichier').addEventListener('change', majFichiers);
   // PDF gardé tel quel ; photo recompressée en JPEG (2000 px au plus).
   var preparer = function (f) {
     if (!f) return Promise.resolve(null);
@@ -407,33 +538,60 @@
     for (var i = 0; i < 6; i++) s += alpha[a[i] % 36];
     return s;
   };
-  $('ed-form-fic').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var f = $('ed-f-fichier').files && $('ed-f-fichier').files[0];
-    var matiere = $('ed-f-matiere').value.trim(), titre = $('ed-f-titre').value.trim();
-    if (!f) { msgDlg('ed-f-msg', txt('err_fichier'), 'erreur'); return; }
-    if (matiere.length < 2 || titre.length < 3 || !$('ed-f-droit').checked) { msgDlg('ed-f-msg', txt('err_champs'), 'erreur'); return; }
-    if (!moi) { allerConnexion(); return; }
-    var b = $('ed-f-ok');
-    b.disabled = true;
-    msgDlg('ed-f-msg', txt('envoi'));
-    preparer(f).then(function (p) {
+  var titreDe = function (f) {
+    var t = String(f.name || '').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+    return t.length >= 3 ? t : (txt('t_' + $('ed-f-type').value) + ' ' + t).trim();
+  };
+  var deposer = function (f, titre, dossier) {
+    return preparer(f).then(function (p) {
       if (!p) { var e = new Error('fichier'); e.fichier = true; throw e; }
       var chemin = moi + '/' + Date.now() + '-' + hasard() + '.' + p.ext;
       return api('/storage/v1/object/entraide/' + chemin, { method: 'POST', fichier: p.blob, type: p.type }).then(function () {
         return api('/rest/v1/entraide_fiches', { method: 'POST', prefer: 'return=minimal', body: {
-          matiere: matiere, type: $('ed-f-type').value, annee: $('ed-f-annee').value, titre: titre, chemin: chemin, taille: p.blob.size
+          dossier_id: dossier, matiere: '-', type: $('ed-f-type').value, annee: $('ed-f-annee').value, titre: titre, chemin: chemin, taille: p.blob.size
         } }).catch(function (e) {
           // Fiche refusée (limite du jour) : on retire le fichier déjà envoyé.
           return api('/storage/v1/object/entraide/' + chemin, { method: 'DELETE' }).catch(function () { /* rien */ }).then(function () { throw e; });
         });
       });
+    });
+  };
+  $('ed-form-fic').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var liste = Array.prototype.slice.call($('ed-f-fichier').files || []);
+    if (!liste.length) { msgDlg('ed-f-msg', txt('err_fichier'), 'erreur'); return; }
+    // Chaque niveau : un dossier existant, ou un nom à créer.
+    var vals = NIVEAUX.map(function (k) { var v = $('ed-n-' + k).hidden ? '' : $('ed-s-' + k).value; return v === '+' ? { nom: $('ed-ni-' + k).value.trim() } : { id: Number(v) || 0 }; });
+    var manque = vals.some(function (v, i) { return v.nom !== undefined ? v.nom.length < 2 : i < 2 && !v.id; });
+    if (manque) { msgDlg('ed-f-msg', txt('err_ranger'), 'erreur'); return; }
+    if (!$('ed-f-droit').checked) { msgDlg('ed-f-msg', txt('err_droit'), 'erreur'); return; }
+    if (!moi) { allerConnexion(); return; }
+    var seul = liste.length === 1 ? $('ed-f-titre').value.trim() : '';
+    var b = $('ed-f-ok');
+    b.disabled = true;
+    msgDlg('ed-f-msg', txt('envoi'));
+    var fini = 0, refuses = 0, cible = 0;
+    vals.reduce(function (p, v) {
+      return p.then(function (parent) {
+        if (v.nom === undefined) return v.id || parent;
+        return creerDossier(parent, v.nom).then(Number);
+      });
+    }, Promise.resolve(0)).then(function (id) {
+      cible = id;
+      return liste.reduce(function (p, f, i) {
+        return p.then(function () {
+          if (liste.length > 1) msgDlg('ed-f-msg', txt('envoi_n').replace('%i', i + 1).replace('%n', liste.length));
+          return deposer(f, seul.length >= 3 ? seul : titreDe(f), cible).then(function () { fini += 1; }, function (e) { if (e && e.fichier) refuses += 1; else throw e; });
+        });
+      }, Promise.resolve());
     }).then(function () {
+      if (!fini) { var e = new Error('fichier'); e.fichier = true; throw e; }
       fermerDlg($('ed-dlg-fic'));
-      message(txt('ok_fic'));
-      return chargerFic();
+      message((fini === 1 ? txt('ok_fic') : txt('ok_fics').replace('%n', fini)) + (refuses ? ' ' + txt('err_certains').replace('%n', refuses) : ''), refuses ? 'erreur' : '');
+      return chargerFic().then(function () { aller(cible, true); });
     }).catch(function (e) {
-      msgDlg('ed-f-msg', e && e.fichier ? txt('err_fichier') : e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_fic') : txt('erreur'), 'erreur');
+      msgDlg('ed-f-msg', e && e.fichier ? txt('err_fichier') : e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'), 'erreur');
+      if (fini || cible) chargerFic();
     }).then(function () { b.disabled = false; });
   });
 

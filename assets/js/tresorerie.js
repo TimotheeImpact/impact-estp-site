@@ -226,6 +226,9 @@
     bE.addEventListener('click', function () { formLigne(1); });
     bS.addEventListener('click', function () { formLigne(-1); });
     act.appendChild(bE); act.appendChild(bS);
+    var bI = el('button', 'btn small pi pi-telecharger', txt('im_bouton')); bI.type = 'button';
+    bI.addEventListener('click', formReleve);
+    if (window.impactReleve) act.appendChild(bI);
     // Entrée / Sortie en haut à droite (Timo, 22 déc.) ; seulement pour l'admin et le trésorier.
     if (peut) tete.appendChild(act);
     zones.chiffres = el('div', 'tr-chiffres'); racine.appendChild(zones.chiffres);
@@ -240,7 +243,7 @@
   var charger = function () {
     var id = asso;
     return Promise.all([
-      api('/rest/v1/tresor_lignes?select=id,date_op,libelle,montant,categorie,evenement_id,justificatif,note_id,cree_par&asso_id=eq.' + encodeURIComponent(id) + '&order=date_op.desc,cree_le.desc&limit=2000'),
+      api('/rest/v1/tresor_lignes?select=id,date_op,libelle,montant,categorie,evenement_id,justificatif,note_id,cree_par,import_ref&asso_id=eq.' + encodeURIComponent(id) + '&order=date_op.desc,cree_le.desc&limit=2000'),
       rpc('tresor_billets', { p_asso: id }).catch(function () { return []; }),
       api('/rest/v1/tresor_notes?select=id,demandeur,demandeur_nom,date_achat,libelle,montant,evenement_id,justificatif,statut,cree_le&asso_id=eq.' + encodeURIComponent(id) + '&order=cree_le.desc&limit=200'),
       api('/rest/v1/assos_evenements?select=id,titre,debut&asso_id=eq.' + encodeURIComponent(id) + '&statut=neq.retire&order=debut.desc&limit=80').catch(function () { return []; })
@@ -351,6 +354,88 @@
     });
     zones.form.appendChild(f);
     lib.focus();
+  };
+
+  /* ---------- Importer le relevé de la banque (assets/js/releve.js) ----------
+     Le fichier est lu dans le navigateur, jamais envoyé. Seules les opérations cochées entrent dans le livre, une seule fois (import_ref). */
+  var formReleve = function () {
+    vider(zones.form);
+    var f = el('form', 'tr-form tr-releve');
+    f.noValidate = true;
+    f.appendChild(el('h3', 'tr-h3', txt('im_titre')));
+    f.appendChild(el('p', 'tr-petit', txt('im_aide')));
+    var fi = entree('file', { accept: '.csv,.ofx,.txt,text/csv' });
+    f.appendChild(champ(txt('im_fichier'), fi, 'tr-large'));
+    var corps = el('div', 'tr-releve-corps'); f.appendChild(corps);
+    var bas = el('p', 'tr-actions');
+    var an = el('button', 'btn small pi pi-annuler', txt('annuler')); an.type = 'button';
+    an.addEventListener('click', function () { vider(zones.form); });
+    var ok = el('button', 'btn primary small pi pi-valider', txt('im_ajouter').replace('%n', 0)); ok.type = 'submit'; ok.disabled = true;
+    bas.appendChild(an); bas.appendChild(ok); f.appendChild(bas);
+    var rangs = [];
+    var maj = function () {
+      var n = rangs.filter(function (r) { return r.c.checked; }).length;
+      ok.textContent = n === 1 ? txt('im_ajouter1') : txt('im_ajouter').replace('%n', n);
+      ok.disabled = !n;
+    };
+    var jours = function (a, b) { return Math.abs(new Date(a + 'T12:00:00') - new Date(b + 'T12:00:00')) / 86400000; };
+    var montrer = function (ops) {
+      vider(corps); rangs = [];
+      message(f, '');
+      if (!ops.length) { message(f, txt('im_illisible'), 'erreur'); maj(); return; }
+      var connus = {};
+      lignes.forEach(function (l) { if (l.import_ref) connus[l.import_ref] = 1; });
+      var neuves = ops.filter(function (o) { return !connus[o.ref]; }).slice(0, 500);
+      var deja = ops.length - ops.filter(function (o) { return !connus[o.ref]; }).length;
+      if (deja) corps.appendChild(el('p', 'tr-petit', deja === 1 ? txt('im_deja1') : txt('im_deja').replace('%n', deja)));
+      if (!neuves.length) { maj(); return; }
+      // Une opération saisie à la main ressemble à celle-ci (même montant, 5 jours d'écart) : décochée d'office, comme les virements Stripe déjà comptés avec les billets.
+      var libres = lignes.filter(function (l) { return !l.import_ref; });
+      var ul = el('ul', 'tr-ops');
+      neuves.forEach(function (o) {
+        var k = -1;
+        libres.some(function (l, i) { if (l.montant === o.montant && jours(l.date_op, o.date) <= 5) { k = i; return true; } return false; });
+        if (k >= 0) libres.splice(k, 1);
+        var billet = !!billets.length && o.montant > 0 && /stripe/i.test(o.libelle);
+        var li = el('li', 'tr-op tr-releve-op ' + (o.montant > 0 ? 'tr-op-plus' : 'tr-op-moins'));
+        var c = entree('checkbox', { checked: k < 0 && !billet });
+        c.className = 'bu-coche';
+        c.setAttribute('aria-label', o.libelle);
+        c.addEventListener('change', maj);
+        var g = el('div', 'tr-op-g');
+        g.appendChild(el('span', 'tr-op-lib', o.libelle));
+        g.appendChild(el('span', 'tr-op-meta', dateTxt(o.date) + (k >= 0 ? ' · ' + txt('im_doublon') : billet ? ' · ' + txt('im_billets') : '')));
+        var s = el('select', 'tr-releve-cat');
+        s.setAttribute('aria-label', txt('categorie'));
+        CATS.forEach(function (x) { var op = el('option', '', cat(x)); op.value = x; s.appendChild(op); });
+        s.value = o.categorie;
+        li.appendChild(c); li.appendChild(g);
+        li.appendChild(el('b', 'tr-op-m', (o.montant > 0 ? '+' : '−') + ' ' + eur(Math.abs(o.montant))));
+        li.appendChild(s);
+        ul.appendChild(li);
+        rangs.push({ o: o, c: c, s: s });
+      });
+      corps.appendChild(ul);
+      maj();
+    };
+    fi.addEventListener('change', function () {
+      var x = fi.files && fi.files[0];
+      if (!x) return;
+      if (x.size > 5242880) { message(f, txt('im_illisible'), 'erreur'); return; }
+      x.arrayBuffer().then(function (b) { montrer(window.impactReleve.lire(window.impactReleve.decoder(b))); }).catch(function () { message(f, txt('im_illisible'), 'erreur'); });
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var corpsReq = rangs.filter(function (r) { return r.c.checked; }).map(function (r) {
+        return { asso_id: asso, date_op: r.o.date, libelle: r.o.libelle, montant: r.o.montant, categorie: r.s.value, import_ref: r.o.ref, cree_par: moi() };
+      });
+      if (!corpsReq.length) return;
+      ok.disabled = true;
+      var envoi = DEMO ? corpsReq.reduce(function (p, l) { return p.then(function () { return api('/rest/v1/tresor_lignes', { method: 'POST', body: l }); }); }, Promise.resolve())
+        : api('/rest/v1/tresor_lignes?on_conflict=asso_id,import_ref', { method: 'POST', prefer: 'return=minimal,resolution=ignore-duplicates', body: corpsReq });
+      envoi.then(function () { vider(zones.form); return charger(); }).catch(function () { ok.disabled = false; message(f, txt('erreur'), 'erreur'); });
+    });
+    zones.form.appendChild(f);
   };
 
   /* ---------- Budget d'un évènement ---------- */

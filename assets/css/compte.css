@@ -532,3 +532,6 @@ a.assos-chip { display: inline-block; text-decoration: none; font-family: var(--
 
 /* Agenda dans la colonne étroite : les deux filtres tiennent sur la ligne */
 .agenda-bandeau .agenda-cals:has(.agenda-asso-choix:not([hidden])) .agenda-voir { flex: 0 0 96px; }
+
+/* Visiteur sans compte : le formulaire de connexion seul (Timo, 23 déc. 2026) */
+.compte-connexion { max-width: 620px; }

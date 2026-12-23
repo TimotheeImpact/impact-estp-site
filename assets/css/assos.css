@@ -811,3 +811,39 @@ button.tb-chiffre:hover { border-color: var(--brand); }
 .ae-recrute-champ { display: grid; gap: 8px; padding: 12px 14px; border-left: 4px solid var(--leaf); border-radius: 12px; background: var(--leaf-tint); }
 .ae-recrute-champ .ae-as-coche { display: flex; align-items: flex-start; margin-top: 0; }
 .ae-recrute-champ .ae-as-coche input { flex: none; margin-top: 2px; }
+
+/* Bureau : demandes de salle, documents (SQL 49) ; trésorerie : relevé de banque importé */
+.bu-salle-attente::before { background: #e0a100; }
+.bu-salle-accordee::before { background: #1f9d55; }
+.bu-salle-refusee::before { background: #d64545; }
+.bu-salle-accordee .bu-salle-tag { border-color: #1f9d55; color: #1f9d55; font-weight: 700; }
+.bu-salle-refusee .bu-salle-tag { border-color: #d64545; color: #d64545; }
+.bu-salle-attente .bu-salle-tag { border-color: #e0a100; color: #b07d00; }
+.bu-salle, .bu-doc { flex-wrap: wrap; }
+.tr-op.bu-salle .tr-op-outils { width: 100%; grid-column: 1 / -1; justify-content: flex-start; }
+.bu-salle-form { width: 100%; grid-column: 1 / -1; margin-top: 0; }
+.bu-doc::before { background: var(--accent, #2d6cdf); }
+.bu-essentiels { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.bu-essentiels li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px dashed var(--line); border-radius: 999px; font-size: 0.86rem; color: var(--ink-soft); }
+.bu-essentiels .bu-ess-ok { border-style: solid; border-color: #1f9d55; color: #1f9d55; font-weight: 600; }
+.tr-releve-corps { display: grid; gap: 8px; }
+.tr-releve-corps .tr-ops { max-height: 460px; overflow: auto; }
+.tr-op.tr-releve-op { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; }
+.tr-releve-cat { grid-column: 2 / -1; justify-self: start; font: inherit; font-size: 0.84rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); }
+@media (min-width: 760px) {
+  .tr-op.tr-releve-op { grid-template-columns: 22px minmax(0, 1fr) auto auto; }
+  .tr-releve-cat { grid-column: auto; }
+}
+
+/* Page /salle/ : réponse de l'école à une demande de salle */
+.sa { max-width: 640px; }
+.sa-titre { margin: 0 0 10px; font-size: 1.3rem; }
+.sa-infos { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; }
+.sa-infos dt { color: var(--ink-soft); }
+.sa-infos dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.sa-jour { margin: 4px 0 0; padding-left: 18px; }
+.sa-etat { margin: 0; font-weight: 700; }
+.sa-etat-accordee { color: #1f9d55; }
+.sa-etat-refusee { color: #d64545; }
+.sa-choix button[aria-pressed="true"] { background: var(--brand); color: var(--paper); border-color: var(--brand); }
+.sa .tr-champ[hidden] { display: none; }
