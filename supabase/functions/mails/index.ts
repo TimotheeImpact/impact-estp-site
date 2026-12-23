@@ -116,9 +116,12 @@ const reserver = async (cle: string, etudiant_id: string) => {
   return !error;
 };
 
+// Comptes de démonstration (fonction « demo ») : ces adresses n'existent pas, on ne leur écrit jamais.
+const estDemo = (mail: string) => /^demo\.[a-z]+@impactestp\.fr$/i.test(mail);
 const mailDe = async (id: string) => {
   const { data } = await sb.auth.admin.getUserById(id);
-  return data?.user?.email ?? '';
+  const mail = data?.user?.email ?? '';
+  return estDemo(mail) ? '' : mail;
 };
 
 async function statut(id: number) {
@@ -226,7 +229,7 @@ async function relance() {
     const users = data?.users ?? [];
     for (const u of users) {
       const age = (maintenant - new Date(u.created_at).getTime()) / 86400000;
-      if (age < 3 || age > 10 || !u.email) continue;
+      if (age < 3 || age > 10 || !u.email || estDemo(u.email)) continue;
       const { data: e } = await sb.from('etudiants').select('prenom, nom, presentation, cv_nom, langue').eq('id', u.id).maybeSingle();
       // Les comptes entreprises n'ont pas de profil élève : on ne les relance pas.
       const { data: ent } = await sb.from('entreprises_comptes').select('id').eq('id', u.id).maybeSingle();

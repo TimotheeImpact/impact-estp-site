@@ -11,6 +11,8 @@ const HOTES = ['connecteur.alcuin.com'];
 // Calendrier perso (Timo, 17 déc.) : liens secrets iCal de Google Agenda, Outlook et iCloud seulement.
 const HOTES_PERSO = ['calendar.google.com', 'outlook.office365.com', 'outlook.office.com', 'outlook.live.com'];
 const hotePerso = (h: string) => HOTES_PERSO.includes(h) || /^[a-z0-9-]+\.icloud\.com$/.test(h);
+// Compte de démonstration (App Store, supabase/53-compte-demonstration.sql) : faux emploi du temps, rien n'est téléchargé.
+const LIEN_DEMO = 'https://demo.impactestp.fr/emploi-du-temps.ics';
 const JOURS = 7 * 20;
 const ORIGINES = ['https://impactestp.fr', 'https://www.impactestp.fr'];
 
@@ -105,6 +107,32 @@ const repeter = (debut: number, duree: number, regle: string, sauf: Set<number>,
   } else if (debut + duree > de && debut < a) sortie.push(debut);
   return sortie;
 };
+// Emploi du temps fictif : les mêmes cours chaque semaine, [jour depuis lundi, début, fin, matière, salle].
+const COURS_DEMO: [number, string, string, string, string][] = [
+  [0, '08:30', '10:30', 'Mathématiques', 'Salle A12'], [0, '10:45', '12:45', 'Résistance des matériaux', 'Amphi B'], [0, '14:00', '16:00', 'Anglais', 'Salle C04'],
+  [1, '08:30', '12:30', 'Topographie, travaux pratiques', 'Atelier'], [1, '14:00', '17:00', 'Projet de construction', 'Salle D21'],
+  [2, '09:00', '11:00', 'Matériaux de construction', 'Amphi A'], [2, '11:15', '12:45', 'Droit du travail', 'Salle A08'],
+  [3, '08:30', '10:30', 'Mécanique des sols', 'Amphi B'], [3, '10:45', '12:45', 'Informatique', 'Salle info 2'], [3, '14:00', '18:00', 'Dessin technique', 'Salle D10'],
+  [4, '09:00', '12:00', 'Gestion de projet', 'Salle C11'], [4, '13:30', '15:30', 'Thermique du bâtiment', 'Salle A12'],
+];
+const agendaDemo = (lundi: Date): Evt[] => {
+  const evts: Evt[] = [];
+  for (let s = 0; s < JOURS / 7; s++) {
+    for (const [j, d, f, titre, lieu] of COURS_DEMO) {
+      const jour = new Date(lundi.getTime() + (s * 7 + j) * 86400000);
+      const instant = (hm: string) => new Date(parisVersUtc(jour.getUTCFullYear(), jour.getUTCMonth() + 1, jour.getUTCDate(), +hm.slice(0, 2), +hm.slice(3), 0)).toISOString();
+      evts.push({ debut: instant(d), fin: instant(f), titre, lieu, journee: false });
+    }
+  }
+  return evts;
+};
+// Lundi de la semaine en cours (heure de Paris), pour voir aussi les jours déjà passés de la semaine.
+const lundiCourant = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const recul = (new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay() + 6) % 7;
+  return new Date(Date.UTC(+p.year, +p.month - 1, +p.day - recul));
+};
 const texteIcs = (v: string) => v.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
 
 const analyser = (ics: string, de: number, a: number): Evt[] => {
@@ -174,6 +202,11 @@ Deno.serve(async (req) => {
   if (error) return new Response(JSON.stringify({ erreur: 'base' }), { status: 500, headers: h });
   if (!ligne) return new Response(JSON.stringify({ evenements: [], lien: false }), { headers: h });
 
+  const lundi = lundiCourant();
+  const de = parisVersUtc(lundi.getUTCFullYear(), lundi.getUTCMonth() + 1, lundi.getUTCDate(), 0, 0, 0);
+  const a = de + JOURS * 86400000;
+  if (!perso && ligne.url === LIEN_DEMO) return new Response(JSON.stringify({ evenements: agendaDemo(lundi), lien: true, jusqu: new Date(a).toISOString() }), { headers: h });
+
   let url: URL;
   try { url = new URL(ligne.url); } catch { return new Response(JSON.stringify({ erreur: 'lien' }), { status: 400, headers: h }); }
   if (url.protocol !== 'https:' || !permis(url.hostname)) return new Response(JSON.stringify({ erreur: 'hote' }), { status: 400, headers: h });
@@ -204,13 +237,5 @@ Deno.serve(async (req) => {
   if (!ics.includes('BEGIN:VCALENDAR')) console.warn('agenda : réponse sans VCALENDAR', ics.length);
   if (!ics.includes('BEGIN:VCALENDAR')) return new Response(JSON.stringify({ erreur: 'format' }), { status: 502, headers: h });
 
-  const maintenant = new Date();
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' })
-    .formatToParts(maintenant).map((x) => [x.type, x.value]));
-  // Du lundi de la semaine en cours (heure de Paris), pour voir aussi les jours déjà passés de la semaine.
-  const recul = (new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay() + 6) % 7;
-  const lundi = new Date(Date.UTC(+p.year, +p.month - 1, +p.day - recul));
-  const de = parisVersUtc(lundi.getUTCFullYear(), lundi.getUTCMonth() + 1, lundi.getUTCDate(), 0, 0, 0);
-  const a = de + JOURS * 86400000;
   return new Response(JSON.stringify({ evenements: analyser(ics, de, a), lien: true, jusqu: new Date(a).toISOString() }), { headers: h });
 });

@@ -803,6 +803,7 @@ compte:
     lien_invalide: "Ce lien ne fonctionne plus : les messageries d'école l'ouvrent parfois avant toi pour le vérifier. Saisis plutôt le code reçu dans le même mail, ou demande un nouveau lien."
     mail_invalide: Indique une adresse e-mail valide.
     envoi_en_cours: Envoi en cours…
+    mdp_faux: "Mot de passe incorrect."
     trop_de_demandes: Trop de demandes d'un coup. Attends une minute et réessaie.
     erreur_envoi: Le lien n'a pas pu être envoyé. Vérifie ton adresse et réessaie.
     lien_envoye: "Mail envoyé à %mail%. Avec Outlook ESTP, compte jusqu'à 5 min : regarde aussi dans « Autres » et les indésirables. Prends le dernier mail reçu."

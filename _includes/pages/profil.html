@@ -80,6 +80,11 @@
           <label for="c-mail">{{ f.email }}</label>
           <input type="email" id="c-mail" name="email" placeholder="{{ f.email_exemple }}" autocomplete="email" required>
         </div>
+        {%- comment -%} Seulement pour l'adresse de démonstration de l'App Store (assets/js/compte.js, fonction « demo »). {%- endcomment %}
+        <div class="field full" id="c-mdp-bloc" hidden>
+          <label for="c-mdp">{{ t.profil.mot_de_passe }}</label>
+          <input type="password" id="c-mdp" name="password" autocomplete="current-password" maxlength="200">
+        </div>
         {%- if site.turnstile_cle != "" %}<div class="full ts-boite" id="c-ts" data-cle="{{ site.turnstile_cle }}"></div>{% endif %}
         <div class="full actions">
           <button type="submit" class="btn primary pi pi-mail">{{ c.envoyer_lien }}</button>

@@ -875,6 +875,7 @@ compte:
     lien_invalide: 'Este enlace ya no funciona: los correos de las escuelas a veces lo abren antes que tú para comprobarlo. Introduce mejor el código del mismo correo o pide un enlace nuevo.'
     mail_invalide: Introduce un correo válido.
     envoi_en_cours: Enviando…
+    mdp_faux: "Contraseña incorrecta."
     trop_de_demandes: Demasiadas solicitudes a la vez. Espera un minuto y vuelve a intentarlo.
     erreur_envoi: No se ha podido enviar el enlace. Comprueba tu dirección y vuelve a intentarlo.
     lien_envoye: 'Correo enviado a %mail%. Con Outlook de la ESTP puede tardar hasta 5 min: mira también en «Otros» y en no deseado. Usa el último correo.'

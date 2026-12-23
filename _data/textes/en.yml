@@ -813,6 +813,7 @@ compte:
     lien_invalide: "This link no longer works: school mailboxes sometimes open it before you to check it. Enter the code from the same email instead, or ask for a new link."
     mail_invalide: Enter a valid email address.
     envoi_en_cours: Sending…
+    mdp_faux: "Wrong password."
     trop_de_demandes: Too many requests at once. Wait a minute and try again.
     erreur_envoi: The link could not be sent. Check your address and try again.
     lien_envoye: "Email sent to %mail%. ESTP Outlook can take up to 5 min: also check “Other” and Junk. Use the latest email."

@@ -875,6 +875,7 @@ compte:
     lien_invalide: 'Ten link już nie działa: skrzynki uczelniane czasem otwierają go przed tobą, by go sprawdzić. Wpisz zamiast tego kod z tego samego e-maila albo poproś o nowy link.'
     mail_invalide: Wpisz poprawny adres e-mail.
     envoi_en_cours: Wysyłanie…
+    mdp_faux: "Błędne hasło."
     trop_de_demandes: Za dużo żądań naraz. Poczekaj minutę i spróbuj ponownie.
     erreur_envoi: Nie udało się wysłać linku. Sprawdź adres i spróbuj ponownie.
     lien_envoye: 'Mail wysłany na %mail%. W Outlooku ESTP może to potrwać do 5 min: zajrzyj też do „Inne” i do spamu. Użyj najnowszego maila.'
