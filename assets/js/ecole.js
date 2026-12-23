@@ -72,10 +72,10 @@
       else dire(etat, '', '');
       if (d.email && !champ.value) champ.value = d.email;
       form.hidden = !!d.confirme;
-      // Adresse à confirmer : en haut du profil, ouverte. Confirmée : tout en bas, repliée (Timo, 17 déc.).
-      var parent = bloc.parentNode, haut = document.getElementById('c-bienvenue');
-      if (d.confirme) { bloc.open = false; parent.appendChild(bloc); }
-      else if (haut && haut.parentNode === parent) { parent.insertBefore(bloc, haut); bloc.open = true; }
+      // Adresse à confirmer : en haut de l'onglet Accueil, ouverte. Confirmée : dans l'onglet Compte, repliée.
+      var haut = document.getElementById('mp-ecole-haut'), compte = document.getElementById('c-compte');
+      if (d.confirme) { bloc.open = false; if (compte) compte.after(bloc); }
+      else if (haut) { haut.appendChild(bloc); bloc.open = true; }
     }).catch(function () { /* rien */ });
   };
 
@@ -88,6 +88,7 @@
         nettoyer();
         try { window.localStorage.removeItem('impact-ecole-lien'); } catch (e) { /* rien */ }
         bloc.open = true;
+        if (window.ImpactProfil) window.ImpactProfil.vers(bloc);
         if (ok) bloc.scrollIntoView({ block: 'center' });
         if (ok) retourAsso();
       }).catch(function () { dire(msg, txt('erreur'), 'erreur'); });

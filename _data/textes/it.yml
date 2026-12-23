@@ -18,6 +18,9 @@ commun:
     connexion: "Accedi"
     installer: "Installa l'app"
     guide: "Rivedi la guida"
+    affichage: "Aspetto"
+    aide: "Aiuto"
+    choisir_langue: "Scegli la lingua"
     contact: "Contatti"
     confidentialite: "Privacy"
   reglages_compte: "Impostazioni dell'account"
@@ -25,6 +28,12 @@ commun:
   accueil_alt: "Impact ESTP, home"
   nav_principale: "Navigazione principale"
   groupe_impact: "Groupe Impact"
+  univers:
+    aria: "Le due parti di Impact ESTP"
+    media: "Il media"
+    media_sous: "Interviste, podcast, stampa"
+    appli: "L'app studenti"
+    appli_sous: "Agenda, associazioni, stage"
   mon_profil: "Il mio profilo"
   menu: "Menu"
   menu_fermer: "Chiudi il menu"
@@ -733,13 +742,21 @@ compte:
     l: Lavoro (indeterminato o determinato)
   cand_titre: "Le mie candidature"
   cand_vide: "Non hai ancora inviato candidature."
-  bord_titre: "La tua bacheca"
+  onglets:
+    accueil: "Home"
+    stages: "Stage"
+    assos: "Associazioni"
+    compte: "Account"
+    completer: "Completa"
+    raccourcis: "Scorciatoie"
+    forum: "Forum"
+    retours: "Recensioni di stage"
+    barometre: "Barometro degli stipendi"
+    employeurs: "Datori di lavoro preferiti"
+    reglages: "Lingua, tema, notifiche"
+    choisir_assos: "Scegli le mie associazioni"
+    aucune_asso: "Non segui ancora nessuna associazione."
   jauge_label: "Il tuo profilo è completo al"
-  complet: "Il tuo profilo è completo: puoi candidarti con un clic sotto le interviste e le offerte Impact."
-  manque_titre: "Per completarlo, manca:"
-  tuile_cand: "Candidature"
-  tuile_cv: "CV"
-  tuile_visible: "Visibile alle aziende"
   voir_offres: "Vedi le offerte di stage"
   voir_interviews: "Vedi le interviste"
   nav_aria: "Sezioni del tuo spazio"
@@ -762,9 +779,6 @@ compte:
   fav_vide: "Tocca il cuore ♡ di un'offerta o di un'intervista per ritrovarla qui."
   alerte_offres: "Ricevere ogni lunedì via e-mail le nuove offerte in linea con la mia ricerca."
   cote_aria: "Per te"
-  cote_evts: "Prossimi eventi"
-  cote_tous_evts: "Tutta l'agenda"
-  cote_interview: "Ultima intervista"
   q_titre: "La tua domanda ai prossimi ospiti"
   q_texte: "Cosa vorresti chiedere a un professionista delle costruzioni o dell'energia? Le domande migliori vengono poste nelle interviste."
   q_exemple: "Es.: come ha scelto il suo primo lavoro?"
@@ -773,9 +787,6 @@ compte:
   parrain_texte: "Condividi il tuo link: ogni compagno che crea il suo account grazie a te viene contato qui."
   parrain_compteur: "compagno/i iscritto/i grazie a te"
   parrain_copier: "Copia il link"
-  cote_forum: "Il forum degli studenti"
-  cote_forum_vide: "Avvia la prima discussione."
-  cote_forum_lien: "Vai al forum"
   badges_titre: "I miei badge"
   cv_choisir: "Scegli un PDF"
   cv_aucun: "Nessun file scelto"
@@ -794,12 +805,10 @@ compte:
     bv_k_jeu: "Gioco del giorno"
     bv_k_forum: "Forum"
     bv_k_vote: "Domanda della settimana"
-    bv_k_annee: "Bilancio 2026"
     bv_commu: "%n studenti hanno già un account Impact, %s questa settimana."
     bv_forum: "%n nuove discussioni sul forum questa settimana."
     bv_jeu: "Il mestiere misterioso di oggi ti aspetta: 2 minuti, 5 indizi."
     bv_vote: "Il tuo voto alla domanda della settimana è stato contato. Grazie!"
-    bv_annee: "Il tuo anno Impact è pronto: condividilo in una storia."
     bv_avec: "con"
     lien_expire: "Questo link è scaduto: le caselle della scuola a volte lo aprono prima di te per controllarlo. Inserisci invece il codice ricevuto nella stessa e-mail, o richiedi un nuovo link."
     lien_invalide: "Questo link non funziona più: le caselle della scuola a volte lo aprono prima di te per controllarlo. Inserisci invece il codice ricevuto nella stessa e-mail, o richiedi un nuovo link."
@@ -842,12 +851,9 @@ compte:
     tete_label: "Area membri"
     tete_bonjour: "Ciao %prenom%"
     tete_titre: "Il tuo spazio Impact"
-    tete_intro: "Il tuo profilo, il tuo CV e le tue candidature, in un unico posto."
     cv_choisir: "Scegli un PDF"
     cv_remplacer: "Sostituisci con un altro PDF"
     cv_aucun: "Nessun file scelto"
-    cv_ok: "Salvato"
-    cv_manque: "Da aggiungere"
     pli_complet: "Completo"
     pli_reste: "%n da compilare"
     pli_reste_un: "1 da compilare"
@@ -872,7 +878,6 @@ compte:
     b_equipe: "Team Impact"
     b_a_gagner: "Badge da guadagnare"
     b_verifie: "Profilo verificato"
-    reponses_forum: "risposta/e"
     oui: "Sì"
     non: "No"
     cand_suivi: "Avanzamento"
@@ -1507,58 +1512,6 @@ jeu:
   sans_js: "Il gioco ha bisogno di JavaScript."
   cote_titre: Il mestiere misterioso di oggi
   cote_btn: Gioca
-annee:
-  cote_texte: "Il tuo 2026 in un'immagine da condividere, e la sfida #IlMioAnnoImpact."
-  cote_btn: "Vedi il mio anno"
-  label: Bilancio 2026
-  titre: Il tuo anno Impact
-  intro: "Le tue candidature, i tuoi messaggi, gli amici invitati: il tuo anno in un'immagine, pronta da condividere in una storia o su LinkedIn."
-  ferme_titre: Accedi per vedere il tuo anno
-  ferme_texte: "Il bilancio si calcola dal tuo account studente."
-  ferme_btn: Accedi
-  image_aria: Il tuo anno Impact in immagine
-  partager_titre: La tua immagine è pronta
-  partager_texte: "Condividila in una storia Instagram o su LinkedIn. Da computer, scaricala e poi pubblicala."
-  partager: Condividi l'immagine
-  telecharger: Scarica
-  telecharge: "Immagine scaricata: è nei tuoi download."
-  partage_texte: "Il mio anno con Impact ESTP #IlMioAnnoImpact"
-  challenge_label: Sfida
-  challenge_titre: "#IlMioAnnoImpact"
-  challenge_etapes:
-    - "Condividi l'immagine in una storia o su LinkedIn entro il 31 dicembre."
-    - "Tagga @impact.estp e aggiungi #IlMioAnnoImpact."
-    - "Invita i compagni con il tuo link di invito (in Il mio profilo)."
-  challenge_note: "Ricondivideremo le immagini più belle e i tre migliori padrini saranno messi in evidenza a gennaio."
-  jeu_texte: "Ogni mestiere misterioso trovato conta nel tuo bilancio."
-  img_titre: Il mio anno Impact
-  img_titre_prenom: "L'anno di {prenom}"
-  img_mot: Il mio anno in una parola
-  mot_audace: Audacia
-  mot_entraide: Aiuto
-  mot_reseau: Rete
-  mot_terrain: Campo
-  mot_curiosite: Curiosità
-  mot_ambition: Ambizione
-  phrase_audace: "Candidature inviate, porte che si aprono: quest'anno ci ho provato."
-  phrase_entraide: "Ho condiviso consigli e aiutato altri studenti sul forum."
-  phrase_reseau: "Ho portato i miei compagni nell'avventura Impact."
-  phrase_terrain: "Fiere, forum, incontri: quest'anno sono andato sul campo."
-  phrase_curiosite: "Ho esplorato i mestieri dell'edilizia e dell'energia da ogni lato."
-  phrase_ambition: "La mia avventura Impact comincia. Il 2027 sarà il mio anno."
-  t_candidatures: candidature inviate
-  t_messages: messaggi sul forum
-  t_utiles: risposte utili
-  t_filleuls: compagni invitati
-  t_evenements: eventi in programma
-  t_favoris: preferiti salvati
-  t_questions: domande agli ospiti
-  t_trouves: mestieri misteriosi trovati
-  t_record: giorni di serie al gioco
-  t_interviews: interviste pubblicate da Impact
-  t_entreprises: aziende sul sito
-  t_evts_impact: eventi in agenda
-  hashtag: IlMioAnnoImpact
 verrou:
   label: "Riservato ai membri"
   titre: "%n% offerte ti aspettano"
@@ -1753,14 +1706,6 @@ aujourdhui:
   evenement: "Prossimo evento"
 question: {"bouton": "Una domanda?", "ouvrir": "Fai una domanda al team", "titre": "Una domanda?", "intro": "Scrivila qui, il team ti risponde presto. Lascia il tuo indirizzo se vuoi una risposta.", "message": "La tua domanda", "email": "Il tuo indirizzo email (per risponderti)", "envoyer": "Invia", "ok": "Inviato, grazie! Ti rispondiamo presto.", "ko": "Non ha funzionato. Riprova o scrivi a contact@impactestp.fr.", "envoi": "Invio…"}
 
-blocs_perso:
-  organiser: "Organizza"
-  termine: "Fatto"
-  aide: "Trascina i blocchi o usa le frecce."
-  reinit: "Ordine predefinito"
-  deplacer: "Trascina per spostare"
-  monter: "Sposta su"
-  descendre: "Sposta giù"
 assos:
   page_titre: "Associazioni"
   creer_compte: "Crea un account associazione"

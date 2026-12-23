@@ -225,7 +225,7 @@
     $('c-cv-choisi').textContent = choisi ? choisi.name : txt('cv_aucun');
   };
 
-  /* ---------- Tableau de bord : bonjour, jauge du profil, ce qui manque, tuiles ---------- */
+  /* ---------- Bonjour et jauge du profil ---------- */
   var TETE = ['c-tete-label', 'c-tete-titre', 'c-tete-intro'].map(function (id) { return $(id) ? $(id).textContent : ''; });
   var teteOrigine = function () {
     ['c-tete-label', 'c-tete-titre', 'c-tete-intro'].forEach(function (id, i) { if ($(id)) $(id).textContent = TETE[i]; });
@@ -234,10 +234,10 @@
     var prenom = profil && profil.prenom;
     $('c-tete-label').textContent = txt('tete_label');
     $('c-tete-titre').textContent = prenom ? txt('tete_bonjour').replace('%prenom%', prenom) : txt('tete_titre');
-    $('c-tete-intro').textContent = txt('tete_intro');
+    $('c-tete-intro').textContent = '';
   };
 
-  // Les 11 informations attendues (LinkedIn est facultatif). Le nom affiché est celui du formulaire, dans la langue de la page.
+  // Les 11 informations attendues (LinkedIn est facultatif).
   var ATTENDUS = [
     ['c-prenom', function (d) { return d.prenom; }],
     ['c-nom', function (d) { return d.nom; }],
@@ -251,44 +251,16 @@
     ['c-presentation', function (d) { return d.presentation; }],
     ['c-cv', function (d) { return d.cv_nom; }]
   ];
-  var champDe = function (cle) {
-    return cle === 'recherche' ? form.querySelector('input[name="recherche"]') : $(cle);
-  };
-  var nomCourt = function (cle) {
-    if (cle === 'recherche') return form.querySelector('fieldset.chips legend').textContent.trim();
-    if (cle === 'c-dispo-mois') return form.querySelector('fieldset.compte-dispo legend').textContent.trim();
-    var lab = form.querySelector('label[for="' + cle + '"]');
-    return lab ? lab.textContent.trim() : cle;
-  };
-
   var tableau = function () {
     var d = profil || {};
     var manque = ATTENDUS.filter(function (a) { return !a[1](d); });
     var pct = Math.round(100 * (ATTENDUS.length - manque.length) / ATTENDUS.length);
     $('c-jauge').value = pct;
     $('c-pct').textContent = pct + ' %';
-    $('c-complet').hidden = manque.length > 0;
-    $('c-manque-bloc').hidden = manque.length === 0;
-    var ul = $('c-manque');
-    while (ul.firstChild) ul.removeChild(ul.firstChild);
-    manque.forEach(function (a) {
-      var li = document.createElement('li');
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = nomCourt(a[0]);
-      b.addEventListener('click', function () {
-        var el = champDe(a[0]);
-        if (!el) return;
-        ouvrirPli(el);
-        el.scrollIntoView({ block: 'center' });
-        el.focus({ preventScroll: true });
-      });
-      li.appendChild(b);
-      ul.appendChild(li);
-    });
-    $('c-t-cv').textContent = d.cv_nom ? txt('cv_ok') : txt('cv_manque');
-    $('c-t-cv').classList.toggle('manque', !d.cv_nom);
-    $('c-t-visible').textContent = d.visible_entreprises ? txt('oui') : txt('non');
+    // Rappel dans l'onglet Accueil, tant que le profil n'est pas complet.
+    $('mp-pct').textContent = pct + '\u00a0%';
+    $('mp-jauge').value = pct;
+    $('mp-completer').hidden = manque.length === 0;
     tete();
     if (etatPlis) etatPlis();
   };
@@ -308,7 +280,10 @@
 
   /* ---------- Les 4 parties du profil en menus déroulants ---------- */
   var plis = Array.prototype.slice.call(form.querySelectorAll('details.compte-pli'));
+  // Montre l'onglet de Mon profil qui contient cet élément (assets/js/profil-onglets.js).
+  var versOnglet = function (el) { if (window.ImpactProfil) window.ImpactProfil.vers(el); };
   var ouvrirPli = function (el) {
+    versOnglet(el);
     var d = el && el.closest ? el.closest('details.compte-pli') : null;
     if (d && !d.open) d.open = true;
   };
@@ -363,11 +338,13 @@
       if (premier) premier.focus({ preventScroll: true });
     }
   });
-  // Liens du tableau de bord (CV, visibilité…) : ouvrir la bonne partie.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="#c-g-"]') : null;
-    if (a) ouvrirPli($(a.getAttribute('href').slice(1)).querySelector('summary'));
-  });
+  // Lien d'un mail vers une partie du profil (#c-g-visibilite…) : l'ouvrir, une fois l'espace affiché.
+  var ouvrirDepuisLien = function () {
+    var d = /^#c-g-[a-z]+$/.test(window.location.hash) ? $(window.location.hash.slice(1)) : null;
+    if (!d) return;
+    ouvrirPli(d.querySelector('summary'));
+    d.scrollIntoView({ block: 'start' });
+  };
 
   var remplir = function () {
     remplissage = true;
@@ -419,8 +396,6 @@
       while (liste.firstChild) liste.removeChild(liste.firstChild);
       liste.hidden = rows.length === 0;
       vide.hidden = rows.length > 0;
-      $('c-t-cand').textContent = rows.length;
-      if ($('c-nav-n')) $('c-nav-n').textContent = rows.length;
       if ($('c-cand-n')) $('c-cand-n').textContent = rows.length;
       var statuts = T.cand_statuts || {};
       var etapes = T.cand_etapes || ['1', '2', '3', '4'];
@@ -473,7 +448,7 @@
         }
         liste.appendChild(li);
       });
-      if (window.location.hash === '#c-candidatures') { $('c-candidatures').open = true; $('c-candidatures').scrollIntoView(); }
+      if (window.location.hash === '#c-candidatures') { versOnglet($('c-candidatures')); $('c-candidatures').scrollIntoView(); }
     });
   };
 
@@ -556,28 +531,8 @@
     });
   }
 
-  /* ---------- Colonne : derniers sujets du forum et badges ---------- */
-  var chargerForum = function () {
-    var ul = $('c-forum-liste');
-    if (!ul) return;
-    var lien = document.querySelector('#c-forum .cote-lien');
-    sb.rpc('forum_liste', { p_limite: 3 }).then(function (r) {
-      var rows = (!r.error && r.data) || [];
-      while (ul.firstChild) ul.removeChild(ul.firstChild);
-      $('c-forum-vide').hidden = rows.length > 0;
-      rows.forEach(function (x) {
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.href = lien.getAttribute('href') + '?s=' + x.id;
-        a.textContent = x.titre;
-        var n = document.createElement('span');
-        n.className = 'cote-petit';
-        n.textContent = x.nb_reponses + ' ' + txt('reponses_forum');
-        li.appendChild(a);
-        li.appendChild(n);
-        ul.appendChild(li);
-      });
-    });
+  /* ---------- Badges ---------- */
+  var chargerBadges = function () {
     sb.rpc('mes_badges').then(function (r) {
       if (r.error || !r.data) return;
       var d = r.data;
@@ -622,10 +577,6 @@
       else { champ.select(); }
     });
   }
-
-  // Évènements passés depuis la dernière mise à jour du site : on les retire de la colonne.
-  var auj = new Date().toISOString().slice(0, 10);
-  document.querySelectorAll('.cote-evts li[data-fin]').forEach(function (li) { if (li.getAttribute('data-fin') < auj) li.remove(); });
 
   /* ---------- Bienvenue au retour : les nouveautés depuis la dernière visite ---------- */
   var voteEnAttente = function () {
@@ -689,7 +640,6 @@
       var a = new Date();
       var num = Math.floor((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(2026, 11, 4)) / 864e5) + 1;
       if (!(jeu.jours && jeu.jours[num] && jeu.jours[num].fini)) ajout({ k: txt('bv_k_jeu'), t: txt('bv_jeu'), url: N.jeu });
-      if (a.getMonth() === 11) ajout({ k: txt('bv_k_annee'), t: txt('bv_annee'), url: N.annee });
       if (!items.length) return;
       var prenom = profil && profil.prenom;
       $('t-bienvenue').textContent = derniere ? (prenom ? txt('bv_retour').replace('%prenom%', prenom) : txt('bv_retour_sans')) : txt('bv_premiere').replace('%prenom%', prenom || '').replace(/,\s*$/, '');
@@ -731,11 +681,10 @@
     utilisateur = session.user;
     $('c-qui').textContent = utilisateur.email || '';
     montrer('espace');
-    chargerProfil().then(function () { parrainage(); bienvenue(); });
+    chargerProfil().then(function () { parrainage(); bienvenue(); chargerBadges(); ouvrirDepuisLien(); });
     chargerCandidatures();
     chargerFavoris();
     chargerQuestions();
-    chargerForum();
   };
 
   var cheminCv = function () { return utilisateur.id + '/cv.pdf'; };

@@ -63,7 +63,7 @@
   };
   var bloque = function (cible) {
     if (!cible || !cible.closest) return true;
-    if (cible.closest('input, textarea, select, [contenteditable], dialog, canvas, .guide, .blocs-liste, .pas-glisser, .top, .barre-appli')) return true;
+    if (cible.closest('input, textarea, select, [contenteditable], dialog, canvas, .guide, .pas-glisser, .top, .barre-appli')) return true;
     if (document.querySelector('dialog[open], .guide')) return true;
     return defileDeCote(cible);
   };

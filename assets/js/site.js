@@ -563,18 +563,15 @@
     });
   });
   majTheme();
-  // « Paramètres du compte » : sur Mon profil, ouvre le panneau du compte au lieu de recharger la page
+  // /mon-profil/?reglages (anciens liens) : ouvre l'onglet Compte
   var ouvrirCompte = function () {
     var d = document.getElementById('c-compte');
     if (!d) return false;
-    d.open = true;
+    if (window.ImpactProfil) window.ImpactProfil.montrer('compte');
     var r = document.querySelector('details.reglages-site'); if (r) r.open = false;
     d.scrollIntoView({ block: 'center' });
     return true;
   };
-  document.querySelectorAll('.reglages-compte').forEach(function (a) {
-    a.addEventListener('click', function (e) { if (ouvrirCompte()) e.preventDefault(); });
-  });
   if (/[?&]reglages\b/.test(window.location.search)) window.setTimeout(ouvrirCompte, 600);
   // Paramètres : « Revoir le guide » (appli). L'interrupteur des notifications est géré par notifs.js.
   var btnGuide = document.getElementById('regl-guide');

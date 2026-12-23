@@ -1,5 +1,5 @@
 # Les champs _en, _it et _de sont les traductions anglaise, italienne et allemande (facultatives : sans elles, le texte français s'affiche).
-# Menu en haut du site
+# Menu en haut du site, en deux parties (Timo, 23 déc. 2026) : « univers: media » (le média) ou « univers: appli » (l'appli au service de la vie étudiante).
 - titre: Interviews
   titre_en: "Interviews"
   titre_it: "Interviste"
@@ -11,6 +11,7 @@
   titre_hi: "इंटरव्यू"
   titre_pl: "Wywiady"
   lien: /interviews/
+  univers: media
 - titre: Podcast
   titre_en: "Podcast"
   titre_it: "Podcast"
@@ -22,6 +23,7 @@
   titre_hi: "पॉडकास्ट"
   titre_pl: "Podcast"
   lien: /podcast/
+  univers: media
   rubrique: podcast
 - titre: Presse
   titre_en: "Press"
@@ -34,6 +36,7 @@
   titre_hi: "प्रेस"
   titre_pl: "Prasa"
   lien: /presse/
+  univers: media
   rubrique: presse
 - titre: Offres
   titre_en: "Jobs"
@@ -46,6 +49,7 @@
   titre_hi: "ऑफ़र"
   titre_pl: "Oferty"
   lien: /stages/
+  univers: appli
 - titre: Parcours
   titre_en: "Paths"
   titre_it: "Percorsi"
@@ -57,6 +61,7 @@
   titre_hi: "पाठ्यपथ"
   titre_pl: "Ścieżki"
   lien: /parcours/
+  univers: appli
 - titre: Évènements
   titre_en: "Events"
   titre_it: "Eventi"
@@ -68,6 +73,7 @@
   titre_hi: "इवेंट"
   titre_pl: "Wydarzenia"
   lien: /evenements/
+  univers: appli
 - titre: Entreprises
   titre_en: "Companies"
   titre_it: "Aziende"
@@ -79,6 +85,7 @@
   titre_hi: "कंपनियाँ"
   titre_pl: "Firmy"
   lien: /entreprises/
+  univers: media
 - titre: Associations
   titre_en: "Clubs"
   titre_it: "Associazioni"
@@ -90,6 +97,7 @@
   titre_hi: "क्लब"
   titre_pl: "Koła"
   lien: /assos/
+  univers: appli
 - titre: À propos
   titre_en: "About"
   titre_it: "Chi siamo"
@@ -101,3 +109,16 @@
   titre_hi: "हमारे बारे में"
   titre_pl: "O nas"
   lien: /a-propos/
+  univers: media
+- titre: Entraide
+  titre_en: "Student help"
+  titre_it: "Aiuto tra studenti"
+  titre_de: "Studi-Hilfe"
+  titre_es: "Ayuda mutua"
+  titre_pt: "Entreajuda"
+  titre_tr: "Yardımlaşma"
+  titre_sq: "Ndihmë"
+  titre_hi: "आपसी मदद"
+  titre_pl: "Wzajemna pomoc"
+  lien: /entraide/
+  univers: appli

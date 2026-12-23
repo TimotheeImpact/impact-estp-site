@@ -15,6 +15,9 @@ commun:
     connexion: Hyr
     installer: Instalo aplikacionin
     guide: Shiko sërish turin
+    affichage: "Pamja"
+    aide: "Ndihmë"
+    choisir_langue: "Zgjidh gjuhën"
     contact: Kontakt
     confidentialite: Privatësia
   reglages_compte: Cilësimet e llogarisë
@@ -22,6 +25,12 @@ commun:
   accueil_alt: Impact ESTP, faqja kryesore
   nav_principale: Menuja kryesore
   groupe_impact: Groupe Impact
+  univers:
+    aria: "Dy anët e Impact ESTP"
+    media: "Media"
+    media_sous: "Intervista, podcast, shtyp"
+    appli: "Aplikacioni i studentëve"
+    appli_sous: "Agjenda, klube, praktika"
   mon_profil: Profili im
   menu: Menuja
   menu_fermer: Mbyll menunë
@@ -789,13 +798,21 @@ compte:
     l: Punë (e përhershme ose me afat)
   cand_titre: Aplikimet e mia
   cand_vide: Ende nuk ke aplikuar.
-  bord_titre: Paneli yt
+  onglets:
+    accueil: "Kreu"
+    stages: "Praktika"
+    assos: "Klubet"
+    compte: "Llogaria"
+    completer: "Plotëso"
+    raccourcis: "Shkurtore"
+    forum: "Forumi"
+    retours: "Vlerësime praktikash"
+    barometre: "Barometri i pagave"
+    employeurs: "Punëdhënësit e preferuar"
+    reglages: "Gjuha, tema, njoftimet"
+    choisir_assos: "Zgjidh klubet e mia"
+    aucune_asso: "Ende nuk ndjek asnjë klub."
   jauge_label: Profili yt është i plotë në
-  complet: 'Profili yt është i plotë: mund të aplikosh me një klik nën intervistat dhe ofertat Impact.'
-  manque_titre: 'Për ta plotësuar, shto:'
-  tuile_cand: Aplikimet
-  tuile_cv: CV
-  tuile_visible: E dukshme për kompanitë
   voir_offres: Shiko ofertat e praktikave
   voir_interviews: Shiko intervistat
   nav_aria: Seksionet e hapësirës tënde
@@ -824,9 +841,6 @@ compte:
   fav_vide: Prek zemrën ♡ në një ofertë ose intervistë për ta gjetur këtu.
   alerte_offres: Merr me email çdo të hënë ofertat e reja që përputhen me kërkimin tim.
   cote_aria: Për ty
-  cote_evts: Eventet e ardhshme
-  cote_tous_evts: Kalendari i plotë
-  cote_interview: Intervista e fundit
   q_titre: Pyetja jote për të ftuarit e ardhshëm
   q_texte: Çfarë do t'i kërkoje një profesionisti të ndërtimit apo energjisë? Pyetjet më të mira bëhen në intervistat tona.
   q_exemple: 'P.sh.: si e zgjodhe punën e parë?'
@@ -835,9 +849,6 @@ compte:
   parrain_texte: 'Ndaj lidhjen tënde: çdo shok që regjistrohet falë teje numërohet këtu.'
   parrain_compteur: shok(ë) të regjistruar falë teje
   parrain_copier: Kopjo lidhjen
-  cote_forum: Forumi i studentëve
-  cote_forum_vide: Nis diskutimin e parë.
-  cote_forum_lien: Shko te forumi
   badges_titre: Distinktivët e mi
   cv_choisir: Zgjidh një PDF
   cv_aucun: Asnjë skedar i zgjedhur
@@ -856,12 +867,10 @@ compte:
     bv_k_jeu: Loja e ditës
     bv_k_forum: Forumi
     bv_k_vote: Pyetja e javës
-    bv_k_annee: Përmbledhja 2026
     bv_commu: "%n studentë kanë tashmë llogari Impact, %s prej tyre këtë javë."
     bv_forum: "%n diskutime të reja në forum këtë javë."
     bv_jeu: 'Profesioni misterioz i ditës të pret: 2 minuta, 5 të dhëna.'
     bv_vote: Vota jote për pyetjen e javës u numërua. Faleminderit!
-    bv_annee: 'Viti yt Impact është gati: ndaje në një story.'
     bv_avec: me
     lien_expire: 'Kjo lidhje ka skaduar: kutitë postare të shkollave ndonjëherë e hapin para teje për ta kontrolluar. Në vend të saj shkruaj kodin nga i njëjti email, ose kërko një lidhje të re.'
     lien_invalide: 'Kjo lidhje nuk funksionon më: kutitë postare të shkollave ndonjëherë e hapin para teje për ta kontrolluar. Në vend të saj shkruaj kodin nga i njëjti email, ose kërko një lidhje të re.'
@@ -909,12 +918,9 @@ compte:
     tete_label: Hapësira e anëtarëve
     tete_bonjour: Përshëndetje %prenom%
     tete_titre: Hapësira jote Impact
-    tete_intro: Profili, CV-ja dhe aplikimet e tua, të gjitha në një vend.
     cv_choisir: Zgjidh një PDF
     cv_remplacer: Zëvendëso me një PDF tjetër
     cv_aucun: Asnjë skedar i zgjedhur
-    cv_ok: U ruajt
-    cv_manque: Mungon
     pli_complet: I plotë
     pli_reste: "%n për t'u plotësuar"
     pli_reste_un: 1 për t'u plotësuar
@@ -939,7 +945,6 @@ compte:
     b_equipe: Ekipi Impact
     b_a_gagner: Distinktiv për t'u fituar
     b_verifie: Profil i verifikuar
-    reponses_forum: përgjigje
     oui: Po
     non: Jo
     cand_suivi: Ecuria
@@ -1578,58 +1583,6 @@ jeu:
   sans_js: Loja ka nevojë për JavaScript për të funksionuar.
   cote_titre: Profesioni misterioz i ditës
   cote_btn: Luaj
-annee:
-  cote_texte: 'Përmbledhja jote 2026 në një imazh për ta ndarë, plus sfida #MyImpactYear.'
-  cote_btn: Shiko vitin tim
-  label: Përmbledhja 2026
-  titre: Viti yt Impact
-  intro: 'Aplikimet, postimet, shokët që ftove: viti yt në një imazh, gati për ta ndarë në story ose në LinkedIn.'
-  ferme_titre: Hyr për të parë vitin tënd
-  ferme_texte: Përmbledhja ndërtohet nga llogaria jote studentore.
-  ferme_btn: Hyr
-  image_aria: Viti yt Impact si imazh
-  partager_titre: Imazhi yt është gati
-  partager_texte: Ndaje si story në Instagram ose në LinkedIn. Në kompjuter, shkarkoje dhe pastaj postoje.
-  partager: Ndaj imazhin
-  telecharger: Shkarko
-  telecharge: 'Imazhi u shkarkua: është te shkarkimet.'
-  partage_texte: 'Viti im me Impact ESTP #MyImpactYear'
-  challenge_label: Sfida
-  challenge_titre: "#MyImpactYear"
-  challenge_etapes:
-  - Ndaj imazhin në story ose në LinkedIn para 31 dhjetorit.
-  - 'Shëno @impact.estp dhe shto #MyImpactYear.'
-  - Fto shokët e kursit me lidhjen tënde të ftesës (te Profili im).
-  challenge_note: Do të rindajmë imazhet më të mira, dhe tre ftuesit më të mirë do të dalin në pah në janar.
-  jeu_texte: Çdo profesion misterioz që gjen numërohet në përmbledhjen tënde.
-  img_titre: Viti im Impact
-  img_titre_prenom: Viti i {prenom}
-  img_mot: Viti im me një fjalë
-  mot_audace: Guxim
-  mot_entraide: Ekip
-  mot_reseau: Rrjet
-  mot_terrain: Terren
-  mot_curiosite: Kureshtje
-  mot_ambition: Ambicie
-  phrase_audace: 'Aplikime të dërguara, dyer që hapen: këtë vit u hodha.'
-  phrase_entraide: Ndava këshilla dhe ndihmova studentë të tjerë në forum.
-  phrase_reseau: I mora shokët e kursit me vete në aventurën Impact.
-  phrase_terrain: 'Panaire, forume, takime: këtë vit dola në terren.'
-  phrase_curiosite: Eksplorova profesionet e ndërtimit dhe energjisë nga çdo kënd.
-  phrase_ambition: Rruga ime me Impact po nis. 2027 do të jetë viti im.
-  t_candidatures: aplikime të dërguara
-  t_messages: postime në forum
-  t_utiles: përgjigje të shënuara si të dobishme
-  t_filleuls: shokë të ftuar
-  t_evenements: evente të planifikuara
-  t_favoris: të preferuara të ruajtura
-  t_questions: pyetje për të ftuarit
-  t_trouves: profesione misterioze të gjetura
-  t_record: ditë seri në lojë
-  t_interviews: intervista të publikuara nga Impact
-  t_entreprises: kompani në faqe
-  t_evts_impact: evente në kalendar
-  hashtag: MyImpactYear
 verrou:
   label: Vetëm për anëtarët
   titre: "%n% oferta të presin"
@@ -1949,14 +1902,6 @@ question:
   ok: U dërgua, faleminderit! Do të të kthejmë përgjigje shpejt.
   ko: Nuk funksionoi. Provo sërish, ose shkruaj në contact@impactestp.fr.
   envoi: Po dërgohet…
-blocs_perso:
-  organiser: Rregullo
-  termine: Kryer
-  aide: Tërhiq blloqet ose përdor shigjetat.
-  reinit: Rendi i paracaktuar
-  deplacer: Tërhiq për ta lëvizur
-  monter: Lëviz lart
-  descendre: Lëviz poshtë
 assos:
   page_titre: Klubet e studentëve
   creer_compte: Krijo llogari klubi
