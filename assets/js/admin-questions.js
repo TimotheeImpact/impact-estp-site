@@ -104,7 +104,8 @@
     racine.replaceChildren();
     var total = liste.reduce(function (n, q) { return n + q.total; }, 0);
     var tete = el('header', 'adm-tete'), rang = el('div', 'adm-row adm-sp'), mots = el('div');
-    mots.appendChild(el('p', 'adm-sur', 'Administration'));
+    var sur = el('p', 'adm-sur'), retour = el('a', '', 'Administration');
+    retour.href = '/administration/'; sur.appendChild(retour); mots.appendChild(sur);
     mots.appendChild(el('h1', '', 'Réponses des élèves'));
     mots.appendChild(el('p', 'adm-s', liste.length + ' questions · ' + total + (total > 1 ? ' réponses' : ' réponse') + ' · détail par année à partir de 5 réponses'));
     rang.appendChild(mots);

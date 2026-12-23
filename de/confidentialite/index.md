@@ -12,7 +12,7 @@ Der Verein {{ site.association }} (SIREN {{ site.siren }}, Sitz: {{ site.siege }
 
 ## Was wir speichern
 
-Dein Konto: E-Mail, Vorname, Nachname, Hochschule, Studienjahr, Fachrichtung und was du suchst. LinkedIn, Vorstellung und Lebenslauf, falls du sie hinzufügst.
+Dein Konto: E-Mail, Vorname, Nachname, Hochschule, Campus, Studienjahr, Fachrichtung und was du suchst. LinkedIn, Vorstellung und Lebenslauf, falls du sie hinzufügst.
 
 Dein Kalender: der Link zu deinem Stundenplan und zu deinem privaten Kalender, falls du sie verbindest.
 
@@ -22,7 +22,7 @@ Was du veröffentlichst: Nachrichten, Kommentare, Wohnungsanzeigen, Lernzettel u
 
 Deine Antworten auf die Fragen der Startseite und im Gehaltsbarometer: nur als Statistik sichtbar, ohne deinen Namen. Die der Startseite können wir Unternehmen zeigen.
 
-Wenn du einen Verein leitest: deine Rolle, seine Dokumente, seine Kasse und seine Raumanfragen.
+Wenn du einen Verein leitest: deine Rolle, seine Dokumente, seine Kasse, seine Raum- und Materialanfragen und die bei der Hochschule angemeldeten Veranstaltungen, mit Name und Telefonnummer der verantwortlichen Person.
 
 Ohne Konto: was du in unsere Formulare schreibst (Talentpool, Bewerbung fürs Team, Kontakt, Newsletter).
 
@@ -38,7 +38,7 @@ Angemeldete Studierende, bei dem, was du veröffentlichst.
 
 Ein Unternehmen, nur mit deiner Zustimmung. Ein öffentliches Profil erscheint nur mit deiner schriftlichen Zustimmung, ohne E-Mail, Telefonnummer oder Foto.
 
-Deine Hochschule, bei Raumanfragen deines Vereins.
+Deine Hochschule, bei Anfragen deines Vereins (Räume, Material, Veranstaltungen) und um zu sehen, ob seine Dokumente aktuell sind, ohne sie zu öffnen.
 
 ## Unsere Dienstleister
 

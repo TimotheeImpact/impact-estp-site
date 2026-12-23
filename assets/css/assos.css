@@ -847,3 +847,7 @@ button.tb-chiffre:hover { border-color: var(--brand); }
 .sa-etat-refusee { color: #d64545; }
 .sa-choix button[aria-pressed="true"] { background: var(--brand); color: var(--paper); border-color: var(--brand); }
 .sa .tr-champ[hidden] { display: none; }
+/* Matériel et déclarations dans Bureau (assets/js/bureau.js, SQL 57) */
+.bu-objets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+.bu-case { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.bu-case input { width: 22px; height: 22px; flex: none; }

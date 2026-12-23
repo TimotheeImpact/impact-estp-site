@@ -13,7 +13,7 @@ L'associazione {{ site.association }} (SIREN {{ site.siren }}, sede: {{ site.sie
 
 ## Cosa conserviamo
 
-Il tuo account: e-mail, nome, cognome, scuola, anno, specializzazione e cosa cerchi. LinkedIn, presentazione e CV, se li aggiungi.
+Il tuo account: e-mail, nome, cognome, scuola, campus, anno, specializzazione e cosa cerchi. LinkedIn, presentazione e CV, se li aggiungi.
 
 Il tuo calendario: il link del tuo orario e quello del tuo calendario personale, se li colleghi.
 
@@ -23,7 +23,7 @@ Quello che pubblichi: messaggi, commenti, annunci di alloggio, appunti e vecchi 
 
 Le tue risposte alle domande della home e al barometro degli stipendi: mostrate solo come statistiche, senza il tuo nome. Possiamo presentare quelle della home alle aziende.
 
-Se gestisci un'associazione: il tuo ruolo, i suoi documenti, i suoi conti e le sue richieste di aule.
+Se gestisci un'associazione: il tuo ruolo, i suoi documenti, i suoi conti, le sue richieste di aule e materiale, e gli eventi dichiarati alla scuola, con il nome e il telefono del responsabile.
 
 Senza account: quello che scrivi nei nostri moduli (bacino di talenti, candidatura al team, contatto, newsletter).
 
@@ -39,7 +39,7 @@ Gli studenti connessi, per quello che pubblichi.
 
 Un'azienda, solo se hai dato il tuo consenso. Un profilo pubblico esce solo con il tuo consenso scritto, senza e-mail, telefono né foto.
 
-La tua scuola, per le richieste di aule della tua associazione.
+La tua scuola, per le richieste della tua associazione (aule, materiale, eventi) e per sapere se i suoi documenti sono aggiornati, senza aprirli.
 
 ## I nostri fornitori
 
