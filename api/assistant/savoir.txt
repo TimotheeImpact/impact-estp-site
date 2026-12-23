@@ -367,6 +367,43 @@ Progression gardée sur le téléphone de l'élève : tu ne la connais pas.
 ### Matières Civil Engineering CE2 (semestre en cours : S7)
 - S7 : Smart city: principles and challenges ; Digital tools for collaborative projects (BIM) ; Reinforced concrete ; Construction site technology ; Leadership & communication 3 ; Urban and environmental legislation ; Engineering and research project 1 ; Finite element method (FEM) ; Price studies ; Steel construction and other structures ; Acoustics ; Geotechnics ; Prestressed concrete ; Principles of environmental regulations (RE2020) and developments ; Climate change and dimensioning ; Construction project management ; Life cycle assessment of a structure
 ### Matières Civil Engineering CE3 (semestre en cours : S9)
+### Matières  PGE1 Sigma
+### Matières  PGE1 Delta
+### Matières  PGE1 Kappa
+### Matières  PGE2 Sigma
+### Matières  PGE2 Delta
+### Matières  PGE2 Kappa
+### Matières  PGE3 TC
+### Matières  PGE3 GCN
+### Matières  PGE1
+### Matières  PGE2
+### Matières  PGE3
+### Matières  PGE1
+### Matières  PGE2
+### Matières  PGE3
+### Matières  PGE1
+### Matières  PGE2
+### Matières  PGE3
+### Matières  BMC1
+### Matières  BMC2
+### Matières  BMC3
+### Matières  BARC1
+### Matières  BARC2
+### Matières  BARC3
+### Matières  AI1
+### Matières  AI2
+### Matières  AI3
+### Matières  AI4
+### Matières  AI6
+### Matières  AI7
+### Matières  IA1
+### Matières  IA2
+### Matières  IA3
+### Matières  IA5
+### Matières  Cachan
+### Matières  Troyes
+### Matières  Dijon
+### Matières  Orléans
 ### Parcours « La construction bois » : Pourquoi le bois revient sur les chantiers
 Parcours entreprise, proposé par Impact ESTP · badge final : Expert construction bois
 - Module « Pourquoi le bois ? » : Un arbre stocke du carbone en poussant. Construire en bois garde ce carbone dans le bâtiment pendant des dizaines d'années. On retient l'ordre de grandeur : environ 1 tonne de CO₂ par mètre cube de bois. Environ 450 à 500 kg/m³ pour un résineux, contre environ 2 400 kg/m³ pour le béton. Des fondations plus légères, des surélévations possibles. Environ un tiers (31 à 32 % selon l'IGN), et la forêt progresse depuis plus d'un siècle. La RE2020 compte le carbone émis sur toute la vie du bâtiment, ce qui favorise les matériaux biosourcés comme le bois.
