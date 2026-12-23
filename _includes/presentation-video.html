@@ -1,0 +1,31 @@
+{%- comment -%}
+  Vidéo de présentation du site (Timo, 23 déc. 2026).
+  Bulle ronde en bas à gauche (la bulle « Une question ? » est à droite) tant que la personne n'a pas regardé la vidéo.
+  La croix la range pour cette visite seulement : elle revient à la visite suivante. Une fois la vidéo regardée,
+  la bulle ne revient plus ; « Revoir la présentation » reste dans Paramètres (roue), ajouté par assets/js/presentation.js.
+  Vidéo 16:9 sur ordinateur, verticale 9:16 sur téléphone. Activée par presentation_video: true dans _config.yml,
+  seulement dans les langues de presentation_langues. Page de test cachée : /presentation/.
+  Fichiers : assets/video/presentation-<langue>.mp4, -vertical.mp4, .vtt ; affiches assets/img/presentation(-vertical).jpg, visage presentation-visage.jpg.
+{%- endcomment -%}
+{%- assign _pv_l = page.lang | default: "fr" %}
+{%- assign _pv_v = '/assets/video/presentation-' | append: _pv_l | relative_url %}
+<div class="pv-bulle" id="pv-bulle" hidden>
+  <button class="pv-bulle-ouvrir" type="button" data-presentation aria-label="{{ t.presentation.titre }}">
+    <span class="pv-visage"><img src="{{ '/assets/img/presentation-visage.jpg' | relative_url }}" alt="" width="60" height="60"><span class="pv-play" aria-hidden="true"></span></span>
+    <span class="pv-bulle-txt">{{ t.presentation.carte_titre }}</span>
+  </button>
+  <button class="pv-bulle-fermer" type="button" aria-label="{{ t.presentation.plus_tard }}" data-presentation-non><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="{{ t.presentation.titre }}" hidden{% if page.presentation_test %} data-test{% endif %}
+  data-revoir="{{ t.presentation.revoir }}">
+  <div class="pv-boite">
+    <button class="pv-fermer" type="button" aria-label="{{ t.presentation.fermer }}" data-presentation-fermer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    {%- comment -%} Le navigateur choisit la vidéo verticale sur un téléphone tenu droit (attribut media). {%- endcomment %}
+    <video class="pv-video" controls playsinline preload="none">
+      <source src="{{ _pv_v }}-vertical.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
+      <source src="{{ _pv_v }}.mp4" type="video/mp4">
+      <track kind="subtitles" src="{{ _pv_v }}.vtt" srclang="{{ _pv_l }}" label="{{ _pv_l | upcase }}">
+    </video>
+    <p class="pv-mention">{{ t.presentation.mention_ia }}</p>
+  </div>
+</div>
