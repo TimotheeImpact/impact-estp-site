@@ -111,30 +111,48 @@
     </form>
   </div>
 
-  {%- comment -%} 3. Le profil de l'élève connecté {%- endcomment %}
+  {%- comment -%}
+    3. L'espace de l'élève connecté (refait le 23 déc. 2026 : Timo voulait une logique claire). Quatre onglets, un sujet par onglet :
+    Accueil (agenda, à faire, raccourcis), Stages (profil, candidatures, favoris), Assos, Compte. Bascule : assets/js/profil-onglets.js.
+  {%- endcomment %}
+  {%- assign o = c.onglets %}
   <div class="compte-espace" id="c-espace" hidden>
-    {%- comment -%} Paramètres : petit bouton en haut à droite (compte, déconnexion, suppression) {%- endcomment %}
-    <div class="compte-barre">
-      <details class="reglages" id="c-compte">
-        <summary class="reglages-btn" aria-label="{{ c.reglages }}"><span class="reglages-ico" aria-hidden="true"></span></summary>
-        <div class="reglages-panneau">
-          <p class="reglages-qui"><span class="label">{{ c.connecte_en_tant_que }}</span> <b id="c-qui"></b></p>
-          <button type="button" class="btn small pi pi-sortir" id="c-deconnexion">{{ c.deconnexion }}</button>
-          <hr>
-          <p class="reglages-t">{{ c.supprimer_titre }}</p>
-          <button type="button" class="lien-btn reglages-danger pi pi-corbeille" id="c-supprimer">{{ c.supprimer_btn }}</button>
-          <p class="compte-msg" id="c-msg-supprimer" role="status" aria-live="polite" hidden></p>
-        </div>
-      </details>
+    <div class="mp-onglets" role="tablist" aria-label="{{ c.nav_aria }}">
+      <button type="button" role="tab" id="mp-o-accueil" data-onglet="accueil" aria-controls="mp-accueil" aria-selected="true">{{ o.accueil }}</button>
+      <button type="button" role="tab" id="mp-o-stages" data-onglet="stages" aria-controls="mp-stages" aria-selected="false" tabindex="-1">{{ o.stages }}</button>
+      <button type="button" role="tab" id="mp-o-assos" data-onglet="assos" aria-controls="mp-assos" aria-selected="false" tabindex="-1">{{ o.assos }}</button>
+      <button type="button" role="tab" id="mp-o-compte" data-onglet="compte" aria-controls="mp-compte" aria-selected="false" tabindex="-1">{{ o.compte }}</button>
     </div>
 
+    {%- comment -%} Onglet Accueil {%- endcomment %}
+    <div class="mp-vue" id="mp-accueil" data-panneau="accueil" role="tabpanel" aria-labelledby="mp-o-accueil">
     <div class="compte-grille">
-    {%- comment -%} Bandeau de gauche : l'agenda, visible dès la connexion (demande de Timo, 6 déc. 2026) {%- endcomment %}
     <aside class="agenda-bandeau">
     {% include agenda-eleve.html %}
     </aside>
     <div class="compte-principal">
+    {%- comment -%} L'adresse d'école vient ici tant qu'elle n'est pas confirmée (assets/js/ecole.js) {%- endcomment %}
+    <div class="mp-ecole-haut" id="mp-ecole-haut"></div>
     <div class="demarrage" data-demarrage hidden></div>
+    <a class="mp-carte mp-completer" id="mp-completer" href="#mes-stages" hidden>
+      <span class="mp-completer-t">{{ c.jauge_label }} <b id="mp-pct"></b></span>
+      <span class="mp-completer-b">{{ o.completer }}</span>
+      <progress id="mp-jauge" max="100" value="0" aria-hidden="true"></progress>
+    </a>
+
+    <section class="mp-carte" aria-labelledby="t-raccourcis">
+      <h2 class="mp-t" id="t-raccourcis">{{ o.raccourcis }}</h2>
+      <ul class="mp-tuiles">
+        <li><a class="mp-tuile" href="{{ p | append: '/entraide/' | relative_url }}"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg></span><span>{{ t.entraide.cote_log }}</span></a></li>
+        <li><a class="mp-tuile" href="{{ p | append: '/entraide/' | relative_url }}?onglet=fiches"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6zM14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span><span>{{ t.entraide.cote_fic }}</span></a></li>
+        <li><a class="mp-tuile" href="{{ p | append: '/forum/' | relative_url }}"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V6.5z"/></svg></span><span>{{ o.forum }}</span></a></li>
+        <li><a class="mp-tuile" href="{{ p | append: '/jeux/' | relative_url }}"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg></span><span>{{ t.jeux.label }}</span></a></li>
+        <li><a class="mp-tuile" href="{{ p | append: '/retours/' | relative_url }}"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span>{{ o.retours }}</span></a></li>
+        <li><a class="mp-tuile" href="{{ p | append: '/gratifications/' | relative_url }}"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span><span>{{ o.barometre }}</span></a></li>
+        <li><a class="mp-tuile" href="{{ p | append: '/classement/' | relative_url }}"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.3 4.5 3.4 4.8M17 6h3c0 3-1.3 4.5-3.4 4.8M12 14v3.5M8.5 20.5h7"/></svg></span><span>{{ o.employeurs }}</span></a></li>
+        <li><a class="mp-tuile" href="{{ p | append: '/mentorat/' | relative_url }}"><span class="mp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.6 2.7-5.8 6-5.8s6 2.2 6 5.8M15.5 14.6c3 0 5.5 1.8 5.5 5.4"/></svg></span><span>{{ t.outils.m_label }}</span></a></li>
+      </ul>
+    </section>
 
     {%- comment -%} Message de bienvenue au retour : nouveautés depuis la dernière visite (rempli par compte.js) {%- endcomment %}
     {%- assign _bv_itws = site.interviews | where_exp: "i", "i.youtube != ''" | sort: "numero" | reverse %}
@@ -151,7 +169,7 @@
         {%- capture _et %}{% include tr.html o=e k="titre" %}{% endcapture -%}
         {"titre": {{ _et | strip | jsonify }}, "ville": {{ e.ville | jsonify }}, "debut": {{ e.debut | date: "%Y-%m-%d" | jsonify }}, "fin": {{ e.fin | date: "%Y-%m-%d" | jsonify }}, "url": {{ p | append: '/evenements/' | relative_url | append: '#evt-' | append: e.id | jsonify }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
-    ], "jeu": {{ p | append: '/jeu/' | relative_url | jsonify }}, "forum": {{ p | append: '/forum/' | relative_url | jsonify }}, "annee": {{ p | append: '/mon-annee/' | relative_url | jsonify }}}</script>
+    ], "jeu": {{ p | append: '/jeu/' | relative_url | jsonify }}, "forum": {{ p | append: '/forum/' | relative_url | jsonify }}}</script>
     <section class="bienvenue" id="c-bienvenue" aria-labelledby="t-bienvenue" hidden>
       <div class="bienvenue-tete">
         <div>
@@ -163,69 +181,32 @@
       <ul class="bienvenue-liste" id="c-bv-liste"></ul>
     </section>
 
-    {%- comment -%} Tableau de bord : jauge du profil, ce qui manque, trois tuiles, raccourcis (rempli par compte.js) {%- endcomment %}
-    <section class="sheet compte-bord" aria-labelledby="t-bord">
-      <h2 class="visually-hidden" id="t-bord">{{ c.bord_titre }}</h2>
-      {%- comment -%} Repliée par défaut (Timo, 17 déc.) : la jauge seule, ce qui manque en dépliant. {%- endcomment %}
-      <details class="compte-jauge">
-        <summary><span class="compte-jauge-t"><span id="c-jauge-l">{{ c.jauge_label }}</span> <b id="c-pct">0 %</b></span><progress id="c-jauge" max="100" value="0" aria-labelledby="c-jauge-l"></progress><span class="fold-arrow" aria-hidden="true"></span></summary>
-        <p class="compte-complet" id="c-complet" hidden>{{ c.complet }}</p>
-        <div id="c-manque-bloc" hidden>
-          <ul class="compte-manque" id="c-manque"></ul>
-        </div>
-      </details>
-      <ul class="compte-tuiles">
-        <li><a class="compte-tuile" href="#c-candidatures"><span class="compte-tuile-l">{{ c.tuile_cand }}</span> <b id="c-t-cand">0</b></a></li>
-        <li><a class="compte-tuile" href="#c-g-presenter"><span class="compte-tuile-l">{{ c.tuile_cv }}</span> <b id="c-t-cv">–</b></a></li>
-        <li><a class="compte-tuile" href="#c-g-visibilite"><span class="compte-tuile-l">{{ c.tuile_visible }}</span> <b id="c-t-visible">–</b></a></li>
-      </ul>
-    </section>
-
-
-    <details class="compte-pli compte-bloc compte-ecole" id="ecole" hidden>
-      <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>
-      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-ecole">{{ t.ecole.p_titre }}</h2></span><span class="compte-pli-etat" id="ecole-pastille"></span><span class="fold-arrow" aria-hidden="true"></span></summary>
-      <div class="compte-bloc-corps">
-      <p class="ecole-etat" id="ecole-etat" role="status"></p>
-      <form class="ecole-form" id="ecole-form">
-        <label for="ecole-email">{{ t.ecole.p_label }}</label>
-        <div class="ecole-ligne">
-          <input type="email" id="ecole-email" autocomplete="email" required maxlength="160" placeholder="prenom.nom@estp.fr">
-          <button type="submit" class="btn primary pi pi-mail">{{ t.ecole.p_btn }}</button>
-        </div>
-      </form>
-      <p class="ecole-msg" id="ecole-msg" role="status"></p>
+    <details class="mp-carte mp-plus" id="c-questions">
+      <summary>{{ c.q_titre }}</summary>
+      <div class="mp-plus-corps">
+        <form id="c-form-question" class="cote-form" novalidate>
+          <label class="visually-hidden" for="c-question">{{ c.q_titre }}</label>
+          <textarea id="c-question" maxlength="400" rows="3" placeholder="{{ c.q_exemple }}"></textarea>
+          <button type="submit" class="btn small primary cote-action pi pi-envoyer">{{ c.q_envoyer }}</button>
+          <p class="compte-msg" id="c-msg-question" role="status" aria-live="polite" hidden></p>
+        </form>
+        <ul class="cote-questions" id="c-q-liste" hidden></ul>
       </div>
     </details>
-    <details class="compte-pli compte-bloc compte-candidatures" id="c-candidatures">
-      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-cand">{{ c.cand_titre }}</h2></span><span class="compte-bloc-n" id="c-cand-n">0</span><span class="fold-arrow" aria-hidden="true"></span></summary>
-      <div class="compte-bloc-corps">
-      <div id="c-cand-vide">
-        <p class="compte-aide">{{ c.cand_vide }}</p>
-        <p class="compte-raccourcis">
-          <a class="btn small pi pi-offres" href="{{ p | append: '/stages/' | relative_url }}">{{ c.voir_offres }}</a>
-          <a class="btn small ghost pi pi-lecture" href="{{ p | append: '/interviews/' | relative_url }}">{{ c.voir_interviews }}</a>
-        </p>
-      </div>
-      <ol class="cand-liste" id="c-cand-liste" hidden></ol>
-      <p class="compte-msg" id="c-msg-cand" role="status" aria-live="polite" hidden></p>
-      </div>
-    </details>
+    </div>
+    </div>
+    </div>
 
-    <details class="compte-pli compte-bloc compte-favoris" id="c-favoris">
-      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-fav">{{ c.fav_titre }}</h2></span><span class="compte-bloc-n" id="c-fav-n">0</span><span class="fold-arrow" aria-hidden="true"></span></summary>
-      <div class="compte-bloc-corps">
-      <p class="compte-aide" id="c-fav-vide">{{ c.fav_vide }}</p>
-      <ul class="fav-liste" id="c-fav-liste" hidden></ul>
-      </div>
-    </details>
-
-    {% include assos-eleve.html %}
-
+    {%- comment -%} Onglet Stages : le profil montré aux entreprises, les candidatures et les favoris {%- endcomment %}
+    <div class="mp-vue mp-deux" id="mp-stages" data-panneau="stages" role="tabpanel" aria-labelledby="mp-o-stages" hidden>
     <form class="sheet" id="c-form-profil" novalidate>
       <fieldset class="all">
         <legend class="visually-hidden">{{ f.ton_profil }}</legend>
-        <h2 class="full sheet-title">{{ c.profil_titre }}</h2>
+        <div class="full mp-jauge">
+          <h2 class="sheet-title">{{ c.profil_titre }}</h2>
+          <b id="c-pct">0 %</b>
+          <progress id="c-jauge" max="100" value="0" aria-label="{{ c.jauge_label }}"></progress>
+        </div>
         <details class="full compte-pli" id="c-g-qui">
           <summary><span class="compte-pli-n" aria-hidden="true">1</span><span class="compte-pli-t">{{ c.groupe_qui }}</span><span class="compte-pli-etat" data-etat></span><span class="fold-arrow" aria-hidden="true"></span></summary>
           <div class="compte-pli-corps">
@@ -367,91 +348,70 @@
       </fieldset>
     </form>
 
-    {%- comment -%} Colonne de droite : prochains évènements, dernière interview, question aux invités, parrainage {%- endcomment %}
-    <details class="compte-pli compte-bloc compte-cote-pli" id="c-pour-toi">
-    <summary><span class="compte-pli-t"><h2 class="compte-bloc-t">{{ c.cote_aria }}</h2></span><span class="fold-arrow" aria-hidden="true"></span></summary>
-    <aside class="compte-cote compte-bloc-corps" aria-label="{{ c.cote_aria }}">
-      {%- assign _auj = site.time | date: "%Y-%m-%d" %}
-      {%- assign _evts = site.data.evenements | where_exp: "e", "e.fin >= _auj" | sort: "debut" %}
-      {%- if _evts.size > 0 %}
-      <section class="cote-carte">
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
-        <h2 class="cote-t">{{ c.cote_evts }}</h2>
-        <ul class="cote-evts">
-          {%- for e in _evts limit: 3 %}
-          <li data-fin="{{ e.fin | date: '%Y-%m-%d' }}"><a href="{{ p | append: '/evenements/' | relative_url }}#evt-{{ e.id }}"><span class="cote-date">{{ e.debut | date: "%d/%m" }}</span><span class="cote-evt-t">{% include tr.html o=e k="titre" %}<span class="cote-petit">{{ e.ville }}</span></span></a></li>
-          {%- endfor %}
-        </ul>
-        <a class="btn small cote-action" href="{{ p | append: '/evenements/' | relative_url }}">{{ c.cote_tous_evts }}</a>
-      </section>
-      {%- endif %}
-      {%- assign _itw = site.interviews | where_exp: "i", "i.youtube != ''" | sort: "numero" | last %}
-      {%- if _itw %}{% include trad.html doc=_itw %}
-      <section class="cote-carte">
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4l5.2-3.2z"/></svg></span>
-        <h2 class="cote-t">{{ c.cote_interview }}</h2>
-        {%- capture _ytid -%}{%- include youtube-id.html lien=_itw.youtube -%}{%- endcapture %}
-        <a class="cote-itw" href="{{ tr.url | relative_url }}">{% if _ytid != "" %}<span class="cote-itw-vignette"><img src="https://i.ytimg.com/vi/{{ _ytid }}/hqdefault.jpg" data-retirer-si-erreur alt="" loading="lazy" width="480" height="360"></span>{% endif %}<b>{{ _itw.invite }}</b><span>{{ tr.title }}</span><span class="cote-petit">{{ _itw.entreprise }}</span></a>
-      </section>
-      {%- endif %}
-      {%- comment -%} Entraide (Timo 22 déc.) : logements et colocs, fiches et annales (/entraide/). {%- endcomment %}
-      <section class="cote-carte cote-entraide">
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg></span>
-        <h2 class="cote-t">{{ t.entraide.cote_t }}</h2>
-        <p class="cote-entraide-l"><a class="btn small cote-action pi pi-accueil" href="{{ p | append: '/entraide/' | relative_url }}">{{ t.entraide.cote_log }}</a> <a class="btn small cote-action pi pi-lecture" href="{{ p | append: '/entraide/' | relative_url }}?onglet=fiches">{{ t.entraide.cote_fic }}</a></p>
-      </section>
-      <section class="cote-carte">
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>
-        <h2 class="cote-t">{{ t.outils.liens_titre }}</h2>
-        <ul class="cote-outils">
-          <li><a href="{{ p | append: '/classement/' | relative_url }}">{{ t.outils.c_titre }}</a></li>
-          <li><a href="{{ p | append: '/gratifications/' | relative_url }}">{{ t.outils.g_label }}</a></li>
-          <li><a href="{{ p | append: '/mentorat/' | relative_url }}">{{ t.outils.m_label }} <span class="tag outil-pilote">{{ t.outils.pilote }}</span></a></li>
-        </ul>
-      </section>
-      <section class="cote-carte cote-annee">
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.9l-5 2.8 1.2-5.6L4 9.3l5.6-.6z"/></svg></span>
-        <h2 class="cote-t">{{ t.annee.titre }}</h2>
-        <a class="btn small primary cote-action" href="{{ p | append: '/mon-annee/' | relative_url }}">{{ t.annee.cote_btn }}</a>
-      </section>
-      <a class="cote-carte cote-jeu" href="{{ p | append: '/jeux/' | relative_url }}">
-        {% include bati-jeu.html %}
-        <h2 class="cote-t">{{ t.jeux.label }}</h2>
-        <span class="btn small primary cote-action">{{ t.jeu.cote_btn }}</span>
-      </a>
-      <section class="cote-carte cote-forum" id="c-forum">
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V6.5z"/></svg></span>
-        <h2 class="cote-t">{{ c.cote_forum }}</h2>
-        <ul class="cote-forum-liste" id="c-forum-liste"></ul>
-        <p class="cote-petit" id="c-forum-vide">{{ c.cote_forum_vide }}</p>
-        <a class="btn small cote-action" href="{{ p | append: '/forum/' | relative_url }}">{{ c.cote_forum_lien }}</a>
-      </section>
-      <section class="cote-carte cote-badges" id="c-badges" hidden>
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg></span>
-        <h2 class="cote-t">{{ c.badges_titre }}</h2>
-        <ul class="cote-badges-liste" id="c-badges-liste"></ul>
-      </section>
-      <section class="cote-carte cote-question" id="c-questions" aria-labelledby="t-q">
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></span>
-        <h2 class="cote-t" id="t-q">{{ c.q_titre }}</h2>
-        <form id="c-form-question" class="cote-form" novalidate>
-          <label class="visually-hidden" for="c-question">{{ c.q_titre }}</label>
-          <textarea id="c-question" maxlength="400" rows="3" placeholder="{{ c.q_exemple }}"></textarea>
-          <button type="submit" class="btn small primary cote-action pi pi-envoyer">{{ c.q_envoyer }}</button>
-          <p class="compte-msg" id="c-msg-question" role="status" aria-live="polite" hidden></p>
-        </form>
-        <ul class="cote-questions" id="c-q-liste" hidden></ul>
-      </section>
-      <section class="cote-carte cote-parrain" id="c-parrain" aria-labelledby="t-parrain" hidden>
-        <span class="cote-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="8.5" r="3.5"/><path d="M3.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M18.5 8v6M15.5 11h6"/></svg></span>
-        <h2 class="cote-t" id="t-parrain">{{ c.parrain_titre }}</h2>
-        <p class="cote-compteur"><b id="c-filleuls">0</b> <span id="c-filleuls-l">{{ c.parrain_compteur }}</span></p>
+    <div class="mp-cote">
+    <section class="mp-carte" id="c-candidatures" aria-labelledby="t-cand">
+      <h2 class="mp-t" id="t-cand">{{ c.cand_titre }} <span class="compte-bloc-n" id="c-cand-n">0</span></h2>
+      <div id="c-cand-vide">
+        <p class="compte-aide">{{ c.cand_vide }}</p>
+        <p class="compte-raccourcis">
+          <a class="btn small pi pi-offres" href="{{ p | append: '/stages/' | relative_url }}">{{ c.voir_offres }}</a>
+        </p>
+      </div>
+      <ol class="cand-liste" id="c-cand-liste" hidden></ol>
+      <p class="compte-msg" id="c-msg-cand" role="status" aria-live="polite" hidden></p>
+    </section>
+    <section class="mp-carte compte-favoris" id="c-favoris" aria-labelledby="t-fav">
+      <h2 class="mp-t" id="t-fav">{{ c.fav_titre }} <span class="compte-bloc-n" id="c-fav-n">0</span></h2>
+      <p class="compte-aide" id="c-fav-vide">{{ c.fav_vide }}</p>
+      <ul class="fav-liste" id="c-fav-liste" hidden></ul>
+    </section>
+    </div>
+    </div>
+
+    {%- comment -%} Onglet Assos : celles que je suis, celle que je gère {%- endcomment %}
+    <div class="mp-vue mp-etroit" id="mp-assos" data-panneau="assos" role="tabpanel" aria-labelledby="mp-o-assos" hidden>
+      {% include assos-eleve.html profil=true %}
+    </div>
+
+    {%- comment -%} Onglet Compte : adresse d'école, réglages, badges, parrainage, déconnexion, suppression {%- endcomment %}
+    <div class="mp-vue mp-etroit" id="mp-compte" data-panneau="compte" role="tabpanel" aria-labelledby="mp-o-compte" hidden>
+    <section class="mp-carte" id="c-compte" aria-labelledby="t-compte">
+      <h2 class="mp-t" id="t-compte">{{ t.commun.reglages.compte }}</h2>
+      <p class="mp-ligne"><span>{{ c.connecte_en_tant_que }}</span> <b id="c-qui"></b></p>
+      <button type="button" class="mp-ligne mp-ligne-btn" id="mp-reglages"><span>{{ o.reglages }}</span><svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="btn small pi pi-sortir" id="c-deconnexion">{{ c.deconnexion }}</button>
+    </section>
+    <details class="compte-pli compte-bloc compte-ecole" id="ecole" hidden>
+      <script type="application/json" id="ecole-textes">{{ t.ecole | jsonify }}</script>
+      <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-ecole">{{ t.ecole.p_titre }}</h2></span><span class="compte-pli-etat" id="ecole-pastille"></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+      <div class="compte-bloc-corps">
+      <p class="ecole-etat" id="ecole-etat" role="status"></p>
+      <form class="ecole-form" id="ecole-form">
+        <label for="ecole-email">{{ t.ecole.p_label }}</label>
+        <div class="ecole-ligne">
+          <input type="email" id="ecole-email" autocomplete="email" required maxlength="160" placeholder="prenom.nom@estp.fr">
+          <button type="submit" class="btn primary pi pi-mail">{{ t.ecole.p_btn }}</button>
+        </div>
+      </form>
+      <p class="ecole-msg" id="ecole-msg" role="status"></p>
+      </div>
+    </details>
+    <section class="mp-carte" id="c-badges" hidden>
+      <h2 class="mp-t">{{ c.badges_titre }}</h2>
+      <ul class="cote-badges-liste" id="c-badges-liste"></ul>
+    </section>
+    <section class="mp-carte cote-parrain" id="c-parrain" aria-labelledby="t-parrain" hidden>
+      <h2 class="mp-t" id="t-parrain">{{ c.parrain_titre }}</h2>
+      <p class="cote-compteur"><b id="c-filleuls">0</b> <span id="c-filleuls-l">{{ c.parrain_compteur }}</span></p>
+      <div class="mp-copier">
         <label class="visually-hidden" for="c-parrain-lien">{{ c.parrain_titre }}</label>
         <input type="text" id="c-parrain-lien" readonly>
-        <button type="button" class="btn small cote-action pi pi-copier" id="c-parrain-copier">{{ c.parrain_copier }}</button>
-      </section>
-    </aside>
-    </details>
+        <button type="button" class="btn small pi pi-copier" id="c-parrain-copier">{{ c.parrain_copier }}</button>
+      </div>
+    </section>
+    <div class="mp-supprimer">
+      <button type="button" class="lien-btn reglages-danger pi pi-corbeille" id="c-supprimer">{{ c.supprimer_btn }}</button>
+      <p class="compte-msg" id="c-msg-supprimer" role="status" aria-live="polite" hidden></p>
     </div>
     </div>
   </div>

@@ -15,6 +15,9 @@ commun:
     connexion: Zaloguj się
     installer: Zainstaluj aplikację
     guide: Obejrzyj ponownie przewodnik
+    affichage: "Wygląd"
+    aide: "Pomoc"
+    choisir_langue: "Wybierz język"
     contact: Kontakt
     confidentialite: Prywatność
   reglages_compte: Ustawienia konta
@@ -22,6 +25,12 @@ commun:
   accueil_alt: Impact ESTP, strona główna
   nav_principale: Menu główne
   groupe_impact: Groupe Impact
+  univers:
+    aria: "Dwie strony Impact ESTP"
+    media: "Media"
+    media_sous: "Wywiady, podcast, prasa"
+    appli: "Aplikacja studencka"
+    appli_sous: "Kalendarz, koła, praktyki"
   mon_profil: Mój profil
   menu: Menu
   menu_fermer: Zamknij menu
@@ -789,13 +798,21 @@ compte:
     l: Praca (na czas nieokreślony lub określony)
   cand_titre: Moje aplikacje
   cand_vide: Jeszcze nigdzie nie aplikowałeś.
-  bord_titre: Twój panel
+  onglets:
+    accueil: "Start"
+    stages: "Praktyki"
+    assos: "Koła"
+    compte: "Konto"
+    completer: "Uzupełnij"
+    raccourcis: "Skróty"
+    forum: "Forum"
+    retours: "Opinie o praktykach"
+    barometre: "Barometr płac"
+    employeurs: "Ulubieni pracodawcy"
+    reglages: "Język, motyw, powiadomienia"
+    choisir_assos: "Wybierz moje koła"
+    aucune_asso: "Nie obserwujesz jeszcze żadnego koła."
   jauge_label: Twój profil jest kompletny w
-  complet: 'Twój profil jest kompletny: możesz aplikować jednym kliknięciem pod wywiadami i ofertami Impact.'
-  manque_titre: 'Aby go uzupełnić, dodaj:'
-  tuile_cand: Aplikacje
-  tuile_cv: CV
-  tuile_visible: Widoczne dla firm
   voir_offres: Zobacz oferty staży
   voir_interviews: Zobacz wywiady
   nav_aria: Sekcje twojej strefy
@@ -824,9 +841,6 @@ compte:
   fav_vide: Dotknij serca ♡ przy ofercie lub wywiadzie, by znaleźć je tutaj.
   alerte_offres: Dostawaj co poniedziałek e-mailem nowe oferty pasujące do moich kryteriów.
   cote_aria: Dla ciebie
-  cote_evts: Nadchodzące wydarzenia
-  cote_tous_evts: Pełny kalendarz
-  cote_interview: Najnowszy wywiad
   q_titre: Twoje pytanie do naszych kolejnych gości
   q_texte: O co chciałbyś zapytać profesjonalistę z budownictwa lub energetyki? Najlepsze pytania zadajemy w wywiadach.
   q_exemple: 'Np.: jak wybrałeś pierwszą pracę?'
@@ -835,9 +849,6 @@ compte:
   parrain_texte: 'Udostępnij swój link: każdy znajomy, który zapisze się dzięki tobie, jest tu liczony.'
   parrain_compteur: znajomych zapisanych dzięki tobie
   parrain_copier: Kopiuj link
-  cote_forum: Forum studentów
-  cote_forum_vide: Rozpocznij pierwszą dyskusję.
-  cote_forum_lien: Przejdź na forum
   badges_titre: Moje odznaki
   cv_choisir: Wybierz PDF
   cv_aucun: Nie wybrano pliku
@@ -856,12 +867,10 @@ compte:
     bv_k_jeu: Gra dnia
     bv_k_forum: Forum
     bv_k_vote: Pytanie tygodnia
-    bv_k_annee: Podsumowanie 2026
     bv_commu: "%n studentów ma już konto Impact, w tym %s w tym tygodniu."
     bv_forum: "%n nowych dyskusji na forum w tym tygodniu."
     bv_jeu: 'Zawód dnia czeka na ciebie: 2 minuty, 5 wskazówek.'
     bv_vote: Twój głos w pytaniu tygodnia został policzony. Dzięki!
-    bv_annee: 'Twój rok z Impact jest gotowy: udostępnij go w relacji.'
     bv_avec: z
     lien_expire: 'Ten link wygasł: skrzynki uczelniane czasem otwierają go przed tobą, by go sprawdzić. Wpisz zamiast tego kod z tego samego e-maila albo poproś o nowy link.'
     lien_invalide: 'Ten link już nie działa: skrzynki uczelniane czasem otwierają go przed tobą, by go sprawdzić. Wpisz zamiast tego kod z tego samego e-maila albo poproś o nowy link.'
@@ -909,12 +918,9 @@ compte:
     tete_label: Strefa członków
     tete_bonjour: Cześć %prenom%
     tete_titre: Twoja strefa Impact
-    tete_intro: Profil, CV i aplikacje, wszystko w jednym miejscu.
     cv_choisir: Wybierz PDF
     cv_remplacer: Zastąp innym PDF
     cv_aucun: Nie wybrano pliku
-    cv_ok: Zapisano
-    cv_manque: Brakuje
     pli_complet: Kompletne
     pli_reste: "%n do uzupełnienia"
     pli_reste_un: 1 do uzupełnienia
@@ -939,7 +945,6 @@ compte:
     b_equipe: Zespół Impact
     b_a_gagner: Odznaka do zdobycia
     b_verifie: Zweryfikowany profil
-    reponses_forum: odpowiedzi
     oui: Tak
     non: Nie
     cand_suivi: Postęp
@@ -1578,58 +1583,6 @@ jeu:
   sans_js: Gra potrzebuje JavaScriptu, by działać.
   cote_titre: Tajemniczy zawód dnia
   cote_btn: Graj
-annee:
-  cote_texte: 'Twoje podsumowanie 2026 na jednym obrazku do udostępnienia, plus wyzwanie #MyImpactYear.'
-  cote_btn: Zobacz mój rok
-  label: Podsumowanie 2026
-  titre: Twój rok z Impact
-  intro: 'Twoje aplikacje, wpisy, zaproszeni znajomi: twój rok na jednym obrazku, gotowy do udostępnienia w relacji lub na LinkedIn.'
-  ferme_titre: Zaloguj się, by zobaczyć swój rok
-  ferme_texte: Podsumowanie powstaje na podstawie twojego konta studenta.
-  ferme_btn: Zaloguj się
-  image_aria: Twój rok z Impact jako obrazek
-  partager_titre: Twój obrazek jest gotowy
-  partager_texte: Udostępnij go jako relację na Instagramie lub na LinkedIn. Na komputerze pobierz go, a potem opublikuj.
-  partager: Udostępnij obrazek
-  telecharger: Pobierz
-  telecharge: 'Obrazek pobrany: jest w pobranych plikach.'
-  partage_texte: 'Mój rok z Impact ESTP #MyImpactYear'
-  challenge_label: Wyzwanie
-  challenge_titre: "#MyImpactYear"
-  challenge_etapes:
-  - Udostępnij obrazek w relacji lub na LinkedIn przed 31 grudnia.
-  - 'Oznacz @impact.estp i dodaj #MyImpactYear.'
-  - Zaproś znajomych z roku swoim linkiem polecającym (w Moim profilu).
-  challenge_note: Udostępnimy najlepsze obrazki, a trzech najlepszych polecających wyróżnimy w styczniu.
-  jeu_texte: Każdy odgadnięty tajemniczy zawód liczy się w twoim podsumowaniu.
-  img_titre: Mój rok z Impact
-  img_titre_prenom: 'Rok: {prenom}'
-  img_mot: Mój rok w jednym słowie
-  mot_audace: Odwaga
-  mot_entraide: Zespół
-  mot_reseau: Sieć
-  mot_terrain: Teren
-  mot_curiosite: Ciekawość
-  mot_ambition: Ambicja
-  phrase_audace: 'Wysłane aplikacje, otwierające się drzwi: w tym roku poszedłem na całość.'
-  phrase_entraide: Dzieliłem się wskazówkami i pomagałem innym studentom na forum.
-  phrase_reseau: Wciągnąłem znajomych z roku w przygodę z Impact.
-  phrase_terrain: 'Targi, fora, spotkania: w tym roku wyszedłem w teren.'
-  phrase_curiosite: Poznałem zawody budownictwa i energetyki z każdej strony.
-  phrase_ambition: Moja przygoda z Impact się zaczyna. 2027 będzie moim rokiem.
-  t_candidatures: wysłane aplikacje
-  t_messages: wpisy na forum
-  t_utiles: odpowiedzi oznaczone jako pomocne
-  t_filleuls: zaproszeni znajomi
-  t_evenements: zaplanowane wydarzenia
-  t_favoris: zapisane ulubione
-  t_questions: pytania do gości
-  t_trouves: odgadnięte tajemnicze zawody
-  t_record: dni serii w grze
-  t_interviews: wywiadów opublikowanych przez Impact
-  t_entreprises: firm na stronie
-  t_evts_impact: wydarzeń w kalendarzu
-  hashtag: MyImpactYear
 verrou:
   label: Tylko dla członków
   titre: Czeka na ciebie %n% ofert
@@ -1949,14 +1902,6 @@ question:
   ok: Wysłano, dzięki! Wkrótce się odezwiemy.
   ko: Nie udało się. Spróbuj ponownie lub napisz na contact@impactestp.fr.
   envoi: Wysyłanie…
-blocs_perso:
-  organiser: Uporządkuj
-  termine: Zrobione
-  aide: Przeciągnij bloki lub użyj strzałek.
-  reinit: Domyślna kolejność
-  deplacer: Przeciągnij, by przesunąć
-  monter: W górę
-  descendre: W dół
 assos:
   page_titre: Koła studenckie
   creer_compte: Załóż konto koła

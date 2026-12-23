@@ -15,6 +15,9 @@ commun:
     connexion: Giriş yap
     installer: Uygulamayı yükle
     guide: Turu yeniden izle
+    affichage: "Görünüm"
+    aide: "Yardım"
+    choisir_langue: "Dil seç"
     contact: İletişim
     confidentialite: Gizlilik
   reglages_compte: Hesap ayarları
@@ -22,6 +25,12 @@ commun:
   accueil_alt: Impact ESTP, ana sayfa
   nav_principale: Ana menü
   groupe_impact: Groupe Impact
+  univers:
+    aria: "Impact ESTP'nin iki yönü"
+    media: "Medya"
+    media_sous: "Röportajlar, podcast, basın"
+    appli: "Öğrenci uygulaması"
+    appli_sous: "Takvim, kulüpler, stajlar"
   mon_profil: Profilim
   menu: Menü
   menu_fermer: Menüyü kapat
@@ -789,13 +798,21 @@ compte:
     l: İş (süresiz veya süreli)
   cand_titre: Başvurularım
   cand_vide: Henüz başvurmadın.
-  bord_titre: Panelin
+  onglets:
+    accueil: "Ana sayfa"
+    stages: "Stajlar"
+    assos: "Kulüpler"
+    compte: "Hesap"
+    completer: "Tamamla"
+    raccourcis: "Kısayollar"
+    forum: "Forum"
+    retours: "Staj yorumları"
+    barometre: "Ücret barometresi"
+    employeurs: "Favori işverenler"
+    reglages: "Dil, tema, bildirimler"
+    choisir_assos: "Kulüplerimi seç"
+    aucune_asso: "Henüz hiçbir kulübü takip etmiyorsun."
   jauge_label: 'Profilin şu oranda tamam:'
-  complet: 'Profilin tamam: röportajların ve Impact ilanlarının altından tek tıkla başvurabilirsin.'
-  manque_titre: 'Tamamlamak için ekle:'
-  tuile_cand: Başvurular
-  tuile_cv: CV
-  tuile_visible: Şirketlere görünür
   voir_offres: Staj ilanlarını gör
   voir_interviews: Röportajları gör
   nav_aria: Alanının bölümleri
@@ -824,9 +841,6 @@ compte:
   fav_vide: Bir ilanı veya röportajı burada bulmak için ♡ kalbine dokun.
   alerte_offres: Aramama uyan yeni ilanları her pazartesi e-postayla al.
   cote_aria: Senin için
-  cote_evts: Yaklaşan etkinlikler
-  cote_tous_evts: Tüm takvim
-  cote_interview: Son röportaj
   q_titre: Sıradaki konuklarımıza sorun
   q_texte: Bir inşaat veya enerji profesyoneline ne sormak isterdin? En iyi sorular röportajlarımızda soruluyor.
   q_exemple: 'Örn.: ilk işini nasıl seçtin?'
@@ -835,9 +849,6 @@ compte:
   parrain_texte: 'Bağlantını paylaş: senin sayende kayıt olan her arkadaş burada sayılır.'
   parrain_compteur: senin sayende kayıt olan arkadaş
   parrain_copier: Bağlantıyı kopyala
-  cote_forum: Öğrenci forumu
-  cote_forum_vide: İlk tartışmayı başlat.
-  cote_forum_lien: Foruma git
   badges_titre: Rozetlerim
   cv_choisir: Bir PDF seç
   cv_aucun: Dosya seçilmedi
@@ -856,12 +867,10 @@ compte:
     bv_k_jeu: Günün oyunu
     bv_k_forum: Forum
     bv_k_vote: Haftanın sorusu
-    bv_k_annee: 2026 özeti
     bv_commu: "%n öğrencinin zaten Impact hesabı var, %s tanesi bu hafta."
     bv_forum: Bu hafta forumda %n yeni tartışma.
     bv_jeu: 'Günün gizemli mesleği seni bekliyor: 2 dakika, 5 ipucu.'
     bv_vote: Haftanın sorusundaki oyun sayıldı. Teşekkürler!
-    bv_annee: 'Impact yılın hazır: bir hikâyede paylaş.'
     bv_avec: ile
     lien_expire: 'Bu bağlantının süresi doldu: okul e-posta kutuları bazen kontrol için bağlantıyı senden önce açar. Bunun yerine aynı e-postadaki kodu gir veya yeni bir bağlantı iste.'
     lien_invalide: 'Bu bağlantı artık çalışmıyor: okul e-posta kutuları bazen kontrol için bağlantıyı senden önce açar. Bunun yerine aynı e-postadaki kodu gir veya yeni bir bağlantı iste.'
@@ -909,12 +918,9 @@ compte:
     tete_label: Üye alanı
     tete_bonjour: Merhaba %prenom%
     tete_titre: Impact alanın
-    tete_intro: Profilin, CV'n ve başvuruların tek bir yerde.
     cv_choisir: Bir PDF seç
     cv_remplacer: Başka bir PDF ile değiştir
     cv_aucun: Dosya seçilmedi
-    cv_ok: Kaydedildi
-    cv_manque: Eksik
     pli_complet: Tamam
     pli_reste: "%n eksik alan"
     pli_reste_un: 1 eksik alan
@@ -939,7 +945,6 @@ compte:
     b_equipe: Impact ekibi
     b_a_gagner: Kazanılacak rozet
     b_verifie: Doğrulanmış profil
-    reponses_forum: yanıt
     oui: Evet
     non: Hayır
     cand_suivi: İlerleme
@@ -1578,58 +1583,6 @@ jeu:
   sans_js: Oyun çalışmak için JavaScript'e ihtiyaç duyuyor.
   cote_titre: Günün gizemli mesleği
   cote_btn: Oyna
-annee:
-  cote_texte: 'Paylaşmak için tek görselde 2026 özetin, artı #MyImpactYear meydan okuması.'
-  cote_btn: Yılımı gör
-  label: 2026 özeti
-  titre: Impact yılın
-  intro: 'Başvuruların, paylaşımların, davet ettiğin arkadaşlar: yılın tek bir görselde, bir hikâyede veya LinkedIn''de paylaşmaya hazır.'
-  ferme_titre: Yılını görmek için giriş yap
-  ferme_texte: Özetin öğrenci hesabından oluşturulur.
-  ferme_btn: Giriş yap
-  image_aria: Görsel olarak Impact yılın
-  partager_titre: Görselin hazır
-  partager_texte: Instagram hikâyesi olarak veya LinkedIn'de paylaş. Bilgisayarda indir, sonra paylaş.
-  partager: Görseli paylaş
-  telecharger: İndir
-  telecharge: 'Görsel indirildi: indirilenler klasöründe.'
-  partage_texte: 'Impact ESTP ile yılım #MyImpactYear'
-  challenge_label: Meydan okuma
-  challenge_titre: "#MyImpactYear"
-  challenge_etapes:
-  - Görselini 31 Aralık'tan önce bir hikâyede veya LinkedIn'de paylaş.
-  - "@impact.estp'yi etiketle ve #MyImpactYear ekle."
-  - Davet bağlantınla (Profilim'de) sınıf arkadaşlarını davet et.
-  challenge_note: En iyi görselleri yeniden paylaşacağız, en çok davet eden ilk üç kişi ocakta öne çıkarılacak.
-  jeu_texte: Bulduğun her gizemli meslek özetine sayılır.
-  img_titre: Impact yılım
-  img_titre_prenom: "{prenom} yılı"
-  img_mot: Tek kelimeyle yılım
-  mot_audace: Cesaret
-  mot_entraide: Takım ruhu
-  mot_reseau: Ağ
-  mot_terrain: Saha
-  mot_curiosite: Merak
-  mot_ambition: Hırs
-  phrase_audace: 'Gönderilen başvurular, açılan kapılar: bu yıl atıldım.'
-  phrase_entraide: Forumda ipuçları paylaştım ve diğer öğrencilere yardım ettim.
-  phrase_reseau: Sınıf arkadaşlarımı Impact macerasına sürükledim.
-  phrase_terrain: 'Fuarlar, kariyer günleri, buluşmalar: bu yıl sahaya çıktım.'
-  phrase_curiosite: İnşaat ve enerji mesleklerini her açıdan keşfettim.
-  phrase_ambition: Impact yolculuğum başlıyor. 2027 benim yılım olacak.
-  t_candidatures: gönderilen başvuru
-  t_messages: forum mesajı
-  t_utiles: faydalı bulunan yanıt
-  t_filleuls: davet edilen arkadaş
-  t_evenements: planlanan etkinlik
-  t_favoris: kaydedilen favori
-  t_questions: konuklara soru
-  t_trouves: bulunan gizemli meslek
-  t_record: günlük oyun serisi
-  t_interviews: Impact'in yayınladığı röportaj
-  t_entreprises: sitedeki şirket
-  t_evts_impact: takvimdeki etkinlik
-  hashtag: MyImpactYear
 verrou:
   label: Üyelere özel
   titre: "%n% ilan seni bekliyor"
@@ -1949,14 +1902,6 @@ question:
   ok: Gönderildi, teşekkürler! Yakında sana döneceğiz.
   ko: Olmadı. Tekrar dene ya da contact@impactestp.fr adresine yaz.
   envoi: Gönderiliyor…
-blocs_perso:
-  organiser: Düzenle
-  termine: Bitti
-  aide: Blokları sürükle veya okları kullan.
-  reinit: Varsayılan sıra
-  deplacer: Taşımak için sürükle
-  monter: Yukarı taşı
-  descendre: Aşağı taşı
 assos:
   page_titre: Öğrenci kulüpleri
   creer_compte: Kulüp hesabı oluştur

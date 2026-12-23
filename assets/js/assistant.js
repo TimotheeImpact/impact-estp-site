@@ -302,9 +302,6 @@
   };
   var tactile = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
-  if (!bulleQ) { demarrer(); return; }
-
-  // Dans la bulle « Une question ? » : l'Assistant pour un élève connecté, sinon le message à l'équipe. On passe de l'un à l'autre sans changer de page.
   // Un dessin de chantier différent en fond à chaque ouverture (5 dessins, jamais deux fois le même de suite).
   var fondAvant = 0;
   var changerFond = function () {
@@ -313,6 +310,10 @@
     if (fondAvant) chat.classList.remove('fond-' + fondAvant);
     chat.classList.add('fond-' + n); fondAvant = n;
   };
+
+  if (!bulleQ) { changerFond(); demarrer(); return; }
+
+  // Dans la bulle « Une question ? » : l'Assistant pour un élève connecté, sinon le message à l'équipe. On passe de l'un à l'autre sans changer de page.
   var equipe = document.getElementById('bulle-q-equipe');
   var vue = null;
   var voir = function (v) {

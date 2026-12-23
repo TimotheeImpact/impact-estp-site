@@ -67,6 +67,7 @@
   };
 
   var assos = [], suivies = {}, membre = [], courante = '';
+  var pageAssos = !!bloc.closest('.assos-page');
   var viaLien = window.location.hash === '#assos'; // Lien du mail « Ton accès asso est prêt ».
 
   /* ---------- Assos suivies ---------- */
@@ -74,6 +75,19 @@
   var dessinerListe = function () {
     var ul = $('as-liste');
     vider(ul);
+    if (!pageAssos) {
+      // Mon profil : seulement les assos suivies ; on en ajoute ou on en retire depuis la page Associations.
+      var miennes = assos.filter(function (a) { return suivies[a.id]; });
+      miennes.forEach(function (a) {
+        var ligne = el('li');
+        var lien = el('a', 'assos-chip', a.nom);
+        lien.href = bloc.getAttribute('data-fiche') + '?id=' + encodeURIComponent(a.id);
+        ligne.appendChild(lien);
+        ul.appendChild(ligne);
+      });
+      $('as-vide').hidden = miennes.length > 0;
+      return;
+    }
     assos.forEach(function (a) {
       var li = el('li');
       var b = el('button', 'assos-chip', a.nom);
@@ -219,8 +233,7 @@
     }).catch(function () { b.disabled = false; message(txt('erreur'), 'erreur'); });
   });
 
-  // Page Associations : le bloc est toujours ouvert ; la bulle « Créer un compte asso » ouvre la demande.
-  var pageAssos = !!bloc.closest('.assos-page');
+  // Page Associations : la bulle « Créer un compte asso » ouvre la demande.
   var ouvrirDemande = function () {
     var d = $('as-demande');
     if (d.hidden) { ($('as-attente').hidden ? $('as-gerer') : $('as-attente')).scrollIntoView({ block: 'center' }); return; }
@@ -254,7 +267,7 @@
       majNomLibre();
       $('as-attente').hidden = !attente;
       $('as-demande').hidden = attente || membre.length > 0;
-      if (viaLien) { viaLien = false; bloc.open = true; bloc.scrollIntoView(); }
+      if (viaLien) { viaLien = false; if (window.ImpactProfil) window.ImpactProfil.vers(bloc); bloc.scrollIntoView(); }
       if (pageAssos) {
         bloc.open = true;
         if (window.location.hash === '#as-demande') ouvrirDemande();

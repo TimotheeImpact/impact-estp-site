@@ -18,6 +18,9 @@ commun:
     connexion: "Se connecter"
     installer: "Installer l'appli"
     guide: "Revoir le guide"
+    affichage: "Affichage"
+    aide: "Aide"
+    choisir_langue: "Choisir la langue"
     contact: "Contact"
     confidentialite: "Confidentialité"
   reglages_compte: "Paramètres du compte"
@@ -25,6 +28,12 @@ commun:
   accueil_alt: "Impact ESTP, accueil"
   nav_principale: "Navigation principale"
   groupe_impact: "Groupe Impact"
+  univers:
+    aria: "Les deux parties d'Impact ESTP"
+    media: "Le média"
+    media_sous: "Interviews, podcast, presse"
+    appli: "L'appli étudiante"
+    appli_sous: "Agenda, assos, stages"
   mon_profil: "Mon profil"
   menu: "Menu"
   menu_fermer: "Fermer le menu"
@@ -723,13 +732,21 @@ compte:
     l: Emploi (CDI ou CDD)
   cand_titre: "Mes candidatures"
   cand_vide: "Tu n'as pas encore postulé."
-  bord_titre: "Ton tableau de bord"
+  onglets:
+    accueil: "Accueil"
+    stages: "Stages"
+    assos: "Assos"
+    compte: "Compte"
+    completer: "Compléter"
+    raccourcis: "Raccourcis"
+    forum: "Forum"
+    retours: "Retours de stage"
+    barometre: "Baromètre des salaires"
+    employeurs: "Employeurs préférés"
+    reglages: "Langue, thème, notifications"
+    choisir_assos: "Choisir mes assos"
+    aucune_asso: "Tu ne suis encore aucune asso."
   jauge_label: "Ton profil est complet à"
-  complet: "Ton profil est complet : tu peux postuler en un clic sous les interviews et les offres Impact."
-  manque_titre: "Pour le compléter, il manque :"
-  tuile_cand: "Candidatures"
-  tuile_cv: "CV"
-  tuile_visible: "Visible par les entreprises"
   voir_offres: "Voir les offres de stage"
   voir_interviews: "Voir les interviews"
   nav_aria: "Sections de ton espace"
@@ -752,9 +769,6 @@ compte:
   fav_vide: "Touche le cœur ♡ d'une offre ou d'une interview pour la retrouver ici."
   alerte_offres: "Recevoir chaque lundi par mail les nouvelles offres qui correspondent à ma recherche."
   cote_aria: "Pour toi"
-  cote_evts: "Prochains évènements"
-  cote_tous_evts: "Tout l'agenda"
-  cote_interview: "Dernière interview"
   q_titre: "Ta question aux prochains invités"
   q_texte: "Qu'aimerais-tu demander à un professionnel du BTP ou de l'énergie ? Les meilleures questions sont posées en interview."
   q_exemple: "Ex. : comment avez-vous choisi votre premier poste ?"
@@ -763,9 +777,6 @@ compte:
   parrain_texte: "Partage ton lien : chaque camarade qui crée son compte grâce à toi est compté ici."
   parrain_compteur: "camarade(s) inscrit(s) grâce à toi"
   parrain_copier: "Copier le lien"
-  cote_forum: "Le forum des élèves"
-  cote_forum_vide: "Lance la première discussion."
-  cote_forum_lien: "Aller sur le forum"
   badges_titre: "Mes badges"
   cv_choisir: "Choisir un PDF"
   cv_aucun: "Aucun fichier choisi"
@@ -784,12 +795,10 @@ compte:
     bv_k_jeu: "Jeu du jour"
     bv_k_forum: "Forum"
     bv_k_vote: "Question de la semaine"
-    bv_k_annee: "Bilan 2026"
     bv_commu: "%n élèves ont déjà un compte Impact, dont %s cette semaine."
     bv_forum: "%n nouvelles discussions cette semaine sur le forum."
     bv_jeu: "Le métier mystère du jour t'attend : 2 minutes, 5 indices."
     bv_vote: "Ton vote à la question de la semaine est compté. Merci !"
-    bv_annee: "Ton année Impact est prête : partage-la en story."
     bv_avec: "avec"
     lien_expire: "Ce lien a expiré : les messageries d'école l'ouvrent parfois avant toi pour le vérifier. Saisis plutôt le code reçu dans le même mail, ou demande un nouveau lien."
     lien_invalide: "Ce lien ne fonctionne plus : les messageries d'école l'ouvrent parfois avant toi pour le vérifier. Saisis plutôt le code reçu dans le même mail, ou demande un nouveau lien."
@@ -832,12 +841,9 @@ compte:
     tete_label: "Espace membre"
     tete_bonjour: "Bonjour %prenom%"
     tete_titre: "Ton espace Impact"
-    tete_intro: "Ton profil, ton CV et tes candidatures, au même endroit."
     cv_choisir: "Choisir un PDF"
     cv_remplacer: "Remplacer par un autre PDF"
     cv_aucun: "Aucun fichier choisi"
-    cv_ok: "Enregistré"
-    cv_manque: "À ajouter"
     pli_complet: "Complet"
     pli_reste: "%n à remplir"
     pli_reste_un: "1 à remplir"
@@ -862,7 +868,6 @@ compte:
     b_equipe: "Équipe Impact"
     b_a_gagner: "Badge à gagner"
     b_verifie: "Profil vérifié"
-    reponses_forum: "réponse(s)"
     oui: "Oui"
     non: "Non"
     cand_suivi: "Suivi"
@@ -1497,58 +1502,6 @@ jeu:
   sans_js: "Le jeu a besoin de JavaScript pour fonctionner."
   cote_titre: Le métier mystère du jour
   cote_btn: Jouer
-annee:
-  cote_texte: "Ton bilan 2026 en une image à partager, et le challenge #MonAnnéeImpact."
-  cote_btn: "Voir mon année"
-  label: Bilan 2026
-  titre: Ton année Impact
-  intro: "Tes candidatures, tes messages, tes camarades invités : ton année résumée en une image, prête à partager en story ou sur LinkedIn."
-  ferme_titre: Connecte-toi pour voir ton année
-  ferme_texte: "Ton bilan se calcule à partir de ton compte élève."
-  ferme_btn: Me connecter
-  image_aria: Ton année Impact en image
-  partager_titre: Ton image est prête
-  partager_texte: "Partage-la en story Instagram ou sur LinkedIn. Sur ordinateur, télécharge-la puis publie-la."
-  partager: Partager l'image
-  telecharger: Télécharger
-  telecharge: "Image téléchargée : elle est dans tes téléchargements."
-  partage_texte: "Mon année avec Impact ESTP #MonAnnéeImpact"
-  challenge_label: Challenge
-  challenge_titre: "#MonAnnéeImpact"
-  challenge_etapes:
-    - "Partage ton image en story ou sur LinkedIn avant le 31 décembre."
-    - "Identifie @impact.estp et ajoute #MonAnnéeImpact."
-    - "Invite tes camarades avec ton lien de parrainage (dans Mon profil)."
-  challenge_note: "On repartage les plus belles images, et les trois meilleurs parrains seront mis à l'honneur en janvier."
-  jeu_texte: "Chaque métier mystère trouvé compte dans ton bilan."
-  img_titre: Mon année Impact
-  img_titre_prenom: "L'année de {prenom}"
-  img_mot: Mon année en un mot
-  mot_audace: Audace
-  mot_entraide: Entraide
-  mot_reseau: Réseau
-  mot_terrain: Terrain
-  mot_curiosite: Curiosité
-  mot_ambition: Ambition
-  phrase_audace: "Des candidatures envoyées, des portes qui s'ouvrent : cette année, j'ai foncé."
-  phrase_entraide: "J'ai partagé mes bons plans et aidé d'autres élèves sur le forum."
-  phrase_reseau: "J'ai embarqué mes camarades dans l'aventure Impact."
-  phrase_terrain: "Salons, forums, rencontres : cette année, je suis allé·e sur le terrain."
-  phrase_curiosite: "J'ai exploré les métiers du BTP et de l'énergie sous tous les angles."
-  phrase_ambition: "Mon aventure Impact commence. 2027 sera mon année."
-  t_candidatures: candidatures envoyées
-  t_messages: messages sur le forum
-  t_utiles: réponses jugées utiles
-  t_filleuls: camarades invités
-  t_evenements: évènements au programme
-  t_favoris: favoris enregistrés
-  t_questions: questions aux invités
-  t_trouves: métiers mystère trouvés
-  t_record: jours de série au jeu
-  t_interviews: interviews publiées par Impact
-  t_entreprises: entreprises sur le site
-  t_evts_impact: évènements à l'agenda
-  hashtag: MonAnnéeImpact
 verrou:
   label: "Réservé aux membres"
   titre: "%n% offres t'attendent"
@@ -1743,14 +1696,6 @@ aujourdhui:
   evenement: "Prochain évènement"
 question: {"bouton": "Une question ?", "ouvrir": "Poser une question à l'équipe", "titre": "Une question ?", "intro": "Écris-la ici, l'équipe te répond vite. Laisse ton adresse si tu veux une réponse.", "message": "Ta question", "email": "Ton adresse mail (pour te répondre)", "envoyer": "Envoyer", "ok": "C'est envoyé, merci ! On te répond très vite.", "ko": "Ça n'a pas marché. Réessaie, ou écris à contact@impactestp.fr.", "envoi": "Envoi…"}
 
-blocs_perso:
-  organiser: "Organiser"
-  termine: "Terminé"
-  aide: "Glisse les blocs ou utilise les flèches."
-  reinit: "Ordre par défaut"
-  deplacer: "Glisser pour déplacer"
-  monter: "Monter"
-  descendre: "Descendre"
 assos:
   page_titre: "Associations"
   creer_compte: "Créer un compte asso"

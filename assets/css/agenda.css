@@ -332,14 +332,14 @@
 
 .agenda-asso-choix { position: relative; margin-left: auto; }
 
-.agenda-asso-btn { display: inline-flex; align-items: center; gap: 8px; max-width: 240px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.agenda-asso-btn { box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; max-width: 240px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 
 .agenda-asso-btn:hover,
 .agenda-asso-btn[aria-expanded="true"] { border-color: var(--brand); }
 
 .agenda-filtre-actif .agenda-asso-btn { border-color: #d9822b; background: color-mix(in srgb, #d9822b 10%, var(--sheet)); }
 
-.agenda-asso-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda-asso-nom { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .agenda-asso-chev { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--ink-soft); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 

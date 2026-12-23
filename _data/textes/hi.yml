@@ -15,6 +15,9 @@ commun:
     connexion: लॉग इन करो
     installer: ऐप इंस्टॉल करो
     guide: टूर फिर से देखो
+    affichage: "डिस्प्ले"
+    aide: "मदद"
+    choisir_langue: "भाषा चुनो"
     contact: संपर्क
     confidentialite: गोपनीयता
   reglages_compte: खाता सेटिंग्स
@@ -22,6 +25,12 @@ commun:
   accueil_alt: Impact ESTP, होम पेज
   nav_principale: मुख्य मेनू
   groupe_impact: Groupe Impact
+  univers:
+    aria: "Impact ESTP के दो हिस्से"
+    media: "मीडिया"
+    media_sous: "इंटरव्यू, पॉडकास्ट, प्रेस"
+    appli: "छात्र ऐप"
+    appli_sous: "कैलेंडर, क्लब, इंटर्नशिप"
   mon_profil: मेरी प्रोफ़ाइल
   menu: मेनू
   menu_fermer: मेनू बंद करो
@@ -789,13 +798,21 @@ compte:
     l: नौकरी (स्थायी या अनुबंध)
   cand_titre: मेरे आवेदन
   cand_vide: तुमने अभी तक आवेदन नहीं किया।
-  bord_titre: तुम्हारा डैशबोर्ड
+  onglets:
+    accueil: "होम"
+    stages: "इंटर्नशिप"
+    assos: "क्लब"
+    compte: "खाता"
+    completer: "पूरा करो"
+    raccourcis: "शॉर्टकट"
+    forum: "फ़ोरम"
+    retours: "इंटर्नशिप अनुभव"
+    barometre: "वेतन बैरोमीटर"
+    employeurs: "पसंदीदा नियोक्ता"
+    reglages: "भाषा, थीम, सूचनाएँ"
+    choisir_assos: "मेरे क्लब चुनो"
+    aucune_asso: "तुम अभी किसी क्लब को फ़ॉलो नहीं करते।"
   jauge_label: 'तुम्हारी प्रोफ़ाइल इतनी पूरी है:'
-  complet: 'तुम्हारी प्रोफ़ाइल पूरी है: तुम इंटरव्यू और Impact ऑफ़र के नीचे एक क्लिक में आवेदन कर सकते हो।'
-  manque_titre: 'इसे पूरा करने के लिए जोड़ो:'
-  tuile_cand: आवेदन
-  tuile_cv: CV
-  tuile_visible: कंपनियों को दिखाई देता है
   voir_offres: इंटर्नशिप ऑफ़र देखो
   voir_interviews: इंटरव्यू देखो
   nav_aria: तुम्हारे क्षेत्र के सेक्शन
@@ -824,9 +841,6 @@ compte:
   fav_vide: किसी ऑफ़र या इंटरव्यू पर दिल ♡ दबाओ ताकि वह यहाँ मिले।
   alerte_offres: मेरी खोज से मेल खाते नए ऑफ़र हर सोमवार ईमेल पर पाओ।
   cote_aria: तुम्हारे लिए
-  cote_evts: आगामी इवेंट
-  cote_tous_evts: पूरा कैलेंडर
-  cote_interview: ताज़ा इंटरव्यू
   q_titre: हमारे अगले मेहमानों से तुम्हारा सवाल
   q_texte: तुम निर्माण या ऊर्जा के किसी पेशेवर से क्या पूछना चाहोगे? सबसे अच्छे सवाल हमारे इंटरव्यू में पूछे जाते हैं।
   q_exemple: 'जैसे: तुमने अपनी पहली नौकरी कैसे चुनी?'
@@ -835,9 +849,6 @@ compte:
   parrain_texte: 'अपना लिंक शेयर करो: तुम्हारी वजह से जुड़ने वाला हर सहपाठी यहाँ गिना जाता है।'
   parrain_compteur: सहपाठी तुम्हारी वजह से जुड़े
   parrain_copier: लिंक कॉपी करो
-  cote_forum: छात्र फ़ोरम
-  cote_forum_vide: पहली चर्चा शुरू करो।
-  cote_forum_lien: फ़ोरम पर जाओ
   badges_titre: मेरे बैज
   cv_choisir: PDF चुनो
   cv_aucun: कोई फ़ाइल नहीं चुनी
@@ -856,12 +867,10 @@ compte:
     bv_k_jeu: आज का खेल
     bv_k_forum: फ़ोरम
     bv_k_vote: हफ़्ते का सवाल
-    bv_k_annee: 2026 का सार
     bv_commu: "%n छात्रों का Impact खाता है, इनमें से %s इस हफ़्ते।"
     bv_forum: इस हफ़्ते फ़ोरम पर %n नई चर्चाएँ।
     bv_jeu: 'आज का रहस्यमय पेशा तुम्हारा इंतज़ार कर रहा है: 2 मिनट, 5 संकेत।'
     bv_vote: हफ़्ते के सवाल पर तुम्हारा वोट गिना गया। धन्यवाद!
-    bv_annee: 'तुम्हारा Impact साल तैयार है: इसे स्टोरी में शेयर करो।'
     bv_avec: के साथ
     lien_expire: 'यह लिंक एक्सपायर हो गया: स्कूल के मेलबॉक्स कभी-कभी जाँचने के लिए इसे तुमसे पहले खोल लेते हैं। इसके बजाय उसी ईमेल का कोड डालो, या नया लिंक माँगो।'
     lien_invalide: 'यह लिंक अब काम नहीं करता: स्कूल के मेलबॉक्स कभी-कभी जाँचने के लिए इसे तुमसे पहले खोल लेते हैं। इसके बजाय उसी ईमेल का कोड डालो, या नया लिंक माँगो।'
@@ -909,12 +918,9 @@ compte:
     tete_label: सदस्य क्षेत्र
     tete_bonjour: नमस्ते %prenom%
     tete_titre: तुम्हारा Impact क्षेत्र
-    tete_intro: तुम्हारी प्रोफ़ाइल, CV और आवेदन, सब एक जगह।
     cv_choisir: PDF चुनो
     cv_remplacer: दूसरे PDF से बदलो
     cv_aucun: कोई फ़ाइल नहीं चुनी
-    cv_ok: सेव हुआ
-    cv_manque: कमी है
     pli_complet: पूरा
     pli_reste: "%n भरना बाकी"
     pli_reste_un: 1 भरना बाकी
@@ -939,7 +945,6 @@ compte:
     b_equipe: Impact टीम
     b_a_gagner: पाने लायक बैज
     b_verifie: सत्यापित प्रोफ़ाइल
-    reponses_forum: जवाब
     oui: हाँ
     non: नहीं
     cand_suivi: प्रगति
@@ -1578,58 +1583,6 @@ jeu:
   sans_js: खेल चलाने के लिए JavaScript ज़रूरी है।
   cote_titre: आज का रहस्यमय पेशा
   cote_btn: खेलो
-annee:
-  cote_texte: 'शेयर करने के लिए एक इमेज में तुम्हारा 2026, साथ में #MyImpactYear चैलेंज।'
-  cote_btn: मेरा साल देखो
-  label: 2026 का सार
-  titre: तुम्हारा Impact साल
-  intro: 'तुम्हारे आवेदन, पोस्ट, बुलाए गए दोस्त: तुम्हारा साल एक इमेज में, स्टोरी या LinkedIn पर शेयर करने को तैयार।'
-  ferme_titre: अपना साल देखने के लिए लॉग इन करो
-  ferme_texte: तुम्हारा सार तुम्हारे छात्र खाते से बनता है।
-  ferme_btn: लॉग इन करो
-  image_aria: इमेज में तुम्हारा Impact साल
-  partager_titre: तुम्हारी इमेज तैयार है
-  partager_texte: इसे Instagram स्टोरी या LinkedIn पर शेयर करो। कंप्यूटर पर डाउनलोड करके पोस्ट करो।
-  partager: इमेज शेयर करो
-  telecharger: डाउनलोड करो
-  telecharge: 'इमेज डाउनलोड हुई: यह तुम्हारे डाउनलोड में है।'
-  partage_texte: 'Impact ESTP के साथ मेरा साल #MyImpactYear'
-  challenge_label: चैलेंज
-  challenge_titre: "#MyImpactYear"
-  challenge_etapes:
-  - 31 दिसंबर से पहले अपनी इमेज स्टोरी या LinkedIn पर शेयर करो।
-  - "@impact.estp को टैग करो और #MyImpactYear जोड़ो।"
-  - अपने रेफ़रल लिंक से सहपाठियों को बुलाओ (मेरी प्रोफ़ाइल में)।
-  challenge_note: हम सबसे अच्छी इमेज दोबारा शेयर करेंगे, और जनवरी में शीर्ष तीन रेफ़र करने वालों को दिखाएँगे।
-  jeu_texte: तुम्हारा पहचाना हर रहस्यमय पेशा तुम्हारे सार में गिना जाता है।
-  img_titre: मेरा Impact साल
-  img_titre_prenom: "{prenom} का साल"
-  img_mot: एक शब्द में मेरा साल
-  mot_audace: साहस
-  mot_entraide: टीम
-  mot_reseau: नेटवर्क
-  mot_terrain: ज़मीनी काम
-  mot_curiosite: जिज्ञासा
-  mot_ambition: महत्वाकांक्षा
-  phrase_audace: 'भेजे गए आवेदन, खुलते दरवाज़े: इस साल मैंने कदम बढ़ाया।'
-  phrase_entraide: मैंने फ़ोरम पर सुझाव साझा किए और दूसरे छात्रों की मदद की।
-  phrase_reseau: मैं अपने सहपाठियों को Impact के सफ़र पर साथ ले आया।
-  phrase_terrain: 'ट्रेड फ़ेयर, फ़ोरम, मुलाक़ातें: इस साल मैं मैदान में उतरा।'
-  phrase_curiosite: मैंने निर्माण और ऊर्जा के पेशों को हर कोण से जाना।
-  phrase_ambition: मेरा Impact सफ़र शुरू हो रहा है। 2027 मेरा साल होगा।
-  t_candidatures: भेजे गए आवेदन
-  t_messages: फ़ोरम पोस्ट
-  t_utiles: उपयोगी माने गए जवाब
-  t_filleuls: बुलाए गए सहपाठी
-  t_evenements: तय किए गए इवेंट
-  t_favoris: सेव किए पसंदीदा
-  t_questions: मेहमानों से सवाल
-  t_trouves: पहचाने गए रहस्यमय पेशे
-  t_record: खेल में लगातार दिन
-  t_interviews: Impact द्वारा प्रकाशित इंटरव्यू
-  t_entreprises: वेबसाइट पर कंपनियाँ
-  t_evts_impact: कैलेंडर में इवेंट
-  hashtag: MyImpactYear
 verrou:
   label: सिर्फ़ सदस्यों के लिए
   titre: "%n% ऑफ़र तुम्हारा इंतज़ार कर रहे हैं"
@@ -1949,14 +1902,6 @@ question:
   ok: भेज दिया, धन्यवाद! हम जल्द जवाब देंगे।
   ko: काम नहीं हुआ। फिर कोशिश करो, या contact@impactestp.fr पर लिखो।
   envoi: भेजा जा रहा है…
-blocs_perso:
-  organiser: व्यवस्थित करो
-  termine: हो गया
-  aide: ब्लॉक खींचो या तीर इस्तेमाल करो।
-  reinit: डिफ़ॉल्ट क्रम
-  deplacer: हिलाने के लिए खींचो
-  monter: ऊपर ले जाओ
-  descendre: नीचे ले जाओ
 assos:
   page_titre: छात्र क्लब
   creer_compte: क्लब खाता बनाओ
