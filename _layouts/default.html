@@ -36,7 +36,7 @@
   {%- if page.retours %}{% assign _css = _css | append: " retours" %}{% endif %}
   {%- if page.entraide %}{% assign _css = _css | append: " retours entraide" %}{% endif %}
   {%- if page.admin %}{% assign _css = _css | append: " admin" %}{% endif %}
-  {%- if site.presentation_video or page.presentation_test %}{% assign _css = _css | append: " presentation" %}{% endif %}
+  {%- if page.presentation_test or site.presentation_video and site.presentation_langues contains page.lang %}{% assign _css = _css | append: " presentation" %}{% endif %}
   {%- assign _css = _css | split: " " | uniq %}
   {%- for _f in _css %}{% if _f != "" %}
   <link rel="stylesheet" href="{{ '/assets/css/' | append: _f | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -87,7 +87,7 @@
   {% include footer.html %}
   {% unless page.assistant %}{% include question-bulle.html %}{% endunless %}
   {% include barre-appli.html %}
-  {%- if site.presentation_video or page.presentation_test %}{% include presentation-video.html %}{% endif %}
+  {%- if page.presentation_test or site.presentation_video and site.presentation_langues contains page.lang %}{% include presentation-video.html %}{% endif %}
   <script type="application/json" id="dates-textes">{{ t.dates | jsonify }}</script>
   <script src="{{ '/assets/js/dates-fr.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/appli.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
@@ -166,7 +166,7 @@
   {%- if page.entraide %}{% if site.supabase_url != "" %}<script src="{{ '/assets/js/entraide.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
   {%- if page.outil %}<script src="{{ '/assets/js/outils.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if site.supabase_url != "" and page.url contains "/stages/" %}<script src="{{ '/assets/js/offres-api.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
-  {%- if site.presentation_video or page.presentation_test %}<script src="{{ '/assets/js/presentation.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {%- if page.presentation_test or site.presentation_video and site.presentation_langues contains page.lang %}<script src="{{ '/assets/js/presentation.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

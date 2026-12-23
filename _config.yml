@@ -13,11 +13,11 @@ slogan_de: "Bau deinen Impact."
 # Petite vidéo muette qui tourne en boucle dans l'encadré « Nouvelle interview » de l'accueil
 # (fichier .mp4 de 10 à 15 secondes, moins de 3 Mo, déposé dans assets/video). Laisser vide pour afficher la vignette YouTube.
 accueil_clip: ""
-# Vidéo de présentation du site (« Le site en une minute ») : carte proposée à la première visite, lien « Revoir » en pied de page.
-# false = cachée partout sauf la page de test /presentation/. Mettre true seulement avec l'accord de Timo.
-presentation_video: false
-# Langues dont la vidéo est prête (assets/video/presentation-<langue>.mp4 + .vtt). Les autres langues prennent l'anglais, sinon le français.
-presentation_langues: []
+# Vidéo de présentation du site (« Le site en une minute ») : bulle en bas à gauche tant qu'elle n'est pas regardée, « Revoir » dans Paramètres.
+# true depuis le 23 déc. 2026 (accord de Timo). false = cachée partout sauf la page de test /presentation/.
+presentation_video: true
+# Langues dont la vidéo est prête (assets/video/presentation-<langue>.mp4, -vertical.mp4 et .vtt). Ailleurs, ni bulle ni vidéo.
+presentation_langues: [fr]
 # Date de la dernière vérification de l'agenda des évènements (_data/evenements.yml)
 evenements_verifies: 2026-10-03
 description: "Le média étudiant de la construction et de l'énergie : des interviews vidéo avec des dirigeants, des ingénieurs et des entrepreneurs du BTP et de l'énergie."

@@ -1,34 +1,30 @@
 {%- comment -%}
-  Vidéo de présentation du site (Timo, 23 déc. 2026) : à la première visite sur le site web (pas dans l'appli),
-  une petite carte en bas propose « Le site en une minute ». La vidéo s'ouvre en grand, avec le son et des sous-titres.
-  Une fois fermée, la carte ne revient plus ; le lien « Revoir la présentation » du pied de page la rouvre.
-  Activée par presentation_video: true dans _config.yml. Page de test cachée : /presentation/.
-  Fichiers : assets/video/presentation-<langue>.mp4 et .vtt (langues dans presentation_langues), affiche presentation.jpg.
-  Code : assets/js/presentation.js ; style : assets/css/presentation.css.
+  Vidéo de présentation du site (Timo, 23 déc. 2026).
+  Bulle ronde en bas à gauche (la bulle « Une question ? » est à droite) tant que la personne n'a pas regardé la vidéo.
+  La croix la range pour cette visite seulement : elle revient à la visite suivante. Une fois la vidéo regardée,
+  la bulle ne revient plus ; « Revoir la présentation » reste dans Paramètres (roue), ajouté par assets/js/presentation.js.
+  Vidéo 16:9 sur ordinateur, verticale 9:16 sur téléphone. Activée par presentation_video: true dans _config.yml,
+  seulement dans les langues de presentation_langues. Page de test cachée : /presentation/.
+  Fichiers : assets/video/presentation-<langue>.mp4, -vertical.mp4, .vtt ; affiches assets/img/presentation(-vertical).jpg, visage presentation-visage.jpg.
 {%- endcomment -%}
 {%- assign _pv_l = page.lang | default: "fr" %}
-{%- unless site.presentation_langues contains _pv_l %}{% if site.presentation_langues contains "en" and _pv_l != "fr" %}{% assign _pv_l = "en" %}{% else %}{% assign _pv_l = site.presentation_langues | first %}{% endif %}{% endunless %}
-<div class="pv-carte" id="pv-carte" hidden>
-  <button class="pv-carte-ouvrir" type="button" data-presentation>
-    <span class="pv-vignette"><img src="{{ '/assets/img/presentation.jpg' | relative_url }}" alt="" width="96" height="54" loading="lazy"><span class="pv-play" aria-hidden="true"></span></span>
-    <span class="pv-carte-txt"><strong>{{ t.presentation.carte_titre }}</strong><span>{{ t.presentation.carte_texte }}</span></span>
+{%- assign _pv_v = '/assets/video/presentation-' | append: _pv_l | relative_url %}
+<div class="pv-bulle" id="pv-bulle" hidden>
+  <button class="pv-bulle-ouvrir" type="button" data-presentation aria-label="{{ t.presentation.titre }}">
+    <span class="pv-visage"><img src="{{ '/assets/img/presentation-visage.jpg' | relative_url }}" alt="" width="60" height="60"><span class="pv-play" aria-hidden="true"></span></span>
+    <span class="pv-bulle-txt">{{ t.presentation.carte_titre }}</span>
   </button>
-  <button class="pv-carte-fermer" type="button" aria-label="{{ t.presentation.plus_tard }}" data-presentation-non>×</button>
+  <button class="pv-bulle-fermer" type="button" aria-label="{{ t.presentation.plus_tard }}" data-presentation-non><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-titre" hidden{% if page.presentation_test %} data-test{% endif %}>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="{{ t.presentation.titre }}" hidden{% if page.presentation_test %} data-test{% endif %}
+  data-src="{{ _pv_v }}.mp4" data-src-vertical="{{ _pv_v }}-vertical.mp4"
+  data-poster="{{ '/assets/img/presentation.jpg' | relative_url }}" data-poster-vertical="{{ '/assets/img/presentation-vertical.jpg' | relative_url }}"
+  data-revoir="{{ t.presentation.revoir }}">
   <div class="pv-boite">
-    <div class="pv-haut">
-      <p class="pv-titre" id="pv-titre">{{ t.presentation.titre }}</p>
-      <button class="pv-fermer" type="button" aria-label="{{ t.presentation.fermer }}" data-presentation-fermer>×</button>
-    </div>
-    {%- if _pv_l %}
-    <video class="pv-video" controls playsinline preload="none" poster="{{ '/assets/img/presentation.jpg' | relative_url }}">
-      <source src="{{ '/assets/video/presentation-' | append: _pv_l | append: '.mp4' | relative_url }}" type="video/mp4">
-      <track kind="subtitles" src="{{ '/assets/video/presentation-' | append: _pv_l | append: '.vtt' | relative_url }}" srclang="{{ _pv_l }}" label="{{ _pv_l | upcase }}" default>
+    <button class="pv-fermer" type="button" aria-label="{{ t.presentation.fermer }}" data-presentation-fermer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <video class="pv-video" controls playsinline preload="none">
+      <track kind="subtitles" src="{{ _pv_v }}.vtt" srclang="{{ _pv_l }}" label="{{ _pv_l | upcase }}">
     </video>
-    {%- else %}
-    <div class="pv-vide"><img src="{{ '/assets/img/presentation.jpg' | relative_url }}" alt="" width="640" height="360"><p>{{ t.presentation.a_venir }}</p></div>
-    {%- endif %}
     <p class="pv-mention">{{ t.presentation.mention_ia }}</p>
   </div>
 </div>
