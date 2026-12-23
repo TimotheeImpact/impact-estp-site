@@ -3,7 +3,10 @@
 {%- assign te = site.data.textes_etudiants[page.lang] | default: site.data.textes_etudiants.fr -%}
 <div class="page-head ent-tete">
   <h1>{{ t.entreprises.annuaire_titre }}</h1>
+  <div class="ent-liens">
+  <a class="ent-compte" href="{{ p | append: '/partenaires/' | relative_url }}">{{ t.entreprises.bandeau_btn }}</a>
   <a class="ent-compte" href="{{ p | append: '/espace-entreprise/' | relative_url }}?essai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t.entreprises.creer_compte }}</a>
+  </div>
 </div>
 
 <div class="ent-liste">

@@ -42,10 +42,10 @@ chiffres:
     legende_it: "visualizzazioni e impression sui nostri canali in tre mesi"
     legende_de: "Aufrufe und Impressionen auf unseren Kanälen in drei Monaten"
   - auto: total   # toutes les interviews : publiées, en montage et tournages à venir
-    legende: "interviews de dirigeants et d'ingénieurs, publiées ou à venir"
-    legende_en: "interviews with leaders and engineers, published or upcoming"
-    legende_it: "interviste a dirigenti e ingegneri, pubblicate o in arrivo"
-    legende_de: "Interviews mit Führungskräften und Ingenieuren, veröffentlicht oder geplant"
+    legende: "interviews"
+    legende_en: "interviews"
+    legende_it: "interviste"
+    legende_de: "Interviews"
   - valeur: "77"                  # table assos de Supabase, 23 déc. 2026
     legende: "assos de l'ESTP réunies dans l'appli"
     legende_en: "ESTP student societies together in the app"
@@ -64,31 +64,31 @@ chiffres:
 # Chiffres repris des présentations aux entreprises (Timo, 2026-12-04) : pas de chiffres d'abonnés bruts.
 chiffres_partenaires:
   - auto: total   # toutes les interviews (publiées, en montage, tournages à venir) : 24 au 2026-12-05, demande de Timo
-    legende: "interviews filmées avec des dirigeants, ingénieurs et entrepreneurs"
-    legende_en: "filmed interviews with leaders, engineers and entrepreneurs"
-    legende_it: "interviste filmate con dirigenti, ingegneri e imprenditori"
-    legende_de: "gefilmte Interviews mit Führungskräften, Ingenieuren und Gründern"
+    legende: "interviews"
+    legende_en: "interviews"
+    legende_it: "interviste"
+    legende_de: "Interviews"
   - auto: entreprises
-    legende: "entreprises du BTP et de l'énergie présentées sur le site"
-    legende_en: "construction and energy companies featured on the website"
-    legende_it: "aziende delle costruzioni e dell'energia presentate sul sito"
-    legende_de: "Bau- und Energieunternehmen auf der Website vorgestellt"
-  - valeur: "+30 000"             # chiffre des présentations aux entreprises (Timo, 2026-12-04)
-    valeur_en: "+30,000"
-    valeur_it: "+30.000"
-    valeur_de: "+30.000"
-    legende: "impressions sur LinkedIn en trois mois"
-    legende_en: "LinkedIn impressions in three months"
-    legende_it: "visualizzazioni su LinkedIn in tre mesi"
-    legende_de: "Impressionen auf LinkedIn in drei Monaten"
-  - valeur: "+85 %"               # chiffre des présentations aux entreprises (Timo, 2026-12-04)
-    valeur_en: "+85%"
-    valeur_it: "+85%"
-    valeur_de: "+85 %"
-    legende: "d'abonnés sur Instagram"
-    legende_en: "more Instagram followers"
-    legende_it: "di follower su Instagram"
-    legende_de: "mehr Instagram-Follower"
+    legende: "entreprises présentées"
+    legende_en: "companies featured"
+    legende_it: "aziende presentate"
+    legende_de: "vorgestellte Unternehmen"
+  - valeur: "+50 000"             # même chiffre que l'accueil (Timo, 23 déc. 2026, à la place de « +30 000 sur LinkedIn », non confirmé par Windsor)
+    valeur_en: "+50,000"
+    valeur_it: "+50.000"
+    valeur_de: "+50.000"
+    legende: "vues et impressions en trois mois"
+    legende_en: "views and impressions in three months"
+    legende_it: "visualizzazioni e impression in tre mesi"
+    legende_de: "Aufrufe und Impressionen in drei Monaten"
+  - valeur: "×2,7"                # même chiffre que l'accueil
+    valeur_en: "×2.7"
+    valeur_it: "×2,7"
+    valeur_de: "×2,7"
+    legende: "abonnés Instagram en décembre 2026"
+    legende_en: "Instagram followers in December 2026"
+    legende_it: "follower su Instagram a dicembre 2026"
+    legende_de: "Instagram-Follower im Dezember 2026"
 
 # Annonce en haut de l'accueil (bandeau cliquable au-dessus du titre). Pour la retirer : mettre actif: false.
 # fiche : nom du fichier dans _entreprises (sans .md), le bandeau mène à sa fiche dans la bonne langue.

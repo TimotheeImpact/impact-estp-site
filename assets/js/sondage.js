@@ -1,5 +1,7 @@
-/* Question de la semaine sur l'accueil (supabase/06-forum-sondage.sql).
-   Tout le monde voit les résultats ; un élève connecté vote (et peut changer d'avis).
+/* Question de l'accueil, en petit sur le côté (supabase/54-questions-eleves.sql).
+   Un élève connecté répond, voit les résultats, et trouve une autre question à sa visite suivante. Quand il a répondu à tout, la carte
+   disparaît. Sans compte, la question change chaque jour ; le choix est gardé et compté après la connexion.
+   Les réponses sont comptées dans /administration/questions/ (assets/js/admin-questions.js).
    Aucun HTML écrit depuis ce script : uniquement createElement et textContent. */
 (function () {
   'use strict';
@@ -29,10 +31,10 @@
       body: JSON.stringify(corps || {})
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(String(r.status))); });
   };
-  var dans = function (o) { return (o && (o[langue] || o.fr)) || ''; };
+  // Langues d'interface (es, pt, tr…) : la question s'affiche en anglais.
+  var dans = function (o) { return (o && (o[langue] || (langue !== 'fr' && o.en) || o.fr)) || ''; };
   var boite = zone.querySelector('.sondage-choix');
   var total = zone.querySelector('.sondage-total');
-  var cta = zone.querySelector('.sondage-cta');
   var vote = false;
 
   var dessiner = function (d) {
@@ -70,7 +72,7 @@
           return;
         }
         b.disabled = true;
-        rpc('sondage_voter', { p_choix: i }).then(function (nd) { vote = true; dessiner(nd); }).catch(function () {
+        rpc('sondage_repondre', { p_sondage: d.id, p_choix: i }).then(function (nd) { vote = true; dessiner(nd); }).catch(function () {
           b.disabled = false;
           total.textContent = txt('erreur');
         });
@@ -79,10 +81,8 @@
     });
     zone.classList.toggle('resultats', montrer);
     total.textContent = vote ? txt('merci') : (montrer && n ? (n === 1 ? txt('une') : txt('reponses').replace('%n', n)) : '');
-    cta.hidden = !session;
-    if (session) { cta.textContent = txt('forum'); cta.href = zone.getAttribute('data-forum'); }
     zone.hidden = false;
   };
 
-  rpc('sondage_actuel').then(function (d) { if (d && d.question) dessiner(d); }).catch(function () { /* pas encore de sondage */ });
+  rpc('sondage_suivant').then(function (d) { if (d && d.question) dessiner(d); }).catch(function () { /* pas de question */ });
 })();

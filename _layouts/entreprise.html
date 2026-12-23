@@ -50,6 +50,8 @@ layout: default
     {%- if presentation != "" %}
     <p class="intro">{{ presentation }}</p>
     {%- endif %}
+  </div>
+  <div class="co-cote">
     {%- if site.supabase_url != "" %}
     {%- comment -%} Suivre : ses offres, évènements et actualités arrivent dans l'agenda et en notification (assets/js/fiche-entreprise.js). {%- endcomment %}
     <p class="co-suivre">
@@ -58,10 +60,10 @@ layout: default
       <span class="co-suivre-n" hidden></span>
     </p>
     {%- endif %}
-  </div>
-  <span class="plate big co-plate{% if src.logo == "" %} plate-text{% endif %}">
+    <span class="plate big co-plate{% if src.logo == "" %} plate-text{% endif %}">
     {%- if src.logo != "" %}<img src="{{ '/assets/img/logos/' | append: src.logo | relative_url }}" alt="{{ src.nom }}">{% else %}{{ src.nom }}{% endif -%}
   </span>
+  </div>
 </div>
 
 <div class="split">
