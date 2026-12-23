@@ -10,7 +10,6 @@
   try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
   if (!cfg.url || !cfg.cle) return;
   var CLE = 'sb-' + new URL(cfg.url).hostname.split('.')[0] + '-auth-token';
-  var MINI = 30; // en dessous, le résultat est trop fragile pour être montré à une entreprise
 
   var el = function (tag, classe, texte) {
     var n = document.createElement(tag);
@@ -69,8 +68,7 @@
     var s = el('section', 'aq');
     s.appendChild(el('p', 'adm-sur', (q.theme || 'Question') + (q.actif ? '' : ' · arrêtée')));
     s.appendChild(el('h2', '', q.question));
-    s.appendChild(el('p', 'adm-s', q.total + (q.total > 1 ? ' réponses' : ' réponse') + (q.sans_compte ? ', dont ' + q.sans_compte + ' sans compte' : '') + (q.dernier ? ' · dernière le ' + jour(q.dernier) : '')
-      + (q.total < MINI ? ' · à partir de ' + MINI + ', le résultat devient présentable' : '')));
+    s.appendChild(el('p', 'adm-s', q.total + (q.total > 1 ? ' réponses' : ' réponse') + (q.sans_compte ? ', dont ' + q.sans_compte + ' sans compte' : '') + (q.dernier ? ' · dernière le ' + jour(q.dernier) : '')));
     var max = Math.max.apply(null, q.choix.map(function (c) { return c.n; }));
     q.choix.forEach(function (c) {
       var l = el('div', 'adm-cr');

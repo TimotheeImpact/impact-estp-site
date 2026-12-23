@@ -54,8 +54,6 @@
       <button type="button" data-campus="dijon" aria-pressed="false">{{ a.camp_dijon }}</button>
       <button type="button" data-campus="orleans" aria-pressed="false">{{ a.camp_orleans }}</button>
       <button type="button" data-campus="aix" aria-pressed="false">{{ a.camp_aix }}</button>
-      {%- comment -%} « On recrute » (SQL 47) : se combine avec le campus. {%- endcomment %}
-      <button type="button" class="ae-puce-recrute pi pi-ajout-personne" id="ae-f-recrute" aria-pressed="false" hidden>{{ a.on_recrute }}</button>
     </div>
   </div>
   <ul class="ae-grille" id="ae-grille" aria-live="polite"></ul>
@@ -71,8 +69,6 @@
         <p class="ae-chiffres" id="ae-chiffres"></p>
       </div>
       <div class="ae-tete-actions">
-        <button type="button" class="btn primary btn-ico ae-suivre" id="ae-suivre" aria-pressed="false" aria-label="{{ a.suivre }}" title="{{ a.suivre }}">{% include ico-suivre.html %}</button>
-        <button type="button" class="btn btn-ico ae-membre-btn" id="ae-membre" aria-pressed="false" aria-label="{{ a.membre_dire }}" title="{{ a.membre_dire }}" hidden><svg class="ico-membre" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.3-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path class="i-plus" d="M18 14v6M15 17h6"/><path class="i-ok" d="M15 17.5l2 2 4-4.5"/><path class="i-att" d="M18 14.5v3l2 1"/></svg></button>
         <span class="ae-partage">
           <button type="button" class="btn btn-ico ae-partager" id="ae-partager" aria-haspopup="true" aria-expanded="false" aria-label="{{ a.partager }}" title="{{ a.partager }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12M7.5 8L12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
           <span class="ae-partage-menu" id="ae-partage-menu" hidden>
@@ -83,6 +79,14 @@
         <a class="btn small" id="ae-gerer" href="{{ p | append: '/assos/gerer/' | relative_url }}" hidden>{{ a.titre_gerer }}</a>
       </div>
     </header>
+    {%- comment -%} Ta place dans l'asso, sur une seule ligne (Timo, 23 déc.) : suivre, membre, bureau (SQL 42), présidence.
+      La présidence est validée par Impact (Table Editor > assos_demandes > statut = valide). Sur téléphone : picto et mot court. {%- endcomment %}
+    <div class="ae-rangs">
+      <button type="button" class="ae-rang" id="ae-suivre" aria-pressed="false">{% include ico-suivre.html %}<span class="ae-rang-l">{{ a.rg_suivre }}</span><span class="ae-rang-c" aria-hidden="true">{{ a.suivre }}</span></button>
+      <button type="button" class="ae-rang ae-membre-btn" id="ae-membre" aria-pressed="false" hidden><svg class="ico-membre" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.3-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path class="i-plus" d="M18 14v6M15 17h6"/><path class="i-ok" d="M15 17.5l2 2 4-4.5"/><path class="i-att" d="M18 14.5v3l2 1"/></svg><span class="ae-rang-l">{{ a.membre_dire }}</span><span class="ae-rang-c" aria-hidden="true">{{ a.rg_membre_c }}</span></button>
+      <button type="button" class="ae-rang pi pi-ajout-personne" id="ae-role-dem" hidden><span class="ae-rang-l">{{ a.role_demander }}</span><span class="ae-rang-c" aria-hidden="true">{{ a.rg_bureau_c }}</span></button>
+      <button type="button" class="ae-rang pi pi-drapeau" id="ae-reclamer" hidden><span class="ae-rang-l">{{ a.reclamer }}</span><span class="ae-rang-c" aria-hidden="true">{{ a.rg_preside_c }}</span></button>
+    </div>
     <p class="ae-desc" id="ae-desc"></p>
     <section class="ae-recrute" id="ae-recrute" hidden>
       <p class="ae-recrute-t">{{ a.on_recrute }}</p>
@@ -95,9 +99,6 @@
     <section class="ae-bloc" aria-labelledby="ae-t-sport" id="ae-b-sport" hidden><h2 class="ae-bloc-t" id="ae-t-sport">{{ a.sports }}</h2><ul class="ae-sports" id="ae-sports"></ul></section>
     <section class="ae-bloc" aria-labelledby="ae-t-sond" id="ae-b-sond" hidden><h2 class="ae-bloc-t" id="ae-t-sond">{{ a.sondages }}</h2><div id="ae-sondages"></div></section>
     <section class="ae-bloc" aria-labelledby="ae-t-ann"><h2 class="ae-bloc-t" id="ae-t-ann">{{ a.annonces }}</h2><ul class="ae-annonces" id="ae-annonces"></ul></section>
-    {%- comment -%} Réclamer la page : le président se déclare, Impact valide (Table Editor > assos_demandes > statut = valide). {%- endcomment %}
-    <p class="ae-reclamer" id="ae-reclamer-b" hidden><button type="button" class="btn small pi pi-drapeau" id="ae-reclamer">{{ a.reclamer }}</button><span class="ae-petit" id="ae-reclamer-att" hidden>{{ a.reclamer_attente }}</span></p>
-    <p class="ae-reclamer" id="ae-role-b" hidden><button type="button" class="btn small pi pi-ajout-personne" id="ae-role-dem">{{ a.role_demander }}</button><span class="ae-petit" id="ae-role-att" hidden>{{ a.role_attente }}</span></p>
   </article>
   <dialog class="billet-dlg ae-dlg" id="ae-dlg-role" aria-labelledby="ae-role-t">
     <form class="assos-form ae-form" id="ae-f-role" method="dialog" novalidate>

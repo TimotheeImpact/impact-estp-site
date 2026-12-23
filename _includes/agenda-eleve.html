@@ -28,6 +28,7 @@
     </div>
     <div class="agenda-outils">
       <button type="button" class="agenda-roue agenda-plus" id="agenda-ajouter" aria-label="{{ ag.js.ajouter }}" title="{{ ag.js.ajouter }}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="agenda-roue agenda-exams" id="agenda-exams" aria-haspopup="dialog" aria-label="{{ ag.js.partiels }}" title="{{ ag.js.partiels }}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6.5A1.5 1.5 0 0 0 5 5.500v14A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.500v-14A1.5 1.5 0 0 0 17.5 4H15"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M8.5 13.500l2.3 2.3 4.7-4.8"/></svg><span class="agenda-exams-n" id="agenda-exams-n" aria-hidden="true"></span></button>
       {%- comment -%} Trois affichages au choix, en pictos : le fil du jour, la semaine en grille, le mois (Timo, 23 déc.). {%- endcomment %}
       <div class="agenda-vues" role="group" aria-label="{{ ag.js.affichage }}">
         <button type="button" data-vue="jour" aria-pressed="true" aria-label="{{ ag.js.vue_jour }}" title="{{ ag.js.vue_jour }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2"/><rect x="9" y="4" width="11" height="4" rx="1.2"/><rect x="9" y="10" width="11" height="4" rx="1.2"/><rect x="9" y="16" width="11" height="4" rx="1.2"/></svg></button>
@@ -122,6 +123,16 @@
       <li><a class="agenda-appli" href="{{ _href }}" rel="noopener" data-ios="{{ a.ios }}" data-android="{{ a.android }}"><img class="agenda-appli-ico" src="{{ '/assets/img/applis/' | append: a.id | append: '.png' | relative_url }}" alt="" width="36" height="36" loading="lazy"><span class="agenda-appli-txt"><b>{{ a.nom }}</b></span></a></li>
       {%- endfor %}
     </ul>
+  </div>
+  </dialog>
+
+  {%- comment -%} Les partiels qui restent, avec leur date (Timo, 23 déc.). {%- endcomment %}
+  <dialog class="agenda-fiche" id="agenda-partiels" aria-labelledby="agenda-partiels-t">
+  <div class="agenda-fiche-boite">
+    <button type="button" class="agenda-fiche-x" id="agenda-partiels-x" aria-label="{{ ag.js.fermer }}">×</button>
+    <h3 class="agenda-fiche-t" id="agenda-partiels-t">{{ ag.js.partiels }}</h3>
+    <ul class="aj" id="agenda-partiels-l"></ul>
+    <p id="agenda-partiels-0" hidden>{{ ag.js.partiels_0 }}</p>
   </div>
   </dialog>
 

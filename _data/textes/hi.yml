@@ -1841,6 +1841,10 @@ agenda:
     nouveau: नया
     annule: रद्द
     vue_mois: महीना देखो
+    details: "पूरी जानकारी"
+    partiels: "मेरी परीक्षाएँ"
+    partiels_0: "अभी कोई परीक्षा घोषित नहीं हुई है।"
+    entree: "प्रवेश"
     toutes_assos: सभी क्लब
     tes_assos: "आपके क्लब"
     autres_assos_t: "बाकी सभी"
@@ -2327,6 +2331,11 @@ assos_espace:
   maintenant: मेरी टीम
   partager: शेयर करो
   copier_lien: "लिंक कॉपी करें"
+  rg_suivre: "फ़ॉलो करना है"
+  rg_membre_c: "सदस्य"
+  rg_bureau_c: "कार्यकारिणी"
+  rg_preside_c: "अध्यक्ष"
+  rg_attente_c: "लंबित"
   membre_dire: मैं सदस्य हूँ
   membre_attente: अनुरोध क्लब को भेजा गया
   membre_oui: सदस्य
@@ -2649,6 +2658,16 @@ parcours:
   annee1: "पहला वर्ष"
   annee2: "दूसरा वर्ष"
   annee3: "तीसरा वर्ष"
+  ton_campus: "तुम्हारा कैंपस"
+  ta_formation: "तुम्हारा कोर्स"
+  ta_classe: "तुम्हारी कक्षा"
+  f_pge: "इंजीनियर"
+  f_bachelor: "बैचलर"
+  f_archi: "इंजीनियर-आर्किटेक्ट"
+  autre_classe: "दूसरी कक्षा"
+  relier_agenda: "अपने विषय और परीक्षाएँ यहाँ देखने के लिए अपना टाइमटेबल जोड़ो।"
+  ouvrir_agenda: "कैलेंडर खोलो"
+  lecons_ouvertes: "सबके लिए खुले पाठ, अंग्रेज़ी में"
   partiels: "परीक्षा की तैयारी करो"
   toutes_matieres: "सभी विषय"
   niveau_tous: "सभी स्तर"

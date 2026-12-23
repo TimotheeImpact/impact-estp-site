@@ -260,7 +260,9 @@
   };
   // Heures d'un évènement ; sur plusieurs jours, le dernier jour est écrit (une soirée qui finit à 3 h reste « 19:00 – 03:00 »).
   var plusieursJours = function (d, f) { return f - d > 864e5; };
-  var horaires = function (d, f) { return heure(d) + ' – ' + (plusieursJours(d, f) ? jour(f) + ' ' : '') + heure(f); };
+  // De 00:00 à 23:59 : l'heure n'est pas encore connue, on ne l'affiche pas.
+  var sansHeure = function (d, f) { return d.getHours() + d.getMinutes() === 0 && f - d >= 828e5 && f - d <= 864e5; };
+  var horaires = function (d, f) { return sansHeure(d, f) ? '' : heure(d) + ' – ' + (plusieursJours(d, f) ? jour(f) + ' ' : '') + heure(f); };
 
   /* Évènement (page de l'asso et gestion) */
   var voirAffiche = function (src) {
@@ -294,7 +296,7 @@
       vg.addEventListener('click', function () { voirAffiche(e.affiche); });
       li.appendChild(vg);
     }
-    corps.appendChild(el('p', 'ae-evt-q', horaires(d, f) + (e.lieu ? ' · ' + e.lieu : '')));
+    corps.appendChild(el('p', 'ae-evt-q', [horaires(d, f), e.lieu].filter(Boolean).join(' · ')));
     var la = ligneAssos(e, asso && asso.id);
     if (la) corps.appendChild(la);
     if (e.description) {
@@ -405,6 +407,17 @@
       ? api('/rest/v1/assos_abonnes', { method: 'POST', body: { asso_id: id }, prefer: 'return=minimal,resolution=ignore-duplicates' })
       : api('/rest/v1/assos_abonnes?asso_id=eq.' + encodeURIComponent(id) + '&etudiant_id=eq.' + s.user.id, { method: 'DELETE' });
   };
+  // Ligne « Je veux suivre / Je suis membre / … » de la fiche : libellé long sur ordinateur, court sur téléphone.
+  var rang = function (b, long, court, info) {
+    b.querySelector('.ae-rang-l').textContent = long;
+    b.querySelector('.ae-rang-c').textContent = court;
+    b.title = info || long; b.setAttribute('aria-label', info || long);
+  };
+  // Demande envoyée : le bouton reste à sa place, grisé.
+  var rangAttente = function (b, info) {
+    rang(b, txt('role_ok'), txt('rg_attente_c'), info);
+    b.setAttribute('data-etat', 'en_attente'); b.disabled = true;
+  };
   var boutonSuivre = function (b, a, apres) {
     // Pictogramme seul : + pour suivre, coche une fois abonné (Timo, 14 déc. 2026).
     if (!b.querySelector('svg')) {
@@ -416,8 +429,14 @@
       });
       b.appendChild(ic);
     }
-    b.classList.add('btn-ico');
+    var enLigne = b.classList.contains('ae-rang');
+    if (!enLigne) b.classList.add('btn-ico');
     var peindre = function () {
+      if (enLigne) {
+        rang(b, a.suivie ? txt('suivie') : txt('rg_suivre'), a.suivie ? txt('suivie') : txt('suivre'));
+        b.setAttribute('aria-pressed', a.suivie ? 'true' : 'false');
+        return;
+      }
       b.setAttribute('aria-label', a.suivie ? txt('suivie') : txt('suivre'));
       b.title = b.getAttribute('aria-label');
       b.setAttribute('aria-pressed', a.suivie ? 'true' : 'false');
@@ -437,15 +456,16 @@
     });
   };
 
-  // Membre d'une asso (supabase/28) : l'élève se déclare, l'équipe valide. Pictogramme seul, 3 états.
+  // Membre d'une asso (supabase/28) : l'élève se déclare, l'équipe valide. 3 états.
   var boutonMembre = function (b, id) {
     if (!b) return;
     var etat = '';
     var peindre = function () {
       b.setAttribute('data-etat', etat || 'non');
       b.setAttribute('aria-pressed', etat === 'valide' ? 'true' : 'false');
-      var l = etat === 'valide' ? txt('membre_oui') : etat === 'en_attente' ? txt('membre_attente') : txt('membre_dire');
-      b.setAttribute('aria-label', l); b.title = l;
+      if (etat === 'valide') rang(b, txt('membre_oui'), txt('rg_membre_c'));
+      else if (etat === 'en_attente') rang(b, txt('role_ok'), txt('rg_attente_c'), txt('membre_attente'));
+      else rang(b, txt('membre_dire'), txt('rg_membre_c'));
     };
     var montrer = function () { peindre(); b.hidden = false; };
     // Lien d'adhésion (/assos/fiche/?id=…&membre=1, Timo 15 déc.) : on crée son compte puis la demande part toute seule.
@@ -538,12 +558,10 @@
     var grille = $('ae-grille');
     var tout = [];
     var campus = '';
-    var recruteSeul = false;
     var dessiner = function () {
       vider(grille);
       var q = normal($('ae-cherche').value.trim());
       var l = tout.filter(function (a) {
-        if (recruteSeul && !a.recrute) return false;
         if (campus === 'suivies') { if (!a.suivie) return false; }
         else if (campus && a.campus && a.campus !== campus && a.campus !== 'tous') return false;
         return !q || normal(a.nom + ' ' + (a.description || '') + ' ' + txt('cat_' + a.categorie)).indexOf(q) !== -1;
@@ -558,7 +576,6 @@
         var lg = el('span', 'ae-logo'); logo(lg, a); lien.appendChild(lg);
         var tx = el('span', 'ae-carte-txt');
         tx.appendChild(el('span', 'ae-carte-nom', a.nom));
-        if (a.recrute) tx.appendChild(el('span', 'ae-badge-recrute pi pi-ajout-personne', txt('on_recrute')));
         var meta = metaTxt(a);
         if (meta) tx.appendChild(el('span', 'ae-carte-meta', meta));
         var ch = el('span', 'ae-carte-chiffres');
@@ -630,16 +647,8 @@
         trier(); dessiner();
       });
     }
-    // Filtre « On recrute » (SQL 47) : seulement s'il y a au moins une asso qui recrute.
-    var fRecrute = $('ae-f-recrute');
-    if (fRecrute) fRecrute.addEventListener('click', function () {
-      recruteSeul = !recruteSeul;
-      fRecrute.setAttribute('aria-pressed', recruteSeul ? 'true' : 'false');
-      dessiner();
-    });
     listeAssos().then(function (l) {
       tout = (l || []).slice();
-      if (fRecrute) fRecrute.hidden = !tout.some(function (a) { return a.recrute; });
       trier();
       dessiner();
     }).catch(function () { $('ae-vide').hidden = false; });
@@ -703,7 +712,7 @@
       try { if (window.localStorage.getItem(cleVue) === auj) return; window.localStorage.setItem(cleVue, auj); } catch (e) { return; }
       rpc('asso_vue', { p_asso: idF }).catch(function () { /* SQL 44 pas encore collé */ });
     })();
-    var attenteRecl = function () { $('ae-reclamer').hidden = true; $('ae-reclamer-att').hidden = false; };
+    var attenteRecl = function () { rangAttente($('ae-reclamer'), txt('reclamer_attente')); };
     var chargerSondages = function () {
       Promise.all([
         api('/rest/v1/assos_sondages?select=id,question,options,ferme&asso_id=eq.' + idF + '&order=cree_le.desc&limit=10'),
@@ -759,12 +768,60 @@
         $('ae-b-sport').hidden = !ul.children.length;
       }).catch(function () { /* SQL 33 pas encore collé */ });
     };
+    /* Page d'Impact (Timo, 23 déc. 2026) : des tours montent, le logo apparaît, puis rejoint sa place dans un éclat de briques.
+       Ne bloque rien (pointer-events: none), environ une seconde, et rien du tout si l'élève a réduit les animations. */
+    var arriver = (function () {
+      var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (idF !== 'impact-estp' || calme || !document.body.animate) return function () {};
+      var TEINTES = ['#5c9d3d', '#14586a', '#7fbf5a', '#1b6d82', '#f4c542'];
+      var fond = el('div', 'ae-entree'), tours = el('div', 'ae-entree-tours'), lg = el('img', 'ae-entree-logo');
+      fond.setAttribute('aria-hidden', 'true');
+      [38, 64, 48, 82, 58, 96, 70, 44, 76].forEach(function (h, i) {
+        var t = el('span');
+        t.style.setProperty('--t', h + '%'); t.style.setProperty('--f', TEINTES[i % TEINTES.length]);
+        t.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.06)', offset: 0.8 }, { transform: 'scaleY(1)' }], { duration: 480, delay: i * 35, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
+        tours.appendChild(t);
+      });
+      lg.src = '/assets/img/icon-192.png'; lg.alt = '';
+      lg.animate([{ transform: 'scale(0) rotate(-25deg)' }, { transform: 'scale(1.14) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], { duration: 520, delay: 160, easing: 'ease-out', fill: 'backwards' });
+      fond.appendChild(tours); fond.appendChild(lg);
+      document.body.appendChild(fond);
+      var debut = Date.now(), parti = false;
+      var briques = function (x, y) {
+        for (var i = 0; i < 18; i++) {
+          var b = el('span', 'ae-brique'), a = i / 18 * Math.PI * 2, f = 60 + Math.random() * 70;
+          b.setAttribute('aria-hidden', 'true');
+          b.style.setProperty('left', x + 'px'); b.style.setProperty('top', y + 'px'); b.style.setProperty('background-color', TEINTES[i % TEINTES.length]);
+          document.body.appendChild(b);
+          b.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * f + 'px,' + (Math.sin(a) * f + 40) + 'px) rotate(' + (180 + i * 20) + 'deg)', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards' })
+            .onfinish = function () { this.remove(); }.bind(b);
+        }
+      };
+      var finir = function () {
+        if (parti) return;
+        parti = true;
+        window.setTimeout(function () {
+          var cible = $('ae-logo'), r = cible.getBoundingClientRect(), d = lg.getBoundingClientRect();
+          if (!r.width) { fond.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).onfinish = function () { fond.remove(); }; return; }
+          var x = r.left + r.width / 2, y = r.top + r.height / 2;
+          lg.animate([{ transform: 'none' }, { transform: 'translate(' + (x - d.left - d.width / 2) + 'px,' + (y - d.top - d.height / 2) + 'px) scale(' + r.width / d.width + ')' }], { duration: 460, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+          fond.animate([{ clipPath: 'circle(150vmax at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + r.width / 2 + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 480, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' })
+            .onfinish = function () {
+              fond.remove();
+              cible.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+              briques(x, y);
+            };
+        }, Math.max(0, 760 - (Date.now() - debut)));
+      };
+      window.setTimeout(finir, 2500); // réseau lent : la page n'attend pas
+      return finir;
+    })();
     Promise.all([
       uneAsso(idF),
       listeAssos().catch(function () { return []; })
     ]).then(function (r) {
       var a = (r[0] || [])[0];
-      if (!a) { $('ae-vide').hidden = false; return; }
+      if (!a) { $('ae-vide').hidden = false; arriver(); return; }
       var info = (r[1] || []).filter(function (x) { return x.id === idF; })[0] || {};
       assoF = Object.assign({ abonnes: 0, suivie: false }, a, { abonnes: info.abonnes || 0, suivie: !!info.suivie });
       document.title = a.nom + ' · Impact ESTP';
@@ -799,6 +856,7 @@
       }
       liens.hidden = !liens.children.length;
       $('ae-fiche').hidden = false;
+      arriver();
       chargerSportsFiche();
       // Évènements à venir
       evtsDe(a.id, 30).then(function (l) {
@@ -831,15 +889,14 @@
       };
       var enAttenteRecrute = function () { if ($('ae-recrute-btn')) { $('ae-recrute-btn').hidden = true; $('ae-recrute-att').hidden = false; } };
       var roleFiche = function () {
-        if (!$('ae-role-b')) return;
-        $('ae-role-b').hidden = false;
+        $('ae-role-dem').hidden = false;
         if ($('ae-recrute-btn')) $('ae-recrute-btn').hidden = false;
         if (session()) api('/rest/v1/assos_roles_demandes?select=titre&asso_id=eq.' + encodeURIComponent(idF)).then(function (l) {
-          if ((l || []).length) { $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; enAttenteRecrute(); }
+          if ((l || []).length) { rangAttente($('ae-role-dem'), txt('role_attente')); enAttenteRecrute(); }
         }).catch(function () { /* SQL 42 pas encore collé */ });
       };
       var montrerReclamer = function () {
-        $('ae-reclamer-b').hidden = false;
+        $('ae-reclamer').hidden = false;
         if (session()) rpc('mes_demandes_assos').then(function (l) {
           if ((l || []).some(function (x) { return x.asso_id === idF; })) attenteRecl();
         }).catch(function () { /* rien */ });
@@ -921,7 +978,7 @@
         if (!v) { roleDem.sel.focus(); return; }
         var b = $('ae-role-envoyer'); b.disabled = true;
         rpc('asso_role_demander', { p_asso: idF, p_titre: v }).then(function () {
-          fermerRole(); $('ae-role-dem').hidden = true; $('ae-role-att').hidden = false; enAttenteRecrute(); message(txt('role_ok'), 'ok');
+          fermerRole(); rangAttente($('ae-role-dem'), txt('role_attente')); enAttenteRecrute(); message(txt('role_ok'), 'ok');
         }).catch(erreur).then(function () { b.disabled = false; });
       });
     }
@@ -1319,7 +1376,7 @@
     var corps = el('div', 'ae-gc-corps');
     var t = el('p', 'ae-gc-t', e.titre);
     corps.appendChild(t);
-    corps.appendChild(el('p', 'ae-gc-q', jour(d) + ' · ' + horaires(d, f)));
+    corps.appendChild(el('p', 'ae-gc-q', [jour(d), horaires(d, f)].filter(Boolean).join(' · ')));
     if (e.lieu) corps.appendChild(el('p', 'ae-gc-q', e.lieu));
     var tags = el('p', 'ae-gc-tags');
     if (annule) tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-rouge', txt('annule')));

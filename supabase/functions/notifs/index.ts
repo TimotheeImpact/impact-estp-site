@@ -139,6 +139,8 @@ const quandFr = (iso: string) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'E
 // Date du jour à Paris, décalée de n jours (AAAA-MM-JJ).
 const jourParis = (n = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date(Date.now() + n * 86400000));
 const heureParis = (iso: string) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+// Minuit pile : l'asso n'a pas encore donné l'heure, on ne l'affiche pas.
+const heureEvt = (iso: string) => { const h = heureParis(iso); return h === '00:00' ? '' : h; };
 
 // ---------- Modes ----------
 async function test(etudiant: string) {
@@ -316,7 +318,7 @@ async function rappels() {
       const url = avecBillet.has(x.etudiant_id)
         ? `${SITE}${prefixe(x.langue)}/mon-profil/?billet=${encodeURIComponent(e.id)}`
         : `${SITE}${prefixe(x.langue)}/assos/fiche/?id=${encodeURIComponent(e.asso_id)}`;
-      const corps = `${heureParis(e.debut)}${e.lieu ? ' · ' + e.lieu : ''}${avecBillet.has(x.etudiant_id) ? ' · ' + t.qr : ''}`;
+      const corps = [heureEvt(e.debut), e.lieu, avecBillet.has(x.etudiant_id) ? t.qr : ''].filter(Boolean).join(' · ');
       if (await pousser(x, t.demain_asso.replace('%a', a?.nom ?? '').replace('%e', e.titre), corps, url, `asso-${e.id}`, iconeAsso(a?.logo))) n++;
     }
   }
@@ -440,8 +442,8 @@ async function evtsDemain() {
   for (const e of (ae ?? []).filter((x) => jourDe(x.debut) === demain)) {
     const { data: bi } = await sb.from('assos_billets').select('etudiant_id').eq('evenement_id', e.id).limit(5000);
     const avecBillet = new Set((bi ?? []).map((r) => r.etudiant_id as string));
-    const h = heureParis(e.debut);
-    await ajouter((await destinatairesAsso(e)).map((r) => r.etudiant_id as string).filter((x) => !avecBillet.has(x)), { cle: `rappel_asso:${e.id}`, texte: `${h} ${e.titre}`, h });
+    const h = heureEvt(e.debut);
+    await ajouter((await destinatairesAsso(e)).map((r) => r.etudiant_id as string).filter((x) => !avecBillet.has(x)), { cle: `rappel_asso:${e.id}`, texte: `${h} ${e.titre}`.trim(), h });
   }
   const { data: ee } = await sb.from('entreprises_evenements').select('id, entreprise_id, titre, debut').eq('statut', 'publie').gte('debut', bornes[0]).lt('debut', bornes[1]);
   for (const e of (ee ?? []).filter((x) => jourDe(x.debut) === demain)) {
