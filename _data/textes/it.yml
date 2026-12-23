@@ -807,7 +807,8 @@ compte:
     envoi_en_cours: Invio in corso…
     trop_de_demandes: Troppe richieste in una volta. Aspetta un minuto e riprova.
     erreur_envoi: Non è stato possibile inviare il link. Controlla l'indirizzo e riprova.
-    lien_envoye: "Fatto: controlla la tua casella (%mail%). Clicca sul link o inserisci il codice qui sotto. Guarda anche nello spam."
+    lien_envoye: "Mail inviata a %mail%. Con Outlook ESTP può servire fino a 5 min: guarda anche in « Altra posta » e nello spam. Usa l'ultima mail ricevuta."
+    renvoyer_dans: "Invia di nuovo tra %s s"
     code_faux: "Questo codice non funziona o è scaduto. Controlla l'indirizzo e-mail, o richiedi un nuovo link."
     code_court: "Inserisci il codice a 6 cifre dell'e-mail."
     erreur_reseau: Connessione impossibile al momento. Controlla la rete e riprova.

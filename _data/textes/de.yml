@@ -808,7 +808,8 @@ compte:
     envoi_en_cours: Wird gesendet…
     trop_de_demandes: Zu viele Anfragen auf einmal. Warte eine Minute und versuche es erneut.
     erreur_envoi: Der Link konnte nicht gesendet werden. Prüfe deine Adresse und versuche es erneut.
-    lien_envoye: "Erledigt: Schau in dein Postfach (%mail%). Klicke auf den Link oder gib den Code unten ein. Prüfe auch den Spam-Ordner."
+    lien_envoye: "Mail an %mail% gesendet. Bei Outlook der ESTP bis zu 5 Min.: Schau auch unter „Sonstige“ und im Junk-Ordner. Nimm die neueste Mail."
+    renvoyer_dans: "Erneut senden in %s s"
     code_faux: "Dieser Code funktioniert nicht oder ist abgelaufen. Prüfe die E-Mail-Adresse oder fordere einen neuen Link an."
     code_court: "Gib den 6-stelligen Code aus der E-Mail ein."
     erreur_reseau: Gerade keine Verbindung möglich. Prüfe dein Netzwerk und versuche es erneut.

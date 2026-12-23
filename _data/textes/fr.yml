@@ -797,7 +797,8 @@ compte:
     envoi_en_cours: Envoi en cours…
     trop_de_demandes: Trop de demandes d'un coup. Attends une minute et réessaie.
     erreur_envoi: Le lien n'a pas pu être envoyé. Vérifie ton adresse et réessaie.
-    lien_envoye: "C'est parti : regarde ta boîte mail (%mail%). Clique sur le lien ou saisis le code ci-dessous. Pense à vérifier les spams."
+    lien_envoye: "Mail envoyé à %mail%. Avec Outlook ESTP, compte jusqu'à 5 min : regarde aussi dans « Autres » et les indésirables. Prends le dernier mail reçu."
+    renvoyer_dans: "Renvoyer dans %s s"
     code_faux: "Ce code ne marche pas ou a expiré. Vérifie l'adresse mail, ou demande un nouveau lien."
     code_court: "Saisis le code à 6 chiffres du mail."
     erreur_reseau: Connexion impossible pour l'instant. Vérifie ton réseau et réessaie.
