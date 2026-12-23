@@ -9,6 +9,8 @@
     <div class="bande-in">
       <a href="{{ p | append: '/' | relative_url }}"{% if _univers == "media" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.media }}</b> <span>{{ t.commun.univers.media_sous }}</span></a>
       <a href="{{ p | append: '/mon-profil/' | relative_url }}" data-partie="appli"{% if _univers == "appli" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.appli }}</b> <span>{{ t.commun.univers.appli_sous }}</span></a>
+      {%- comment -%} Troisième partie (Timo, 23 déc. 2026) : l'administration. Cachée, sauf pour les comptes qui ont un rôle (assets/js/admin-lien.js). {%- endcomment %}
+      <a href="{{ '/administration/' | relative_url }}" data-partie="admin"{% if _univers == "admin" %} class="actif" aria-current="true"{% else %} hidden{% endif %}><b>{{ t.commun.univers.admin | default: "Administration" }}</b> <span>{{ t.commun.univers.admin_sous | default: "Classements" }}</span></a>
     </div>
   </nav>
   <div class="wrap">
