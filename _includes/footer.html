@@ -22,6 +22,9 @@
         <a href="{{ p | append: '/partenaires/' | relative_url }}">{{ t.pied.pour_entreprises }}</a>
         <a href="{{ p | append: '/assos/' | relative_url }}">{{ t.assos.page_titre }}</a>
         <a href="{{ p | append: '/contact/' | relative_url }}">{{ t.pied.contact }}</a>
+        {%- if site.presentation_video or page.presentation_test %}
+        <a href="{{ p | append: '/presentation/' | relative_url }}" data-presentation>{{ t.presentation.revoir }}</a>
+        {%- endif %}
         {%- unless site.rubriques_masquees contains "presse" %}
         <a href="{{ '/presse/flux.xml' | relative_url }}">{{ t.pied.flux }}</a>
         {%- endunless %}
