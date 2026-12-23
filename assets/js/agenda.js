@@ -180,9 +180,12 @@
       // lien_inscription arrive avec le SQL 22, logo avec le SQL 18 : sans eux, on se contente du nom.
       api('/rest/v1/assos?select=id,nom,logo,lien_inscription&order=nom.asc').then(json)
         .catch(function () { return api('/rest/v1/assos?select=id,nom,lien_inscription').then(json); })
-        .catch(function () { return api('/rest/v1/assos?select=id,nom').then(json); })
+        .catch(function () { return api('/rest/v1/assos?select=id,nom').then(json); }),
+      // Évènements inter-assos (SQL 56) : les assos partenaires qui ont accepté.
+      api('/rest/v1/assos_evenements_partenaires?select=evenement_id,asso_id,role,assos_evenements!inner(fin)&statut=eq.accepte&assos_evenements.fin=gte.' + depuis + '&limit=1000').then(json).catch(function () { return []; })
     ]).then(function (res) {
-      var suivies = {}, assos = {};
+      var suivies = {}, assos = {}, avec = {};
+      (res[3] || []).forEach(function (x) { (avec[x.evenement_id] = avec[x.evenement_id] || []).push(x); });
       (res[0] || []).forEach(function (x) { suivies[x.asso_id] = true; });
       (res[2] || []).forEach(function (a) { assos[a.id] = a; });
       // Pour le choix d'une asso : toutes les assos, même sans évènement.
@@ -193,8 +196,10 @@
         var d = new Date(e.debut), f = new Date(e.fin);
         if (isNaN(d) || isNaN(f)) return null;
         var a = assos[e.asso_id] || {};
+        var avecE = (avec[e.id] || []).filter(function (x) { return assos[x.asso_id]; }).map(function (x) { return { id: x.asso_id, nom: assos[x.asso_id].nom, role: x.role || '' }; });
         return {
-          debut: d, fin: f, journee: false, asso: true, suivie: !!suivies[e.asso_id] || e.visibilite === 'membres', membres: e.visibilite === 'membres', assoId: e.asso_id, assoNom: a.nom || '',
+          avec: avecE,
+          debut: d, fin: f, journee: false, asso: true, suivie: !!suivies[e.asso_id] || e.visibilite === 'membres' || avecE.some(function (x) { return suivies[x.id]; }), membres: e.visibilite === 'membres', assoId: e.asso_id, assoNom: a.nom || '',
           titre: e.titre, lieu: e.lieu || '', ville: '', description: e.description || '',
           lien: sur(e.lien) || sur(a.lien_inscription),
           evtId: e.id, places: e.places == null ? null : e.places, prix: e.prix || null, lienEvt: sur(e.lien),
@@ -292,8 +297,10 @@
   var CLE_FILTRE = 'impact-agenda-asso';
   var filtreAsso = '', voir = 'tout';
   try { filtreAsso = window.localStorage.getItem(CLE_FILTRE) || ''; } catch (e) { /* rien */ }
+  // L'asso qui organise, puis ses partenaires.
+  var assosDe = function (x) { return [x.assoId].concat((x.avec || []).map(function (a) { return a.id; })); };
   var montre = function (x) {
-    if (filtreAsso) return !!x.asso && x.assoId === filtreAsso;
+    if (filtreAsso) return !!x.asso && assosDe(x).indexOf(filtreAsso) > -1;
     if (x.perso) return cals.perso;
     if (x.alumni) return cals.alumni;
     if (x.sport) return cals.sport;
@@ -340,7 +347,7 @@
     var q = norm(chercheAsso ? chercheAsso.value : '').trim();
     var maintenant = new Date();
     var aVenir = {};
-    brutImpact.forEach(function (x) { if (x.asso && x.assoId && x.fin > maintenant && !x.annule) aVenir[x.assoId] = (aVenir[x.assoId] || 0) + 1; });
+    brutImpact.forEach(function (x) { if (x.asso && x.assoId && x.fin > maintenant && !x.annule) assosDe(x).forEach(function (i) { aVenir[i] = (aVenir[i] || 0) + 1; }); });
     var ligneAsso = function (a) {
       var li = el('li');
       var b = el('button', 'agenda-asso-opt');
@@ -393,6 +400,9 @@
     bloc.classList.toggle('agenda-filtre-actif', !!filtreAsso);
     if (panneauAsso && !panneauAsso.hidden) listerAssos();
   };
+  var surPlusieursJours = function (x) { return !!x.asso && !x.journee && x.fin - x.debut > 864e5; };
+  // « jusqu'à 23:00 », ou « jusqu'au mar. 2 févr. » pour un évènement sur plusieurs jours.
+  var finTxt = function (x) { return surPlusieursJours(x) && fJourMois ? txt('jusquau').replace('%d', fJourMois.format(x.fin)) : txt('jusqua').replace('%h', heure(x.fin)); };
   var ranger = function (cours, impact, perso) {
     if (cours) brutCours = cours;
     if (impact) brutImpact = impact;
@@ -408,7 +418,14 @@
     if (filtreAsso) tout = tout.map(function (x) { return x.suivie ? x : Object.assign({}, x, { suivie: true }); });
     tout.sort(function (a, b) { return (b.journee ? 1 : 0) - (a.journee ? 1 : 0) || a.debut - b.debut; });
     parJour = {};
-    tout.forEach(function (x) { var k = cleJour(x.debut); (parJour[k] = parJour[k] || []).push(x); });
+    var poser = function (d, x) { var k = cleJour(d); (parJour[k] = parJour[k] || []).push(x); };
+    // Évènement d'asso sur plusieurs jours (voyage) : en entier le premier jour, puis « Journée » les jours suivants.
+    tout.forEach(function (x) {
+      if (!surPlusieursJours(x)) return;
+      var suite = Object.assign({}, x, { journee: true });
+      for (var j = ajoute(new Date(x.debut.getFullYear(), x.debut.getMonth(), x.debut.getDate()), 1), n = 0; j < x.fin && n < 30; j = ajoute(j, 1), n++) poser(j, suite);
+    });
+    tout.forEach(function (x) { poser(x.debut, x); });
   };
 
   /* ---------- Affichage ---------- */
@@ -530,7 +547,7 @@
     t.appendChild(titreDe(x, 'aj-titre'));
     etiquettes(x, t);
     c.appendChild(t);
-    var sous = [x.asso ? x.assoNom : '', sansCampus(x.lieu), x.journee ? '' : txt('jusqua').replace('%h', heure(x.fin))].filter(Boolean).join(' · ');
+    var sous = [x.asso ? [x.assoNom].concat((x.avec || []).map(function (a) { return a.nom; })).join(' × ') : '', sansCampus(x.lieu), x.journee ? '' : finTxt(x)].filter(Boolean).join(' · ');
     var s = el('p', 'aj-s', sous);
     var bp = boutonPlan(x);
     if (bp) { c.classList.add('aj-avec-plan'); c.appendChild(bp); }
@@ -804,9 +821,20 @@
     }
     boite.appendChild(el('p', 'agenda-fiche-a', x.assoNom));
     boite.appendChild(el('h3', 'agenda-fiche-t', x.titre));
-    boite.appendChild(el('p', 'agenda-fiche-q', cap(fJourLong ? fJourLong.format(x.debut) : '') + ' · ' + heure(x.debut) + ' – ' + heure(x.fin) + (x.lieu ? ' · ' + x.lieu : '')));
+    boite.appendChild(el('p', 'agenda-fiche-q', cap(fJourLong ? fJourLong.format(x.debut) : '') + ' · ' + heure(x.debut) + ' – ' + (x.fin - x.debut > 864e5 && fJourMois ? fJourMois.format(x.fin) + ' ' : '') + heure(x.fin) + (x.lieu ? ' · ' + x.lieu : '')));
     var bp = boutonPlan(x);
     if (bp) boite.lastChild.appendChild(bp);
+    var base = (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
+    // Assos partenaires : « Avec Gourmet (Banquet), Classik (Concert) », chaque nom ouvre la page de l'asso.
+    if (x.avec && x.avec.length) {
+      var pa = el('p', 'agenda-fiche-q', txt('avec') + ' ');
+      x.avec.forEach(function (y, i) {
+        if (i) pa.appendChild(document.createTextNode(', '));
+        var k = el('a', '', y.nom); k.href = base + '?id=' + encodeURIComponent(y.id); pa.appendChild(k);
+        if (y.role) pa.appendChild(document.createTextNode(' (' + y.role + ')'));
+      });
+      boite.appendChild(pa);
+    }
     if (x.annule) boite.appendChild(el('p', 'agenda-fiche-annule', txt('annule')));
     if (x.description) boite.appendChild(el('p', 'agenda-fiche-d', x.description));
     var actions = el('p', 'agenda-fiche-actions');
@@ -814,7 +842,6 @@
     var B = window.ImpactBillets;
     var billet = x.annule || (B && x.evtId && B.boutons({ id: x.evtId, titre: x.titre, debut: x.debut, lieu: x.lieu, places: x.places, prix: x.prix, lien: x.lienEvt, asso_nom: x.assoNom }, actions));
     if (!billet && x.lien) { var a = el('a', 'btn primary small pi pi-billet', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
-    var base = (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
     if (base && x.assoId) { var v = el('a', 'btn small pi pi-oeil', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
     if (x.entreprise && /^[a-z0-9-]{1,120}$/.test(x.entreprise)) { var w = el('a', 'btn small pi pi-oeil', txt('voir_page')); var fi = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)]; if (fi === undefined) fi = '/en'; w.href = fi + '/entreprises/' + x.entreprise.replace(/[^a-z0-9-]/g, '') + '/'; actions.appendChild(w); }
     // Ajouter CET évènement à son calendrier perso (un par un, jamais d'export groupé).

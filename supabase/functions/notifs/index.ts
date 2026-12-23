@@ -32,10 +32,10 @@ const repondre = (corps: unknown, statut = 200) =>
 type Langue = 'fr' | 'en' | 'it' | 'de';
 const prefixe = (l: string) => (l === 'fr' ? '' : '/' + l);
 const T: Record<Langue, Record<string, string>> = {
-  fr: { cours_t: 'Demain %h : %c', cours_n: '%n cours', salle: 'Salle %s', change_t: 'Emploi du temps modifié : %j', annule_c: 'annulé', ajoute_c: 'nouveau', test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute', annule: '%a : évènement annulé', place_t: 'Une place s’est libérée', place_c: '%e : ton billet est prêt', tache_t: 'À faire avant demain : %t', tache_c: '%a' , accepte_t: 'Inscription acceptée', accepte_c: '%e : ton billet est prêt', refus_t: 'Inscription non retenue', refus_c: '%e : pas de place cette fois', avis_t: '%e : tu as aimé ?', avis_c: 'Ton avis en 10 secondes', qr: 'ton QR code est prêt', salle_ok: 'Salle accordée : %s', salle_non: 'Salle refusée' },
-  en: { cours_t: 'Tomorrow %h: %c', cours_n: '%n classes', salle: 'Room %s', change_t: 'Timetable changed: %j', annule_c: 'cancelled', ajoute_c: 'new', test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring', annule: '%a: event cancelled', place_t: 'A spot opened up', place_c: '%e: your ticket is ready', tache_t: 'Due tomorrow: %t', tache_c: '%a' , accepte_t: 'Registration accepted', accepte_c: '%e: your ticket is ready', refus_t: 'Registration not accepted', refus_c: '%e: no seat this time', avis_t: '%e: did you enjoy it?', avis_c: 'Your feedback in 10 seconds', qr: 'your QR code is ready', salle_ok: 'Room approved: %s', salle_non: 'Room declined' },
-  it: { cours_t: 'Domani %h: %c', cours_n: '%n lezioni', salle: 'Aula %s', change_t: 'Orario modificato: %j', annule_c: 'annullato', ajoute_c: 'nuovo', test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume', annule: '%a: evento annullato', place_t: 'Si è liberato un posto', place_c: '%e: il tuo biglietto è pronto', tache_t: 'Da fare entro domani: %t', tache_c: '%a' , accepte_t: 'Iscrizione accettata', accepte_c: '%e: il tuo biglietto è pronto', refus_t: 'Iscrizione non accettata', refus_c: '%e: niente posto questa volta', avis_t: '%e: ti è piaciuto?', avis_c: 'Il tuo parere in 10 secondi', qr: 'il tuo QR code è pronto', salle_ok: 'Aula concessa: %s', salle_non: 'Aula rifiutata' },
-  de: { cours_t: 'Morgen %h: %c', cours_n: '%n Kurse', salle: 'Raum %s', change_t: 'Stundenplan geändert: %j', annule_c: 'entfällt', ajoute_c: 'neu', test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein', annule: '%a: Veranstaltung abgesagt', place_t: 'Ein Platz ist frei geworden', place_c: '%e: dein Ticket ist bereit', tache_t: 'Bis morgen fällig: %t', tache_c: '%a' , accepte_t: 'Anmeldung angenommen', accepte_c: '%e: dein Ticket ist bereit', refus_t: 'Anmeldung nicht angenommen', refus_c: '%e: diesmal kein Platz', avis_t: '%e: hat es dir gefallen?', avis_c: 'Deine Meinung in 10 Sekunden', qr: 'dein QR-Code ist bereit', salle_ok: 'Raum genehmigt: %s', salle_non: 'Raum abgelehnt' },
+  fr: { cours_t: 'Demain %h : %c', cours_n: '%n cours', salle: 'Salle %s', change_t: 'Emploi du temps modifié : %j', annule_c: 'annulé', ajoute_c: 'nouveau', test_t: 'Notifications activées', test_c: 'Tu recevras ici tes rappels d’évènements et les nouvelles offres.', demain: 'Demain : %e', demain_asso: 'Demain avec %a : %e', nouvel_asso: '%a : nouvel évènement', part_invite: '%a vous invite', part_ok: '%a a accepté', offres_t: '%n nouvelle(s) offre(s) pour toi', offres_c: '%o', actu_ent: 'Du nouveau chez %a', recrute: '%a recrute', annule: '%a : évènement annulé', place_t: 'Une place s’est libérée', place_c: '%e : ton billet est prêt', tache_t: 'À faire avant demain : %t', tache_c: '%a' , accepte_t: 'Inscription acceptée', accepte_c: '%e : ton billet est prêt', refus_t: 'Inscription non retenue', refus_c: '%e : pas de place cette fois', avis_t: '%e : tu as aimé ?', avis_c: 'Ton avis en 10 secondes', qr: 'ton QR code est prêt', salle_ok: 'Salle accordée : %s', salle_non: 'Salle refusée' },
+  en: { cours_t: 'Tomorrow %h: %c', cours_n: '%n classes', salle: 'Room %s', change_t: 'Timetable changed: %j', annule_c: 'cancelled', ajoute_c: 'new', test_t: 'Notifications on', test_c: 'You will get event reminders and new offers here.', demain: 'Tomorrow: %e', demain_asso: 'Tomorrow with %a: %e', nouvel_asso: '%a: new event', part_invite: '%a invites you', part_ok: '%a accepted', offres_t: '%n new offer(s) for you', offres_c: '%o', actu_ent: 'News from %a', recrute: '%a is hiring', annule: '%a: event cancelled', place_t: 'A spot opened up', place_c: '%e: your ticket is ready', tache_t: 'Due tomorrow: %t', tache_c: '%a' , accepte_t: 'Registration accepted', accepte_c: '%e: your ticket is ready', refus_t: 'Registration not accepted', refus_c: '%e: no seat this time', avis_t: '%e: did you enjoy it?', avis_c: 'Your feedback in 10 seconds', qr: 'your QR code is ready', salle_ok: 'Room approved: %s', salle_non: 'Room declined' },
+  it: { cours_t: 'Domani %h: %c', cours_n: '%n lezioni', salle: 'Aula %s', change_t: 'Orario modificato: %j', annule_c: 'annullato', ajoute_c: 'nuovo', test_t: 'Notifiche attivate', test_c: 'Riceverai qui i promemoria degli eventi e le nuove offerte.', demain: 'Domani: %e', demain_asso: 'Domani con %a: %e', nouvel_asso: '%a: nuovo evento', part_invite: '%a vi invita', part_ok: '%a ha accettato', offres_t: '%n nuova/e offerta/e per te', offres_c: '%o', actu_ent: 'Novità da %a', recrute: '%a assume', annule: '%a: evento annullato', place_t: 'Si è liberato un posto', place_c: '%e: il tuo biglietto è pronto', tache_t: 'Da fare entro domani: %t', tache_c: '%a' , accepte_t: 'Iscrizione accettata', accepte_c: '%e: il tuo biglietto è pronto', refus_t: 'Iscrizione non accettata', refus_c: '%e: niente posto questa volta', avis_t: '%e: ti è piaciuto?', avis_c: 'Il tuo parere in 10 secondi', qr: 'il tuo QR code è pronto', salle_ok: 'Aula concessa: %s', salle_non: 'Aula rifiutata' },
+  de: { cours_t: 'Morgen %h: %c', cours_n: '%n Kurse', salle: 'Raum %s', change_t: 'Stundenplan geändert: %j', annule_c: 'entfällt', ajoute_c: 'neu', test_t: 'Benachrichtigungen aktiv', test_c: 'Hier bekommst du Erinnerungen an Veranstaltungen und neue Angebote.', demain: 'Morgen: %e', demain_asso: 'Morgen mit %a: %e', nouvel_asso: '%a: neue Veranstaltung', part_invite: '%a lädt euch ein', part_ok: '%a hat zugesagt', offres_t: '%n neue(s) Angebot(e) für dich', offres_c: '%o', actu_ent: 'Neues von %a', recrute: '%a stellt ein', annule: '%a: Veranstaltung abgesagt', place_t: 'Ein Platz ist frei geworden', place_c: '%e: dein Ticket ist bereit', tache_t: 'Bis morgen fällig: %t', tache_c: '%a' , accepte_t: 'Anmeldung angenommen', accepte_c: '%e: dein Ticket ist bereit', refus_t: 'Anmeldung nicht angenommen', refus_c: '%e: diesmal kein Platz', avis_t: '%e: hat es dir gefallen?', avis_c: 'Deine Meinung in 10 Sekunden', qr: 'dein QR-Code ist bereit', salle_ok: 'Raum genehmigt: %s', salle_non: 'Raum abgelehnt' },
 };
 const tx = (l: string) => T[(['fr', 'en', 'it', 'de'].includes(l) ? l : 'fr') as Langue];
 
@@ -151,16 +151,24 @@ async function test(etudiant: string) {
   return n;
 }
 
-// Évènement ouvert : les abonnés de l'asso. Réservé aux membres (SQL 28) : les membres validés et l'équipe seulement.
-async function destinatairesAsso(e: { asso_id: string; visibilite?: string }) {
+// Assos partenaires qui ont accepté (SQL 56 ; table absente : aucune).
+const partenairesDe = async (evt: string) => {
+  const { data } = await sb.from('assos_evenements_partenaires').select('asso_id').eq('evenement_id', evt).eq('statut', 'accepte');
+  return (data ?? []).map((r) => r.asso_id as string);
+};
+// Évènement ouvert : les abonnés de l'asso et de ses partenaires. Réservé aux membres (SQL 28) : les membres validés et l'équipe seulement.
+async function destinatairesAsso(e: { id: string; asso_id: string; visibilite?: string }, assos?: string[]) {
+  const ids = assos ?? [e.asso_id, ...(await partenairesDe(e.id))];
   if (e.visibilite === 'membres') {
-    const { data: m1 } = await sb.from('assos_adherents').select('etudiant_id').eq('asso_id', e.asso_id).eq('statut', 'valide');
-    const { data: m2 } = await sb.from('assos_membres').select('membre_id').eq('asso_id', e.asso_id);
-    return [...(m1 ?? []).map((r) => ({ etudiant_id: r.etudiant_id })), ...(m2 ?? []).map((r) => ({ etudiant_id: r.membre_id }))];
+    const { data: m1 } = await sb.from('assos_adherents').select('etudiant_id').in('asso_id', ids).eq('statut', 'valide');
+    const { data: m2 } = await sb.from('assos_membres').select('membre_id').in('asso_id', ids);
+    return unSeul([...(m1 ?? []).map((r) => ({ etudiant_id: r.etudiant_id })), ...(m2 ?? []).map((r) => ({ etudiant_id: r.membre_id }))]);
   }
-  const { data } = await sb.from('assos_abonnes').select('etudiant_id').eq('asso_id', e.asso_id);
-  return data ?? [];
+  const { data } = await sb.from('assos_abonnes').select('etudiant_id').in('asso_id', ids);
+  return unSeul(data ?? []);
 }
+// Un élève abonné à deux assos du même évènement ne compte qu'une fois.
+const unSeul = (l: { etudiant_id: string }[]) => [...new Set(l.map((r) => r.etudiant_id))].map((etudiant_id) => ({ etudiant_id }));
 
 async function assoEvt(id: string) {
   const { data: e } = await sb.from('assos_evenements').select('*').eq('id', id).maybeSingle();
@@ -173,6 +181,40 @@ async function assoEvt(id: string) {
     if (!(await reserver(`asso_evt:${e.id}:${x.id}`))) continue;
     const t = tx(x.langue);
     if (await pousser(x, t.nouvel_asso.replace('%a', a?.nom ?? ''), `${e.titre} · ${quand}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/mon-profil/`, `asso-${e.id}`, iconeAsso(a?.logo))) n++;
+  }
+  return `${n} notif(s)`;
+}
+
+// Évènement inter-assos (SQL 56). « id » = évènement:asso partenaire.
+// Invitation : le bureau de l'asso invitée. Accord : le bureau qui organise, puis les abonnés du partenaire pas encore prévenus.
+async function partenaire(mode: string, id: string) {
+  const [evt, invitee] = id.split(':');
+  if (!/^[0-9a-f-]{36}$/.test(evt ?? '') || !/^[a-z0-9-]{1,60}$/.test(invitee ?? '')) return 'rien';
+  const { data: e } = await sb.from('assos_evenements').select('*').eq('id', evt).maybeSingle();
+  const { data: p } = await sb.from('assos_evenements_partenaires').select('statut').eq('evenement_id', evt).eq('asso_id', invitee).maybeSingle();
+  if (!e || e.statut !== 'publie' || p?.statut !== (mode === 'partenaire_ok' ? 'accepte' : 'invite')) return 'rien';
+  const { data: l } = await sb.from('assos').select('id, nom, logo').in('id', [e.asso_id, invitee]);
+  const orga = (l ?? []).find((a) => a.id === e.asso_id), avec = (l ?? []).find((a) => a.id === invitee);
+  const bureau = async (asso: string) => {
+    const { data } = await sb.from('assos_membres').select('membre_id').eq('asso_id', asso);
+    return (data ?? []).map((r) => r.membre_id as string);
+  };
+  const detail = `${e.titre} · ${quandFr(e.debut)}`;
+  let n = 0;
+  const [equipe, qui] = mode === 'partenaire_ok' ? [await bureau(e.asso_id), avec] : [await bureau(invitee), orga];
+  for (const x of await abosDe(await eleves(equipe))) {
+    if (!(await reserver(`${mode}:${evt}:${invitee}:${x.id}`))) continue;
+    const t = tx(x.langue);
+    if (await pousser(x, (mode === 'partenaire_ok' ? t.part_ok : t.part_invite).replace('%a', qui?.nom ?? ''), detail, `${SITE}${prefixe(x.langue)}/assos/gerer/`, `partenaire-${evt}`, iconeAsso(qui?.logo))) n++;
+  }
+  if (mode !== 'partenaire_ok') return `${n} notif(s)`;
+  // Déjà abonnés à l'asso qui organise : prévenus à la publication, on ne les dérange pas deux fois.
+  const deja = new Set((await destinatairesAsso(e, [e.asso_id])).map((r) => r.etudiant_id));
+  const nouveaux = (await destinatairesAsso(e, [invitee])).map((r) => r.etudiant_id).filter((x) => !deja.has(x));
+  for (const x of await abosDe(await eleves(nouveaux), 'assos')) {
+    if (!(await reserver(`asso_evt:${e.id}:${x.id}`))) continue;
+    const t = tx(x.langue);
+    if (await pousser(x, t.nouvel_asso.replace('%a', `${orga?.nom ?? ''} × ${avec?.nom ?? ''}`), `${detail}${e.lieu ? ' · ' + e.lieu : ''}`, `${SITE}${prefixe(x.langue)}/evenements/`, `asso-${e.id}`, iconeAsso(avec?.logo))) n++;
   }
   return `${n} notif(s)`;
 }
@@ -645,6 +687,7 @@ Deno.serve(async (req) => {
     if (!bon || req.headers.get('x-impact-jeton') !== bon) return repondre({ erreur: 'non autorisé' }, 401);
     let r: unknown = 'mode inconnu';
     if (corps.mode === 'asso_evt' && corps.id) r = await assoEvt(String(corps.id));
+    else if ((corps.mode === 'partenaire_invite' || corps.mode === 'partenaire_ok') && corps.id) r = await partenaire(corps.mode, String(corps.id));
     else if (corps.mode === 'asso_recrute' && corps.id) r = await assoRecrute(String(corps.id));
     else if (corps.mode === 'asso_annule' && corps.id) r = await assoAnnule(String(corps.id));
     else if (corps.mode === 'ent_evt' && corps.id) r = await entEvt(String(corps.id));

@@ -1840,6 +1840,8 @@ agenda:
     demain: yarın
     journee: Tüm gün
     jusqua: "bitiş %h"
+    avec: "Birlikte:"
+    jusquau: "%d tarihine kadar"
     un_cours: "1 ders"
     n_cours: "%n ders"
     un_exam: "1 sınav"
@@ -2179,6 +2181,20 @@ assos_espace:
   voir_page: Sayfayı gör
   e_titre: Başlık
   e_date: Tarih
+  as_assos: "Başka kulüplerle mi?"
+  as_assos_aide: "Her kulüp bir davet alır. Kabul edince etkinlik onun sayfasında da görünür."
+  as_chercher: "Kulüp ara"
+  as_role: "%a kulübünün görevi"
+  as_role_ex: "Örn. yemek"
+  e_date2: "Son gün (birkaç günse)"
+  e_orga: "Düzenleyen: %a"
+  e_avec: "Birlikte:"
+  p_attente: "bekliyor"
+  p_refuse: "reddetti"
+  p_invite: "%a sizi davet ediyor"
+  p_accepter: "Kabul et"
+  p_refuser: "Reddet"
+  p_quitter: "Çekil"
   e_debut: Başlangıç
   e_fin: Bitiş
   e_lieu: Yer
