@@ -12,6 +12,7 @@
   var cfg = {}, T = {};
   try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
   try { T = JSON.parse(document.getElementById('bu-textes').textContent) || {}; } catch (e) { T = {}; }
+  try { T = Object.assign({}, T, JSON.parse(document.getElementById('bu-demarches').textContent) || {}); } catch (e) { /* rien */ }
   if (!cfg.url || !cfg.cle) return;
   var DEMO = /(?:^|[?&])demo=bureau(?:&|$)/.test(window.location.search);
   var LANGUE = document.documentElement.lang || 'fr';
@@ -89,6 +90,8 @@
         { id: 'd1', categorie: 'statuts', titre: 'Statuts signés', date_doc: J(-420).slice(0, 10), chemin: 'demo/1-aaaaaa.pdf', taille: 412000, depose_nom: 'Léa', depose_par: 'm2' },
         { id: 'd2', categorie: 'ag', titre: 'PV de l\'assemblée générale', date_doc: J(-95).slice(0, 10), chemin: 'demo/2-aaaaaa.pdf', taille: 188000, depose_nom: 'Toi', depose_par: 'm1' },
         { id: 'd3', categorie: 'pv', titre: 'Réunion du bureau de novembre', date_doc: J(-30).slice(0, 10), chemin: 'demo/3-aaaaaa.docx', taille: 46000, depose_nom: 'Hugo', depose_par: 'm3' }],
+      demarches: [
+        { id: 1, type: 'materiel', campus: 'cachan', objet: 'Soirée jeux', debut: J(8), fin: J(9), details: { lignes: [{ id: 1, nom: 'Enceinte', n: 2 }] }, statut: 'accordee', reponse: 'À retirer à l\'accueil', demandeur_nom: 'Toi' }],
       salles: [
         { id: 1, evenement_id: 'e1', campus: 'cachan', objet: 'Gala de printemps', date_salle: J(45).slice(0, 10), debut: '19:00:00', fin: '23:00:00', personnes: 200, besoins: 'Sono et vestiaire', statut: 'attente', salle: '', envoi: 'asso', demandeur_nom: 'Toi' },
         { id: 2, evenement_id: null, campus: 'cachan', objet: 'Réunion du bureau', date_salle: J(6).slice(0, 10), debut: '18:00:00', fin: '19:30:00', personnes: 12, besoins: '', statut: 'accordee', salle: 'B12', envoi: 'asso', demandeur_nom: 'Léa' }],
@@ -119,6 +122,11 @@
       else if (/rpc\/sponsor_annuler/.test(chemin)) D.sponsors.forEach(function (s) { if (s.id === b.p_id) s.statut = 'signe'; });
       else if (/rpc\/asso_passation/.test(chemin)) r = 'demo';
       else if (/rpc\/salle_noter/.test(chemin)) D.salles.forEach(function (s) { if (s.id === b.p_id) { s.statut = b.p_statut; s.salle = b.p_salle || ''; } });
+      else if (/rpc\/demarches_ouvertes/.test(chemin)) r = { materiel: ['cachan'], evenement: ['cachan'] };
+      else if (/rpc\/materiel_dispo/.test(chemin)) r = [{ id: 1, nom: 'Enceinte', quantite: 4, libre: 2 }, { id: 2, nom: 'Vidéoprojecteur', quantite: 3, libre: 3 }];
+      else if (/rpc\/demarche_envoyer/.test(chemin)) { D.demarches.push({ id: 100 + (++nId), type: b.p_type, campus: b.p_campus, objet: b.p_objet, debut: b.p_debut, fin: b.p_fin, details: b.p_type === 'materiel' ? { lignes: b.p_details.lignes.map(function (l) { return { n: l.n, nom: l.id === 1 ? 'Enceinte' : 'Vidéoprojecteur' }; }) } : b.p_details, statut: 'attente', reponse: '' }); r = 'ok'; }
+      else if (/rpc\/demarche_annuler/.test(chemin)) D.demarches = D.demarches.filter(function (x) { return x.id !== b.p_id; });
+      else if (/assos_demarches/.test(chemin)) r = D.demarches.filter(function (x) { return chemin.indexOf('type=eq.' + x.type) > 0; });
       else if (/^\/storage\//.test(chemin)) return m === 'POST' && /sign/.test(chemin) ? Promise.reject(new Error('demo')) : Promise.resolve(null);
       else if (/assos_documents/.test(chemin)) { if (m === 'POST') Object.assign(b, { depose_nom: 'Toi', depose_par: 'm1' }); table('documents'); }
       else if (/assos_salles/.test(chemin)) { if (m === 'POST') Object.assign(b, { id: 100 + (++nId), statut: 'attente', salle: '', envoi: 'asso', demandeur_nom: 'Toi' }); table('salles'); }
@@ -134,7 +142,7 @@
   /* ---------- État ---------- */
   var asso = null, assoNom = '', admin = false, tresorier = false, section = 'taches';
   var equipe = [], evts = [], taches = [], modeles = [], sponsors = [], stats = [];
-  var evtChoisi = '';
+  var evtChoisi = '', ouvertes = {};
   var nomDe = function (id) { var m = equipe.filter(function (x) { return x.membre_id === id; })[0]; return m ? m.nom : ''; };
   var evtDe = function (id) { return evts.filter(function (x) { return x.id === id; })[0] || null; };
   var message = function (zone, t, genre) {
@@ -184,11 +192,13 @@
     var nav = el('div', 'bu-nav');
     nav.setAttribute('role', 'group');
     nav.setAttribute('aria-label', txt('onglet'));
-    var secs = [['taches', 'pi-valider'], ['salles', 'pi-accueil'], ['documents', 'pi-copier'], ['sponsors', 'pi-drapeau'], ['venue', 'pi-tableau'], ['passation', 'pi-cle']];
+    var secs = [['taches', 'pi-valider'], ['salles', 'pi-accueil'], ['materiel', 'pi-offres'], ['declaration', 'pi-agenda'], ['documents', 'pi-copier'], ['sponsors', 'pi-drapeau'], ['venue', 'pi-tableau'], ['passation', 'pi-cle']];
     secs.forEach(function (s) {
       var b = bouton('bu-nav-b pi ' + s[1], txt('s_' + s[0]));
       b.setAttribute('aria-pressed', s[0] === section ? 'true' : 'false');
       b.addEventListener('click', function () { section = s[0]; nav.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); afficher(); });
+      // Matériel et déclarations : seulement si quelqu'un de l'école s'en occupe (demarches_ouvertes, SQL 57).
+      if (s[0] === 'materiel' || s[0] === 'declaration') { b.hidden = true; zones[s[0]] = b; }
       nav.appendChild(b);
     });
     racine.appendChild(nav);
@@ -198,16 +208,20 @@
   var afficher = function () {
     vider(zones.corps);
     zones.corps.appendChild(el('p', 'tr-vide', '…'));
-    var f = { taches: afficherTaches, salles: afficherSalles, documents: afficherDocuments, sponsors: afficherSponsors, venue: afficherVenue, passation: afficherPassation }[section];
+    var f = { taches: afficherTaches, salles: afficherSalles, materiel: function () { return afficherDemarches('materiel'); }, declaration: function () { return afficherDemarches('evenement'); }, documents: afficherDocuments, sponsors: afficherSponsors, venue: afficherVenue, passation: afficherPassation }[section];
     f().catch(function (err) { vider(zones.corps); zones.corps.appendChild(el('p', 'tr-vide', erreurTxt(err))); });
   };
 
   var chargerBase = function () {
     return Promise.all([
       rpc('asso_equipe', { p_asso: asso }).catch(function () { return []; }),
-      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,places&asso_id=eq.' + encodeURIComponent(asso) + '&statut=not.in.(annule,retire)&order=debut.desc&limit=60').catch(function () { return []; })
+      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,places&asso_id=eq.' + encodeURIComponent(asso) + '&statut=not.in.(annule,retire)&order=debut.desc&limit=60').catch(function () { return []; }),
+      rpc('demarches_ouvertes').catch(function () { return null; })
     ]).then(function (r) {
       equipe = r[0] || [];
+      ouvertes = r[2] || {};
+      if (zones.materiel) zones.materiel.hidden = !(ouvertes.materiel || []).length;
+      if (zones.declaration) zones.declaration.hidden = !(ouvertes.evenement || []).length;
       evts = r[1] || [];
       if (!evtChoisi) {
         // Par défaut : le prochain évènement.
@@ -481,6 +495,98 @@
           .then(afficher).catch(function (err) { bA.disabled = false; message(f, erreurTxt(err), 'erreur'); });
       });
       z.appendChild(f);
+    });
+  };
+
+  /* ---------- 2 bis. Matériel de l'école et déclaration d'évènement (SQL 57) ---------- */
+  var afficherDemarches = function (type) {
+    var mat = type === 'materiel', camps = ouvertes[type] || [];
+    return api('/rest/v1/assos_demarches?select=id,type,campus,objet,debut,fin,personnes,details,statut,reponse,demandeur_nom&asso_id=eq.' + encodeURIComponent(asso) + '&type=eq.' + type + '&statut=neq.annulee&order=debut.desc&limit=60').then(function (l) {
+      var z = zones.corps, ul = el('ul', 'tr-ops');
+      vider(z);
+      l = (l || []).filter(function (d) { return new Date(d.fin) > new Date() || (mat && d.statut === 'accordee'); }).sort(function (a, b) { return a.debut < b.debut ? -1 : 1; });
+      if (!l.length) z.appendChild(el('p', 'tr-vide', txt(mat ? 'dm_vide' : 'de_vide')));
+      l.forEach(function (d) {
+        var li = el('li', 'tr-op bu-salle bu-salle-' + d.statut), g = el('div', 'tr-op-g'), x = d.details || {};
+        g.appendChild(el('span', 'tr-op-lib', d.objet));
+        g.appendChild(el('span', 'tr-op-meta', [dateTxt(d.debut) + ' – ' + dateTxt(d.fin), campusTxt(d.campus), mat ? (x.lignes || []).map(function (i) { return i.n + ' × ' + i.nom; }).join(', ') : x.lieu].filter(Boolean).join(' · ')));
+        if (d.reponse) g.appendChild(el('span', 'tr-op-meta', '« ' + d.reponse + ' »'));
+        li.appendChild(g);
+        li.appendChild(el('span', 'tr-tag bu-salle-tag', d.statut === 'rendue' ? txt('dm_rendue') : txt('sa_' + d.statut)));
+        if (d.statut !== 'rendue') { var o = el('div', 'tr-op-outils'); o.appendChild(retirer(function () { rpc('demarche_annuler', { p_id: d.id }).then(afficher).catch(afficher); })); li.appendChild(o); }
+        ul.appendChild(li);
+      });
+      z.appendChild(ul);
+
+      var f = el('form', 'tr-form bu-form'); f.noValidate = true;
+      f.appendChild(el('p', 'tr-op-lib', txt(mat ? 'dm_nouveau' : 'de_nouveau')));
+      var gr = el('div', 'tr-grille'), memo = '';
+      try { memo = window.localStorage.getItem('impact-salle-campus') || ''; } catch (e) { /* rien */ }
+      var sE = choixEvt(''), iO = entree('text', { maxLength: 120, required: true }), sC = choix(camps.map(function (c) { return [c, campusTxt(c)]; }), camps.indexOf(memo) >= 0 ? memo : camps[0]);
+      var iA = entree('datetime-local', { required: true }), iB = entree('datetime-local', { required: true });
+      var local = function (d) { return jour(d) + 'T' + deux(d.getHours()) + ':' + deux(d.getMinutes()); };
+      var iP = entree('number', { min: 1, max: 20000, inputMode: 'numeric' }), iL = entree('text', { maxLength: 120 }), iS = entree('text', { maxLength: 600, placeholder: txt('de_secu_ex') });
+      var iR = entree('text', { maxLength: 80, autocomplete: 'name' }), iT = entree('tel', { maxLength: 20, autocomplete: 'tel' }), cA = entree('checkbox', {}), cX = entree('checkbox', {});
+      var objets = el('div', 'bu-objets'), tour = 0;
+      var stock = function () {
+        if (!mat) return;
+        var t = ++tour, ok = iA.value && iB.value && iB.value > iA.value, garde = {};
+        objets.querySelectorAll('input').forEach(function (i) { garde[i.name] = i.value; });
+        rpc('materiel_dispo', { p_campus: sC.value, p_debut: ok ? new Date(iA.value).toISOString() : null, p_fin: ok ? new Date(iB.value).toISOString() : null }).then(function (m) {
+          if (t !== tour) return;
+          vider(objets);
+          (m || []).forEach(function (o) {
+            var i = entree('number', { min: 0, max: o.libre, name: 'o' + o.id, inputMode: 'numeric', placeholder: '0', disabled: !o.libre });
+            i.setAttribute('data-id', o.id);
+            if (garde[i.name] && Number(garde[i.name]) <= o.libre) i.value = garde[i.name];
+            objets.appendChild(champ(o.nom + ' · ' + txt('dm_libre').replace('%n', o.libre), i));
+          });
+        }).catch(function (err) { message(f, erreurTxt(err), 'erreur'); });
+      };
+      sE.addEventListener('change', function () {
+        var e = evtDe(sE.value);
+        if (!e) return;
+        var d = new Date(e.debut);
+        iO.value = String(e.titre).slice(0, 120); iA.value = local(d); iB.value = local(e.fin && new Date(e.fin) > d ? new Date(e.fin) : new Date(d.getTime() + 14400000));
+        if (e.places) iP.value = e.places;
+        stock();
+      });
+      [sC, iA, iB].forEach(function (i) { i.addEventListener('change', stock); });
+      gr.appendChild(champ(txt('evt'), sE, 'tr-large'));
+      gr.appendChild(champ(txt('sa_objet'), iO, 'tr-large'));
+      gr.appendChild(champ(txt('sa_campus'), sC));
+      gr.appendChild(champ(txt(mat ? 'dm_retrait' : 'de_debut'), iA));
+      gr.appendChild(champ(txt(mat ? 'dm_retour' : 'de_fin'), iB));
+      if (!mat) {
+        gr.appendChild(champ(txt('sa_nb'), iP)); gr.appendChild(champ(txt('de_lieu'), iL)); gr.appendChild(champ(txt('de_resp'), iR)); gr.appendChild(champ(txt('de_tel'), iT)); gr.appendChild(champ(txt('de_secu'), iS, 'tr-large'));
+      }
+      f.appendChild(gr);
+      if (mat) f.appendChild(objets);
+      else [[cA, 'de_alcool'], [cX, 'de_ext']].forEach(function (c) { var lab = el('label', 'bu-case'); lab.appendChild(c[0]); lab.appendChild(el('span', '', txt(c[1]))); f.appendChild(lab); });
+      var pa = el('p', 'tr-actions'), bA = el('button', 'btn primary small pi pi-envoyer', txt('dm_envoyer')); bA.type = 'submit';
+      pa.appendChild(bA); f.appendChild(pa);
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (iO.value.trim().length < 2) { iO.focus(); return; }
+        if (!iA.value || !iB.value || iB.value <= iA.value || new Date(iA.value) < new Date()) { message(f, txt('dm_err_date'), 'erreur'); return; }
+        var det, n = Math.round(Number(iP.value));
+        if (mat) {
+          det = { lignes: [].slice.call(objets.querySelectorAll('input')).map(function (i) { return { id: Number(i.getAttribute('data-id')), n: Math.min(Number(i.max), Math.max(0, Math.round(Number(i.value) || 0))) }; }).filter(function (i) { return i.n > 0; }) };
+          if (!det.lignes.length) { message(f, txt('dm_err_vide'), 'erreur'); return; }
+        } else {
+          if (!iL.value.trim() || !(n >= 1 && n <= 20000) || !iR.value.trim() || iT.value.replace(/\D/g, '').length < 6) { message(f, txt('de_err'), 'erreur'); return; }
+          det = { lieu: iL.value, alcool: cA.checked, exterieurs: cX.checked, securite: iS.value, responsable: iR.value, telephone: iT.value };
+        }
+        bA.disabled = true;
+        try { window.localStorage.setItem('impact-salle-campus', sC.value); } catch (e) { /* rien */ }
+        rpc('demarche_envoyer', { p_type: type, p_asso: asso, p_evenement: sE.value || null, p_campus: sC.value, p_objet: iO.value.trim(), p_debut: new Date(iA.value).toISOString(), p_fin: new Date(iB.value).toISOString(), p_personnes: mat ? null : n, p_details: det }).then(function (r) {
+          if (r === 'ok') { afficher(); return; }
+          bA.disabled = false;
+          message(f, txt({ vide: mat ? 'dm_err_vide' : 'de_err', date: 'dm_err_date', limite: 'dm_limite' }[r] || 'erreur'), 'erreur');
+        }).catch(function (err) { bA.disabled = false; message(f, erreurTxt(err), 'erreur'); });
+      });
+      z.appendChild(f);
+      stock();
     });
   };
 
@@ -835,7 +941,7 @@
   document.addEventListener('ae-bureau', function (e) {
     var d = e.detail || {};
     if (!d.asso || (!session() && !DEMO)) return;
-    if (d.asso !== asso || !zones.corps) { asso = d.asso; evtChoisi = ''; construire(); }
+    if (d.asso !== asso || !zones.corps) { asso = d.asso; evtChoisi = ''; if (section === 'materiel' || section === 'declaration') section = 'taches'; construire(); }
     assoNom = d.nom || '';
     admin = !!(d.admin || DEMO);
     tresorier = !!(d.admin || d.tresorier || DEMO);

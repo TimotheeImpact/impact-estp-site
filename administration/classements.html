@@ -1,0 +1,17 @@
+---
+layout: default
+title: "Classements"
+permalink: /administration/classements/
+description: "Espace d'administration d'Impact ESTP, réservé aux comptes autorisés."
+admin: true
+noindex: true
+sitemap: false
+---
+{%- comment -%}
+  Partie Administration (Timo, 23 déc. 2026) : tableau de bord des classements.
+  Tout le contenu vient de Supabase, après vérification du rôle (assets/js/admin-classements.js, supabase/52-administration.sql).
+  Cette page ne contient aucune donnée : un visiteur sans rôle ne voit que « Accès réservé ».
+{%- endcomment %}
+<div class="wrap adm" id="adm" aria-live="polite">
+  <div class="adm-vide"><h1>Classements</h1><p>Chargement…</p></div>
+</div>
