@@ -136,14 +136,16 @@ accueil:
       lien: "/podcast/"
       titre: Podcast yayında
   sondage:
-    label: Haftanın sorusu
+    label: "Kısa soru"
     connexion: Öğrenci hesabınla oy ver →
     forum: Forumda tartış →
     reponses: "%n yanıt"
     une: 1 yanıt
     premiers: İlk yanıtlayanlardan ol.
-    merci: Teşekkürler, oyun sayıldı! Değiştirebilirsin.
+    merci: "Teşekkürler! Bir sonraki ziyaretinde yeni bir soru."
     erreur: Oyun kaydedilemedi. Birazdan tekrar dene.
+    jeu: "Günün oyunu"
+    jouer: "Oyna"
   label: İnşaat ve enerjinin öğrenci medyası
   titre: Mühendislik, <em>onu yapanların ağzından.</em>
   lede: İnşaat ve enerji sektöründen yöneticiler, mühendisler ve girişimcilerle video röportajlar. Stajını ve kariyerini gerçekte nasıl olduğunu bilerek seçmen için.
@@ -1224,37 +1226,20 @@ amis:
   pied_n: 'Ortak kulüpler:'
 partenaires:
   label: "İnşaat ve enerji sektöründeki KOBİ'ler için"
-  titre: "Büyük grupların işe alım danışmanları var. Senin de Impact'in var."
-  intro: "Impact ESTP, inşaat ve enerjide Fransa'nın önde gelen mühendislik okulu ESTP öğrencilerinin video medyasıdır. Sektördeki küçük ve orta ölçekli şirketleri geleceğin mühendislerine tanıtıyor ve onlara, bir danışmanlık firmasının maliyeti olmadan işe alımda yardım ediyoruz."
-  rdv: Görüşme ayarla
-  voir_interview: Bir röportaj izle
-  pourquoi_label: Neden Impact
-  pourquoi_titre: Neler kazanırsın
+  titre: "Geleceğin mühendisleri seni tanısın."
+  intro: "Impact ESTP, ESTP öğrencilerinin video medyasıdır."
+  rdv: "Görüşme ayarla"
   pourquoi:
-  - l: Hedefli görünürlük
-    t: İşe almak istediğin kişilere görün
-    p: 'İzleyicilerimiz inşaat ve enerji alanında mühendislik öğrencileri ve yeni mezunlar: gelecekteki stajyerlerin ve mühendislerin, rastgele bir kitle değil.'
-  - l: Kalıcı içerik
-    t: Tüm yıl çalışan bir video
-    p: Bir kariyer günü bir gün sürer. Bir röportaj yayında kalır, LinkedIn'de paylaşılır ve Google'da çıkar. Kendi kanallarında da kullanabilirsin.
-  - l: İşe alım
-    t: Yeteneklere doğrudan erişim
-    p: İlanların önce Impact yetenek havuzuyla paylaşılır ve seni motive adaylarla, her zaman öğrencilerin onayıyla, tanıştırırız.
-  chiffres_label: Rakamlarla
-  chiffres_titre: Hızla büyüyen bir kitle
-  chiffres_aria: Rakamlarla Impact ESTP
-  formats_label: Formatlarımız
-  formats_titre: Birlikte çalışmanın dört yolu
-  formats_texte: Her teklif, göstermek istediğine ve aradığın profillere göre özel fiyatlandırılır.
-  confiance_label: Referanslar
-  confiance_titre: Bizimle çalışıyorlar
-  confiance: "<b>Bize güveniyorlar.</b> MAF (Mutuelle des Architectes Français) yıllık ortağımızdır. Kaufman &amp; Broad bir video serisi, Eiffage Route teknik direktörüyle bir stüdyo röportajı sipariş etti ve Contech France, Impact ESTP'nin ortağıdır."
-  micro: Mikrofonumuza konuk oldular
-  exemples_label: Örnekler
-  exemples_titre: Son röportajlarımız
-  exemples_tout: Tüm röportajlar
-  fin: "<b>Projeni konuşalım.</b> Birlikte neler yapabileceğimizi görmek için 15 dakikalık bir görüntülü görüşme yeter."
-  annuaire: Şirket rehberini gör
+    - "İşe aldığın kişiler seni görsün"
+    - "Tüm yıl işe yarayan bir video"
+    - "Onaylarıyla tanıtılan adaylar"
+  chiffres_aria: "Rakamlarla Impact ESTP"
+  formats_titre: "Formatlarımız"
+  confiance_titre: "Bizimle çalışıyorlar"
+  micro: "Mikrofonumuza konuk oldular"
+  exemples_titre: "Son röportajlarımız"
+  exemples_tout: "Tüm röportajlar"
+  fin: "Konuşmak için 15 dakikalık bir görüntülü görüşme."
 postuler:
   un_clic: Tek tıkla başvur
   evt_y_aller: Katılıyorum
@@ -2524,7 +2509,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Takvimime ekle", "google": "Google Takvim", "outlook": "Outlook", "ics": "Apple Takvim ve diğerleri", "perso_titre": "Kişisel takvimim", "perso_texte": "Google Takvim, Outlook veya iCloud gizli bağlantını yapıştır: kişisel etkinliklerin ajandaya eklenir. Gizli kalır.", "perso_champ": "Gizli bağlantı (iCal)", "perso_ajouter": "Ekle", "perso": "Kişisel", "perso_invalide": "Bu bağlantı kabul edilmiyor: yalnızca Google Takvim, Outlook veya iCloud.", "perso_ok": "Kişisel takvim bağlandı.", "perso_retire": "Kişisel takvim kaldırıldı.", "perso_erreur": "Kişisel takvimin yanıt vermiyor."}
-assistant: {"label": "Asistan", "titre": "Sorunu sor", "intro": "Eğitim, ders programı, stajlar, etkinlikler: Asistan cevabı senin için okulun ve Impact'in bilgilerinde arar.", "ferme_titre": "Sadece öğrenciler için", "ferme_texte": "Asistanla konuşmak için Impact hesabınla giriş yap.", "ferme_btn": "Giriş yap", "ecole_texte": "Asistan öğrencilere ayrılmış bilgileri okur: önce Profilim'de okul e-posta adresini onayla.", "placeholder": "Sorunu yaz…", "envoyer": "Gönder", "nouvelle": "Yeni sohbet", "suggestions": ["Bir sonraki dersim ne zaman?", "Nasıl staj bulurum?", "Bu hafta hangi etkinlikler var?", "Öğrenci işlerinde kime ulaşmalıyım?"], "avertissement": "Cevaplar okulun ve Impact'in bilgilerine dayanarak bir yapay zekâ (Claude) tarafından yazılır: hata yapabilir, son söz öğrenci işlerinindir. Mesajların saklanmaz.", "moi": "Sen", "bot": "Asistan", "reflechit": "Asistan arıyor…", "restant": "Bugün %n% soru hakkın kaldı.", "e_plafond": "Bugünkü tüm sorularını sordun. Yarın tekrar gel ya da «Bir sorun mu var?» balonuyla ekibe yaz.", "e_config": "Asistan henüz hazır değil. «Bir sorun mu var?» balonuyla ekibe yaz.", "e_occupe": "Asistan şu an çok yoğun. Bir dakika sonra tekrar dene.", "e_ia": "Olmadı. Birazdan tekrar dene.", "e_refus": "Bu soruya cevap veremem. «Bir sorun mu var?» balonuyla ekibe yaz.", "bulle_lien": "Ya da hemen Asistana sor →", "equipe": "Ekibe yaz", "micro": "Konuş", "ecoute": "Dinliyorum…", "fermer": "Kapat", "dicter": "Dikte için klavyedeki mikrofona dokun", "liens": "Bağlantılar (%n)", "acc_titre": "İlk sorundan önce", "acc_texte": "Sana cevap vermek için Asistan; sorunu, süren konuşmayı ve önümüzdeki 14 günün ders programını Claude yapay zekâsını geliştiren ABD şirketi Anthropic'e gönderir. Adın ve e-posta adresin eklenmez.", "acc_oui": "Kabul ediyorum", "acc_non": "Hayır, teşekkürler", "acc_refus": "Tamam, hiçbir şey gönderilmiyor. Fikrini istediğin zaman değiştirebilirsin.", "acc_retirer": "Onayımı geri çek"}
+assistant: {"label": "Asistan", "titre": "Sorunu sor", "intro": "Eğitim, ders programı, stajlar, etkinlikler: Asistan cevabı senin için okulun ve Impact'in bilgilerinde arar.", "ferme_titre": "Sadece öğrenciler için", "ferme_texte": "Asistanla konuşmak için Impact hesabınla giriş yap.", "ferme_btn": "Giriş yap", "ecole_texte": "Asistan öğrencilere ayrılmış bilgileri okur: önce Profilim'de okul e-posta adresini onayla.", "placeholder": "Sorunu yaz…", "envoyer": "Gönder", "nouvelle": "Yeni sohbet", "suggestions": ["Bir sonraki dersim ne zaman?", "Nasıl staj bulurum?", "Bu hafta hangi etkinlikler var?", "Öğrenci işlerinde kime ulaşmalıyım?"], "avertissement": "Cevaplar okulun ve Impact'in bilgilerine dayanarak bir yapay zekâ (Claude) tarafından yazılır: hata yapabilir, son söz öğrenci işlerinindir. Mesajların saklanmaz.", "moi": "Sen", "bot": "Asistan", "reflechit": "Asistan arıyor…", "restant": "Bugün %n% soru hakkın kaldı.", "e_plafond": "Bugünkü tüm sorularını sordun. Yarın tekrar gel ya da «Bir sorun mu var?» balonuyla ekibe yaz.", "e_config": "Asistan henüz hazır değil. «Bir sorun mu var?» balonuyla ekibe yaz.", "e_occupe": "Asistan şu an çok yoğun. Bir dakika sonra tekrar dene.", "e_ia": "Olmadı. Birazdan tekrar dene.", "e_refus": "Bu soruya cevap veremem. «Bir sorun mu var?» balonuyla ekibe yaz.", "bulle_lien": "Ya da hemen Asistana sor →", "equipe": "Ekibe yaz", "micro": "Konuş", "ecoute": "Dinliyorum…", "fermer": "Kapat", "dicter": "Dikte için klavyedeki mikrofona dokun", "liens": "Bağlantılar (%n)", "acc_oui": "Kabul ediyorum", "acc_retirer": "Onayımı geri çek", "acc_avant": "Kabul ediyorum: ", "acc_lien": "gizlilik politikası", "acc_apres": ". Sorularımı Anthropic'in yapay zekâsı Claude işler."}
 
 parcours:
   reserve_texte: "Derslerini tekrar etmek ve yolları tamamlamak için @estp.fr adresini doğrula. Şirket yolları herkese açık kalır."

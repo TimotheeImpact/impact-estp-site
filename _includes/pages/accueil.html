@@ -23,6 +23,34 @@
 
 {% include aujourdhui-eleve.html %}
 
+{%- comment -%} « Ils sont passés au micro » dès l'arrivée (Timo, 23 déc. 2026). {%- endcomment %}
+<div class="hors-appli guests-haut">{% include invites-logos.html label=t.accueil.micro %}</div>
+
+{%- comment -%}
+  Question et jeu du jour, en petit : dans les marges sur grand écran, en une rangée sinon (Timo, 23 déc. 2026).
+  Question (supabase/54-questions-eleves.sql, assets/js/sondage.js) : cachée tant qu'il n'y en a pas ; une nouvelle à chaque visite.
+{%- endcomment %}
+<div class="cotes">
+  {%- if site.comptes_ouverts %}
+  <div class="cote-rail cote-rail-g">
+    <section class="cote sondage" id="sondage" aria-labelledby="t-sondage" data-langue="{{ page.lang | default: 'fr' }}" hidden>
+      <script type="application/json" id="sondage-textes">{{ t.accueil.sondage | jsonify }}</script>
+      <p class="label">{{ t.accueil.sondage.label }}</p>
+      <h2 id="t-sondage" class="sondage-q"></h2>
+      <div class="sondage-choix" role="group" aria-labelledby="t-sondage"></div>
+      <p class="sondage-pied" role="status"><span class="sondage-total"></span></p>
+    </section>
+  </div>
+  {%- endif %}
+  <div class="cote-rail cote-rail-d">
+    <a class="cote cote-jeu" href="{{ p | append: '/jeux/' | relative_url }}">
+      {% include bati-jeu.html %}
+      <span class="cote-jeu-t">{{ t.accueil.sondage.jeu }}</span>
+      <span class="btn primary">{{ t.accueil.sondage.jouer }}</span>
+    </a>
+  </div>
+</div>
+
 <div class="hero{% if publiees.size > 0 %} with-teaser{% endif %}">
   <div class="hero-text hors-appli">
     <p class="label rise">{{ t.accueil.label }}</p>
@@ -123,8 +151,6 @@
 
 <div class="hors-appli">{% include chiffres.html liste=site.chiffres aria=t.accueil.chiffres_aria %}</div>
 
-<div class="hors-appli">{% include invites-logos.html label=t.accueil.micro %}</div>
-
 <section class="block reveal" aria-labelledby="t-interviews">
   <div class="head">
     <div>
@@ -149,18 +175,6 @@
 </section>
 
 
-{%- if site.comptes_ouverts %}
-{%- comment -%} Question de la semaine (supabase/06-forum-sondage.sql, assets/js/sondage.js) : cachée tant qu'aucune question n'est active. {%- endcomment %}
-<section class="block sondage" id="sondage" aria-labelledby="t-sondage" data-langue="{{ page.lang | default: 'fr' }}" data-forum="{{ p | append: '/forum/' | relative_url }}" hidden>
-  <script type="application/json" id="sondage-textes">{{ t.accueil.sondage | jsonify }}</script>
-  <div class="sondage-carte">
-    <p class="label">{{ t.accueil.sondage.label }}</p>
-    <h2 id="t-sondage" class="sondage-q"></h2>
-    <div class="sondage-choix" role="group" aria-labelledby="t-sondage"></div>
-    <p class="sondage-pied"><span class="sondage-total"></span> <a class="sondage-cta" href="{{ p | append: '/forum/' | relative_url }}" hidden>{{ t.accueil.sondage.forum }}</a></p>
-  </div>
-</section>
-{%- endif %}
 
 {%- comment -%} Reels animés : lecture automatique sans le son, en boucle, seulement quand ils sont à l'écran (assets/js/reels.js). {%- endcomment %}
 <section class="block reels" aria-labelledby="t-reels">
@@ -180,16 +194,6 @@
     {%- endfor %}
   </div>
   <p class="reels-tout"><a class="btn" href="{{ p | append: '/reels/' | relative_url }}">{{ t.fil_reels.tout_voir }}</a></p>
-</section>
-
-<section class="block jeu-accueil" aria-labelledby="t-jeu-acc">
-  <a class="jeu-accueil-carte" href="{{ p | append: '/jeux/' | relative_url }}">
-    {% include bati-jeu.html %}
-    <span class="jeu-accueil-mots">
-      <span class="jeu-accueil-t" id="t-jeu-acc">{{ t.jeux.label }}</span>
-    </span>
-    <span class="jeu-go">{{ t.jeu.cote_btn }}</span>
-  </a>
 </section>
 
 {%- assign _auj = site.time | date: "%Y-%m-%d" %}

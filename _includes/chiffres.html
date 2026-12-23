@@ -10,6 +10,6 @@
   {%- for c in include.liste %}
   {%- assign n = nil %}
   {%- if c.auto == "publiees" %}{% assign n = _ch_pub.size %}{% elsif c.auto == "montage" %}{% assign n = _ch_mont.size %}{% elsif c.auto == "tournages" %}{% assign n = _ch_tour.size %}{% elsif c.auto == "total" %}{% assign n = _ch_iv.size %}{% elsif c.auto == "filmees" %}{% assign n = _ch_pub.size | plus: _ch_mont.size %}{% elsif c.auto == "entreprises" %}{% assign n = site.entreprises.size %}{% elsif c.auto == "evenements" %}{% assign _auj_c = site.time | date: "%Y-%m-%d" %}{% assign n = site.data.evenements | where_exp: "e", "e.fin >= _auj_c" | size %}{% endif %}
-  <div><div class="num"{% if n %} data-count="{{ n }}"{% endif %}>{% if n %}{{ n }}{% else %}{% include tr.html o=c k="valeur" %}{% endif %}</div><div class="cap">{% include tr.html o=c k="legende" %}</div></div>
+  <div><div class="num">{% if n %}{{ n }}{% else %}{% include tr.html o=c k="valeur" %}{% endif %}</div><div class="cap">{% include tr.html o=c k="legende" %}</div></div>
   {%- endfor %}
 </div>

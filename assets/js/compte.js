@@ -656,7 +656,7 @@
     var v = null;
     try { v = JSON.parse(window.localStorage.getItem('impact-vote') || 'null'); } catch (e) { v = null; }
     if (!v || typeof v.choix !== 'number' || Date.now() - (v.t || 0) > 864e5) return Promise.resolve(false);
-    return sb.rpc('sondage_voter', { p_choix: v.choix }).then(function (r) {
+    return sb.rpc('sondage_repondre', { p_sondage: v.sondage, p_choix: v.choix }).then(function (r) {
       try { window.localStorage.removeItem('impact-vote'); } catch (e) { /* rien */ }
       return !r.error;
     });
