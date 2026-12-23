@@ -2199,7 +2199,7 @@ assos_espace:
   frais_impact: "Impact (%pc%%)"
   frais_recoit: "Twoje koło otrzymuje"
   frais_x_stripe: "Stripe pobiera 1,5% + 0,25 € za bilet."
-  frais_x_impact: "Impact pobiera %pc%% za ten serwis i nic na tym nie zarabia."
+  frais_x_impact: "Impact nie pobiera prowizji: usługa jest bezpłatna."
   frais_x_argent: "Pieniądze trafiają prosto na konto twojego koła."
   frais_x_ha: "HelloAsso jest darmowe dla koła, ale bez biletu QR w aplikacji."
   frais_estim: "Szacunek, karta europejska."

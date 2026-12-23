@@ -15,7 +15,7 @@
 //   STRIPE_PUBLISHABLE_KEY  pk_test_… (clé publique, renvoyée à l'appli)
 //   STRIPE_WEBHOOK_SECRET   whsec_… (endpoint « Comptes connectés » créé dans Stripe)
 //   STRIPE_FRAIS_FIXE       facultatif : frais Impact fixes par billet, en centimes (défaut 0)
-//   STRIPE_FRAIS_POURCENT   facultatif : frais Impact en % du prix (défaut 0,8 : décision de Timo le 22 déc. 2026, après 3 puis 1,5)
+//   STRIPE_FRAIS_POURCENT   facultatif : frais Impact en % du prix (défaut 0 : Timo le 23 déc. 2026, Impact ne prend aucune commission ; avant : 3, 1,5 puis 0,8)
 // À déployer avec « Verify JWT » décoché : la fonction vérifie elle-même la session de l'élève ou la signature Stripe.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -91,8 +91,8 @@ async function compteActif(compte: string) {
 // Frais Impact : fixe + pourcentage, jamais plus de la moitié du billet.
 const frais = (montant: number) => {
   const fixe = Number(Deno.env.get('STRIPE_FRAIS_FIXE') ?? '0');
-  const pc = Number(Deno.env.get('STRIPE_FRAIS_POURCENT') ?? '0.8');
-  const f = Math.round((Number.isFinite(fixe) ? fixe : 0) + montant * (Number.isFinite(pc) ? pc : 0.8) / 100);
+  const pc = Number(Deno.env.get('STRIPE_FRAIS_POURCENT') ?? '0');
+  const f = Math.round((Number.isFinite(fixe) ? fixe : 0) + montant * (Number.isFinite(pc) ? pc : 0) / 100);
   return Math.max(0, Math.min(f, Math.floor(montant / 2)));
 };
 
@@ -265,7 +265,8 @@ Deno.serve(async (req) => {
         customer_email: u.user.email || undefined,
         client_reference_id: u.user.id,
         line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: montant, product_data: { name: String(res.titre).slice(0, 200), description: ('Billet · ' + String(res.asso_nom || '')).slice(0, 300) } } }],
-        payment_intent_data: { application_fee_amount: frais(montant), metadata: { evt, etudiant: u.user.id } },
+        // Sans commission (0 %), aucun application_fee n'est envoyé à Stripe.
+        payment_intent_data: { application_fee_amount: frais(montant) || undefined, metadata: { evt, etudiant: u.user.id } },
         metadata: { reservation: res.reservation, evt, etudiant: u.user.id },
       }, res.compte);
       await admin.from('assos_billets_attente').update({ session: session.id, expire_le: new Date(Date.now() + 35 * 60000).toISOString() }).eq('id', res.reservation);

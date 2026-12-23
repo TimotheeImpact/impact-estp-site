@@ -1297,7 +1297,7 @@
     if (!d || !inp || !nbi || d.getAttribute('data-ok')) return;
     d.setAttribute('data-ok', '1');
     var pc = Number(d.getAttribute('data-pc'));
-    if (!(pc >= 0)) pc = 0.8;
+    if (!(pc >= 0)) pc = 0;
     var eur = function (c) { return (c / 100).toLocaleString(document.documentElement.lang || 'fr', { style: 'currency', currency: 'EUR' }); };
     var nombre = function (x, max) { return Math.min(max, Math.max(0, Number(String(x).replace(',', '.')) || 0)); };
     var maj = function () {

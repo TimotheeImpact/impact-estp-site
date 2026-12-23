@@ -2199,7 +2199,7 @@ assos_espace:
   frais_impact: "Impact (%pc%%)"
   frais_recoit: "Shoqata jote merr"
   frais_x_stripe: "Stripe merr 1,5% + 0,25 € për biletë."
-  frais_x_impact: "Impact merr %pc%% për këtë shërbim dhe nuk fiton asgjë prej tij."
+  frais_x_impact: "Impact nuk merr asnjë komision: shërbimi është falas."
   frais_x_argent: "Paratë shkojnë drejtpërdrejt në llogarinë e shoqatës."
   frais_x_ha: "HelloAsso është falas për shoqatën, por pa biletë QR në aplikacion."
   frais_estim: "Vlerësim, kartë evropiane."
