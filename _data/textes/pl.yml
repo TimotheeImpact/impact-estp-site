@@ -28,7 +28,7 @@ commun:
   univers:
     aria: "Dwie strony Impact ESTP"
     media: "Media"
-    appli: "Aplikacja studencka"
+    appli: "Aplikacja"
     admin: "Administracja"
     appli_reserve: "Tylko dla studentów ESTP"
     admin_reserve: "Tylko dla upoważnionych kont"
@@ -755,6 +755,14 @@ compte:
     etoile: "Gwiazdy"
     confetti: "Konfetti"
     flocon: "Płatki śniegu"
+    pont: "Most"
+    ville: "Miasto nocą"
+    festival: "Festiwal"
+    artifice: "Fajerwerki"
+    points_n: "%n punktów"
+    evts_1: "1 wydarzenie"
+    evts_n: "%n wydarzenia"
+    nouveau: "Odblokowano nową scenerię"
   bv_fermer: Zamknij
   label: Strefa członków
   titre: Twoje konto Impact
@@ -2032,6 +2040,10 @@ barre_appli:
     g_passer: Pomiń
     g_suivant: Dalej
     g_plus_tard: Później
+    a_titre: "Wybierz trzy koła"
+    a_texte: "Ich wydarzenia trafią do twojego kalendarza."
+    a_fini: "Gotowe"
+    a_erreur: "Nie udało się. Spróbuj ponownie."
     g_fin: Jedziemy
     g1_t: Cześć, jestem Bâti!
     g1_d: Oprowadzę cię w 30 sekund.

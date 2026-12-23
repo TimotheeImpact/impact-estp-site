@@ -756,6 +756,15 @@
     montrer('espace');
     // Décor et effet choisis par l'élève (assets/js/profil-style.js), gardés avec son compte.
     document.dispatchEvent(new CustomEvent('impact:compte', { detail: { style: (utilisateur.user_metadata || {}).style } }));
+    // Ce qui débloque les autres décors : points du classement, et évènements passés où l'élève avait un billet.
+    Promise.all([
+      sb.rpc('classement_top', { p_cursus: '' }).then(function (r) { return r.data || []; }, function () { return []; }),
+      sb.from('assos_billets').select('evenement_id, assos_evenements(debut, statut)').then(function (r) { return r.data || []; }, function () { return []; })
+    ]).then(function (r) {
+      var moi = r[0].filter(function (x) { return x.moi; })[0];
+      var evts = r[1].filter(function (b) { var v = b.assos_evenements; return v && v.statut === 'publie' && new Date(v.debut) < new Date(); });
+      document.dispatchEvent(new CustomEvent('impact:acquis', { detail: { points: moi ? moi.points : 0, evts: evts.length } }));
+    });
     chargerProfil().then(function () { parrainage(); bienvenue(); chargerBadges(); chargerBlocages(); ouvrirDepuisLien(); });
     chargerCandidatures();
     chargerFavoris();

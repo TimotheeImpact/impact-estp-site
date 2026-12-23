@@ -5,6 +5,20 @@
    Aucun HTML écrit depuis ce script : uniquement createElement et textContent. */
 (function () {
   'use strict';
+  /* Grand écran : la question entre dans la marge après un écran de défilement, le jeu après deux (data-apres). De retour en haut, ils s'effacent. */
+  var rails = document.querySelectorAll('.cote-rail[data-apres]');
+  if (rails.length) {
+    var attente = false;
+    var placer = function () {
+      attente = false;
+      rails.forEach(function (r) { r.classList.toggle('vu', window.scrollY >= Number(r.getAttribute('data-apres')) * window.innerHeight * 0.9); });
+    };
+    var demander = function () { if (!attente) { attente = true; window.requestAnimationFrame(placer); } };
+    window.addEventListener('scroll', demander, { passive: true });
+    window.addEventListener('resize', demander);
+    placer();
+  }
+
   var zone = document.getElementById('sondage');
   var cfgEl = document.getElementById('postuler-config');
   if (!zone || !cfgEl) return;

@@ -553,7 +553,13 @@ a.assos-chip { display: inline-block; text-decoration: none; font-family: var(--
 
 [data-decor="espace"] { --ciel: #142036; background-image: url("../img/decors/espace.svg"); }
 
-[data-theme="sombre"] [data-decor]:not([data-decor="espace"]) { --ciel: #16323f; }
+[data-decor="pont"] { --ciel: #cfe6f2; background-image: url("../img/decors/pont.svg"); }
+
+[data-decor="ville"] { --ciel: #101c36; background-image: url("../img/decors/ville.svg"); }
+
+[data-decor="festival"] { --ciel: #ffe3cf; background-image: url("../img/decors/festival.svg"); }
+
+[data-theme="sombre"] [data-decor]:not([data-decor="espace"]):not([data-decor="ville"]) { --ciel: #16323f; }
 
 .page-head[data-decor] { box-sizing: border-box; min-height: 190px; margin-top: 16px; padding: 18px 20px 116px; border: 0; border-radius: var(--radius-lg); background-color: var(--ciel); background-position: bottom center; background-repeat: repeat-x; background-size: auto 110px; }
 
@@ -561,8 +567,7 @@ a.assos-chip { display: inline-block; text-decoration: none; font-family: var(--
 
 .page-head[data-decor] .mp-perso-btn { right: 16px; top: 18px; background: var(--sheet); }
 
-.page-head[data-decor="espace"] h1,
-.page-head[data-decor="espace"] .label { color: #fff; }
+.page-head:is([data-decor="espace"], [data-decor="ville"]) :is(h1, .label) { color: #fff; }
 
 .compte:has(#c-espace:not([hidden])) { margin-top: 0; }
 
@@ -576,7 +581,7 @@ a.assos-chip { display: inline-block; text-decoration: none; font-family: var(--
 
 .mp-perso legend { padding: 0; margin-bottom: 10px; font-family: var(--font-display); font-weight: 700; }
 
-.mp-choix { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.mp-choix { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 
 .mp-choix-effets { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -593,6 +598,33 @@ a.assos-chip { display: inline-block; text-decoration: none; font-family: var(--
 .mp-choix-1 input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
 .mp-vignette { height: 58px; border-radius: 8px; background-color: var(--ciel, var(--sheet)); background-position: bottom center; background-repeat: no-repeat; background-size: auto 52px; }
+
+/* Pas encore débloqué : dessin pâli, cadenas et condition ; le choix devient un lien vers l'endroit où on le gagne. */
+.mp-choix-1[data-verrou]:not(.ouvert) { border-style: dashed; color: var(--ink-soft); }
+
+.mp-choix-1[data-verrou]:not(.ouvert) .mp-vignette { opacity: 0.45; }
+
+.mp-choix-1.ouvert .mp-verrou { display: none; }
+
+.mp-verrou { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding-top: 22px; border-radius: inherit; color: var(--ink); text-decoration: none; }
+
+.mp-cond { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+
+.mp-cond::before { content: ""; width: 12px; height: 12px; background: currentColor; -webkit-mask: url("../img/pictos/cadenas.svg") center / contain no-repeat; mask: url("../img/pictos/cadenas.svg") center / contain no-repeat; }
+
+@media (max-width: 480px) {
+  .mp-cond { gap: 3px; padding: 2px 6px; font-size: 0.66rem; }
+
+  .mp-cond::before { flex: none; width: 10px; height: 10px; }
+}
+
+.mp-choix-effets .mp-choix-1[data-verrou]:not(.ouvert) { padding-right: 12px; grid-auto-flow: column; align-items: center; }
+
+.mp-choix-effets .mp-choix-1[data-verrou]:not(.ouvert) .mp-verrou { position: static; padding: 0; }
+
+.mp-choix-effets .mp-verrou::after { content: ""; position: absolute; inset: 0; }
+
+.mp-perso-btn.nouveau::after { content: ""; position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border: 2px solid var(--sheet); border-radius: 50%; background: var(--leaf); }
 
 .mp-vignette[data-decor=""] { border: 1px dashed var(--line); box-sizing: border-box; }
 
@@ -623,5 +655,7 @@ a.assos-chip { display: inline-block; text-decoration: none; font-family: var(--
 .mp-grain-flocon { color: #58a9d6; }
 
 .mp-grain-confetti { height: 6px; border-radius: 1px; }
+
+.mp-grain-artifice { width: 7px; height: 7px; border-radius: 50%; }
 
 @keyframes mp-grain { from { transform: translate(0, 0) rotate(0); opacity: 1; } 65% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--tour)); opacity: 0; } }
