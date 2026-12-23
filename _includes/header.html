@@ -1,16 +1,17 @@
 {%- assign p = page.prefixe | default: "" -%}
 {%- comment -%}
-  Deux parties bien séparées (Timo, 23 déc. 2026) : Impact le média, et Impact l'appli au service de la vie étudiante.
+  Trois parties bien séparées (Timo, 23 déc. 2026) : Impact le média, et Impact l'appli au service de la vie étudiante.
   La bande du haut fait passer de l'une à l'autre ; le menu en dessous ne montre que les pages de la partie ouverte.
 {%- endcomment -%}
 {%- include univers.html -%}
 <header class="top">
   <nav class="bande" aria-label="{{ t.commun.univers.aria }}">
     <div class="bande-in">
-      <a href="{{ p | append: '/' | relative_url }}"{% if _univers == "media" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.media }}</b> <span>{{ t.commun.univers.media_sous }}</span></a>
-      <a href="{{ p | append: '/mon-profil/' | relative_url }}" data-partie="appli"{% if _univers == "appli" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.appli }}</b> <span>{{ t.commun.univers.appli_sous }}</span></a>
-      {%- comment -%} Troisième partie (Timo, 23 déc. 2026) : l'administration. Cachée, sauf pour les comptes qui ont un rôle (assets/js/admin-lien.js). {%- endcomment %}
-      <a href="{{ '/administration/' | relative_url }}" data-partie="admin"{% if _univers == "admin" %} class="actif" aria-current="true"{% else %} hidden{% endif %}><b>{{ t.commun.univers.admin | default: "Administration" }}</b> <span>{{ t.commun.univers.admin_sous | default: "Classements" }}</span></a>
+      {%- comment -%} Les trois parties sont visibles de tous sur le site ; un cadenas dit celles qui demandent un accès, et disparaît quand on l'a (assets/js/admin-lien.js). Dans l'appli : deux seulement (Timo, 23 déc. 2026). {%- endcomment %}
+      {%- capture _cad %}<svg class="bande-cadenas" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>{% endcapture %}
+      <a href="{{ p | append: '/' | relative_url }}"{% if _univers == "media" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.media }}</b></a>
+      <a href="{{ p | append: '/mon-profil/' | relative_url }}" data-partie="appli" title="{{ t.commun.univers.appli_reserve }}"{% if _univers == "appli" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.appli }}</b>{{ _cad }}</a>
+      <a href="{{ '/administration/' | relative_url }}" data-partie="admin" title="{{ t.commun.univers.admin_reserve }}"{% if _univers == "admin" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.admin }}</b>{{ _cad }}</a>
     </div>
   </nav>
   <div class="wrap">

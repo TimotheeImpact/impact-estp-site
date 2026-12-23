@@ -1,5 +1,7 @@
 {%- assign t = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign p = page.prefixe | default: "" -%}
+{%- comment -%} Les fiches (interviews) n'existent qu'en fr, en, it, de : les autres langues ouvrent la version anglaise. {%- endcomment -%}
+{%- assign p_fiches = p -%}{%- if site.langues_interface contains page.lang -%}{%- assign p_fiches = "/en" -%}{%- endif -%}
 {%- assign interviews = site.interviews | sort: "numero" | reverse -%}
 {%- assign publiees = interviews | where_exp: "i", "i.youtube != ''" -%}
 {%- assign montage = interviews | where: "post_prod", true -%}
@@ -185,11 +187,11 @@
   <div class="reels-rang">
     {%- for r in t.accueil.reels.liste %}
     <figure class="reel">
-      <a class="reel-lien" href="{{ p | append: r.lien | relative_url }}" aria-label="{{ r.titre | strip_html | escape }}">
+      <a class="reel-lien" href="{{ p_fiches | append: r.lien | relative_url }}" aria-label="{{ r.titre | strip_html | escape }}">
         <video class="reel-video" src="{{ '/assets/video/' | append: r.fichier | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: r.fichier | append: '.jpg' | relative_url }}" muted loop playsinline preload="none" width="540" height="960" aria-label="{{ r.titre }}"></video>
       </a>
       <button type="button" class="reel-son" aria-pressed="false" data-on="{{ t.accueil.reels.son_on }}" data-off="{{ t.accueil.reels.son_off }}">{{ t.accueil.reels.son_on }}</button>
-      <figcaption><a href="{{ p | append: r.lien | relative_url }}">{{ r.titre }}</a></figcaption>
+      <figcaption><a href="{{ p_fiches | append: r.lien | relative_url }}">{{ r.titre }}</a></figcaption>
     </figure>
     {%- endfor %}
   </div>

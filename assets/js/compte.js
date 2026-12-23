@@ -937,7 +937,13 @@
     arme = false;
     boutonSuppr.disabled = true;
     message(msgSuppr, txt('suppression_en_cours'));
+    // Les fichiers ne partent pas avec la ligne de la base : on retire d'abord le CV, puis les fiches et annales déposées.
     sb.storage.from(BUCKET).remove([cheminCv()])
+      .then(function () { return sb.storage.from('entraide').list(utilisateur.id, { limit: 1000 }); })
+      .then(function (r) {
+        var f = ((r && r.data) || []).map(function (x) { return utilisateur.id + '/' + x.name; });
+        return f.length ? sb.storage.from('entraide').remove(f) : null;
+      })
       .then(function () { return sb.rpc('supprimer_mon_compte'); })
       .then(function (r) {
         if (r.error) throw r.error;
