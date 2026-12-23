@@ -187,7 +187,7 @@
   }
 
   /* ---------- État ---------- */
-  var ROLE = null, D = null, M = null, CAMP = 0, START = {}, V = {}, JOURNAL = [], SCEN = [];
+  var SALLES = false, ROLE = null, D = null, M = null, CAMP = 0, START = {}, V = {}, JOURNAL = [], SCEN = [];
   var MAX = {}, LK = { bac: 'bac', ec: 'ec', doct: 'doct', hdr: 'doct', chaires: 'chaires', intl: 'intl', dd: 'dd', rep: 'rep', bours: 'soc', label: 'label', cpro: 'alt', forums: 'forums', etr: 'etr' };
   var LOCAL = 'impact-admin-classements';
   var S = null;
@@ -851,7 +851,8 @@
     ajouter(racine, [
       h('header', { class: 'adm-tete' },
         h('div', { class: 'adm-row adm-sp' }, h('div', null, h('p', { class: 'adm-sur' }, 'Administration · ', h('span', { class: 'adm-role ' + ROLE }, nom)), h('h1', null, 'Classements ' + (D.ecole || ''))),
-          h('label', { class: 'adm-row adm-s' }, 'Classement ', choix)), nav),
+          h('div', { class: 'adm-row' }, SALLES ? h('a', { class: 'btn', href: '/administration/salles/' }, 'Demandes de salle') : null,
+            h('label', { class: 'adm-row adm-s' }, 'Classement ', choix))), nav),
       app, h('div', { id: 'adm-tip', role: 'status' })]);
     dessiner();
     var haut = function () { var t = document.querySelector('header.top'); if (t) racine.style.setProperty('--adm-haut', Math.max(0, t.getBoundingClientRect().bottom > 0 ? t.offsetHeight - (document.documentElement.classList.contains('en-appli') ? 0 : 38) : 0) + 'px'); };
@@ -873,6 +874,8 @@
     ROLE = r || null;
     try { window.localStorage.setItem('impact-admin-role', JSON.stringify({ u: session().user.id, r: ROLE, t: Date.now() })); } catch (e) { /* rien */ }
     if (!ROLE) { message('Accès réservé', 'Ce compte n’a pas d’accès à l’administration. Demandez-le à Impact ESTP.'); return; }
-    return demarrer();
+    // Gestionnaire des salles seulement (SQL 55) : son seul outil est la page des salles.
+    if (ROLE === 'salles') { window.location.replace('/administration/salles/'); return; }
+    return rpc('admin_salles_campus', {}).then(function (c) { SALLES = !!(c && c.length); }, function () { SALLES = false; }).then(demarrer);
   }).catch(function (e) { message('Administration', 'Impossible de charger : ' + e.message); });
 })();

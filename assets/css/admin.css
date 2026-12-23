@@ -119,3 +119,32 @@
 @media (prefers-reduced-motion: reduce) { .adm-lane .me { transition: none; } }
 @media (max-width: 760px) { .adm-ctl { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .adm-lane text { font-size: 28px; } }
+/* Demandes de salle, /administration/salles/ (assets/js/admin-salles.js, SQL 55). */
+.adm-bdg.ok { background: var(--leaf-tint); color: var(--ink); }
+.as-filtres { margin-top: 18px; }
+.as-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.adm .as-seg button { border: 0; border-radius: 0; background: transparent; padding-inline: 16px; }
+.adm .as-seg button[aria-pressed="true"] { background: var(--cta-bg); color: var(--cta-fg); }
+.as-jour { font-size: var(--step-1) !important; margin-top: 32px !important; }
+.as-jour::first-letter { text-transform: uppercase; }
+.adm h1 .adm-bdg { font-family: var(--font-text); font-size: 15px; vertical-align: middle; padding: 3px 10px; }
+.as-dem { border-top: 1px solid var(--line); border-left: 4px solid var(--line); padding: 16px 0 16px 16px; margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 28px; }
+.as-dem.attente { border-left-color: #c48a1a; }
+.as-dem.accordee { border-left-color: var(--adm-ok); }
+.as-dem.refusee, .as-dem.annulee { border-left-color: #b23b3b; opacity: 0.85; }
+.as-heure { font-family: var(--font-mono); font-size: var(--step--1); margin: 0 !important; }
+.as-besoins { font-size: var(--step--1); }
+.as-conflits { margin: 8px 0 0; padding: 8px 12px; list-style: none; border-radius: var(--radius-sm); background: rgba(196, 138, 26, 0.12); font-size: var(--step--1); }
+.as-cote label { display: grid; gap: 4px; }
+.adm .as-cote textarea { min-height: 64px; }
+.as-statut { font-family: var(--font-display); margin: 0 !important; }
+.as-statut.accordee { color: var(--adm-ok); }
+.as-statut.refusee, .as-statut.annulee { color: #b23b3b; }
+.adm button.as-lien { border: 0; background: none; padding-inline: 0; text-decoration: underline; min-height: 36px; }
+.as-vide { padding: 32px 0; color: var(--ink-soft); }
+.as-gestion { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; }
+.as-gens { list-style: none; padding: 0; }
+.as-gens li { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.as-ajout { margin-top: 12px; }
+.as-ajout input[type=email] { min-width: 240px; }
+@media (max-width: 760px) { .as-dem { grid-template-columns: minmax(0, 1fr); } }
