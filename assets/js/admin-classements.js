@@ -801,7 +801,17 @@
     NAV.forEach(function (n) { if (n[0] === 'acces' && ROLE !== 'admin') return; nav.appendChild(h('a', { href: '#' + n[0], 'aria-current': n[0] === p ? 'page' : null }, n[1])); });
     majNav();
     vider(app);
-    var ecran = Object.prototype.hasOwnProperty.call(PG, p) ? PG[p] : PG.tableau;
+    var ecran;
+    switch (p) {
+      case 'saisie': ecran = PG.saisie; break;
+      case 'controle': ecran = PG.controle; break;
+      case 'simulation': ecran = PG.simulation; break;
+      case 'solutions': ecran = PG.solutions; break;
+      case 'historique': ecran = PG.historique; break;
+      case 'fiabilite': ecran = PG.fiabilite; break;
+      case 'acces': ecran = PG.acces; break;
+      default: ecran = PG.tableau;
+    }
     ajouter(app, etu ? [h('section', null, ecran())] : [famPage(S.rk === 'autre' || (D.FAM && Object.prototype.hasOwnProperty.call(D.FAM, S.rk)) ? S.rk : 'autre')]);
     garder();
     window.scrollTo(0, y);
