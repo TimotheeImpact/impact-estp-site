@@ -300,6 +300,26 @@
       h('div', null, h('b', null, part + ' / ' + total), h('span', null, titre), sous ? h('small', null, sous) : null));
   }
 
+  function etincelle(k) {
+    var ys = M.ANS, v = ys.map(function (y) { return M.H[y][k]; });
+    if (v.some(function (x) { return x == null; })) return h('small', null, 'Pas d’historique complet.');
+    var w = v.concat([cur()[k]]), mn = Math.min.apply(null, w), mx = Math.max.apply(null, w), X = function (i) { return 8 + i * 26; }, Yy = function (x) { return 38 - 28 * (x - mn) / ((mx - mn) || 1); };
+    return sv('svg', { viewBox: '0 0 ' + (16 + 26 * (w.length - 1)) + ' 46', class: 'adm-spark', role: 'img', 'aria-label': 'Campagnes ' + ys[0] + ' à ' + M.Y + ', puis la saisie' },
+      sv('path', { d: w.map(function (x, i) { return (i ? 'L' : 'M') + X(i) + ' ' + Yy(x); }).join(''), class: 'gris' }),
+      w.map(function (x, i) { var d = i === w.length - 1; return sv('g', { 'data-tip': (d ? 'Saisie ' + CAMP : 'Campagne ' + ys[i]) + ' : ' + f(x) }, sv('circle', { cx: X(i), cy: Yy(x), r: 10, class: 'zone' }), sv('circle', { cx: X(i), cy: Yy(x), r: d ? 5 : 3, class: d ? 'plein' : 'gris-p' })); }));
+  }
+  /* Piste du rang : l'école parmi des écoles notées à l'édition publiée ; son point glisse quand on simule. */
+  var LX = function (t) { return 20 + 960 * (Math.min(80, Math.max(40, t)) - 40) / 40; };
+  function piste() {
+    var vus = {};
+    return sv('svg', { class: 'adm-lane', viewBox: '0 0 1000 78', role: 'img', 'aria-label': 'Position parmi des écoles notées en ' + D.EDITION.annee },
+      sv('line', { x1: 20, x2: 980, y1: 44, y2: 44, class: 'grille', 'stroke-width': 2 }),
+      (D.KN || []).map(function (e) { var j = vus[e[1]] = (vus[e[1]] || 0) + 1, cy = 44 - (j - 1) * 13; return sv('g', { 'data-tip': e[0] + ' : ' + pt(e[1]) + ' points en ' + D.EDITION.annee }, sv('circle', { cx: LX(e[1]), cy: cy, r: 11, class: 'zone' }), sv('circle', { cx: LX(e[1]), cy: cy, r: 5, class: 'gris-p' })); }),
+      [40, 50, 60, 70, 80].map(function (t) { return sv('text', { x: LX(t), y: 72, 'text-anchor': 'middle' }, String(t)); }),
+      sv('g', { class: 'me', id: 'adm-me' }, sv('circle', { cx: 0, cy: 44, r: 10, class: 'plein-me' }), sv('text', { x: 0, y: 13, 'text-anchor': 'middle' }, D.ecole || 'École')));
+  }
+  function bougerPiste() { var m = $('adm-me'); if (m) m.style.transform = 'translateX(' + LX(M.futur(simRaw()).lo) + 'px)'; }
+
   /* ---------- Contrôles de cohérence ---------- */
   function checks(c) {
     var p = M.H[M.Y], pr = M.H[M.Y - 1], o = [], tot = c.fise + c.fisa + c.fc, sans = c.repTot - c.emploi - c.rech - c.etudes;
@@ -328,11 +348,12 @@
 
   /* ---------- Écrans ---------- */
   var NAV = [['tableau', 'Tableau de bord'], ['saisie', 'Saisie'], ['controle', 'Contrôle'], ['simulation', 'Simulation'], ['solutions', '3 solutions'], ['historique', 'Historique'], ['fiabilite', 'Fiabilité'], ['acces', 'Accès']];
-  var STATUTS = { a_verifier: 'À vérifier', valide: 'Validé', conteste: 'Contesté' };
+  var STATUTS = { a_envoyer: 'À envoyer', envoye: 'À contrôler', valide: 'Validée', renvoye: 'Renvoyée' };
+  var statutDe = function (k) { return (V[k] && V[k].statut) || 'a_envoyer'; };
   function toutesDonnees() { return D.FIELDS.reduce(function (a, g) { return a.concat(g[1]); }, []); }
   function compte() {
-    var all = toutesDonnees(), n = { saisi: 0, justifie: 0, valide: 0, conteste: 0, total: all.length };
-    all.forEach(function (x) { var r = V[x[0]]; if (!r) return; if (r.saisi_le) n.saisi++; if (r.justificatif) n.justifie++; if (r.statut === 'valide') n.valide++; if (r.statut === 'conteste') n.conteste++; });
+    var all = toutesDonnees(), n = { saisi: 0, justifie: 0, a_envoyer: 0, envoye: 0, valide: 0, renvoye: 0, total: all.length };
+    all.forEach(function (x) { var r = V[x[0]] || {}; if (r.valeur != null) n.saisi++; if (r.justificatif) n.justifie++; n[statutDe(x[0])]++; });
     return n;
   }
 
@@ -350,7 +371,7 @@
       h('div', { class: 'adm-anneaux' },
         anneau(n.saisi, n.total, 'données saisies', 'campagne ' + CAMP),
         anneau(n.justifie, n.total, 'avec justificatif'),
-        anneau(n.valide, n.total, 'validées par la direction', n.conteste ? n.conteste + ' contestée(s)' : '')),
+        anneau(n.valide, n.total, 'validées par la direction', n.renvoye ? n.renvoye + ' renvoyée(s)' : n.envoye ? n.envoye + ' à contrôler' : '')),
       h('div', { class: 'adm-g2' },
         h('div', null, h('h2', null, 'D’où viennent les points en ' + (M.Y + 1)),
           h('p', { class: 'adm-s' }, 'Plein : acquis. Hachures : possible, la valeur tombe entre deux paliers observés. Trait : note publiée en ' + E.annee + '.'),
@@ -370,12 +391,13 @@
   function enregistrer(k, valeur, justif, msg) {
     msg.textContent = '…';
     return rpc('classements_saisir', { p_campagne: CAMP, p_cle: k, p_valeur: valeur, p_justificatif: justif }).then(function () {
-      var r = V[k] || { statut: 'a_verifier', note: '' };
-      if (r.valeur == null || Number(r.valeur) !== valeur) { r.statut = 'a_verifier'; r.controle_par = null; }
+      var r = V[k] || { statut: 'a_envoyer', note: '' };
+      if (r.valeur == null || Number(r.valeur) !== valeur) { r.statut = 'a_envoyer'; r.controle_par = null; }
       r.valeur = valeur; r.justificatif = justif; r.saisi_le = new Date().toISOString(); r.saisi_par = session().user.email;
       V[k] = r; msg.textContent = 'Enregistré';
       var c = $('adm-chk'); if (c) { vider(c); c.appendChild(blocChecks()); }
-      var b = $('st-' + k); if (b) { b.textContent = STATUTS[r.statut]; b.className = 'adm-statut ' + r.statut; }
+      var b = $('st-' + k); if (b) { vider(b); ajouter(b, celluleStatut(k)); }
+      majNav();
     }).catch(function (e) { msg.textContent = 'Échec : ' + e.message; });
   }
   PG.saisie = function () {
@@ -385,16 +407,18 @@
       h('button', { type: 'button', class: 'pi pi-telecharger', onclick: exporter }, 'Exporter'),
       peutSaisir() ? h('button', { type: 'button', onclick: function () { importer(io); } }, 'Importer l’ancien simulateur') : null,
       ROLE === 'admin' ? h('button', { type: 'button', onclick: function () { effacer(io); } }, 'Tout effacer') : null);
+    var aEnvoyer = toutesDonnees().filter(function (x) { var st = statutDe(x[0]); return st === 'a_envoyer' || st === 'renvoye'; }).map(function (x) { return x[0]; });
     return [
       h('div', { class: 'adm-row adm-sp' }, h('div', null, h('h2', null, 'Données de la campagne ' + CAMP),
         h('p', null, 'Préremplies avec la campagne ' + M.Y + '. ' + n.saisi + ' sur ' + n.total + ' saisies, ' + n.justifie + ' justifiées. Tout est partagé et enregistré dès que vous quittez la case.'),
         ro ? h('p', { class: 'adm-s' }, 'Lecture seule : votre rôle contrôle les données dans l’onglet Contrôle.') : null), outils),
       io, h('div', { id: 'adm-chk' }, blocChecks()),
+      peutSaisir() && aEnvoyer.length ? h('p', { class: 'adm-row adm-marge' }, h('button', { type: 'button', class: 'p', onclick: function () { envoyer(aEnvoyer); } }, 'Tout envoyer au contrôle (' + aEnvoyer.length + ')')) : null,
       D.FIELDS.map(function (g) {
         return [h('h3', { class: 'adm-fam' }, g[0]), h('table', { class: 'adm-t adm-stack' },
-          h('thead', null, h('tr', null, ['Donnée', 'Item', 'Service', String(M.Y), String(CAMP), 'Justificatif', 'Statut', ''].map(function (t, i) { return h('th', { class: i === 3 || i === 4 ? 'n' : '' }, t); }))),
+          h('thead', null, h('tr', null, ['Donnée', 'Item', 'Service', String(M.Y), String(CAMP), 'Justificatif', 'État', ''].map(function (t, i) { return h('th', { class: i === 3 || i === 4 ? 'n' : '' }, t); }))),
           h('tbody', null, g[1].map(function (x) {
-            var k = x[0], r = V[k] || {}, msg = h('small', { class: 'adm-msg', role: 'status' }), st = r.statut || 'a_verifier';
+            var k = x[0], r = V[k] || {}, msg = h('small', { class: 'adm-msg', role: 'status' });
             var val = h('input', { type: 'number', step: 'any', min: '0', value: cur()[k], 'aria-label': x[1], disabled: ro });
             var jus = h('input', { type: 'text', maxlength: '300', value: r.justificatif || '', placeholder: 'Fichier, date, nom', 'aria-label': 'Justificatif de ' + x[1], disabled: ro });
             var go = function () { if (val.value === '' || !(+val.value >= 0)) { msg.textContent = 'Nombre positif attendu'; return; } enregistrer(k, +val.value, jus.value.trim(), msg); };
@@ -403,13 +427,32 @@
               h('td', { 'data-l': 'Donnée' }, x[1]), h('td', { 'data-l': 'Item' }, h('small', null, x[2])), h('td', { 'data-l': 'Service' }, h('small', null, x[3])),
               h('td', { class: 'n', 'data-l': String(M.Y) }, f(ref[k] != null ? ref[k] : D.FICHE[k])),
               h('td', { class: 'n', 'data-l': String(CAMP) }, val), h('td', { 'data-l': 'Justificatif' }, jus),
-              h('td', { 'data-l': 'Statut' }, h('span', { id: 'st-' + k, class: 'adm-statut ' + st, title: r.note || '' }, STATUTS[st])),
+              h('td', { 'data-l': 'État', id: 'st-' + k }, celluleStatut(k)),
               h('td', { 'data-l': '' }, msg, r.saisi_par ? h('small', { class: 'adm-par' }, r.saisi_par.split('@')[0] + ', ' + quand(r.saisi_le)) : null));
           })))];
       }),
       h('p', { class: 'adm-note' }, 'Colonne ' + M.Y + ' : fichier certifié CTI, sauf les données hors fichier CTI, reprises de la ' + (D.EDITION.source || 'fiche publique') + '.')
     ];
   };
+  function celluleStatut(k) {
+    var st = statutDe(k), r = V[k] || {};
+    return [h('span', { class: 'adm-statut ' + st }, STATUTS[st]),
+      peutSaisir() && (st === 'a_envoyer' || st === 'renvoye') ? [' ', h('button', { type: 'button', class: 'adm-mini', onclick: function () { envoyer([k]); } }, 'Envoyer')] : null,
+      st === 'renvoye' && r.note ? h('small', { class: 'adm-bad adm-par' }, r.note) : null];
+  }
+  function envoyer(cles) {
+    return rpc('classements_envoyer', { p_campagne: CAMP, p_cles: cles }).then(recharger).then(dessiner)
+      .catch(function (e) { var t = $('adm-tip'); if (t) { t.textContent = 'Échec : ' + e.message; t.style.display = 'block'; t.style.left = '16px'; t.style.top = '16px'; } });
+  }
+  function majNav() {
+    if (!nav) return;
+    [].forEach.call(nav.querySelectorAll('a'), function (a) {
+      var k = a.getAttribute('href').slice(1), n = k === 'controle' ? compte().envoye : k === 'saisie' ? compte().renvoye : 0;
+      var b = a.querySelector('.adm-bdg');
+      if (b) b.remove();
+      if (n) a.appendChild(h('i', { class: 'adm-bdg' }, String(n)));
+    });
+  }
   function exporter() {
     var o = { campagne: CAMP, date: new Date().toISOString().slice(0, 10), cur: cur(), valeurs: V };
     var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })), download: 'classements-campagne-' + CAMP + '.json' });
@@ -437,39 +480,53 @@
   }
 
   PG.controle = function () {
-    var n = compte(), all = toutesDonnees(), ctrl = peutControler();
-    var tri = { conteste: 0, a_verifier: 1, valide: 2 };
-    var lignes = all.slice().sort(function (a, b) { return tri[(V[a[0]] || {}).statut || 'a_verifier'] - tri[(V[b[0]] || {}).statut || 'a_verifier']; });
+    var n = compte(), all = toutesDonnees(), ctrl = peutControler(), c = cur(), ref = M.H[M.Y];
+    var q = all.filter(function (x) { return statutDe(x[0]) === 'envoye'; }), reste = all.filter(function (x) { return statutDe(x[0]) !== 'envoye'; });
+    var decider = function (k, statut, note, msg) {
+      msg.textContent = '…';
+      return rpc('classements_controler', { p_campagne: CAMP, p_cle: k, p_statut: statut, p_note: note }).then(recharger).then(dessiner)
+        .catch(function (e) { msg.textContent = 'Échec : ' + e.message; });
+    };
+    var b0 = base();
     return [
-      h('h2', null, 'Contrôle de la campagne ' + CAMP),
-      h('p', null, ctrl ? 'Validez ou contestez chaque donnée. Une donnée modifiée après validation repasse « à vérifier ».' : 'La direction valide ou conteste chaque donnée ici.'),
-      h('div', { class: 'adm-anneaux' }, anneau(n.valide, n.total, 'validées'), anneau(n.conteste, n.total, 'contestées'), anneau(n.total - n.valide - n.conteste, n.total, 'à vérifier')),
+      h('h2', null, q.length ? q.length + ' donnée(s) attendent ' + (ctrl ? 'votre décision' : 'la direction') : n.valide === n.total ? 'Toutes les données sont validées' : 'Rien à contrôler pour l’instant'),
+      h('p', null, q.length ? (ctrl ? 'Validez ce qui est prouvé, renvoyez le reste avec un mot d’explication.' : 'La direction valide ou renvoie chaque donnée.') : n.valide === n.total ? 'Le jeu de données est prêt.' : 'La saisie n’a rien envoyé.'),
+      h('div', { class: 'adm-anneaux' }, anneau(n.valide, n.total, 'validées'), anneau(n.envoye, n.total, 'à contrôler'), anneau(n.renvoye, n.total, 'renvoyées'), anneau(n.a_envoyer, n.total, 'pas encore envoyées')),
       blocChecks(),
-      h('table', { class: 'adm-t adm-stack adm-ctrl' },
-        h('thead', null, h('tr', null, ['Donnée', 'Valeur', 'Justificatif', 'Statut', 'Remarque', ''].map(function (t) { return h('th', null, t); }))),
-        h('tbody', null, lignes.map(function (x) {
-          var k = x[0], r = V[k] || {}, st = r.statut || 'a_verifier', note = h('input', { type: 'text', maxlength: '300', value: r.note || '', placeholder: 'Remarque', 'aria-label': 'Remarque sur ' + x[1], disabled: !ctrl });
-          var msg = h('small', { class: 'adm-msg', role: 'status' });
-          var bouton = function (s, t) {
-            return h('button', { type: 'button', class: 'adm-mini ' + s + (st === s ? ' actif' : ''), 'aria-pressed': st === s ? 'true' : 'false', onclick: function () {
-              msg.textContent = '…';
-              rpc('classements_controler', { p_campagne: CAMP, p_cle: k, p_statut: s, p_note: note.value.trim() }).then(function () {
-                V[k] = Object.assign(V[k] || {}, { statut: s, note: note.value.trim(), controle_par: session().user.email, controle_le: new Date().toISOString() });
-                dessiner();
-              }).catch(function (e) { msg.textContent = 'Échec : ' + e.message; });
-            } }, t);
-          };
-          return h('tr', { class: 'st-' + st },
-            h('td', { 'data-l': 'Donnée' }, x[1]), h('td', { 'data-l': 'Valeur' }, f(cur()[k]), r.saisi_le ? null : h('small', null, ' (' + M.Y + ')')),
-            h('td', { 'data-l': 'Justificatif' }, r.justificatif ? r.justificatif : h('small', { class: 'adm-s' }, 'aucun')),
-            h('td', { 'data-l': 'Statut' }, h('span', { class: 'adm-statut ' + st }, STATUTS[st]), r.controle_par ? h('small', { class: 'adm-par' }, r.controle_par.split('@')[0] + ', ' + quand(r.controle_le)) : null),
-            h('td', { 'data-l': 'Remarque' }, note),
-            h('td', { 'data-l': '' }, ctrl ? h('span', { class: 'adm-row' }, bouton('valide', 'Valider'), bouton('conteste', 'Contester')) : null, msg));
+      q.map(function (x) {
+        var k = x[0], r = V[k] || {}, o = ref[k] != null ? ref[k] : D.FICHE[k], v = c[k], ch = o ? 100 * (v - o) / o : 0;
+        var t = Object.assign({}, c); t[k] = o;
+        var a = M.futur(t), d = r2(b0.lo - a.lo), dh = r2(b0.hi - a.hi);
+        var note = h('input', { type: 'text', maxlength: '300', value: r.note || '', placeholder: 'Remarque si vous renvoyez', 'aria-label': 'Remarque sur ' + x[1], disabled: !ctrl });
+        var msg = h('small', { class: 'adm-msg', role: 'status' });
+        return h('article', { class: 'adm-ctl' },
+          h('div', null, h('h3', null, x[1]),
+            h('p', null, h('b', null, f(v)), h('small', null, ' en ' + CAMP + ', contre ' + f(o) + ' en ' + M.Y + (v !== o && o ? ' (' + (ch > 0 ? '+' : '') + f(ch, 0) + ' %)' : ''))),
+            h('small', null, x[3] + ', ' + x[2] + '. ', r.justificatif ? 'Preuve : ' + r.justificatif + '. ' : h('span', { class: 'adm-bad' }, 'Aucune preuve indiquée. '),
+              v === o ? 'Chiffre inchangé.' : d || dh ? 'Effet sur la note ' + (M.Y + 2) + ' : ' + (d > 0 ? '+' : '') + pt(d) + ' point garanti' + (dh !== d ? ', ' + (dh > 0 ? '+' : '') + pt(dh) + ' au mieux' : '') + '.' : 'Aucun effet sur la note ' + (M.Y + 2) + '.',
+              r.saisi_par ? ' Saisi par ' + r.saisi_par.split('@')[0] + ', ' + quand(r.saisi_le) + '.' : '')),
+          h('div', null, etincelle(k)),
+          ctrl ? h('div', null, note, h('p', { class: 'adm-row' },
+            h('button', { type: 'button', class: 'p', onclick: function () { decider(k, 'valide', '', msg); } }, 'Valider'),
+            h('button', { type: 'button', onclick: function () {
+              if (!note.value.trim()) { note.focus(); note.placeholder = 'Dites d’abord ce qu’il faut corriger'; return; }
+              decider(k, 'renvoye', note.value.trim(), msg);
+            } }, 'Renvoyer')), msg) : h('div'));
+      }),
+      h('h3', { class: 'adm-fam' }, 'Les autres données'),
+      h('table', { class: 'adm-t adm-stack' },
+        h('thead', null, h('tr', null, ['Donnée', 'Valeur ' + CAMP, 'État', ''].map(function (t) { return h('th', null, t); }))),
+        h('tbody', null, reste.map(function (x) {
+          var k = x[0], r = V[k] || {}, st = statutDe(k), msg = h('small', { class: 'adm-msg', role: 'status' });
+          return h('tr', { class: 'st-' + st }, h('td', { 'data-l': 'Donnée' }, x[1]), h('td', { 'data-l': 'Valeur' }, f(c[k])),
+            h('td', { 'data-l': 'État' }, h('span', { class: 'adm-statut ' + st }, STATUTS[st]), r.note && st === 'renvoye' ? h('small', { class: 'adm-par' }, r.note) : null,
+              r.controle_par ? h('small', { class: 'adm-par' }, r.controle_par.split('@')[0] + ', ' + quand(r.controle_le)) : null),
+            h('td', null, ctrl && st === 'valide' ? h('button', { type: 'button', class: 'adm-mini', 'aria-label': 'Rouvrir ' + x[1], onclick: function () { decider(k, 'envoye', '', msg); } }, 'Rouvrir') : null, msg));
         }))),
       h('h2', { class: 'adm-h2' }, 'Journal'),
       JOURNAL.length ? h('table', { class: 'adm-t adm-stack' }, h('tbody', null, JOURNAL.slice(0, 80).map(function (j) {
         var nom = (toutesDonnees().filter(function (x) { return x[0] === j.cle; })[0] || [0, j.cle === '*' ? 'Toute la saisie' : j.cle])[1];
-        var quoi = j.action === 'saisie' ? (j.avant == null ? '' : f(j.avant) + ' → ') + (j.apres == null ? '' : f(j.apres)) : j.action === 'controle' ? STATUTS[j.statut] || '' : 'Effacement';
+        var quoi = j.action === 'saisie' ? (j.avant == null ? '' : f(j.avant) + ' → ') + (j.apres == null ? '' : f(j.apres)) : j.action === 'envoi' ? 'Envoyée au contrôle' : j.action === 'controle' ? STATUTS[j.statut] || '' : 'Effacement';
         return h('tr', null, h('td', { 'data-l': 'Quand' }, h('small', null, quand(j.quand))), h('td', { 'data-l': 'Qui' }, h('small', null, (j.par || '').split('@')[0])), h('td', { 'data-l': 'Donnée' }, nom), h('td', { 'data-l': 'Action' }, quoi, j.note ? h('small', null, ' « ' + j.note + ' »') : null));
       }))) : h('p', { class: 'adm-s' }, 'Rien pour l’instant.')
     ];
@@ -496,7 +553,7 @@
     var l = $('adm-live'), c = $('adm-simc');
     if (l) { vider(l); l.appendChild(live()); }
     if (c) { vider(c); ajouter(c, crit(M.futur(simRaw()), base(), 'Avant')); }
-    indices(); garder();
+    indices(); bougerPiste(); garder();
   }
   PG.simulation = function () {
     var r = simRaw(), nomSc = h('input', { type: 'text', maxlength: '80', placeholder: 'Nom du scénario', 'aria-label': 'Nom du scénario' }), msg = h('small', { class: 'adm-msg', role: 'status' });
@@ -515,7 +572,7 @@
       return h('div', { class: 'adm-sl' }, h('label', null, x[1]), num, cur2, h('span', { class: 'adm-s', id: 'h-' + k }));
     };
     var page = [
-      h('div', { class: 'adm-stick', id: 'adm-live' }, live()),
+      h('div', { class: 'adm-stick' }, h('div', { id: 'adm-live' }, live()), D.KN && D.KN.length ? piste() : null),
       h('div', { class: 'adm-g2' },
         h('div', null, h('h2', null, 'Paramètres de l’édition ' + (M.Y + 2)), h('p', { class: 'adm-s' }, 'Une valeur déplacée ici est une hypothèse : elle ne change pas la saisie.'), D.SLIDERS.map(reglage)),
         h('div', null, h('h2', null, 'Effet sur la note'), h('p', { class: 'adm-s' }, 'Trait : la saisie, avant simulation.'), h('div', { id: 'adm-simc' }, crit(M.futur(r), base(), 'Avant')),
@@ -534,7 +591,7 @@
                 s.a_moi || ROLE === 'admin' ? h('button', { type: 'button', 'aria-label': 'Supprimer ' + s.nom, onclick: function () { rpc('classements_scenario_supprimer', { p_id: s.id }).then(chargerScen).then(dessiner); } }, 'Supprimer') : null));
           })) : h('p', { class: 'adm-s' }, 'Aucun scénario enregistré.')))
     ];
-    setTimeout(indices, 0);
+    setTimeout(function () { indices(); bougerPiste(); }, 0);
     return page;
   };
 
@@ -738,6 +795,7 @@
     nav.hidden = !etu;
     vider(nav);
     NAV.forEach(function (n) { if (n[0] === 'acces' && ROLE !== 'admin') return; nav.appendChild(h('a', { href: '#' + n[0], 'aria-current': n[0] === p ? 'page' : null }, n[1])); });
+    majNav();
     vider(app);
     ajouter(app, etu ? [h('section', null, PG[p]())] : [famPage(S.rk)]);
     garder();

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Impact ESTP : SQL 52 (Timo, 23 déc. 2026). Partie « Administration » du site.
---   Rôles : admin (Timo), saisie (remplit les données), direction (contrôle et simule).
+--   Rôles : admin (Timo), saisie (remplit et envoie les données), direction (valide ou renvoie, puis simule).
 --   Premier outil : le tableau de bord des classements (ancien « Simulateur de classements ESTP »).
 --   Les chiffres et le modèle ne sont PAS dans le dépôt : ils sont dans classements_modele,
 --   lisibles seulement par les comptes qui ont un rôle. Le site public n'en voit rien.
@@ -128,7 +128,7 @@ create table if not exists public.classements_valeurs (
   cle text not null check (cle ~ '^[a-zA-Z0-9_-]{1,40}$'),
   valeur numeric,
   justificatif text not null default '' check (char_length(justificatif) <= 300),
-  statut text not null default 'a_verifier' check (statut in ('a_verifier', 'valide', 'conteste')),
+  statut text not null default 'a_envoyer' check (statut in ('a_envoyer', 'envoye', 'valide', 'renvoye')),
   note text not null default '' check (char_length(note) <= 300),
   saisi_par uuid references auth.users (id) on delete set null,
   saisi_le timestamptz,
@@ -136,7 +136,7 @@ create table if not exists public.classements_valeurs (
   controle_le timestamptz,
   primary key (campagne, cle)
 );
-comment on table public.classements_valeurs is 'Administration : données saisies pour une campagne CTI, avec justificatif et contrôle par la direction.';
+comment on table public.classements_valeurs is 'Administration : données saisies pour une campagne CTI. Circuit : a_envoyer > envoye (saisie) > valide ou renvoye (direction).';
 alter table public.classements_valeurs enable row level security;
 revoke all on public.classements_valeurs from anon, authenticated;
 
@@ -144,7 +144,7 @@ create table if not exists public.classements_journal (
   id bigint generated always as identity primary key,
   campagne smallint not null,
   cle text not null,
-  action text not null check (action in ('saisie', 'controle', 'effacement')),
+  action text not null check (action in ('saisie', 'envoi', 'controle', 'effacement')),
   avant numeric,
   apres numeric,
   statut text,
@@ -172,7 +172,7 @@ end $$;
 revoke all on function public.classements_valeurs_lire(smallint) from public, anon;
 grant execute on function public.classements_valeurs_lire(smallint) to authenticated;
 
--- Saisie d'une donnée (rôles admin et saisie). Une valeur qui change repasse « à vérifier ».
+-- Saisie d'une donnée (rôles admin et saisie). Une valeur qui change repasse « à envoyer ».
 create or replace function public.classements_saisir(p_campagne smallint, p_cle text, p_valeur numeric, p_justificatif text)
 returns void
 language plpgsql security definer set search_path = '' as $$
@@ -188,7 +188,7 @@ begin
     values (p_campagne, p_cle, p_valeur, j, moi, now())
   on conflict (campagne, cle) do update set
     valeur = excluded.valeur, justificatif = excluded.justificatif, saisi_par = moi, saisi_le = now(),
-    statut = case when public.classements_valeurs.valeur is distinct from excluded.valeur then 'a_verifier' else public.classements_valeurs.statut end,
+    statut = case when public.classements_valeurs.valeur is distinct from excluded.valeur then 'a_envoyer' else public.classements_valeurs.statut end,
     controle_par = case when public.classements_valeurs.valeur is distinct from excluded.valeur then null else public.classements_valeurs.controle_par end,
     controle_le = case when public.classements_valeurs.valeur is distinct from excluded.valeur then null else public.classements_valeurs.controle_le end;
   insert into public.classements_journal (campagne, cle, action, avant, apres, note, par)
@@ -197,7 +197,31 @@ end $$;
 revoke all on function public.classements_saisir(smallint, text, numeric, text) from public, anon;
 grant execute on function public.classements_saisir(smallint, text, numeric, text) to authenticated;
 
--- Contrôle d'une donnée (rôles admin et direction) : validée, contestée ou à revoir, avec une remarque.
+-- Envoi au contrôle (rôles admin et saisie) : les données « à envoyer » ou « renvoyées » passent « à contrôler ».
+create or replace function public.classements_envoyer(p_campagne smallint, p_cles text[]) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  moi uuid := public.admin_exiger(array['admin', 'saisie']);
+  c text;
+  n integer := 0;
+begin
+  foreach c in array coalesce(p_cles, '{}'::text[]) loop
+    if c !~ '^[a-zA-Z0-9_-]{1,40}$' then continue; end if;
+    insert into public.classements_valeurs (campagne, cle, statut, saisi_par, saisi_le)
+      values (p_campagne, c, 'envoye', moi, now())
+    on conflict (campagne, cle) do update set statut = 'envoye'
+      where public.classements_valeurs.statut in ('a_envoyer', 'renvoye');
+    if found then
+      n := n + 1;
+      insert into public.classements_journal (campagne, cle, action, statut, par) values (p_campagne, c, 'envoi', 'envoye', moi);
+    end if;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.classements_envoyer(smallint, text[]) from public, anon;
+grant execute on function public.classements_envoyer(smallint, text[]) to authenticated;
+
+-- Contrôle d'une donnée (rôles admin et direction) : validée, renvoyée avec une remarque obligatoire, ou rouverte (« à contrôler »).
 create or replace function public.classements_controler(p_campagne smallint, p_cle text, p_statut text, p_note text)
 returns void
 language plpgsql security definer set search_path = '' as $$
@@ -205,7 +229,8 @@ declare
   moi uuid := public.admin_exiger(array['admin', 'direction']);
   n text := left(btrim(coalesce(p_note, '')), 300);
 begin
-  if p_statut not in ('a_verifier', 'valide', 'conteste') then raise exception 'statut' using errcode = '22023'; end if;
+  if p_statut not in ('envoye', 'valide', 'renvoye') then raise exception 'statut' using errcode = '22023'; end if;
+  if p_statut = 'renvoye' and n = '' then raise exception 'remarque obligatoire' using errcode = '22023'; end if;
   if p_cle !~ '^[a-zA-Z0-9_-]{1,40}$' then raise exception 'cle' using errcode = '22023'; end if;
   insert into public.classements_valeurs (campagne, cle, statut, note, controle_par, controle_le)
     values (p_campagne, p_cle, p_statut, n, moi, now())
