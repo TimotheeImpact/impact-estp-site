@@ -1764,6 +1764,9 @@ agenda:
   cal_assos: फ़ॉलो किए
   cal_autres: अन्य क्लब
   cal_sport: "खेल"
+  puce_assos: "संगठन"
+  puce_forums: "मेले"
+  a_venir: "आने वाला"
   cals_aria: कैलेंडर
   zone_titre: पास के इवेंट
   reglages: कैलेंडर सेटिंग्स
@@ -1825,6 +1828,15 @@ agenda:
     aujourdhui: आज
     demain: कल
     journee: पूरा दिन
+    jusqua: "%h तक"
+    un_cours: "1 क्लास"
+    n_cours: "%n क्लास"
+    un_exam: "1 परीक्षा"
+    n_exam: "%n परीक्षाएँ"
+    un_evt: "1 इवेंट"
+    n_evt: "%n इवेंट"
+    et: "और"
+    rien: "कुछ तय नहीं।"
     jy_vais: मैं आ रहा हूँ
     prochain: 'अगला: %h, %t'
     demain_a: कल %h से

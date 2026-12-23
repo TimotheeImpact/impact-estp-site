@@ -1764,6 +1764,9 @@ agenda:
   cal_assos: Takip edilenler
   cal_autres: Diğer kulüpler
   cal_sport: "Spor"
+  puce_assos: "Kulüpler"
+  puce_forums: "Fuarlar"
+  a_venir: "Yaklaşanlar"
   cals_aria: Takvimler
   zone_titre: Yakındaki etkinlikler
   reglages: Takvim ayarları
@@ -1825,6 +1828,15 @@ agenda:
     aujourdhui: bugün
     demain: yarın
     journee: Tüm gün
+    jusqua: "bitiş %h"
+    un_cours: "1 ders"
+    n_cours: "%n ders"
+    un_exam: "1 sınav"
+    n_exam: "%n sınav"
+    un_evt: "1 etkinlik"
+    n_evt: "%n etkinlik"
+    et: "ve"
+    rien: "Planlanmış bir şey yok."
     jy_vais: Katılıyorum
     prochain: 'Sırada: %h, %t'
     demain_a: Yarın %h itibarıyla

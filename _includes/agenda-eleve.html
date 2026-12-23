@@ -11,55 +11,46 @@
 {%- assign p = page.prefixe | default: "" -%}
 {%- assign ag = t.agenda -%}
 {%- assign cal = t.calendrier -%}
-<section class="agenda" id="agenda" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
+<section class="agenda" id="agenda" data-titre="{{ ag.titre }}" aria-labelledby="t-agenda" data-evenements="{{ '/evenements.json' | relative_url }}" data-evts-page="{{ p | append: '/evenements/' | relative_url }}" hidden>
   <script type="application/json" id="agenda-textes">{{ ag.js | jsonify }}</script>
   <header class="agenda-tete">
-    <h2 class="agenda-titre" id="t-agenda">{{ ag.titre }}</h2>
-    <div class="agenda-nav">
-      <button type="button" class="agenda-fleche" id="agenda-prec" aria-label="{{ ag.js.semaine_prec }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span class="agenda-mois" id="agenda-mois" aria-live="polite"></span>
-      <button type="button" class="agenda-fleche" id="agenda-suiv" aria-label="{{ ag.js.semaine_suiv }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="agenda-tete-t">
+      <h2 class="agenda-titre" id="t-agenda">{{ ag.titre }}</h2>
+      <p class="agenda-phrase"><span id="agenda-phrase" aria-live="polite"></span> <button type="button" class="agenda-auj" id="agenda-auj" hidden>{{ ag.js.aujourdhui | capitalize }}</button></p>
     </div>
-    <button type="button" class="agenda-roue agenda-vue" id="agenda-vue" data-vue="semaine" aria-label="{{ ag.js.vue_mois }}" title="{{ ag.js.vue_mois }}"><svg class="ico-vue-semaine" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="16" width="16" height="4" rx="1.5"/></svg><svg class="ico-vue-mois" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M9.2 10v10M14.8 10v10M3.5 15h17M8 3v4M16 3v4"/></svg><svg class="ico-vue-jour" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><rect x="8" y="13" width="8" height="4" rx="1"/></svg></button>
-    <button type="button" class="agenda-roue" id="agenda-roue" aria-expanded="false" aria-controls="agenda-reglages" aria-label="{{ ag.reglages }}" title="{{ ag.reglages }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    {%- comment -%} Un seul filtre à la fois ; retoucher le même remet tout (Timo, 23 déc. : « le fil de ta journée »). {%- endcomment %}
+    <div class="agenda-puces" id="agenda-puces" role="group" aria-label="{{ ag.cals_aria }}">
+      <button type="button" class="agenda-puce ag-cours" data-voir="cours" aria-pressed="false">{{ ag.cal_cours }}</button>
+      <button type="button" class="agenda-puce ag-asso" data-voir="assos" aria-pressed="false">{{ ag.puce_assos }}</button>
+      <button type="button" class="agenda-puce ag-alumni" data-voir="alumni" aria-pressed="false">Alumni</button>
+      <button type="button" class="agenda-puce ag-forum" data-voir="forums" aria-pressed="false">{{ ag.puce_forums }}</button>
+      <button type="button" class="agenda-puce ag-perso" data-voir="perso" id="agenda-cal-perso" aria-pressed="false" hidden>{{ cal.perso }}</button>
+    </div>
+    <div class="agenda-outils">
+      <button type="button" class="agenda-roue agenda-vue" id="agenda-vue" data-vue="jour" aria-label="{{ ag.js.vue_mois }}" title="{{ ag.js.vue_mois }}"><svg class="ico-vue-mois" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M9.2 10v10M14.8 10v10M3.5 15h17M8 3v4M16 3v4"/></svg><svg class="ico-vue-jour" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><rect x="8" y="13" width="8" height="4" rx="1"/></svg></button>
+      <button type="button" class="agenda-roue" id="agenda-roue" aria-expanded="false" aria-controls="agenda-reglages" aria-label="{{ ag.reglages }}" title="{{ ag.reglages }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
   </header>
 
-  <div class="agenda-cals" id="agenda-cals" role="group" aria-label="{{ ag.cals_aria }}">
-    {%- comment -%} Menu « Voir » (Timo, 17 déc.) : tout, ou un seul calendrier à la fois (cours, assos, Alumni…). {%- endcomment %}
-    <label class="visually-hidden" for="agenda-voir">{{ ag.cals_aria }}</label>
-    <select class="agenda-voir" id="agenda-voir">
-      <option value="tout">{{ ag.voir_tout }}</option>
-      <option value="cours">{{ ag.cal_cours }}</option>
-      <option value="toutes">{{ ag.js.toutes_assos }}</option>
-      <option value="assos">{{ ag.cal_assos }}</option>
-      <option value="alumni">ESTP Alumni</option>
-      <option value="forums">{{ ag.cal_forums }}</option>
-      <option value="secteur">{{ ag.cal_secteur }}</option>
-      <option value="sport">{{ ag.cal_sport }}</option>
-      <option value="perso" id="agenda-cal-perso" hidden>{{ cal.perso }}</option>
-    </select>
-    {%- comment -%} Choix d'une asso (assets/js/agenda.js) : les siennes d'abord, avec logo et recherche. {%- endcomment %}
-    <div class="agenda-asso-choix" id="agenda-asso-bloc" hidden>
-      <button type="button" class="agenda-asso-btn" id="agenda-asso-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="agenda-asso-panneau"><span class="agenda-asso-logo" id="agenda-asso-logo" aria-hidden="true"></span><span class="agenda-asso-nom" id="agenda-asso-nom">{{ ag.js.toutes_assos }}</span><svg class="agenda-asso-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="agenda-asso-panneau" id="agenda-asso-panneau" hidden>
-        <input type="search" class="agenda-asso-q" id="agenda-asso-q" placeholder="{{ ag.js.chercher_asso }}" aria-label="{{ ag.js.chercher_asso }}" autocomplete="off" enterkeyhint="search">
-        <ul class="agenda-asso-liste" id="agenda-asso-liste" role="listbox" aria-label="{{ ag.js.toutes_assos }}"></ul>
-      </div>
+  {%- comment -%} Choix d'une asso (assets/js/agenda.js), affiché avec le filtre « Assos » : les siennes d'abord, avec logo et recherche. {%- endcomment %}
+  <div class="agenda-cals">
+  <div class="agenda-asso-choix" id="agenda-asso-bloc" hidden>
+    <button type="button" class="agenda-asso-btn" id="agenda-asso-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="agenda-asso-panneau"><span class="agenda-asso-logo" id="agenda-asso-logo" aria-hidden="true"></span><span class="agenda-asso-nom" id="agenda-asso-nom">{{ ag.js.toutes_assos }}</span><svg class="agenda-asso-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="agenda-asso-panneau" id="agenda-asso-panneau" hidden>
+      <input type="search" class="agenda-asso-q" id="agenda-asso-q" placeholder="{{ ag.js.chercher_asso }}" aria-label="{{ ag.js.chercher_asso }}" autocomplete="off" enterkeyhint="search">
+      <ul class="agenda-asso-liste" id="agenda-asso-liste" role="listbox" aria-label="{{ ag.js.toutes_assos }}"></ul>
     </div>
   </div>
+  </div>
 
-  <p class="agenda-prochain" id="agenda-prochain" hidden></p>
   {%- comment -%} Billets d'évènements d'assos à venir (assets/js/billets.js) {%- endcomment %}
   <div class="billets-miens" id="billets-miens" hidden></div>
 
-  <div class="agenda-semaine" id="agenda-semaine" role="tablist" aria-label="{{ ag.js.jours_aria }}"></div>
-
-  <div class="agenda-journee" id="agenda-journee" role="tabpanel" aria-live="polite">
-    <div class="agenda-colonne" id="agenda-colonne"></div>
-    <div class="agenda-grille" id="agenda-grille" hidden></div>
-    <ol class="agenda-liste" id="agenda-liste"></ol>
-    <ul class="agenda-autres" id="agenda-autres" hidden></ul>
-    <p class="agenda-rien" id="agenda-rien" hidden></p>
+  <div class="agenda-bande">
+    <button type="button" class="agenda-fleche" id="agenda-prec" aria-label="{{ ag.js.semaine_prec }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="agenda-semaine" id="agenda-semaine" role="tablist" aria-label="{{ ag.js.jours_aria }}"></div>
+    <span class="agenda-mois" id="agenda-mois" aria-live="polite" hidden></span>
+    <button type="button" class="agenda-fleche" id="agenda-suiv" aria-label="{{ ag.js.semaine_suiv }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 
   {%- comment -%} Pas encore de lien MyESTP : 3 étapes {%- endcomment %}
@@ -75,6 +66,15 @@
       <button type="submit" class="btn primary small pi pi-lien">{{ ag.relier }}</button>
     </div>
   </form>
+
+  <div class="agenda-corps2" id="agenda-journee" role="tabpanel" aria-labelledby="t-agenda">
+    <ol class="aj" id="agenda-liste"></ol>
+    <div class="agenda-grille" id="agenda-grille" hidden></div>
+    <aside class="aj-suite" id="agenda-suite" aria-labelledby="agenda-suite-t" hidden>
+      <h3 class="aj-suite-t" id="agenda-suite-t">{{ ag.a_venir }}</h3>
+      <ul id="agenda-suite-l"></ul>
+    </aside>
+  </div>
 
   <p class="agenda-msg" id="agenda-msg" role="status" aria-live="polite" hidden></p>
 

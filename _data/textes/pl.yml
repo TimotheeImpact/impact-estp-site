@@ -1764,6 +1764,9 @@ agenda:
   cal_assos: Obserwowane
   cal_autres: Inne koła
   cal_sport: "Sport"
+  puce_assos: "Organizacje"
+  puce_forums: "Targi"
+  a_venir: "Wkrótce"
   cals_aria: Kalendarze
   zone_titre: Wydarzenia w pobliżu
   reglages: Ustawienia kalendarza
@@ -1825,6 +1828,15 @@ agenda:
     aujourdhui: dziś
     demain: jutro
     journee: Cały dzień
+    jusqua: "do %h"
+    un_cours: "zajęcia: 1"
+    n_cours: "zajęcia: %n"
+    un_exam: "egzaminy: 1"
+    n_exam: "egzaminy: %n"
+    un_evt: "wydarzenia: 1"
+    n_evt: "wydarzenia: %n"
+    et: "i"
+    rien: "Nic zaplanowanego."
     jy_vais: Będę
     prochain: 'Dalej: %h, %t'
     demain_a: Jutro od %h

@@ -1764,6 +1764,9 @@ agenda:
   cal_assos: Të ndjekura
   cal_autres: Klube të tjera
   cal_sport: "Sport"
+  puce_assos: "Shoqatat"
+  puce_forums: "Panaire"
+  a_venir: "Së shpejti"
   cals_aria: Kalendarët
   zone_titre: Evente afër
   reglages: Cilësimet e kalendarit
@@ -1825,6 +1828,15 @@ agenda:
     aujourdhui: sot
     demain: nesër
     journee: Gjithë ditën
+    jusqua: "deri në %h"
+    un_cours: "1 mësim"
+    n_cours: "%n mësime"
+    un_exam: "1 provim"
+    n_exam: "%n provime"
+    un_evt: "1 aktivitet"
+    n_evt: "%n aktivitete"
+    et: "dhe"
+    rien: "Asgjë e planifikuar."
     jy_vais: Do të marr pjesë
     prochain: 'Në vijim: %h, %t'
     demain_a: Nesër nga %h

@@ -1764,6 +1764,9 @@ agenda:
   cal_assos: A seguir
   cal_autres: Outras associações
   cal_sport: "Desporto"
+  puce_assos: "Associações"
+  puce_forums: "Feiras"
+  a_venir: "A seguir"
   cals_aria: Calendários
   zone_titre: Eventos perto
   reglages: Definições da agenda
@@ -1825,6 +1828,15 @@ agenda:
     aujourdhui: hoje
     demain: amanhã
     journee: Todo o dia
+    jusqua: "até às %h"
+    un_cours: "1 aula"
+    n_cours: "%n aulas"
+    un_exam: "1 exame"
+    n_exam: "%n exames"
+    un_evt: "1 evento"
+    n_evt: "%n eventos"
+    et: "e"
+    rien: "Nada previsto."
     jy_vais: Vou
     prochain: 'A seguir: %h, %t'
     demain_a: Amanhã a partir das %h
