@@ -46,7 +46,7 @@
   });
 
   /* ---------- Glisser le doigt vers la gauche ou la droite : onglet suivant ou précédent (Timo, 16 déc. 2026) ----------
-     Ordre de la barre : Accueil, Parcours, Offres, Agenda, Profil. On ignore un geste qui part d'un bord (retour du téléphone),
+     Ordre de la barre de la partie ouverte (média ou appli étudiante). On ignore un geste qui part d'un bord (retour du téléphone),
      d'un champ, d'une zone qui défile de côté, ou quand une fenêtre est ouverte. */
   var onglets = Array.prototype.slice.call(document.querySelectorAll('.barre-appli a[data-onglet]'));
   var actuel = -1;
@@ -134,13 +134,12 @@
       var jour = new Date().toISOString().slice(0, 10);
       if (!(c && c.saveData) && navigator.onLine && window.localStorage.getItem('impact-precharge') !== jour) {
         var pages = [];
-        Array.prototype.forEach.call(document.querySelectorAll('.barre-appli a[href]'), function (a) { pages.push(a.getAttribute('href')); });
-        var ong = document.querySelector('.barre-appli a[data-onglet="parcours"]');
-        var prefixe = ong ? ong.getAttribute('href').replace(/parcours\/$/, '') : '/';
-        ['assos/', 'jeux/', 'entreprises/'].forEach(function (p) { pages.push(prefixe + p); });
+        var lang = (racine.getAttribute('lang') || 'fr').slice(0, 2);
+        var prefixe = ({ en: '/en/', it: '/it/', de: '/de/', es: '/es/', pt: '/pt/', tr: '/tr/', sq: '/sq/', hi: '/hi/', pl: '/pl/' })[lang] || '/';
+        ['', 'interviews/', 'reels/', 'podcast/', 'evenements/', 'assos/', 'stages/', 'parcours/', 'mon-profil/', 'entraide/', 'jeux/', 'entreprises/'].forEach(function (p) { pages.push(prefixe + p); });
         ['/offres.json', '/evenements.json', '/entreprises.json', '/recherche.json'].forEach(function (p) { pages.push(p); });
         // Feuilles de style propres aux onglets (sorties de site.css pour la vitesse) : gardées pour le hors connexion.
-        ['compte', 'agenda', 'billets', 'assos', 'parcours', 'jeux'].forEach(function (f) { pages.push('/assets/css/' + f + '.css'); });
+        ['compte', 'agenda', 'billets', 'assos', 'parcours', 'jeux', 'entraide'].forEach(function (f) { pages.push('/assets/css/' + f + '.css'); });
         fetch('/entreprises.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (ent) {
           Object.keys(ent || {}).forEach(function (slug) { if (/^[a-z0-9-]+$/.test(slug)) pages.push(prefixe + 'entreprises/' + slug + '/'); });
           return navigator.serviceWorker.ready;

@@ -234,7 +234,7 @@
     var prenom = profil && profil.prenom;
     $('c-tete-label').textContent = txt('tete_label');
     $('c-tete-titre').textContent = prenom ? txt('tete_bonjour').replace('%prenom%', prenom) : txt('tete_titre');
-    $('c-tete-intro').textContent = '';
+    if ($('c-tete-intro')) $('c-tete-intro').textContent = '';
   };
 
   // Les 11 informations attendues (LinkedIn est facultatif).
@@ -289,10 +289,12 @@
   };
   var manquantsDans = function (d) {
     var n = 0;
+    // Champ caché dans la partie elle-même (un onglet fermé autour ne compte pas, sinon un profil vide passait « Complet »).
+    var cache = function (el) { var h = el.closest('[hidden]'); return !!h && d.contains(h); };
     d.querySelectorAll('input[required]:not([type="file"]), select[required], textarea[required]').forEach(function (el) {
-      if (!el.closest('[hidden]') && !String(el.value || '').trim()) n++;
+      if (!cache(el) && !String(el.value || '').trim()) n++;
     });
-    if (ecoleAutre && d.contains(ecoleAutre) && !ecoleAutre.closest('[hidden]') && !ecoleAutre.value.trim()) n++;
+    if (ecoleAutre && d.contains(ecoleAutre) && !cache(ecoleAutre) && !ecoleAutre.value.trim()) n++;
     if (d.querySelector('input[name="recherche"]') && !d.querySelector('input[name="recherche"]:checked')) n++;
     return n;
   };

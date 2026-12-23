@@ -11,7 +11,6 @@
   {%- if site.comptes_ouverts %}
   <p class="label" id="c-tete-label">{{ c.label }}</p>
   <h1 id="c-tete-titre">{{ c.titre }}</h1>
-  <p class="intro" id="c-tete-intro">{{ c.intro }}</p>
   {%- else %}
   <p class="label" id="c-tete-label">{{ t.profil.label }}</p>
   <h1 id="c-tete-titre">{{ t.profil.titre }}</h1>
@@ -56,20 +55,7 @@
   </div>
 
   {%- comment -%} 2. Connexion par lien magique {%- endcomment %}
-  <div class="pool" id="c-connexion" hidden>
-    <div class="why">
-      <div class="profile-cards">
-        <div class="profile-card">
-          <p class="label">{{ c.pourquoi_label }}</p>
-          <h2>{{ c.pourquoi_titre }}</h2>
-          <ul>
-            {%- for l in c.pourquoi %}
-            <li>{{ l }}</li>
-            {%- endfor %}
-          </ul>
-        </div>
-      </div>
-    </div>
+  <div class="compte-connexion" id="c-connexion" hidden>
     <form class="sheet" id="c-form-connexion" novalidate>
       <fieldset class="all">
         <legend class="visually-hidden">{{ c.connexion_titre }}</legend>

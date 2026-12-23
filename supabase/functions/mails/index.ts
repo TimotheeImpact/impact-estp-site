@@ -106,8 +106,8 @@ const gabarit = (l: Langue, prenom: string, corps: string, bouton: { url: string
 </td></tr></table></body></html>`;
 };
 
-const envoyer = async (a: string, sujet: string, html: string) => {
-  await smtp.sendMail({ from: 'Impact ESTP <contact@impactestp.fr>', to: a, subject: sujet, html });
+const envoyer = async (a: string, sujet: string, html: string, repondreA?: string) => {
+  await smtp.sendMail({ from: 'Impact ESTP <contact@impactestp.fr>', to: a, subject: sujet, html, ...(repondreA ? { replyTo: repondreA } : {}) });
 };
 
 // Note un envoi une seule fois ; renvoie false si ce mail est déjà parti.
@@ -550,6 +550,34 @@ async function ecole(id: number) {
   return 'envoye';
 }
 
+// Demande de salle d'une asso (SQL 49) : mail au contact de l'école de ce campus, avec un lien pour répondre sans compte.
+const CAMPUS_NOM: Record<string, string> = { cachan: 'Cachan', troyes: 'Troyes', dijon: 'Dijon', orleans: 'Orléans', aix: 'Aix-en-Provence' };
+async function salle(id: number) {
+  const { data: s } = await sb.from('assos_salles').select('*').eq('id', id).maybeSingle();
+  if (!s || s.envoi !== 'impact' || s.statut !== 'attente' || !/^[0-9a-f]{40}$/.test(s.code)) return 'rien';
+  const { data: c } = await sb.from('salles_contacts').select('nom, email').eq('campus', s.campus).maybeSingle();
+  if (!c?.email) return 'sans contact';
+  if (!(await reserver(`salle:${id}`, null as unknown as string))) return 'deja';
+  const { data: a } = await sb.from('assos').select('nom').eq('id', s.asso_id).maybeSingle();
+  const asso = a?.nom || s.asso_id;
+  const jour = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${s.date_salle}T12:00:00Z`));
+  const mailAsso = s.demandeur ? await mailDe(s.demandeur) : '';
+  const ligne = (k: string, v: string) => v ? `<tr><td style="padding:4px 16px 4px 0;color:#5b6b73;vertical-align:top">${k}</td><td style="padding:4px 0"><b>${echap(v)}</b></td></tr>` : '';
+  const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f3f5f4;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#14202b">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;border:1px solid #e1e6e4">
+<tr><td style="padding:28px 32px 8px"><img src="${SITE}/assets/img/logo.png" alt="Impact ESTP" height="36" style="height:36px"></td></tr>
+<tr><td style="padding:8px 32px 0;font-size:16px;line-height:1.6"><p style="margin:16px 0">Bonjour,</p>
+<p style="margin:0 0 16px">L'association <b>${echap(asso)}</b> demande une salle sur le campus de ${echap(CAMPUS_NOM[s.campus] ?? s.campus)}.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px;margin:0 0 16px">${ligne('Objet', s.objet)}${ligne('Date', jour)}${ligne('Horaires', `${String(s.debut).slice(0, 5)} à ${String(s.fin).slice(0, 5)}`)}${ligne('Personnes', String(s.personnes))}${ligne('Besoins', s.besoins)}${ligne('Demandé par', s.demandeur_nom)}</table></td></tr>
+<tr><td style="padding:8px 32px 32px"><a href="${SITE}/salle/?c=${s.code}" style="display:inline-block;background:#0e3b4a;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Répondre à la demande</a></td></tr>
+</table>
+<p style="max-width:560px;font-size:12px;line-height:1.5;color:#5b6b73;margin:16px auto 0">Vous recevez ce mail car vous gérez les salles de ce campus pour les associations. Ce lien vous est réservé.</p>
+</td></tr></table></body></html>`;
+  await envoyer(c.email, `Demande de salle : ${asso}, ${jour}`, html, mailAsso || undefined);
+  return 'envoye';
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
   const { data: bon } = await sb.rpc('jeton_mails');
@@ -568,6 +596,7 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'question_reponse' && corps.id) r = await questionReponse(Number(corps.id));
     else if (corps.mode === 'question_entreprise' && corps.id) r = await questionEntreprise(Number(corps.id));
     else if (corps.mode === 'abonnes' && corps.id) r = await abonnes(Number(corps.id));
+    else if (corps.mode === 'salle' && corps.id) r = await salle(Number(corps.id));
     else if (corps.mode === 'bilan') r = await bilan();
     // Vérifie le relais (Brevo ou OVH) sans rien envoyer ni montrer de secret.
     else if (corps.mode === 'verif') r = (BREVO_USER && BREVO_KEY ? 'brevo' : 'ovh') + ':' + (await smtp.verify().then(() => 'ok', (e) => 'refus ' + String((e as Error)?.message ?? '').slice(0, 80)));

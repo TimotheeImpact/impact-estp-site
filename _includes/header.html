@@ -3,15 +3,12 @@
   Deux parties bien séparées (Timo, 23 déc. 2026) : Impact le média, et Impact l'appli au service de la vie étudiante.
   La bande du haut fait passer de l'une à l'autre ; le menu en dessous ne montre que les pages de la partie ouverte.
 {%- endcomment -%}
-{%- assign _pages_appli = "evenements,assos,ambassadeurs,stages,parcours,entraide,jeux,jeu,forum,mentorat,gratifications,classement,retours,mon-profil,appli,assistant" | split: "," -%}
-{%- assign _seg = page.url | remove_first: p | split: "/" -%}
-{%- assign _univers = "media" -%}
-{%- if _seg[1] and _pages_appli contains _seg[1] -%}{%- assign _univers = "appli" -%}{%- endif -%}
+{%- include univers.html -%}
 <header class="top">
   <nav class="bande" aria-label="{{ t.commun.univers.aria }}">
     <div class="bande-in">
       <a href="{{ p | append: '/' | relative_url }}"{% if _univers == "media" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.media }}</b> <span>{{ t.commun.univers.media_sous }}</span></a>
-      <a href="{{ p | append: '/mon-profil/' | relative_url }}"{% if _univers == "appli" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.appli }}</b> <span>{{ t.commun.univers.appli_sous }}</span></a>
+      <a href="{{ p | append: '/mon-profil/' | relative_url }}" data-partie="appli"{% if _univers == "appli" %} class="actif" aria-current="true"{% endif %}><b>{{ t.commun.univers.appli }}</b> <span>{{ t.commun.univers.appli_sous }}</span></a>
     </div>
   </nav>
   <div class="wrap">

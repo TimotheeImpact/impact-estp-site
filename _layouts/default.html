@@ -27,7 +27,7 @@
   {%- if page.compte %}{% assign _css = _css | append: " compte agenda billets" %}{% endif %}
   {%- if page.agenda %}{% assign _css = _css | append: " agenda billets" %}{% endif %}
   {%- if page.assos_espace %}{% assign _css = _css | append: " assos billets" %}{% endif %}
-  {%- if page.ambassadeurs %}{% assign _css = _css | append: " assos" %}{% endif %}
+  {%- if page.ambassadeurs or page.salle %}{% assign _css = _css | append: " assos" %}{% endif %}
   {%- if page.parcours %}{% assign _css = _css | append: " parcours" %}{% endif %}
   {%- if page.jeux or page.jeu %}{% assign _css = _css | append: " jeux" %}{% endif %}
   {%- if page.forum %}{% assign _css = _css | append: " forum" %}{% endif %}
@@ -104,8 +104,10 @@
   <script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/assos.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
+  {%- if page.salle and site.supabase_url != "" %}<script src="{{ '/assets/js/salle.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.assos_espace and site.supabase_url != "" %}
   <script src="{{ '/assets/js/assos-espace.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- if page.assos_espace == "gerer" %}<script src="{{ '/assets/js/releve.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.assos_espace == "gerer" %}<script src="{{ '/assets/js/tresorerie.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.assos_espace == "gerer" %}<script src="{{ '/assets/js/bureau.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.assos_espace == "gerer" %}<script src="{{ '/assets/js/tableau.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}

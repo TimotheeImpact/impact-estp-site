@@ -1,6 +1,7 @@
 /* Outils du bureau des assos (Timo, 22 déc. 2026) : onglet « Bureau » de /assos/gerer/.
    Tâches par évènement (responsable, échéance, rappel la veille), modèles d'évènement, sponsors reliés à la trésorerie,
-   statistiques de venue, passation en un clic. Base : supabase/43-assos-outils.sql.
+   documents du bureau, demandes de salle, statistiques de venue, passation en un clic.
+   Base : supabase/43-assos-outils.sql et supabase/49-dossiers-documents-salles.sql.
    Aucun HTML écrit depuis ce script (Trusted Types) : uniquement createElement et textContent.
    assets/js/assos-espace.js envoie l'évènement « ae-bureau » (asso choisie) quand l'onglet s'ouvre. */
 (function () {
@@ -59,9 +60,9 @@
     o = o || {};
     return jeton().then(function (s) {
       var h = { apikey: cfg.cle, Authorization: 'Bearer ' + (s ? s.access_token : cfg.cle) };
-      if (o.body !== undefined) h['Content-Type'] = 'application/json';
+      if (o.type) h['Content-Type'] = o.type; else if (o.body !== undefined) h['Content-Type'] = 'application/json';
       if (o.prefer) h.Prefer = o.prefer;
-      return fetch(cfg.url + chemin, { method: o.method || 'GET', headers: h, body: o.body === undefined ? undefined : JSON.stringify(o.body) });
+      return fetch(cfg.url + chemin, { method: o.method || 'GET', headers: h, body: o.body === undefined ? undefined : o.type ? o.body : JSON.stringify(o.body) });
     }).then(function (r) {
       return r.text().then(function (t) {
         var d = null;
@@ -84,6 +85,13 @@
         { id: 't3', evenement_id: 'e1', titre: 'Trouver un traiteur', responsable: 'm2', echeance: J(15).slice(0, 10), fait: false, ordre: 3 },
         { id: 't4', evenement_id: 'e1', titre: 'Affiche et post Instagram', responsable: 'm3', echeance: J(25).slice(0, 10), fait: false, ordre: 4 }],
       modeles: [],
+      documents: [
+        { id: 'd1', categorie: 'statuts', titre: 'Statuts signés', date_doc: J(-420).slice(0, 10), chemin: 'demo/1-aaaaaa.pdf', taille: 412000, depose_nom: 'Léa', depose_par: 'm2' },
+        { id: 'd2', categorie: 'ag', titre: 'PV de l\'assemblée générale', date_doc: J(-95).slice(0, 10), chemin: 'demo/2-aaaaaa.pdf', taille: 188000, depose_nom: 'Toi', depose_par: 'm1' },
+        { id: 'd3', categorie: 'pv', titre: 'Réunion du bureau de novembre', date_doc: J(-30).slice(0, 10), chemin: 'demo/3-aaaaaa.docx', taille: 46000, depose_nom: 'Hugo', depose_par: 'm3' }],
+      salles: [
+        { id: 1, evenement_id: 'e1', campus: 'cachan', objet: 'Gala de printemps', date_salle: J(45).slice(0, 10), debut: '19:00:00', fin: '23:00:00', personnes: 200, besoins: 'Sono et vestiaire', statut: 'attente', salle: '', envoi: 'asso', demandeur_nom: 'Toi' },
+        { id: 2, evenement_id: null, campus: 'cachan', objet: 'Réunion du bureau', date_salle: J(6).slice(0, 10), debut: '18:00:00', fin: '19:30:00', personnes: 12, besoins: '', statut: 'accordee', salle: 'B12', envoi: 'asso', demandeur_nom: 'Léa' }],
       sponsors: [
         { id: 's1', nom: 'PME du BTP', montant: 80000, statut: 'paye', contact: 'Mme Martin', contrepartie: 'Logo sur l\'affiche du gala', evenement_id: 'e1' },
         { id: 's2', nom: 'Banque du campus', montant: 50000, statut: 'signe', contact: 'M. Bernard', contrepartie: 'Stand au gala', evenement_id: 'e1' },
@@ -110,6 +118,10 @@
       else if (/rpc\/sponsor_encaisser/.test(chemin)) D.sponsors.forEach(function (s) { if (s.id === b.p_id) s.statut = 'paye'; });
       else if (/rpc\/sponsor_annuler/.test(chemin)) D.sponsors.forEach(function (s) { if (s.id === b.p_id) s.statut = 'signe'; });
       else if (/rpc\/asso_passation/.test(chemin)) r = 'demo';
+      else if (/rpc\/salle_noter/.test(chemin)) D.salles.forEach(function (s) { if (s.id === b.p_id) { s.statut = b.p_statut; s.salle = b.p_salle || ''; } });
+      else if (/^\/storage\//.test(chemin)) return m === 'POST' && /sign/.test(chemin) ? Promise.reject(new Error('demo')) : Promise.resolve(null);
+      else if (/assos_documents/.test(chemin)) { if (m === 'POST') Object.assign(b, { depose_nom: 'Toi', depose_par: 'm1' }); table('documents'); }
+      else if (/assos_salles/.test(chemin)) { if (m === 'POST') Object.assign(b, { id: 100 + (++nId), statut: 'attente', salle: '', envoi: 'asso', demandeur_nom: 'Toi' }); table('salles'); }
       else if (/assos_evenements/.test(chemin)) r = D.evts;
       else if (/assos_taches/.test(chemin)) table('taches');
       else if (/assos_modeles/.test(chemin)) table('modeles');
@@ -172,7 +184,7 @@
     var nav = el('div', 'bu-nav');
     nav.setAttribute('role', 'group');
     nav.setAttribute('aria-label', txt('onglet'));
-    var secs = [['taches', 'pi-valider'], ['sponsors', 'pi-drapeau'], ['venue', 'pi-tableau'], ['passation', 'pi-cle']];
+    var secs = [['taches', 'pi-valider'], ['salles', 'pi-accueil'], ['documents', 'pi-copier'], ['sponsors', 'pi-drapeau'], ['venue', 'pi-tableau'], ['passation', 'pi-cle']];
     secs.forEach(function (s) {
       var b = bouton('bu-nav-b pi ' + s[1], txt('s_' + s[0]));
       b.setAttribute('aria-pressed', s[0] === section ? 'true' : 'false');
@@ -186,14 +198,14 @@
   var afficher = function () {
     vider(zones.corps);
     zones.corps.appendChild(el('p', 'tr-vide', '…'));
-    var f = { taches: afficherTaches, sponsors: afficherSponsors, venue: afficherVenue, passation: afficherPassation }[section];
+    var f = { taches: afficherTaches, salles: afficherSalles, documents: afficherDocuments, sponsors: afficherSponsors, venue: afficherVenue, passation: afficherPassation }[section];
     f().catch(function (err) { vider(zones.corps); zones.corps.appendChild(el('p', 'tr-vide', erreurTxt(err))); });
   };
 
   var chargerBase = function () {
     return Promise.all([
       rpc('asso_equipe', { p_asso: asso }).catch(function () { return []; }),
-      api('/rest/v1/assos_evenements?select=id,titre,debut,places&asso_id=eq.' + encodeURIComponent(asso) + '&statut=not.in.(annule,retire)&order=debut.desc&limit=60').catch(function () { return []; })
+      api('/rest/v1/assos_evenements?select=id,titre,debut,fin,places&asso_id=eq.' + encodeURIComponent(asso) + '&statut=not.in.(annule,retire)&order=debut.desc&limit=60').catch(function () { return []; })
     ]).then(function (r) {
       equipe = r[0] || [];
       evts = r[1] || [];
@@ -343,7 +355,258 @@
     });
   };
 
-  /* ---------- 2. Sponsors (reliés à la trésorerie) ---------- */
+  /* ---------- 2. Demandes de salle ----------
+     Sans contact de l'école enregistré : l'asso envoie un mail déjà écrit et note la réponse.
+     Avec un contact (table salles_contacts) : Impact envoie la demande, l'école répond par un lien (/salle/). */
+  var CAMPUS = ['cachan', 'troyes', 'dijon', 'orleans', 'aix'];
+  var campusTxt = function (c) { return (T.campus || {})[c] || c; };
+  var heure = function (h) { return String(h || '').slice(0, 5); };
+  var dateLongue = function (d) { try { return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
+  var deux = function (n) { return String(n).padStart(2, '0'); };
+  // Le mail part à l'école : toujours en français.
+  var mailSalle = function (s) {
+    var sujet = 'Demande de salle : ' + assoNom + ', ' + dateLongue(s.date_salle);
+    var corps = ['Bonjour,', '', 'L\'association ' + assoNom + ' souhaite réserver une salle sur le campus de ' + campusTxt(s.campus) + '.', '',
+      'Objet : ' + s.objet, 'Date : ' + dateLongue(s.date_salle), 'Horaires : ' + heure(s.debut) + ' à ' + heure(s.fin), 'Nombre de personnes : ' + s.personnes]
+      .concat(s.besoins ? ['Besoins : ' + s.besoins] : []).concat(['', 'Pouvez-vous nous dire si c\'est possible, et dans quelle salle ?', '', 'Bien cordialement,', s.demandeur_nom || '', assoNom]).join('\n');
+    return { sujet: sujet, corps: corps };
+  };
+  var afficherSalles = function () {
+    return api('/rest/v1/assos_salles?select=id,evenement_id,campus,objet,date_salle,debut,fin,personnes,besoins,statut,salle,reponse,repondu_par,envoi,demandeur_nom&asso_id=eq.' + encodeURIComponent(asso) + '&statut=neq.annulee&order=date_salle.desc&limit=60').then(function (l) {
+      var auj = aujourdhui();
+      l = (l || []).filter(function (s) { return s.statut !== 'annulee'; });
+      // À venir d'abord (la plus proche en tête), puis les passées.
+      var avenir = l.filter(function (s) { return s.date_salle >= auj; }).sort(function (a, b) { return a.date_salle < b.date_salle ? -1 : 1; });
+      var z = zones.corps;
+      vider(z);
+      if (!avenir.length) z.appendChild(el('p', 'tr-vide', txt('sa_vide')));
+      var ul = el('ul', 'tr-ops');
+      avenir.forEach(function (s) {
+        var li = el('li', 'tr-op bu-salle bu-salle-' + s.statut);
+        var g = el('div', 'tr-op-g');
+        g.appendChild(el('span', 'tr-op-lib', s.objet));
+        g.appendChild(el('span', 'tr-op-meta', [dateTxt(s.date_salle), heure(s.debut) + ' – ' + heure(s.fin), campusTxt(s.campus), txt('sa_pers').replace('%n', s.personnes)].join(' · ')));
+        if (s.reponse) g.appendChild(el('span', 'tr-op-meta', '« ' + s.reponse + ' »' + (s.repondu_par ? ' ' + s.repondu_par : '')));
+        li.appendChild(g);
+        li.appendChild(el('span', 'tr-tag bu-salle-tag', s.statut === 'accordee' ? s.salle || txt('sa_accordee') : txt('sa_' + s.statut)));
+        var outils = el('div', 'tr-op-outils');
+        if (s.statut === 'attente' && s.envoi === 'impact') outils.appendChild(el('span', 'tr-petit', txt('sa_envoyee')));
+        if (s.statut === 'attente' && s.envoi === 'asso') {
+          var m = mailSalle(s);
+          var a = el('a', 'btn small primary pi pi-mail', txt('sa_mail'));
+          a.href = 'mailto:?subject=' + encodeURIComponent(m.sujet) + '&body=' + encodeURIComponent(m.corps);
+          outils.appendChild(a);
+          var bC = bouton('btn small pi pi-copier', txt('sa_copier'));
+          bC.addEventListener('click', function () {
+            if (!navigator.clipboard) return;
+            navigator.clipboard.writeText(m.sujet + '\n\n' + m.corps).then(function () { bC.textContent = txt('sa_copie'); }).catch(function () { /* rien */ });
+          });
+          outils.appendChild(bC);
+          var bO = bouton('btn small pi pi-valider', txt('sa_accordee'));
+          bO.addEventListener('click', function () {
+            if (li.querySelector('.bu-salle-form')) return;
+            var f = el('form', 'bu-modele-form bu-salle-form');
+            f.noValidate = true;
+            var iS = entree('text', { maxLength: 80 });
+            var ok = el('button', 'btn small primary pi pi-valider', txt('sa_noter')); ok.type = 'submit';
+            f.appendChild(champ(txt('sa_quelle'), iS)); f.appendChild(ok);
+            f.addEventListener('submit', function (ev) {
+              ev.preventDefault();
+              ok.disabled = true;
+              rpc('salle_noter', { p_id: s.id, p_statut: 'accordee', p_salle: iS.value.trim() }).then(afficher).catch(function (err) { ok.disabled = false; message(f, erreurTxt(err), 'erreur'); });
+            });
+            li.appendChild(f);
+            iS.focus();
+          });
+          outils.appendChild(bO);
+          var bN = bouton('btn small pi pi-annuler', txt('sa_refusee'));
+          bN.addEventListener('click', function () { bN.disabled = true; rpc('salle_noter', { p_id: s.id, p_statut: 'refusee', p_salle: '' }).then(afficher).catch(afficher); });
+          outils.appendChild(bN);
+        }
+        outils.appendChild(retirer(function () { rpc('salle_noter', { p_id: s.id, p_statut: 'annulee', p_salle: '' }).then(afficher).catch(afficher); }));
+        li.appendChild(outils);
+        ul.appendChild(li);
+      });
+      z.appendChild(ul);
+
+      var f = el('form', 'tr-form bu-form');
+      f.noValidate = true;
+      f.appendChild(el('p', 'tr-op-lib', txt('sa_nouvelle')));
+      var gr = el('div', 'tr-grille');
+      var sE = choixEvt('');
+      var iO = entree('text', { maxLength: 120, required: true, placeholder: txt('sa_objet_ex') });
+      var memo = '';
+      try { memo = window.localStorage.getItem('impact-salle-campus') || ''; } catch (e) { /* rien */ }
+      var sC = choix(CAMPUS.map(function (c) { return [c, campusTxt(c)]; }), CAMPUS.indexOf(memo) >= 0 ? memo : 'cachan');
+      var iD = entree('date', { min: auj, required: true });
+      var iA = entree('time', { value: '18:00', required: true });
+      var iB = entree('time', { value: '20:00', required: true });
+      var iP = entree('number', { min: 1, max: 5000, inputMode: 'numeric', required: true });
+      var iX = entree('text', { maxLength: 600, placeholder: txt('sa_besoins_ex') });
+      // Choisir un évènement remplit le reste.
+      sE.addEventListener('change', function () {
+        var e = evtDe(sE.value);
+        if (!e) return;
+        var d = new Date(e.debut), fin = e.fin ? new Date(e.fin) : null;
+        iO.value = String(e.titre).slice(0, 120);
+        iD.value = jour(d);
+        iA.value = deux(d.getHours()) + ':' + deux(d.getMinutes());
+        if (fin && jour(fin) === jour(d) && fin > d) iB.value = deux(fin.getHours()) + ':' + deux(fin.getMinutes()); else iB.value = '23:59';
+        if (e.places && e.places < 5000) iP.value = e.places;
+        [iD, iA, iB].forEach(function (i) { i.dispatchEvent(new Event('change', { bubbles: true })); });
+      });
+      gr.appendChild(champ(txt('evt'), sE, 'tr-large'));
+      gr.appendChild(champ(txt('sa_objet'), iO, 'tr-large'));
+      gr.appendChild(champ(txt('sa_campus'), sC));
+      gr.appendChild(champ(txt('sa_date'), iD));
+      gr.appendChild(champ(txt('sa_de'), iA));
+      gr.appendChild(champ(txt('sa_a'), iB));
+      gr.appendChild(champ(txt('sa_nb'), iP));
+      gr.appendChild(champ(txt('sa_besoins'), iX));
+      f.appendChild(gr);
+      var pa = el('p', 'tr-actions');
+      var bA = el('button', 'btn primary small pi pi-envoyer', txt('sa_demander')); bA.type = 'submit';
+      pa.appendChild(bA);
+      f.appendChild(pa);
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var n = Math.round(Number(iP.value));
+        if (iO.value.trim().length < 2) { iO.focus(); return; }
+        if (!iD.value || iD.value < auj) { message(f, txt('sa_err_date'), 'erreur'); return; }
+        if (!iA.value || !iB.value || iB.value <= iA.value) { message(f, txt('sa_err_heure'), 'erreur'); return; }
+        if (!(n >= 1 && n <= 5000)) { iP.focus(); message(f, txt('sa_err_nb'), 'erreur'); return; }
+        bA.disabled = true;
+        try { window.localStorage.setItem('impact-salle-campus', sC.value); } catch (e) { /* rien */ }
+        api('/rest/v1/assos_salles', { method: 'POST', prefer: 'return=minimal', body: { asso_id: asso, evenement_id: sE.value || null, campus: sC.value, objet: iO.value.trim().slice(0, 120), date_salle: iD.value, debut: iA.value, fin: iB.value, personnes: n, besoins: iX.value.trim().slice(0, 600) } })
+          .then(afficher).catch(function (err) { bA.disabled = false; message(f, erreurTxt(err), 'erreur'); });
+      });
+      z.appendChild(f);
+    });
+  };
+
+  /* ---------- 3. Documents du bureau (seau privé « assos-docs », lu par l'équipe seulement) ---------- */
+  var CATS_DOC = ['statuts', 'ag', 'pv', 'assurance', 'contrat', 'finances', 'autre'];
+  var ESSENTIELS = ['statuts', 'ag', 'assurance'];
+  var docCat = function (c) { return (T.do_cats || {})[c] || c; };
+  var TYPES_DOC = {
+    pdf: 'application/pdf',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    odt: 'application/vnd.oasis.opendocument.text',
+    ods: 'application/vnd.oasis.opendocument.spreadsheet'
+  };
+  var MAX_DOC = 20971520;
+  var SUPA = { 'https://unongkmijrgveiwumrmt.supabase.co': 'https://unongkmijrgveiwumrmt.supabase.co' };
+  var propreChemin = function (c) { return String(c || '').split('/').filter(function (x) { return /^[\w.-]+$/.test(x); }).map(encodeURIComponent).join('/'); };
+  var preparerDoc = function (f) {
+    var ext = (/\.([a-z0-9]+)$/i.exec(f.name) || [])[1];
+    ext = String(ext || '').toLowerCase();
+    if (TYPES_DOC[ext]) return Promise.resolve(f.size <= MAX_DOC ? { blob: f, ext: ext, type: TYPES_DOC[ext] } : null);
+    if (!/^image\//.test(f.type) || !window.createImageBitmap) return Promise.resolve(null);
+    return createImageBitmap(f).then(function (img) {
+      var r = Math.min(1, 2200 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      return new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', 0.85); });
+    }).then(function (b) { return b ? { blob: b, ext: 'jpg', type: 'image/jpeg' } : null; }).catch(function () { return null; });
+  };
+  var ouvrirDoc = function (d, b) {
+    var propre = propreChemin(d.chemin), base = SUPA[cfg.url];
+    if (!propre || !base || DEMO) return;
+    var fen = window.open('', '_blank');
+    b.disabled = true;
+    api('/storage/v1/object/sign/assos-docs/' + propre, { method: 'POST', body: { expiresIn: 300 } }).then(function (r) {
+      var u = r && (r.signedURL || r.signedUrl);
+      if (!u || !/^\/object\/sign\/assos-docs\/[\w./%-]+\?token=[\w.-]+$/.test(u)) throw new Error('lien');
+      if (fen) { fen.opener = null; fen.location.href = base + '/storage/v1' + u; } else window.location.href = base + '/storage/v1' + u;
+    }).catch(function () { if (fen) fen.close(); message(zones.corps, txt('erreur'), 'erreur'); }).then(function () { b.disabled = false; });
+  };
+  var afficherDocuments = function () {
+    return api('/rest/v1/assos_documents?select=id,categorie,titre,date_doc,chemin,taille,depose_nom,depose_par&asso_id=eq.' + encodeURIComponent(asso) + '&order=date_doc.desc,cree_le.desc&limit=500').then(function (l) {
+      l = l || [];
+      var z = zones.corps;
+      vider(z);
+      var s0 = session(), moi = DEMO ? 'm1' : s0 && s0.user ? s0.user.id : '';
+      // Les trois papiers qu'une asso doit toujours avoir sous la main.
+      var ess = el('ul', 'bu-essentiels');
+      ESSENTIELS.forEach(function (c) {
+        var a = l.some(function (d) { return d.categorie === c; });
+        ess.appendChild(el('li', 'pi ' + (a ? 'bu-ess-ok pi-valider' : 'pi-plus'), docCat(c)));
+      });
+      z.appendChild(ess);
+      if (!l.length) z.appendChild(el('p', 'tr-vide', txt('do_vide')));
+      CATS_DOC.forEach(function (c) {
+        var lc = l.filter(function (d) { return d.categorie === c; });
+        if (!lc.length) return;
+        z.appendChild(el('h3', 'tr-h3', docCat(c)));
+        var ul = el('ul', 'tr-ops');
+        lc.forEach(function (d) {
+          var li = el('li', 'tr-op bu-doc');
+          var g = el('div', 'tr-op-g');
+          g.appendChild(el('span', 'tr-op-lib', d.titre));
+          g.appendChild(el('span', 'tr-op-meta', [new Date(d.date_doc + 'T12:00:00').toLocaleDateString(LANGUE, { day: 'numeric', month: 'short', year: 'numeric' }), (/\.([a-z]+)$/.exec(d.chemin) || ['', ''])[1].toUpperCase(), d.depose_nom].filter(Boolean).join(' · ')));
+          li.appendChild(g);
+          var outils = el('div', 'tr-op-outils');
+          var bO = bouton('btn small pi pi-oeil', txt('do_ouvrir'));
+          bO.addEventListener('click', function () { ouvrirDoc(d, bO); });
+          outils.appendChild(bO);
+          if (admin || d.depose_par === moi) outils.appendChild(retirer(function () {
+            api('/storage/v1/object/assos-docs/' + propreChemin(d.chemin), { method: 'DELETE' }).catch(function () { /* fichier déjà parti */ })
+              .then(function () { return api('/rest/v1/assos_documents?id=eq.' + encodeURIComponent(d.id), { method: 'DELETE' }); }).then(afficher).catch(afficher);
+          }));
+          li.appendChild(outils);
+          ul.appendChild(li);
+        });
+        z.appendChild(ul);
+      });
+
+      var f = el('form', 'tr-form bu-form');
+      f.noValidate = true;
+      f.appendChild(el('p', 'tr-op-lib', txt('do_ajouter')));
+      var gr = el('div', 'tr-grille');
+      var iF = entree('file', { accept: '.pdf,.docx,.xlsx,.pptx,.odt,.ods,image/*', required: true });
+      var manque = ESSENTIELS.filter(function (c) { return !l.some(function (d) { return d.categorie === c; }); })[0];
+      var sC = choix(CATS_DOC.map(function (c) { return [c, docCat(c)]; }), manque || 'pv');
+      var iT = entree('text', { maxLength: 120, required: true, placeholder: txt('do_titre_ex') });
+      var iD = entree('date', { value: aujourdhui() });
+      iF.addEventListener('change', function () {
+        var x = iF.files && iF.files[0];
+        if (x && !iT.value.trim()) iT.value = x.name.replace(/\.[^.]+$/, '').replace(/_+/g, ' ').slice(0, 120);
+      });
+      gr.appendChild(champ(txt('do_fichier'), iF, 'tr-large'));
+      gr.appendChild(champ(txt('do_type'), sC));
+      gr.appendChild(champ(txt('do_date'), iD));
+      gr.appendChild(champ(txt('do_titre'), iT, 'tr-large'));
+      f.appendChild(gr);
+      var pa = el('p', 'tr-actions');
+      var bA = el('button', 'btn primary small pi pi-publier', txt('do_deposer')); bA.type = 'submit';
+      pa.appendChild(bA);
+      f.appendChild(pa);
+      f.appendChild(el('p', 'tr-petit', txt('do_note')));
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var x = iF.files && iF.files[0];
+        if (!x) { message(f, txt('do_err_fichier'), 'erreur'); return; }
+        if (iT.value.trim().length < 2) { iT.focus(); return; }
+        bA.disabled = true;
+        message(f, txt('do_envoi'));
+        preparerDoc(x).then(function (p) {
+          if (!p) { message(f, txt('do_err_fichier'), 'erreur'); bA.disabled = false; return null; }
+          var chemin = asso + '/' + Date.now() + '-' + (Math.random().toString(36) + 'aaaaaa').slice(2, 8) + '.' + p.ext;
+          return api('/storage/v1/object/assos-docs/' + chemin, { method: 'POST', body: p.blob, type: p.type }).then(function () {
+            return api('/rest/v1/assos_documents', { method: 'POST', prefer: 'return=minimal', body: { asso_id: asso, categorie: sC.value, titre: iT.value.trim().slice(0, 120), date_doc: iD.value || aujourdhui(), chemin: chemin, taille: p.blob.size } }).catch(function (e) {
+              return api('/storage/v1/object/assos-docs/' + chemin, { method: 'DELETE' }).catch(function () { /* rien */ }).then(function () { throw e; });
+            });
+          }).then(afficher);
+        }).catch(function (err) { bA.disabled = false; message(f, erreurTxt(err), 'erreur'); });
+      });
+      z.appendChild(f);
+    });
+  };
+
+  /* ---------- 4. Sponsors (reliés à la trésorerie) ---------- */
   var STATUTS = ['piste', 'discussion', 'signe', 'paye', 'perdu'];
   var statutTxt = function (s) { return (T.sp_statuts || {})[s] || s; };
   var afficherSponsors = function () {
@@ -434,7 +697,7 @@
     });
   };
 
-  /* ---------- 3. Statistiques de venue ---------- */
+  /* ---------- 5. Statistiques de venue ---------- */
   var afficherVenue = function () {
     return rpc('asso_stats_venue', { p_asso: asso }).then(function (l) {
       stats = l || [];
@@ -477,7 +740,7 @@
     });
   };
 
-  /* ---------- 4. Passation en un clic ---------- */
+  /* ---------- 6. Passation en un clic ---------- */
   var afficherPassation = function () {
     var z = zones.corps;
     vider(z);

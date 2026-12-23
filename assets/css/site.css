@@ -1859,12 +1859,16 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 .barre-appli a[aria-current="page"] svg { fill: currentColor; stroke-width: 2; }
 .barre-appli a[aria-current="page"] svg .trait { stroke: var(--paper); }
 .barre-appli a[aria-current="page"] svg .plein-inv { fill: var(--paper); stroke: var(--paper); }
+.barre-appli a[aria-current="page"] svg .ligne { fill: none; }
 .barre-appli a:active svg { transform: scale(0.9); }
 .en-appli body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 
 /* En-tête réduit : logo à gauche, loupe et réglages à droite (le menu et le profil passent dans la barre du bas). */
-.en-appli .bande { display: none; }
-.en-appli .top { top: 0; transition: transform 0.25s ease; padding-top: env(safe-area-inset-top); }
+/* La bande du haut reste dans l'appli : un doigt suffit pour passer du média à l'appli étudiante (Timo, 23 déc.). */
+.en-appli .bande { --bande-h: 44px; padding-top: env(safe-area-inset-top); }
+.en-appli .top .bande a { flex: 1; justify-content: center; height: 38px; padding: 0 8px; }
+.en-appli .bande span { display: none; }
+.en-appli .top { top: 0; transition: transform 0.25s ease; }
 .en-appli .top .wrap { flex-wrap: nowrap; padding-block: 8px; }
 .en-appli .brand img { height: 34px; }
 .en-appli .menu-toggle, .en-appli #nav-principale, .en-appli .group-link, .en-appli .profile-link { display: none !important; }
@@ -2083,7 +2087,7 @@ html:not(.a-compte) .assos-connexion { display: block; }
 .ae-g-liste .ae-evt { align-items: center; }
 
 .ae-connexion[hidden] { display: none; }
-.ae-toast { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom)); margin: 0; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 600; box-shadow: var(--shadow); }
+.ae-toast { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom)); margin: 0; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 10px 18px; border-radius: 22px; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 600; box-shadow: var(--shadow); }
 .ae-toast[hidden] { display: none; }
 
 /* Connexion : Élève / Asso / Entreprise */
@@ -2273,6 +2277,7 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 
 /* Assistant (chatbot) : dans la bulle « Une question ? » et sur /assistant/ */
 .bulle-q-panneau[hidden], .assistant [hidden] { display: none !important; }
+.assistant:not(.bulle-as) { padding-top: 28px; }
 .assistant { max-width: 760px; display: flex; flex-direction: column; gap: 12px; }
 .bulle-as-tete { display: flex; align-items: center; gap: 4px; }
 .bulle-as-tete .bulle-q-titre { flex: 1; }
