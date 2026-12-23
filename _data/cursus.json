@@ -130,7 +130,9 @@
      }
     ]
    }
-  ]
+  ],
+  "campus": "cachan",
+  "formation": "pge"
  },
  "ce2": {
   "nom": "Civil Engineering",
@@ -232,7 +234,9 @@
     "id": "S8",
     "matieres": []
    }
-  ]
+  ],
+  "campus": "cachan",
+  "formation": "pge"
  },
  "ce3": {
   "nom": "Civil Engineering",
@@ -248,6 +252,230 @@
     "id": "S10",
     "matieres": []
    }
-  ]
+  ],
+  "campus": "cachan",
+  "formation": "pge"
+ },
+ "pge1-sigma": {
+  "classe": "PGE1 Sigma",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 1
+ },
+ "pge1-delta": {
+  "classe": "PGE1 Delta",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 1
+ },
+ "pge1-kappa": {
+  "classe": "PGE1 Kappa",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 1
+ },
+ "pge2-sigma": {
+  "classe": "PGE2 Sigma",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 2
+ },
+ "pge2-delta": {
+  "classe": "PGE2 Delta",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 2
+ },
+ "pge2-kappa": {
+  "classe": "PGE2 Kappa",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 2
+ },
+ "pge3-tc": {
+  "classe": "PGE3 TC",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 3
+ },
+ "pge3-gcn": {
+  "classe": "PGE3 GCN",
+  "campus": "cachan",
+  "formation": "pge",
+  "annee": 3
+ },
+ "pge1-dijon": {
+  "classe": "PGE1",
+  "campus": "dijon",
+  "formation": "pge",
+  "annee": 1
+ },
+ "pge2-dijon": {
+  "classe": "PGE2",
+  "campus": "dijon",
+  "formation": "pge",
+  "annee": 2
+ },
+ "pge3-dijon": {
+  "classe": "PGE3",
+  "campus": "dijon",
+  "formation": "pge",
+  "annee": 3
+ },
+ "pge1-troyes": {
+  "classe": "PGE1",
+  "campus": "troyes",
+  "formation": "pge",
+  "annee": 1
+ },
+ "pge2-troyes": {
+  "classe": "PGE2",
+  "campus": "troyes",
+  "formation": "pge",
+  "annee": 2
+ },
+ "pge3-troyes": {
+  "classe": "PGE3",
+  "campus": "troyes",
+  "formation": "pge",
+  "annee": 3
+ },
+ "pge1-orleans": {
+  "classe": "PGE1",
+  "campus": "orleans",
+  "formation": "pge",
+  "annee": 1
+ },
+ "pge2-orleans": {
+  "classe": "PGE2",
+  "campus": "orleans",
+  "formation": "pge",
+  "annee": 2
+ },
+ "pge3-orleans": {
+  "classe": "PGE3",
+  "campus": "orleans",
+  "formation": "pge",
+  "annee": 3
+ },
+ "bmc1": {
+  "classe": "BMC1",
+  "campus": "dijon",
+  "formation": "bachelor",
+  "annee": 1
+ },
+ "bmc2": {
+  "classe": "BMC2",
+  "campus": "dijon",
+  "formation": "bachelor",
+  "annee": 2
+ },
+ "bmc3": {
+  "classe": "BMC3",
+  "campus": "dijon",
+  "formation": "bachelor",
+  "annee": 3
+ },
+ "barc1": {
+  "classe": "BARC1",
+  "campus": "troyes",
+  "formation": "bachelor",
+  "annee": 1
+ },
+ "barc2": {
+  "classe": "BARC2",
+  "campus": "troyes",
+  "formation": "bachelor",
+  "annee": 2
+ },
+ "barc3": {
+  "classe": "BARC3",
+  "campus": "troyes",
+  "formation": "bachelor",
+  "annee": 3
+ },
+ "ai1": {
+  "classe": "AI1",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ai2": {
+  "classe": "AI2",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ai3": {
+  "classe": "AI3",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ai4": {
+  "classe": "AI4",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ai6": {
+  "classe": "AI6",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ai7": {
+  "classe": "AI7",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ia1": {
+  "classe": "IA1",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ia2": {
+  "classe": "IA2",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ia3": {
+  "classe": "IA3",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "ia5": {
+  "classe": "IA5",
+  "campus": "cachan",
+  "formation": "archi",
+  "annee": 0
+ },
+ "autre-cachan": {
+  "classe": "Cachan",
+  "campus": "cachan",
+  "formation": "autre",
+  "annee": 0
+ },
+ "autre-troyes": {
+  "classe": "Troyes",
+  "campus": "troyes",
+  "formation": "autre",
+  "annee": 0
+ },
+ "autre-dijon": {
+  "classe": "Dijon",
+  "campus": "dijon",
+  "formation": "autre",
+  "annee": 0
+ },
+ "autre-orleans": {
+  "classe": "Orléans",
+  "campus": "orleans",
+  "formation": "autre",
+  "annee": 0
  }
 }

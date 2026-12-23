@@ -1,6 +1,6 @@
 /* Onglet Parcours de l'appli, façon Duolingo (Timo, 16 et 17 déc. 2026).
    - Accueil de l'onglet (Timo, 23 déc.) : une seule leçon à faire aujourd'hui, choisie selon le prochain partiel ou le prochain
-     cours de l'agenda, puis « Mes matières » et leurs leçons. Une puce en haut pour passer aux parcours entreprises.
+     cours de l'agenda, puis « Mes matières » et leurs leçons. L'élève choisit campus, formation et classe. Une puce en haut pour passer aux parcours entreprises.
    - Le pilote MAF (cache: true) reste caché : il ne s'ouvre qu'avec le lien secret /parcours/?test=<CODE>
      (le téléphone s'en souvient). ?test=fin le retire.
    - Un parcours : carte avec modules en chemin, XP, niveaux, badges. Chaque module = suite d'étapes plein écran
@@ -111,26 +111,46 @@
     a.appendChild(mk('span', 'pc-m-compte', n === nb ? '✓' : n + '/' + nb));
     return a;
   };
-  var choisirCursus = function (zone, annee) {
-    zone.appendChild(mk('p', 'pc-q', tx('ton_cursus')));
-    var annees = mk('div', 'pc-puces');
-    [1, 2, 3].forEach(function (n) {
-      var b = bouton('pc-puce', tx('annee' + n));
-      b.setAttribute('aria-pressed', String(annee === n));
-      b.addEventListener('click', function () { zone.replaceChildren(); choisirCursus(zone, n); });
-      annees.appendChild(b);
+  // Son campus, sa formation, puis sa classe : une question à la fois (Timo, 23 déc.). Classes : _data/cursus.json.
+  var CAMPUS = { cachan: 'Cachan', troyes: 'Troyes', dijon: 'Dijon', orleans: 'Orléans' };
+  var FORMATIONS = ['pge', 'bachelor', 'archi'];
+  var choisirCursus = function (zone, campus, formation) {
+    zone.replaceChildren();
+    var ligne = function (titre, valeurs, nom, actif, suite) {
+      zone.appendChild(mk('p', 'pc-q', titre));
+      var l = mk('div', 'pc-puces');
+      valeurs.forEach(function (v) {
+        var b = bouton('pc-puce', nom(v));
+        if (actif !== undefined) b.setAttribute('aria-pressed', String(v === actif));
+        b.addEventListener('click', function () { suite(v); });
+        l.appendChild(b);
+      });
+      zone.appendChild(l);
+    };
+    ligne(tx('ton_campus'), Object.keys(CAMPUS), function (c) { return CAMPUS[c]; }, campus || null, function (c) { choisirCursus(zone, c); });
+    if (!campus) return;
+    var ici2 = Object.keys(cursusData).filter(function (c) { return cursusData[c].campus === campus; });
+    var formations = FORMATIONS.filter(function (f) { return ici2.some(function (c) { return cursusData[c].formation === f; }); });
+    if (formations.length > 1) ligne(tx('ta_formation'), formations, function (f) { return tx('f_' + f); }, formation || null, function (f) { choisirCursus(zone, campus, f); });
+    else formation = formations[0];
+    if (!formation) return;
+    var classes = ici2.filter(function (c) { return cursusData[c].formation === formation; });
+    var garder = function (c) { ecrireLs(CURSUS, JSON.stringify({ cursus: c, annee: cursusData[c].annee || 0 })); accueil(); };
+    var nomClasse = function (c) { return cursusData[c].formation === 'autre' ? tx('autre_classe') : cursusData[c].nom ? cursusData[c].classe + ' · ' + cursusData[c].nom : cursusData[c].classe; };
+    zone.appendChild(mk('p', 'pc-q', tx('ta_classe')));
+    [1, 2, 3, 0].forEach(function (n) {
+      var l = classes.filter(function (c) { return (cursusData[c].annee || 0) === n; });
+      if (!n) l.push('autre-' + campus);
+      if (!l.length) return;
+      var g = mk('div', 'pc-puces pc-puces-annee');
+      if (n) g.appendChild(mk('span', 'pc-annee', tx('annee' + n)));
+      l.forEach(function (c) {
+        var b = bouton('pc-puce pc-puce-cursus', nomClasse(c));
+        b.addEventListener('click', function () { garder(c); });
+        g.appendChild(b);
+      });
+      zone.appendChild(g);
     });
-    zone.appendChild(annees);
-    if (!annee) return;
-    var dispo = Object.keys(cursusData).filter(function (c) { return cursusData[c].annee === annee; });
-    if (!dispo.length) { zone.appendChild(mk('p', 'pc-vide', tx('bientot_cursus'))); return; }
-    var liste = mk('div', 'pc-puces');
-    dispo.forEach(function (c) {
-      var b = bouton('pc-puce pc-puce-cursus', cursusData[c].classe + ' · ' + cursusData[c].nom);
-      b.addEventListener('click', function () { ecrireLs(CURSUS, JSON.stringify({ cursus: c, annee: annee })); accueil(); });
-      liste.appendChild(b);
-    });
-    zone.appendChild(liste);
   };
   /* ---------- L'agenda gardé sur l'appareil (agenda.js) : prochain cours et prochain partiel de chaque matière ---------- */
   var langue = document.documentElement.lang || 'fr';
@@ -227,18 +247,64 @@
   };
   var large = window.matchMedia('(min-width: 860px)');
   var ouverte = null; // matière dont on voit les leçons
-  var mesMatieres = function (zone, choix) {
-    var C = cursusData[choix.cursus], liste = matieresDe(choix);
-    var prets = liste.filter(function (m) { return m.lecons.length; }), attente = liste.filter(function (m) { return !m.lecons.length; });
-    var j = duJour(prets);
-    if (j) zone.appendChild(carteDuJour(j));
+  var teteClasse = function (zone, C) {
     var tete = mk('div', 'pc-cursus');
     tete.appendChild(mk('h2', 'pc-soustitre', tx('puce_matieres')));
-    tete.appendChild(mk('span', 'pc-classe', C.classe));
+    tete.appendChild(mk('span', 'pc-classe', C.formation === 'autre' ? CAMPUS[C.campus] : [C.classe, CAMPUS[C.campus]].filter(Boolean).join(' · ')));
     var ch = bouton('pc-changer', tx('changer'));
     ch.addEventListener('click', function () { oublierLs(CURSUS); accueil(); });
     tete.appendChild(ch);
     zone.appendChild(tete);
+  };
+  // Les matières d'une classe sans leçons d'Impact : celles de son emploi du temps, avec le prochain cours et le prochain partiel.
+  var PREFIXE = /^\s*(cm|td|tp|ed|projet|[ée]val)\b.*?\s-\s+/i;
+  var matieresAgenda = function () {
+    var par = {}, l = [];
+    lireCours().forEach(function (c) {
+      if (!PREFIXE.test(c.titre)) return;
+      var ev = /^\s*[ée]val/i.test(c.titre) || EVAL.test(c.titre);
+      var t = c.titre.replace(PREFIXE, '').replace(/^session\b.*?\s-\s+/i, '').trim(), k = mots(t).join(' ');
+      if (!k) return;
+      if (!par[k]) { par[k] = { titre: t, cours: null, partiel: null }; l.push(par[k]); }
+      if (ev) par[k].partiel = par[k].partiel || c; else par[k].cours = par[k].cours || c;
+    });
+    return l.sort(function (a, b) { return (a.partiel ? a.partiel.d.getTime() : 9e15) - (b.partiel ? b.partiel.d.getTime() : 9e15) || a.titre.localeCompare(b.titre, langue); });
+  };
+  var aDesLecons = function (choix) { return matieresDe(choix).some(function (m) { return m.lecons.length; }); };
+  var maClasse = function (zone, choix) {
+    teteClasse(zone, cursusData[choix.cursus]);
+    var l = matieresAgenda();
+    if (l.length) {
+      var ul = mk('ul', 'pc-liste pc-agenda');
+      l.forEach(function (m) {
+        var li = mk('li', 'pc-mat pc-mat-fixe');
+        li.appendChild(mk('span', 'pc-mat-t', m.titre));
+        if (m.partiel) li.appendChild(mk('span', 'pc-mat-e pc-mat-partiel', tx('raison_partiel', { d: dansJours(m.partiel.d) < 7 ? quand(m.partiel.d) : fDate.format(m.partiel.d) })));
+        else if (m.cours) li.appendChild(mk('span', 'pc-mat-e', tx('raison_cours', { d: quand(m.cours.d) })));
+        ul.appendChild(li);
+      });
+      zone.appendChild(ul);
+    } else {
+      var p = mk('p', 'pc-vide', tx('relier_agenda') + ' ');
+      var a = mk('a', '', tx('ouvrir_agenda'));
+      a.href = '../evenements/';
+      p.appendChild(a);
+      zone.appendChild(p);
+    }
+    // Les leçons déjà écrites restent ouvertes à toutes les classes.
+    var avec = Object.keys(cursusData).filter(function (c) { return aDesLecons({ cursus: c }); })[0];
+    if (avec) {
+      zone.appendChild(mk('h2', 'pc-soustitre pc-ouvertes', tx('lecons_ouvertes')));
+      mesMatieres(zone, { cursus: avec }, true);
+    }
+  };
+  // emprunt : les leçons d'une autre classe, sans l'en-tête ni la leçon du jour.
+  var mesMatieres = function (zone, choix, emprunt) {
+    var C = cursusData[choix.cursus], liste = matieresDe(choix);
+    var prets = liste.filter(function (m) { return m.lecons.length; }), attente = emprunt ? [] : liste.filter(function (m) { return !m.lecons.length; });
+    var j = emprunt ? null : duJour(prets);
+    if (j) zone.appendChild(carteDuJour(j));
+    if (!emprunt) teteClasse(zone, C);
     var deux = mk('div', 'pc-duo'), ul = mk('ul', 'pc-liste'), fil = mk('section', 'pc-fil');
     var lignes = {};
     // Les partiels qui arrivent en premier, puis l'ordre du programme.
@@ -323,7 +389,7 @@
       var tete = mk('div', 'pc-classement-tete');
       if (choix) {
         var bas = mk('div', 'pc-puces pc-classement-choix');
-        [[false, cursusData[choix.cursus] ? cursusData[choix.cursus].classe : ''], [true, tx('tous')]].forEach(function (o) {
+        [[false, cursusData[choix.cursus] ? (/^PGE\d$/.test(cursusData[choix.cursus].classe) ? cursusData[choix.cursus].classe + ' ' + CAMPUS[cursusData[choix.cursus].campus] : cursusData[choix.cursus].classe) : ''], [true, tx('tous')]].forEach(function (o) {
           var b = bouton('pc-puce', o[1]);
           b.setAttribute('aria-pressed', String(tousCursus === o[0]));
           b.addEventListener('click', function () { tousCursus = o[0]; charger(); });
@@ -458,7 +524,7 @@
     var choix = lireCursus();
     var zone = mk('div', 'pc-zone-cours');
     racine.appendChild(zone);
-    if (choix) mesMatieres(zone, choix); else choisirCursus(zone, null);
+    if (!choix) choisirCursus(zone); else if (aDesLecons(choix)) mesMatieres(zone, choix); else maClasse(zone, choix);
   };
   var vueClassement = function () {
     contexte('classement');

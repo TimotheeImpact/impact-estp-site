@@ -1841,6 +1841,10 @@ agenda:
     nouveau: E re
     annule: Anuluar
     vue_mois: Shiko muajin
+    details: "Të gjitha informacionet"
+    partiels: "Provimet e mia"
+    partiels_0: "Asnjë provim i njoftuar për momentin."
+    entree: "Hyrja"
     toutes_assos: Të gjitha klubet
     tes_assos: "Klubet e tua"
     autres_assos_t: "Të gjitha të tjerat"
@@ -2327,6 +2331,11 @@ assos_espace:
   maintenant: Ekipi im
   partager: Ndaj
   copier_lien: "Kopjo lidhjen"
+  rg_suivre: "Dua ta ndjek"
+  rg_membre_c: "Anëtar"
+  rg_bureau_c: "Kryesi"
+  rg_preside_c: "Drejtues"
+  rg_attente_c: "Në pritje"
   membre_dire: Jam anëtar
   membre_attente: Kërkesa iu dërgua klubit
   membre_oui: Anëtar
@@ -2649,6 +2658,16 @@ parcours:
   annee1: "Viti 1"
   annee2: "Viti 2"
   annee3: "Viti 3"
+  ton_campus: "Kampusi yt"
+  ta_formation: "Programi yt"
+  ta_classe: "Klasa jote"
+  f_pge: "Inxhinier"
+  f_bachelor: "Bachelor"
+  f_archi: "Inxhinier-arkitekt"
+  autre_classe: "Klasë tjetër"
+  relier_agenda: "Lidh orarin tënd për të parë këtu lëndët dhe provimet e tua."
+  ouvrir_agenda: "Hap kalendarin"
+  lecons_ouvertes: "Mësime të hapura për të gjithë, në anglisht"
   partiels: "Përsërit për provimet"
   toutes_matieres: "Të gjitha lëndët"
   niveau_tous: "Të gjitha nivelet"

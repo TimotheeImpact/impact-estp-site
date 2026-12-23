@@ -1841,6 +1841,10 @@ agenda:
     nouveau: Nowość
     annule: Odwołane
     vue_mois: Zobacz miesiąc
+    details: "Wszystkie informacje"
+    partiels: "Moje egzaminy"
+    partiels_0: "Na razie nie ogłoszono żadnego egzaminu."
+    entree: "Wejście"
     toutes_assos: Wszystkie koła
     tes_assos: "Twoje koła"
     autres_assos_t: "Wszystkie pozostałe"
@@ -2327,6 +2331,11 @@ assos_espace:
   maintenant: Mój zespół
   partager: Udostępnij
   copier_lien: "Kopiuj link"
+  rg_suivre: "Chcę obserwować"
+  rg_membre_c: "Członek"
+  rg_bureau_c: "Zarząd"
+  rg_preside_c: "Prezes"
+  rg_attente_c: "Oczekuje"
   membre_dire: Jestem członkiem
   membre_attente: Prośba wysłana do koła
   membre_oui: Członek
@@ -2649,6 +2658,16 @@ parcours:
   annee1: "1. rok"
   annee2: "2. rok"
   annee3: "3. rok"
+  ton_campus: "Twój kampus"
+  ta_formation: "Twój kierunek"
+  ta_classe: "Twoja klasa"
+  f_pge: "Inżynier"
+  f_bachelor: "Bachelor"
+  f_archi: "Inżynier-architekt"
+  autre_classe: "Inna klasa"
+  relier_agenda: "Połącz swój plan zajęć, aby zobaczyć tu swoje przedmioty i egzaminy."
+  ouvrir_agenda: "Otwórz kalendarz"
+  lecons_ouvertes: "Lekcje otwarte dla wszystkich, po angielsku"
   partiels: "Powtórz do egzaminów"
   toutes_matieres: "Wszystkie przedmioty"
   niveau_tous: "Wszystkie poziomy"

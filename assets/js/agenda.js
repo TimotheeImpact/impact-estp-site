@@ -187,6 +187,8 @@
     });
   };
 
+  // De 00:00 à 23:59 : l'heure n'est pas encore connue, l'évènement est posé sur la journée.
+  var sansHeure = function (d, f) { return d.getHours() + d.getMinutes() === 0 && f - d >= 828e5 && f - d <= 864e5; };
   // Évènements publics de toutes les assos (supabase/18 et 22) : ceux des assos suivies en grand, les autres en petit.
   var evtsAssos = function () {
     var json = function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); };
@@ -220,7 +222,7 @@
         var avecE = (avec[e.id] || []).filter(function (x) { return assos[x.asso_id]; }).map(function (x) { return { id: x.asso_id, nom: assos[x.asso_id].nom, role: x.role || '' }; });
         return {
           avec: avecE,
-          debut: d, fin: f, journee: false, asso: true, suivie: !!suivies[e.asso_id] || e.visibilite === 'membres' || avecE.some(function (x) { return suivies[x.id]; }), membres: e.visibilite === 'membres', assoId: e.asso_id, assoNom: a.nom || '',
+          debut: d, fin: f, journee: sansHeure(d, f), asso: true, suivie: !!suivies[e.asso_id] || e.visibilite === 'membres' || avecE.some(function (x) { return suivies[x.id]; }), membres: e.visibilite === 'membres', assoId: e.asso_id, assoNom: a.nom || '',
           titre: e.titre, lieu: e.lieu || '', ville: '', description: e.description || '',
           lien: sur(e.lien) || sur(a.lien_inscription),
           evtId: e.id, places: e.places == null ? null : e.places, prix: e.prix || null, lienEvt: sur(e.lien),
@@ -556,7 +558,8 @@
     var l = norm(x.lieu);
     if (!l || (x.perso && !x.mien) || x.alumni) return null;
     var evt = x.asso || x.impact || x.mien;
-    if (evt ? !/\b(amphi|salle|batiment|bat|estp|cachan)\b/.test(l) : !/(^|[\s;,])ca-/.test(l)) return null;
+    // « Belgrand 03 » suffit pour une asso ; une adresse ou une autre ville (« 12 rue Colbert, Lyon ») ne montre pas le plan, sauf si l'école est citée.
+    if (evt ? !/\b(estp|cachan)\b/.test(l) && (/\d{5}|\b(rue|avenue|av|boulevard|bd|place|quai|allee|impasse|cours|paris|troyes|dijon|orleans|aix)\b/.test(l) || zoneDuLieu(x.lieu)) : !/(^|[\s;,])ca-/.test(l)) return null;
     return bats.filter(function (b) { return b.noms.some(function (n) { return new RegExp('(^|[^a-z])' + n + '([^a-z]|$)').test(l); }); })[0] || null;
   };
   var sansCampus = function (l) { return String(l || '').replace(/(^|[\s;,])CA-/g, '$1'); };
@@ -566,9 +569,9 @@
     $('plan-epingle').setAttribute('transform', 'translate(' + px + ' ' + (py - 14) + ')');
     $('plan-t').textContent = sansCampus(x.lieu);
     if (plan.showModal) plan.showModal(); else plan.setAttribute('open', '');
-    var z = $('plan-zone'), svg = z.querySelector('svg');
-    z.scrollLeft = (px + 50) / 1550 * svg.clientWidth - z.clientWidth / 2;
-    z.scrollTop = (py + 26) / 856 * svg.clientHeight - z.clientHeight / 2;
+    var z = $('plan-zone'), svg = z.querySelector('svg'), vb = svg.viewBox.baseVal;
+    z.scrollLeft = (px - vb.x) / vb.width * svg.clientWidth - z.clientWidth / 2;
+    z.scrollTop = (py - vb.y) / vb.height * svg.clientHeight - z.clientHeight / 2;
   };
   var boutonPlan = function (x) {
     var b = batimentDe(x);
@@ -592,7 +595,7 @@
     var fini = !x.journee && x.fin <= maintenant, encours = !x.journee && x.debut <= maintenant && x.fin > maintenant;
     if (fini) li.classList.add('aj-fini');
     if (x.annule) li.classList.add('aj-annule');
-    li.appendChild(el('span', 'aj-h', x.journee ? txt('journee') : heure(x.debut)));
+    li.appendChild(el('span', x.journee ? 'aj-h aj-h-j' : 'aj-h', x.journee ? txt('journee') : heure(x.debut)));
     var c = el('div', 'aj-c ' + type(x));
     if (!petit && !x.journee) c.style.minHeight = Math.max(52, Math.min(96, Math.round((x.fin - x.debut) / 60000 * 0.5))) + 'px';
     var o = ligneOrga(x);
@@ -680,7 +683,9 @@
       var t = libre ? el('button', 'aj-titre aj-btn', (x.tag ? x.tag + ' · ' : '') + x.titre) : titreDe(x, 'aj-titre');
       if (libre) { t.type = 'button'; t.addEventListener('click', function () { allerA(minuit(x.debut)); }); }
       li.appendChild(t);
-      li.appendChild(el('span', 'aj-s', [(fJourMois ? fJourMois.format(x.debut) : '') + (x.journee ? '' : ', ' + heure(x.debut)), x.lieu].filter(Boolean).join(' · ')));
+      li.appendChild(el('span', 'aj-s', [(fJourMois ? fJourMois.format(x.debut) : '') + (x.journee ? '' : ', ' + heure(x.debut)), sansCampus(x.lieu)].filter(Boolean).join(' · ')));
+      var bp = boutonPlan(x);
+      if (bp) { li.classList.add('aj-avec-plan'); li.appendChild(bp); }
       ul.appendChild(li);
     });
     $('agenda-suite').hidden = !ul.firstChild;
@@ -812,7 +817,7 @@
         g.appendChild(c);
       });
     }
-    var heures = el('div', 'ae-heures'), h;
+    var heures = el('div', 'ae-heures'), h, cartes = [];
     heures.style.height = (h1 - h0) * PX + 'px';
     for (h = h0; h < h1; h++) { var e = el('span', '', h + ' h'); e.style.top = (h - h0) * PX + 'px'; heures.appendChild(e); }
     g.appendChild(heures);
@@ -835,10 +840,15 @@
           c.title = (orgaDe(x) || x.tag ? (orgaDe(x) || x.tag) + ' · ' : '') + x.titre + ' · ' + heure(x.debut) + ' – ' + heure(x.fin) + (x.lieu ? ' · ' + x.lieu : '');
           var qui = orgaDe(x) || x.tag;
           if (qui) c.appendChild(el('span', 'ae-k' + (haut < 40 ? ' ae-k-court' : ''), qui));
-          c.appendChild(titreDe(x, 'aj-titre'));
-          if (haut > 58 && x.lieu) c.appendChild(el('span', 'ae-lieu', sansCampus(x.lieu)));
-          var bp = haut > 74 && n === 1 ? boutonPlan(x) : null;
-          if (bp) c.appendChild(bp);
+          var ti = titreDe(x, 'aj-titre'), avecLieu = haut > 58 && x.lieu;
+          // Le titre s'arrête à une ligne entière, jamais au milieu des lettres.
+          ti.style.setProperty('-webkit-line-clamp', String(Math.max(1, Math.floor((haut - 9 - (qui && haut >= 40 ? 15 : 0) - (avecLieu ? 16 : 0)) / 17))));
+          c.appendChild(ti);
+          if (avecLieu) c.appendChild(el('span', 'ae-lieu', sansCampus(x.lieu)));
+          var bp = haut > 74 && (n === 1 || (n === 2 && !petit)) ? boutonPlan(x) : null;
+          if (bp) { c.classList.add('ae-avec-plan'); c.appendChild(bp); }
+          c.addEventListener('click', function (ev) { if (!ev.target.closest('a, button')) details(x); });
+          cartes.push({ c: c, x: x });
           col.appendChild(c);
         });
         if (p.reste) {
@@ -854,6 +864,17 @@
       g.appendChild(col);
     });
     grille.appendChild(g);
+    // Texte coupé : un petit chevron ouvre toutes les informations (Timo, 23 déc.).
+    cartes.filter(function (o) {
+      return Array.prototype.some.call(o.c.children, function (n) { return !n.classList.contains('aj-plan') && (n.scrollHeight > n.clientHeight + 2 || n.scrollWidth > n.clientWidth + 1); }) || o.c.scrollHeight > o.c.clientHeight + 2;
+    }).forEach(function (o) {
+      var b = el('button', 'ae-chevron');
+      b.type = 'button';
+      b.setAttribute('aria-label', txt('details') + ' : ' + o.x.titre);
+      b.title = txt('details');
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); details(o.x); });
+      o.c.appendChild(b);
+    });
   };
 
   var dessinerJournee = function () {
@@ -901,9 +922,10 @@
       img.src = x.affiche; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       boite.appendChild(img);
     }
-    boite.appendChild(el('p', 'agenda-fiche-a', x.assoNom));
+    var qui = x.asso ? x.assoNom : [x.tag, x.groupe].filter(Boolean).join(' · ');
+    if (qui) boite.appendChild(el('p', 'agenda-fiche-a', qui));
     boite.appendChild(el('h3', 'agenda-fiche-t', x.titre));
-    boite.appendChild(el('p', 'agenda-fiche-q', cap(fJourLong ? fJourLong.format(x.debut) : '') + ' · ' + heure(x.debut) + ' – ' + (x.fin - x.debut > 864e5 && fJourMois ? fJourMois.format(x.fin) + ' ' : '') + heure(x.fin) + (x.lieu ? ' · ' + x.lieu : '')));
+    boite.appendChild(el('p', 'agenda-fiche-q', cap(fJourLong ? fJourLong.format(x.debut) : '') + (x.journee && x.fin - x.debut <= 864e5 ? '' : ' · ' + heure(x.debut) + ' – ' + (x.fin - x.debut > 864e5 && fJourMois ? fJourMois.format(x.fin) + ' ' : '') + heure(x.fin)) + (x.lieu ? ' · ' + sansCampus(x.lieu) : '')));
     var bp = boutonPlan(x);
     if (bp) boite.lastChild.appendChild(bp);
     var base = (({ fr: '', en: '/en', it: '/it', de: '/de', es: '/es', pt: '/pt', tr: '/tr', sq: '/sq', hi: '/hi', pl: '/pl' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || '') + '/assos/fiche/';
@@ -923,17 +945,55 @@
     // Billetterie des assos (assets/js/billets.js) : billet QR gratuit ou lien HelloAsso ; sinon le lien d'inscription.
     var B = window.ImpactBillets;
     var billet = x.annule || (B && x.evtId && B.boutons({ id: x.evtId, titre: x.titre, debut: x.debut, lieu: x.lieu, places: x.places, prix: x.prix, lien: x.lienEvt, asso_nom: x.assoNom }, actions));
-    if (!billet && x.lien) { var a = el('a', 'btn primary small pi pi-billet', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
+    if (!billet && x.lien && !x.impact) { var a = el('a', 'btn primary small pi pi-billet', txt('inscrire')); a.href = x.lien; a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
     if (base && x.assoId) { var v = el('a', 'btn small pi pi-oeil', txt('voir_asso')); v.href = base + '?id=' + encodeURIComponent(x.assoId); actions.appendChild(v); }
     if (x.entreprise && /^[a-z0-9-]{1,120}$/.test(x.entreprise)) { var w = el('a', 'btn small pi pi-oeil', txt('voir_page')); var fi = ({ fr: '', en: '/en', it: '/it', de: '/de' })[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)]; if (fi === undefined) fi = '/en'; w.href = fi + '/entreprises/' + x.entreprise.replace(/[^a-z0-9-]/g, '') + '/'; actions.appendChild(w); }
     // Ajouter CET évènement à son calendrier perso (un par un, jamais d'export groupé).
-    if (!x.annule && B && B.calendrier) B.calendrier({ id: x.evtId || x.id, titre: x.titre, debut: x.debut, fin: x.fin, lieu: x.lieu, description: x.description, asso_nom: x.assoNom }, actions);
+    if (x.impact && x.lien) { var vi = el('a', 'btn small pi pi-oeil', txt('voir_page')); vi.href = x.lien; actions.appendChild(vi); }
+    if ((x.asso || x.impact) && !x.annule && B && B.calendrier) B.calendrier({ id: x.evtId || x.id, titre: x.titre, debut: x.debut, fin: x.fin, lieu: x.lieu, description: x.description, asso_nom: x.assoNom }, actions);
     boite.appendChild(actions);
     feuille.appendChild(boite);
     if (feuille.showModal) feuille.showModal(); else feuille.setAttribute('open', '');
   };
 
+  // Toutes les informations d'une case de la semaine : la fiche, ou le formulaire pour ses propres évènements.
+  var details = function (x) { if (x.mien) ouvrirAjout(x); else fiche(x); };
+
+  /* ---------- Les partiels qui restent (Timo, 23 déc.) : la liste, avec la date et la salle ---------- */
+  var exams = $('agenda-exams'), dlgExams = $('agenda-partiels');
+  var resteExams = function () {
+    var t = Date.now();
+    return brutCours.map(function (c) {
+      return Object.assign({ debut: new Date(c.debut), fin: new Date(c.fin), journee: c.journee, lieu: c.lieu }, decouper(c.titre));
+    }).filter(function (x) { return estEval(x) && x.fin.getTime() > t; }).sort(function (a, b) { return a.debut - b.debut; });
+  };
+  var majExams = function () {
+    exams.hidden = !brutCours.length;
+    var n = brutCours.length ? resteExams().length : 0;
+    $('agenda-exams-n').textContent = n ? String(n) : '';
+  };
+  var fRelatif = (function () { try { return new Intl.RelativeTimeFormat(langue, { numeric: 'auto' }); } catch (e) { return null; } })();
+  exams.addEventListener('click', function () {
+    var ul = $('agenda-partiels-l'), l = resteExams();
+    vider(ul);
+    l.forEach(function (x) {
+      var li = el('li', 'aj-c ag-eval');
+      var j = Math.round((minuit(x.debut) - minuit(new Date())) / 864e5);
+      li.appendChild(el('p', 'aj-o', cap(fJourLong ? fJourLong.format(x.debut) : cleJour(x.debut)) + (fRelatif ? ' · ' + fRelatif.format(j, 'day') : '')));
+      li.appendChild(el('p', 'aj-t aj-titre', x.titre));
+      li.appendChild(el('p', 'aj-s', [x.tag, x.journee ? '' : heure(x.debut) + ' – ' + heure(x.fin), sansCampus(x.lieu)].filter(Boolean).join(' · ')));
+      var bp = boutonPlan(x);
+      if (bp) { li.classList.add('aj-avec-plan'); li.appendChild(bp); }
+      ul.appendChild(li);
+    });
+    $('agenda-partiels-0').hidden = !!l.length;
+    if (dlgExams.showModal) dlgExams.showModal(); else dlgExams.setAttribute('open', '');
+  });
+  $('agenda-partiels-x').addEventListener('click', function () { dlgExams.close(); });
+  dlgExams.addEventListener('click', function (ev) { if (ev.target === dlgExams) dlgExams.close(); });
+
   var dessiner = function () {
+    majExams();
     if (choisi < debutSemaine) choisi = debutSemaine;
     dessinerSemaine();
     if (vue === 'semaine') {

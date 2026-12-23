@@ -1841,6 +1841,10 @@ agenda:
     nouveau: Yeni
     annule: İptal edildi
     vue_mois: Ayı gör
+    details: "Tüm bilgiler"
+    partiels: "Sınavlarım"
+    partiels_0: "Şimdilik duyurulan sınav yok."
+    entree: "Giriş"
     toutes_assos: Tüm kulüpler
     tes_assos: "Kulüplerin"
     autres_assos_t: "Diğerleri"
@@ -2327,6 +2331,11 @@ assos_espace:
   maintenant: Ekibim
   partager: Paylaş
   copier_lien: "Bağlantıyı kopyala"
+  rg_suivre: "Takip etmek istiyorum"
+  rg_membre_c: "Üye"
+  rg_bureau_c: "Yönetim"
+  rg_preside_c: "Başkan"
+  rg_attente_c: "Beklemede"
   membre_dire: Üyeyim
   membre_attente: Talep kulübe gönderildi
   membre_oui: Üye
@@ -2649,6 +2658,16 @@ parcours:
   annee1: "1. yıl"
   annee2: "2. yıl"
   annee3: "3. yıl"
+  ton_campus: "Kampüsün"
+  ta_formation: "Programın"
+  ta_classe: "Sınıfın"
+  f_pge: "Mühendis"
+  f_bachelor: "Bachelor"
+  f_archi: "Mühendis-mimar"
+  autre_classe: "Başka bir sınıf"
+  relier_agenda: "Derslerini ve sınavlarını burada görmek için ders programını bağla."
+  ouvrir_agenda: "Takvimi aç"
+  lecons_ouvertes: "Herkese açık dersler, İngilizce"
   partiels: "Sınavlarına çalış"
   toutes_matieres: "Tüm dersler"
   niveau_tous: "Tüm seviyeler"
