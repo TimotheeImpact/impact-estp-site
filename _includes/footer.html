@@ -21,6 +21,7 @@
         {% if site.instagram != "" %}<a href="{{ site.instagram }}" rel="me">Instagram</a>{% endif %}
         <a href="{{ p | append: '/partenaires/' | relative_url }}">{{ t.pied.pour_entreprises }}</a>
         <a href="{{ p | append: '/assos/' | relative_url }}">{{ t.assos.page_titre }}</a>
+        <a href="{{ p | append: '/alumni/' | relative_url }}">Alumni</a>
         <a href="{{ p | append: '/contact/' | relative_url }}">{{ t.pied.contact }}</a>
         {%- unless site.rubriques_masquees contains "presse" %}
         <a href="{{ '/presse/flux.xml' | relative_url }}">{{ t.pied.flux }}</a>

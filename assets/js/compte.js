@@ -417,13 +417,6 @@
     choisirValeur(form.elements.dispo_mois, dispo ? dispo[2] : '');
     choisirValeur(form.elements.dispo_annee, dispo ? dispo[1] : '');
     choisirValeur(selEcole, d.ecole || '');
-    // Nouveau compte créé avec le bouton « Alumni » : année et école préremplies.
-    try {
-      if (!d.annee && window.localStorage.getItem('impact-type-compte') === 'alumni') {
-        choisirValeur(form.elements.annee, 'Alumni');
-        if (!d.ecole) choisirValeur(selEcole, 'ESTP (Cachan, Dijon, Orléans, Troyes)');
-      }
-    } catch (e) { /* rien */ }
     if (ecoleAutre) ecoleAutre.value = d.ecole_autre || '';
     var cherche = d.recherche || [];
     form.querySelectorAll('input[name="recherche"]').forEach(function (c) { c.checked = cherche.indexOf(c.value) !== -1; });

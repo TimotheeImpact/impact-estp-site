@@ -143,7 +143,6 @@ accueil:
     reponses: "%n yanıt"
     une: 1 yanıt
     premiers: İlk yanıtlayanlardan ol.
-    merci: "Teşekkürler! Bir sonraki ziyaretinde yeni bir soru."
     erreur: Oyun kaydedilemedi. Birazdan tekrar dene.
     jeu: "Günün oyunu"
     jouer: "Oyna"
@@ -994,6 +993,7 @@ merci:
   newsletter: 'Tamam: bir sonraki bülten doğrudan e-posta kutuna gelecek.'
   inscription: "Son bir adım: sana az önce gönderdiğimiz e-postayı aç ve aboneliğini onaylamak için bağlantıya tıkla."
   equipe: Başvurun ulaştı. Konuşmak için çok yakında sana döneceğiz.
+  alumni: "Öneriniz ulaştı. Verdiğiniz adrese yanıt vereceğiz."
   contact: Mesajın ulaştı. Verdiğin adrese çok yakında yanıt vereceğiz.
   question: Sorun ulaştı. Adresini bıraktıysan e-postayla yakında sana döneceğiz.
 erreur:
@@ -1601,7 +1601,7 @@ jeu:
   cote_btn: Oyna
 verrou:
   label: Üyelere özel
-  titre: "%n% ilan seni bekliyor"
+  titre: "İlanlar seni bekliyor"
   texte: Staj ve iş ilanları kayıtlı öğrencilere ayrılmıştır. Hesap ücretsizdir ve e-postan veya Google ile bir dakikada oluşturulur.
   btn: Ücretsiz hesabımı oluştur
   connexion: Zaten kayıtlı mısın? Giriş yap
@@ -2380,7 +2380,7 @@ assos_espace:
 
 types_compte:
   eleve: Öğrenci
-  asso: Kulüp
+  asso_note: "Kulübünü öğrenci hesabından yönetirsin."
   alumni: "Mezun"
   entreprise: Şirket
   aria: Hesap türü
@@ -2933,3 +2933,18 @@ entraide:
 # Matériel et évènements déclarés à l'école, côté asso (assets/js/bureau.js, SQL 57). do_note remplace celle de « bureau ».
 demarches: {"s_materiel": "Malzeme", "s_declaration": "Bildir", "dm_vide": "İstenen malzeme yok.", "dm_nouveau": "Malzeme iste", "dm_retrait": "Teslim alma", "dm_retour": "İade", "dm_libre": "%n adet boşta", "dm_envoyer": "Okula gönder", "dm_err_vide": "En az bir malzeme seç.", "dm_err_date": "İleri tarihler seç; bitiş başlangıçtan sonra olmalı.", "dm_limite": "Bugün çok fazla talep var. Yarın tekrar dene.", "dm_rendue": "İade edildi", "de_vide": "Bildirilen etkinlik yok.", "de_nouveau": "Etkinlik bildir", "de_debut": "Başlangıç", "de_fin": "Bitiş", "de_lieu": "Yer", "de_alcool": "Alkol olacak", "de_ext": "Okul dışından kişilere açık", "de_secu": "Güvenlik önlemleri", "de_secu_ex": "İlk yardım, güvenlik görevlisi, servis", "de_resp": "Etkinlik sorumlusu", "de_tel": "Telefonu", "de_err": "Yeri, kişi sayısını, sorumluyu ve telefonunu yaz.", "do_note": "Bu belgeleri yalnızca kulüp ekibi açabilir. Okul sadece var olup olmadıklarını ve tarihlerini görür. Devirden sonra her şey kalır."}
 presentation: {"carte_titre": "Bir dakikada site", "carte_texte": "Timothée sana siteyi gezdiriyor.", "titre": "Impact ESTP'yi bir dakikada keşfet", "revoir": "Tanıtımı yeniden izle", "fermer": "Kapat", "plus_tard": "Sonra", "mention_ia": "Timothée de Varax'ın onayıyla oluşturulmuş yapay zekâ avatarı. Altyazı mevcut.", "a_venir": "Video çok yakında."}
+
+# Page Alumni (23 déc. 2026) : _includes/pages/alumni.html. « v » = valeur reçue par mail, toujours en français.
+alumni:
+  intro: "ESTP öğrencilerine yardım etmenin üç yolu."
+  reseau: "Mezun etkinlikleri ve mezunlar ağı ESTP Alumni sitesinde."
+  bouton: "ESTP Alumni sitesine git"
+  choix_titre: "Ne yapmak istersiniz?"
+  choix:
+    - { v: "Inviter des élèves", t: "Öğrencileri davet etmek", s: "Bir konferansa, geziye veya yemeğe." }
+    - { v: "Proposer un stage ou un emploi", t: "Staj veya iş önermek", s: "İlan kontrol edilir, sonra yayımlanır." }
+    - { v: "Échanger 20 minutes avec un élève", t: "Bir öğrenciyle görüşmek", s: "20 dakika, telefonla veya görüntülü." }
+  promo: "Mezuniyet dönemi"
+  promo_exemple: "TP 2015"
+  entreprise: "Şirket (isteğe bağlı)"
+  message: "Mesajınız"

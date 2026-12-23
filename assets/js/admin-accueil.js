@@ -33,7 +33,7 @@
     return seul ? h('section', null, attente, form, msg) : h('details', { class: 'ah-plus' }, h('summary', null, 'Demander un autre outil'), attente, form, msg);
   }
 
-  if (!A.session()) { A.message(racine, 'Administration', 'Réservée aux équipes de l’école. Connectez-vous ou créez votre compte, puis revenez ici demander votre accès.', ['Se connecter', '/mon-profil/']); return; }
+  if (!A.session()) { A.message(racine, 'Administration', 'Réservée aux équipes de l’école. Connectez-vous ou créez votre compte, puis revenez ici demander votre accès.', ['Se connecter', '/mon-profil/?espace=administration']); return; }
   A.rpc('admin_mes_outils').then(function (r) {
     A.memoriser(r);
     var miens = ORDRE.filter(function (k) { return r.outils[k]; });

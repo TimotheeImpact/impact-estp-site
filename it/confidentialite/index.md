@@ -25,7 +25,7 @@ Le tue risposte alle domande della home e al barometro degli stipendi: mostrate 
 
 Se gestisci un'associazione: il tuo ruolo, i suoi documenti, i suoi conti, le sue richieste di aule e materiale, e gli eventi dichiarati alla scuola, con il nome e il telefono del responsabile.
 
-Senza account: quello che scrivi nei nostri moduli (bacino di talenti, candidatura al team, contatto, newsletter).
+Senza account: quello che scrivi nei nostri moduli (bacino di talenti, candidatura al team, contatto, alumni, newsletter).
 
 Questi dati servono a far funzionare l'app, a risponderti e a proporti stage. Li usiamo con il tuo consenso, che puoi ritirare in qualsiasi momento. Non li vendiamo mai.
 

@@ -36,6 +36,7 @@
   {%- if page.retours %}{% assign _css = _css | append: " retours" %}{% endif %}
   {%- if page.entraide %}{% assign _css = _css | append: " retours entraide" %}{% endif %}
   {%- if page.admin %}{% assign _css = _css | append: " admin" %}{% endif %}
+  {%- if page.alumni %}{% assign _css = _css | append: " alumni" %}{% endif %}
   {%- if page.presentation_test or site.presentation_video and site.presentation_langues contains page.lang %}{% assign _css = _css | append: " presentation" %}{% endif %}
   {%- assign _css = _css | split: " " | uniq %}
   {%- for _f in _css %}{% if _f != "" %}

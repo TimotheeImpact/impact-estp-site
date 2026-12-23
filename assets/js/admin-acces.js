@@ -9,7 +9,7 @@
     ['annonces', 'Annonces officielles'], ['saisie', 'Classements : saisie'], ['direction', 'Classements : direction'], ['admin', 'Administrateur : tout']];
   var NOM = {}; DROITS.forEach(function (d) { NOM[d[0]] = d[1]; });
   var SANS_CAMPUS = { saisie: 1, direction: 1, admin: 1, stages: 1 }, AVEC_MAIL = { salles: 1, materiel: 1, evenements: 1 };
-  var REP = { compte_inconnu: 'Aucun compte avec cette adresse : la personne doit d’abord se connecter une fois sur Mon profil.', dernier_admin: 'Il faut garder au moins un administrateur.', deja: 'Cette demande est déjà traitée.', demo: 'Un compte de démonstration ne peut pas avoir d’accès.' };
+  var REP = { compte_inconnu: 'Aucun compte avec cette adresse : la personne doit d’abord se connecter une fois depuis la page Administration.', dernier_admin: 'Il faut garder au moins un administrateur.', deja: 'Cette demande est déjà traitée.', demo: 'Un compte de démonstration ne peut pas avoir d’accès.' };
 
   // Outil + campus + mail, réutilisé pour valider une demande et pour donner un accès.
   function reglage(outil, campus) {
@@ -40,7 +40,7 @@
             h('button', { type: 'button', onclick: function () { agir('admin_acces_decider', Object.assign({ p_id: d.id, p_oui: false }, g.lire()), 'Demande refusée.'); } }, 'Refuser'))));
       })] : null,
       h('h2', { class: 'adm-h2' }, 'Donner un accès'),
-      h('p', { class: 'adm-s' }, 'La personne crée d’abord son compte sur Mon profil. Elle ne voit que les outils que vous lui donnez.'),
+      h('p', { class: 'adm-s' }, 'La personne crée d’abord son compte depuis la page Administration. Elle ne voit que les outils que vous lui donnez.'),
       h('div', { class: 'adm-row as-ajout' }, mail, neuf.champs, h('button', { type: 'button', class: 'p', onclick: function () {
         if (!mail.value.trim()) { mail.focus(); return; }
         agir('admin_acces_regler', Object.assign({ p_email: mail.value }, neuf.lire()), 'Accès donné à ' + mail.value.trim() + '.');

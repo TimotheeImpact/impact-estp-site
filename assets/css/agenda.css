@@ -412,6 +412,7 @@ a.aj-titre:hover, .aj-btn:hover { text-decoration: underline; }
 .ae-tete.ae-auj { background: #0b3e4a; color: #fff; }
 .ae-journee { display: grid; gap: 3px; align-content: start; min-width: 0; }
 .ae-jt { display: block; box-sizing: border-box; width: 100%; padding: 3px 7px; border-left: 4px solid var(--ag); border-radius: 6px; background: color-mix(in srgb, var(--ag) 13%, var(--sheet)); font: 600 0.76rem/1.3 var(--font-display); color: var(--ink); text-align: left; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ae-jo { margin-right: 5px; color: var(--ag-t, var(--ag)); }
 .ae-plus { justify-self: start; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font: 700 0.72rem/1.3 var(--font-display); cursor: pointer; }
 .ae-plus-c { position: absolute; left: 6px; z-index: 2; }
 .ae-heures { position: relative; }
