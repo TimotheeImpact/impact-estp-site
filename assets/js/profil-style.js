@@ -37,12 +37,15 @@
   });
 
   var attente = null;
+  var dernier = null; // dernier clic dans le choix des effets
   panneau.addEventListener('change', function (e) {
     var i = e.target;
     if (i.name === 'mp-decor' && DECORS.indexOf(i.value) >= 0) style.decor = i.value;
     else if (i.name === 'mp-effet' && EFFETS.indexOf(i.value) >= 0) style.effet = i.value;
     else return;
     appliquer();
+    // On montre tout de suite l'effet choisi, à l'endroit touché.
+    if (i.name === 'mp-effet' && dernier && Date.now() - dernier.t < 800) jouer(dernier.x, dernier.y);
     window.clearTimeout(attente);
     attente = window.setTimeout(function () {
       document.dispatchEvent(new CustomEvent('impact:style', { detail: { decor: style.decor, effet: style.effet } }));
@@ -101,12 +104,21 @@
     }
   };
 
+  var jouer = function (x, y) {
+    if (!connecte || !style.effet || calme) return;
+    if (style.effet === 'eclair') eclair(x, y);
+    else if (style.effet === 'etoile') pluie(x, y, 'etoile', '★', 9);
+    else if (style.effet === 'flocon') pluie(x, y, 'flocon', '❄\uFE0E', 9);
+    else pluie(x, y, 'confetti', '', 16);
+  };
+
   document.addEventListener('click', function (e) {
     // detail vaut 0 pour un clic au clavier : il n'a pas de position à l'écran.
-    if (!connecte || !style.effet || calme || !e.isTrusted || !e.detail) return;
-    if (style.effet === 'eclair') eclair(e.clientX, e.clientY);
-    else if (style.effet === 'etoile') pluie(e.clientX, e.clientY, 'etoile', '★', 9);
-    else if (style.effet === 'flocon') pluie(e.clientX, e.clientY, 'flocon', '❄\uFE0E', 9);
-    else pluie(e.clientX, e.clientY, 'confetti', '', 16);
+    if (!e.isTrusted || !e.detail) return;
+    // Sur un choix d'effet, le clic arrive avant le changement : jouer ici montrerait l'ancien effet (retour d'Adrien, 23 déc. 2026).
+    var i = e.target && e.target.closest ? e.target.closest('.mp-choix-1') : null;
+    i = i && i.querySelector('input[name="mp-effet"]');
+    if (i && i.value !== style.effet) { dernier = { x: e.clientX, y: e.clientY, t: Date.now() }; return; }
+    jouer(e.clientX, e.clientY);
   }, true);
 })();
