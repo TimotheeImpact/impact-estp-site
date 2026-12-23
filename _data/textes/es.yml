@@ -27,8 +27,8 @@ commun:
   groupe_impact: Groupe Impact
   univers:
     aria: "Las dos partes de Impact ESTP"
-    media: "El medio"
-    appli: "La app estudiantil"
+    media: "Medio"
+    appli: "App"
     admin: "Administración"
     appli_reserve: "Solo para alumnos de la ESTP"
     admin_reserve: "Solo para cuentas autorizadas"
@@ -755,6 +755,14 @@ compte:
     etoile: "Estrellas"
     confetti: "Confeti"
     flocon: "Copos de nieve"
+    pont: "Puente"
+    ville: "Ciudad de noche"
+    festival: "Festival"
+    artifice: "Fuegos artificiales"
+    points_n: "%n puntos"
+    evts_1: "1 evento"
+    evts_n: "%n eventos"
+    nouveau: "Nuevo decorado desbloqueado"
   bv_fermer: Cerrar
   label: Espacio de miembros
   titre: Tu cuenta Impact
@@ -2032,6 +2040,10 @@ barre_appli:
     g_passer: Saltar
     g_suivant: Siguiente
     g_plus_tard: Más tarde
+    a_titre: "Elige tres asociaciones"
+    a_texte: "Sus eventos llegan a tu agenda."
+    a_fini: "Listo"
+    a_erreur: "No ha funcionado. Inténtalo de nuevo."
     g_fin: Vamos
     g1_t: "¡Hola, soy Bâti!"
     g1_d: Te lo enseño todo en 30 segundos.

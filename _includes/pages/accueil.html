@@ -28,31 +28,6 @@
 {%- comment -%} « Ils sont passés au micro » dès l'arrivée (Timo, 23 déc. 2026). {%- endcomment %}
 <div class="hors-appli guests-haut">{% include invites-logos.html label=t.accueil.micro %}</div>
 
-{%- comment -%}
-  Question et jeu du jour, en petit : dans les marges sur grand écran, en une rangée sinon (Timo, 23 déc. 2026).
-  Question (supabase/54-questions-eleves.sql, assets/js/sondage.js) : cachée tant qu'il n'y en a pas ; une nouvelle à chaque visite.
-{%- endcomment %}
-<div class="cotes">
-  {%- if site.comptes_ouverts %}
-  <div class="cote-rail cote-rail-g">
-    <section class="cote sondage" id="sondage" aria-labelledby="t-sondage" data-langue="{{ page.lang | default: 'fr' }}" hidden>
-      <script type="application/json" id="sondage-textes">{{ t.accueil.sondage | jsonify }}</script>
-      <p class="label">{{ t.accueil.sondage.label }}</p>
-      <h2 id="t-sondage" class="sondage-q"></h2>
-      <div class="sondage-choix" role="group" aria-labelledby="t-sondage"></div>
-      <p class="sondage-pied" role="status"><span class="sondage-total"></span></p>
-    </section>
-  </div>
-  {%- endif %}
-  <div class="cote-rail cote-rail-d">
-    <a class="cote cote-jeu" href="{{ p | append: '/jeux/' | relative_url }}">
-      {% include bati-jeu.html %}
-      <span class="cote-jeu-t">{{ t.accueil.sondage.jeu }}</span>
-      <span class="btn primary">{{ t.accueil.sondage.jouer }}</span>
-    </a>
-  </div>
-</div>
-
 <div class="hero{% if publiees.size > 0 %} with-teaser{% endif %}">
   <div class="hero-text hors-appli">
     <p class="label rise">{{ t.accueil.label }}</p>
@@ -132,6 +107,25 @@
   {%- endif %}
 </div>
 
+{%- comment -%}
+  Question puis jeu du jour, l'un après l'autre (Timo, 23 déc. 2026). Grand écran : dans les marges, la question à gauche
+  après un écran de défilement, le jeu à droite après deux (assets/js/sondage.js). Sinon : dans la page, à ces endroits-là.
+  Question (supabase/54-questions-eleves.sql) : cachée tant qu'il n'y en a pas ; une nouvelle à chaque visite.
+{%- endcomment %}
+{%- if site.comptes_ouverts %}
+<div class="cotes">
+  <div class="cote-rail cote-rail-g" data-apres="1">
+    <section class="cote sondage" id="sondage" aria-labelledby="t-sondage" data-langue="{{ page.lang | default: 'fr' }}" hidden>
+      <script type="application/json" id="sondage-textes">{{ t.accueil.sondage | jsonify }}</script>
+      <p class="label">{{ t.accueil.sondage.label }}</p>
+      <h2 id="t-sondage" class="sondage-q"></h2>
+      <div class="sondage-choix" role="group" aria-labelledby="t-sondage"></div>
+      <p class="sondage-pied" role="status"><span class="sondage-total"></span></p>
+    </section>
+  </div>
+</div>
+{%- endif %}
+
 {%- comment -%} Invitation à créer un compte, seulement pour les visiteurs sans compte (Timo, 13 déc. 2026). {%- endcomment %}
 <a class="accueil-compte" href="{{ p | append: '/mon-profil/' | relative_url }}">
   <span class="accueil-compte-txt"><b>{{ t.accueil.compte_titre }}</b> {{ t.accueil.compte_sous }}</span>
@@ -152,6 +146,16 @@
 </aside>
 
 <div class="hors-appli">{% include chiffres.html liste=site.chiffres aria=t.accueil.chiffres_aria %}</div>
+
+<div class="cotes">
+  <div class="cote-rail cote-rail-d" data-apres="2">
+    <a class="cote cote-jeu" href="{{ p | append: '/jeux/' | relative_url }}">
+      {% include bati-jeu.html %}
+      <span class="cote-jeu-t">{{ t.accueil.sondage.jeu }}</span>
+      <span class="btn primary">{{ t.accueil.sondage.jouer }}</span>
+    </a>
+  </div>
+</div>
 
 <section class="block reveal" aria-labelledby="t-interviews">
   <div class="head">
@@ -178,6 +182,7 @@
 
 
 
+
 {%- comment -%} Reels animés : lecture automatique sans le son, en boucle, seulement quand ils sont à l'écran (assets/js/reels.js). {%- endcomment %}
 <section class="block reels" aria-labelledby="t-reels">
   <div class="reels-tete">
@@ -197,6 +202,7 @@
   </div>
   <p class="reels-tout"><a class="btn" href="{{ p | append: '/reels/' | relative_url }}">{{ t.fil_reels.tout_voir }}</a></p>
 </section>
+
 
 {%- assign _auj = site.time | date: "%Y-%m-%d" %}
 {%- assign evts_a_venir = site.data.evenements | where_exp: "e", "e.fin >= _auj" | sort: "debut" %}

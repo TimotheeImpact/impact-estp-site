@@ -905,8 +905,10 @@
   };
   roue.addEventListener('click', function () { ouvrirReglages(reglages.hidden); });
   // Lien direct depuis l'accueil guidé de l'appli : réglages ouverts pour coller le lien MyESTP.
-  if (window.location.hash === '#agenda-relier') { ouvrirReglages(true); bloc.scrollIntoView({ block: 'start' }); }
+  var allerRelier = function () { ouvrirReglages(true); bloc.scrollIntoView({ block: 'start' }); };
+  if (window.location.hash === '#agenda-relier') allerRelier();
   else if (window.location.hash === '#agenda') bloc.scrollIntoView({ block: 'start' });
+  document.addEventListener('impact:relier', allerRelier);
   // Applis : sur téléphone, ouvrir directement la fiche du store quand il n'y a pas de site web.
   var android = /Android/i.test(navigator.userAgent);
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -1106,6 +1108,7 @@
       message(txt('relie_ok'), 'ok');
       ouvrirReglages(false);
       charger();
+      document.dispatchEvent(new CustomEvent('impact:myestp'));
     }).catch(function () { b.disabled = false; message(txt('erreur_enregistrement'), 'erreur'); });
   });
   $('agenda-changer').addEventListener('click', function () { relier.hidden = false; $('agenda-url').focus(); });
