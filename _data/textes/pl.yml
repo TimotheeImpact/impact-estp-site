@@ -1840,6 +1840,8 @@ agenda:
     demain: jutro
     journee: Cały dzień
     jusqua: "do %h"
+    avec: "Razem z:"
+    jusquau: "do %d"
     un_cours: "zajęcia: 1"
     n_cours: "zajęcia: %n"
     un_exam: "egzaminy: 1"
@@ -2179,6 +2181,20 @@ assos_espace:
   voir_page: Zobacz stronę
   e_titre: Tytuł
   e_date: Data
+  as_assos: "Z innymi organizacjami?"
+  as_assos_aide: "Każda organizacja dostaje zaproszenie. Po akceptacji wydarzenie pojawi się też u niej."
+  as_chercher: "Szukaj organizacji"
+  as_role: "Rola: %a"
+  as_role_ex: "Np. bankiet"
+  e_date2: "Ostatni dzień (jeśli kilka dni)"
+  e_orga: "Organizator: %a"
+  e_avec: "Razem z:"
+  p_attente: "oczekuje"
+  p_refuse: "odmowa"
+  p_invite: "%a zaprasza was"
+  p_accepter: "Akceptuj"
+  p_refuser: "Odrzuć"
+  p_quitter: "Wycofaj się"
   e_debut: Początek
   e_fin: Koniec
   e_lieu: Miejsce

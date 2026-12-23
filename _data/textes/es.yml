@@ -1840,6 +1840,8 @@ agenda:
     demain: mañana
     journee: Todo el día
     jusqua: "hasta las %h"
+    avec: "Con"
+    jusquau: "hasta el %d"
     un_cours: "1 clase"
     n_cours: "%n clases"
     un_exam: "1 examen"
@@ -2179,6 +2181,20 @@ assos_espace:
   voir_page: Ver la página
   e_titre: Título
   e_date: Fecha
+  as_assos: "¿Con otras asociaciones?"
+  as_assos_aide: "Cada asociación recibe una invitación. El evento aparece en su página cuando acepta."
+  as_chercher: "Buscar una asociación"
+  as_role: "Función de %a"
+  as_role_ex: "Ej. banquete"
+  e_date2: "Último día (si dura varios)"
+  e_orga: "Organiza %a"
+  e_avec: "Con"
+  p_attente: "pendiente"
+  p_refuse: "rechazado"
+  p_invite: "%a os invita"
+  p_accepter: "Aceptar"
+  p_refuser: "Rechazar"
+  p_quitter: "Retirarse"
   e_debut: Inicio
   e_fin: Fin
   e_lieu: Lugar

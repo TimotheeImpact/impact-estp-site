@@ -1840,6 +1840,8 @@ agenda:
     demain: कल
     journee: पूरा दिन
     jusqua: "%h तक"
+    avec: "साथ में:"
+    jusquau: "%d तक"
     un_cours: "1 क्लास"
     n_cours: "%n क्लास"
     un_exam: "1 परीक्षा"
@@ -2179,6 +2181,20 @@ assos_espace:
   voir_page: पेज देखो
   e_titre: शीर्षक
   e_date: तारीख़
+  as_assos: "दूसरे क्लबों के साथ?"
+  as_assos_aide: "हर क्लब को निमंत्रण मिलता है। स्वीकार करते ही इवेंट उसके पेज पर दिखता है।"
+  as_chercher: "क्लब खोजें"
+  as_role: "%a की भूमिका"
+  as_role_ex: "जैसे भोज"
+  e_date2: "आख़िरी दिन (कई दिन हों तो)"
+  e_orga: "आयोजक: %a"
+  e_avec: "साथ में:"
+  p_attente: "प्रतीक्षा में"
+  p_refuse: "अस्वीकृत"
+  p_invite: "%a आपको आमंत्रित करता है"
+  p_accepter: "स्वीकार करें"
+  p_refuser: "अस्वीकार करें"
+  p_quitter: "हट जाएँ"
   e_debut: शुरुआत
   e_fin: अंत
   e_lieu: जगह

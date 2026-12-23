@@ -1840,6 +1840,8 @@ agenda:
     demain: nesër
     journee: Gjithë ditën
     jusqua: "deri në %h"
+    avec: "Me"
+    jusquau: "deri më %d"
     un_cours: "1 mësim"
     n_cours: "%n mësime"
     un_exam: "1 provim"
@@ -2179,6 +2181,20 @@ assos_espace:
   voir_page: Shiko faqen
   e_titre: Titulli
   e_date: Data
+  as_assos: "Me shoqata të tjera?"
+  as_assos_aide: "Çdo shoqatë merr një ftesë. Eventi shfaqet te ajo sapo pranon."
+  as_chercher: "Kërko një shoqatë"
+  as_role: "Roli i %a"
+  as_role_ex: "P.sh. banketi"
+  e_date2: "Dita e fundit (nëse zgjat disa ditë)"
+  e_orga: "Organizuar nga %a"
+  e_avec: "Me"
+  p_attente: "në pritje"
+  p_refuse: "refuzoi"
+  p_invite: "%a ju fton"
+  p_accepter: "Prano"
+  p_refuser: "Refuzo"
+  p_quitter: "Tërhiqu"
   e_debut: Fillimi
   e_fin: Mbarimi
   e_lieu: Vendi

@@ -189,7 +189,7 @@
 
   // Évènements : places et prix arrivent avec le SQL 25 ; sans lui, on relit sans ces colonnes.
   var evts = function (filtre) {
-    var base = '/rest/v1/assos_evenements?select=id,titre,debut,fin,lieu,lien,description';
+    var base = '/rest/v1/assos_evenements?select=id,asso_id,titre,debut,fin,lieu,lien,description';
     var repli = function (er) { if (er.statut !== 400) throw er; };
     // affiche et annulés : SQL 29 ; sans lui, on ne garde que les évènements publiés.
     var publies = filtre.replace('statut=in.(publie,annule)', 'statut=eq.publie');
@@ -201,6 +201,66 @@
       .catch(function (er) { repli(er); return api(base + ',places,prix&' + publies); })
       .catch(function (er) { repli(er); return api(base + '&' + publies); });
   };
+
+  /* Évènements inter-assos (Timo, 23 déc., SQL 56) : une asso organise, les autres sont partenaires.
+     « filtre » choisit les lignes de la table des partenaires. Sans le SQL 56 : liste vide, tout le reste marche. */
+  var partenaires = function (filtre) {
+    return api('/rest/v1/assos_evenements_partenaires?select=evenement_id,asso_id,role,statut,assos(id,nom,logo)&' + filtre + '&limit=300').then(function (l) {
+      return (l || []).filter(function (x) { return x && x.assos && x.assos.nom; });
+    }).catch(function () { return []; });
+  };
+  // Ajoute à chaque évènement ses partenaires (« avec ») et, si ce n'est pas l'asso affichée, l'asso qui organise (« orga »).
+  var completer = function (l, idAsso) {
+    l = l || [];
+    if (!l.length) return Promise.resolve(l);
+    var autres = l.map(function (e) { return e.asso_id; }).filter(function (x, i, t) { return x && x !== idAsso && t.indexOf(x) === i; });
+    return Promise.all([
+      partenaires('evenement_id=in.(' + l.map(function (e) { return e.id; }).join(',') + ')'),
+      autres.length ? api('/rest/v1/assos?select=id,nom,logo,lien_inscription&id=in.(' + autres.map(encodeURIComponent).join(',') + ')').catch(function () { return []; }) : Promise.resolve([])
+    ]).then(function (r) {
+      l.forEach(function (e) {
+        e.avec = r[0].filter(function (x) { return x.evenement_id === e.id; }).map(function (x) { return { id: x.asso_id, nom: x.assos.nom, logo: x.assos.logo, role: x.role || '', statut: x.statut }; });
+        e.orga = (r[1] || []).filter(function (a) { return a.id === e.asso_id && a.id !== idAsso; })[0] || null;
+      });
+      return l;
+    });
+  };
+  // Évènements d'une asso : les siens et ceux où elle est partenaire, du plus proche au plus lointain.
+  var evtsDe = function (idAsso, limite) {
+    var suite = '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=' + limite;
+    return Promise.all([
+      evts('asso_id=eq.' + encodeURIComponent(idAsso) + suite),
+      partenaires('asso_id=eq.' + encodeURIComponent(idAsso) + '&statut=eq.accepte').then(function (p) {
+        return p.length ? evts('id=in.(' + p.map(function (x) { return x.evenement_id; }).join(',') + ')' + suite) : [];
+      }).catch(function () { return []; })
+    ]).then(function (r) {
+      var l = (r[0] || []).concat(r[1] || []).sort(function (a, b) { return new Date(a.debut) - new Date(b.debut); });
+      return completer(l, idAsso);
+    });
+  };
+  // « Organisé par Rock N'Dance » puis « Avec Gourmet (Banquet), Classik (Concert) », chaque nom ouvre la page de l'asso.
+  var ligneAssos = function (e, idAsso) {
+    var avec = (e.avec || []).filter(function (x) { return x.statut === 'accepte' && x.id !== idAsso; });
+    if (!e.orga && !avec.length) return null;
+    var p = el('p', 'ae-evt-q ae-evt-avec');
+    var lien = function (a) { var k = el('a', '', a.nom); k.href = urlFiche(a.id); return k; };
+    if (e.orga) {
+      var m = txt('e_orga').split('%a');
+      p.appendChild(document.createTextNode(m[0])); p.appendChild(lien(e.orga)); p.appendChild(document.createTextNode(m[1] || ''));
+    }
+    if (avec.length) {
+      p.appendChild(document.createTextNode((e.orga ? ' · ' : '') + txt('e_avec') + ' '));
+      avec.forEach(function (a, i) {
+        if (i) p.appendChild(document.createTextNode(', '));
+        p.appendChild(lien(a));
+        if (a.role) p.appendChild(document.createTextNode(' (' + a.role + ')'));
+      });
+    }
+    return p;
+  };
+  // Heures d'un évènement ; sur plusieurs jours, le dernier jour est écrit (une soirée qui finit à 3 h reste « 19:00 – 03:00 »).
+  var plusieursJours = function (d, f) { return f - d > 864e5; };
+  var horaires = function (d, f) { return heure(d) + ' – ' + (plusieursJours(d, f) ? jour(f) + ' ' : '') + heure(f); };
 
   /* Évènement (page de l'asso et gestion) */
   var voirAffiche = function (src) {
@@ -234,7 +294,9 @@
       vg.addEventListener('click', function () { voirAffiche(e.affiche); });
       li.appendChild(vg);
     }
-    corps.appendChild(el('p', 'ae-evt-q', heure(d) + ' – ' + heure(f) + (e.lieu ? ' · ' + e.lieu : '')));
+    corps.appendChild(el('p', 'ae-evt-q', horaires(d, f) + (e.lieu ? ' · ' + e.lieu : '')));
+    var la = ligneAssos(e, asso && asso.id);
+    if (la) corps.appendChild(la);
     if (e.description) {
       var desc = el('p', 'ae-evt-d', e.description);
       corps.appendChild(desc);
@@ -253,6 +315,8 @@
     if (apercu) return li; // récapitulatif de l'assistant : pas encore de billets
     // Billetterie (supabase/25) : billet QR gratuit ou lien HelloAsso payant ; sinon le lien d'inscription habituel.
     var B = window.ImpactBillets;
+    // Évènement d'une autre asso : le billet et l'inscription sont ceux de l'asso qui organise.
+    if (e.orga) asso = e.orga;
     var ev = { id: e.id, titre: e.titre, debut: e.debut, lieu: e.lieu, places: e.places, prix: e.prix, lien: e.lien, asso_nom: asso && asso.nom };
     if (gestion) { if (B && !annule) B.gestion(ev, li); return li; }
     if (annule) return li;
@@ -737,7 +801,7 @@
       $('ae-fiche').hidden = false;
       chargerSportsFiche();
       // Évènements à venir
-      evts('asso_id=eq.' + idF + '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=30').then(function (l) {
+      evtsDe(a.id, 30).then(function (l) {
         var ul = $('ae-evts'); vider(ul);
         (l || []).forEach(function (e) { ul.appendChild(carteEvt(e, a, false)); });
         if (!ul.children.length) ul.appendChild(el('li', 'ae-petit', txt('rien')));
@@ -1077,6 +1141,7 @@
       remplirPage();
       $('ae-onglet-sport').hidden = ['sport', 'bde'].indexOf(asso.categorie) === -1;
       $('ae-g').hidden = false;
+      chargerInvites();
       chargerAdherents();
       // Tout le bureau arrive sur le tableau de bord (Timo, 22 déc. : « tout voir, super rapidement »).
       tresorier = false;
@@ -1199,6 +1264,45 @@
       faire();
     });
   };
+  // Réponse de l'asso à une invitation (ou retrait plus tard).
+  var repondre = function (evt, ok) { return api('/rest/v1/rpc/partenaire_repondre', { method: 'POST', body: { p_evt: evt, p_asso: courante, p_ok: ok } }); };
+  // Invitations reçues : au-dessus des onglets, pour les voir dès l'arrivée.
+  var chargerInvites = function () {
+    var z = $('ae-invites'), demandee = courante;
+    vider(z); z.hidden = true;
+    partenaires('asso_id=eq.' + encodeURIComponent(courante) + '&statut=eq.invite').then(function (p) {
+      if (!p.length || demandee !== courante) return;
+      return evts('id=in.(' + p.map(function (x) { return x.evenement_id; }).join(',') + ')&statut=eq.publie&fin=gte.' + new Date().toISOString() + '&order=debut.asc').then(function (l) { return completer(l, courante); }).then(function (l) {
+        if (demandee !== courante) return;
+        vider(z);
+        l.forEach(function (e) {
+          if (!e.orga) return;
+          var moi = e.avec.filter(function (x) { return x.id === courante; })[0] || {}, d = new Date(e.debut);
+          var li = el('li', 'ae-invite');
+          var c = el('div', 'ae-invite-corps');
+          c.appendChild(el('p', 'ae-invite-a', txt('p_invite').replace('%a', e.orga.nom)));
+          c.appendChild(el('p', 'ae-gc-t', e.titre));
+          c.appendChild(el('p', 'ae-gc-q', [jour(d), horaires(d, new Date(e.fin)), moi.role].filter(Boolean).join(' · ')));
+          li.appendChild(c);
+          var b = el('div', 'ae-invite-b');
+          [['p_accepter', true, 'btn small primary'], ['p_refuser', false, 'btn small']].forEach(function (x) {
+            var k = el('button', x[2], txt(x[0])); k.type = 'button';
+            k.addEventListener('click', function () {
+              b.querySelectorAll('button').forEach(function (y) { y.disabled = true; });
+              repondre(e.id, x[1]).then(function () {
+                chargerInvites();
+                if (x[1]) onglet('evts');
+              }).catch(function (er) { b.querySelectorAll('button').forEach(function (y) { y.disabled = false; }); erreur(er); });
+            });
+            b.appendChild(k);
+          });
+          li.appendChild(b);
+          z.appendChild(li);
+        });
+        z.hidden = !z.children.length;
+      });
+    }).catch(function () { /* rien */ });
+  };
   var carteGestion = function (e) {
     var li = el('li', 'ae-gc');
     var d = new Date(e.debut), f = new Date(e.fin), annule = e.statut === 'annule';
@@ -1215,7 +1319,7 @@
     var corps = el('div', 'ae-gc-corps');
     var t = el('p', 'ae-gc-t', e.titre);
     corps.appendChild(t);
-    corps.appendChild(el('p', 'ae-gc-q', jour(d) + ' · ' + heure(d) + '–' + heure(f)));
+    corps.appendChild(el('p', 'ae-gc-q', jour(d) + ' · ' + horaires(d, f)));
     if (e.lieu) corps.appendChild(el('p', 'ae-gc-q', e.lieu));
     var tags = el('p', 'ae-gc-tags');
     if (annule) tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-rouge', txt('annule')));
@@ -1229,10 +1333,27 @@
       tags.appendChild(el('span', 'ae-gc-tag', lf < new Date() ? txt('e_clos_tag') : txt('e_limite_tag').replace('%d', jour(lf))));
     }
     if (e.questions && e.questions.length) tags.appendChild(el('span', 'ae-gc-tag', txt('e_q_tag').replace('%n', e.questions.length)));
+    // Assos partenaires : le bureau qui organise voit aussi celles qui n'ont pas encore répondu.
+    (e.avec || []).forEach(function (x) {
+      if (x.id === courante || (e.orga && x.statut !== 'accepte')) return;
+      tags.appendChild(el('span', 'ae-gc-tag ae-gc-tag-asso' + (x.statut === 'accepte' ? ' ae-gc-tag-ok' : ''), x.nom + (x.role ? ' (' + x.role + ')' : '') + (x.statut === 'invite' ? ' · ' + txt('p_attente') : x.statut === 'refuse' ? ' · ' + txt('p_refuse') : '')));
+    });
+    if (e.orga) corps.insertBefore(el('p', 'ae-gc-q', txt('e_orga').replace('%a', e.orga.nom)), t.nextSibling);
     if (tags.children.length) corps.appendChild(tags);
     li.appendChild(corps);
     var bas = el('div', 'ae-gc-bas');
     var B = window.ImpactBillets;
+    // Évènement d'une autre asso : scanner les billets à l'entrée, ou se retirer. Le reste appartient à l'asso qui organise.
+    if (e.orga) {
+      if (B && !annule && e.places != null) B.gestion({ id: e.id, titre: e.titre, debut: e.debut, fin: e.fin, lieu: e.lieu, places: e.places, prix: null, lien: e.lien, asso_nom: e.orga.nom, scanSeul: true }, bas);
+      if (!annule) {
+        var za = el('span', 'ae-gc-acts'), q = boutonG('annuler', txt('p_quitter'));
+        confirmer(q, function () { repondre(e.id, false).then(chargerEvts).catch(erreur); });
+        za.appendChild(q); bas.appendChild(za);
+      }
+      if (bas.children.length) li.appendChild(bas);
+      return li;
+    }
     if (B && !annule && e.places != null) B.gestion({ id: e.id, titre: e.titre, debut: e.debut, fin: e.fin, lieu: e.lieu, places: e.places, prix: null, lien: e.lien, asso_nom: asso && asso.nom, admission: e.admission }, bas);
     var acts = el('span', 'ae-gc-acts');
     if (!annule) {
@@ -1364,7 +1485,9 @@
   var chargerEvts = function () {
     chargerStripe();
     simFrais();
-    evts('asso_id=eq.' + encodeURIComponent(courante) + '&statut=in.(publie,annule)&fin=gte.' + new Date().toISOString() + '&order=debut.asc&limit=40').then(function (l) {
+    var demandee = courante;
+    evtsDe(courante, 40).then(function (l) {
+      if (demandee !== courante) return;
       var ul = $('ae-g-evts'); vider(ul);
       (l || []).forEach(function (e) { ul.appendChild(carteGestion(e)); });
       if (!ul.children.length) ul.appendChild(el('li', 'ae-petit', txt('rien')));
@@ -1372,7 +1495,7 @@
   };
   /* Assistant « Nouvel évènement » (Timo, 15 déc.) : plein écran, une question par écran, Suivant, puis Publier. */
   var dlgAs = $('ae-as'), formEvt = $('ae-f-evt');
-  var ETAPES = ['titre', 'quand', 'lieu', 'affiche', 'desc', 'billets', 'questions', 'recap'];
+  var ETAPES = ['titre', 'quand', 'lieu', 'affiche', 'desc', 'assos', 'billets', 'questions', 'recap'];
   var FACULTATIVES = { lieu: 'ae-e-lieu', desc: 'ae-e-desc' };
   var etapeAs = 0, imageAs = null, edition = null;
   var champsEtape = function (nom) { return formEvt.querySelector('[data-etape="' + nom + '"]'); };
@@ -1382,7 +1505,9 @@
     if (titre.length < 3) { if (focus) $('ae-e-titre').focus(); return null; }
     if (!date || !h1 || !h2) { if (focus) (!date ? $('ae-e-date') : !h1 ? $('ae-e-h1') : $('ae-e-h2')).focus(); return null; }
     var d = new Date(date + 'T' + h1), f = new Date(date + 'T' + h2);
-    if (f <= d) f = new Date(f.getTime() + 864e5);
+    var date2 = $('ae-e-date2').value;
+    if (date2 > date) f = new Date(date2 + 'T' + h2);
+    else if (f <= d) f = new Date(f.getTime() + 864e5);
     var corps = { asso_id: courante, titre: titre, debut: d.toISOString(), fin: f.toISOString(), lieu: $('ae-e-lieu').value.trim(), lien: verifLien('ae-e-lien'), description: $('ae-e-desc').value.trim() };
     if ($('ae-e-vis').value === 'membres') corps.visibilite = 'membres';
     // Billetterie (Timo, 22 déc.) : selon le choix, places (ou illimitées), prix par personne, lien HelloAsso.
@@ -1416,6 +1541,62 @@
     if (corps.places && sond) corps.sondage = sond;
     return corps;
   };
+  /* Étape « Avec d'autres assos ? » (SQL 56) : chercher, toucher pour ajouter, écrire son rôle si on veut. 8 assos au plus. */
+  var toutesAssos = null, choisies = [];
+  var lireAssos = function () { return choisies.map(function (a) { return { id: a.id, role: a.role.trim().replace(/\s+/g, ' ').slice(0, 40) }; }); };
+  var chargerAssos = function () {
+    if (toutesAssos) return;
+    toutesAssos = [];
+    api('/rest/v1/assos?select=id,nom,logo,campus&active=eq.true&order=nom.asc&limit=500').then(function (l) { toutesAssos = l || []; dessinerTrouvees(); }).catch(function () { toutesAssos = null; });
+  };
+  var majSuivant = function () { formEvt.dispatchEvent(new Event('input')); };
+  var dessinerTrouvees = function () {
+    var ul = $('ae-e-assos-l'), q = normal($('ae-e-assos-q').value).trim();
+    vider(ul);
+    if (!q || choisies.length >= 8) return;
+    (toutesAssos || []).filter(function (a) {
+      return a.id !== courante && normal(a.nom).indexOf(q) > -1 && !choisies.some(function (c) { return c.id === a.id; });
+    }).sort(function (a, b) {
+      // Les assos du même campus d'abord.
+      var c = asso && asso.campus;
+      return (b.campus === c ? 1 : 0) - (a.campus === c ? 1 : 0) || a.nom.localeCompare(b.nom);
+    }).slice(0, 5).forEach(function (a) {
+      var li = el('li'), b = el('button', 'ae-assos-opt'); b.type = 'button';
+      var lg = el('span', 'ae-logo ae-assos-logo'); logo(lg, a); lg.setAttribute('aria-hidden', 'true');
+      b.appendChild(lg); b.appendChild(el('span', '', a.nom));
+      b.addEventListener('click', function () {
+        choisies.push({ id: a.id, nom: a.nom, logo: a.logo, role: '' });
+        $('ae-e-assos-q').value = '';
+        dessinerChoisies(); dessinerTrouvees(); majSuivant();
+        $('ae-e-assos-q').focus();
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  };
+  var dessinerChoisies = function () {
+    var ul = $('ae-e-assos-c'); vider(ul);
+    choisies.forEach(function (a) {
+      var li = el('li', 'ae-assos-l');
+      var lg = el('span', 'ae-logo ae-assos-logo'); logo(lg, a); lg.setAttribute('aria-hidden', 'true');
+      li.appendChild(lg); li.appendChild(el('span', 'ae-assos-nom', a.nom));
+      var i = el('input'); i.type = 'text'; i.maxLength = 40; i.autocomplete = 'off'; i.value = a.role; i.placeholder = txt('as_role_ex');
+      i.setAttribute('aria-label', txt('as_role').replace('%a', a.nom));
+      i.addEventListener('input', function () { a.role = i.value; });
+      li.appendChild(i);
+      var x = el('button', 'ae-petit-btn ae-q-x', '×'); x.type = 'button';
+      x.setAttribute('aria-label', txt('retirer') + ' ' + a.nom); x.title = txt('retirer');
+      x.addEventListener('click', function () { choisies = choisies.filter(function (c) { return c !== a; }); dessinerChoisies(); dessinerTrouvees(); majSuivant(); });
+      li.appendChild(x); ul.appendChild(li);
+    });
+    $('ae-e-assos-q').hidden = choisies.length >= 8;
+  };
+  $('ae-e-assos-q').addEventListener('input', dessinerTrouvees);
+  // Entrée ajoute la première asso trouvée au lieu de passer à l'étape suivante.
+  $('ae-e-assos-q').addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || !this.value.trim()) return;
+    ev.preventDefault();
+    var b = $('ae-e-assos-l').querySelector('button'); if (b) b.click();
+  });
   // Questions à l'inscription (SQL 45) : jusqu'à 5 champs, et la question posée après l'évènement.
   var champsQ = function () { return Array.prototype.slice.call($('ae-e-qs').querySelectorAll('input')); };
   var ajouterQ = function (v) {
@@ -1452,6 +1633,7 @@
   var vide = function (nom) {
     if (FACULTATIVES[nom]) return !$(FACULTATIVES[nom]).value.trim();
     if (nom === 'affiche') return !imageAs && !(edition && edition.affiche);
+    if (nom === 'assos') return !choisies.length;
     if (nom === 'questions') return !lireQ().length && !$('ae-e-sondage').value.trim();
     if (nom === 'billets') return modeEvt() === 'aucune' && $('ae-e-vis').value === 'public';
     return false;
@@ -1469,11 +1651,12 @@
     var b = $('ae-as-suivant');
     b.textContent = nom === 'recap' ? (edition ? txt('enregistrer') : txt('publier')) : vide(nom) ? txt('as_passer') : txt('as_suivant');
     b.classList.toggle('ae-as-passer', nom !== 'recap' && vide(nom));
+    if (nom === 'assos') chargerAssos();
     if (nom === 'recap') {
       var ul = $('ae-as-recap'); vider(ul);
       var e = lireEvt(false);
       if (e) {
-        var li = carteEvt(Object.assign({ statut: 'publie' }, e), asso, false, true);
+        var li = carteEvt(Object.assign({ statut: 'publie', avec: choisies.map(function (x) { return { id: x.id, nom: x.nom, role: x.role.trim(), statut: 'accepte' }; }) }, e), asso, false, true);
         if (!imageAs && edition && AFFICHE.test(edition.affiche || '')) { var im = el('img', 'ae-evt-affiche'); im.src = edition.affiche; im.alt = ''; li.querySelector('.ae-evt-corps').insertBefore(im, li.querySelector('.ae-evt-q')); }
         if (imageAs) { var c = el('canvas', 'ae-evt-affiche'); c.width = imageAs.width; c.height = imageAs.height; c.getContext('2d').drawImage(imageAs, 0, 0); li.querySelector('.ae-evt-corps').insertBefore(c, li.querySelector('.ae-evt-q')); }
         var tg = [];
@@ -1533,6 +1716,7 @@
   $('ae-e-date').addEventListener('change', conflits);
   var reinitAs = function () {
     formEvt.reset(); imageAs = null; edition = null;
+    choisies = []; dessinerChoisies(); dessinerTrouvees();
     vider($('ae-e-qs')); majQ();
     vider($('ae-e-conflit')); $('ae-e-conflit').hidden = true;
     $('ae-as-apercu').hidden = true; $('ae-as-image').classList.remove('ae-as-image-ok');
@@ -1549,6 +1733,10 @@
       var d = new Date(e.debut), f = new Date(e.fin);
       $('ae-e-titre').value = e.titre || '';
       $('ae-e-date').value = dateLocale(d); $('ae-e-h1').value = heureLocale(d); $('ae-e-h2').value = heureLocale(f);
+      // Sur plusieurs jours : le dernier jour, pour ne pas le perdre en modifiant l'évènement.
+      if (plusieursJours(d, f)) $('ae-e-date2').value = dateLocale(f);
+      choisies = (e.avec || []).map(function (x) { return { id: x.id, nom: x.nom, logo: x.logo, role: x.role }; });
+      dessinerChoisies();
       conflits();
       $('ae-e-lieu').value = e.lieu || ''; $('ae-e-desc').value = e.description || '';
       $('ae-e-vis').value = e.visibilite === 'membres' ? 'membres' : 'public';
@@ -1606,9 +1794,17 @@
       if (edition) { delete corps.asso_id; if (!corps.places) corps.places = null; if (!corps.prix) corps.prix = null; if (!corps.visibilite) corps.visibilite = 'public'; if (STRIPE && !corps.paiement) corps.paiement = null; if (!corps.admission) corps.admission = null; if (!corps.inscriptions_fin) corps.inscriptions_fin = null; if (!corps.questions) corps.questions = null; if (!corps.sondage) corps.sondage = null; }
       return edition
         ? api('/rest/v1/assos_evenements?id=eq.' + edition.id, { method: 'PATCH', body: corps, prefer: 'return=minimal' })
-        : api('/rest/v1/assos_evenements', { method: 'POST', body: corps, prefer: 'return=minimal' });
-    }).then(function () {
-      fermerAs(); reinitAs(); message(txt('enregistre'), 'ok'); chargerEvts();
+        : api('/rest/v1/assos_evenements?select=id', { method: 'POST', body: corps, prefer: 'return=representation' });
+    }).then(function (r) {
+      // Assos partenaires : seulement si la liste a changé.
+      var id = edition ? edition.id : r && r[0] && r[0].id, l = lireAssos();
+      var avant = edition ? (edition.avec || []).map(function (x) { return { id: x.id, role: x.role }; }) : [];
+      if (!id || JSON.stringify(l) === JSON.stringify(avant)) return;
+      // L'évènement est déjà enregistré : une erreur ici ferme l'assistant quand même, sinon un second appui le créerait en double.
+      return api('/rest/v1/rpc/evenement_partenaires', { method: 'POST', body: { p_evt: id, p_assos: l } }).catch(function (e) { return { echec: e }; });
+    }).then(function (r) {
+      fermerAs(); reinitAs(); chargerEvts();
+      if (r && r.echec) erreur(r.echec); else message(txt('enregistre'), 'ok');
     }).catch(function (e) { erreur(e); $('ae-as-msg').textContent = $('ae-msg').textContent; }).then(function () { b.disabled = false; });
   });
 
