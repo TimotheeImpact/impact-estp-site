@@ -26,6 +26,10 @@
     if (meta) meta.setAttribute('content', '#0b1a1f');
   }
 
+  // Décor de Noël (fin de assets/css/site.css) : du 1er décembre au 3 janvier, puis il disparaît tout seul (Timo, 23 déc. 2026).
+  var auj = new Date();
+  if (auj.getMonth() === 11 || (auj.getMonth() === 0 && auj.getDate() <= 3)) racine.className += ' noel';
+
   // Appli installée sur le téléphone : écran d'ouverture avec le logo et le slogan, une fois par session.
   // Pas sur le site web, où les pages doivent s'afficher tout de suite (et Google le mesure).
   var appli = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;

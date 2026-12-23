@@ -738,6 +738,20 @@ profil:
   creer: Załóż konto
   attente: "<b>Tymczasem</b> zostaw profil w puli talentów: zostanie przeniesiony do twojego przyszłego konta."
 compte:
+  perso:
+    bouton: "Personalizuj"
+    decor: "Twoje tło"
+    effet: "Gdy klikasz"
+    aucun: "Brak"
+    chateau: "Zamek"
+    chantier: "Budowa"
+    montagne: "Góry"
+    mer: "Morze"
+    espace: "Kosmos"
+    eclair: "Błyskawice"
+    etoile: "Gwiazdy"
+    confetti: "Konfetti"
+    flocon: "Płatki śniegu"
   bv_fermer: Zamknij
   label: Strefa członków
   titre: Twoje konto Impact

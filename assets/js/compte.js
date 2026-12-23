@@ -285,6 +285,7 @@
   var TETE = ['c-tete-label', 'c-tete-titre', 'c-tete-intro'].map(function (id) { return $(id) ? $(id).textContent : ''; });
   var teteOrigine = function () {
     ['c-tete-label', 'c-tete-titre', 'c-tete-intro'].forEach(function (id, i) { if ($(id)) $(id).textContent = TETE[i]; });
+    if ($('mp-perso')) { $('mp-perso').hidden = true; $('mp-perso').parentNode.removeAttribute('data-decor'); }
   };
   var tete = function () {
     var prenom = profil && profil.prenom;
@@ -753,6 +754,8 @@
     utilisateur = session.user;
     $('c-qui').textContent = utilisateur.email || '';
     montrer('espace');
+    // Décor et effet choisis par l'élève (assets/js/profil-style.js), gardés avec son compte.
+    document.dispatchEvent(new CustomEvent('impact:compte', { detail: { style: (utilisateur.user_metadata || {}).style } }));
     chargerProfil().then(function () { parrainage(); bienvenue(); chargerBadges(); chargerBlocages(); ouvrirDepuisLien(); });
     chargerCandidatures();
     chargerFavoris();
@@ -912,6 +915,9 @@
 
   var boutonSuppr = $('c-supprimer');
   var msgSuppr = $('c-msg-supprimer');
+  document.addEventListener('impact:style', function (e) {
+    if (utilisateur) sb.auth.updateUser({ data: { style: e.detail } }).catch(function () { /* hors connexion : le choix reste jusqu'à la fermeture de la page */ });
+  });
   var arme = false;
   boutonSuppr.addEventListener('click', function () {
     if (!arme) {
