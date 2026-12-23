@@ -1,5 +1,5 @@
-# Remet à jour _assistant/savoir.md (ce que l'Assistant de l'appli sait du site) à chaque changement des contenus.
-# Le fichier est lu par la fonction Supabase « assistant » sur raw.githubusercontent.com.
+# Remet à jour api/assistant/savoir.txt (ce que l'Assistant de l'appli sait du site) à chaque changement des contenus.
+# Le fichier est publié avec le site ; la fonction Supabase « assistant » le lit sur impactestp.fr/api/assistant/.
 name: Savoir de l'Assistant
 on:
   push:
@@ -29,10 +29,10 @@ jobs:
       - run: python3 outils/assistant_savoir.py
       - name: Enregistrer si le savoir a changé
         run: |
-          if git diff --quiet -- _assistant/savoir.md; then echo "Rien de nouveau."; exit 0; fi
+          if git diff --quiet -- api/assistant/savoir.txt; then echo "Rien de nouveau."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _assistant/savoir.md
+          git add api/assistant/savoir.txt
           git commit -m "Assistant : savoir du site mis à jour"
           git pull --rebase origin main
           git push origin HEAD:main

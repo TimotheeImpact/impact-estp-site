@@ -29,6 +29,7 @@ Disallow: /
 User-agent: *
 Disallow: /apercu/
 Disallow: /salle/
+Disallow: /api/assistant/
 Disallow: /mon-profil/
 Disallow: /espace-entreprise/
 Disallow: /forum/
