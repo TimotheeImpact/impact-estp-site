@@ -875,6 +875,7 @@ compte:
     lien_invalide: 'Esta ligação já não funciona: as caixas de correio das escolas às vezes abrem-na antes de ti para a verificar. Escreve antes o código do mesmo e-mail ou pede uma nova ligação.'
     mail_invalide: Escreve um endereço de e-mail válido.
     envoi_en_cours: A enviar…
+    mdp_faux: "Palavra-passe incorreta."
     trop_de_demandes: Demasiados pedidos ao mesmo tempo. Espera um minuto e tenta de novo.
     erreur_envoi: Não foi possível enviar a ligação. Verifica o teu endereço e tenta de novo.
     lien_envoye: 'Email enviado para %mail%. Com o Outlook da ESTP pode demorar até 5 min: vê também em «Outros» e no lixo eletrónico. Usa o último email.'

@@ -157,10 +157,55 @@
     }, 1000);
   };
 
+  // Compte de démonstration pour l'App Store (23 déc. 2026) : seule cette adresse a un mot de passe, vérifié par la
+  // fonction Supabase « demo ». Pour toutes les autres, rien ne change (code ou lien reçu par mail).
+  var ADRESSE_DEMO = 'demo.apple@impactestp.fr';
+  var blocMdp = $('c-mdp-bloc');
+  var champMdp = $('c-mdp');
+  var estDemo = function () { return !!blocMdp && (champMail.value || '').trim().toLowerCase() === ADRESSE_DEMO; };
+  var boutonEnvoi = formConnexion && formConnexion.querySelector('button[type="submit"]');
+  var texteEnvoi = boutonEnvoi ? boutonEnvoi.textContent : '';
+  var majDemo = function () {
+    var demo = estDemo();
+    if (!blocMdp || blocMdp.hidden === !demo) return;
+    blocMdp.hidden = !demo;
+    boutonEnvoi.textContent = demo ? $('c-lien-ok').textContent : texteEnvoi;
+    boutonEnvoi.classList.toggle('pi-mail', !demo);
+    boutonEnvoi.classList.toggle('pi-cle', demo);
+    if ($('c-ts')) $('c-ts').hidden = demo;
+    if (!demo) champMdp.value = '';
+    message(msgConnexion, '');
+  };
+  var connexionDemo = function () {
+    if (!champMdp.value) { champMdp.focus(); return; }
+    boutonEnvoi.disabled = true;
+    message(msgConnexion, txt('envoi_en_cours'));
+    fetch(racine.getAttribute('data-url') + '/functions/v1/demo', {
+      method: 'POST',
+      headers: { apikey: racine.getAttribute('data-cle'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: ADRESSE_DEMO, mdp: champMdp.value })
+    }).then(function (r) {
+      if (r.status === 401) return 'mdp_faux';
+      if (!r.ok) return 'erreur_reseau';
+      return r.json().then(function (d) {
+        return sb.auth.verifyOtp({ token_hash: d.jeton, type: 'email' }).then(function (v) { return v.error ? 'erreur_reseau' : ''; });
+      });
+    }).catch(function () { return 'erreur_reseau'; }).then(function (souci) {
+      boutonEnvoi.disabled = false;
+      message(msgConnexion, souci ? txt(souci) : '', souci ? 'erreur' : '');
+      if (!souci) champMdp.value = '';
+    });
+  };
+  if (blocMdp) {
+    champMail.addEventListener('input', majDemo);
+    champMail.addEventListener('change', majDemo);
+  }
+
   if (formConnexion) {
     formConnexion.addEventListener('focusin', function () { if (window.ImpactTs) window.ImpactTs.preparer('c-ts'); });
     formConnexion.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (estDemo()) { majDemo(); connexionDemo(); return; }
       var mail = (champMail.value || '').trim();
       if (!mail || !champMail.checkValidity()) { message(msgConnexion, txt('mail_invalide'), 'erreur'); champMail.focus(); return; }
       var bouton = formConnexion.querySelector('button[type="submit"]');

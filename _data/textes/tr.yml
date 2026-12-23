@@ -875,6 +875,7 @@ compte:
     lien_invalide: 'Bu bağlantı artık çalışmıyor: okul e-posta kutuları bazen kontrol için bağlantıyı senden önce açar. Bunun yerine aynı e-postadaki kodu gir veya yeni bir bağlantı iste.'
     mail_invalide: Geçerli bir e-posta adresi gir.
     envoi_en_cours: Gönderiliyor…
+    mdp_faux: "Şifre yanlış."
     trop_de_demandes: Aynı anda çok fazla istek. Bir dakika bekle ve tekrar dene.
     erreur_envoi: Bağlantı gönderilemedi. Adresini kontrol et ve tekrar dene.
     lien_envoye: 'E-posta %mail% adresine gönderildi. ESTP Outlook 5 dakikaya kadar sürebilir: «Diğer» ve gereksiz klasörüne de bak. Son gelen e-postayı kullan.'

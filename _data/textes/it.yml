@@ -813,6 +813,7 @@ compte:
     lien_invalide: "Questo link non funziona più: le caselle della scuola a volte lo aprono prima di te per controllarlo. Inserisci invece il codice ricevuto nella stessa e-mail, o richiedi un nuovo link."
     mail_invalide: Inserisci un indirizzo e-mail valido.
     envoi_en_cours: Invio in corso…
+    mdp_faux: "Password errata."
     trop_de_demandes: Troppe richieste in una volta. Aspetta un minuto e riprova.
     erreur_envoi: Non è stato possibile inviare il link. Controlla l'indirizzo e riprova.
     lien_envoye: "Mail inviata a %mail%. Con Outlook ESTP può servire fino a 5 min: guarda anche in « Altra posta » e nello spam. Usa l'ultima mail ricevuta."

@@ -875,6 +875,7 @@ compte:
     lien_invalide: 'Kjo lidhje nuk funksionon më: kutitë postare të shkollave ndonjëherë e hapin para teje për ta kontrolluar. Në vend të saj shkruaj kodin nga i njëjti email, ose kërko një lidhje të re.'
     mail_invalide: Shkruaj një adresë email të vlefshme.
     envoi_en_cours: Po dërgohet…
+    mdp_faux: "Fjalëkalim i gabuar."
     trop_de_demandes: Shumë kërkesa njëherësh. Prit një minutë dhe provo sërish.
     erreur_envoi: Lidhja nuk u dërgua. Kontrollo adresën dhe provo sërish.
     lien_envoye: 'Emaili u dërgua te %mail%. Me Outlook të ESTP mund të zgjasë deri 5 min: shiko edhe te «Të tjera» dhe te posta e padëshiruar. Përdor emailin e fundit.'
