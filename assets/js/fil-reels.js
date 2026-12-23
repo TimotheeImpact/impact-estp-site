@@ -88,7 +88,7 @@
       var h = { apikey: cfg.cle, Authorization: 'Bearer ' + (x ? x.access_token : cfg.cle), 'Content-Type': 'application/json' };
       if (o.prefer) h.Prefer = o.prefer;
       return fetch(cfg.url + chemin, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined });
-    }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; }); });
+    }).then(function (r) { if (!r.ok) return r.text().then(function (t) { var e = new Error(String(r.status)); e.corps = t; throw e; }); return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; }); });
   };
   var idReel = function (r) { return String(r.video).split('/').pop().replace(/\.[a-z0-9]+$/i, ''); };
   var etats = {}; // id -> { jaime, com, moiJ, moiE, cartes: [] }
@@ -190,6 +190,28 @@
         }).catch(function () { act.disabled = false; dire(T.erreur); });
       });
       li.appendChild(act);
+      // Bloquer la personne (SQL 50) : ses commentaires disparaissent pour moi. Deux appuis pour confirmer.
+      if (!c.mien) {
+        var blo = el('button', 'fil-com-act fil-com-bloquer', T.bloquer);
+        blo.type = 'button';
+        blo.addEventListener('click', function () {
+          if (blo.getAttribute('data-ok') !== '1') { blo.setAttribute('data-ok', '1'); blo.textContent = T.bloquer_sur; act.hidden = true; return; }
+          blo.disabled = true;
+          var id = reelOuvert;
+          api('/rest/v1/rpc/bloquer_auteur', { method: 'POST', body: { p_type: 'reel', p_id: c.id } }).then(function () {
+            dire(T.bloque);
+            return api('/rest/v1/rpc/reels_commentaires_lire', { method: 'POST', body: { p_reel: id } }).then(function (l) {
+              etat(id).com = (l || []).filter(function (x) { return !x.en_attente; }).length;
+              peindre(id);
+              if (reelOuvert !== id) return;
+              fListe.textContent = '';
+              (l || []).forEach(function (x) { fListe.appendChild(ligneCom(x)); });
+              vide();
+            });
+          }).catch(function () { blo.disabled = false; dire(T.erreur); });
+        });
+        li.appendChild(blo);
+      }
     }
     return li;
   };
@@ -228,7 +250,7 @@
       fListe.textContent = '';
       (l || []).forEach(function (c) { fListe.appendChild(ligneCom(c)); });
       vide();
-    }).catch(function () { dire(T.erreur); }).then(function () { fEnv.disabled = false; });
+    }).catch(function (e) { dire(/mots refuses/.test((e && e.corps) || '') ? T.err_mots : T.erreur); }).then(function () { fEnv.disabled = false; });
   });
 
   var rond = function (cls, label) {

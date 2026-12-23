@@ -113,6 +113,10 @@ fil_reels:
   supprimer: Sil
   signaler: Bildir
   signale: Bildirildi
+  bloquer: "Engelle"
+  bloquer_sur: "Bu kişi engellensin mi?"
+  bloque: "Tamam: bu kişinin burada yazdıklarını artık görmeyeceksin."
+  err_mots: "Metnindeki bir kelime burada kabul edilmiyor. Hakaret ve tehdit olmadan yeniden yaz."
   fermer: Kapat
   erreur: Daha sonra tekrar dene
 accueil:
@@ -752,6 +756,8 @@ compte:
   connexion_note: Hesap oluşturarak Impact ESTP derneğinin e-postanı ve profilini <a href="%lien%">gizlilik politikasında</a> açıklandığı şekilde saklamasını kabul edersin.
   connecte_en_tant_que: Giriş yapıldı
   deconnexion: Çıkış yap
+  bloques: "Engellenen kişiler"
+  debloquer: "Tümünün engelini kaldır"
   profil_titre: Profilin
   profil_texte: Bu bilgileri yalnızca sen ve Impact ekibi görür. Yazılı onayın olmadan sitede hiçbir şey yayınlanmaz.
   prenom: Ad
@@ -1521,6 +1527,10 @@ forum:
     envoyer: Gönder
     signaler: Bildir
     signale: Bildirildi, teşekkürler
+    bloquer: "Engelle"
+    bloquer_sur: "Bu kişi engellensin mi?"
+    bloque: "Tamam: bu kişinin burada yazdıklarını artık görmeyeceksin."
+    err_mots: "Metnindeki bir kelime burada kabul edilmiyor. Hakaret ve tehdit olmadan yeniden yaz."
     utile: Faydalı
     retour: "← Tüm konular"
     en_attente: Impact'in kontrolü bekleniyor
@@ -2495,7 +2505,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Takvimime ekle", "google": "Google Takvim", "outlook": "Outlook", "ics": "Apple Takvim ve diğerleri", "perso_titre": "Kişisel takvimim", "perso_texte": "Google Takvim, Outlook veya iCloud gizli bağlantını yapıştır: kişisel etkinliklerin ajandaya eklenir. Gizli kalır.", "perso_champ": "Gizli bağlantı (iCal)", "perso_ajouter": "Ekle", "perso": "Kişisel", "perso_invalide": "Bu bağlantı kabul edilmiyor: yalnızca Google Takvim, Outlook veya iCloud.", "perso_ok": "Kişisel takvim bağlandı.", "perso_retire": "Kişisel takvim kaldırıldı.", "perso_erreur": "Kişisel takvimin yanıt vermiyor."}
-assistant: {"label": "Asistan", "titre": "Sorunu sor", "intro": "Eğitim, ders programı, stajlar, etkinlikler: Asistan cevabı senin için okulun ve Impact'in bilgilerinde arar.", "ferme_titre": "Sadece öğrenciler için", "ferme_texte": "Asistanla konuşmak için Impact hesabınla giriş yap.", "ferme_btn": "Giriş yap", "ecole_texte": "Asistan öğrencilere ayrılmış bilgileri okur: önce Profilim'de okul e-posta adresini onayla.", "placeholder": "Sorunu yaz…", "envoyer": "Gönder", "nouvelle": "Yeni sohbet", "suggestions": ["Bir sonraki dersim ne zaman?", "Nasıl staj bulurum?", "Bu hafta hangi etkinlikler var?", "Öğrenci işlerinde kime ulaşmalıyım?"], "avertissement": "Cevaplar okulun ve Impact'in bilgilerine dayanarak bir yapay zekâ (Claude) tarafından yazılır: hata yapabilir, son söz öğrenci işlerinindir. Mesajların saklanmaz.", "moi": "Sen", "bot": "Asistan", "reflechit": "Asistan arıyor…", "restant": "Bugün %n% soru hakkın kaldı.", "e_plafond": "Bugünkü tüm sorularını sordun. Yarın tekrar gel ya da «Bir sorun mu var?» balonuyla ekibe yaz.", "e_config": "Asistan henüz hazır değil. «Bir sorun mu var?» balonuyla ekibe yaz.", "e_occupe": "Asistan şu an çok yoğun. Bir dakika sonra tekrar dene.", "e_ia": "Olmadı. Birazdan tekrar dene.", "e_refus": "Bu soruya cevap veremem. «Bir sorun mu var?» balonuyla ekibe yaz.", "bulle_lien": "Ya da hemen Asistana sor →", "equipe": "Ekibe yaz", "micro": "Konuş", "ecoute": "Dinliyorum…", "fermer": "Kapat", "dicter": "Dikte için klavyedeki mikrofona dokun", "liens": "Bağlantılar (%n)"}
+assistant: {"label": "Asistan", "titre": "Sorunu sor", "intro": "Eğitim, ders programı, stajlar, etkinlikler: Asistan cevabı senin için okulun ve Impact'in bilgilerinde arar.", "ferme_titre": "Sadece öğrenciler için", "ferme_texte": "Asistanla konuşmak için Impact hesabınla giriş yap.", "ferme_btn": "Giriş yap", "ecole_texte": "Asistan öğrencilere ayrılmış bilgileri okur: önce Profilim'de okul e-posta adresini onayla.", "placeholder": "Sorunu yaz…", "envoyer": "Gönder", "nouvelle": "Yeni sohbet", "suggestions": ["Bir sonraki dersim ne zaman?", "Nasıl staj bulurum?", "Bu hafta hangi etkinlikler var?", "Öğrenci işlerinde kime ulaşmalıyım?"], "avertissement": "Cevaplar okulun ve Impact'in bilgilerine dayanarak bir yapay zekâ (Claude) tarafından yazılır: hata yapabilir, son söz öğrenci işlerinindir. Mesajların saklanmaz.", "moi": "Sen", "bot": "Asistan", "reflechit": "Asistan arıyor…", "restant": "Bugün %n% soru hakkın kaldı.", "e_plafond": "Bugünkü tüm sorularını sordun. Yarın tekrar gel ya da «Bir sorun mu var?» balonuyla ekibe yaz.", "e_config": "Asistan henüz hazır değil. «Bir sorun mu var?» balonuyla ekibe yaz.", "e_occupe": "Asistan şu an çok yoğun. Bir dakika sonra tekrar dene.", "e_ia": "Olmadı. Birazdan tekrar dene.", "e_refus": "Bu soruya cevap veremem. «Bir sorun mu var?» balonuyla ekibe yaz.", "bulle_lien": "Ya da hemen Asistana sor →", "equipe": "Ekibe yaz", "micro": "Konuş", "ecoute": "Dinliyorum…", "fermer": "Kapat", "dicter": "Dikte için klavyedeki mikrofona dokun", "liens": "Bağlantılar (%n)", "acc_titre": "İlk sorundan önce", "acc_texte": "Sana cevap vermek için Asistan; sorunu, süren konuşmayı ve önümüzdeki 14 günün ders programını Claude yapay zekâsını geliştiren ABD şirketi Anthropic'e gönderir. Adın ve e-posta adresin eklenmez.", "acc_oui": "Kabul ediyorum", "acc_non": "Hayır, teşekkürler", "acc_refus": "Tamam, hiçbir şey gönderilmiyor. Fikrini istediğin zaman değiştirebilirsin.", "acc_retirer": "Onayımı geri çek"}
 
 parcours:
   reserve_texte: "Derslerini tekrar etmek ve yolları tamamlamak için @estp.fr adresini doğrula. Şirket yolları herkese açık kalır."
@@ -2732,6 +2742,10 @@ entraide:
   contacter: "İletişim"
   signaler: "Bildir"
   signale: "Teşekkürler, not edildi."
+  bloquer: "Engelle"
+  bloquer_sur: "Bu kişi engellensin mi?"
+  bloque: "Tamam: bu kişinin burada yazdıklarını artık görmeyeceksin."
+  err_mots: "Metnindeki bir kelime burada kabul edilmiyor. Hakaret ve tehdit olmadan yeniden yaz."
   retirer: "Kaldır"
   confirmer: "Emin misin?"
   masque: "Bildirimler sonrası gizlendi"

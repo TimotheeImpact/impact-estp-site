@@ -41,6 +41,15 @@
     if (qa) window.sessionStorage.setItem('apercu-appli', qa[1]);
     if (window.sessionStorage.getItem('apercu-appli') === '1') appli = true;
   } catch (e) {}
+  // Appli iPhone et iPad (App Store) : la coque pose le cookie app-platform « iOS App Store » (Safari et Android ne l'ont pas).
+  // Classe appli-ios : ni Google Play, ni étapes d'installation, ni interrupteur de notifications (la coque n'en reçoit pas).
+  var ios = false;
+  try {
+    var _c = /(?:^|;\s*)app-platform=([^;]*)/.exec(document.cookie || '');
+    ios = (!!_c && /^"?iOS(?:%20|\+| )App(?:%20|\+| )Store/i.test(_c[1])) || window.sessionStorage.getItem('appli-ios') === '1';
+    if (ios) window.sessionStorage.setItem('appli-ios', '1');
+  } catch (e) {}
+  if (ios) { appli = true; racine.className += ' appli-ios'; }
   if (appli) racine.className += ' en-appli';
   // Site ouvert dans le navigateur d'un téléphone (pas l'appli) : pas de lecture automatique des vidéos (Timo, 13 déc. 2026).
   if (!appli && window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 900px)').matches) racine.className += ' tel-site';

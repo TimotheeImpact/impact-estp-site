@@ -185,6 +185,7 @@
     e.preventDefault();
     var q = champ.value.trim();
     if (!q || enCours) return;
+    if (!accordDonne()) { majAccord(); return; }
     enCours = true; bouton.disabled = true;
     conversation.push({ role: 'user', content: q });
     bulle('user', q);
@@ -229,6 +230,41 @@
       enCours = false; bouton.disabled = false; etat();
       if (sugg.hidden && sugg.firstChild && !conversation.length) sugg.hidden = false;
     });
+  });
+
+  /* ---------- Accord avant le premier envoi à l'IA (règle Apple 5.1.2) ----------
+     Rien ne part chez Anthropic tant que l'élève n'a pas accepté. Gardé sur cet appareil, pour ce compte ;
+     « Retirer mon accord » l'efface, avec la conversation. */
+  var ACCORD = 'impact-assistant-accord';
+  var accordDonne = function () {
+    var s = lire();
+    try { return !!s && window.localStorage.getItem(ACCORD) === String(s.user.id); } catch (e) { return accordSession; }
+  };
+  var accordSession = false; // stockage bloqué par le navigateur : l'accord vaut pour cette page
+  var majAccord = function () {
+    var ok = accordDonne();
+    $('as-accord').hidden = ok;
+    $('as-chat').classList.toggle('sans-accord', !ok);
+    return ok;
+  };
+  $('as-accord-oui').addEventListener('click', function () {
+    var s = lire();
+    if (!s) { fermer(false); return; }
+    accordSession = true;
+    try { window.localStorage.setItem(ACCORD, String(s.user.id)); } catch (e) { /* rien */ }
+    $('as-accord-msg').hidden = true;
+    majAccord();
+    champ.focus();
+  });
+  $('as-accord-non').addEventListener('click', function () {
+    $('as-accord-msg').hidden = false;
+  });
+  $('as-retirer').addEventListener('click', function () {
+    if (enCours) return;
+    accordSession = false;
+    try { window.localStorage.removeItem(ACCORD); } catch (e) { /* rien */ }
+    nouvelle.click();
+    majAccord();
   });
 
   // Commande vocale : reconnaissance vocale du navigateur (Chrome, Android, Safari). Bouton caché si elle n'existe pas.
@@ -297,6 +333,7 @@
     if (!lire()) { fermer(false); return; }
     $('as-ferme').hidden = true;
     $('as-chat').hidden = false;
+    if (!majAccord()) return;
     var dernier = fil.querySelector('.assistant-msg.de-bot:last-child');
     if (dernier) montrer(dernier, true); else if (bulleQ) fil.scrollTop = fil.scrollHeight;
   };
@@ -322,7 +359,7 @@
     if (equipe) equipe.hidden = v === 'as';
     bulleQ.classList.toggle('avec-as', v === 'as');
     pleinEcran(v === 'as');
-    if (v === 'as') { changerFond(); demarrer(); if (!$('as-chat').hidden && !tactile) champ.focus(); }
+    if (v === 'as') { changerFond(); demarrer(); if (!$('as-chat').hidden && accordDonne() && !tactile) champ.focus(); }
     else if (equipe) { var ta = equipe.querySelector('textarea'); if (ta) ta.focus(); }
   };
   var vv = window.visualViewport;

@@ -85,7 +85,9 @@
 
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   var installee = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  var possible = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  // Appli de l'App Store : pas de notifications push dans la coque, l'interrupteur reste caché (site.css, .appli-ios).
+  var coqueIos = document.documentElement.classList.contains('appli-ios');
+  var possible = !coqueIos && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
   // Politique Trusted Types partagée avec appli.js (une seule politique « impact-sw » par page).
   var politique = window.impactPolitiqueSw || null;

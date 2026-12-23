@@ -113,6 +113,10 @@ fil_reels:
   supprimer: Fshi
   signaler: Raporto
   signale: U raportua
+  bloquer: "Blloko"
+  bloquer_sur: "Ta bllokosh këtë person?"
+  bloque: "U krye: nuk do të shohësh më çfarë shkruan ky person këtu."
+  err_mots: "Një fjalë e tekstit tënd nuk lejohet këtu. Rishkruaje pa fyerje e kërcënime."
   fermer: Mbyll
   erreur: Provo sërish më vonë
 accueil:
@@ -752,6 +756,8 @@ compte:
   connexion_note: Duke krijuar llogari, pranon që shoqata Impact ESTP të ruajë email-in dhe profilin tënd, siç shpjegohet në <a href="%lien%">politikën e privatësisë</a>.
   connecte_en_tant_que: Je brenda
   deconnexion: Dil
+  bloques: "Persona të bllokuar"
+  debloquer: "Zhblloko të gjithë"
   profil_titre: Profili yt
   profil_texte: Këto të dhëna i sheh vetëm ti dhe ekipi Impact. Asgjë nuk publikohet në faqe pa pëlqimin tënd me shkrim.
   prenom: Emri
@@ -1521,6 +1527,10 @@ forum:
     envoyer: Dërgo
     signaler: Raporto
     signale: U raportua, faleminderit
+    bloquer: "Blloko"
+    bloquer_sur: "Ta bllokosh këtë person?"
+    bloque: "U krye: nuk do të shohësh më çfarë shkruan ky person këtu."
+    err_mots: "Një fjalë e tekstit tënd nuk lejohet këtu. Rishkruaje pa fyerje e kërcënime."
     utile: E dobishme
     retour: "← Të gjitha temat"
     en_attente: Në pritje të kontrollit të Impact
@@ -2495,7 +2505,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Shto në kalendarin tim", "google": "Google Calendar", "outlook": "Outlook", "ics": "Kalendari Apple dhe të tjerë", "perso_titre": "Kalendari im personal", "perso_texte": "Ngjit lidhjen sekrete të Google Calendar, Outlook ose iCloud: ngjarjet e tua personale shtohen në axhendë. Mbetet private.", "perso_champ": "Lidhje sekrete (iCal)", "perso_ajouter": "Shto", "perso": "Personale", "perso_invalide": "Kjo lidhje nuk pranohet: vetëm Google Calendar, Outlook ose iCloud.", "perso_ok": "Kalendari personal u lidh.", "perso_retire": "Kalendari personal u hoq.", "perso_erreur": "Kalendari yt personal nuk përgjigjet."}
-assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Studime, orar, praktika, evente: Asistenti kërkon përgjigjen për ty në informacionet e shkollës dhe të Impact.", "ferme_titre": "Vetëm për studentët", "ferme_texte": "Hyr me llogarinë tënde Impact për të folur me Asistentin.", "ferme_btn": "Hyr", "ecole_texte": "Asistenti lexon informacione të rezervuara për studentët: konfirmo fillimisht adresën e email-it të shkollës te Profili im.", "placeholder": "Shkruaj pyetjen tënde…", "envoyer": "Dërgo", "nouvelle": "Bisedë e re", "suggestions": ["Kur është mësimi im i radhës?", "Si të gjej një praktikë?", "Çfarë eventesh ka këtë javë?", "Kë të kontaktoj në sekretari?"], "avertissement": "Përgjigje të shkruara nga një IA (Claude) mbi bazën e informacioneve të shkollës dhe të Impact: mund të gabojë, fjalën e fundit e ka sekretaria. Mesazhet e tua nuk ruhen.", "moi": "Ti", "bot": "Asistenti", "reflechit": "Asistenti po kërkon…", "restant": "Edhe %n% pyetje sot.", "e_plafond": "I ke bërë të gjitha pyetjet e sotme. Kthehu nesër ose shkruaj ekipit me flluskën «Një pyetje?».", "e_config": "Asistenti nuk është ende gati. Shkruaj ekipit me flluskën «Një pyetje?».", "e_occupe": "Asistenti është shumë i kërkuar. Provo sërish pas një minute.", "e_ia": "Nuk funksionoi. Provo sërish pas pak.", "e_refus": "Nuk mund t'i përgjigjem kësaj pyetjeje. Shkruaj ekipit me flluskën «Një pyetje?».", "bulle_lien": "Ose pyet menjëherë Asistentin →", "equipe": "Shkruaj ekipit", "micro": "Fol", "ecoute": "Po të dëgjoj…", "fermer": "Mbyll", "dicter": "Prek mikrofonin e tastierës për të diktuar", "liens": "Lidhje (%n)"}
+assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Studime, orar, praktika, evente: Asistenti kërkon përgjigjen për ty në informacionet e shkollës dhe të Impact.", "ferme_titre": "Vetëm për studentët", "ferme_texte": "Hyr me llogarinë tënde Impact për të folur me Asistentin.", "ferme_btn": "Hyr", "ecole_texte": "Asistenti lexon informacione të rezervuara për studentët: konfirmo fillimisht adresën e email-it të shkollës te Profili im.", "placeholder": "Shkruaj pyetjen tënde…", "envoyer": "Dërgo", "nouvelle": "Bisedë e re", "suggestions": ["Kur është mësimi im i radhës?", "Si të gjej një praktikë?", "Çfarë eventesh ka këtë javë?", "Kë të kontaktoj në sekretari?"], "avertissement": "Përgjigje të shkruara nga një IA (Claude) mbi bazën e informacioneve të shkollës dhe të Impact: mund të gabojë, fjalën e fundit e ka sekretaria. Mesazhet e tua nuk ruhen.", "moi": "Ti", "bot": "Asistenti", "reflechit": "Asistenti po kërkon…", "restant": "Edhe %n% pyetje sot.", "e_plafond": "I ke bërë të gjitha pyetjet e sotme. Kthehu nesër ose shkruaj ekipit me flluskën «Një pyetje?».", "e_config": "Asistenti nuk është ende gati. Shkruaj ekipit me flluskën «Një pyetje?».", "e_occupe": "Asistenti është shumë i kërkuar. Provo sërish pas një minute.", "e_ia": "Nuk funksionoi. Provo sërish pas pak.", "e_refus": "Nuk mund t'i përgjigjem kësaj pyetjeje. Shkruaj ekipit me flluskën «Një pyetje?».", "bulle_lien": "Ose pyet menjëherë Asistentin →", "equipe": "Shkruaj ekipit", "micro": "Fol", "ecoute": "Po të dëgjoj…", "fermer": "Mbyll", "dicter": "Prek mikrofonin e tastierës për të diktuar", "liens": "Lidhje (%n)", "acc_titre": "Para pyetjes së parë", "acc_texte": "Për të të përgjigjur, Asistenti ia dërgon pyetjen tënde, bisedën në vazhdim dhe orarin e 14 ditëve të ardhshme Anthropic-ut, kompanisë amerikane që krijon IA-në Claude. Emri dhe emaili yt nuk bashkëngjiten.", "acc_oui": "Pranoj", "acc_non": "Jo, faleminderit", "acc_refus": "Në rregull, nuk dërgohet asgjë. Mund të ndryshosh mendim kur të duash.", "acc_retirer": "Tërhiq pëlqimin"}
 
 parcours:
   reserve_texte: "Konfirmo adresën tënde @estp.fr për të përsëritur lëndët dhe për të bërë shtigjet. Shtigjet e kompanive mbeten të hapura për të gjithë."
@@ -2732,6 +2742,10 @@ entraide:
   contacter: "Kontakto"
   signaler: "Raporto"
   signale: "Faleminderit, u shënua."
+  bloquer: "Blloko"
+  bloquer_sur: "Ta bllokosh këtë person?"
+  bloque: "U krye: nuk do të shohësh më çfarë shkruan ky person këtu."
+  err_mots: "Një fjalë e tekstit tënd nuk lejohet këtu. Rishkruaje pa fyerje e kërcënime."
   retirer: "Hiq"
   confirmer: "I sigurt?"
   masque: "Fshehur pas raportimeve"
