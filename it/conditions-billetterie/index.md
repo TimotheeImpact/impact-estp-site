@@ -3,7 +3,7 @@ layout: page
 title: "Condizioni della biglietteria"
 etiquette: "Associazioni"
 intro: "Cosa si applica quando un'associazione vende i biglietti con la carta nell'app Impact."
-description: "Condizioni del pagamento con carta dei biglietti delle associazioni nell'app Impact ESTP: venditore, commissioni Stripe e Impact, rimborsi."
+description: "Condizioni del pagamento con carta dei biglietti delle associazioni nell'app Impact ESTP: venditore, commissioni Stripe, rimborsi."
 lang: it
 ---
 
@@ -25,8 +25,8 @@ Per aprire il conto, l'associazione fornisce i suoi dati direttamente a Stripe: 
 ## Le commissioni
 
 - Stripe prende circa l'1,5 % + 0,25 € per biglietto pagato con una carta europea. Questa tariffa è fissata da Stripe.
-- Impact prende il {{ site.billetterie_frais_pourcent | default: 0.8 | replace: ".", "," }} % del prezzo del biglietto per offrire questo servizio e non ci guadagna nulla.
-- Le commissioni sono trattenute a ogni pagamento: l'associazione non anticipa nulla.
+- Impact non prende alcuna commissione: il servizio è gratuito per le associazioni.
+- Le commissioni di Stripe sono trattenute a ogni pagamento: l'associazione non anticipa nulla.
 - Un biglietto gratuito non costa nulla.
 - HelloAsso resta possibile, e gratuito per l'associazione.
 
@@ -36,17 +36,17 @@ Il simulatore di Gestisci la mia associazione calcola il costo esatto di un even
 
 L'associazione decide se rimborsare, e lo fa dalla sua dashboard Stripe. Il biglietto rimborsato sparisce dall'app. Se l'evento è annullato, l'associazione rimborsa gli studenti che hanno pagato.
 
-Le commissioni di Stripe e di Impact non vengono restituite in caso di rimborso. Unica eccezione: un pagamento doppio viene rimborsato automaticamente, commissioni comprese.
+Le commissioni di Stripe non vengono restituite in caso di rimborso. Unica eccezione: un pagamento doppio viene rimborsato automaticamente, commissioni comprese.
 
 Lo studente che vuole un rimborso si rivolge all'associazione che organizza.
 
 ## Modifiche
 
-Impact può modificare le sue commissioni. Le associazioni sono avvisate almeno 30 giorni prima, e la nuova tariffa vale solo per i biglietti venduti dopo.
+Se un giorno Impact decidesse di prendere una commissione, le associazioni sarebbero avvisate almeno 30 giorni prima, e varrebbe solo per i biglietti venduti dopo.
 
 ## Contatto
 
 {% if site.email != "" %}[{{ site.email }}](mailto:{{ site.email }}){% else %}[pagina Contatti]({{ "/it/contact/" | relative_url }}){% endif %}
 
-Ultimo aggiornamento: 22 dicembre 2026.
+Ultimo aggiornamento: 23 dicembre 2026.
 {% endif %}

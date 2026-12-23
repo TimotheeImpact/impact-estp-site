@@ -2005,7 +2005,7 @@ assos_espace:
   frais_impact: "Impact (%pc% %)"
   frais_recoit: "Dein Verein erhält"
   frais_x_stripe: "Stripe nimmt 1,5 % + 0,25 € pro Ticket."
-  frais_x_impact: "Impact nimmt %pc% % für diesen Service und macht damit keinen Gewinn."
+  frais_x_impact: "Impact nimmt keine Provision: Der Service ist kostenlos."
   frais_x_argent: "Das Geld geht direkt auf das Konto deines Vereins."
   frais_x_ha: "HelloAsso ist für den Verein kostenlos, aber ohne QR-Ticket in der App."
   frais_estim: "Schätzung, europäische Karte."

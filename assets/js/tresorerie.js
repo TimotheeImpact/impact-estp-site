@@ -15,7 +15,7 @@
   var DEMO = /(?:^|[?&])demo=tresorerie(?:&|$)/.test(window.location.search);
   var LANGUE = document.documentElement.lang || 'fr';
   var PC = Number(racine.getAttribute('data-pc'));
-  if (!(PC >= 0)) PC = 3;
+  if (!(PC >= 0)) PC = 0;
   var CATS = ['cotisations', 'subvention', 'sponsor', 'billetterie', 'ventes', 'achats', 'nourriture', 'transport', 'location', 'communication', 'remboursement', 'banque', 'autre'];
   var txt = function (k) { return T[k] || k; };
   var cat = function (k) { return (T.cats || {})[k] || k; };

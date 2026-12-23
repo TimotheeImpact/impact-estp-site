@@ -2199,7 +2199,7 @@ assos_espace:
   frais_impact: "Impact (%%pc%)"
   frais_recoit: "Kulübün alır"
   frais_x_stripe: "Stripe bilet başına %1,5 + 0,25 € alır."
-  frais_x_impact: "Impact bu hizmet için %%pc% alır ve bundan kâr etmez."
+  frais_x_impact: "Impact komisyon almaz: hizmet ücretsizdir."
   frais_x_argent: "Para doğrudan kulübünün hesabına gider."
   frais_x_ha: "HelloAsso kulüp için ücretsizdir ama uygulamada QR bilet yoktur."
   frais_estim: "Tahmini, Avrupa kartı."

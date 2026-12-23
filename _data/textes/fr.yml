@@ -1994,7 +1994,7 @@ assos_espace:
   frais_impact: "Impact (%pc% %)"
   frais_recoit: "Ton asso reçoit"
   frais_x_stripe: "Stripe prend 1,5 % + 0,25 € par billet."
-  frais_x_impact: "Impact prend %pc% % pour proposer ce service et ne fait aucune marge dessus."
+  frais_x_impact: "Impact ne prend aucune commission : le service est gratuit."
   frais_x_argent: "L'argent va directement sur le compte de ton asso."
   frais_x_ha: "HelloAsso est gratuit pour l'asso, mais sans billet QR dans l'appli."
   frais_estim: "Estimation, carte européenne."

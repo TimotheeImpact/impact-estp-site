@@ -2199,7 +2199,7 @@ assos_espace:
   frais_impact: "Impact (%pc%%)"
   frais_recoit: "तुम्हारे क्लब को मिलता है"
   frais_x_stripe: "Stripe हर टिकट पर 1.5% + €0.25 लेता है।"
-  frais_x_impact: "Impact यह सेवा देने के लिए %pc%% लेता है और इस पर कोई मुनाफ़ा नहीं कमाता।"
+  frais_x_impact: "Impact कोई कमीशन नहीं लेता: यह सेवा मुफ़्त है।"
   frais_x_argent: "पैसा सीधे तुम्हारे क्लब के खाते में जाता है।"
   frais_x_ha: "HelloAsso क्लब के लिए मुफ़्त है, लेकिन ऐप में QR टिकट नहीं।"
   frais_estim: "अनुमान, यूरोपीय कार्ड।"
