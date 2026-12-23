@@ -294,6 +294,8 @@
     });
     racine.appendChild(deux);
     var ajuster = function () {
+      // Tablette : cartes à taille normale (feuille parcours.css), pas étirées sur tout l'écran.
+      if (document.documentElement.classList.contains('en-appli') && window.innerWidth >= 700) { deux.style.height = ''; return; }
       var barre = document.querySelector('.barre-appli');
       var bas = barre && barre.getClientRects().length ? barre.getBoundingClientRect().height : 0;
       var haut = deux.getBoundingClientRect().top + window.scrollY;

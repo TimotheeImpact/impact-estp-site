@@ -878,6 +878,10 @@ compte:
     trop_de_demandes: Aynı anda çok fazla istek. Bir dakika bekle ve tekrar dene.
     erreur_envoi: Bağlantı gönderilemedi. Adresini kontrol et ve tekrar dene.
     lien_envoye: 'E-posta %mail% adresine gönderildi. ESTP Outlook 5 dakikaya kadar sürebilir: «Diğer» ve gereksiz klasörüne de bak. Son gelen e-postayı kullan.'
+    connexion_code: "Şifre yok: e-postanı gir, bir kod alırsın, kodu buraya yazarsın ve giriş yaparsın. Henüz hesabın yoksa otomatik oluşturulur."
+    recevoir_code: "Kodumu gönder"
+    code_recu: "E-postadaki kod"
+    code_envoye: "Kod %mail% adresine gönderildi. ESTP Outlook 5 dakikaya kadar sürebilir: «Diğer» ve gereksiz klasörüne de bak. Son gelen e-postayı kullan."
     renvoyer_dans: '%s sn sonra tekrar gönder'
     code_faux: Bu kod çalışmıyor veya süresi doldu. E-posta adresini kontrol et ya da yeni bir bağlantı iste.
     code_court: E-postadaki 6 haneli kodu gir.

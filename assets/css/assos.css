@@ -444,12 +444,12 @@ textarea.ae-as-grand:focus { border-color: var(--brand); }
 .amb-bulle:hover .amb-bulle-ico { transform: scale(1.06); }
 .amb-bulle-txt { display: none; }
 @media (min-width: 1320px) {
-  .amb-bulle { position: fixed; left: 22px; bottom: 22px; z-index: 3; }
-  .amb-bulle-ico { width: 58px; height: 58px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
-  .amb-bulle-txt { display: grid; line-height: 1.15; position: absolute; left: 66px; bottom: 8px; white-space: nowrap; padding: 8px 14px; border-radius: 12px; background: #0b3e4a; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
-  .amb-bulle-txt b { font: 700 0.92rem/1.15 var(--font-display); }
-  .amb-bulle-txt small { font-size: 0.72rem; opacity: 0.78; }
-  .amb-bulle:hover .amb-bulle-txt, .amb-bulle:focus-visible .amb-bulle-txt { opacity: 1; transform: none; }
+  html:not(.en-appli) .amb-bulle { position: fixed; left: 22px; bottom: 22px; z-index: 3; }
+  html:not(.en-appli) .amb-bulle-ico { width: 58px; height: 58px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+  html:not(.en-appli) .amb-bulle-txt { display: grid; line-height: 1.15; position: absolute; left: 66px; bottom: 8px; white-space: nowrap; padding: 8px 14px; border-radius: 12px; background: #0b3e4a; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+  html:not(.en-appli) .amb-bulle-txt b { font: 700 0.92rem/1.15 var(--font-display); }
+  html:not(.en-appli) .amb-bulle-txt small { font-size: 0.72rem; opacity: 0.78; }
+  html:not(.en-appli) .amb-bulle:hover .amb-bulle-txt, html:not(.en-appli) .amb-bulle:focus-visible .amb-bulle-txt { opacity: 1; transform: none; }
 }
 .amb-pin svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .amb-logo { display: block; width: 88px; height: 88px; margin: 0 0 14px; }

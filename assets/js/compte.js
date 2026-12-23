@@ -92,6 +92,15 @@
     champCode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verifierCode(); } });
   }
 
+  // Appli iPhone et iPad : le lien du mail s'ouvrirait dans Safari, donc on ne parle que du code (23 déc. 2026).
+  var parCode = document.documentElement.classList.contains('appli-ios');
+  if (parCode && formConnexion) {
+    formConnexion.querySelector('.compte-aide').textContent = txt('connexion_code');
+    formConnexion.querySelector('button[type="submit"]').textContent = txt('recevoir_code');
+    var etiquette = formConnexion.querySelector('label[for="c-code"]');
+    if (etiquette) etiquette.textContent = txt('code_recu');
+  }
+
   // Erreur renvoyée par le lien magique (lien expiré, déjà utilisé…)
   if (hash.has('error')) {
     var code = hash.get('error_code') || '';
@@ -182,7 +191,7 @@
           memoMail(mail);
           attendreRenvoi(bouton, 60);
           montrerCode();
-          message(msgConnexion, txt('lien_envoye').replace('%mail%', mail), 'ok');
+          message(msgConnexion, txt(parCode ? 'code_envoye' : 'lien_envoye').replace('%mail%', mail), 'ok');
         })
         .catch(function () { bouton.disabled = false; if (window.ImpactTs) window.ImpactTs.reset('c-ts'); message(msgConnexion, txt('erreur_reseau'), 'erreur'); });
     });
@@ -192,6 +201,8 @@
   var btnGoogle = $('c-google');
   if (btnGoogle) {
     if (params.has('essai')) $('c-google-bloc').hidden = false;
+    // Appli iPhone et iPad : Google refuse la connexion dans une appli, et Apple demanderait alors aussi « Se connecter avec Apple ».
+    if (parCode) $('c-google-bloc').hidden = true;
     btnGoogle.addEventListener('click', function () {
       btnGoogle.disabled = true;
       sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: retour } }).then(function (r) {

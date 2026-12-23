@@ -816,6 +816,10 @@ compte:
     trop_de_demandes: Too many requests at once. Wait a minute and try again.
     erreur_envoi: The link could not be sent. Check your address and try again.
     lien_envoye: "Email sent to %mail%. ESTP Outlook can take up to 5 min: also check “Other” and Junk. Use the latest email."
+    connexion_code: "No password: enter your email, you receive a code, you type it here, you are signed in. If you don't have an account yet, it is created automatically."
+    recevoir_code: "Get my code"
+    code_recu: "The code from the email"
+    code_envoye: "Code sent to %mail%. ESTP Outlook can take up to 5 min: also check “Other” and Junk. Use the latest email."
     renvoyer_dans: "Resend in %s s"
     code_faux: "This code doesn't work or has expired. Check the email address, or ask for a new link."
     code_court: "Enter the 6-digit code from the email."

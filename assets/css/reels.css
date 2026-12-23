@@ -169,3 +169,20 @@ body.plein-ecran footer { display: none; }
 @keyframes fil-vol { 0% { transform: scale(0.3); opacity: 0; } 20% { transform: scale(1.1); opacity: 0.95; } 60% { transform: scale(1); opacity: 0.95; } 100% { transform: scale(1) translateY(-40px); opacity: 0; } }
 
 @keyframes fil-monte { from { transform: translate(-50%, 30%); opacity: 0.4; } }
+
+/* Appli sur tablette : la vidéo garde la taille d'un téléphone au lieu de remplir l'écran. */
+@media (min-width: 700px) {
+.en-appli .fil-reel { grid-template-rows: minmax(0, min(76vh, 860px)) auto; align-content: center; justify-content: center; grid-template-columns: min(100%, calc(min(76vh, 860px) * 9 / 16)); }
+
+.en-appli .fil-video { max-width: none; border-radius: 18px; }
+
+.en-appli .fil-cote,
+.en-appli .fil-haut { right: calc(50% - min(76vh, 860px) * 9 / 32 + 12px); }
+
+.en-appli .fil-haut { top: calc(50% - min(76vh, 860px) / 2 - 14px); }
+
+.en-appli .fil-cote { bottom: 26%; }
+
+/* La légende est sous la vidéo : plus besoin de l'assombrir. */
+.en-appli .fil-reel::after { display: none; }
+}

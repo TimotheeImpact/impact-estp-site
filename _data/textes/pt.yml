@@ -878,6 +878,10 @@ compte:
     trop_de_demandes: Demasiados pedidos ao mesmo tempo. Espera um minuto e tenta de novo.
     erreur_envoi: Não foi possível enviar a ligação. Verifica o teu endereço e tenta de novo.
     lien_envoye: 'Email enviado para %mail%. Com o Outlook da ESTP pode demorar até 5 min: vê também em «Outros» e no lixo eletrónico. Usa o último email.'
+    connexion_code: "Sem palavra-passe: escreve o teu e-mail, recebes um código, escreves o código aqui e entras. Se ainda não tens conta, é criada automaticamente."
+    recevoir_code: "Receber o meu código"
+    code_recu: "O código do e-mail"
+    code_envoye: "Código enviado para %mail%. Com o Outlook da ESTP pode demorar até 5 min: vê também em «Outros» e no lixo eletrónico. Usa o último email."
     renvoyer_dans: 'Reenviar dentro de %s s'
     code_faux: Este código não funciona ou expirou. Verifica o e-mail ou pede uma nova ligação.
     code_court: Escreve o código de 6 algarismos do e-mail.
