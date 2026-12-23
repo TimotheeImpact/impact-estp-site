@@ -28,9 +28,10 @@ commun:
   univers:
     aria: "Las dos partes de Impact ESTP"
     media: "El medio"
-    media_sous: "Entrevistas, pódcast, prensa"
     appli: "La app estudiantil"
-    appli_sous: "Agenda, asociaciones, prácticas"
+    admin: "Administración"
+    appli_reserve: "Solo para alumnos de la ESTP"
+    admin_reserve: "Solo para cuentas autorizadas"
   mon_profil: Mi perfil
   menu: Menú
   menu_fermer: Cerrar el menú
@@ -1810,6 +1811,8 @@ agenda:
     rien_semaine: Nada previsto esta semana.
     vue_jour: Ver un día
     vue_semaine: Ver toda la semana
+    affichage: "Vista"
+    plan: "Ver en el plano del campus"
     membres: Solo para miembros
     nouveau: Nuevo
     annule: Anulado

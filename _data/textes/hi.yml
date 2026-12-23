@@ -28,9 +28,10 @@ commun:
   univers:
     aria: "Impact ESTP के दो हिस्से"
     media: "मीडिया"
-    media_sous: "इंटरव्यू, पॉडकास्ट, प्रेस"
     appli: "छात्र ऐप"
-    appli_sous: "कैलेंडर, क्लब, इंटर्नशिप"
+    admin: "प्रशासन"
+    appli_reserve: "सिर्फ़ ESTP के छात्रों के लिए"
+    admin_reserve: "सिर्फ़ अधिकृत खातों के लिए"
   mon_profil: मेरी प्रोफ़ाइल
   menu: मेनू
   menu_fermer: मेनू बंद करो
@@ -1810,6 +1811,8 @@ agenda:
     rien_semaine: इस हफ़्ते कुछ तय नहीं।
     vue_jour: एक दिन दिखाओ
     vue_semaine: पूरा हफ़्ता दिखाओ
+    affichage: "दृश्य"
+    plan: "कैंपस के नक्शे पर देखो"
     membres: सिर्फ़ सदस्यों के लिए
     nouveau: नया
     annule: रद्द

@@ -28,9 +28,10 @@ commun:
   univers:
     aria: "Dy anët e Impact ESTP"
     media: "Media"
-    media_sous: "Intervista, podcast, shtyp"
     appli: "Aplikacioni i studentëve"
-    appli_sous: "Agjenda, klube, praktika"
+    admin: "Administrata"
+    appli_reserve: "Vetëm për studentët e ESTP"
+    admin_reserve: "Vetëm për llogaritë e autorizuara"
   mon_profil: Profili im
   menu: Menuja
   menu_fermer: Mbyll menunë
@@ -1810,6 +1811,8 @@ agenda:
     rien_semaine: Asgjë e planifikuar këtë javë.
     vue_jour: Shfaq një ditë
     vue_semaine: Shfaq gjithë javën
+    affichage: "Pamja"
+    plan: "Shiko në hartën e kampusit"
     membres: Vetëm për anëtarët
     nouveau: E re
     annule: Anuluar

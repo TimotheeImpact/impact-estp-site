@@ -146,11 +146,13 @@ h3 { font-stretch: 100%; letter-spacing: -0.005em; }
 .bande { --bande-h: 38px; margin: 0 -16px; background: #0b3e4a; }
 [data-theme="sombre"] .bande { background: #050f12; }
 .bande-in { max-width: 1120px; margin-inline: auto; height: var(--bande-h); display: flex; align-items: flex-end; gap: 6px; }
-.top .bande a { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 16px; border-radius: 12px 12px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.9rem; white-space: nowrap; box-shadow: none; }
+.top .bande a { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 16px; border-radius: 12px 12px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.9rem; white-space: nowrap; box-shadow: none; }
 .top .bande a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
 .top .bande a.actif { background: var(--paper); color: var(--ink); }
 .bande b { font-weight: 700; }
-.bande span { font-family: var(--font-body, inherit); font-weight: 400; font-size: 0.82rem; opacity: 0.8; }
+.bande-cadenas { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; opacity: 0.75; }
+.bande a.ouvert .bande-cadenas { display: none; }
+.en-appli .bande-cadenas, .en-appli .bande a[data-partie="admin"]:not(.actif) { display: none; }
 .brand { display: block; line-height: 0; }
 .brand img { height: 48px; width: auto; }
 .top .wrap > nav { margin-left: auto; }
@@ -1045,7 +1047,6 @@ footer { padding-block: 72px 40px; }
   /* Téléphone : le menu montre les deux parties, chacune avec son titre */
   .bande-in { gap: 0; }
   .top .bande a { flex: 1; justify-content: center; padding: 0 8px; }
-  .bande span { display: none; }
   .js .top .wrap > nav.ouvert { display: flex; flex-direction: column; gap: 10px; }
   .top .nav-partie { display: block; }
   .top .nav-partie.actif { order: -1; }
@@ -1894,7 +1895,6 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 /* La bande du haut reste dans l'appli : un doigt suffit pour passer du média à l'appli étudiante (Timo, 23 déc.). */
 .en-appli .bande { --bande-h: 44px; padding-top: env(safe-area-inset-top); }
 .en-appli .top .bande a { flex: 1; justify-content: center; height: 38px; padding: 0 8px; }
-.en-appli .bande span { display: none; }
 .en-appli .top { top: 0; transition: transform 0.25s ease; }
 .en-appli .top .wrap { flex-wrap: nowrap; padding-block: 8px; }
 .en-appli .brand img { height: 34px; }

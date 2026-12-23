@@ -28,9 +28,10 @@ commun:
   univers:
     aria: "Impact ESTP'nin iki yönü"
     media: "Medya"
-    media_sous: "Röportajlar, podcast, basın"
     appli: "Öğrenci uygulaması"
-    appli_sous: "Takvim, kulüpler, stajlar"
+    admin: "Yönetim"
+    appli_reserve: "Yalnızca ESTP öğrencileri için"
+    admin_reserve: "Yalnızca yetkili hesaplar için"
   mon_profil: Profilim
   menu: Menü
   menu_fermer: Menüyü kapat
@@ -1810,6 +1811,8 @@ agenda:
     rien_semaine: Bu hafta planlanmış bir şey yok.
     vue_jour: Bir gün göster
     vue_semaine: Tüm haftayı göster
+    affichage: "Görünüm"
+    plan: "Kampüs planında göster"
     membres: Üyelere özel
     nouveau: Yeni
     annule: İptal edildi

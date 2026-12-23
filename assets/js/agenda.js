@@ -412,6 +412,7 @@
   };
 
   /* ---------- Affichage ---------- */
+  var vues = Array.prototype.slice.call(bloc.querySelectorAll('.agenda-vues [data-vue]'));
   var semaineAffichee = function () { return lundi(choisi); };
 
   var dessinerSemaine = function () {
@@ -458,8 +459,11 @@
     $('agenda-suiv').disabled = ajoute(semaineAffichee(), 7) >= (limite || ajoute(debutSemaine, 7 * 20));
   };
 
-  // Vue : « jour » (le fil de la journée, par défaut) ou « mois » (grille).
+  // Vue : « jour » (le fil de la journée), « semaine » (grille horaire) ou « mois ». Le choix jour ou semaine est gardé (Timo, 23 déc.).
+  var CLE_VUE = 'impact-agenda-vue';
   var vue = 'jour';
+  try { if (window.localStorage.getItem(CLE_VUE) === 'semaine') vue = 'semaine'; } catch (e) { /* rien */ }
+  var base = vue;
   var debutMois = function (d) { return new Date(d.getFullYear(), d.getMonth(), 1); };
   var allerA = function (d) { choisi = d < debutSemaine ? debutSemaine : d; vue = 'jour'; dessiner(); };
 
@@ -475,6 +479,43 @@
     return false;
   };
 
+  /* ---------- Plan du campus (_includes/plan-campus.html) ----------
+     Salles de MyESTP : « CA-Laplace 25 » (CA = Cachan). Évènements : le bâtiment cité avec « amphi », « salle », « ESTP »… */
+  var plan = $('plan-campus');
+  var bats = plan ? Array.prototype.map.call(plan.querySelectorAll('[data-bat]'), function (g) { return { g: g, noms: g.getAttribute('data-noms').split(',') }; }) : [];
+  var batimentDe = function (x) {
+    var l = norm(x.lieu);
+    if (!l || x.perso || x.alumni) return null;
+    var evt = x.asso || x.impact;
+    if (evt ? !/\b(amphi|salle|batiment|bat|estp|cachan)\b/.test(l) : !/(^|[\s;,])ca-/.test(l)) return null;
+    return bats.filter(function (b) { return b.noms.some(function (n) { return new RegExp('(^|[^a-z])' + n + '([^a-z]|$)').test(l); }); })[0] || null;
+  };
+  var sansCampus = function (l) { return String(l || '').replace(/(^|[\s;,])CA-/g, '$1'); };
+  var ouvrirPlan = function (x, b) {
+    bats.forEach(function (o) { o.g.classList.toggle('actif', o === b); });
+    var px = +b.g.getAttribute('data-x'), py = +b.g.getAttribute('data-y');
+    $('plan-epingle').setAttribute('transform', 'translate(' + px + ' ' + (py - 14) + ')');
+    $('plan-t').textContent = sansCampus(x.lieu);
+    if (plan.showModal) plan.showModal(); else plan.setAttribute('open', '');
+    var z = $('plan-zone'), svg = z.querySelector('svg');
+    z.scrollLeft = (px + 50) / 1550 * svg.clientWidth - z.clientWidth / 2;
+    z.scrollTop = (py + 26) / 856 * svg.clientHeight - z.clientHeight / 2;
+  };
+  var boutonPlan = function (x) {
+    var b = batimentDe(x);
+    if (!b) return null;
+    var n = el('button', 'aj-plan');
+    n.type = 'button';
+    n.setAttribute('aria-label', txt('plan') + ' : ' + x.lieu);
+    n.title = txt('plan');
+    n.addEventListener('click', function (ev) { ev.stopPropagation(); ouvrirPlan(x, b); });
+    return n;
+  };
+  if (plan) {
+    $('plan-x').addEventListener('click', function () { plan.close(); });
+    plan.addEventListener('click', function (ev) { if (ev.target === plan) plan.close(); });
+  }
+
   /* ---------- Le fil de la journée ---------- */
   var ligne = function (x, maintenant, suivant) {
     var petit = x.asso && !x.suivie;
@@ -489,8 +530,10 @@
     t.appendChild(titreDe(x, 'aj-titre'));
     etiquettes(x, t);
     c.appendChild(t);
-    var sous = [x.asso ? x.assoNom : '', x.lieu, x.journee ? '' : txt('jusqua').replace('%h', heure(x.fin))].filter(Boolean).join(' · ');
+    var sous = [x.asso ? x.assoNom : '', sansCampus(x.lieu), x.journee ? '' : txt('jusqua').replace('%h', heure(x.fin))].filter(Boolean).join(' · ');
     var s = el('p', 'aj-s', sous);
+    var bp = boutonPlan(x);
+    if (bp) { c.classList.add('aj-avec-plan'); c.appendChild(bp); }
     if (x.membres) s.appendChild(el('span', 'aj-membres', txt('membres')));
     c.appendChild(s);
     if (encours) c.appendChild(el('p', 'aj-q', txt('maintenant')));
@@ -616,15 +659,113 @@
     return n;
   };
 
+  /* ---------- La semaine en grille : une colonne par jour, 3 jours à la fois quand la place manque ---------- */
+  var etroit = function () { return bloc.clientWidth < 640; };
+  var joursGrille = function () {
+    var j = [], i;
+    if (etroit()) { for (i = 0; i < 3; i++) j.push(ajoute(choisi, i)); return j; }
+    var l = semaineAffichee();
+    for (i = 0; i < 7; i++) { var d = ajoute(l, i); if (i < 5 || (parJour[cleJour(d)] || []).length) j.push(d); }
+    return j;
+  };
+  var titreGrille = function (j) {
+    var a = j[0], b = j[j.length - 1], f = fmt({ day: 'numeric', month: 'long' });
+    try { return f.formatRange(a, b); } catch (e) { return f ? f.format(a) + ' – ' + f.format(b) : ''; }
+  };
+  var minutesDe = function (d, jour) { return Math.max(0, Math.min(1440, (d - jour) / 60000)); };
+  // Évènements au même moment : côte à côte. Au-delà de la place disponible, un « +n » ouvre la journée.
+  var couloirs = function (items, max) {
+    var paquets = [], cur = null;
+    items.slice().sort(function (a, b) { return a.debut - b.debut; }).forEach(function (x) {
+      if (!cur || x.debut >= cur.fin) { cur = { items: [], fin: x.fin }; paquets.push(cur); }
+      cur.items.push(x); if (x.fin > cur.fin) cur.fin = x.fin;
+    });
+    paquets.forEach(function (p) {
+      p.voies = []; p.places = []; p.reste = 0;
+      // Ses cours et ses assos passent avant les évènements des assos qu'on ne suit pas.
+      p.items.sort(function (a, b) { return (a.asso && !a.suivie ? 1 : 0) - (b.asso && !b.suivie ? 1 : 0) || a.debut - b.debut; }).forEach(function (x) {
+        for (var v = 0; v < max; v++) {
+          var libre = !(p.voies[v] || []).some(function (y) { return y.debut < x.fin && y.fin > x.debut; });
+          if (libre) { (p.voies[v] = p.voies[v] || []).push(x); p.places.push({ x: x, v: v }); return; }
+        }
+        p.reste++;
+      });
+    });
+    return paquets;
+  };
+  var dessinerGrille = function (grille, maintenant) {
+    var jours = joursGrille(), petit = etroit(), PX = petit ? 50 : 54, h0 = 8, h1 = 18;
+    var minutes = {};
+    jours.forEach(function (j) {
+      minutes[cleJour(j)] = (parJour[cleJour(j)] || []).filter(function (x) { return !x.journee; });
+      minutes[cleJour(j)].forEach(function (x) { h0 = Math.min(h0, Math.floor(minutesDe(x.debut, j) / 60)); h1 = Math.max(h1, Math.ceil(minutesDe(x.fin, j) / 60)); });
+    });
+    var g = el('div', 'ae');
+    g.style.setProperty('--n', jours.length);
+    g.style.setProperty('--h', PX + 'px');
+    g.appendChild(el('span', 'ae-coin'));
+    jours.forEach(function (j) {
+      var t = el('button', 'ae-tete', cap((petit ? fJourCourt : fmt({ weekday: 'long' })).format(j)).replace('.', '') + ' ' + j.getDate());
+      t.type = 'button';
+      if (cleJour(j) === cleJour(auj)) t.classList.add('ae-auj');
+      t.setAttribute('aria-label', cap(fJourLong ? fJourLong.format(j) : cleJour(j)));
+      t.addEventListener('click', function () { allerA(j); });
+      g.appendChild(t);
+    });
+    if (jours.some(function (j) { return (parJour[cleJour(j)] || []).some(function (x) { return x.journee; }); })) {
+      g.appendChild(el('span', 'ae-coin'));
+      jours.forEach(function (j) {
+        var c = el('div', 'ae-journee'), l = (parJour[cleJour(j)] || []).filter(function (x) { return x.journee; });
+        l.slice(0, 2).forEach(function (x) { var t = titreDe(x, 'ae-jt ' + type(x)); t.title = x.titre; c.appendChild(t); });
+        if (l.length > 2) { var p = el('button', 'ae-plus', txt('plus').replace('%n', l.length - 2)); p.type = 'button'; p.addEventListener('click', function () { allerA(j); }); c.appendChild(p); }
+        g.appendChild(c);
+      });
+    }
+    var heures = el('div', 'ae-heures'), h;
+    heures.style.height = (h1 - h0) * PX + 'px';
+    for (h = h0; h < h1; h++) { var e = el('span', '', h + ' h'); e.style.top = (h - h0) * PX + 'px'; heures.appendChild(e); }
+    g.appendChild(heures);
+    jours.forEach(function (j) {
+      var col = el('div', 'ae-col');
+      col.style.height = (h1 - h0) * PX + 'px';
+      couloirs(minutes[cleJour(j)], petit ? 1 : 3).forEach(function (p) {
+        var n = p.voies.length;
+        p.places.forEach(function (o) {
+          var x = o.x, a = minutesDe(x.debut, j), b = minutesDe(x.fin, j), haut = Math.max(24, (b - a) / 60 * PX - 3);
+          var c = el('div', 'ae-c ' + type(x) + (x.asso && !x.suivie ? ' ae-autre' : '') + (x.annule ? ' aj-annule' : '') + (x.fin <= maintenant ? ' aj-fini' : ''));
+          c.style.top = (a / 60 - h0) * PX + 'px'; c.style.height = haut + 'px';
+          c.style.left = 'calc(' + (o.v * 100 / n) + '% + ' + (o.v ? 2 : 0) + 'px)'; c.style.width = 'calc(' + (100 / n) + '% - ' + (n > 1 ? 2 : 0) + 'px)';
+          c.title = x.titre + ' · ' + heure(x.debut) + ' – ' + heure(x.fin) + (x.lieu ? ' · ' + x.lieu : '');
+          c.appendChild(titreDe(x, 'aj-titre'));
+          if (haut > 42 && x.lieu) c.appendChild(el('span', 'ae-lieu', sansCampus(x.lieu)));
+          var bp = haut > 62 && n === 1 ? boutonPlan(x) : null;
+          if (bp) c.appendChild(bp);
+          col.appendChild(c);
+        });
+        if (p.reste) {
+          var r = el('button', 'ae-plus ae-plus-c', txt('plus').replace('%n', p.reste));
+          r.type = 'button';
+          r.style.top = (minutesDe(p.fin, j) / 60 - h0) * PX - 24 + 'px';
+          r.addEventListener('click', function () { allerA(j); });
+          col.appendChild(r);
+        }
+      });
+      var m = minutesDe(maintenant, j) / 60;
+      if (cleJour(j) === cleJour(maintenant) && m >= h0 && m <= h1) { var t = el('span', 'ae-trait'); t.style.top = (m - h0) * PX + 'px'; col.appendChild(t); }
+      g.appendChild(col);
+    });
+    grille.appendChild(g);
+  };
+
   var dessinerJournee = function () {
-    var maintenant = new Date(), mois = vue === 'mois', grille = $('agenda-grille');
-    grille.hidden = !mois;
-    $('agenda-semaine').hidden = mois;
-    $('agenda-mois').hidden = !mois;
-    bloc.classList.toggle('agenda-en-mois', mois);
-    if (mois) {
+    var maintenant = new Date(), mois = vue === 'mois', sem = vue === 'semaine', grille = $('agenda-grille');
+    grille.hidden = !mois && !sem;
+    $('agenda-semaine').hidden = mois || sem;
+    $('agenda-mois').hidden = !mois && !sem;
+    bloc.classList.toggle('agenda-en-mois', mois || sem);
+    if (mois || sem) {
       vider(grille);
-      dessinerMois(grille);
+      if (sem) dessinerGrille(grille, maintenant); else dessinerMois(grille);
       $('agenda-liste').hidden = true;
       $('agenda-suite').hidden = true;
       $('t-agenda').textContent = bloc.getAttribute('data-titre');
@@ -635,11 +776,8 @@
       $('t-agenda').textContent = cap(fJourLong ? fJourLong.format(choisi) : cleJour(choisi));
       $('agenda-phrase').textContent = phrase(maintenant);
     }
-    $('agenda-auj').hidden = !mois && cleJour(choisi) === cleJour(auj);
-    var bv = $('agenda-vue');
-    bv.setAttribute('data-vue', vue);
-    bv.setAttribute('aria-label', txt(mois ? 'vue_jour' : 'vue_mois'));
-    bv.title = bv.getAttribute('aria-label');
+    $('agenda-auj').hidden = sem ? joursGrille().some(function (j) { return cleJour(j) === cleJour(auj); }) : mois ? debutMois(choisi) <= auj && cleJour(debutMois(choisi)) === cleJour(debutMois(auj)) : cleJour(choisi) === cleJour(auj);
+    vues.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-vue') === vue ? 'true' : 'false'); });
   };
 
   // Fiche d'un évènement d'asso : description, lieu, lien d'inscription (LeaderPlanning ou autre) et page de l'asso.
@@ -667,6 +805,8 @@
     boite.appendChild(el('p', 'agenda-fiche-a', x.assoNom));
     boite.appendChild(el('h3', 'agenda-fiche-t', x.titre));
     boite.appendChild(el('p', 'agenda-fiche-q', cap(fJourLong ? fJourLong.format(x.debut) : '') + ' · ' + heure(x.debut) + ' – ' + heure(x.fin) + (x.lieu ? ' · ' + x.lieu : '')));
+    var bp = boutonPlan(x);
+    if (bp) boite.lastChild.appendChild(bp);
     if (x.annule) boite.appendChild(el('p', 'agenda-fiche-annule', txt('annule')));
     if (x.description) boite.appendChild(el('p', 'agenda-fiche-d', x.description));
     var actions = el('p', 'agenda-fiche-actions');
@@ -687,6 +827,11 @@
   var dessiner = function () {
     if (choisi < debutSemaine) choisi = debutSemaine;
     dessinerSemaine();
+    if (vue === 'semaine') {
+      var js = joursGrille();
+      $('agenda-mois').textContent = titreGrille(js);
+      if (etroit()) { $('agenda-prec').disabled = choisi <= debutSemaine; $('agenda-suiv').disabled = ajoute(choisi, 3) >= (limite || ajoute(debutSemaine, 7 * 20)); }
+    }
     if (vue === 'mois') {
       var m0 = debutMois(choisi), fin = limite || ajoute(debutSemaine, 7 * 20);
       $('agenda-mois').textContent = cap(fMois ? fMois.format(m0) : '');
@@ -698,28 +843,39 @@
 
   $('agenda-prec').addEventListener('click', function () {
     if (vue === 'mois') { var m = debutMois(choisi); choisi = new Date(m.getFullYear(), m.getMonth() - 1, 1); if (choisi < auj) choisi = auj; dessiner(); return; }
+    if (vue === 'semaine' && etroit()) { choisi = ajoute(choisi, -3); dessiner(); return; }
     choisi = ajoute(semaineAffichee(), -7); if (choisi < auj && semaineAffichee() <= lundi(auj)) choisi = auj; dessiner();
   });
   $('agenda-suiv').addEventListener('click', function () {
     if (vue === 'mois') { var m = debutMois(choisi); choisi = new Date(m.getFullYear(), m.getMonth() + 1, 1); dessiner(); return; }
+    if (vue === 'semaine' && etroit()) { choisi = ajoute(choisi, 3); dessiner(); return; }
     choisi = ajoute(semaineAffichee(), 7); dessiner();
   });
-  $('agenda-vue').addEventListener('click', function () { vue = vue === 'mois' ? 'jour' : 'mois'; dessiner(); });
-  $('agenda-auj').addEventListener('click', function () { allerA(auj); });
+  vues.forEach(function (b) {
+    b.addEventListener('click', function () {
+      vue = b.getAttribute('data-vue');
+      if (vue !== 'mois') { base = vue; try { window.localStorage.setItem(CLE_VUE, vue); } catch (e) { /* rien */ } }
+      dessiner();
+    });
+  });
+  $('agenda-auj').addEventListener('click', function () { choisi = auj; if (vue === 'mois') vue = base; dessiner(); });
+  // La grille passe de 3 jours à la semaine entière quand la largeur change (téléphone tourné).
+  var large = !etroit();
+  window.addEventListener('resize', function () { if (vue === 'semaine' && !bloc.hidden && large === etroit()) { large = !etroit(); dessiner(); } });
   // Sur téléphone : glisser vers la gauche ou la droite change de jour.
   var glisse = null, zoneFil = $('agenda-journee');
   zoneFil.addEventListener('touchstart', function (ev) {
     var t = ev.touches[0];
-    glisse = ev.touches.length === 1 && vue === 'jour' && t.clientX > 24 && t.clientX < window.innerWidth - 24 ? { x: t.clientX, y: t.clientY } : null;
+    glisse = ev.touches.length === 1 && vue !== 'mois' && t.clientX > 24 && t.clientX < window.innerWidth - 24 ? { x: t.clientX, y: t.clientY } : null;
   }, { passive: true });
   zoneFil.addEventListener('touchend', function (ev) {
     if (!glisse) return;
     var t = ev.changedTouches[0], dx = t.clientX - glisse.x, dy = t.clientY - glisse.y;
     glisse = null;
     if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) / 2) return;
-    var d = ajoute(choisi, dx < 0 ? 1 : -1);
+    var d = ajoute(choisi, (dx < 0 ? 1 : -1) * (vue === 'jour' ? 1 : etroit() ? 3 : 7));
     if (d < debutSemaine || d >= (limite || ajoute(debutSemaine, 7 * 20))) return;
-    allerA(d);
+    choisi = d; dessiner();
   }, { passive: true });
 
   /* ---------- Réglages (roue) ---------- */
@@ -1001,5 +1157,5 @@
   // Une asso suivie ou retirée dans « Mes assos », ou un évènement publié : on recharge.
   document.addEventListener('impact:assos', function () { if (!bloc.hidden) charger(); });
   // Rafraîchit « maintenant » et le prochain cours chaque minute.
-  window.setInterval(function () { if (!bloc.hidden && tout.length) { auj = minuit(new Date()); if (vue === 'jour' && cleJour(choisi) === cleJour(auj)) dessinerJournee(); } }, 60000);
+  window.setInterval(function () { if (!bloc.hidden && tout.length) { auj = minuit(new Date()); if (vue === 'semaine' || (vue === 'jour' && cleJour(choisi) === cleJour(auj))) dessinerJournee(); } }, 60000);
 })();
