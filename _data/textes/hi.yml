@@ -183,7 +183,7 @@ accueil:
   presse_texte: कल का निर्माण करने वाली साइटों और ऊर्जा को समझने के लिए, इंजीनियरिंग छात्रों का लिखा एक लेख।
   presse_tous: सभी लेख
   presse_decouvrir: हमारे लेख पढ़ो
-  presse_bientot: 'पहला लेख %date% को: व्याख्याएँ, पेशे, बहसें और हमारे इंटरव्यू का आगे का हिस्सा।'
+  presse_bientot: 'पहला लेख %date% में: व्याख्याएँ, पेशे, बहसें और हमारे इंटरव्यू का आगे का हिस्सा।'
   presse_bientot_sans_date: 'संपादकीय टीम पहला लेख तैयार कर रही है: व्याख्याएँ, पेशे, बहसें और हमारे इंटरव्यू का आगे का हिस्सा।'
   portes_label: Impact के साथ
   portes_titre: हमसे जुड़ने के तीन तरीके
@@ -541,7 +541,7 @@ presse:
   rubrique: Section
   rubrique_aria: स्तंभ के अनुसार फ़िल्टर करो
   toutes: सभी
-  vide: पहला लेख %date% को आएगा।
+  vide: पहला लेख %date% में आएगा।
   vide_sans_date: 'संपादकीय टीम पहला लेख तैयार कर रही है, एक लक्ष्य के साथ: हर महीने एक नया लेख।'
   formats_label: हमारे लेख
   formats_titre: चार तरह के लेख
@@ -1240,8 +1240,8 @@ partenaires:
   rdv: "कॉल बुक करो"
   pourquoi:
     - "जिन्हें तुम भर्ती करते हो, वे तुम्हें देखें"
-    - "एक वीडियो जो पूरे साल काम आए"
-    - "सहमति के साथ मिलवाए गए उम्मीदवार"
+    - "पूरे साल दिखाई देना"
+    - "टैलेंट पूल तक पहुँच"
   chiffres_aria: "आँकड़ों में Impact ESTP"
   formats_titre: "हमारे फ़ॉर्मैट"
   confiance_titre: "वे हमारे साथ काम करते हैं"
@@ -1801,7 +1801,23 @@ agenda:
   applis_titre: तुम्हारे स्कूल के ऐप
   applis_note: 'Impact इन ऐप्स की जगह नहीं लेता: यह तुम्हें उन तक ले जाता है।'
   ouvrir: खोलो
+  relier_cours: "मेरी कक्षाएँ जोड़ो"
+  a_titre: "शीर्षक"
+  a_date: "तारीख"
+  a_debut: "शुरू"
+  a_fin: "समाप्त"
+  a_journee: "पूरा दिन"
+  a_hebdo: "हर हफ़्ते"
+  a_lieu: "जगह (वैकल्पिक)"
+  a_enregistrer: "सहेजो"
+  a_supprimer: "हटाओ"
   js:
+    ajouter: "कार्यक्रम जोड़ो"
+    nouvel: "नया कार्यक्रम"
+    modifier: "कार्यक्रम बदलो"
+    champs_manquants: "शीर्षक, तारीख या समय बाकी है।"
+    partiel: "परीक्षा"
+    evaluation: "मूल्यांकन"
     forum: "मेला"
     entrainement: "अभ्यास"
     match: "मैच"

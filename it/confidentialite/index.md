@@ -15,13 +15,13 @@ L'associazione {{ site.association }} (SIREN {{ site.siren }}, sede: {{ site.sie
 
 Il tuo account: e-mail, nome, cognome, scuola, campus, anno, specializzazione e cosa cerchi. LinkedIn, presentazione e CV, se li aggiungi.
 
-Il tuo calendario: il link del tuo orario e quello del tuo calendario personale, se li colleghi.
+Il tuo calendario: il link del tuo orario e quello del tuo calendario personale, se li colleghi, e gli eventi che aggiungi. Li vedi solo tu.
 
 La tua attività: associazioni e aziende seguite, iscrizioni e biglietti, percorsi e giochi, impostazioni e notifiche.
 
 Quello che pubblichi: messaggi, commenti, annunci di alloggio, appunti e vecchi esami, recensioni di stage, domande.
 
-Le tue risposte alle domande della home e al barometro degli stipendi: mostrate solo come statistiche, senza il tuo nome. Possiamo presentare quelle della home alle aziende.
+Le tue risposte alle domande della home e al barometro degli stipendi: mostrate solo come statistiche, senza il tuo nome. Possiamo presentare quelle della home alle aziende. Anche senza account: un numero casuale sul tuo dispositivo evita di contarti due volte, e un'impronta della tua connessione, cancellata il giorno dopo, limita gli abusi.
 
 Se gestisci un'associazione: il tuo ruolo, i suoi documenti, i suoi conti, le sue richieste di aule e materiale, e gli eventi dichiarati alla scuola, con il nome e il telefono del responsabile.
 

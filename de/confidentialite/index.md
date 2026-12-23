@@ -14,13 +14,13 @@ Der Verein {{ site.association }} (SIREN {{ site.siren }}, Sitz: {{ site.siege }
 
 Dein Konto: E-Mail, Vorname, Nachname, Hochschule, Campus, Studienjahr, Fachrichtung und was du suchst. LinkedIn, Vorstellung und Lebenslauf, falls du sie hinzufügst.
 
-Dein Kalender: der Link zu deinem Stundenplan und zu deinem privaten Kalender, falls du sie verbindest.
+Dein Kalender: der Link zu deinem Stundenplan und zu deinem privaten Kalender, falls du sie verbindest, und die Termine, die du hinzufügst. Nur du siehst sie.
 
 Deine Aktivität: Vereine und Unternehmen, denen du folgst, Anmeldungen und Tickets, Lernpfade und Spiele, Einstellungen und Benachrichtigungen.
 
 Was du veröffentlichst: Nachrichten, Kommentare, Wohnungsanzeigen, Lernzettel und alte Prüfungen, Praktikumsberichte, Fragen.
 
-Deine Antworten auf die Fragen der Startseite und im Gehaltsbarometer: nur als Statistik sichtbar, ohne deinen Namen. Die der Startseite können wir Unternehmen zeigen.
+Deine Antworten auf die Fragen der Startseite und im Gehaltsbarometer: nur als Statistik sichtbar, ohne deinen Namen. Die der Startseite können wir Unternehmen zeigen. Auch ohne Konto: Eine Zufallsnummer auf deinem Gerät verhindert doppelte Zählung, und ein am nächsten Tag gelöschter Fingerabdruck deiner Verbindung begrenzt Missbrauch.
 
 Wenn du einen Verein leitest: deine Rolle, seine Dokumente, seine Kasse, seine Raum- und Materialanfragen und die bei der Hochschule angemeldeten Veranstaltungen, mit Name und Telefonnummer der verantwortlichen Person.
 

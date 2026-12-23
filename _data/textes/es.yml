@@ -183,7 +183,7 @@ accueil:
   presse_texte: un artículo para entender las obras y la energía que construyen el mañana, escrito por estudiantes de ingeniería.
   presse_tous: Todos los artículos
   presse_decouvrir: Descubrir nuestros artículos
-  presse_bientot: 'Primer artículo el %date%: explicaciones, profesiones, debates y continuaciones de nuestras entrevistas.'
+  presse_bientot: 'Primer artículo en %date%: explicaciones, profesiones, debates y continuaciones de nuestras entrevistas.'
   presse_bientot_sans_date: 'La redacción prepara su primer artículo: explicaciones, profesiones, debates y continuaciones de nuestras entrevistas.'
   portes_label: Con Impact
   portes_titre: Tres formas de unirte
@@ -541,7 +541,7 @@ presse:
   rubrique: Section
   rubrique_aria: Filtrar por sección
   toutes: Todas
-  vide: El primer artículo sale el %date%.
+  vide: El primer artículo sale en %date%.
   vide_sans_date: 'La redacción prepara su primer artículo, con un objetivo: un artículo nuevo cada mes.'
   formats_label: Nuestros artículos
   formats_titre: Cuatro tipos de artículos
@@ -1240,8 +1240,8 @@ partenaires:
   rdv: "Reservar una llamada"
   pourquoi:
     - "Que te vean las personas que contratas"
-    - "Un vídeo útil todo el año"
-    - "Candidatos presentados con su acuerdo"
+    - "Visibilidad durante todo el año"
+    - "Acceso a una bolsa de talento"
   chiffres_aria: "Impact ESTP en cifras"
   formats_titre: "Nuestros formatos"
   confiance_titre: "Trabajan con nosotros"
@@ -1801,7 +1801,23 @@ agenda:
   applis_titre: Las aplicaciones de tu escuela
   applis_note: 'Impact no sustituye a estas aplicaciones: te lleva a ellas.'
   ouvrir: Abrir
+  relier_cours: "Conectar mis clases"
+  a_titre: "Título"
+  a_date: "Fecha"
+  a_debut: "Inicio"
+  a_fin: "Fin"
+  a_journee: "Todo el día"
+  a_hebdo: "Cada semana"
+  a_lieu: "Lugar (opcional)"
+  a_enregistrer: "Guardar"
+  a_supprimer: "Eliminar"
   js:
+    ajouter: "Añadir un evento"
+    nouvel: "Nuevo evento"
+    modifier: "Editar el evento"
+    champs_manquants: "Falta el título, la fecha o la hora."
+    partiel: "Examen"
+    evaluation: "Evaluación"
     forum: "Foro"
     entrainement: "Entrenamiento"
     match: "Partido"

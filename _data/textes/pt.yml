@@ -183,7 +183,7 @@ accueil:
   presse_texte: um artigo para perceber as obras e a energia que estão a construir o amanhã, escrito por estudantes de engenharia.
   presse_tous: Todos os artigos
   presse_decouvrir: Descobrir os nossos artigos
-  presse_bientot: 'Primeiro artigo a %date%: explicações, profissões, debates e seguimento das nossas entrevistas.'
+  presse_bientot: 'Primeiro artigo em %date%: explicações, profissões, debates e seguimento das nossas entrevistas.'
   presse_bientot_sans_date: 'A redação está a preparar o primeiro artigo: explicações, profissões, debates e seguimento das nossas entrevistas.'
   portes_label: Com o Impact
   portes_titre: Três formas de te juntares a nós
@@ -541,7 +541,7 @@ presse:
   rubrique: Section
   rubrique_aria: Filtrar por secção
   toutes: Todas
-  vide: O primeiro artigo sai a %date%.
+  vide: O primeiro artigo sai em %date%.
   vide_sans_date: 'A redação está a preparar o primeiro artigo, com um objetivo: um artigo novo por mês.'
   formats_label: Os nossos artigos
   formats_titre: Quatro tipos de artigos
@@ -1240,8 +1240,8 @@ partenaires:
   rdv: "Marcar uma chamada"
   pourquoi:
     - "Ser visto por quem recrutas"
-    - "Um vídeo útil o ano inteiro"
-    - "Candidatos apresentados com o seu acordo"
+    - "Visibilidade durante todo o ano"
+    - "Acesso a uma bolsa de talentos"
   chiffres_aria: "O Impact ESTP em números"
   formats_titre: "Os nossos formatos"
   confiance_titre: "Trabalham connosco"
@@ -1801,7 +1801,23 @@ agenda:
   applis_titre: As aplicações da tua escola
   applis_note: 'O Impact não substitui estas aplicações: leva-te até elas.'
   ouvrir: Abrir
+  relier_cours: "Ligar as minhas aulas"
+  a_titre: "Título"
+  a_date: "Data"
+  a_debut: "Início"
+  a_fin: "Fim"
+  a_journee: "Dia inteiro"
+  a_hebdo: "Todas as semanas"
+  a_lieu: "Local (opcional)"
+  a_enregistrer: "Guardar"
+  a_supprimer: "Eliminar"
   js:
+    ajouter: "Adicionar um evento"
+    nouvel: "Novo evento"
+    modifier: "Editar o evento"
+    champs_manquants: "Falta o título, a data ou a hora."
+    partiel: "Exame"
+    evaluation: "Avaliação"
     forum: "Feira"
     entrainement: "Treino"
     match: "Jogo"

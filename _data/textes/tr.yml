@@ -183,7 +183,7 @@ accueil:
   presse_texte: yarını inşa eden şantiyeleri ve enerjiyi anlamak için, mühendislik öğrencilerinin yazdığı bir makale.
   presse_tous: Tüm makaleler
   presse_decouvrir: Makalelerimizi keşfet
-  presse_bientot: 'İlk makale %date% tarihinde: açıklamalar, meslekler, tartışmalar ve röportajlarımızın devamı.'
+  presse_bientot: 'İlk makale, %date%: açıklamalar, meslekler, tartışmalar ve röportajlarımızın devamı.'
   presse_bientot_sans_date: 'Yazı ekibi ilk makalesini hazırlıyor: açıklamalar, meslekler, tartışmalar ve röportajlarımızın devamı.'
   portes_label: Impact ile
   portes_titre: Bize katılmanın üç yolu
@@ -541,7 +541,7 @@ presse:
   rubrique: Section
   rubrique_aria: Bölüme göre filtrele
   toutes: Tümü
-  vide: İlk makale %date% tarihinde çıkıyor.
+  vide: "İlk makalenin çıkışı: %date%."
   vide_sans_date: 'Yazı ekibi ilk makalesini hazırlıyor, tek bir hedefle: her ay yeni bir makale.'
   formats_label: Makalelerimiz
   formats_titre: Dört makale türü
@@ -1240,8 +1240,8 @@ partenaires:
   rdv: "Görüşme ayarla"
   pourquoi:
     - "İşe aldığın kişiler seni görsün"
-    - "Tüm yıl işe yarayan bir video"
-    - "Onaylarıyla tanıtılan adaylar"
+    - "Tüm yıl görünürlük"
+    - "Bir yetenek havuzuna erişim"
   chiffres_aria: "Rakamlarla Impact ESTP"
   formats_titre: "Formatlarımız"
   confiance_titre: "Bizimle çalışıyorlar"
@@ -1801,7 +1801,23 @@ agenda:
   applis_titre: Okul uygulamaların
   applis_note: 'Impact bu uygulamaların yerini almaz: seni onlara yönlendirir.'
   ouvrir: Aç
+  relier_cours: "Derslerimi bağla"
+  a_titre: "Başlık"
+  a_date: "Tarih"
+  a_debut: "Başlangıç"
+  a_fin: "Bitiş"
+  a_journee: "Tüm gün"
+  a_hebdo: "Her hafta"
+  a_lieu: "Yer (isteğe bağlı)"
+  a_enregistrer: "Kaydet"
+  a_supprimer: "Sil"
   js:
+    ajouter: "Etkinlik ekle"
+    nouvel: "Yeni etkinlik"
+    modifier: "Etkinliği düzenle"
+    champs_manquants: "Başlık, tarih veya saat eksik."
+    partiel: "Sınav"
+    evaluation: "Değerlendirme"
     forum: "Fuar"
     entrainement: "Antrenman"
     match: "Maç"

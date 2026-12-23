@@ -145,7 +145,7 @@
     return n < 7 ? fJour.format(d) + ', ' + fHeure.format(d) : fDate.format(d);
   };
   var VIDES = /^(and|the|for|other|with|des|les|une|dans|pour|avec|cm|td|tp|ed|cours|class|lecture|exam|examen|partiel|ds|final|midterm|principles|principes|introduction|project|projects|projet|structures?)$/;
-  var EVAL = /\b(exam(en)?s?|[ée]valuations?|partiels?|ds|contr[ôo]les?|soutenances?|rattrapages?|midterm|assessment)\b/i;
+  var EVAL = /\b(exam(en)?s?|[ée]val(uation)?s?|partiels?|ds|contr[ôo]les?|soutenances?|rattrapages?|midterm|assessment)\b/i;
   var mots = function (t) {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(function (x) { return x.length > 2 && !VIDES.test(x); });
   };

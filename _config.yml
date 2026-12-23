@@ -176,10 +176,16 @@ presse_rendezvous: "Chaque mois"   # depuis le 23 octobre 2026 : 1er article le 
 presse_rendezvous_en: "Every month"
 presse_rendezvous_it: "Ogni mese"
 presse_rendezvous_de: "Jeden Monat"
-presse_premier_article: "1er janvier 2027"   # date du 1er article (ex. « mardi 1er décembre 2026 ») ; vide = « très bientôt ». Le 1er novembre est passé sans article.
-presse_premier_article_en: "1 January 2027"
-presse_premier_article_it: "1° gennaio 2027"
-presse_premier_article_de: "1. Januar 2027"
+presse_premier_article: "janvier 2027"   # date du 1er article (ex. « mardi 1er décembre 2026 ») ; vide = « très bientôt ». Le 1er novembre est passé sans article.
+presse_premier_article_en: "January 2027"
+presse_premier_article_it: "gennaio 2027"
+presse_premier_article_de: "Januar 2027"
+presse_premier_article_es: "enero de 2027"
+presse_premier_article_pt: "janeiro de 2027"
+presse_premier_article_tr: "Ocak 2027"
+presse_premier_article_sq: "janar 2027"
+presse_premier_article_hi: "जनवरी 2027"
+presse_premier_article_pl: "styczeń 2027"
 presse_redaction:
   - nom: "Camille"
     role: "Cheffe de pôle presse écrite"
