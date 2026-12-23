@@ -34,6 +34,7 @@
   {%- if page.reels %}{% assign _css = _css | append: " reels" %}{% endif %}
   {%- if page.entreprise %}{% assign _css = _css | append: " espace-entreprise" %}{% endif %}
   {%- if page.retours %}{% assign _css = _css | append: " retours" %}{% endif %}
+  {%- if page.entraide %}{% assign _css = _css | append: " retours entraide" %}{% endif %}
   {%- assign _css = _css | split: " " | uniq %}
   {%- for _f in _css %}{% if _f != "" %}
   <link rel="stylesheet" href="{{ '/assets/css/' | append: _f | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -151,6 +152,7 @@
   {%- if page.parcours %}<script src="{{ '/assets/js/parcours.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.jeux %}<script src="{{ '/assets/js/jeux.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.retours or page.layout == "entreprise" %}{% if site.supabase_url != "" %}<script src="{{ '/assets/js/retours.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
+  {%- if page.entraide %}{% if site.supabase_url != "" %}<script src="{{ '/assets/js/entraide.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}{% endif %}
   {%- if page.outil %}<script src="{{ '/assets/js/outils.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if page.annee %}<script src="{{ '/assets/js/annee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {%- if site.supabase_url != "" and page.url contains "/stages/" %}<script src="{{ '/assets/js/offres-api.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
