@@ -142,3 +142,7 @@
 }
 
 @keyframes emoji-saut { from { transform: translateY(10px) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Bloquer (SQL 50) : à côté de Signaler */
+.forum-sujet-tete .forum-actions { justify-content: flex-end; }
+.forum-actions .forum-bloquer { flex: none; }

@@ -114,6 +114,10 @@ fil_reels:
   supprimer: "Supprimer"
   signaler: "Signaler"
   signale: "Signalé"
+  bloquer: "Bloquer"
+  bloquer_sur: "Bloquer cette personne ?"
+  bloque: "C'est fait : tu ne verras plus ce que cette personne écrit ici."
+  err_mots: "Un mot de ton texte n'est pas accepté ici. Reformule sans insulte ni menace."
   fermer: "Fermer"
   erreur: "Réessaie plus tard"
 
@@ -686,6 +690,8 @@ compte:
   connexion_note: En créant un compte, tu acceptes que l'association Impact ESTP conserve ton e-mail et ton profil, comme expliqué dans la <a href="%lien%">politique de confidentialité</a>.
   connecte_en_tant_que: Connecté
   deconnexion: Se déconnecter
+  bloques: "Personnes bloquées"
+  debloquer: "Tout débloquer"
   profil_titre: Ton profil
   profil_texte: Seuls toi et l'équipe Impact voyez ces informations. Rien n'est publié sur le site sans ton accord écrit.
   prenom: Prénom
@@ -1440,6 +1446,10 @@ forum:
     envoyer: Envoyer
     signaler: Signaler
     signale: Signalé, merci
+    bloquer: "Bloquer"
+    bloquer_sur: "Bloquer cette personne ?"
+    bloque: "C'est fait : tu ne verras plus ce que cette personne écrit ici."
+    err_mots: "Un mot de ton texte n'est pas accepté ici. Reformule sans insulte ni menace."
     utile: Utile
     retour: ← Tous les sujets
     en_attente: En attente de validation par Impact
@@ -2205,7 +2215,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Ajouter à mon agenda", "google": "Google Agenda", "outlook": "Outlook", "ics": "Apple Calendrier et autres", "perso_titre": "Mon calendrier perso", "perso_texte": "Colle le lien secret de ton Google Agenda, Outlook ou iCloud : tes évènements perso s'ajoutent à l'agenda. Il reste privé.", "perso_champ": "Lien secret (iCal)", "perso_ajouter": "Ajouter", "perso": "Perso", "perso_invalide": "Ce lien n'est pas accepté : Google Agenda, Outlook ou iCloud seulement.", "perso_ok": "Calendrier perso relié.", "perso_retire": "Calendrier perso retiré.", "perso_erreur": "Ton calendrier perso ne répond pas."}
-assistant: {"label": "Assistant", "titre": "Pose ta question", "intro": "Scolarité, emploi du temps, stages, évènements : l'Assistant cherche la réponse pour toi dans les infos de l'école et d'Impact.", "ferme_titre": "Réservé aux élèves", "ferme_texte": "Connecte-toi avec ton compte Impact pour parler à l'Assistant.", "ferme_btn": "Me connecter", "ecole_texte": "L'Assistant lit des infos réservées aux élèves : confirme d'abord ton adresse mail d'école dans Mon profil.", "placeholder": "Écris ta question…", "envoyer": "Envoyer", "nouvelle": "Nouvelle conversation", "suggestions": ["C'est quand mon prochain cours ?", "Comment trouver un stage ?", "Quels évènements cette semaine ?", "Qui contacter à la scolarité ?"], "avertissement": "Réponses écrites par une IA (Claude) à partir des infos de l'école et d'Impact : elle peut se tromper, la scolarité fait foi. Tes messages ne sont pas gardés.", "moi": "Toi", "bot": "Assistant", "reflechit": "L'Assistant cherche…", "restant": "Encore %n% question(s) aujourd'hui.", "e_plafond": "Tu as posé toutes tes questions du jour. Reviens demain, ou écris à l'équipe avec la bulle « Une question ? ».", "e_config": "L'Assistant n'est pas encore prêt. Écris à l'équipe avec la bulle « Une question ? ».", "e_occupe": "L'Assistant est très demandé. Réessaie dans une minute.", "e_ia": "Ça n'a pas marché. Réessaie dans un instant.", "e_refus": "Je ne peux pas répondre à cette question. Écris à l'équipe avec la bulle « Une question ? ».", "bulle_lien": "Ou demande tout de suite à l'Assistant →", "equipe": "Écrire à l'équipe", "micro": "Parler", "ecoute": "Je t'écoute…", "fermer": "Fermer", "dicter": "Touche le micro du clavier pour dicter", "liens": "Liens (%n)"}
+assistant: {"label": "Assistant", "titre": "Pose ta question", "intro": "Scolarité, emploi du temps, stages, évènements : l'Assistant cherche la réponse pour toi dans les infos de l'école et d'Impact.", "ferme_titre": "Réservé aux élèves", "ferme_texte": "Connecte-toi avec ton compte Impact pour parler à l'Assistant.", "ferme_btn": "Me connecter", "ecole_texte": "L'Assistant lit des infos réservées aux élèves : confirme d'abord ton adresse mail d'école dans Mon profil.", "placeholder": "Écris ta question…", "envoyer": "Envoyer", "nouvelle": "Nouvelle conversation", "suggestions": ["C'est quand mon prochain cours ?", "Comment trouver un stage ?", "Quels évènements cette semaine ?", "Qui contacter à la scolarité ?"], "avertissement": "Réponses écrites par une IA (Claude) à partir des infos de l'école et d'Impact : elle peut se tromper, la scolarité fait foi. Tes messages ne sont pas gardés.", "moi": "Toi", "bot": "Assistant", "reflechit": "L'Assistant cherche…", "restant": "Encore %n% question(s) aujourd'hui.", "e_plafond": "Tu as posé toutes tes questions du jour. Reviens demain, ou écris à l'équipe avec la bulle « Une question ? ».", "e_config": "L'Assistant n'est pas encore prêt. Écris à l'équipe avec la bulle « Une question ? ».", "e_occupe": "L'Assistant est très demandé. Réessaie dans une minute.", "e_ia": "Ça n'a pas marché. Réessaie dans un instant.", "e_refus": "Je ne peux pas répondre à cette question. Écris à l'équipe avec la bulle « Une question ? ».", "bulle_lien": "Ou demande tout de suite à l'Assistant →", "equipe": "Écrire à l'équipe", "micro": "Parler", "ecoute": "Je t'écoute…", "fermer": "Fermer", "dicter": "Touche le micro du clavier pour dicter", "liens": "Liens (%n)", "acc_titre": "Avant ta première question", "acc_texte": "Pour te répondre, l'Assistant envoie ta question, la conversation en cours et ton emploi du temps des 14 prochains jours à Anthropic, l'entreprise américaine qui crée l'IA Claude. Ton nom et ton adresse mail ne sont pas joints.", "acc_oui": "J'accepte", "acc_non": "Non merci", "acc_refus": "D'accord, rien n'est envoyé. Tu peux changer d'avis quand tu veux.", "acc_retirer": "Retirer mon accord"}
 
 parcours:
   reserve_texte: "Confirme ton adresse @estp.fr pour réviser tes cours et faire les parcours. Les parcours entreprises restent ouverts à tous."
@@ -2442,6 +2452,10 @@ entraide:
   contacter: "Contacter"
   signaler: "Signaler"
   signale: "Merci, c'est noté."
+  bloquer: "Bloquer"
+  bloquer_sur: "Bloquer cette personne ?"
+  bloque: "C'est fait : tu ne verras plus ce que cette personne écrit ici."
+  err_mots: "Un mot de ton texte n'est pas accepté ici. Reformule sans insulte ni menace."
   retirer: "Retirer"
   confirmer: "Sûr ?"
   masque: "Masqué après signalements"

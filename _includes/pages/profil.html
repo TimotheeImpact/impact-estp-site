@@ -365,6 +365,8 @@
       <h2 class="mp-t" id="t-compte">{{ t.commun.reglages.compte }}</h2>
       <p class="mp-ligne"><span>{{ c.connecte_en_tant_que }}</span> <b id="c-qui"></b></p>
       <button type="button" class="mp-ligne mp-ligne-btn" id="mp-reglages"><span>{{ o.reglages }}</span><svg class="regl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      {%- comment -%} Personnes bloquées (SQL 50) : un nombre, jamais un nom (le forum est anonyme). {%- endcomment %}
+      <p class="mp-ligne" id="c-bloques" hidden><span>{{ c.bloques }} : <b id="c-bloques-n"></b></span> <button type="button" class="btn small" id="c-debloquer">{{ c.debloquer }}</button></p>
       <button type="button" class="btn small pi pi-sortir" id="c-deconnexion">{{ c.deconnexion }}</button>
     </section>
     <details class="compte-pli compte-bloc compte-ecole" id="ecole" hidden>

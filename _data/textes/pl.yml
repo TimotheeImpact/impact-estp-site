@@ -113,6 +113,10 @@ fil_reels:
   supprimer: Usuń
   signaler: Zgłoś
   signale: Zgłoszono
+  bloquer: "Zablokuj"
+  bloquer_sur: "Zablokować tę osobę?"
+  bloque: "Gotowe: nie zobaczysz już tu wpisów tej osoby."
+  err_mots: "Jedno ze słów w Twoim tekście jest tu niedozwolone. Napisz to bez obelg i gróźb."
   fermer: Zamknij
   erreur: Spróbuj ponownie później
 accueil:
@@ -752,6 +756,8 @@ compte:
   connexion_note: Zakładając konto, zgadzasz się, by stowarzyszenie Impact ESTP przechowywało twój e-mail i profil, jak opisano w <a href="%lien%">polityce prywatności</a>.
   connecte_en_tant_que: Zalogowano
   deconnexion: Wyloguj się
+  bloques: "Zablokowane osoby"
+  debloquer: "Odblokuj wszystkich"
   profil_titre: Twój profil
   profil_texte: Te dane widzisz tylko ty i zespół Impact. Nic nie jest publikowane na stronie bez twojej pisemnej zgody.
   prenom: Imię
@@ -1521,6 +1527,10 @@ forum:
     envoyer: Wyślij
     signaler: Zgłoś
     signale: Zgłoszono, dzięki
+    bloquer: "Zablokuj"
+    bloquer_sur: "Zablokować tę osobę?"
+    bloque: "Gotowe: nie zobaczysz już tu wpisów tej osoby."
+    err_mots: "Jedno ze słów w Twoim tekście jest tu niedozwolone. Napisz to bez obelg i gróźb."
     utile: Pomocne
     retour: "← Wszystkie tematy"
     en_attente: Czeka na sprawdzenie przez Impact
@@ -2495,7 +2505,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Dodaj do mojego kalendarza", "google": "Kalendarz Google", "outlook": "Outlook", "ics": "Kalendarz Apple i inne", "perso_titre": "Mój kalendarz prywatny", "perso_texte": "Wklej tajny link do Kalendarza Google, Outlooka lub iCloud: twoje prywatne wydarzenia dodadzą się do agendy. Pozostaje prywatny.", "perso_champ": "Tajny link (iCal)", "perso_ajouter": "Dodaj", "perso": "Prywatne", "perso_invalide": "Ten link nie jest akceptowany: tylko Kalendarz Google, Outlook lub iCloud.", "perso_ok": "Kalendarz prywatny połączony.", "perso_retire": "Kalendarz prywatny usunięty.", "perso_erreur": "Twój kalendarz prywatny nie odpowiada."}
-assistant: {"label": "Asystent", "titre": "Zadaj pytanie", "intro": "Studia, plan zajęć, praktyki, wydarzenia: Asystent szuka dla ciebie odpowiedzi w informacjach uczelni i Impact.", "ferme_titre": "Tylko dla studentów", "ferme_texte": "Zaloguj się na swoje konto Impact, aby porozmawiać z Asystentem.", "ferme_btn": "Zaloguj się", "ecole_texte": "Asystent czyta informacje przeznaczone dla studentów: najpierw potwierdź swój uczelniany adres e-mail w Moim profilu.", "placeholder": "Napisz swoje pytanie…", "envoyer": "Wyślij", "nouvelle": "Nowa rozmowa", "suggestions": ["Kiedy mam następne zajęcia?", "Jak znaleźć praktyki?", "Jakie wydarzenia są w tym tygodniu?", "Z kim się kontaktować w dziekanacie?"], "avertissement": "Odpowiedzi pisze AI (Claude) na podstawie informacji uczelni i Impact: może się mylić, ostatnie słowo należy do dziekanatu. Twoje wiadomości nie są przechowywane.", "moi": "Ty", "bot": "Asystent", "reflechit": "Asystent szuka…", "restant": "Zostało ci dziś %n% pytań.", "e_plafond": "Zadałeś już wszystkie dzisiejsze pytania. Wróć jutro albo napisz do zespołu przez dymek „Masz pytanie?”.", "e_config": "Asystent nie jest jeszcze gotowy. Napisz do zespołu przez dymek „Masz pytanie?”.", "e_occupe": "Asystent jest teraz bardzo zajęty. Spróbuj ponownie za minutę.", "e_ia": "Nie udało się. Spróbuj ponownie za chwilę.", "e_refus": "Nie mogę odpowiedzieć na to pytanie. Napisz do zespołu przez dymek „Masz pytanie?”.", "bulle_lien": "Albo zapytaj od razu Asystenta →", "equipe": "Napisz do zespołu", "micro": "Mów", "ecoute": "Słucham…", "fermer": "Zamknij", "dicter": "Dotknij mikrofonu na klawiaturze, aby dyktować", "liens": "Linki (%n)"}
+assistant: {"label": "Asystent", "titre": "Zadaj pytanie", "intro": "Studia, plan zajęć, praktyki, wydarzenia: Asystent szuka dla ciebie odpowiedzi w informacjach uczelni i Impact.", "ferme_titre": "Tylko dla studentów", "ferme_texte": "Zaloguj się na swoje konto Impact, aby porozmawiać z Asystentem.", "ferme_btn": "Zaloguj się", "ecole_texte": "Asystent czyta informacje przeznaczone dla studentów: najpierw potwierdź swój uczelniany adres e-mail w Moim profilu.", "placeholder": "Napisz swoje pytanie…", "envoyer": "Wyślij", "nouvelle": "Nowa rozmowa", "suggestions": ["Kiedy mam następne zajęcia?", "Jak znaleźć praktyki?", "Jakie wydarzenia są w tym tygodniu?", "Z kim się kontaktować w dziekanacie?"], "avertissement": "Odpowiedzi pisze AI (Claude) na podstawie informacji uczelni i Impact: może się mylić, ostatnie słowo należy do dziekanatu. Twoje wiadomości nie są przechowywane.", "moi": "Ty", "bot": "Asystent", "reflechit": "Asystent szuka…", "restant": "Zostało ci dziś %n% pytań.", "e_plafond": "Zadałeś już wszystkie dzisiejsze pytania. Wróć jutro albo napisz do zespołu przez dymek „Masz pytanie?”.", "e_config": "Asystent nie jest jeszcze gotowy. Napisz do zespołu przez dymek „Masz pytanie?”.", "e_occupe": "Asystent jest teraz bardzo zajęty. Spróbuj ponownie za minutę.", "e_ia": "Nie udało się. Spróbuj ponownie za chwilę.", "e_refus": "Nie mogę odpowiedzieć na to pytanie. Napisz do zespołu przez dymek „Masz pytanie?”.", "bulle_lien": "Albo zapytaj od razu Asystenta →", "equipe": "Napisz do zespołu", "micro": "Mów", "ecoute": "Słucham…", "fermer": "Zamknij", "dicter": "Dotknij mikrofonu na klawiaturze, aby dyktować", "liens": "Linki (%n)", "acc_titre": "Zanim zadasz pierwsze pytanie", "acc_texte": "Aby Ci odpowiedzieć, Asystent wysyła Twoje pytanie, bieżącą rozmowę i plan zajęć na najbliższe 14 dni do Anthropic, amerykańskiej firmy tworzącej AI Claude. Twoje imię, nazwisko i adres e-mail nie są dołączane.", "acc_oui": "Zgadzam się", "acc_non": "Nie, dziękuję", "acc_refus": "OK, nic nie jest wysyłane. Możesz zmienić zdanie w każdej chwili.", "acc_retirer": "Wycofaj zgodę"}
 
 parcours:
   reserve_texte: "Potwierdź swój adres @estp.fr, aby powtarzać kursy i przechodzić ścieżki. Ścieżki firm pozostają otwarte dla wszystkich."
@@ -2732,6 +2742,10 @@ entraide:
   contacter: "Kontakt"
   signaler: "Zgłoś"
   signale: "Dzięki, zapisane."
+  bloquer: "Zablokuj"
+  bloquer_sur: "Zablokować tę osobę?"
+  bloque: "Gotowe: nie zobaczysz już tu wpisów tej osoby."
+  err_mots: "Jedno ze słów w Twoim tekście jest tu niedozwolone. Napisz to bez obelg i gróźb."
   retirer: "Usuń"
   confirmer: "Na pewno?"
   masque: "Ukryte po zgłoszeniach"

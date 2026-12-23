@@ -557,6 +557,20 @@
     });
   };
 
+  /* ---------- Personnes bloquées (SQL 50) ---------- */
+  var chargerBlocages = function () {
+    sb.rpc('mes_blocages').then(function (r) {
+      var n = r.error ? 0 : Number(r.data) || 0;
+      $('c-bloques-n').textContent = String(n);
+      $('c-bloques').hidden = !n;
+    });
+  };
+  $('c-debloquer').addEventListener('click', function () {
+    var b = $('c-debloquer');
+    b.disabled = true;
+    sb.rpc('tout_debloquer').then(function () { b.disabled = false; chargerBlocages(); });
+  });
+
   /* ---------- Parrainage ---------- */
   var parrainage = function () {
     var bloc = $('c-parrain');
@@ -683,7 +697,7 @@
     utilisateur = session.user;
     $('c-qui').textContent = utilisateur.email || '';
     montrer('espace');
-    chargerProfil().then(function () { parrainage(); bienvenue(); chargerBadges(); ouvrirDepuisLien(); });
+    chargerProfil().then(function () { parrainage(); bienvenue(); chargerBadges(); chargerBlocages(); ouvrirDepuisLien(); });
     chargerCandidatures();
     chargerFavoris();
     chargerQuestions();

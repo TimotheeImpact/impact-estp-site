@@ -64,7 +64,7 @@
     });
     return f;
   };
-  var erreurDe = function (err) { return /trop de messages/.test((err && err.message) || '') ? txt('trop') : txt('erreur'); };
+  var erreurDe = function (err) { var m = (err && err.message) || ''; return /trop de messages/.test(m) ? txt('trop') : /mots refuses/.test(m) ? txt('err_mots') : txt('erreur'); };
 
   /* ---------- Accès : élève connecté seulement ---------- */
   var params = new URLSearchParams(window.location.search);
@@ -173,6 +173,22 @@
     return b;
   };
 
+  // Bloquer l'auteur (SQL 50) : la base le retrouve seule, le forum reste anonyme. Deux appuis pour confirmer.
+  var boutonBloquer = function (type, id, apres) {
+    var b = el('button', 'lien-btn forum-bloquer', txt('bloquer'));
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = txt('bloquer_sur'); return; }
+      b.disabled = true;
+      sb.rpc('bloquer_auteur', { p_type: type, p_id: id }).then(function (r) {
+        if (r.error) { b.disabled = false; message($('f-msg'), txt('erreur'), 'erreur'); return; }
+        message($('f-msg'), txt('bloque'), 'ok');
+        apres();
+      });
+    });
+    return b;
+  };
+
   var chargerSujet = function (id) {
     var zone = $('f-sujet');
     while (zone.firstChild) zone.removeChild(zone.firstChild);
@@ -199,7 +215,12 @@
       var corps = el('div', 'forum-texte');
       corps.appendChild(paragraphes(s.texte));
       tete.appendChild(corps);
-      if (!s.est_moi) tete.appendChild(boutonSignaler('sujet', s.id));
+      if (!s.est_moi) {
+        var actS = el('div', 'forum-actions');
+        actS.appendChild(boutonSignaler('sujet', s.id));
+        actS.appendChild(boutonBloquer('sujet', s.id, function () { allerA(null); }));
+        tete.appendChild(actS);
+      }
       zone.appendChild(tete);
 
       if (s.reponse_pro) {
@@ -238,7 +259,10 @@
           });
         });
         act.appendChild(u);
-        if (!x.est_moi) act.appendChild(boutonSignaler('reponse', x.id));
+        if (!x.est_moi) {
+          act.appendChild(boutonSignaler('reponse', x.id));
+          act.appendChild(boutonBloquer('reponse', x.id, function () { chargerSujet(s.id); }));
+        }
         li.appendChild(act);
         ol.appendChild(li);
       });

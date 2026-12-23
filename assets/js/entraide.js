@@ -127,12 +127,15 @@
     return '';
   };
 
+  // Filtre de mots de la base (SQL 50).
+  var motRefuse = function (e) { return !!e && /mots refuses/.test(e.message || ''); };
+
   /* ---------- Boutons communs ---------- */
-  var boutonConfirme = function (cls, texte, action) {
+  var boutonConfirme = function (cls, texte, action, question) {
     var b = el('button', 'ae-petit-btn ' + cls, texte);
     b.type = 'button';
     b.addEventListener('click', function () {
-      if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = txt('confirmer'); return; }
+      if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = question || txt('confirmer'); return; }
       b.disabled = true;
       action().catch(function () { b.disabled = false; message(txt('erreur'), 'erreur'); });
     });
@@ -143,12 +146,21 @@
     p.appendChild(el('span', 'ed-auteur', [x.auteur, depuis(x.cree_le)].filter(Boolean).join(' · ')));
     if (x.masque) p.appendChild(el('span', 'tag ed-masque', txt('masque')));
     if (x.mien) p.appendChild(boutonConfirme('pi pi-corbeille', txt('retirer'), retirer));
-    else p.appendChild(boutonConfirme('pi pi-drapeau ed-signaler', txt('signaler'), function () {
-      return rpc('entraide_signaler', { p_cible: cible, p_id: Number(x.id) }).then(function () {
-        message(txt('signale'));
-        if (cible === 'logement') chargerLog(); else chargerFic();
-      });
-    }));
+    else {
+      p.appendChild(boutonConfirme('pi pi-drapeau ed-signaler', txt('signaler'), function () {
+        return rpc('entraide_signaler', { p_cible: cible, p_id: Number(x.id) }).then(function () {
+          message(txt('signale'));
+          if (cible === 'logement') chargerLog(); else chargerFic();
+        });
+      }));
+      // Bloquer la personne (SQL 50) : ses annonces et ses documents disparaissent pour moi.
+      p.appendChild(boutonConfirme('pi pi-bloquer ed-signaler', txt('bloquer'), function () {
+        return rpc('bloquer_auteur', { p_type: cible, p_id: Number(x.id) }).then(function () {
+          message(txt('bloque'));
+          chargerLog(); chargerFic();
+        });
+      }, txt('bloquer_sur')));
+    }
     return p;
   };
 
@@ -455,7 +467,7 @@
       message(txt('ok_log'));
       return chargerLog();
     }).catch(function (e) {
-      msgDlg('ed-l-msg', e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_log') : txt('erreur'), 'erreur');
+      msgDlg('ed-l-msg', motRefuse(e) ? txt('err_mots') : e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_log') : txt('erreur'), 'erreur');
     }).then(function () { b.disabled = false; });
   });
 
@@ -468,7 +480,7 @@
     $('ed-d-nom').focus();
   };
   var creerDossier = function (parent, nom) { return rpc('entraide_dossier_creer', { p_parent: parent || null, p_nom: nom }); };
-  var erreurDossier = function (e) { return e && /limite/.test(e.message) ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'); };
+  var erreurDossier = function (e) { return motRefuse(e) ? txt('err_mots') : e && /limite/.test(e.message) ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'); };
   $('ed-form-dos').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var nom = $('ed-d-nom').value.trim();
@@ -590,7 +602,7 @@
       message((fini === 1 ? txt('ok_fic') : txt('ok_fics').replace('%n', fini)) + (refuses ? ' ' + txt('err_certains').replace('%n', refuses) : ''), refuses ? 'erreur' : '');
       return chargerFic().then(function () { aller(cible, true); });
     }).catch(function (e) {
-      msgDlg('ed-f-msg', e && e.fichier ? txt('err_fichier') : e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'), 'erreur');
+      msgDlg('ed-f-msg', motRefuse(e) ? txt('err_mots') : e && e.fichier ? txt('err_fichier') : e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'), 'erreur');
       if (fini || cible) chargerFic();
     }).then(function () { b.disabled = false; });
   });

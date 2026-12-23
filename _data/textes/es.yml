@@ -113,6 +113,10 @@ fil_reels:
   supprimer: Eliminar
   signaler: Denunciar
   signale: Denunciado
+  bloquer: "Bloquear"
+  bloquer_sur: "¿Bloquear a esta persona?"
+  bloque: "Hecho: ya no verás lo que esta persona escriba aquí."
+  err_mots: "Una palabra de tu texto no se admite aquí. Reescríbelo sin insultos ni amenazas."
   fermer: Cerrar
   erreur: Inténtalo más tarde
 accueil:
@@ -752,6 +756,8 @@ compte:
   connexion_note: Al crear una cuenta, aceptas que la asociación Impact ESTP conserve tu correo y tu perfil, como se explica en la <a href="%lien%">política de privacidad</a>.
   connecte_en_tant_que: Sesión iniciada
   deconnexion: Cerrar sesión
+  bloques: "Personas bloqueadas"
+  debloquer: "Desbloquear a todas"
   profil_titre: Tu perfil
   profil_texte: Solo tú y el equipo de Impact veis estos datos. No se publica nada en la web sin tu acuerdo por escrito.
   prenom: Nombre
@@ -1521,6 +1527,10 @@ forum:
     envoyer: Enviar
     signaler: Denunciar
     signale: Denunciado, gracias
+    bloquer: "Bloquear"
+    bloquer_sur: "¿Bloquear a esta persona?"
+    bloque: "Hecho: ya no verás lo que esta persona escriba aquí."
+    err_mots: "Una palabra de tu texto no se admite aquí. Reescríbelo sin insultos ni amenazas."
     utile: Útil
     retour: "← Todos los temas"
     en_attente: Pendiente de revisión por Impact
@@ -2495,7 +2505,7 @@ reserve_estp:
 
 # Agenda : ajouter un évènement à son calendrier, calendrier perso (17 déc. 2026) : assets/js/billets.js, assets/js/agenda.js
 calendrier: {"ajouter": "Añadir a mi calendario", "google": "Google Calendar", "outlook": "Outlook", "ics": "Calendario de Apple y otros", "perso_titre": "Mi calendario personal", "perso_texte": "Pega el enlace secreto de tu Google Calendar, Outlook o iCloud: tus eventos personales se añaden a la agenda. Sigue siendo privado.", "perso_champ": "Enlace secreto (iCal)", "perso_ajouter": "Añadir", "perso": "Personal", "perso_invalide": "Este enlace no se acepta: solo Google Calendar, Outlook o iCloud.", "perso_ok": "Calendario personal conectado.", "perso_retire": "Calendario personal eliminado.", "perso_erreur": "Tu calendario personal no responde."}
-assistant: {"label": "Asistente", "titre": "Haz tu pregunta", "intro": "Estudios, horario, prácticas, eventos: el Asistente busca la respuesta por ti en la información de la escuela y de Impact.", "ferme_titre": "Solo para estudiantes", "ferme_texte": "Inicia sesión con tu cuenta Impact para hablar con el Asistente.", "ferme_btn": "Iniciar sesión", "ecole_texte": "El Asistente lee información reservada a los estudiantes: primero confirma tu correo de la escuela en Mi perfil.", "placeholder": "Escribe tu pregunta…", "envoyer": "Enviar", "nouvelle": "Nueva conversación", "suggestions": ["¿Cuándo es mi próxima clase?", "¿Cómo encuentro unas prácticas?", "¿Qué eventos hay esta semana?", "¿A quién contacto en secretaría?"], "avertissement": "Respuestas escritas por una IA (Claude) a partir de la información de la escuela y de Impact: puede equivocarse, la secretaría tiene la última palabra. Tus mensajes no se guardan.", "moi": "Tú", "bot": "Asistente", "reflechit": "El Asistente está buscando…", "restant": "Te quedan %n% pregunta(s) hoy.", "e_plafond": "Ya hiciste todas tus preguntas de hoy. Vuelve mañana o escribe al equipo con la burbuja «¿Una pregunta?».", "e_config": "El Asistente aún no está listo. Escribe al equipo con la burbuja «¿Una pregunta?».", "e_occupe": "El Asistente está muy solicitado. Inténtalo de nuevo en un minuto.", "e_ia": "No ha funcionado. Inténtalo de nuevo en un momento.", "e_refus": "No puedo responder a esa pregunta. Escribe al equipo con la burbuja «¿Una pregunta?».", "bulle_lien": "O pregunta ahora mismo al Asistente →", "equipe": "Escribir al equipo", "micro": "Hablar", "ecoute": "Te escucho…", "fermer": "Cerrar", "dicter": "Toca el micrófono del teclado para dictar", "liens": "Enlaces (%n)"}
+assistant: {"label": "Asistente", "titre": "Haz tu pregunta", "intro": "Estudios, horario, prácticas, eventos: el Asistente busca la respuesta por ti en la información de la escuela y de Impact.", "ferme_titre": "Solo para estudiantes", "ferme_texte": "Inicia sesión con tu cuenta Impact para hablar con el Asistente.", "ferme_btn": "Iniciar sesión", "ecole_texte": "El Asistente lee información reservada a los estudiantes: primero confirma tu correo de la escuela en Mi perfil.", "placeholder": "Escribe tu pregunta…", "envoyer": "Enviar", "nouvelle": "Nueva conversación", "suggestions": ["¿Cuándo es mi próxima clase?", "¿Cómo encuentro unas prácticas?", "¿Qué eventos hay esta semana?", "¿A quién contacto en secretaría?"], "avertissement": "Respuestas escritas por una IA (Claude) a partir de la información de la escuela y de Impact: puede equivocarse, la secretaría tiene la última palabra. Tus mensajes no se guardan.", "moi": "Tú", "bot": "Asistente", "reflechit": "El Asistente está buscando…", "restant": "Te quedan %n% pregunta(s) hoy.", "e_plafond": "Ya hiciste todas tus preguntas de hoy. Vuelve mañana o escribe al equipo con la burbuja «¿Una pregunta?».", "e_config": "El Asistente aún no está listo. Escribe al equipo con la burbuja «¿Una pregunta?».", "e_occupe": "El Asistente está muy solicitado. Inténtalo de nuevo en un minuto.", "e_ia": "No ha funcionado. Inténtalo de nuevo en un momento.", "e_refus": "No puedo responder a esa pregunta. Escribe al equipo con la burbuja «¿Una pregunta?».", "bulle_lien": "O pregunta ahora mismo al Asistente →", "equipe": "Escribir al equipo", "micro": "Hablar", "ecoute": "Te escucho…", "fermer": "Cerrar", "dicter": "Toca el micrófono del teclado para dictar", "liens": "Enlaces (%n)", "acc_titre": "Antes de tu primera pregunta", "acc_texte": "Para responderte, el Asistente envía tu pregunta, la conversación en curso y tu horario de los próximos 14 días a Anthropic, la empresa estadounidense que crea la IA Claude. Tu nombre y tu correo no se adjuntan.", "acc_oui": "Acepto", "acc_non": "No, gracias", "acc_refus": "De acuerdo, no se envía nada. Puedes cambiar de opinión cuando quieras.", "acc_retirer": "Retirar mi consentimiento"}
 
 parcours:
   reserve_texte: "Confirma tu dirección @estp.fr para repasar tus cursos y hacer los recorridos. Los recorridos de empresas siguen abiertos a todos."
@@ -2732,6 +2742,10 @@ entraide:
   contacter: "Contactar"
   signaler: "Denunciar"
   signale: "Gracias, anotado."
+  bloquer: "Bloquear"
+  bloquer_sur: "¿Bloquear a esta persona?"
+  bloque: "Hecho: ya no verás lo que esta persona escriba aquí."
+  err_mots: "Una palabra de tu texto no se admite aquí. Reescríbelo sin insultos ni amenazas."
   retirer: "Quitar"
   confirmer: "¿Seguro?"
   masque: "Oculto tras denuncias"
