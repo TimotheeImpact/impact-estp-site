@@ -80,8 +80,11 @@
       var miennes = assos.filter(function (a) { return suivies[a.id]; });
       miennes.forEach(function (a) {
         var ligne = el('li');
-        var lien = el('a', 'assos-chip', a.nom);
-        lien.href = bloc.getAttribute('data-fiche') + '?id=' + encodeURIComponent(a.id);
+        var lien = $('as-fiche').cloneNode(false);
+        lien.removeAttribute('id');
+        lien.hidden = false;
+        lien.textContent = a.nom;
+        lien.search = '?id=' + encodeURIComponent(a.id);
         ligne.appendChild(lien);
         ul.appendChild(ligne);
       });

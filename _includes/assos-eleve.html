@@ -6,13 +6,14 @@
 {%- assign _ta = site.data.textes[page.lang] | default: site.data.textes.fr -%}
 {%- assign as = _ta.assos -%}
 {%- assign _p_as = page.prefixe | default: "" -%}
-<details class="compte-pli compte-bloc compte-assos" id="assos" data-fiche="{{ _p_as | append: '/assos/fiche/' | relative_url }}"{% if include.profil %} open{% endif %} hidden>
+<details class="compte-pli compte-bloc compte-assos" id="assos"{% if include.profil %} open{% endif %} hidden>
   <summary><span class="compte-pli-t"><h2 class="compte-bloc-t" id="t-assos">{{ as.titre }}</h2></span><span class="compte-bloc-n" id="as-n">0</span><span class="fold-arrow" aria-hidden="true"></span></summary>
   <div class="compte-bloc-corps">
     <script type="application/json" id="assos-textes">{{ as.js | jsonify }}</script>
     <ul class="assos-liste" id="as-liste" aria-labelledby="t-assos"></ul>
     <p class="compte-aide" id="as-vide" hidden>{% if include.profil %}{{ _ta.compte.onglets.aucune_asso }}{% else %}{{ as.vide }}{% endif %}</p>
     {%- if include.profil %}
+    <a class="assos-chip" id="as-fiche" href="{{ _p_as | append: '/assos/fiche/' | relative_url }}" hidden></a>
     <p class="mp-assos-btn"><a class="btn small pi pi-plus" href="{{ _p_as | append: '/assos/' | relative_url }}">{{ _ta.compte.onglets.choisir_assos }}</a></p>
     {%- endif %}
 
