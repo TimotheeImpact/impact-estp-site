@@ -2524,6 +2524,17 @@ calendrier: {"ajouter": "Takvimime ekle", "google": "Google Takvim", "outlook": 
 assistant: {"label": "Asistan", "titre": "Sorunu sor", "intro": "Eğitim, ders programı, stajlar, etkinlikler: Asistan cevabı senin için okulun ve Impact'in bilgilerinde arar.", "ferme_titre": "Sadece öğrenciler için", "ferme_texte": "Asistanla konuşmak için Impact hesabınla giriş yap.", "ferme_btn": "Giriş yap", "ecole_texte": "Asistan öğrencilere ayrılmış bilgileri okur: önce Profilim'de okul e-posta adresini onayla.", "placeholder": "Sorunu yaz…", "envoyer": "Gönder", "nouvelle": "Yeni sohbet", "suggestions": ["Bir sonraki dersim ne zaman?", "Nasıl staj bulurum?", "Bu hafta hangi etkinlikler var?", "Öğrenci işlerinde kime ulaşmalıyım?"], "avertissement": "Cevaplar okulun ve Impact'in bilgilerine dayanarak bir yapay zekâ (Claude) tarafından yazılır: hata yapabilir, son söz öğrenci işlerinindir. Mesajların saklanmaz.", "moi": "Sen", "bot": "Asistan", "reflechit": "Asistan arıyor…", "restant": "Bugün %n% soru hakkın kaldı.", "e_plafond": "Bugünkü tüm sorularını sordun. Yarın tekrar gel ya da «Bir sorun mu var?» balonuyla ekibe yaz.", "e_config": "Asistan henüz hazır değil. «Bir sorun mu var?» balonuyla ekibe yaz.", "e_occupe": "Asistan şu an çok yoğun. Bir dakika sonra tekrar dene.", "e_ia": "Olmadı. Birazdan tekrar dene.", "e_refus": "Bu soruya cevap veremem. «Bir sorun mu var?» balonuyla ekibe yaz.", "bulle_lien": "Ya da hemen Asistana sor →", "equipe": "Ekibe yaz", "micro": "Konuş", "ecoute": "Dinliyorum…", "fermer": "Kapat", "dicter": "Dikte için klavyedeki mikrofona dokun", "liens": "Bağlantılar (%n)", "acc_oui": "Kabul ediyorum", "acc_retirer": "Onayımı geri çek", "acc_avant": "Kabul ediyorum: ", "acc_lien": "gizlilik politikası", "acc_apres": ". Sorularımı Anthropic'in yapay zekâsı Claude işler."}
 
 parcours:
+  puce_matieres: "Derslerim"
+  puce_entreprises: "Şirketler"
+  du_jour: "Bugün, 5 dakika"
+  du_jour_fait: "Bugünlük tamam"
+  encore: "Bir tane daha"
+  raison_partiel: "Sınav: {d}"
+  raison_cours: "Sonraki ders: {d}"
+  n_sur: "{n}/{t}"
+  a_commencer: "başlanmadı"
+  fini: "bitti"
+  prepa_partiel: "Sınav için"
   reserve_texte: "Derslerini tekrar etmek ve yolları tamamlamak için @estp.fr adresini doğrula. Şirket yolları herkese açık kalır."
   titre: "Yollar"
   jeux: "Oyunlar"

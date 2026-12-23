@@ -2251,6 +2251,17 @@ calendrier: {"ajouter": "Zu meinem Kalender hinzufügen", "google": "Google Kale
 assistant: {"label": "Assistent", "titre": "Stell deine Frage", "intro": "Studium, Stundenplan, Praktika, Veranstaltungen: Der Assistent sucht die Antwort für dich in den Infos der Hochschule und von Impact.", "ferme_titre": "Nur für Studierende", "ferme_texte": "Melde dich mit deinem Impact-Konto an, um mit dem Assistenten zu sprechen.", "ferme_btn": "Anmelden", "ecole_texte": "Der Assistent liest Infos, die Studierenden vorbehalten sind: Bestätige zuerst deine Hochschul-E-Mail in Mein Profil.", "placeholder": "Schreib deine Frage…", "envoyer": "Senden", "nouvelle": "Neues Gespräch", "suggestions": ["Wann ist mein nächster Kurs?", "Wie finde ich ein Praktikum?", "Welche Veranstaltungen gibt es diese Woche?", "Wen kontaktiere ich im Studierendensekretariat?"], "avertissement": "Antworten von einer KI (Claude) auf Grundlage der Infos der Hochschule und von Impact: Sie kann sich irren, maßgeblich ist das Studierendensekretariat. Deine Nachrichten werden nicht gespeichert.", "moi": "Du", "bot": "Assistent", "reflechit": "Der Assistent sucht…", "restant": "Heute noch %n% Frage(n).", "e_plafond": "Du hast alle Fragen für heute gestellt. Komm morgen wieder oder schreib dem Team über die Blase „Eine Frage?“.", "e_config": "Der Assistent ist noch nicht bereit. Schreib dem Team über die Blase „Eine Frage?“.", "e_occupe": "Der Assistent ist stark gefragt. Versuch es in einer Minute noch einmal.", "e_ia": "Das hat nicht geklappt. Versuch es gleich noch einmal.", "e_refus": "Darauf kann ich nicht antworten. Schreib dem Team über die Blase „Eine Frage?“.", "bulle_lien": "Oder frag gleich den Assistenten →", "equipe": "Dem Team schreiben", "micro": "Sprechen", "ecoute": "Ich höre zu…", "fermer": "Schließen", "dicter": "Tippe auf das Mikrofon der Tastatur zum Diktieren", "liens": "Links (%n)", "acc_oui": "Ich stimme zu", "acc_retirer": "Einwilligung widerrufen", "acc_avant": "Ich akzeptiere die ", "acc_lien": "Datenschutzerklärung", "acc_apres": ": Meine Fragen werden von Claude, der KI von Anthropic, verarbeitet."}
 
 parcours:
+  puce_matieres: "Meine Fächer"
+  puce_entreprises: "Unternehmen"
+  du_jour: "Heute, 5 Minuten"
+  du_jour_fait: "Für heute geschafft"
+  encore: "Noch eine"
+  raison_partiel: "Prüfung: {d}"
+  raison_cours: "Nächster Kurs: {d}"
+  n_sur: "{n} von {t}"
+  a_commencer: "noch offen"
+  fini: "fertig"
+  prepa_partiel: "Für die Prüfung"
   reserve_texte: "Bestätige deine @estp.fr-Adresse, um deine Kurse zu wiederholen und die Lernpfade zu machen. Die Unternehmenspfade bleiben für alle offen."
   titre: "Lernpfade"
   jeux: "Spiele"

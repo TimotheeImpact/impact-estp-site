@@ -2524,6 +2524,17 @@ calendrier: {"ajouter": "Añadir a mi calendario", "google": "Google Calendar", 
 assistant: {"label": "Asistente", "titre": "Haz tu pregunta", "intro": "Estudios, horario, prácticas, eventos: el Asistente busca la respuesta por ti en la información de la escuela y de Impact.", "ferme_titre": "Solo para estudiantes", "ferme_texte": "Inicia sesión con tu cuenta Impact para hablar con el Asistente.", "ferme_btn": "Iniciar sesión", "ecole_texte": "El Asistente lee información reservada a los estudiantes: primero confirma tu correo de la escuela en Mi perfil.", "placeholder": "Escribe tu pregunta…", "envoyer": "Enviar", "nouvelle": "Nueva conversación", "suggestions": ["¿Cuándo es mi próxima clase?", "¿Cómo encuentro unas prácticas?", "¿Qué eventos hay esta semana?", "¿A quién contacto en secretaría?"], "avertissement": "Respuestas escritas por una IA (Claude) a partir de la información de la escuela y de Impact: puede equivocarse, la secretaría tiene la última palabra. Tus mensajes no se guardan.", "moi": "Tú", "bot": "Asistente", "reflechit": "El Asistente está buscando…", "restant": "Te quedan %n% pregunta(s) hoy.", "e_plafond": "Ya hiciste todas tus preguntas de hoy. Vuelve mañana o escribe al equipo con la burbuja «¿Una pregunta?».", "e_config": "El Asistente aún no está listo. Escribe al equipo con la burbuja «¿Una pregunta?».", "e_occupe": "El Asistente está muy solicitado. Inténtalo de nuevo en un minuto.", "e_ia": "No ha funcionado. Inténtalo de nuevo en un momento.", "e_refus": "No puedo responder a esa pregunta. Escribe al equipo con la burbuja «¿Una pregunta?».", "bulle_lien": "O pregunta ahora mismo al Asistente →", "equipe": "Escribir al equipo", "micro": "Hablar", "ecoute": "Te escucho…", "fermer": "Cerrar", "dicter": "Toca el micrófono del teclado para dictar", "liens": "Enlaces (%n)", "acc_oui": "Acepto", "acc_retirer": "Retirar mi consentimiento", "acc_avant": "Acepto la ", "acc_lien": "política de privacidad", "acc_apres": ": mis preguntas las trata Claude, la IA de Anthropic."}
 
 parcours:
+  puce_matieres: "Mis asignaturas"
+  puce_entreprises: "Empresas"
+  du_jour: "Hoy, 5 minutos"
+  du_jour_fait: "Hecho por hoy"
+  encore: "Una más"
+  raison_partiel: "Examen: {d}"
+  raison_cours: "Próxima clase: {d}"
+  n_sur: "{n} de {t}"
+  a_commencer: "por empezar"
+  fini: "terminado"
+  prepa_partiel: "Para el examen"
   reserve_texte: "Confirma tu dirección @estp.fr para repasar tus cursos y hacer los recorridos. Los recorridos de empresas siguen abiertos a todos."
   titre: "Rutas"
   jeux: "Juegos"

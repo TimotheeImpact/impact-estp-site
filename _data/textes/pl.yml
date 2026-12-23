@@ -2524,6 +2524,17 @@ calendrier: {"ajouter": "Dodaj do mojego kalendarza", "google": "Kalendarz Googl
 assistant: {"label": "Asystent", "titre": "Zadaj pytanie", "intro": "Studia, plan zajęć, praktyki, wydarzenia: Asystent szuka dla ciebie odpowiedzi w informacjach uczelni i Impact.", "ferme_titre": "Tylko dla studentów", "ferme_texte": "Zaloguj się na swoje konto Impact, aby porozmawiać z Asystentem.", "ferme_btn": "Zaloguj się", "ecole_texte": "Asystent czyta informacje przeznaczone dla studentów: najpierw potwierdź swój uczelniany adres e-mail w Moim profilu.", "placeholder": "Napisz swoje pytanie…", "envoyer": "Wyślij", "nouvelle": "Nowa rozmowa", "suggestions": ["Kiedy mam następne zajęcia?", "Jak znaleźć praktyki?", "Jakie wydarzenia są w tym tygodniu?", "Z kim się kontaktować w dziekanacie?"], "avertissement": "Odpowiedzi pisze AI (Claude) na podstawie informacji uczelni i Impact: może się mylić, ostatnie słowo należy do dziekanatu. Twoje wiadomości nie są przechowywane.", "moi": "Ty", "bot": "Asystent", "reflechit": "Asystent szuka…", "restant": "Zostało ci dziś %n% pytań.", "e_plafond": "Zadałeś już wszystkie dzisiejsze pytania. Wróć jutro albo napisz do zespołu przez dymek „Masz pytanie?”.", "e_config": "Asystent nie jest jeszcze gotowy. Napisz do zespołu przez dymek „Masz pytanie?”.", "e_occupe": "Asystent jest teraz bardzo zajęty. Spróbuj ponownie za minutę.", "e_ia": "Nie udało się. Spróbuj ponownie za chwilę.", "e_refus": "Nie mogę odpowiedzieć na to pytanie. Napisz do zespołu przez dymek „Masz pytanie?”.", "bulle_lien": "Albo zapytaj od razu Asystenta →", "equipe": "Napisz do zespołu", "micro": "Mów", "ecoute": "Słucham…", "fermer": "Zamknij", "dicter": "Dotknij mikrofonu na klawiaturze, aby dyktować", "liens": "Linki (%n)", "acc_oui": "Zgadzam się", "acc_retirer": "Wycofaj zgodę", "acc_avant": "Akceptuję ", "acc_lien": "politykę prywatności", "acc_apres": ": moje pytania przetwarza Claude, AI firmy Anthropic."}
 
 parcours:
+  puce_matieres: "Moje przedmioty"
+  puce_entreprises: "Firmy"
+  du_jour: "Dziś, 5 minut"
+  du_jour_fait: "Na dziś gotowe"
+  encore: "Jeszcze jedna"
+  raison_partiel: "Egzamin: {d}"
+  raison_cours: "Następne zajęcia: {d}"
+  n_sur: "{n} z {t}"
+  a_commencer: "do rozpoczęcia"
+  fini: "gotowe"
+  prepa_partiel: "Do egzaminu"
   reserve_texte: "Potwierdź swój adres @estp.fr, aby powtarzać kursy i przechodzić ścieżki. Ścieżki firm pozostają otwarte dla wszystkich."
   titre: "Ścieżki"
   jeux: "Gry"
