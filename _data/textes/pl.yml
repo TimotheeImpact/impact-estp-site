@@ -878,6 +878,10 @@ compte:
     trop_de_demandes: Za dużo żądań naraz. Poczekaj minutę i spróbuj ponownie.
     erreur_envoi: Nie udało się wysłać linku. Sprawdź adres i spróbuj ponownie.
     lien_envoye: 'Mail wysłany na %mail%. W Outlooku ESTP może to potrwać do 5 min: zajrzyj też do „Inne” i do spamu. Użyj najnowszego maila.'
+    connexion_code: "Bez hasła: wpisz e-mail, dostaniesz kod, wpiszesz go tutaj i jesteś zalogowany. Jeśli nie masz jeszcze konta, zostanie utworzone automatycznie."
+    recevoir_code: "Wyślij mi kod"
+    code_recu: "Kod z e-maila"
+    code_envoye: "Kod wysłany na %mail%. W Outlooku ESTP może to potrwać do 5 min: zajrzyj też do „Inne” i do spamu. Użyj najnowszego maila."
     renvoyer_dans: 'Wyślij ponownie za %s s'
     code_faux: Ten kod nie działa lub wygasł. Sprawdź adres e-mail albo poproś o nowy link.
     code_court: Wpisz 6-cyfrowy kod z e-maila.

@@ -878,6 +878,10 @@ compte:
     trop_de_demandes: Demasiadas solicitudes a la vez. Espera un minuto y vuelve a intentarlo.
     erreur_envoi: No se ha podido enviar el enlace. Comprueba tu dirección y vuelve a intentarlo.
     lien_envoye: 'Correo enviado a %mail%. Con Outlook de la ESTP puede tardar hasta 5 min: mira también en «Otros» y en no deseado. Usa el último correo.'
+    connexion_code: "Sin contraseña: introduce tu correo, recibes un código, lo escribes aquí y ya has entrado. Si aún no tienes cuenta, se crea automáticamente."
+    recevoir_code: "Recibir mi código"
+    code_recu: "El código del correo"
+    code_envoye: "Código enviado a %mail%. Con Outlook de la ESTP puede tardar hasta 5 min: mira también en «Otros» y en no deseado. Usa el último correo."
     renvoyer_dans: 'Reenviar en %s s'
     code_faux: Este código no funciona o ha caducado. Comprueba el correo o pide un enlace nuevo.
     code_court: Introduce el código de 6 cifras del correo.

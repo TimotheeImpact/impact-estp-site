@@ -19,7 +19,8 @@
   // (sur le site, tout reste fermé à l'arrivée).
   var premiere = document.querySelector('main details.fold');
   var agendaEnTete = document.querySelector('.evts-agenda') && racine.classList.contains('a-compte');
-  if (premiere && !window.location.hash && !agendaEnTete) premiere.open = true;
+  // Sauf « Rejoins le vivier » : sur la page des offres, elle reste repliée (Timo, 23 déc. 2026).
+  if (premiere && premiere.id !== 'vivier' && !window.location.hash && !agendaEnTete) premiere.open = true;
 
   var dernier = window.scrollY, attente = false;
   window.addEventListener('scroll', function () {

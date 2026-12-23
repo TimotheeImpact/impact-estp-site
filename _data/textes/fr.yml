@@ -806,6 +806,10 @@ compte:
     trop_de_demandes: Trop de demandes d'un coup. Attends une minute et réessaie.
     erreur_envoi: Le lien n'a pas pu être envoyé. Vérifie ton adresse et réessaie.
     lien_envoye: "Mail envoyé à %mail%. Avec Outlook ESTP, compte jusqu'à 5 min : regarde aussi dans « Autres » et les indésirables. Prends le dernier mail reçu."
+    connexion_code: "Pas de mot de passe : indique ton e-mail, tu reçois un code, tu le recopies ici, tu es connecté. Si tu n'as pas encore de compte, il se crée tout seul."
+    recevoir_code: "Recevoir mon code"
+    code_recu: "Le code reçu dans le mail"
+    code_envoye: "Code envoyé à %mail%. Avec Outlook ESTP, compte jusqu'à 5 min : regarde aussi dans « Autres » et les indésirables. Prends le dernier mail reçu."
     renvoyer_dans: "Renvoyer dans %s s"
     code_faux: "Ce code ne marche pas ou a expiré. Vérifie l'adresse mail, ou demande un nouveau lien."
     code_court: "Saisis le code à 6 chiffres du mail."

@@ -2449,3 +2449,21 @@ html[lang="hi"] body, html[lang="hi"] body * { letter-spacing: normal !important
 .co-passe { display: flex; flex-direction: column; padding: 8px 12px; border-left: 3px solid var(--leaf); border-radius: 10px; background: var(--leaf-tint); }
 .co-passe-n { font-weight: 700; }
 .co-passe-d { font-size: .82rem; color: var(--ink-soft); }
+
+/* Appli sur tablette (iPad, 700 px et plus) : la bande devient un sélecteur centré sur la ligne du logo, et rien ne s'étire
+   sur toute la largeur (Timo, 23 déc. 2026). Le téléphone et le site web ne changent pas. */
+@media (min-width: 700px) {
+  .en-appli .top { padding-top: env(safe-area-inset-top); }
+  .en-appli .bande { position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%); display: grid; align-items: center; height: 60px; margin: 0; padding: 0; background: none; }
+  .en-appli .bande-in { gap: 2px; height: auto; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .en-appli .top .bande a { flex: none; box-sizing: border-box; min-width: 158px; height: 38px; padding: 0 18px; border-radius: 999px; color: var(--ink-soft); }
+  .en-appli .top .bande a.actif { background: var(--cta-bg); color: var(--cta-fg); }
+  .en-appli .top .wrap { min-height: 60px; box-sizing: border-box; }
+  .en-appli main { box-sizing: border-box; max-width: 1000px; margin-inline: auto; }
+  .en-appli .barre-appli { padding-inline: max(4px, calc(50% - 330px)); }
+  .en-appli .stories-appli { justify-content: center; }
+  .en-appli .reels-rang { grid-template-columns: repeat(3, minmax(0, 190px)); }
+  .en-appli .reels-haut .reels-tete { text-align: center; }
+  .en-appli .hero-side { width: 100%; max-width: 620px; justify-self: center; }
+  .en-appli .assistant:not(.bulle-as), .en-appli .compte-connexion { margin-inline: auto; }
+}

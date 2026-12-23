@@ -330,7 +330,17 @@
 
 .agenda-fiche-annule { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, #d64545 16%, transparent); color: #d64545; font-weight: 700; font-size: 0.85rem; }
 
-.agenda-asso-choix { position: relative; margin-left: auto; }
+/* Colonne étroite (Mon profil, téléphone) : le panneau prend la largeur de la ligne des filtres et ne sort plus du cadre.
+   Ailleurs, il s'ouvre juste sous son bouton. */
+.agenda-cals { position: relative; }
+
+.agenda-asso-choix { margin-left: auto; }
+
+@media (min-width: 700px) {
+:not(.agenda-bandeau) > .agenda .agenda-asso-choix { position: relative; }
+
+:not(.agenda-bandeau) > .agenda .agenda-asso-panneau { right: auto; left: 0; width: 340px; }
+}
 
 .agenda-asso-btn { box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; max-width: 240px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 
@@ -353,13 +363,13 @@
 
 .agenda-asso-logo-tout::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: conic-gradient(var(--brand) 0 25%, transparent 0 50%, var(--brand) 0 75%, transparent 0); }
 
-.agenda-asso-panneau { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(320px, calc(100vw - 32px)); padding: 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-hover); display: flex; flex-direction: column; gap: 6px; }
+.agenda-asso-panneau { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; box-sizing: border-box; width: min(340px, 100%); padding: 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-hover); display: flex; flex-direction: column; gap: 6px; }
 
 .agenda-asso-panneau[hidden] { display: none; }
 
-.agenda-asso-q { width: 100%; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 0.9rem; }
+.agenda-asso-q { box-sizing: border-box; width: 100%; min-height: 0; padding: 9px 14px; font-family: var(--font-display); border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 0.9rem; }
 
-.agenda-asso-liste { list-style: none; margin: 0; padding: 0; max-height: min(360px, 55vh); overflow-y: auto; overscroll-behavior: contain; }
+.agenda-asso-liste { list-style: none; margin: 0; padding: 0; max-height: min(320px, 45vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
 .agenda-asso-sep { padding: 10px 10px 4px; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
 
