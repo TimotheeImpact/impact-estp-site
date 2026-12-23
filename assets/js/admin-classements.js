@@ -788,7 +788,11 @@
 
   /* ---------- Dessin ---------- */
   var app, nav, choix;
-  function page() { var x = location.hash.slice(1); return PG[x] && (x !== 'acces' || ROLE === 'admin') ? x : 'tableau'; }
+  function page() {
+    var x = location.hash.slice(1);
+    var ok = NAV.some(function (n) { return n[0] === x; }) && Object.prototype.hasOwnProperty.call(PG, x);
+    return ok && (x !== 'acces' || ROLE === 'admin') ? x : 'tableau';
+  }
   function dessiner() {
     var p = page(), etu = S.rk === 'etu', y = window.scrollY;
     choix.value = S.rk;
@@ -797,7 +801,8 @@
     NAV.forEach(function (n) { if (n[0] === 'acces' && ROLE !== 'admin') return; nav.appendChild(h('a', { href: '#' + n[0], 'aria-current': n[0] === p ? 'page' : null }, n[1])); });
     majNav();
     vider(app);
-    ajouter(app, etu ? [h('section', null, PG[p]())] : [famPage(S.rk)]);
+    var ecran = Object.prototype.hasOwnProperty.call(PG, p) ? PG[p] : PG.tableau;
+    ajouter(app, etu ? [h('section', null, ecran())] : [famPage(S.rk === 'autre' || (D.FAM && Object.prototype.hasOwnProperty.call(D.FAM, S.rk)) ? S.rk : 'autre')]);
     garder();
     window.scrollTo(0, y);
   }
