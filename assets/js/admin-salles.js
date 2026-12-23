@@ -1,85 +1,18 @@
 /* Administration d'Impact : demandes de salle des assos (Timo, 23 déc. 2026). Page /administration/salles/.
    La personne qui gère les salles d'un campus voit les demandes, avec ce qui est déjà accordé le même jour,
    puis accorde (avec le nom de la salle) ou refuse (avec un mot). L'asso est prévenue dans l'appli.
-   Base : supabase/49-dossiers-documents-salles.sql (demandes) et supabase/55-administration-salles.sql (gestion).
+   Base : supabase/49-dossiers-documents-salles.sql (demandes) et supabase/55-administration-salles.sql (gestion). Qui gère les salles se règle dans /administration/acces/.
    Aucun HTML écrit depuis ce script (Trusted Types) : createElement seulement. */
 (function () {
   'use strict';
   var racine = document.getElementById('adm-salles');
-  var cfgEl = document.getElementById('postuler-config');
-  if (!racine || !cfgEl) return;
-  var cfg = {};
-  try { cfg = JSON.parse(cfgEl.textContent) || {}; } catch (e) { return; }
-  if (!cfg.url || !cfg.cle) return;
-
-  /* ---------- Outils DOM ---------- */
-  function ajouter(n, kids) {
-    for (var i = 0; i < kids.length; i++) {
-      var k = kids[i];
-      if (k == null || k === false || k === '') continue;
-      if (Array.isArray(k)) ajouter(n, k);
-      else n.appendChild(typeof k === 'object' ? k : document.createTextNode(String(k)));
-    }
-    return n;
-  }
-  function regler(n, p) {
-    if (!p) return n;
-    for (var k in p) {
-      var v = p[k];
-      if (v == null || v === false) continue;
-      if (k === 'class') n.setAttribute('class', v);
-      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
-      else if (k === 'value') n.value = v;
-      else if (k === 'checked' || k === 'disabled' || k === 'hidden' || k === 'selected') n[k] = !!v;
-      else n.setAttribute(k, v === true ? '' : String(v));
-    }
-    return n;
-  }
-  function h(tag, p) { return ajouter(regler(document.createElement(tag), p), [].slice.call(arguments, 2)); }
-  function vider(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
-
-  /* ---------- Session et API (comme admin-classements.js) ---------- */
-  var CLE = '';
-  try { CLE = 'sb-' + new URL(cfg.url).hostname.split('.')[0] + '-auth-token'; } catch (e) { return; }
-  function session() {
-    try { var s = JSON.parse(window.localStorage.getItem(CLE) || 'null'); return s && s.access_token && s.user ? s : null; } catch (e) { return null; }
-  }
-  function jeton() {
-    var s = session();
-    if (!s) return Promise.resolve(null);
-    if (!s.expires_at || s.expires_at * 1000 > Date.now() + 60000) return Promise.resolve(s);
-    return fetch(cfg.url + '/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST', headers: { apikey: cfg.cle, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: s.refresh_token })
-    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
-      if (!n) return null;
-      var neuve = Object.assign({}, s, n);
-      if (!n.expires_at && n.expires_in) neuve.expires_at = Math.floor(Date.now() / 1000) + n.expires_in;
-      try { window.localStorage.setItem(CLE, JSON.stringify(neuve)); } catch (e) { /* rien */ }
-      return neuve;
-    }).catch(function () { return null; });
-  }
-  function rpc(nom, args) {
-    return jeton().then(function (s) {
-      if (!s) throw new Error('session');
-      return fetch(cfg.url + '/rest/v1/rpc/' + nom, {
-        method: 'POST',
-        headers: { apikey: cfg.cle, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' },
-        body: JSON.stringify(args || {})
-      });
-    }).then(function (r) {
-      return r.text().then(function (t) {
-        var d = null;
-        try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
-        if (!r.ok) throw new Error((d && d.message) || ('HTTP ' + r.status));
-        return d;
-      });
-    });
-  }
+  var A = window.ImpactAdmin;
+  if (!racine || !A) return;
+  var h = A.h, ajouter = A.ajouter, vider = A.vider, rpc = A.rpc, CAMPUS = A.CAMPUS;
 
   /* ---------- Données ---------- */
-  var CAMPUS = { cachan: 'Cachan', troyes: 'Troyes', dijon: 'Dijon', orleans: 'Orléans', aix: 'Aix-en-Provence' };
   var STATUT = { attente: 'À traiter', accordee: 'Accordée', refusee: 'Refusée', annulee: 'Annulée par l’asso' };
-  var ROLE = null, MES = [], LISTE = [], GEST = [];
+  var MES = [], LISTE = [];
   var etat = { campus: '', vue: 'attente', passees: false, ouvert: null };
   try { var m = JSON.parse(window.localStorage.getItem('impact-admin-salles') || 'null'); if (m) { etat.campus = m.campus || ''; etat.vue = m.vue || 'attente'; } } catch (e) { /* rien */ }
   function garder() { try { window.localStorage.setItem('impact-admin-salles', JSON.stringify({ campus: etat.campus, vue: etat.vue })); } catch (e) { /* rien */ } }
@@ -112,11 +45,6 @@
 
   /* ---------- Écran ---------- */
   var corps, compteur;
-  function message(titre, texte, lien) {
-    vider(racine);
-    ajouter(racine, [h('div', { class: 'adm-vide' }, h('h1', null, titre), h('p', null, texte), lien ? h('p', null, h('a', { class: 'btn', href: lien[1] }, lien[0])) : null)]);
-  }
-
   function carte(s) {
     var autres = chevauchements(s), ouvert = etat.ouvert === s.id, fini = passee(s);
     var art = h('article', { class: 'as-dem ' + s.statut });
@@ -186,34 +114,6 @@
       if (s.date_salle !== dernier) { dernier = s.date_salle; corps.appendChild(h('h2', { class: 'as-jour' }, jour(s.date_salle))); }
       corps.appendChild(carte(s));
     });
-    if (ROLE === 'admin') corps.appendChild(gestion());
-  }
-
-  function gestion() {
-    var mail = h('input', { type: 'email', placeholder: 'adresse@estp.fr', 'aria-label': 'Adresse du gestionnaire' });
-    var camp = h('select', { 'aria-label': 'Campus' }, Object.keys(CAMPUS).map(function (k) { return h('option', { value: k }, CAMPUS[k]); }));
-    var alerte = h('input', { type: 'checkbox', checked: true });
-    var msg = h('p', { class: 'adm-s', role: 'status' });
-    return h('section', { class: 'as-gestion' },
-      h('h2', null, 'Qui gère les salles'),
-      h('p', { class: 'adm-s' }, 'La personne crée d’abord son compte sur Mon profil. Elle ne voit que les salles de son campus, rien d’autre de l’administration.'),
-      GEST.length ? h('ul', { class: 'as-gens' }, GEST.map(function (g) {
-        return h('li', null, h('span', null, g.email, ' · ', CAMPUS[g.campus] || g.campus, g.mail ? ' · reçoit un mail par demande' : ''),
-          h('button', { type: 'button', class: 'as-lien', onclick: function () {
-            rpc('admin_salles_gestion_retirer', { p_user: g.user_id, p_campus: g.campus }).then(charger).catch(function (e) { msg.textContent = 'Échec : ' + e.message; });
-          } }, 'Retirer'));
-      })) : h('p', { class: 'adm-s' }, 'Personne pour l’instant : les assos envoient elles-mêmes leur demande par mail.'),
-      h('div', { class: 'adm-row as-ajout' }, mail, camp,
-        h('label', { class: 'adm-s adm-row' }, alerte, 'Mail à chaque demande'),
-        h('button', { type: 'button', class: 'p', onclick: function () {
-          if (!mail.value.trim()) { msg.textContent = 'Indiquez une adresse.'; return; }
-          rpc('admin_salles_gestion_donner', { p_email: mail.value, p_campus: camp.value, p_mail: alerte.checked }).then(function (r) {
-            if (r === 'compte_inconnu') { msg.textContent = 'Aucun compte avec cette adresse : la personne doit d’abord se connecter sur Mon profil.'; return; }
-            return charger();
-          }).catch(function (e) { msg.textContent = 'Échec : ' + e.message; });
-        } }, 'Ajouter')),
-      h('p', { class: 'adm-s' }, 'Un seul contact mail par campus : le dernier coché remplace le précédent.'),
-      msg);
   }
 
   function construire() {
@@ -230,35 +130,16 @@
         h('option', { value: '' }, 'Tous les campus'),
         MES.map(function (k) { return h('option', { value: k, selected: etat.campus === k }, CAMPUS[k] || k); })) : null,
       h('label', { class: 'adm-s adm-row' }, h('input', { type: 'checkbox', checked: etat.passees, onchange: function (e) { etat.passees = e.target.checked; charger(); } }), 'Montrer les jours passés'));
-    var outils = ROLE === 'salles' ? null : h('nav', { class: 'adm-nav', 'aria-label': 'Outils' },
-      h('a', { href: '/administration/' }, 'Classements'),
-      ROLE === 'admin' ? h('a', { href: '/administration/questions/' }, 'Réponses des élèves') : null,
-      h('a', { href: '/administration/salles/', 'aria-current': 'page' }, 'Salles'));
-    ajouter(racine, [
-      h('header', { class: 'adm-tete' },
-        h('div', { class: 'adm-row adm-sp' },
-          h('div', null, h('p', { class: 'adm-sur' }, 'Administration · ', MES.length === 1 ? 'Campus de ' + (CAMPUS[MES[0]] || MES[0]) : 'Tous les campus'),
-            h('h1', null, 'Demandes de salle ', compteur))),
-        outils),
+    ajouter(racine, [A.entete(h('span', null, 'Demandes de salle ', compteur), A.nomCampus(MES), A.cloche()),
       barre, corps]);
     dessiner();
   }
 
   function charger() {
-    return Promise.all([
-      rpc('admin_salles_liste', { p_passees: etat.passees }).then(function (l) { LISTE = l || []; }),
-      ROLE === 'admin' ? rpc('admin_salles_gestion_liste', {}).then(function (l) { GEST = l || []; }) : Promise.resolve()
-    ]).then(function () { if (corps) dessiner(); else construire(); });
+    return rpc('admin_salles_liste', { p_passees: etat.passees }).then(function (l) { LISTE = l || []; if (corps) dessiner(); else construire(); });
   }
 
-  if (!session()) { message('Salles', 'Connectez-vous avec le compte qui a reçu un accès.', ['Se connecter', '/mon-profil/']); return; }
-  message('Salles', 'Chargement…');
-  Promise.all([rpc('admin_role', {}), rpc('admin_salles_campus', {})]).then(function (r) {
-    ROLE = r[0] || null; MES = r[1] || [];
-    try { window.localStorage.setItem('impact-admin-role', JSON.stringify({ u: session().user.id, r: ROLE, t: Date.now() })); } catch (e) { /* rien */ }
-    if (!MES.length) { message('Accès réservé', 'Ce compte ne gère les salles d’aucun campus. Demandez l’accès à Impact ESTP.'); return; }
-    return charger();
-  }).catch(function (e) { message('Salles', 'Impossible de charger : ' + e.message); });
+  A.ouvrir(racine, 'salles', function (o) { MES = o.campus; return charger(); });
   // Les nouvelles demandes arrivent sans recharger la page.
   setInterval(function () { if (corps && !etat.ouvert && document.visibilityState === 'visible' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) charger().catch(function () { /* rien */ }); }, 60000);
 })();

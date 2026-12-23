@@ -148,6 +148,46 @@
 .as-ajout { margin-top: 12px; }
 .as-ajout input[type=email] { min-width: 240px; }
 @media (max-width: 760px) { .as-dem { grid-template-columns: minmax(0, 1fr); } }
+/* Accueil, accès, matériel, évènements, dossiers, stages, annonces (assets/js/admin-*.js, SQL 57). */
+.adm [hidden] { display: none !important; }
+.adm-sur a { color: inherit; }
+.adm .adm-row > select, .adm .adm-row > input[type=email] { width: auto; max-width: 100%; }
+.ab-cloche button:disabled { opacity: 1; border-color: var(--leaf); color: var(--leaf-ink); cursor: default; }
+.ab-cloche p:empty { display: none; }
+.ah-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 26px; }
+.ah-carte { min-width: 0; white-space: normal; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 132px; padding: 18px 20px; background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: var(--radius); color: var(--ink); text-decoration: none; box-shadow: none; }
+.ah-carte:hover, .ah-carte:focus-visible { border-color: var(--brand); }
+.ah-carte.attend { border-left-color: #c48a1a; }
+.ah-carte b { font: 600 var(--step-1)/1.25 var(--font-display); }
+.ah-carte span { color: var(--ink-soft); }
+.ah-carte em { margin: auto 0 0; }
+.adm .as-cote label.adm-row { display: flex; }
+.ah-plus { margin-top: 32px !important; }
+.ah-demande { margin-top: 14px; }
+.ah-demande input { flex: 1 1 220px; }
+.ac-gens > div:first-child { display: grid; }
+.adm button.ac-puce { min-height: 36px; padding: 4px 12px; border-radius: 99px; font-size: var(--step--1); }
+.adm button.ac-puce[data-ok] { border-color: var(--danger); color: var(--danger); }
+.as-dem.rendue { border-left-color: var(--line); opacity: 0.85; }
+.ad-lignes { margin: 8px 0 0; padding: 0; list-style: none; }
+.ad-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.ad-puces span { padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; font-size: var(--step--1); }
+.ad-puces .fort { border-color: #c48a1a; background: rgba(196, 138, 26, 0.12); }
+.do-resume { margin-top: 22px !important; }
+.do-non { color: var(--danger); }
+.do-vieux { color: #8a5b00; }
+[data-theme="sombre"] .do-vieux { color: #e5b04a; }
+.do-oui { color: var(--adm-ok); }
+.sg-n { min-width: 140px; }
+.sg-n .adm-bar { height: 8px; margin-top: 4px; }
+.an-form { display: grid; gap: 14px; max-width: 640px; margin-top: 22px; }
+.an-form > label { display: grid; gap: 4px; }
+.an-form textarea { margin: 0; }
+.an-form fieldset { border: 0; padding: 0; margin: 0; }
+.an-form legend { padding: 0; margin-bottom: 6px; }
+.an-corps { white-space: pre-line; overflow-wrap: anywhere; }
+.an-lue { border-left: 4px solid var(--leaf); padding: 2px 0 2px 16px; margin-top: 26px; }
+@media (max-width: 600px) { .as-gens li.ac-gens { display: grid; } .adm .as-ajout input[type=email] { min-width: 0; width: 100%; } }
 /* Réponses des élèves (assets/js/admin-questions.js) */
 .aq-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; margin-top: 26px; }
 .aq h2 { font-size: var(--step-1); }

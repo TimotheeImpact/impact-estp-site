@@ -1,4 +1,4 @@
-/* Administration d'Impact : tableau de bord des classements (Timo, 23 déc. 2026). Page /administration/.
+/* Administration d'Impact : tableau de bord des classements (Timo, 23 déc. 2026). Page /administration/classements/.
    Reprend le « Simulateur de classements ESTP », mais partagé et protégé :
    - aucun chiffre dans ce fichier ni dans le dépôt : le modèle (données certifiées, barèmes reconstitués, leviers)
      est lu dans Supabase (classements_modele), seulement par les comptes qui ont un rôle ;
@@ -187,7 +187,7 @@
   }
 
   /* ---------- État ---------- */
-  var SALLES = false, ROLE = null, D = null, M = null, CAMP = 0, START = {}, V = {}, JOURNAL = [], SCEN = [];
+  var ROLE = null, D = null, M = null, CAMP = 0, START = {}, V = {}, JOURNAL = [], SCEN = [];
   var MAX = {}, LK = { bac: 'bac', ec: 'ec', doct: 'doct', hdr: 'doct', chaires: 'chaires', intl: 'intl', dd: 'dd', rep: 'rep', bours: 'soc', label: 'label', cpro: 'alt', forums: 'forums', etr: 'etr' };
   var LOCAL = 'impact-admin-classements';
   var S = null;
@@ -347,7 +347,7 @@
   }
 
   /* ---------- Écrans ---------- */
-  var NAV = [['tableau', 'Tableau de bord'], ['saisie', 'Saisie'], ['controle', 'Contrôle'], ['simulation', 'Simulation'], ['solutions', '3 solutions'], ['historique', 'Historique'], ['fiabilite', 'Fiabilité'], ['acces', 'Accès']];
+  var NAV = [['tableau', 'Tableau de bord'], ['saisie', 'Saisie'], ['controle', 'Contrôle'], ['simulation', 'Simulation'], ['solutions', '3 solutions'], ['historique', 'Historique'], ['fiabilite', 'Fiabilité'], ['acces', 'Modèle']];
   var STATUTS = { a_envoyer: 'À envoyer', envoye: 'À contrôler', valide: 'Validée', renvoye: 'Renvoyée' };
   var statutDe = function (k) { return (V[k] && V[k].statut) || 'a_envoyer'; };
   function toutesDonnees() { return D.FIELDS.reduce(function (a, g) { return a.concat(g[1]); }, []); }
@@ -747,32 +747,12 @@
       F.src && F.src.length ? h('p', null, 'Sources : ', F.src.map(function (s, i) { return [i ? ', ' : '', h('a', { href: s[1], rel: 'noopener', target: '_blank' }, s[0])]; }), '.') : null);
   }
 
-  /* Accès (admin) : qui voit quoi, et le modèle. */
-  var ACCES = [];
+  /* Modèle (admin). Les accès se règlent dans /administration/acces/. */
   PG.acces = function () {
     if (ROLE !== 'admin') return [h('p', null, 'Réservé à l’administrateur.')];
-    var email = h('input', { type: 'email', placeholder: 'adresse@exemple.fr', 'aria-label': 'Adresse du compte', autocomplete: 'off' });
-    var role = h('select', { 'aria-label': 'Rôle' }, h('option', { value: 'direction' }, 'Direction : contrôle et simule'), h('option', { value: 'saisie' }, 'Saisie : remplit les données'), h('option', { value: 'admin' }, 'Administrateur : tout'));
-    var msg = h('p', { class: 'adm-msg', role: 'status' });
-    var REP = { compte_inconnu: 'Aucun compte à cette adresse : la personne doit d’abord se connecter une fois sur Mon profil.', dernier_admin: 'Il faut garder au moins un administrateur.' };
     var ta = h('textarea', { rows: '4', 'aria-label': 'Modèle au format JSON', placeholder: '{ "H": … }' }), mm = h('p', { class: 'adm-msg', role: 'status' });
     return [
-      h('h2', null, 'Qui a accès'),
-      h('p', null, 'Trois rôles. La personne crée d’abord son compte sur Mon profil, puis vous lui donnez un rôle ici.'),
-      h('table', { class: 'adm-t adm-stack' }, h('tbody', null, ACCES.map(function (a) {
-        return h('tr', null, h('td', { 'data-l': 'Compte' }, a.email), h('td', { 'data-l': 'Rôle' }, h('span', { class: 'adm-role ' + a.role }, { admin: 'Administrateur', saisie: 'Saisie', direction: 'Direction' }[a.role])),
-          h('td', { 'data-l': 'Depuis' }, h('small', null, quand(a.cree_le))),
-          h('td', null, h('button', { type: 'button', onclick: function () {
-            rpc('admin_acces_retirer', { p_user: a.user_id }).then(function (r) { if (r !== 'ok') { msg.textContent = REP[r] || r; return; } return chargerAcces().then(dessiner); });
-          } }, 'Retirer')));
-      }))),
-      h('div', { class: 'adm-row adm-marge' }, email, role, h('button', { type: 'button', class: 'p', onclick: function () {
-        msg.textContent = '…';
-        rpc('admin_acces_donner', { p_email: email.value, p_role: role.value }).then(function (r) {
-          if (r !== 'ok') { msg.textContent = REP[r] || r; return; }
-          return chargerAcces().then(dessiner);
-        }).catch(function (e) { msg.textContent = 'Échec : ' + e.message; });
-      } }, 'Donner l’accès')), msg,
+      h('p', null, h('a', { href: '/administration/acces/' }, 'Choisir qui saisit et qui contrôle')),
       h('h2', { class: 'adm-h2' }, 'Modèle des classements'),
       h('p', null, 'Données certifiées, barèmes reconstitués et leviers. Ils ne sont que dans Supabase, jamais dans le code du site.' + (D.maj_le ? ' Mis à jour le ' + quand(D.maj_le) + '.' : '')),
       h('p', { class: 'adm-row' }, h('button', { type: 'button', onclick: function () {
@@ -823,7 +803,6 @@
     ]);
   }
   function chargerScen() { return rpc('classements_scenarios_lire', {}).then(function (l) { SCEN = l || []; }); }
-  function chargerAcces() { return ROLE === 'admin' ? rpc('admin_acces_liste', {}).then(function (l) { ACCES = l || []; }) : Promise.resolve(); }
 
   function message(titre, texte, lien) {
     vider(racine);
@@ -837,7 +816,7 @@
       M = Moteur(D); CAMP = M.Y + 1;
       START = Object.assign({}, M.full(M.Y));
       charger();
-      return Promise.all([recharger(), chargerScen(), chargerAcces()]).then(construire);
+      return Promise.all([recharger(), chargerScen()]).then(construire);
     });
   }
   function construire() {
@@ -850,10 +829,8 @@
     var nom = { admin: 'Administrateur', saisie: 'Saisie', direction: 'Direction' }[ROLE];
     ajouter(racine, [
       h('header', { class: 'adm-tete' },
-        h('div', { class: 'adm-row adm-sp' }, h('div', null, h('p', { class: 'adm-sur' }, 'Administration · ', h('span', { class: 'adm-role ' + ROLE }, nom)), h('h1', null, 'Classements ' + (D.ecole || ''))),
-          h('div', { class: 'adm-row' }, ROLE === 'admin' ? h('a', { class: 'btn', href: '/administration/questions/' }, 'Réponses des élèves') : null,
-            SALLES ? h('a', { class: 'btn', href: '/administration/salles/' }, 'Demandes de salle') : null,
-            h('label', { class: 'adm-row adm-s' }, 'Classement ', choix))), nav),
+        h('div', { class: 'adm-row adm-sp' }, h('div', null, h('p', { class: 'adm-sur' }, h('a', { href: '/administration/' }, 'Administration'), ' · ', h('span', { class: 'adm-role ' + ROLE }, nom)), h('h1', null, 'Classements ' + (D.ecole || ''))),
+          h('label', { class: 'adm-row adm-s' }, 'Classement ', choix)), nav),
       app, h('div', { id: 'adm-tip', role: 'status' })]);
     dessiner();
     var haut = function () { var t = document.querySelector('header.top'); if (t) racine.style.setProperty('--adm-haut', Math.max(0, t.getBoundingClientRect().bottom > 0 ? t.offsetHeight - (document.documentElement.classList.contains('en-appli') ? 0 : 38) : 0) + 'px'); };
@@ -875,8 +852,8 @@
     ROLE = r || null;
     try { window.localStorage.setItem('impact-admin-role', JSON.stringify({ u: session().user.id, r: ROLE, t: Date.now() })); } catch (e) { /* rien */ }
     if (!ROLE) { message('Accès réservé', 'Ce compte n’a pas d’accès à l’administration. Demandez-le à Impact ESTP.'); return; }
-    // Gestionnaire des salles seulement (SQL 55) : son seul outil est la page des salles.
-    if (ROLE === 'salles') { window.location.replace('/administration/salles/'); return; }
-    return rpc('admin_salles_campus', {}).then(function (c) { SALLES = !!(c && c.length); }, function () { SALLES = false; }).then(demarrer);
+    // Ce compte a d'autres outils (salles, matériel…), mais pas les classements (SQL 55 et 57).
+    if (['admin', 'saisie', 'direction'].indexOf(ROLE) < 0) { message('Accès réservé', 'Ce compte n’a pas accès aux classements.', ['Voir mes outils', '/administration/']); return; }
+    return demarrer();
   }).catch(function (e) { message('Administration', 'Impossible de charger : ' + e.message); });
 })();
