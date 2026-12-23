@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fabrique _assistant/savoir.md : tout ce que l'Assistant (chatbot de l'appli) sait du site impactestp.fr.
+"""Fabrique api/assistant/savoir.txt : tout ce que l'Assistant (chatbot de l'appli) sait du site impactestp.fr.
 
-Lu par la fonction Supabase « assistant » (supabase/functions/assistant) depuis GitHub (raw.githubusercontent.com),
-car le site lui-même est derrière Cloudflare, qui bloque les robots.
+Publié avec le site (/api/assistant/savoir.txt) et lu là par la fonction Supabase « assistant » : le dépôt peut être privé.
+Il ne contient donc que des informations déjà visibles sur le site. À côté, plaquettes.json = les plaquettes de l'ESTP en extraits.
 Relancé tout seul à chaque mise à jour du site (.github/workflows/assistant-savoir.yml). À la main : python3 outils/assistant_savoir.py
 Sources : interviews, entreprises, évènements, offres de stage, métiers, réels, équipe, podcast, réseaux,
 et la fiche des formations ESTP (_assistant/formations-estp.md, écrite à la main à partir des plaquettes de l'école).
@@ -162,7 +162,7 @@ def main():
         with open(formations, encoding='utf-8') as f:
             ecrire('\n' + f.read().strip())
 
-    with open(os.path.join(RACINE, '_assistant', 'savoir.md'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(RACINE, 'api', 'assistant', 'savoir.txt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(sortie).strip() + '\n')
 
 

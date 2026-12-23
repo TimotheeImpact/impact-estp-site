@@ -1,7 +1,7 @@
 // Fonction Supabase « assistant » : le chatbot de l'appli Impact (demande de Timo, 17 déc. 2026).
 // Réservé aux élèves vérifiés (public.est_eleve()). Il répond avec :
 //   - les fiches « Ma scolarité » (table scolarite_fiches, lisible seulement par un élève vérifié) ;
-//   - le savoir du site et les plaquettes de l'ESTP (dossier _assistant, lu sur GitHub) ;
+//   - le savoir du site et les plaquettes de l'ESTP (dossier api/assistant, publié avec le site) ;
 //   - la vie de l'école en direct (assos, évènements des assos, Alumni, entreprises, sport), avec les droits de l'élève ;
 //   - l'emploi du temps de L'ÉLÈVE QUI POSE LA QUESTION (fonction agenda, avec ses propres droits), jamais celui d'un autre.
 // Aucune question ni réponse n'est gardée : seul le nombre de questions du jour est compté (supabase/36-assistant.sql),
@@ -37,11 +37,11 @@ const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABA
 });
 
 // ---------------------------------------------------------------------
-// Savoir du site, relu au plus une fois par heure sur GitHub : le site lui-même est derrière Cloudflare, qui bloque les robots.
-//   - _assistant/savoir.md : interviews, entreprises, offres, évènements du secteur, formations ESTP (outils/assistant_savoir.py) ;
-//   - _assistant/plaquettes.json : les plaquettes de l'ESTP découpées en extraits, pour retrouver le détail utile à chaque question.
+// Savoir du site, relu au plus une fois par heure sur impactestp.fr (le code du site, lui, n'est pas public).
+//   - /api/assistant/savoir.txt : interviews, entreprises, offres, évènements du secteur, formations ESTP (outils/assistant_savoir.py) ;
+//   - /api/assistant/plaquettes.json : les plaquettes de l'ESTP découpées en extraits, pour retrouver le détail utile à chaque question.
 // ---------------------------------------------------------------------
-const DEPOT = 'https://raw.githubusercontent.com/TimotheeImpact/impact-estp-site/main/_assistant/';
+const SAVOIR = SITE + '/api/assistant/';
 type Extrait = { s: string; t: string; mots?: Map<string, number>; titre?: Set<string> };
 let savoir = '';
 let extraits: Extrait[] = [];
@@ -54,8 +54,8 @@ const compte = (t: string) => { const c = new Map<string, number>(); for (const 
 const chargerSavoir = async () => {
   if (savoir && Date.now() - savoirLu < 3600_000) return;
   const [md, pl] = await Promise.all([
-    fetch(DEPOT + 'savoir.md', { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.text() : Promise.reject(new Error('savoir ' + r.status)))),
-    fetch(DEPOT + 'plaquettes.json', { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('plaquettes ' + r.status)))),
+    fetch(SAVOIR + 'savoir.txt', { headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.text() : Promise.reject(new Error('savoir ' + r.status)))),
+    fetch(SAVOIR + 'plaquettes.json', { headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('plaquettes ' + r.status)))),
   ]);
   savoir = md;
   extraits = (pl as Extrait[]).map((e) => ({ ...e, mots: compte(e.t), titre: motsDe(e.s) }));
