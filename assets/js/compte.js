@@ -756,6 +756,15 @@
     montrer('espace');
     // Décor et effet choisis par l'élève (assets/js/profil-style.js), gardés avec son compte.
     document.dispatchEvent(new CustomEvent('impact:compte', { detail: { style: (utilisateur.user_metadata || {}).style } }));
+    // Ce qui débloque les autres décors : points du classement, et évènements passés où l'élève avait un billet.
+    Promise.all([
+      sb.rpc('classement_top', { p_cursus: '' }).then(function (r) { return r.data || []; }, function () { return []; }),
+      sb.from('assos_billets').select('evenement_id, assos_evenements(debut, statut)').then(function (r) { return r.data || []; }, function () { return []; })
+    ]).then(function (r) {
+      var moi = r[0].filter(function (x) { return x.moi; })[0];
+      var evts = r[1].filter(function (b) { var v = b.assos_evenements; return v && v.statut === 'publie' && new Date(v.debut) < new Date(); });
+      document.dispatchEvent(new CustomEvent('impact:acquis', { detail: { points: moi ? moi.points : 0, evts: evts.length } }));
+    });
     chargerProfil().then(function () { parrainage(); bienvenue(); chargerBadges(); chargerBlocages(); ouvrirDepuisLien(); });
     chargerCandidatures();
     chargerFavoris();
@@ -937,7 +946,13 @@
     arme = false;
     boutonSuppr.disabled = true;
     message(msgSuppr, txt('suppression_en_cours'));
+    // Les fichiers ne partent pas avec la ligne de la base : on retire d'abord le CV, puis les fiches et annales déposées.
     sb.storage.from(BUCKET).remove([cheminCv()])
+      .then(function () { return sb.storage.from('entraide').list(utilisateur.id, { limit: 1000 }); })
+      .then(function (r) {
+        var f = ((r && r.data) || []).map(function (x) { return utilisateur.id + '/' + x.name; });
+        return f.length ? sb.storage.from('entraide').remove(f) : null;
+      })
       .then(function () { return sb.rpc('supprimer_mon_compte'); })
       .then(function (r) {
         if (r.error) throw r.error;

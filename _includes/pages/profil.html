@@ -110,23 +110,20 @@
   {%- endcomment %}
   {%- assign o = c.onglets %}
   <div class="compte-espace" id="c-espace" hidden>
-    <div class="mp-carte mp-perso" id="mp-perso-panneau" hidden>
+    <div class="mp-carte mp-perso" id="mp-perso-panneau" data-nouveau="{{ c.perso.nouveau | escape }}" hidden>
       <fieldset>
         <legend>{{ c.perso.decor }}</legend>
         <div class="mp-choix">
-          {%- assign _decors = ",chateau,chantier,montagne,mer,espace" | split: "," %}
-          {%- for d in _decors %}{% assign _k = d %}{% if d == "" %}{% assign _k = "aucun" %}{% endif %}
-          <label class="mp-choix-1"><input type="radio" name="mp-decor" value="{{ d }}"{% if d == "" %} checked{% endif %}><span class="mp-vignette" data-decor="{{ d }}" aria-hidden="true"></span><span>{{ c.perso[_k] }}</span></label>
-          {%- endfor %}
+          {%- comment -%} « nom:condition » : débloqué avec les points de Parcours et jeux, ou les évènements où l'élève est allé (assets/js/profil-style.js). {%- endcomment %}
+          {%- assign _decors = ",chateau,chantier,montagne,mer,espace,pont:points:100,ville:points:500,festival:evts:1" | split: "," %}
+          {%- for x in _decors %}{% include profil-choix.html type="decor" choix=x %}{% endfor %}
         </div>
       </fieldset>
       <fieldset>
         <legend>{{ c.perso.effet }}</legend>
         <div class="mp-choix mp-choix-effets">
-          {%- assign _effets = ",eclair,etoile,confetti,flocon" | split: "," %}
-          {%- for d in _effets %}{% assign _k = d %}{% if d == "" %}{% assign _k = "aucun" %}{% endif %}
-          <label class="mp-choix-1"><input type="radio" name="mp-effet" value="{{ d }}"{% if d == "" %} checked{% endif %}><span>{{ c.perso[_k] }}</span></label>
-          {%- endfor %}
+          {%- assign _effets = ",eclair,etoile,confetti,flocon,artifice:evts:3" | split: "," %}
+          {%- for x in _effets %}{% include profil-choix.html type="effet" choix=x %}{% endfor %}
         </div>
       </fieldset>
     </div>

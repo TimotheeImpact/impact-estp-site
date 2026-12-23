@@ -28,9 +28,10 @@ commun:
   univers:
     aria: "Dy anët e Impact ESTP"
     media: "Media"
-    media_sous: "Intervista, podcast, shtyp"
-    appli: "Aplikacioni i studentëve"
-    appli_sous: "Agjenda, klube, praktika"
+    appli: "Aplikacioni"
+    admin: "Administrata"
+    appli_reserve: "Vetëm për studentët e ESTP"
+    admin_reserve: "Vetëm për llogaritë e autorizuara"
   mon_profil: Profili im
   menu: Menuja
   menu_fermer: Mbyll menunë
@@ -754,6 +755,14 @@ compte:
     etoile: "Yje"
     confetti: "Konfeti"
     flocon: "Flokë bore"
+    pont: "Urë"
+    ville: "Qyteti natën"
+    festival: "Festival"
+    artifice: "Fishekzjarrë"
+    points_n: "%n pikë"
+    evts_1: "1 aktivitet"
+    evts_n: "%n aktivitete"
+    nouveau: "U zhbllokua një dekor i ri"
   bv_fermer: Mbyll
   label: Hapësira e anëtarëve
   titre: Llogaria jote Impact
@@ -1764,6 +1773,9 @@ agenda:
   cal_assos: Të ndjekura
   cal_autres: Klube të tjera
   cal_sport: "Sport"
+  puce_assos: "Shoqatat"
+  puce_forums: "Panaire"
+  a_venir: "Së shpejti"
   cals_aria: Kalendarët
   zone_titre: Evente afër
   reglages: Cilësimet e kalendarit
@@ -1807,6 +1819,8 @@ agenda:
     rien_semaine: Asgjë e planifikuar këtë javë.
     vue_jour: Shfaq një ditë
     vue_semaine: Shfaq gjithë javën
+    affichage: "Pamja"
+    plan: "Shiko në hartën e kampusit"
     membres: Vetëm për anëtarët
     nouveau: E re
     annule: Anuluar
@@ -1825,6 +1839,17 @@ agenda:
     aujourdhui: sot
     demain: nesër
     journee: Gjithë ditën
+    jusqua: "deri në %h"
+    avec: "Me"
+    jusquau: "deri më %d"
+    un_cours: "1 mësim"
+    n_cours: "%n mësime"
+    un_exam: "1 provim"
+    n_exam: "%n provime"
+    un_evt: "1 aktivitet"
+    n_evt: "%n aktivitete"
+    et: "dhe"
+    rien: "Asgjë e planifikuar."
     jy_vais: Do të marr pjesë
     prochain: 'Në vijim: %h, %t'
     demain_a: Nesër nga %h
@@ -2017,6 +2042,10 @@ barre_appli:
     g_passer: Kapërce
     g_suivant: Tjetra
     g_plus_tard: Më vonë
+    a_titre: "Zgjidh tre klube"
+    a_texte: "Aktivitetet e tyre vijnë në kalendarin tënd."
+    a_fini: "U krye"
+    a_erreur: "Nuk funksionoi. Provo përsëri."
     g_fin: Ec
     g1_t: Përshëndetje, jam Bâti!
     g1_d: Të tregoj përreth në 30 sekonda.
@@ -2152,6 +2181,20 @@ assos_espace:
   voir_page: Shiko faqen
   e_titre: Titulli
   e_date: Data
+  as_assos: "Me shoqata të tjera?"
+  as_assos_aide: "Çdo shoqatë merr një ftesë. Eventi shfaqet te ajo sapo pranon."
+  as_chercher: "Kërko një shoqatë"
+  as_role: "Roli i %a"
+  as_role_ex: "P.sh. banketi"
+  e_date2: "Dita e fundit (nëse zgjat disa ditë)"
+  e_orga: "Organizuar nga %a"
+  e_avec: "Me"
+  p_attente: "në pritje"
+  p_refuse: "refuzoi"
+  p_invite: "%a ju fton"
+  p_accepter: "Prano"
+  p_refuser: "Refuzo"
+  p_quitter: "Tërhiqu"
   e_debut: Fillimi
   e_fin: Mbarimi
   e_lieu: Vendi
@@ -2512,6 +2555,17 @@ calendrier: {"ajouter": "Shto në kalendarin tim", "google": "Google Calendar", 
 assistant: {"label": "Asistenti", "titre": "Bëj pyetjen tënde", "intro": "Studime, orar, praktika, evente: Asistenti kërkon përgjigjen për ty në informacionet e shkollës dhe të Impact.", "ferme_titre": "Vetëm për studentët", "ferme_texte": "Hyr me llogarinë tënde Impact për të folur me Asistentin.", "ferme_btn": "Hyr", "ecole_texte": "Asistenti lexon informacione të rezervuara për studentët: konfirmo fillimisht adresën e email-it të shkollës te Profili im.", "placeholder": "Shkruaj pyetjen tënde…", "envoyer": "Dërgo", "nouvelle": "Bisedë e re", "suggestions": ["Kur është mësimi im i radhës?", "Si të gjej një praktikë?", "Çfarë eventesh ka këtë javë?", "Kë të kontaktoj në sekretari?"], "avertissement": "Përgjigje të shkruara nga një IA (Claude) mbi bazën e informacioneve të shkollës dhe të Impact: mund të gabojë, fjalën e fundit e ka sekretaria. Mesazhet e tua nuk ruhen.", "moi": "Ti", "bot": "Asistenti", "reflechit": "Asistenti po kërkon…", "restant": "Edhe %n% pyetje sot.", "e_plafond": "I ke bërë të gjitha pyetjet e sotme. Kthehu nesër ose shkruaj ekipit me flluskën «Një pyetje?».", "e_config": "Asistenti nuk është ende gati. Shkruaj ekipit me flluskën «Një pyetje?».", "e_occupe": "Asistenti është shumë i kërkuar. Provo sërish pas një minute.", "e_ia": "Nuk funksionoi. Provo sërish pas pak.", "e_refus": "Nuk mund t'i përgjigjem kësaj pyetjeje. Shkruaj ekipit me flluskën «Një pyetje?».", "bulle_lien": "Ose pyet menjëherë Asistentin →", "equipe": "Shkruaj ekipit", "micro": "Fol", "ecoute": "Po të dëgjoj…", "fermer": "Mbyll", "dicter": "Prek mikrofonin e tastierës për të diktuar", "liens": "Lidhje (%n)", "acc_oui": "Pranoj", "acc_retirer": "Tërhiq pëlqimin", "acc_avant": "Pranoj ", "acc_lien": "politikën e privatësisë", "acc_apres": ": pyetjet e mia trajtohen nga Claude, IA e Anthropic-ut."}
 
 parcours:
+  puce_matieres: "Lëndët e mia"
+  puce_entreprises: "Kompani"
+  du_jour: "Sot, 5 minuta"
+  du_jour_fait: "U krye për sot"
+  encore: "Edhe një"
+  raison_partiel: "Provimi: {d}"
+  raison_cours: "Mësimi tjetër: {d}"
+  n_sur: "{n} nga {t}"
+  a_commencer: "për të filluar"
+  fini: "mbaruar"
+  prepa_partiel: "Për provimin"
   reserve_texte: "Konfirmo adresën tënde @estp.fr për të përsëritur lëndët dhe për të bërë shtigjet. Shtigjet e kompanive mbeten të hapura për të gjithë."
   titre: "Rrugët"
   jeux: "Lojëra"
@@ -2841,4 +2895,6 @@ entraide:
   d_ph_specialite: "Energji"
   d_ph_matiere: "Rezistenca e materialeve"
   d_ph_dossier: "Provimet 2025"
+# Matériel et évènements déclarés à l'école, côté asso (assets/js/bureau.js, SQL 57). do_note remplace celle de « bureau ».
+demarches: {"s_materiel": "Pajisje", "s_declaration": "Deklaro", "dm_vide": "Asnjë pajisje e kërkuar.", "dm_nouveau": "Kërko pajisje", "dm_retrait": "Marrja", "dm_retour": "Kthimi", "dm_libre": "%n të lira", "dm_envoyer": "Dërgoja shkollës", "dm_err_vide": "Zgjidh të paktën një pajisje.", "dm_err_date": "Zgjidh data të ardhshme, me fundin pas fillimit.", "dm_limite": "Shumë kërkesa sot. Provo përsëri nesër.", "dm_rendue": "U kthye", "de_vide": "Asnjë aktivitet i deklaruar.", "de_nouveau": "Deklaro një aktivitet", "de_debut": "Fillimi", "de_fin": "Fundi", "de_lieu": "Vendi", "de_alcool": "Do të ketë alkool", "de_ext": "I hapur për persona jashtë shkollës", "de_secu": "Siguria e parashikuar", "de_secu_ex": "Ndihma e parë, roje, transport", "de_resp": "Përgjegjësi në vend", "de_tel": "Telefoni i tij", "de_err": "Plotëso vendin, numrin e personave, përgjegjësin dhe telefonin.", "do_note": "Këto dokumente i hap vetëm ekipi i shoqatës. Shkolla sheh vetëm nëse ekzistojnë dhe datën e tyre. Gjithçka mbetet pas dorëzimit."}
 presentation: {"carte_titre": "Faqja në një minutë", "carte_texte": "Timothée të shoqëron.", "titre": "Zbulo Impact ESTP në një minutë", "revoir": "Shiko sërish prezantimin", "fermer": "Mbyll", "plus_tard": "Më vonë", "mention_ia": "Avatar IA i Timothée de Varax, krijuar me pëlqimin e tij. Titra të disponueshme.", "a_venir": "Videoja vjen shumë shpejt."}

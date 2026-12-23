@@ -1,0 +1,17 @@
+---
+layout: default
+title: "Demandes de salle"
+description: "Espace d'administration d'Impact ESTP, réservé aux comptes autorisés."
+permalink: /administration/salles/
+admin: true
+admin_script: admin-salles
+noindex: true
+sitemap: false
+---
+{%- comment -%}
+  Demandes de salle des assos (Timo, 23 déc. 2026) : la personne qui gère les salles d'un campus accorde ou refuse.
+  Tout vient de Supabase après vérification (assets/js/admin-salles.js, supabase/55-administration-salles.sql).
+{%- endcomment %}
+<div class="wrap adm" id="adm-salles" aria-live="polite">
+  <div class="adm-vide"><h1>Salles</h1><p>Chargement…</p></div>
+</div>

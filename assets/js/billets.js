@@ -1090,6 +1090,8 @@
     info(e.id).then(function (x) { if (x) n.textContent = prisPlaces(x); });
     var s = boutonIco('scan', txt('scanner'), 'primary');
     s.addEventListener('click', function () { scanner(e); });
+    // Asso partenaire (SQL 56) : elle aide à l'entrée, la liste des inscrits reste à l'asso qui organise.
+    if (e.scanSeul) { boite.appendChild(n); boite.appendChild(s); zone.appendChild(boite); return; }
     var l = boutonIco('liste', txt('inscrits'), '');
     l.addEventListener('click', function () { liste(e, function () { info(e.id).then(function (x) { if (x) n.textContent = prisPlaces(x); }); }); });
     boite.appendChild(n);

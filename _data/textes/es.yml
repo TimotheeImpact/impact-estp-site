@@ -27,10 +27,11 @@ commun:
   groupe_impact: Groupe Impact
   univers:
     aria: "Las dos partes de Impact ESTP"
-    media: "El medio"
-    media_sous: "Entrevistas, pódcast, prensa"
-    appli: "La app estudiantil"
-    appli_sous: "Agenda, asociaciones, prácticas"
+    media: "Medio"
+    appli: "App"
+    admin: "Administración"
+    appli_reserve: "Solo para alumnos de la ESTP"
+    admin_reserve: "Solo para cuentas autorizadas"
   mon_profil: Mi perfil
   menu: Menú
   menu_fermer: Cerrar el menú
@@ -754,6 +755,14 @@ compte:
     etoile: "Estrellas"
     confetti: "Confeti"
     flocon: "Copos de nieve"
+    pont: "Puente"
+    ville: "Ciudad de noche"
+    festival: "Festival"
+    artifice: "Fuegos artificiales"
+    points_n: "%n puntos"
+    evts_1: "1 evento"
+    evts_n: "%n eventos"
+    nouveau: "Nuevo decorado desbloqueado"
   bv_fermer: Cerrar
   label: Espacio de miembros
   titre: Tu cuenta Impact
@@ -1764,6 +1773,9 @@ agenda:
   cal_assos: Siguiendo
   cal_autres: Otras asociaciones
   cal_sport: "Deporte"
+  puce_assos: "Asociaciones"
+  puce_forums: "Foros"
+  a_venir: "Próximamente"
   cals_aria: Calendarios
   zone_titre: Eventos cerca
   reglages: Ajustes de la agenda
@@ -1807,6 +1819,8 @@ agenda:
     rien_semaine: Nada previsto esta semana.
     vue_jour: Ver un día
     vue_semaine: Ver toda la semana
+    affichage: "Vista"
+    plan: "Ver en el plano del campus"
     membres: Solo para miembros
     nouveau: Nuevo
     annule: Anulado
@@ -1825,6 +1839,17 @@ agenda:
     aujourdhui: hoy
     demain: mañana
     journee: Todo el día
+    jusqua: "hasta las %h"
+    avec: "Con"
+    jusquau: "hasta el %d"
+    un_cours: "1 clase"
+    n_cours: "%n clases"
+    un_exam: "1 examen"
+    n_exam: "%n exámenes"
+    un_evt: "1 evento"
+    n_evt: "%n eventos"
+    et: "y"
+    rien: "Nada previsto."
     jy_vais: Voy
     prochain: 'Siguiente: %h, %t'
     demain_a: Mañana desde las %h
@@ -2017,6 +2042,10 @@ barre_appli:
     g_passer: Saltar
     g_suivant: Siguiente
     g_plus_tard: Más tarde
+    a_titre: "Elige tres asociaciones"
+    a_texte: "Sus eventos llegan a tu agenda."
+    a_fini: "Listo"
+    a_erreur: "No ha funcionado. Inténtalo de nuevo."
     g_fin: Vamos
     g1_t: "¡Hola, soy Bâti!"
     g1_d: Te lo enseño todo en 30 segundos.
@@ -2152,6 +2181,20 @@ assos_espace:
   voir_page: Ver la página
   e_titre: Título
   e_date: Fecha
+  as_assos: "¿Con otras asociaciones?"
+  as_assos_aide: "Cada asociación recibe una invitación. El evento aparece en su página cuando acepta."
+  as_chercher: "Buscar una asociación"
+  as_role: "Función de %a"
+  as_role_ex: "Ej. banquete"
+  e_date2: "Último día (si dura varios)"
+  e_orga: "Organiza %a"
+  e_avec: "Con"
+  p_attente: "pendiente"
+  p_refuse: "rechazado"
+  p_invite: "%a os invita"
+  p_accepter: "Aceptar"
+  p_refuser: "Rechazar"
+  p_quitter: "Retirarse"
   e_debut: Inicio
   e_fin: Fin
   e_lieu: Lugar
@@ -2512,6 +2555,17 @@ calendrier: {"ajouter": "Añadir a mi calendario", "google": "Google Calendar", 
 assistant: {"label": "Asistente", "titre": "Haz tu pregunta", "intro": "Estudios, horario, prácticas, eventos: el Asistente busca la respuesta por ti en la información de la escuela y de Impact.", "ferme_titre": "Solo para estudiantes", "ferme_texte": "Inicia sesión con tu cuenta Impact para hablar con el Asistente.", "ferme_btn": "Iniciar sesión", "ecole_texte": "El Asistente lee información reservada a los estudiantes: primero confirma tu correo de la escuela en Mi perfil.", "placeholder": "Escribe tu pregunta…", "envoyer": "Enviar", "nouvelle": "Nueva conversación", "suggestions": ["¿Cuándo es mi próxima clase?", "¿Cómo encuentro unas prácticas?", "¿Qué eventos hay esta semana?", "¿A quién contacto en secretaría?"], "avertissement": "Respuestas escritas por una IA (Claude) a partir de la información de la escuela y de Impact: puede equivocarse, la secretaría tiene la última palabra. Tus mensajes no se guardan.", "moi": "Tú", "bot": "Asistente", "reflechit": "El Asistente está buscando…", "restant": "Te quedan %n% pregunta(s) hoy.", "e_plafond": "Ya hiciste todas tus preguntas de hoy. Vuelve mañana o escribe al equipo con la burbuja «¿Una pregunta?».", "e_config": "El Asistente aún no está listo. Escribe al equipo con la burbuja «¿Una pregunta?».", "e_occupe": "El Asistente está muy solicitado. Inténtalo de nuevo en un minuto.", "e_ia": "No ha funcionado. Inténtalo de nuevo en un momento.", "e_refus": "No puedo responder a esa pregunta. Escribe al equipo con la burbuja «¿Una pregunta?».", "bulle_lien": "O pregunta ahora mismo al Asistente →", "equipe": "Escribir al equipo", "micro": "Hablar", "ecoute": "Te escucho…", "fermer": "Cerrar", "dicter": "Toca el micrófono del teclado para dictar", "liens": "Enlaces (%n)", "acc_oui": "Acepto", "acc_retirer": "Retirar mi consentimiento", "acc_avant": "Acepto la ", "acc_lien": "política de privacidad", "acc_apres": ": mis preguntas las trata Claude, la IA de Anthropic."}
 
 parcours:
+  puce_matieres: "Mis asignaturas"
+  puce_entreprises: "Empresas"
+  du_jour: "Hoy, 5 minutos"
+  du_jour_fait: "Hecho por hoy"
+  encore: "Una más"
+  raison_partiel: "Examen: {d}"
+  raison_cours: "Próxima clase: {d}"
+  n_sur: "{n} de {t}"
+  a_commencer: "por empezar"
+  fini: "terminado"
+  prepa_partiel: "Para el examen"
   reserve_texte: "Confirma tu dirección @estp.fr para repasar tus cursos y hacer los recorridos. Los recorridos de empresas siguen abiertos a todos."
   titre: "Rutas"
   jeux: "Juegos"
@@ -2841,4 +2895,6 @@ entraide:
   d_ph_specialite: "Energía"
   d_ph_matiere: "Resistencia de materiales"
   d_ph_dossier: "Exámenes 2025"
+# Matériel et évènements déclarés à l'école, côté asso (assets/js/bureau.js, SQL 57). do_note remplace celle de « bureau ».
+demarches: {"s_materiel": "Material", "s_declaration": "Declarar", "dm_vide": "Ningún material solicitado.", "dm_nouveau": "Solicitar material", "dm_retrait": "Recogida", "dm_retour": "Devolución", "dm_libre": "%n disponibles", "dm_envoyer": "Enviar a la escuela", "dm_err_vide": "Elige al menos un objeto.", "dm_err_date": "Elige fechas futuras, con el final después del inicio.", "dm_limite": "Demasiadas solicitudes hoy. Inténtalo mañana.", "dm_rendue": "Devuelto", "de_vide": "Ningún evento declarado.", "de_nouveau": "Declarar un evento", "de_debut": "Inicio", "de_fin": "Fin", "de_lieu": "Lugar", "de_alcool": "Habrá alcohol", "de_ext": "Abierto a personas de fuera de la escuela", "de_secu": "Seguridad prevista", "de_secu_ex": "Socorristas, vigilantes, lanzaderas", "de_resp": "Responsable en el lugar", "de_tel": "Su teléfono", "de_err": "Indica el lugar, el número de personas, el responsable y su teléfono.", "do_note": "Solo el equipo de la asociación abre estos documentos. La escuela solo ve si existen y su fecha. Todo queda tras el relevo."}
 presentation: {"carte_titre": "El sitio en un minuto", "carte_texte": "Timothée te lo enseña.", "titre": "Descubre Impact ESTP en un minuto", "revoir": "Ver de nuevo la presentación", "fermer": "Cerrar", "plus_tard": "Más tarde", "mention_ia": "Avatar IA de Timothée de Varax, creado con su consentimiento. Subtítulos disponibles.", "a_venir": "El vídeo llega muy pronto."}

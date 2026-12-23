@@ -128,6 +128,7 @@
   <div class="ae-g" id="ae-g" hidden>
     <label class="visually-hidden" for="ae-g-choix">{{ a.titre_gerer }}</label>
     <select class="ae-g-choix" id="ae-g-choix" hidden></select>
+    <ul class="ae-invites" id="ae-invites" hidden></ul>
     <div class="ae-onglets" role="tablist" id="ae-onglets">
       <button type="button" role="tab" data-onglet="tableau" aria-selected="true">{{ t.tableau.onglet }}</button>
       <button type="button" role="tab" data-onglet="page" aria-selected="false">{{ a.page }}</button>
@@ -243,6 +244,7 @@
               <label class="ae-as-champ">{{ a.e_debut }}<input type="time" id="ae-e-h1" required></label>
               <label class="ae-as-champ">{{ a.e_fin }}<input type="time" id="ae-e-h2" required></label>
             </div>
+            <label class="ae-as-champ">{{ a.e_date2 }}<input type="date" id="ae-e-date2"></label>
             {%- comment -%} Calendrier commun (Timo, 22 déc.) : autre évènement d'une asso ou des Alumni de la région le même jour. {%- endcomment %}
             <div class="ae-conflit" id="ae-e-conflit" role="status" aria-live="polite" hidden></div>
           </div>
@@ -262,6 +264,14 @@
           <div class="ae-as-etape" data-etape="desc" hidden>
             <label class="ae-as-q" for="ae-e-desc">{{ a.as_desc }}</label>
             <textarea class="ae-as-grand" id="ae-e-desc" maxlength="1500" rows="6"></textarea>
+          </div>
+          {%- comment -%} Évènement inter-assos (Timo, 23 déc., SQL 56). {%- endcomment %}
+          <div class="ae-as-etape" data-etape="assos" hidden>
+            <label class="ae-as-q" for="ae-e-assos-q">{{ a.as_assos }}</label>
+            <p class="ae-as-aide">{{ a.as_assos_aide }}</p>
+            <ul class="ae-assos-c" id="ae-e-assos-c"></ul>
+            <input class="ae-as-grand" type="search" id="ae-e-assos-q" maxlength="60" autocomplete="off" placeholder="{{ a.as_chercher }}">
+            <ul class="ae-assos-t" id="ae-e-assos-l"></ul>
           </div>
           <div class="ae-as-etape" data-etape="billets" hidden>
             <p class="ae-as-q">{{ a.as_billets }}</p>
@@ -328,6 +338,7 @@
     {%- comment -%} Outils du bureau (Timo, 22 déc.) : assets/js/bureau.js, SQL 43. {%- endcomment %}
     <section class="ae-panneau" data-panneau="bureau" role="tabpanel" hidden>
       <script type="application/json" id="bu-textes">{{ t.bureau | jsonify }}</script>
+      <script type="application/json" id="bu-demarches">{{ t.demarches | jsonify }}</script>
       <div class="tr bu" id="bu"></div>
     </section>
 

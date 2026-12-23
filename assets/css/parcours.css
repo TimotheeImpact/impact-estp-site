@@ -201,22 +201,7 @@
 
 .pc-vide { margin: 10px 0 0; color: var(--ink-soft); }
 
-/* Reprendre : une ligne à elle, sous le titre. Elle se superposait au bouton Jeux (Timo, 23 déc.). */
-.pc-reprendre { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px 16px 10px 10px; border-radius: var(--radius); background: var(--cta-bg); color: var(--cta-fg); text-decoration: none; }
 
-.pc-reprendre-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.22); font-size: .75rem; }
-
-.pc-reprendre-mots { flex: 1; display: grid; min-width: 0; line-height: 1.15; }
-
-.pc-reprendre-t { font: 700 .85rem/1.2 var(--font-display); }
-
-.pc-reprendre-n { font-size: .72rem; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.pc-reprendre-ou { flex: none; font: 500 .85rem/1 var(--font-mono); }
-
-.pc-filtres { display: flex; gap: 8px; margin: 0 0 10px; }
-
-.pc-filtre { flex: 1 1 0; min-width: 0; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--sheet); color: inherit; font: 600 .9rem/1.2 var(--font-display); }
 
 .pc-niveaux { justify-content: center; margin: -4px 0 6px; }
 
@@ -267,9 +252,7 @@
 
 .pc-puce-cursus { border-color: var(--brand); }
 
-.pc-cursus { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
 
-.pc-classe { font-family: var(--font-display); font-weight: 800; }
 
 .pc-changer { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink-soft); font: 600 0.8rem/1 var(--font-display); cursor: pointer; }
 
@@ -281,7 +264,6 @@ a.pc-matiere:hover { border-color: var(--brand); }
 
 .pc-matiere.fini .pc-m-compte { color: var(--leaf); }
 
-.pc-matiere.bientot { opacity: 0.55; }
 
 .pc-m-emoji { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--leaf-tint); font-size: 1.35rem; }
 
@@ -309,27 +291,14 @@ a.pc-matiere:hover { border-color: var(--brand); }
 
 @keyframes pc-bulle-in { from { transform: translateY(-8px) scale(.9); opacity: 0; } }
 
-/* Accueil de l'onglet et espace académique : deux tuiles qui se partagent l'écran (Timo, 20 déc.) */
-.pc-deux { display: flex; flex-direction: column; gap: 12px; min-height: 340px; }
-.pc-espace { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px 22px; border-radius: var(--radius-lg); border: 1px solid var(--line); border-left: 5px solid var(--pc, var(--brand)); background: var(--sheet); color: inherit; text-decoration: none; overflow: hidden; }
-.pc-espace:hover { border-color: var(--brand); }
-.pc-espace-num { position: absolute; top: 22px; left: 22px; font: 500 0.85rem/1 var(--font-mono); color: var(--ink-soft); }
-.pc-espace-t { position: relative; font-family: var(--font-text); font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.1; max-width: 12ch; }
-.pc-espace-d { position: relative; color: var(--ink-soft); font-size: 0.95rem; }
-.pc-espace-fleche { position: absolute; top: 18px; right: 22px; font-size: 1.5rem; color: var(--brand); }
-.pc-vue-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pc-vue-tete .pc-accueil-t { margin-bottom: 14px; }
-.pc-outil { flex: none; width: 44px; height: 44px; margin-bottom: 14px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); text-decoration: none; font-size: 1.2rem; }
 
 /* Une couleur par espace, reprise partout : bande à gauche des cartes, progression, choix (Timo, 20 déc.) */
-.pc-v-accueil, .pc-v-academique, .pc-v-cours, .pc-v-classement, .pc-espace-academique, .pc-espace-cours { --pc: var(--brand); }
-.pc-v-partiels, .pc-espace-partiels { --pc: #d9822b; }
-.pc-v-entreprise, .pc-espace-entreprise { --pc: var(--leaf); }
+.pc-v-cours, .pc-v-classement { --pc: var(--brand); }
+.pc-v-partiels { --pc: #d9822b; }
+.pc-v-entreprise { --pc: var(--leaf); }
 .pc-refaire { flex: none; margin-left: auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-soft); }
-.pc-outil-jeux { width: auto; height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; color: inherit; font: 600 0.85rem/1 var(--font-display); }
 
 /* Examen blanc */
-.pc-examen-carte { width: 100%; margin: 0 0 14px; font: inherit; text-align: left; cursor: pointer; }
 .pc-puces-col { flex-wrap: wrap; overflow: visible; }
 .pc-examen-fin { padding-top: 10px; }
 .pc-note { margin: 4px 0; display: flex; align-items: baseline; justify-content: center; gap: 4px; }
@@ -337,18 +306,71 @@ a.pc-matiere:hover { border-color: var(--brand); }
 .pc-note-sur { font: 500 1.3rem/1 var(--font-mono); color: var(--ink-soft); }
 .pc-a-reviser { margin: 22px 0 10px; }
 
-/* Site sur ordinateur (hors appli) : les deux espaces côte à côte, sur une colonne plus large (Timo, 21 déc.) */
-@media (min-width: 901px) {
-  html:not(.en-appli) .parcours:has(.pc-deux) { max-width: 960px; }
-  html:not(.en-appli) .pc-deux { flex-direction: row; min-height: 300px; }
-}
-/* Appli sur tablette : pareil, avec des cartes à taille normale. */
-@media (min-width: 700px) {
-  .en-appli .parcours:has(.pc-deux) { max-width: 860px; }
-  .en-appli .pc-deux { flex-direction: row; min-height: 300px; }
-}
-
 /* Encart « Réservé aux élèves ESTP » à la place des cours, partiels et classement (Timo 22 déc.) */
 .pc-reserve { margin-top: 8px; }
 
-.pc-reserve-retour { font-weight: 600; color: var(--brand); }
+/* ---------- Accueil de l'onglet (Timo, 23 déc.) : la leçon du jour, puis les matières et leurs leçons ---------- */
+.parcours:has(.pc-choix) { max-width: none; }
+.pc-vue-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 16px; }
+.pc-vue-tete .pc-accueil-t { flex: 1; margin: 0; }
+.pc-choix { display: flex; gap: 6px; }
+.pc-outils { display: flex; gap: 6px; }
+.pc-outil { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--sheet); text-decoration: none; font-size: 1.1rem; }
+.pc-outil:hover { border-color: var(--brand); }
+
+.pc-jour { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 0 0 26px; padding: 22px 26px; border-radius: 20px; background: #0b3e4a; color: #fff; }
+.pc-jour p, .pc-jour h2 { margin: 0; }
+.pc-jour-mots { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.pc-jour-l { font: 700 0.9rem/1.3 var(--font-display); color: #a9d98d; }
+.pc-jour-t { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 500; line-height: 1.15; color: #fff; }
+.pc-jour-s { color: #cfe0e3; }
+.pc-jour-b { flex: none; padding: 14px 28px; border: 0; border-radius: 999px; background: #fff; color: #0b3e4a; font: 700 1rem/1.2 var(--font-display); cursor: pointer; }
+.pc-jour-b:hover { background: #e7f2e1; }
+.pc-jour-b:focus-visible { outline: 3px solid #a9d98d; outline-offset: 3px; }
+.pc-jour-fait { background: #2d5a26; }
+.pc-jour-fait .pc-jour-l::before { content: "✓ "; }
+
+.pc-cursus { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.pc-soustitre { margin: 0; font: 700 0.82rem/1.3 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--leaf-ink); }
+.pc-classe { flex: 1; font: 500 0.85rem/1 var(--font-mono); color: var(--ink-soft); }
+.pc-duo { display: grid; gap: 22px; align-items: start; }
+.pc-duo > * { min-width: 0; }
+.pc-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pc-mat { box-sizing: border-box; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pc-mat:hover { border-color: var(--brand); }
+.pc-mat[aria-expanded="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.pc-mat-t { font: 700 1rem/1.3 var(--font-display); }
+.pc-mat-e { font-size: 0.9rem; color: var(--ink-soft); white-space: nowrap; }
+.pc-mat-partiel { font-weight: 700; color: #c62f34; }
+[data-theme="sombre"] .pc-mat-partiel { color: #ff8a8e; }
+.pc-mat .pc-barre { grid-column: 1 / -1; height: 6px; }
+.pc-examen { margin-top: 10px; border-left: 5px solid #d9822b; }
+.pc-mat-s { grid-column: 1 / -1; margin-top: -6px; font-size: 0.88rem; color: var(--ink-soft); }
+.pc-attente { margin-top: 14px; color: var(--ink-soft); font-size: 0.92rem; }
+.pc-attente summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; }
+.pc-attente ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 3px; }
+
+.pc-fil[hidden] { display: none; }
+.pc-fil { padding: 12px 4px 6px 12px; }
+.pc-fil-p { margin: 16px 0 0; font: 700 0.86rem/1.3 var(--font-display); color: #b0661b; }
+[data-theme="sombre"] .pc-fil-p { color: #eda55c; }
+.pc-fil-l { list-style: none; margin: 10px 0 0; padding: 0; }
+.pc-fil-l li { position: relative; padding-bottom: 12px; }
+.pc-fil-l li:not(:last-child)::before { content: ""; position: absolute; left: 20px; top: 42px; bottom: 0; width: 3px; background: var(--line); }
+.pc-fil-b { width: 100%; display: flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 0.98rem/1.3 var(--font-display); text-align: left; cursor: pointer; }
+.pc-fil-b:hover .pc-fil-t { text-decoration: underline; }
+.pc-fil-r { flex: none; box-sizing: border-box; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line); background: var(--paper); font-size: 0.92rem; color: var(--ink-soft); }
+.pc-fil-l .fait .pc-fil-r { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.pc-fil-l .fait .pc-fil-t { color: var(--ink-soft); }
+.pc-fil-l .actuel .pc-fil-r { background: #0b3e4a; border-color: #0b3e4a; color: #fff; box-shadow: 0 0 0 4px var(--brand-tint); padding-left: 2px; }
+
+@media (min-width: 860px) {
+  .pc-duo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .pc-duo > .pc-fil { position: sticky; top: 96px; padding: 20px 24px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--sheet); }
+  .pc-matieres-duo { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .pc-vue-tete .pc-choix { order: 3; flex: 1 0 100%; }
+  .pc-jour { padding: 20px; }
+  .pc-jour-b { flex: 1 0 100%; }
+}

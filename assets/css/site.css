@@ -3,7 +3,7 @@
    filets plutôt qu'ombres, encadrés arrondis aux couleurs du logo.
    Polices hébergées sur le site (aucun appel à Google Fonts). */
 
-/* Drapeaux en emoji (🇲🇦, 🇫🇷…) : Windows ne les dessine pas, on les fournit (Twemoji, CC BY 4.0 ; assets/fonts/LICENSE-twemoji-country-flags.md). */
+/* Drapeaux en emoji (🇲🇦, 🇫🇷…) : Windows ne les dessine pas, on les fournit (Twemoji, CC BY 4.0 ; assets/fonts/LICENSE-twemoji-country-flags.txt). */
 @font-face { font-family: "Drapeaux"; font-display: swap; src: url("../fonts/twemoji-country-flags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F; }
 @font-face {
   font-family: "Archivo"; font-style: normal; font-display: swap;
@@ -146,11 +146,13 @@ h3 { font-stretch: 100%; letter-spacing: -0.005em; }
 .bande { --bande-h: 38px; margin: 0 -16px; background: #0b3e4a; }
 [data-theme="sombre"] .bande { background: #050f12; }
 .bande-in { max-width: 1120px; margin-inline: auto; height: var(--bande-h); display: flex; align-items: flex-end; gap: 6px; }
-.top .bande a { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 16px; border-radius: 12px 12px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.9rem; white-space: nowrap; box-shadow: none; }
+.top .bande a { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 16px; border-radius: 12px 12px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.9rem; white-space: nowrap; box-shadow: none; }
 .top .bande a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
 .top .bande a.actif { background: var(--paper); color: var(--ink); }
 .bande b { font-weight: 700; }
-.bande span { font-family: var(--font-body, inherit); font-weight: 400; font-size: 0.82rem; opacity: 0.8; }
+.bande-cadenas { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; opacity: 0.75; }
+.bande a.ouvert .bande-cadenas { display: none; }
+.en-appli .bande-cadenas, .en-appli .bande a[data-partie="admin"]:not(.actif) { display: none; }
 .brand { display: block; line-height: 0; }
 .brand img { height: 48px; width: auto; }
 .top .wrap > nav { margin-left: auto; }
@@ -1045,7 +1047,6 @@ footer { padding-block: 72px 40px; }
   /* Téléphone : le menu montre les deux parties, chacune avec son titre */
   .bande-in { gap: 0; }
   .top .bande a { flex: 1; justify-content: center; padding: 0 8px; }
-  .bande span { display: none; }
   .js .top .wrap > nav.ouvert { display: flex; flex-direction: column; gap: 10px; }
   .top .nav-partie { display: block; }
   .top .nav-partie.actif { order: -1; }
@@ -1409,9 +1410,9 @@ footer { padding-block: 72px 40px; }
 .forum-encart-vide { margin: 0 0 14px; color: var(--ink-soft); }
 .forum-encart-actions { margin: 14px 0 0; }
 
-/* Question et jeu du jour, en petit : une rangée dans la page, ou les marges sur grand écran (Timo, 23 déc. 2026) */
-.cotes { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 12px; }
-.cotes:has(#sondage[hidden]), .cotes:not(:has(#sondage)) { grid-template-columns: minmax(0, 1fr); }
+/* Question et jeu du jour, en petit : dans la page, ou l'un après l'autre dans les marges sur grand écran (Timo, 23 déc. 2026) */
+.cotes { margin-block: 12px 32px; }
+.cotes:has(#sondage[hidden]) { display: none; }
 .cote-rail:has(> [hidden]) { display: none; }
 .cote { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
 .cote[hidden] { display: none; }
@@ -1433,18 +1434,22 @@ footer { padding-block: 72px 40px; }
 .part-pourquoi { list-style: none; margin: 24px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .part-pourquoi li { padding-left: 14px; border-left: 3px solid var(--brand); font: 700 1.05rem/1.3 var(--font-display); }
 @media (max-width: 720px) { .part-pourquoi { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-.cote-jeu { align-items: center; justify-content: center; text-align: center; color: var(--ink); text-decoration: none; }
+.cote-jeu { flex-direction: row; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; }
 .cote-jeu:hover { border-color: var(--brand); }
 .cote-jeu .bati-scene { width: 44px; height: 50px; }
 .cote-jeu .bati-bulle { display: none; }
 .cote-jeu-t { font: 700 0.9rem/1.2 var(--font-display); }
-.cote-jeu .btn { min-height: 34px; padding: 6px 14px; font-size: 0.85rem; }
+.cote-jeu .btn { margin-left: auto; min-height: 34px; padding: 6px 14px; font-size: 0.85rem; }
 @media (min-width: 1440px) {
   html:not(.en-appli) main:has(> .cotes) { position: relative; }
   html:not(.en-appli) .cotes { display: contents; }
   html:not(.en-appli) .cote-rail { position: absolute; top: 24px; bottom: 60px; z-index: 1; width: min(210px, calc(50vw - 560px - 26px)); pointer-events: none; }
   html:not(.en-appli) .cote-rail-g { right: calc(100% + 10px); }
   html:not(.en-appli) .cote-rail-d { left: calc(100% + 10px); }
+  html:not(.en-appli) .cote-jeu { flex-direction: column; justify-content: center; gap: 8px; text-align: center; }
+  html:not(.en-appli) .cote-jeu .btn { margin: 0; }
+  .js:not(.en-appli) .cote-rail[data-apres] { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s; }
+  .js:not(.en-appli) .cote-rail[data-apres].vu { opacity: 1; visibility: visible; }
   html:not(.en-appli) .cote-rdv { flex-direction: column; align-items: stretch; text-align: center; }
   html:not(.en-appli) .cote-rdv { padding: 12px 8px; }
   html:not(.en-appli) .cote-rdv .btn { display: block; white-space: normal; padding: 10px 6px; font-size: 0.85rem; line-height: 1.25; }
@@ -1894,7 +1899,6 @@ a.ajd-carte:hover { background: color-mix(in srgb, var(--ag) 18%, transparent); 
 /* La bande du haut reste dans l'appli : un doigt suffit pour passer du média à l'appli étudiante (Timo, 23 déc.). */
 .en-appli .bande { --bande-h: 44px; padding-top: env(safe-area-inset-top); }
 .en-appli .top .bande a { flex: 1; justify-content: center; height: 38px; padding: 0 8px; }
-.en-appli .bande span { display: none; }
 .en-appli .top { top: 0; transition: transform 0.25s ease; }
 .en-appli .top .wrap { flex-wrap: nowrap; padding-block: 8px; }
 .en-appli .brand img { height: 34px; }
@@ -2157,6 +2161,31 @@ a.demarrage-etape:hover { border-color: var(--leaf); }
 .demarrage-etape.bloque { opacity: .5; }
 .demarrage-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .9rem; border: 1.5px solid currentColor; }
 .demarrage-etape.fait .demarrage-n { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+button.demarrage-etape { width: 100%; font: inherit; font-weight: 600; background: none; cursor: pointer; }
+button.demarrage-etape.suivante { background: var(--cta-bg); }
+.demarrage-assos { display: grid; gap: 12px; padding: 14px 2px 6px; text-align: left; }
+.demarrage-assos[hidden] { display: none; }
+.demarrage-assos-tete { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.demarrage-assos-tete div { display: grid; gap: 2px; }
+.demarrage-assos-tete div span { font-size: 0.92rem; color: var(--ink-soft); }
+.demarrage-compte { flex: none; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.demarrage-compte.ok { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+.demarrage-campus, .demarrage-liste { display: flex; flex-wrap: wrap; gap: 8px; }
+.demarrage-campus:empty, .demarrage-note:empty { display: none; }
+.demarrage-campus button { padding: 4px 2px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-soft); font: 600 0.92rem/1.3 var(--font-display); cursor: pointer; }
+.demarrage-campus { gap: 6px 14px; }
+.demarrage-campus button[aria-pressed="true"] { color: var(--ink); border-color: var(--leaf); }
+.demarrage-liste { max-height: min(216px, 30vh); overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.demarrage-asso { min-height: 40px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 0.92rem/1.3 var(--font-display); cursor: pointer; }
+.demarrage-asso[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+.demarrage-note { margin: 0; font-size: 0.92rem; }
+.demarrage-fini { justify-self: start; }
+/* Au premier lancement, la place va aux assos : Bâti et les étapes faites se retirent. */
+.guide-carte.choix .guide-bati, .guide-carte.choix li:has(.fait), .guide-carte.choix .demarrage-t { display: none; }
+@media (max-width: 600px) { .demarrage-carte.choix li:has(.fait) { display: none; } }
+.guide-carte.choix { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.guide-carte.choix .demarrage-fini { justify-self: stretch; justify-content: center; }
+.demarrage-fini:disabled { opacity: 0.45; cursor: default; }
 .demarrage-plus-tard { margin-top: 6px; }
 .demarrage-carte:not(.guide-carte) .demarrage-plus-tard { display: block; margin: 8px 0 0 auto; }
 /* Accueil : invitation à créer un compte (visiteurs sans compte) */
