@@ -68,9 +68,12 @@
   document.getElementById('ajd-date').textContent = cap(fJour ? fJour.format(maintenant) : '');
   var cartes = document.getElementById('ajd-cartes');
 
-  var carte = function (cls, haut, titre, bas, lien) {
-    var c = el(lien ? 'a' : 'div', 'ajd-carte ' + (cls || ''));
-    if (lien) c.href = lien;
+  // « ancre » : l'endroit de la page Évènements à ouvrir. Le lien est copié du modèle de la page.
+  var modele = document.getElementById('ajd-modele');
+  var carte = function (cls, haut, titre, bas, ancre) {
+    var c = ancre ? modele.cloneNode(false) : el('div');
+    c.className = 'ajd-carte ' + (cls || '');
+    if (ancre) { c.removeAttribute('id'); c.hidden = false; c.hash = ancre; }
     c.appendChild(el('span', 'ajd-haut', haut));
     c.appendChild(el('span', 'ajd-titre', titre));
     if (bas) c.appendChild(el('span', 'ajd-bas', bas));
@@ -115,7 +118,7 @@
             restants.length ? txt('fin_a').replace('%h', heure(duJour[duJour.length - 1].fin)) : '');
         } else if (!proch) carte('ajd-stat', txt('cours_jour'), txt('aucun'), '');
       } else {
-        carte('ajd-relier', 'MyESTP', txt('relier'), txt('relier_bas'), document.querySelector('.ajd-lien').getAttribute('href').split('#')[0] + '#agenda-relier');
+        carte('ajd-relier', 'MyESTP', txt('relier'), txt('relier_bas'), 'agenda-relier');
       }
       // Zone choisie dans Mon agenda (gardée sur l'appareil), sinon la ville des cours, sinon l'Île-de-France.
       var Z = { partout: [], zones: [] };
@@ -141,7 +144,7 @@
       if (e) {
         var dt = new Date(e.debut + 'T00:00:00');
         carte('ajd-evt', (fCourt ? fCourt.format(dt) : e.debut) + ' · ' + txt('evenement'), (e.titre && (e.titre[langue] || e.titre.fr)) || '', e.ville || '',
-          bloc.getAttribute('data-evts-page') + '#evt-' + e.id);
+          'evt-' + e.id);
       }
       bloc.hidden = !cartes.children.length;
     });
