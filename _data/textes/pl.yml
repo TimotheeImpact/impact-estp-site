@@ -183,7 +183,7 @@ accueil:
   presse_texte: artykuł pisany przez studentów inżynierii, by zrozumieć budowy i energię, które tworzą jutro.
   presse_tous: Wszystkie artykuły
   presse_decouvrir: Odkryj nasze artykuły
-  presse_bientot: 'Pierwszy artykuł %date%: wyjaśnienia, zawody, debaty i dalszy ciąg naszych wywiadów.'
+  presse_bientot: 'Pierwszy artykuł, %date%: wyjaśnienia, zawody, debaty i dalszy ciąg naszych wywiadów.'
   presse_bientot_sans_date: 'Redakcja przygotowuje pierwszy artykuł: wyjaśnienia, zawody, debaty i dalszy ciąg naszych wywiadów.'
   portes_label: Z Impact
   portes_titre: Trzy sposoby, by do nas dołączyć
@@ -541,7 +541,7 @@ presse:
   rubrique: Section
   rubrique_aria: Filtruj według działu
   toutes: Wszystkie
-  vide: Pierwszy artykuł ukaże się %date%.
+  vide: "Premiera pierwszego artykułu: %date%."
   vide_sans_date: 'Redakcja przygotowuje pierwszy artykuł z jednym celem: nowy artykuł co miesiąc.'
   formats_label: Nasze artykuły
   formats_titre: Cztery rodzaje artykułów
@@ -1240,8 +1240,8 @@ partenaires:
   rdv: "Umów rozmowę"
   pourquoi:
     - "Zobaczą cię ci, których zatrudniasz"
-    - "Jedno wideo przydatne cały rok"
-    - "Kandydaci przedstawieni za ich zgodą"
+    - "Widoczność przez cały rok"
+    - "Dostęp do puli talentów"
   chiffres_aria: "Impact ESTP w liczbach"
   formats_titre: "Nasze formaty"
   confiance_titre: "Pracują z nami"
@@ -1801,7 +1801,23 @@ agenda:
   applis_titre: Aplikacje twojej uczelni
   applis_note: 'Impact nie zastępuje tych aplikacji: prowadzi cię do nich.'
   ouvrir: Otwórz
+  relier_cours: "Połącz moje zajęcia"
+  a_titre: "Tytuł"
+  a_date: "Data"
+  a_debut: "Początek"
+  a_fin: "Koniec"
+  a_journee: "Cały dzień"
+  a_hebdo: "Co tydzień"
+  a_lieu: "Miejsce (opcjonalnie)"
+  a_enregistrer: "Zapisz"
+  a_supprimer: "Usuń"
   js:
+    ajouter: "Dodaj wydarzenie"
+    nouvel: "Nowe wydarzenie"
+    modifier: "Edytuj wydarzenie"
+    champs_manquants: "Brakuje tytułu, daty lub godziny."
+    partiel: "Egzamin"
+    evaluation: "Ocena"
     forum: "Targi"
     entrainement: "Trening"
     match: "Mecz"

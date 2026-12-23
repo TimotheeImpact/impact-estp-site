@@ -14,13 +14,13 @@ L'association {{ site.association }} (SIREN {{ site.siren }}, siège : {{ site.s
 
 Ton compte : e-mail, prénom, nom, école, campus, année, spécialité et recherche. Ton LinkedIn, ta présentation et ton CV, si tu les ajoutes.
 
-Ton agenda : le lien de ton emploi du temps et celui de ton calendrier personnel, si tu les relies.
+Ton agenda : le lien de ton emploi du temps et celui de ton calendrier personnel, si tu les relies, et les évènements que tu ajoutes. Toi seul les vois.
 
 Ton activité : assos et entreprises suivies, inscriptions et billets, parcours et jeux, réglages et notifications.
 
 Ce que tu publies : messages, commentaires, annonces de logement, fiches et annales, retours de stage, questions.
 
-Tes réponses aux questions de l'accueil et au baromètre des salaires : montrées seulement en statistiques, sans ton nom. Nous pouvons présenter celles de l'accueil aux entreprises.
+Tes réponses aux questions de l'accueil et au baromètre des salaires : montrées seulement en statistiques, sans ton nom. Nous pouvons présenter celles de l'accueil aux entreprises. Sans compte aussi : un numéro au hasard sur ton appareil évite de te compter deux fois, et une empreinte de ta connexion, effacée le lendemain, limite les abus.
 
 Si tu gères une asso : ton rôle, ses documents, ses comptes, ses demandes de salle et de matériel, et les évènements déclarés à l'école, avec le nom et le téléphone du responsable.
 

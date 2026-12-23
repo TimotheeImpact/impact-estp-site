@@ -12,15 +12,14 @@
 {%- capture _themes %}{% for e in evts %}{{ e.themes | join: "|" }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture -%}
 {%- assign themes_presents = _themes | split: "|" | uniq -%}
 {%- assign groupes = evts | group_by_exp: "e", "e.debut | date: '%Y-%m'" -%}
-<div class="page-head">
-  <p class="label">{{ te.label }}</p>
+{%- comment -%} Le calendrier d'abord : le titre ne s'affiche qu'aux visiteurs sans compte (Timo, 23 déc. 2026). {%- endcomment %}
+<div class="page-head evts-tete">
   <h1>{{ te.titre }}</h1>
-  <p class="intro">{{ te.intro }}</p>
 </div>
 
 {%- comment -%} L'agenda de l'élève connecté en tête (cours MyESTP + évènements du secteur + assos suivies) : onglet Agenda de l'appli (Timo, 12 déc. 2026). {%- endcomment %}
-<div class="demarrage" data-demarrage="assos" hidden></div>
 <div class="evts-agenda">{% include agenda-eleve.html %}</div>
+<div class="demarrage" data-demarrage="assos" hidden></div>
 
 <div class="folds">
 {% include fold-ouvre.html id="rdv-secteur" label=te.agenda_label titre=te.agenda_titre compte=evts_secteur.size %}

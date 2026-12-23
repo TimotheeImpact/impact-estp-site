@@ -178,6 +178,7 @@
         etat.serie = 0;
       }
       sauver();
+      if (window.ImpactPoints) window.ImpactPoints.partie('metier', jour.gagne);
       if (bouton) bouton.classList.add(jour.gagne ? 'juste' : 'faux');
       window.setTimeout(function () { dessinerFin(true); }, calme ? 0 : 550);
       return;

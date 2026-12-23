@@ -69,7 +69,7 @@
     var s = el('section', 'aq');
     s.appendChild(el('p', 'adm-sur', (q.theme || 'Question') + (q.actif ? '' : ' · arrêtée')));
     s.appendChild(el('h2', '', q.question));
-    s.appendChild(el('p', 'adm-s', q.total + (q.total > 1 ? ' réponses' : ' réponse') + (q.dernier ? ' · dernière le ' + jour(q.dernier) : '')
+    s.appendChild(el('p', 'adm-s', q.total + (q.total > 1 ? ' réponses' : ' réponse') + (q.sans_compte ? ', dont ' + q.sans_compte + ' sans compte' : '') + (q.dernier ? ' · dernière le ' + jour(q.dernier) : '')
       + (q.total < MINI ? ' · à partir de ' + MINI + ', le résultat devient présentable' : '')));
     var max = Math.max.apply(null, q.choix.map(function (c) { return c.n; }));
     q.choix.forEach(function (c) {
@@ -100,13 +100,33 @@
     return s;
   };
 
-  var afficher = function (liste) {
+  // Jeux du jour : parties finies sur 30 jours, avec ou sans compte.
+  var NOMS = { sudoku: 'Sudoku du chantier', ordre: 'Le bon ordre', quiz: 'Question mystère', metier: 'Métier mystère' };
+  var carteJeux = function (j) {
+    var s = el('section', 'aq');
+    s.appendChild(el('p', 'adm-sur', 'Jeux du jour'));
+    s.appendChild(el('h2', '', 'Parties jouées ces 30 derniers jours'));
+    s.appendChild(el('p', 'adm-s', j.parties + (j.parties > 1 ? ' parties' : ' partie') + (j.sans_compte ? ', dont ' + j.sans_compte + ' sans compte' : '')));
+    j.jeux.forEach(function (x) {
+      var l = el('div', 'adm-cr');
+      l.appendChild(el('span', '', NOMS[x.jeu] || x.jeu));
+      var b = el('span', 'adm-bar'), i = el('i');
+      i.style.width = pct(x.parties, j.parties) + '%';
+      b.appendChild(i);
+      l.appendChild(b);
+      l.appendChild(el('span', 'v', String(x.parties)));
+      s.appendChild(l);
+    });
+    return s;
+  };
+
+  var afficher = function (liste, jeux) {
     racine.replaceChildren();
     var total = liste.reduce(function (n, q) { return n + q.total; }, 0);
     var tete = el('header', 'adm-tete'), rang = el('div', 'adm-row adm-sp'), mots = el('div');
     var sur = el('p', 'adm-sur'), retour = el('a', '', 'Administration');
     retour.href = '/administration/'; sur.appendChild(retour); mots.appendChild(sur);
-    mots.appendChild(el('h1', '', 'Réponses des élèves'));
+    mots.appendChild(el('h1', '', 'Réponses aux questions'));
     mots.appendChild(el('p', 'adm-s', liste.length + ' questions · ' + total + (total > 1 ? ' réponses' : ' réponse') + ' · détail par année à partir de 5 réponses'));
     rang.appendChild(mots);
     var a = el('a', 'btn primary pi pi-telecharger', 'Télécharger le tableau');
@@ -117,18 +137,23 @@
     racine.appendChild(tete);
     var grille = el('div', 'aq-grille');
     liste.forEach(function (q) { grille.appendChild(carte(q)); });
+    if (jeux && jeux.parties) grille.appendChild(carteJeux(jeux));
     racine.appendChild(grille);
   };
 
-  if (!session()) { message('Réponses des élèves', 'Connecte-toi avec le compte qui a reçu un accès.', true); return; }
+  if (!session()) { message('Réponses aux questions', 'Connecte-toi avec le compte qui a reçu un accès.', true); return; }
   jeton().then(function (s) {
-    if (!s) { message('Réponses des élèves', 'Ta session est terminée. Reconnecte-toi.', true); return null; }
-    return fetch(cfg.url + '/rest/v1/rpc/sondages_statistiques', {
-      method: 'POST', headers: { apikey: cfg.cle, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}'
-    }).then(function (r) {
+    if (!s) { message('Réponses aux questions', 'Ta session est terminée. Reconnecte-toi.', true); return null; }
+    var lire = function (nom) {
+      return fetch(cfg.url + '/rest/v1/rpc/' + nom, {
+        method: 'POST', headers: { apikey: cfg.cle, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}'
+      });
+    };
+    var jeux = lire('jeux_statistiques').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return lire('sondages_statistiques').then(function (r) {
       if (r.status === 401 || r.status === 403) { message('Accès réservé', "Ce compte n'a pas d'accès administrateur."); return null; }
       if (!r.ok) throw new Error(String(r.status));
-      return r.json().then(afficher);
+      return Promise.all([r.json(), jeux]).then(function (d) { afficher(d[0], d[1]); });
     });
-  }).catch(function () { message('Réponses des élèves', 'Impossible de charger les réponses. Réessaie dans un instant.'); });
+  }).catch(function () { message('Réponses aux questions', 'Impossible de charger les réponses. Réessaie dans un instant.'); });
 })();
