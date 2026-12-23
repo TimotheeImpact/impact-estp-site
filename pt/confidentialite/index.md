@@ -13,7 +13,7 @@ The association {{ site.association }} (SIREN {{ site.siren }}, registered offic
 
 ## What we keep
 
-Your account: email, first name, last name, school, year, specialisation and what you are looking for. Your LinkedIn, introduction and CV, if you add them.
+Your account: email, first name, last name, school, campus, year, specialisation and what you are looking for. Your LinkedIn, introduction and CV, if you add them.
 
 Your calendar: the link to your timetable and to your personal calendar, if you connect them.
 
@@ -23,7 +23,7 @@ What you post: messages, comments, housing ads, notes and past papers, internshi
 
 Your answers to the home page questions and the salary barometer: shown only as statistics, without your name. We may present the home page ones to companies.
 
-If you run a club: your role, its documents, its accounts and its room requests.
+If you run a club: your role, its documents, its accounts, its room and equipment requests, and the events declared to the school, with the name and phone number of the person in charge.
 
 Without an account: what you write in our forms (internship talent pool, team application, contact, newsletter).
 
@@ -39,7 +39,7 @@ Signed-in students, for what you post.
 
 A company, only if you have agreed. A public student profile is only published with your written consent, without email, phone number or photo.
 
-Your school, for your club's room requests.
+Your school, for your club's requests (rooms, equipment, events) and to see whether its documents are up to date, without opening them.
 
 ## Our providers
 

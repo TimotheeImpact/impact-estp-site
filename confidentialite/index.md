@@ -12,7 +12,7 @@ L'association {{ site.association }} (SIREN {{ site.siren }}, siège : {{ site.s
 
 ## Ce que nous gardons
 
-Ton compte : e-mail, prénom, nom, école, année, spécialité et recherche. Ton LinkedIn, ta présentation et ton CV, si tu les ajoutes.
+Ton compte : e-mail, prénom, nom, école, campus, année, spécialité et recherche. Ton LinkedIn, ta présentation et ton CV, si tu les ajoutes.
 
 Ton agenda : le lien de ton emploi du temps et celui de ton calendrier personnel, si tu les relies.
 
@@ -22,7 +22,7 @@ Ce que tu publies : messages, commentaires, annonces de logement, fiches et anna
 
 Tes réponses aux questions de l'accueil et au baromètre des salaires : montrées seulement en statistiques, sans ton nom. Nous pouvons présenter celles de l'accueil aux entreprises.
 
-Si tu gères une asso : ton rôle, ses documents, ses comptes et ses demandes de salle.
+Si tu gères une asso : ton rôle, ses documents, ses comptes, ses demandes de salle et de matériel, et les évènements déclarés à l'école, avec le nom et le téléphone du responsable.
 
 Sans compte : ce que tu écris dans nos formulaires (vivier de stages, candidature à l'équipe, contact, newsletter).
 
@@ -38,7 +38,7 @@ Les élèves connectés, pour ce que tu publies.
 
 Une entreprise, seulement si tu as donné ton accord. Un profil public d'étudiant ne paraît qu'avec ton accord écrit, sans e-mail, téléphone ni photo.
 
-Ton école, pour les demandes de salle de ton asso.
+Ton école, pour les demandes de ton asso (salle, matériel, évènements) et pour savoir si ses documents sont à jour, sans les ouvrir.
 
 ## Nos prestataires
 
