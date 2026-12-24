@@ -4,7 +4,8 @@ sitemap: false
 ---
 {%- comment -%}
   Plan du site pour Google (remplace celui que fabrique jekyll-sitemap, en reprenant son contenu).
-  Seule différence : les pages des rubriques listées dans « rubriques_masquees » (_config.yml) n'y sont pas.
+  Différences : les pages des rubriques listées dans « rubriques_masquees » (_config.yml) n'y sont pas,
+  ni celles des langues d'interface (« langues_interface »), dont le contenu est surtout en anglais.
 {%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -24,6 +25,7 @@ sitemap: false
 {%- assign pages = site.html_pages | where_exp: 'doc', 'doc.sitemap != false' | where_exp: 'doc', 'doc.url != "/404.html"' %}
 {%- for pg in pages %}
   {%- if pg.rubrique and site.rubriques_masquees contains pg.rubrique %}{% continue %}{% endif %}
+  {%- if site.langues_interface contains pg.lang %}{% continue %}{% endif %}
   <url>
     <loc>{{ pg.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
     {%- if pg.last_modified_at %}
