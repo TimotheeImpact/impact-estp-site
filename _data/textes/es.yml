@@ -2285,6 +2285,9 @@ assos_espace:
   rendre_admin: Hacer admin
   retirer_admin: Quitar admin
   retirer_membre: Quitar
+  photo_ajouter: "Añadir mi foto"
+  photo_changer: "Cambiar mi foto"
+  photo_retirer: "Quitar mi foto"
   quitter: Dejar la asociación
   confirmer: "¿Confirmar?"
   aucune_asso: No gestionas ninguna asociación.

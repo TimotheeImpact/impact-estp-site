@@ -15,8 +15,19 @@
     });
   };
   var jouer = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () { aToucher(v); }); };
-  // Première image visible tout de suite (Safari n'affiche parfois rien tant que la vidéo n'a rien chargé).
-  videos.forEach(function (v) { if (v.preload === 'none') v.preload = 'metadata'; });
+  // Première image visible tout de suite (Safari n'affiche parfois rien tant que la vidéo n'a rien chargé),
+  // mais seulement quand on approche des reels : ils sont bas dans la page (Timo, 25 déc., vitesse).
+  var preparer = function (v) {
+    var a = v.getAttribute('data-affiche');
+    if (a) { v.poster = a; v.removeAttribute('data-affiche'); }
+    if (v.preload === 'none') v.preload = 'metadata';
+  };
+  if ('IntersectionObserver' in window) {
+    var proche = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) { if (e.isIntersecting) { proche.unobserve(e.target); preparer(e.target); } });
+    }, { rootMargin: '600px 300px' });
+    videos.forEach(function (v) { proche.observe(v); });
+  } else videos.forEach(preparer);
 
   if (!calme && 'IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (entrees) {

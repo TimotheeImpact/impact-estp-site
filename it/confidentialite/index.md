@@ -23,7 +23,7 @@ Quello che pubblichi: messaggi, commenti, annunci di alloggio, appunti e vecchi 
 
 Le tue risposte alle domande della home e al barometro degli stipendi: mostrate solo come statistiche, senza il tuo nome. Possiamo presentare quelle della home alle aziende. Anche senza account: un numero casuale sul tuo dispositivo evita di contarti due volte, e un'impronta della tua connessione, cancellata il giorno dopo, limita gli abusi.
 
-Se gestisci un'associazione: il tuo ruolo, i suoi documenti, i suoi conti, le sue richieste di aule e materiale, e gli eventi dichiarati alla scuola, con il nome e il telefono del responsabile.
+Se gestisci un'associazione: il tuo ruolo, i suoi documenti, i suoi conti, le sue richieste di aule e materiale, e gli eventi dichiarati alla scuola, con il nome e il telefono del responsabile. La tua foto, se ne aggiungi una: la vede solo il direttivo della tua associazione, e la togli quando vuoi.
 
 Senza account: quello che scrivi nei nostri moduli (bacino di talenti, candidatura al team, contatto, alumni, newsletter).
 
@@ -75,6 +75,6 @@ Puoi vedere, correggere, recuperare o cancellare i tuoi dati, e opporti al loro 
 
 Nessun cookie. La tua sessione resta nel browser e si cancella quando esci. Unica eccezione: Stripe ne usa alcuni per proteggere un pagamento con carta.
 
-Ultimo aggiornamento: 23 dicembre 2026.
+Ultimo aggiornamento: 25 dicembre 2026.
 
 *Traduzione fornita per comodità. Fa fede la versione francese.*

@@ -23,7 +23,7 @@ What you post: messages, comments, housing ads, notes and past papers, internshi
 
 Your answers to the home page questions and the salary barometer: shown only as statistics, without your name. We may present the home page ones to companies. Without an account too: a random number on your device stops us counting you twice, and a fingerprint of your connection, erased the next day, limits abuse.
 
-If you run a club: your role, its documents, its accounts, its room and equipment requests, and the events declared to the school, with the name and phone number of the person in charge.
+If you run a club: your role, its documents, its accounts, its room and equipment requests, and the events declared to the school, with the name and phone number of the person in charge. Your photo, if you add one: only your club's committee sees it, and you can remove it at any time.
 
 Without an account: what you write in our forms (internship talent pool, team application, contact, alumni, newsletter).
 
@@ -75,6 +75,6 @@ You can see, correct, retrieve or erase your data, and object to its use. Write 
 
 No cookies. Your session stays in your browser and is erased when you sign out. The only exception: Stripe sets some to secure a card payment.
 
-Last updated: 23 December 2026.
+Last updated: 25 December 2026.
 
 *This is a translation provided for convenience. The French version prevails.*

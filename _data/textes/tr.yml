@@ -2285,6 +2285,9 @@ assos_espace:
   rendre_admin: Yönetici yap
   retirer_admin: Yöneticilikten çıkar
   retirer_membre: Kaldır
+  photo_ajouter: "Fotoğrafımı ekle"
+  photo_changer: "Fotoğrafımı değiştir"
+  photo_retirer: "Fotoğrafımı kaldır"
   quitter: Kulüpten ayrıl
   confirmer: Onaylıyor musun?
   aucune_asso: Yönettiğin bir kulüp yok.

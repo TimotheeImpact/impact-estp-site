@@ -22,7 +22,7 @@ Was du veröffentlichst: Nachrichten, Kommentare, Wohnungsanzeigen, Lernzettel u
 
 Deine Antworten auf die Fragen der Startseite und im Gehaltsbarometer: nur als Statistik sichtbar, ohne deinen Namen. Die der Startseite können wir Unternehmen zeigen. Auch ohne Konto: Eine Zufallsnummer auf deinem Gerät verhindert doppelte Zählung, und ein am nächsten Tag gelöschter Fingerabdruck deiner Verbindung begrenzt Missbrauch.
 
-Wenn du einen Verein leitest: deine Rolle, seine Dokumente, seine Kasse, seine Raum- und Materialanfragen und die bei der Hochschule angemeldeten Veranstaltungen, mit Name und Telefonnummer der verantwortlichen Person.
+Wenn du einen Verein leitest: deine Rolle, seine Dokumente, seine Kasse, seine Raum- und Materialanfragen und die bei der Hochschule angemeldeten Veranstaltungen, mit Name und Telefonnummer der verantwortlichen Person. Dein Foto, falls du eines hinzufügst: Nur der Vorstand deines Vereins sieht es, und du entfernst es jederzeit.
 
 Ohne Konto: was du in unsere Formulare schreibst (Talentpool, Bewerbung fürs Team, Kontakt, Alumni, Newsletter).
 
@@ -74,6 +74,6 @@ Du kannst deine Daten einsehen, berichtigen, mitnehmen oder löschen lassen und 
 
 Keine Cookies. Deine Sitzung bleibt in deinem Browser und wird beim Abmelden gelöscht. Einzige Ausnahme: Stripe setzt welche, um eine Kartenzahlung zu sichern.
 
-Letzte Aktualisierung: 23. Dezember 2026.
+Letzte Aktualisierung: 25. Dezember 2026.
 
 *Diese Übersetzung dient nur der Information. Maßgeblich ist die französische Fassung.*

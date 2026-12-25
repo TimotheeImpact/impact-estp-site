@@ -55,6 +55,7 @@
       if (o.type) h['Content-Type'] = o.type; else if (o.body !== undefined) h['Content-Type'] = 'application/json';
       if (o.prefer) h.Prefer = o.prefer;
       if (o.upsert) h['x-upsert'] = 'true';
+      if (o.garder) h['cache-control'] = 'max-age=31536000'; // le nom du fichier change à chaque envoi : l'appareil peut le garder
       var corps = o.body === undefined ? undefined : (o.type ? o.body : JSON.stringify(o.body));
       return fetch(cfg.url + chemin, { method: o.method || 'GET', headers: h, body: corps });
     }).then(function (r) {
@@ -532,7 +533,20 @@
     return rpc('assos_liste').catch(function () {
       // SQL 22 pas encore collé : la liste simple de SQL 18.
       return api('/rest/v1/assos?select=id,nom&order=nom.asc');
+    }).then(function (l) {
+      // Les logos connus servent à l'animation d'arrivée, qui part ainsi sans attendre le réseau.
+      var g = {};
+      (l || []).forEach(function (a) { if (a.logo) g[a.id] = a.logo; });
+      try { window.localStorage.setItem('impact-assos-logos', JSON.stringify(g)); } catch (e) { /* rien */ }
+      return l;
     });
+  };
+  var logosGardes = function () {
+    try {
+      var g = JSON.parse(window.localStorage.getItem('impact-assos-logos') || '{}') || {}, r = {};
+      Object.keys(g).forEach(function (k) { if (String(g[k]).indexOf(cfg.url + '/storage/v1/object/public/assos/') === 0) r[k] = g[k]; });
+      return r;
+    } catch (e) { return {}; }
   };
 
   // Rôle : liste de rôles courants + rôles déjà créés par l'asso + « Autre » / « Créer un rôle » (texte libre).
@@ -768,11 +782,32 @@
         $('ae-b-sport').hidden = !ul.children.length;
       }).catch(function () { /* SQL 33 pas encore collé */ });
     };
-    /* Page d'Impact (Timo, 23 déc. 2026) : des tours montent, le logo apparaît, puis rejoint sa place dans un éclat de briques.
-       Ne bloque rien (pointer-events: none), environ une seconde, et rien du tout si l'élève a réduit les animations. */
+    /* Arrivée sur la page d'une asso (Impact le 23 déc. 2026, puis toutes celles qui ont mis leur logo, Timo 25 déc.) :
+       des tours montent aux couleurs du logo, il apparaît, puis rejoint sa place dans un éclat de briques.
+       Elle joue pendant que la page charge, une fois par visite et par asso, sans rien bloquer (pointer-events: none).
+       Rien du tout si l'élève a réduit les animations ou si le logo n'est pas encore connu de l'appareil (listeAssos le garde). */
+    var teintesDe = function (img) {
+      // Trois couleurs vives du logo, lues sur une copie de 24 pixels de côté.
+      try {
+        var c = document.createElement('canvas'); c.width = 24; c.height = 24;
+        var x = c.getContext('2d'); x.drawImage(img, 0, 0, 24, 24);
+        var d = x.getImageData(0, 0, 24, 24).data, n = {};
+        for (var i = 0; i < d.length; i += 4) {
+          var max = Math.max(d[i], d[i + 1], d[i + 2]), min = Math.min(d[i], d[i + 1], d[i + 2]);
+          if (d[i + 3] < 200 || max - min < 40) continue; // transparent, gris, blanc ou noir
+          var k = [d[i], d[i + 1], d[i + 2]].map(function (v) { return Math.min(255, Math.round(v / 48) * 48); }).join(',');
+          n[k] = (n[k] || 0) + 1;
+        }
+        return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 3).map(function (k) { return 'rgb(' + k + ')'; });
+      } catch (e) { return []; }
+    };
     var arriver = (function () {
       var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (idF !== 'impact-estp' || calme || !document.body.animate) return function () {};
+      var imp = idF === 'impact-estp', source = imp ? '/assets/img/icon-192.png' : (logosGardes()[idF] || '');
+      var vue = false;
+      try { vue = window.sessionStorage.getItem('ae-entree-' + idF) === '1'; } catch (e) { /* rien */ }
+      if (!source || calme || vue || !document.body.animate) return function () {};
+      try { window.sessionStorage.setItem('ae-entree-' + idF, '1'); } catch (e) { /* rien */ }
       var TEINTES = ['#5c9d3d', '#14586a', '#7fbf5a', '#1b6d82', '#f4c542'];
       var fond = el('div', 'ae-entree'), tours = el('div', 'ae-entree-tours'), lg = el('img', 'ae-entree-logo');
       fond.setAttribute('aria-hidden', 'true');
@@ -782,7 +817,18 @@
         t.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.06)', offset: 0.8 }, { transform: 'scaleY(1)' }], { duration: 480, delay: i * 35, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
         tours.appendChild(t);
       });
-      lg.src = '/assets/img/icon-192.png'; lg.alt = '';
+      lg.alt = '';
+      if (!imp) {
+        lg.crossOrigin = 'anonymous';
+        lg.addEventListener('load', function () {
+          var t = teintesDe(lg);
+          if (!t.length) return;
+          TEINTES = t;
+          Array.prototype.forEach.call(tours.children, function (s, i) { s.style.setProperty('--f', t[i % t.length]); });
+        });
+        lg.addEventListener('error', function () { fond.remove(); });
+      }
+      lg.src = source;
       lg.animate([{ transform: 'scale(0) rotate(-25deg)' }, { transform: 'scale(1.14) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], { duration: 520, delay: 160, easing: 'ease-out', fill: 'backwards' });
       fond.appendChild(tours); fond.appendChild(lg);
       document.body.appendChild(fond);
@@ -801,8 +847,9 @@
         if (parti) return;
         parti = true;
         window.setTimeout(function () {
+          if (!fond.isConnected) return; // logo introuvable : pas d'animation
           var cible = $('ae-logo'), r = cible.getBoundingClientRect(), d = lg.getBoundingClientRect();
-          if (!r.width) { fond.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).onfinish = function () { fond.remove(); }; return; }
+          if (!r.width || !lg.naturalWidth) { fond.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).onfinish = function () { fond.remove(); }; return; }
           var x = r.left + r.width / 2, y = r.top + r.height / 2;
           lg.animate([{ transform: 'none' }, { transform: 'translate(' + (x - d.left - d.width / 2) + 'px,' + (y - d.top - d.height / 2) + 'px) scale(' + r.width / d.width + ')' }], { duration: 460, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
           fond.animate([{ clipPath: 'circle(150vmax at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + r.width / 2 + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 480, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' })
@@ -813,7 +860,7 @@
             };
         }, Math.max(0, 760 - (Date.now() - debut)));
       };
-      window.setTimeout(finir, 2500); // réseau lent : la page n'attend pas
+      window.setTimeout(finir, 1500); // réseau lent : la page n'attend pas
       return finir;
     })();
     Promise.all([
@@ -1266,7 +1313,7 @@
     }).then(function (blob) {
       if (!blob) throw new Error('image');
       var chemin = courante + '/logo-' + Date.now() + '.webp';
-      return api('/storage/v1/object/assos/' + chemin, { method: 'POST', body: blob, type: 'image/webp' }).then(function () {
+      return api('/storage/v1/object/assos/' + chemin, { method: 'POST', body: blob, type: 'image/webp', garder: true }).then(function () {
         var url = cfg.url + '/storage/v1/object/public/assos/' + chemin;
         return api('/rest/v1/assos?id=eq.' + encodeURIComponent(courante), { method: 'PATCH', body: { logo: url }, prefer: 'return=minimal' }).then(function () { asso.logo = url; remplirPage(); message(txt('enregistre'), 'ok'); });
       });
@@ -1290,7 +1337,7 @@
       return essai(1080, 0.82);
     }).then(function (blob) {
       var chemin = courante + '/affiche-' + Date.now() + '.webp';
-      return api('/storage/v1/object/assos/' + chemin, { method: 'POST', body: blob, type: 'image/webp' }).then(function () {
+      return api('/storage/v1/object/assos/' + chemin, { method: 'POST', body: blob, type: 'image/webp', garder: true }).then(function () {
         return cfg.url + '/storage/v1/object/public/assos/' + chemin;
       });
     });
@@ -2031,6 +2078,78 @@
 
   // Équipe : chaque asso nomme ses rôles comme elle veut (titre libre) ; les admins gèrent l'équipe.
   var rolesPerso = [];
+  /* Photo de chaque membre (Timo, 25 déc., SQL 60) : chacun ajoute la sienne, dossier privé « membres ».
+     Les adresses sont temporaires et demandées en une seule fois pour toute l'équipe. */
+  var PHOTO = /^[0-9a-f-]{36}\/[0-9]{10,16}\.(?:webp|jpg)$/;
+  var initiales = function (nom) {
+    var mots = String(nom || '?').replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/);
+    return ((mots[0] || '?').charAt(0) + (mots.length > 1 ? mots[mots.length - 1].charAt(0) : '')).toUpperCase();
+  };
+  var retirerFichierPhoto = function (chemin) {
+    if (!PHOTO.test(chemin || '')) return Promise.resolve();
+    return api('/storage/v1/object/membres/' + chemin, { method: 'DELETE' }).catch(function () { /* fichier déjà parti */ });
+  };
+  var envoyerPhoto = function (f, ancienne) {
+    if (!f || !window.createImageBitmap) return Promise.reject(new Error('image'));
+    return createImageBitmap(f).then(function (img) {
+      var c = document.createElement('canvas'); c.width = 320; c.height = 320;
+      var cote = Math.min(img.width, img.height), ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 320, 320);
+      // Portrait en hauteur : on garde plutôt le haut de l'image, où se trouve le visage.
+      ctx.drawImage(img, (img.width - cote) / 2, (img.height - cote) / 4, cote, cote, 0, 0, 320, 320);
+      var en = function (type) { return new Promise(function (ok) { c.toBlob(ok, type, 0.85); }); };
+      // Safari ne sait pas toujours écrire du WebP : il rend alors un PNG, on passe en JPEG.
+      return en('image/webp').then(function (b) { return b && b.type === 'image/webp' ? b : en('image/jpeg'); });
+    }).then(function (blob) {
+      if (!blob) throw new Error('image');
+      var chemin = moi() + '/' + Date.now() + (blob.type === 'image/webp' ? '.webp' : '.jpg');
+      return api('/storage/v1/object/membres/' + chemin, { method: 'POST', body: blob, type: blob.type }).then(function () {
+        return rpc('ma_photo_regler', { p_chemin: chemin }).catch(function (e) { return retirerFichierPhoto(chemin).then(function () { throw e; }); });
+      }).then(function () { return retirerFichierPhoto(ancienne); });
+    });
+  };
+  var afficherPhotos = function (boites) {
+    var chemins = Object.keys(boites);
+    if (!chemins.length) return;
+    api('/storage/v1/object/sign/membres', { method: 'POST', body: { expiresIn: 3600, paths: chemins } }).then(function (l) {
+      (l || []).forEach(function (x) {
+        var b = boites[x.path], u = x.signedURL || x.signedUrl;
+        if (!b || !u || u.indexOf('/object/sign/membres/') !== 0) return;
+        var img = el('img'); img.alt = ''; img.decoding = 'async'; img.width = 88; img.height = 88;
+        img.addEventListener('load', function () { vider(b); b.appendChild(img); });
+        img.src = cfg.url + '/storage/v1' + u;
+      });
+    }).catch(function () { /* les initiales restent */ });
+  };
+  // Le rond d'un membre : sa photo ou ses initiales. Le mien est un bouton qui ouvre l'appareil photo ou la galerie.
+  var rondMembre = function (m) {
+    var rond = el('span', 'ae-eq-photo', initiales(m.nom));
+    if (!m.moi || !('photo' in m)) { rond.setAttribute('aria-hidden', 'true'); return { node: rond, rond: rond }; }
+    var boite = el('div', 'ae-eq-moi');
+    var lab = el('label', 'ae-eq-choix');
+    var f = el('input', 'visually-hidden'); f.type = 'file'; f.accept = 'image/*';
+    var t = m.photo ? txt('photo_changer') : txt('photo_ajouter');
+    f.setAttribute('aria-label', t); lab.title = t;
+    lab.appendChild(f); lab.appendChild(rond);
+    var plus = el('span', 'ae-eq-plus pi ' + (m.photo ? 'pi-stylo' : 'pi-plus')); plus.setAttribute('aria-hidden', 'true'); lab.appendChild(plus);
+    boite.appendChild(lab);
+    f.addEventListener('change', function () {
+      var img = f.files && f.files[0]; f.value = '';
+      if (!img) return;
+      lab.classList.add('envoi'); f.disabled = true;
+      envoyerPhoto(img, m.photo).then(function () { message(txt('enregistre'), 'ok'); chargerEquipe(); })
+        .catch(function (e) { lab.classList.remove('envoi'); f.disabled = false; erreur(e); });
+    });
+    if (m.photo) {
+      var x = el('button', 'ae-eq-ot', '✕'); x.type = 'button'; x.title = txt('photo_retirer'); x.setAttribute('aria-label', txt('photo_retirer'));
+      x.addEventListener('click', function () {
+        x.disabled = true;
+        rpc('ma_photo_regler', { p_chemin: '' }).then(function () { return retirerFichierPhoto(m.photo); }).then(chargerEquipe).catch(function (e) { x.disabled = false; erreur(e); });
+      });
+      boite.appendChild(x);
+    }
+    return { node: boite, rond: rond };
+  };
   var chargerEquipe = function () {
     $('ae-inviter').hidden = !admin;
     $('ae-f-ajout').hidden = !admin;
@@ -2040,8 +2159,12 @@
       rolesPerso = [];
       (l || []).forEach(function (m) { if (m.titre && (T.roles_bureau || []).indexOf(m.titre) === -1 && rolesPerso.indexOf(m.titre) === -1) rolesPerso.push(m.titre); });
       majRoleAjout();
+      var photos = {};
       (l || []).forEach(function (m) {
-        var li = el('li', 'ae-membre ae-eq-carte' + (m.admin ? ' ae-eq-admin' : ''));
+        var li = el('li', 'ae-membre ae-eq-carte ae-eq-carre' + (m.admin ? ' ae-eq-admin' : ''));
+        var ph = rondMembre(m);
+        li.appendChild(ph.node);
+        if (PHOTO.test(m.photo || '')) photos[m.photo] = ph.rond;
         var tete = el('div', 'ae-membre-tete');
         tete.appendChild(el('span', 'ae-membre-nom', m.nom + (m.moi ? ' (' + txt('moi') + ')' : '')));
         if (m.admin) tete.appendChild(el('span', 'ae-tag ae-tag-p', txt('admin')));
@@ -2079,17 +2202,20 @@
         if (admin && !m.moi) {
           var act = el('span', 'ae-membre-act');
           var faire = function (texte, cls, args, confirmer) {
-            var b = el('button', 'btn small ' + cls, texte); b.type = 'button';
+            // Pictogramme seul, le nom de l'action au survol et pour les lecteurs d'écran.
+            var b = el('button', 'btn btn-ico small ' + cls); b.type = 'button';
+            b.title = texte; b.setAttribute('aria-label', texte + ' · ' + m.nom);
             b.addEventListener('click', function () {
-              if (confirmer && b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = txt('confirmer'); b.classList.add('ae-danger'); return; }
+              if (confirmer && b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.classList.remove('btn-ico'); b.removeAttribute('aria-label'); b.textContent = txt('confirmer'); b.classList.add('ae-danger'); return; }
               rpc('asso_membre', Object.assign({ p_asso: courante, p_membre: m.membre_id }, args)).then(chargerEquipe).catch(erreur);
             });
             act.appendChild(b);
           };
-          faire(m.admin ? txt('retirer_admin') : txt('rendre_admin'), 'pi pi-cle', { p_admin: !m.admin }, false);
+          faire(m.admin ? txt('retirer_admin') : txt('rendre_admin'), 'pi pi-cle' + (m.admin ? ' ae-actif' : ''), { p_admin: !m.admin }, m.admin);
           // Accès à la trésorerie pour n'importe quel rôle (les admins l'ont déjà).
           if (!m.admin && m.tresorier != null) {
-            var tb = el('button', 'btn small pi pi-calcul' + (m.tresorier ? ' ae-actif' : ''), m.tresorier ? txt('tresor_retirer') : txt('tresor_donner')); tb.type = 'button';
+            var tb = el('button', 'btn btn-ico small pi pi-calcul' + (m.tresorier ? ' ae-actif' : '')); tb.type = 'button';
+            tb.title = m.tresorier ? txt('tresor_retirer') : txt('tresor_donner'); tb.setAttribute('aria-label', tb.title + ' · ' + m.nom);
             tb.addEventListener('click', function () { tb.disabled = true; rpc('asso_tresorier', { p_asso: courante, p_membre: m.membre_id, p_ok: !m.tresorier }).then(chargerEquipe).catch(function (er) { tb.disabled = false; erreur(er); }); });
             act.appendChild(tb);
           }
@@ -2098,6 +2224,7 @@
         }
         ul.appendChild(li);
       });
+      afficherPhotos(photos);
     }).catch(erreur);
     chargerRoles();
   };

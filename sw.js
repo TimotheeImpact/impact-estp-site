@@ -1,7 +1,7 @@
 /* Service worker d'Impact ESTP (enregistré par assets/js/appli.js et assets/js/notifs.js).
    1. Notifications envoyées par la fonction Supabase « notifs ».
    2. Hors connexion (Timo, 12 et 16 déc. 2026) : garder le maximum sur le téléphone.
-      - Pages du site : réseau d'abord, copie gardée si pas de réseau ou réseau trop lent (1,5 s).
+      - Pages du site : réseau d'abord, copie gardée si pas de réseau ou réseau trop lent (0,6 s).
       - Fichiers du site (CSS, JS, images) : copie d'abord, mise à jour en fond.
       - Données du compte (Supabase : assos, billets, profil, sport…) : réseau d'abord, dernière copie si pas de réseau.
         Une copie par compte (identifiant lu dans le jeton), effacée à la déconnexion. Seules les lectures sont gardées.
@@ -156,7 +156,7 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
   if (/\.(mp4|webm|mov|m4a|mp3|pdf)$/i.test(url.pathname) || req.headers.has('range')) return;
 
-  // Pages : réseau d'abord, mais si le réseau traîne plus de 1,5 s (métro, amphi), la copie gardée s'affiche
+  // Pages : réseau d'abord, mais si le réseau traîne plus de 0,6 s (métro, amphi ; 1,5 s avant le 25 déc.), la copie gardée s'affiche
   // tout de suite ; la page fraîche est quand même enregistrée pour la prochaine fois.
   if (req.mode === 'navigate') {
     var reseau = fetch(req).then(function (rep) { garder(req, rep); return rep; });
@@ -164,7 +164,7 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(new Promise(function (ok) {
       var fini = false;
       var finir = function (r) { if (!fini && r) { fini = true; ok(r); } };
-      var minuteur = setTimeout(function () { copie().then(finir); }, 1500);
+      var minuteur = setTimeout(function () { copie().then(finir); }, 600);
       reseau.then(function (rep) { clearTimeout(minuteur); finir(rep); }).catch(function () {
         clearTimeout(minuteur);
         copie().then(function (r) { finir(r || pageHorsLigne()); });

@@ -275,7 +275,7 @@
     v.playsInline = true;
     v.setAttribute('playsinline', '');
     v.preload = 'none';
-    v.poster = r.affiche;
+    v.setAttribute('data-affiche', r.affiche); // posée à l'approche (voir approcher)
     v.setAttribute('data-src', r.video);
     v.setAttribute('aria-label', r.titre);
     art.appendChild(v);
@@ -347,6 +347,13 @@
   };
 
   var cartes = [];
+  // Affiches : seulement celle du réel à l'écran et des deux suivants (Timo, 25 déc. : avant, la page en chargeait 2,4 Mo d'un coup).
+  var approcher = function (i) {
+    cartes.slice(Math.max(0, i - 1), i + 3).forEach(function (c) {
+      var v = c.querySelector('video'), a = v.getAttribute('data-affiche');
+      if (a) { v.poster = a; v.removeAttribute('data-affiche'); }
+    });
+  };
   var ajouterTour = function () {
     var ids = [];
     tour().forEach(function (r) { var c = carte(r); fil.appendChild(c); cartes.push(c); obs && obs.observe(c); ids.push(idReel(r)); });
@@ -365,6 +372,7 @@
         var c = e.target;
         var v = c.querySelector('video');
         var i = cartes.indexOf(c);
+        if (e.isIntersecting) approcher(i);
         if (e.isIntersecting && e.intersectionRatio > 0.6) {
           c.classList.remove('en-pause');
           if (!calme && !tel) jouer(v); else { if (!v.src) v.src = v.getAttribute('data-src'); if (tel && v.paused) c.classList.add('en-pause'); }
@@ -384,7 +392,8 @@
     }, { root: fil, threshold: [0, 0.6, 1] });
   }
   ajouterTour();
-  if (!obs) cartes.forEach(function (c) { c.querySelector('video').src = c.querySelector('video').getAttribute('data-src'); });
+  approcher(0);
+  if (!obs) cartes.forEach(function (c, i) { approcher(i); c.querySelector('video').src = c.querySelector('video').getAttribute('data-src'); });
 
   // Clavier : flèches haut / bas.
   fil.addEventListener('keydown', function (e) {

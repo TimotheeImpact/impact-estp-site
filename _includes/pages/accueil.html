@@ -193,7 +193,7 @@
     {%- for r in t.accueil.reels.liste %}
     <figure class="reel">
       <a class="reel-lien" href="{{ p_fiches | append: r.lien | relative_url }}" aria-label="{{ r.titre | strip_html | escape }}">
-        <video class="reel-video" src="{{ '/assets/video/' | append: r.fichier | append: '.mp4' | relative_url }}" poster="{{ '/assets/video/' | append: r.fichier | append: '.jpg' | relative_url }}" muted loop playsinline preload="none" width="540" height="960" aria-label="{{ r.titre }}"></video>
+        <video class="reel-video" src="{{ '/assets/video/' | append: r.fichier | append: '.mp4' | relative_url }}" data-affiche="{{ '/assets/video/' | append: r.fichier | append: '.jpg' | relative_url }}" muted loop playsinline preload="none" width="540" height="960" aria-label="{{ r.titre }}"></video>
       </a>
       <button type="button" class="reel-son" aria-pressed="false" data-on="{{ t.accueil.reels.son_on }}" data-off="{{ t.accueil.reels.son_off }}">{{ t.accueil.reels.son_on }}</button>
       <figcaption><a href="{{ p_fiches | append: r.lien | relative_url }}">{{ r.titre }}</a></figcaption>

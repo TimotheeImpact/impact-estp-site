@@ -22,7 +22,7 @@ Ce que tu publies : messages, commentaires, annonces de logement, fiches et anna
 
 Tes réponses aux questions de l'accueil et au baromètre des salaires : montrées seulement en statistiques, sans ton nom. Nous pouvons présenter celles de l'accueil aux entreprises. Sans compte aussi : un numéro au hasard sur ton appareil évite de te compter deux fois, et une empreinte de ta connexion, effacée le lendemain, limite les abus.
 
-Si tu gères une asso : ton rôle, ses documents, ses comptes, ses demandes de salle et de matériel, et les évènements déclarés à l'école, avec le nom et le téléphone du responsable.
+Si tu gères une asso : ton rôle, ses documents, ses comptes, ses demandes de salle et de matériel, et les évènements déclarés à l'école, avec le nom et le téléphone du responsable. Ta photo, si tu en ajoutes une : seul le bureau de ton asso la voit, et tu la retires quand tu veux.
 
 Sans compte : ce que tu écris dans nos formulaires (vivier de stages, candidature à l'équipe, contact, alumni, newsletter).
 
@@ -74,4 +74,4 @@ Tu peux voir, corriger, récupérer ou effacer tes données, et refuser leur uti
 
 Aucun cookie. Ta session reste dans ton navigateur et s'efface quand tu te déconnectes. Seule exception : Stripe en dépose pour sécuriser un paiement par carte.
 
-Dernière mise à jour : 23 décembre 2026.
+Dernière mise à jour : 25 décembre 2026.

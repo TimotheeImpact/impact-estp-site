@@ -2285,6 +2285,9 @@ assos_espace:
   rendre_admin: Bëje admin
   retirer_admin: Hiq adminin
   retirer_membre: Hiq
+  photo_ajouter: "Shto foton time"
+  photo_changer: "Ndrysho foton time"
+  photo_retirer: "Hiq foton time"
   quitter: Largohu nga klubi
   confirmer: Konfirmon?
   aucune_asso: Nuk menaxhon asnjë klub.
