@@ -19,7 +19,7 @@ Your calendar: the link to your timetable and to your personal calendar, if you 
 
 Your activity: clubs and companies you follow, sign-ups and tickets, learning paths and games, settings and notifications.
 
-What you post: messages, comments, housing ads, notes and past papers, internship reviews, questions.
+What you post: messages, comments, housing ads, notes and past papers, internship reviews, questions. The author and location hidden in your notes and past papers are removed before upload.
 
 Your answers to the home page questions and the salary barometer: shown only as statistics, without your name. We may present the home page ones to companies. Without an account too: a random number on your device stops us counting you twice, and a fingerprint of your connection, erased the next day, limits abuse.
 
@@ -61,7 +61,7 @@ Some are in the United States. These transfers follow the Data Privacy Framework
 
 ## How long
 
-Your account: as long as you keep it. You delete it yourself in My profile, with everything in it. A club's documents and accounts stay with the club. An account with no sign-in for two years is deleted.
+Your account: as long as you keep it. You delete it yourself in My profile, with everything in it. A club's documents and accounts stay with the club. An account inactive for two years is deleted, one month after a warning email.
 
 A housing ad: 60 days online. The number of questions to the Assistant: 30 days.
 

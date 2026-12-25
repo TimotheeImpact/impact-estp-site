@@ -9,6 +9,7 @@
 //   mode "question_entreprise" : Impact a publié une question, l'entreprise est invitée à répondre (SQL 16)
 //   mode "abonnes"             : actualité ou recrutement d'une entreprise suivie, aux abonnés (SQL 16)
 //   mode "bilan"                : 28 janvier et 28 mai, bilan du semestre aux admins de chaque asso, sauf le BDE (SQL 47)
+//   mode "inactifs"            : chaque nuit, prévient les comptes inactifs depuis 23 mois, supprime ceux de 24 mois déjà prévenus (SQL 61)
 //   mode "asso_demande" / "asso_valide" : demande d'accès asso (alerte à contact@), puis accès validé (mail au membre) (SQL 18)
 // Réglage : Edge Functions > Secrets.
 //   Envoi par Brevo (recommandé, domaine signé DKIM, accepté par iCloud) : BREVO_SMTP_USER = identifiant SMTP Brevo,
@@ -585,6 +586,54 @@ async function salle(id: number) {
   return 'envoye';
 }
 
+// Comptes inactifs (RGPD, SQL 61) : un mail d'avertissement, puis la suppression un mois plus tard au moins.
+const INACTIF: Record<Langue, { s: string; c: string; b: string }> = {
+  fr: { s: 'Ton compte Impact sera supprimé dans un mois', c: "Tu n'as pas ouvert Impact depuis presque deux ans. Nous supprimerons ton compte et tout ce qu'il contient dans un mois. Pour le garder, connecte-toi une fois.", b: 'Garder mon compte' },
+  en: { s: 'Your Impact account will be deleted in a month', c: 'You have not opened Impact for almost two years. We will delete your account and everything in it in a month. To keep it, sign in once.', b: 'Keep my account' },
+  it: { s: 'Il tuo account Impact sarà eliminato tra un mese', c: "Non apri Impact da quasi due anni. Tra un mese elimineremo il tuo account e tutto il suo contenuto. Per tenerlo, accedi una volta.", b: 'Tenere il mio account' },
+  de: { s: 'Dein Impact-Konto wird in einem Monat gelöscht', c: 'Du hast Impact seit fast zwei Jahren nicht geöffnet. In einem Monat löschen wir dein Konto mit allem, was darin ist. Um es zu behalten, melde dich einmal an.', b: 'Mein Konto behalten' },
+};
+
+// Les fichiers ne partent pas avec la ligne de la base : dossiers rangés par compte, vidés avant la suppression.
+async function viderDossier(seau: string, id: string) {
+  for (let tour = 0; tour < 20; tour++) {
+    const { data, error } = await sb.storage.from(seau).list(id, { limit: 100 });
+    if (error) throw error;
+    if (!data?.length) return;
+    const { error: e } = await sb.storage.from(seau).remove(data.map((f) => `${id}/${f.name}`));
+    if (e) throw e;
+  }
+  throw new Error('dossier trop plein');
+}
+
+async function inactifs() {
+  const { data, error } = await sb.rpc('comptes_inactifs');
+  if (error) throw error;
+  let avertis = 0, supprimes = 0, echecs = 0;
+  for (const c of (data ?? []) as { user_id: string; etape: string }[]) {
+    try {
+      if (c.etape === 'avertir') {
+        const mail = await mailDe(c.user_id);
+        if (!mail) continue;
+        const { data: e } = await sb.from('etudiants').select('prenom, langue').eq('id', c.user_id).maybeSingle();
+        const l = langueDe(e?.langue);
+        const t = INACTIF[l];
+        await envoyer(mail, t.s, gabarit(l, e?.prenom ?? '', `<p style="margin:0 0 16px">${t.c}</p>`, { url: `${SITE}${prefixe(l)}/mon-profil/`, texte: t.b }));
+        // Noté après l'envoi : sans mail parti, jamais de suppression.
+        const { error: n } = await sb.from('comptes_avertis').upsert({ user_id: c.user_id, averti_le: new Date().toISOString() });
+        if (n) throw n;
+        avertis++;
+      } else if (c.etape === 'supprimer') {
+        for (const seau of ['cv', 'entraide', 'membres']) await viderDossier(seau, c.user_id);
+        const { error: s } = await sb.auth.admin.deleteUser(c.user_id);
+        if (s) throw s;
+        supprimes++;
+      }
+    } catch (err) { echecs++; console.error('inactifs', c.etape, err); }
+  }
+  return `${avertis} avertis, ${supprimes} supprimés, ${echecs} échecs`;
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
   const { data: bon } = await sb.rpc('jeton_mails');
@@ -605,6 +654,7 @@ Deno.serve(async (req) => {
     else if (corps.mode === 'abonnes' && corps.id) r = await abonnes(Number(corps.id));
     else if (corps.mode === 'salle' && corps.id) r = await salle(Number(corps.id));
     else if (corps.mode === 'bilan') r = await bilan();
+    else if (corps.mode === 'inactifs') r = await inactifs();
     // Vérifie le relais (Brevo ou OVH) sans rien envoyer ni montrer de secret.
     else if (corps.mode === 'verif') r = (BREVO_USER && BREVO_KEY ? 'brevo' : 'ovh') + ':' + (await smtp.verify().then(() => 'ok', (e) => 'refus ' + String((e as Error)?.message ?? '').slice(0, 80)));
     else if (corps.mode === 'asso_demande' && corps.id) r = await assoDemande(Number(corps.id));

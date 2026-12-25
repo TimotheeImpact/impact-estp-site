@@ -531,10 +531,69 @@
   };
   $('ed-deposer').addEventListener('click', ouvrirDepot);
   $('ed-f-fichier').addEventListener('change', majFichiers);
-  // PDF gardé tel quel ; photo recompressée en JPEG (2000 px au plus).
+  // RGPD (Timo, 25 déc. 2026) : avant l'envoi, un PDF perd ses infos cachées (auteur, logiciel, commentaires, pièces jointes, lieu des photos).
+  // Les pages sont recopiées dans un PDF neuf ; un PDF protégé par mot de passe ne peut pas l'être : il est refusé.
+  var CACHEES = ['Metadata', 'PieceInfo', 'LastModified', 'Thumb'];
+  // JPEG dans un PDF : on retire les blocs EXIF, XMP, IPTC et les commentaires, sans toucher à l'image.
+  var jpegPropre = function (o) {
+    if (o.length < 4 || o[0] !== 0xFF || o[1] !== 0xD8) return o;
+    var gardes = [o.subarray(0, 2)], i = 2, total = 2, retire = false;
+    while (i + 4 <= o.length && o[i] === 0xFF) {
+      var m = o[i + 1];
+      if (m === 0xDA) break;
+      var fin = i + 2 + (o[i + 2] << 8) + o[i + 3];
+      if (fin <= i + 3 || fin > o.length) return o;
+      if (m === 0xE1 || m === 0xED || m === 0xFE) retire = true;
+      else { gardes.push(o.subarray(i, fin)); total += fin - i; }
+      i = fin;
+    }
+    if (!retire) return o;
+    gardes.push(o.subarray(i)); total += o.length - i;
+    var s = new Uint8Array(total), p = 0;
+    gardes.forEach(function (g) { s.set(g, p); p += g.length; });
+    return s;
+  };
+  var pdfPropre = function (f) {
+    return Promise.all([import('/assets/js/lib/pdf-lib-1.17.1.esm.js'), f.arrayBuffer()]).then(function (x) {
+      var L = x[0], nom = function (n) { return L.PDFName.of(n); };
+      return Promise.all([L.PDFDocument.load(x[1], { updateMetadata: false }), L.PDFDocument.create({ updateMetadata: false })]).then(function (d) {
+        var neuf = d[1];
+        // Avant la copie : ce qui n'est plus relié à une page ne part pas dans le PDF neuf.
+        d[0].context.enumerateIndirectObjects().forEach(function (e) {
+          var dict = e[1] instanceof L.PDFDict ? e[1] : e[1] && e[1].dict;
+          if (dict) CACHEES.forEach(function (c) { dict.delete(nom(c)); });
+        });
+        // Commentaires, tampons et champs remplis (souvent signés) : retirés avant la copie, seuls les liens restent.
+        d[0].getPages().forEach(function (pg) {
+          var notes = pg.node.Annots();
+          if (!notes) return;
+          for (var i = notes.size() - 1; i >= 0; i--) {
+            var a = notes.lookup(i);
+            if (!(a instanceof L.PDFDict) || a.get(nom('Subtype')) !== nom('Link')) notes.remove(i);
+          }
+        });
+        return neuf.copyPages(d[0], d[0].getPageIndices()).then(function (pages) {
+          pages.forEach(function (pg) { neuf.addPage(pg); });
+          neuf.context.enumerateIndirectObjects().forEach(function (e) {
+            var o = e[1];
+            if (!(o instanceof L.PDFRawStream) || o.dict.get(nom('Filter')) !== nom('DCTDecode')) return;
+            var b = jpegPropre(o.contents);
+            if (b !== o.contents) neuf.context.assign(e[0], L.PDFRawStream.of(o.dict, b));
+          });
+          return neuf.save({ addDefaultPage: false, updateFieldAppearances: false });
+        });
+      });
+    }).then(function (o) { return new Blob([o], { type: 'application/pdf' }); });
+  };
+  // PDF nettoyé ; photo recompressée en JPEG (2000 px au plus, sans le lieu ni l'appareil).
   var preparer = function (f) {
     if (!f) return Promise.resolve(null);
-    if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) return Promise.resolve(f.size <= 10485760 ? { blob: f, ext: 'pdf', type: 'application/pdf' } : null);
+    if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+      if (f.size > 10485760) return Promise.resolve(null);
+      return pdfPropre(f).then(function (b) { return b.size <= 10485760 ? { blob: b, ext: 'pdf', type: 'application/pdf' } : null; }).catch(function (x) {
+        var e = new Error('pdf'); e.fichier = true; e.protege = /encrypt/i.test(String(x && x.message)); throw e;
+      });
+    }
     if (!/^image\//.test(f.type) || !window.createImageBitmap) return Promise.resolve(null);
     return createImageBitmap(f).then(function (img) {
       var r = Math.min(1, 2000 / Math.max(img.width, img.height));
@@ -582,7 +641,7 @@
     var b = $('ed-f-ok');
     b.disabled = true;
     msgDlg('ed-f-msg', txt('envoi'));
-    var fini = 0, refuses = 0, cible = 0;
+    var fini = 0, refuses = 0, proteges = 0, cible = 0;
     vals.reduce(function (p, v) {
       return p.then(function (parent) {
         if (v.nom === undefined) return v.id || parent;
@@ -593,16 +652,16 @@
       return liste.reduce(function (p, f, i) {
         return p.then(function () {
           if (liste.length > 1) msgDlg('ed-f-msg', txt('envoi_n').replace('%i', i + 1).replace('%n', liste.length));
-          return deposer(f, seul.length >= 3 ? seul : titreDe(f), cible).then(function () { fini += 1; }, function (e) { if (e && e.fichier) refuses += 1; else throw e; });
+          return deposer(f, seul.length >= 3 ? seul : titreDe(f), cible).then(function () { fini += 1; }, function (e) { if (e && e.fichier) { refuses += 1; if (e.protege) proteges += 1; } else throw e; });
         });
       }, Promise.resolve());
     }).then(function () {
-      if (!fini) { var e = new Error('fichier'); e.fichier = true; throw e; }
+      if (!fini) { var e = new Error('fichier'); e.fichier = true; e.protege = proteges > 0; throw e; }
       fermerDlg($('ed-dlg-fic'));
       message((fini === 1 ? txt('ok_fic') : txt('ok_fics').replace('%n', fini)) + (refuses ? ' ' + txt('err_certains').replace('%n', refuses) : ''), refuses ? 'erreur' : '');
       return chargerFic().then(function () { aller(cible, true); });
     }).catch(function (e) {
-      msgDlg('ed-f-msg', motRefuse(e) ? txt('err_mots') : e && e.fichier ? txt('err_fichier') : e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'), 'erreur');
+      msgDlg('ed-f-msg', motRefuse(e) ? txt('err_mots') : e && e.fichier ? txt(e.protege ? 'err_protege' : 'err_fichier') : e && (e.statut === 403 || e.code === '42501') ? txt('err_limite_fic') : e && e.message === 'nom' ? txt('err_nom') : txt('erreur'), 'erreur');
       if (fini || cible) chargerFic();
     }).then(function () { b.disabled = false; });
   });
