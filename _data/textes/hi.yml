@@ -2285,6 +2285,9 @@ assos_espace:
   rendre_admin: एडमिन बनाओ
   retirer_admin: एडमिन हटाओ
   retirer_membre: हटाओ
+  photo_ajouter: "मेरी फ़ोटो जोड़ो"
+  photo_changer: "मेरी फ़ोटो बदलो"
+  photo_retirer: "मेरी फ़ोटो हटाओ"
   quitter: क्लब छोड़ो
   confirmer: पक्का?
   aucune_asso: तुम कोई क्लब नहीं संभालते।

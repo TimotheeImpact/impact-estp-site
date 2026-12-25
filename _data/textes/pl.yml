@@ -2285,6 +2285,9 @@ assos_espace:
   rendre_admin: Nadaj admina
   retirer_admin: Odbierz admina
   retirer_membre: Usuń
+  photo_ajouter: "Dodaj moje zdjęcie"
+  photo_changer: "Zmień moje zdjęcie"
+  photo_retirer: "Usuń moje zdjęcie"
   quitter: Opuść koło
   confirmer: Potwierdzasz?
   aucune_asso: Nie zarządzasz żadnym kołem.

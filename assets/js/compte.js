@@ -946,6 +946,11 @@
         var f = ((r && r.data) || []).map(function (x) { return utilisateur.id + '/' + x.name; });
         return f.length ? sb.storage.from('entraide').remove(f) : null;
       })
+      .then(function () { return sb.storage.from('membres').list(utilisateur.id, { limit: 100 }); })
+      .then(function (r) {
+        var f = ((r && r.data) || []).map(function (x) { return utilisateur.id + '/' + x.name; });
+        return f.length ? sb.storage.from('membres').remove(f) : null;
+      })
       .then(function () { return sb.rpc('supprimer_mon_compte'); })
       .then(function (r) {
         if (r.error) throw r.error;

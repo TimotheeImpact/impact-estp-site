@@ -1264,3 +1264,22 @@
   var j = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % b.children.length;
   for (var i = 0; i < b.children.length; i++) b.children[i].hidden = i !== j;
 })();
+
+(function () {
+  'use strict';
+  /* Page suivante demandée dès que le doigt touche le lien (ou que la souris s'y arrête), avant même le clic
+     (Timo, 25 déc., vitesse). Pages du site seulement, une fois chacune, jamais en « économie de données ». */
+  var demandees = {}, minuteurLien = 0;
+  var devancer = function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    window.clearTimeout(minuteurLien);
+    if (!a || a.origin !== window.location.origin || a.target === '_blank' || a.hasAttribute('download')) return;
+    var p = a.pathname;
+    if (!/^\/(?:[a-z0-9-]+\/)*$/.test(p) || p === window.location.pathname || demandees[p] || !navigator.onLine) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    var partir = function () { demandees[p] = 1; fetch(p, { credentials: 'same-origin', priority: 'low' }).catch(function () { /* rien */ }); };
+    if (e.type === 'touchstart') partir(); else minuteurLien = window.setTimeout(partir, 80);
+  };
+  document.addEventListener('touchstart', devancer, { passive: true });
+  document.addEventListener('mouseover', devancer, { passive: true });
+})();
