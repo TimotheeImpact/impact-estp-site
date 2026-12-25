@@ -941,7 +941,12 @@
   document.addEventListener('ae-bureau', function (e) {
     var d = e.detail || {};
     if (!d.asso || (!session() && !DEMO)) return;
-    if (d.asso !== asso || !zones.corps) { asso = d.asso; evtChoisi = ''; if (section === 'materiel' || section === 'declaration') section = 'taches'; construire(); }
+    if (d.asso !== asso || !zones.corps || d.section) {
+      asso = d.asso; evtChoisi = '';
+      if (d.section) section = d.section;
+      else if (section === 'materiel' || section === 'declaration') section = 'taches';
+      construire();
+    }
     assoNom = d.nom || '';
     admin = !!(d.admin || DEMO);
     tresorier = !!(d.admin || d.tresorier || DEMO);

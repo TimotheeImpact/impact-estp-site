@@ -1,0 +1,4 @@
+---
+---
+{%- capture _c %}{% include_relative espace-entreprise.css %}{% endcapture -%}
+{%- include css-leger.liquid css=_c -%}

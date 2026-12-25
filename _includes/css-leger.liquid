@@ -1,0 +1,3 @@
+{%- comment -%} Retire les commentaires d'une feuille de style. Usage : assets/css/<nom>.min.css, produit à chaque mise en ligne ; on modifie toujours <nom>.css. {%- endcomment -%}
+{%- assign _bouts = include.css | split: "/*" -%}
+{%- for _b in _bouts -%}{%- if forloop.first -%}{{ _b }}{%- else -%}{%- assign _r = _b | append: " " | split: "*/" -%}{{ _r[1] }}{%- endif -%}{%- endfor -%}

@@ -140,7 +140,7 @@
         ['', 'interviews/', 'reels/', 'podcast/', 'evenements/', 'assos/', 'stages/', 'parcours/', 'mon-profil/', 'entraide/', 'jeux/', 'entreprises/'].forEach(function (p) { pages.push(prefixe + p); });
         ['/offres.json', '/evenements.json', '/entreprises.json', '/recherche.json'].forEach(function (p) { pages.push(p); });
         // Feuilles de style propres aux onglets (sorties de site.css pour la vitesse) : gardées pour le hors connexion.
-        ['compte', 'agenda', 'billets', 'assos', 'parcours', 'jeux', 'entraide'].forEach(function (f) { pages.push('/assets/css/' + f + '.css'); });
+        ['compte', 'agenda', 'billets', 'assos', 'parcours', 'jeux', 'entraide'].forEach(function (f) { pages.push('/assets/css/' + f + '.min.css'); });
         fetch('/entreprises.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (ent) {
           Object.keys(ent || {}).forEach(function (slug) { if (/^[a-z0-9-]+$/.test(slug)) pages.push(prefixe + 'entreprises/' + slug + '/'); });
           return navigator.serviceWorker.ready;

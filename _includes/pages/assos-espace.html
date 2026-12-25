@@ -60,6 +60,7 @@
   <p class="ae-vide" id="ae-vide" hidden>{{ a.aucune }}</p>
 
 {%- elsif mode == "fiche" %}
+  <script type="application/json" id="ae-motifs">{{ site.data.assos_motifs.assos | jsonify }}</script>
   <article class="ae-fiche" id="ae-fiche" hidden>
     <header class="ae-tete">
       <span class="ae-logo ae-logo-grand" id="ae-logo" aria-hidden="true"></span>
@@ -130,33 +131,49 @@
     <label class="visually-hidden" for="ae-g-choix">{{ a.titre_gerer }}</label>
     <select class="ae-g-choix" id="ae-g-choix" hidden></select>
     <ul class="ae-invites" id="ae-invites" hidden></ul>
+    {%- comment -%} 4 onglets au lieu de 9 (accord de Timo, 25 déc. 2026) : Page (chiffres et fiche), Évènements, Équipe, Plus. {%- endcomment %}
     <div class="ae-onglets" role="tablist" id="ae-onglets">
-      <button type="button" role="tab" data-onglet="tableau" aria-selected="true">{{ t.tableau.onglet }}</button>
-      <button type="button" role="tab" data-onglet="page" aria-selected="false">{{ a.page }}</button>
+      <button type="button" role="tab" data-onglet="page" aria-selected="true">{{ a.page }}</button>
       <button type="button" role="tab" data-onglet="evts" aria-selected="false">{{ a.evenements }}</button>
-      <button type="button" role="tab" data-onglet="tresor" aria-selected="false">{{ t.tresor.onglet }}</button>
-      <button type="button" role="tab" data-onglet="bureau" aria-selected="false">{{ t.bureau.onglet }}</button>
-      <button type="button" role="tab" data-onglet="ann" aria-selected="false">{{ a.annonces }}</button>
-      <button type="button" role="tab" data-onglet="sond" aria-selected="false">{{ a.sondages }}</button>
-      <button type="button" role="tab" data-onglet="sport" aria-selected="false" id="ae-onglet-sport" hidden>{{ a.sport }}</button>
       <button type="button" role="tab" data-onglet="equipe" aria-selected="false">{{ a.equipe }}<span class="ae-pastille" hidden></span></button>
+      <button type="button" role="tab" data-onglet="plus" aria-selected="false">{{ a.plus }}</button>
+    </div>
+    <div class="ae-sous" id="ae-sous" hidden>
+      <button type="button" class="btn btn-ico ae-sous-r" id="ae-sous-r" aria-label="{{ a.plus }}" title="{{ a.plus }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 class="ae-bloc-t" id="ae-sous-t"></h2>
     </div>
 
-    {%- comment -%} Tableau de bord du bureau (Timo, 22 déc.) : assets/js/tableau.js, SQL 44. {%- endcomment %}
-    <section class="ae-panneau" data-panneau="tableau" role="tabpanel">
+    {%- comment -%} Départ en 3 étapes : affiché tant qu'il manque le logo, la phrase ou le premier évènement. {%- endcomment %}
+    <section class="ae-panneau ae-depart" data-panneau="depart" id="ae-depart" aria-labelledby="ae-dep-t" hidden>
+      <h2 class="ae-bloc-t" id="ae-dep-t">{{ a.dep_t }}</h2>
+      <ol class="ae-dep-l">
+        <li class="ae-dep" data-dep="logo"><span class="ae-dep-n" aria-hidden="true">1</span><p class="ae-dep-q">{{ a.dep_logo }}</p>
+          <label class="btn small primary ae-dep-act">{{ a.dep_logo_b }}<input type="file" id="ae-dep-fichier" accept="image/png,image/jpeg,image/webp" hidden></label></li>
+        <li class="ae-dep" data-dep="desc"><span class="ae-dep-n" aria-hidden="true">2</span><label class="ae-dep-q" for="ae-dep-phrase">{{ a.dep_phrase }}</label>
+          <form class="ae-dep-act ae-dep-f" id="ae-f-dep" novalidate><input type="text" id="ae-dep-phrase" maxlength="200" autocomplete="off" placeholder="{{ a.dep_phrase_ex }}"><button type="submit" class="btn small primary btn-ico pi pi-valider" aria-label="{{ a.enregistrer }}" title="{{ a.enregistrer }}"></button></form></li>
+        <li class="ae-dep" data-dep="evt"><span class="ae-dep-n" aria-hidden="true">3</span><p class="ae-dep-q">{{ a.dep_evt }}</p>
+          <button type="button" class="btn small primary ae-dep-act" id="ae-dep-evt">{{ a.dep_evt_b }}</button></li>
+      </ol>
+    </section>
+
+    {%- comment -%} Tableau de bord du bureau (Timo, 22 déc.) : assets/js/tableau.js, SQL 44. En haut de l'onglet Page. {%- endcomment %}
+    <section class="ae-panneau" data-panneau="tableau">
       <script type="application/json" id="tb-textes">{{ t.tableau | jsonify }}</script>
       <div class="tb" id="tb"></div>
     </section>
 
     <section class="ae-panneau" data-panneau="page" role="tabpanel" hidden>
+      <h2 class="ae-bloc-t ae-fiche-t">{{ a.fiche_t }}</h2>
       <form class="assos-form ae-form" id="ae-f-page" novalidate>
         <div class="full ae-logo-ligne">
           <span class="ae-logo ae-logo-grand" id="ae-g-logo" aria-hidden="true"></span>
           <label class="btn small ae-logo-btn">{{ a.logo }}<input type="file" id="ae-g-fichier" accept="image/png,image/jpeg,image/webp" hidden></label>
-          <p class="ae-chiffres" id="ae-g-abonnes"></p>
         </div>
         <label class="full">{{ a.nom }}<input type="text" id="ae-p-nom" maxlength="80" required></label>
-        <label class="full">{{ a.description }}<textarea id="ae-p-desc" maxlength="1500" rows="5"></textarea></label>
+        <label class="full">{{ a.description }}<textarea id="ae-p-desc" maxlength="1500" rows="4"></textarea></label>
+        <details class="full ae-infos" id="ae-p-infos">
+          <summary>{{ a.infos }}</summary>
+          <div class="assos-form ae-infos-c">
         <label>{{ a.campus }}<select id="ae-p-campus"><option value="cachan">{{ a.camp_cachan }}</option><option value="troyes">{{ a.camp_troyes }}</option><option value="dijon">{{ a.camp_dijon }}</option><option value="orleans">{{ a.camp_orleans }}</option><option value="aix">{{ a.camp_aix }}</option><option value="tous">{{ a.camp_tous }}</option></select></label>
         <label>{{ a.categorie }}<select id="ae-p-cat"><option value="bde">{{ a.cat_bde }}</option><option value="fete">{{ a.cat_fete }}</option><option value="sport">{{ a.cat_sport }}</option><option value="culture">{{ a.cat_culture }}</option><option value="cuisine">{{ a.cat_cuisine }}</option><option value="pro">{{ a.cat_pro }}</option><option value="solidarite">{{ a.cat_solidarite }}</option><option value="international">{{ a.cat_international }}</option><option value="autre">{{ a.cat_autre }}</option></select></label>
         <label>{{ a.instagram }}<input type="url" id="ae-p-insta" maxlength="300" placeholder="https://instagram.com/…"></label>
@@ -169,8 +186,22 @@
         </div>
         <label class="full">{{ a.whatsapp }}<input type="url" id="ae-p-wa" maxlength="200" placeholder="https://chat.whatsapp.com/…"></label>
         <label class="full">{{ a.lien_inscription }}<input type="url" id="ae-p-inscr" maxlength="400" placeholder="https://"></label>
+          </div>
+        </details>
         <p class="full"><button type="submit" class="btn primary small pi pi-valider">{{ a.enregistrer }}</button></p>
       </form>
+    </section>
+
+    {%- comment -%} « Plus » : tout ce qui sert moins souvent, une carte par outil. {%- endcomment %}
+    <section class="ae-panneau" data-panneau="plus" role="tabpanel" hidden>
+      <div class="ae-plus">
+        {%- assign _outils = "tresor,calcul;bureau,valider;ann,publier;sond,tableau;sport,drapeau" | split: ";" %}
+        {%- for o in _outils %}{% assign x = o | split: "," %}{% assign k = x[0] %}
+        {%- case k %}{% when "tresor" %}{% assign nom = t.tresor.onglet %}{% when "bureau" %}{% assign nom = t.bureau.onglet %}{% when "ann" %}{% assign nom = a.annonces %}{% when "sond" %}{% assign nom = a.sondages %}{% else %}{% assign nom = a.sport %}{% endcase %}
+        {%- assign aide = "h_" | append: k %}
+        <button type="button" class="ae-plus-c ae-plus-{{ k }}" data-vers="{{ k }}"{% if k == "sport" %} id="ae-onglet-sport" hidden{% endif %}><span class="ae-plus-n pi pi-{{ x[1] }}">{{ nom }}</span><span class="ae-plus-h">{{ a[aide] }}</span></button>
+        {%- endfor %}
+      </div>
     </section>
 
     <section class="ae-panneau" data-panneau="evts" role="tabpanel" hidden>
