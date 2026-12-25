@@ -782,64 +782,74 @@
         $('ae-b-sport').hidden = !ul.children.length;
       }).catch(function () { /* SQL 33 pas encore collé */ });
     };
-    /* Arrivée sur la page d'une asso (Impact le 23 déc. 2026, puis toutes celles qui ont mis leur logo, Timo 25 déc.) :
-       des tours montent aux couleurs du logo, il apparaît, puis rejoint sa place dans un éclat de briques.
+    /* Arrivée sur la page d'une asso (Timo, 23 et 25 déc. 2026) : chaque asso a ses dessins (_data/assos_motifs.yml),
+       des violons pour Classik, des voiliers pour le Défi Voile. Impact garde ses tours qui montent.
+       Le logo, ou le premier dessin si l'asso n'en a pas, apparaît au centre puis rejoint sa place dans un éclat de dessins.
        Elle joue pendant que la page charge, une fois par visite et par asso, sans rien bloquer (pointer-events: none).
-       Rien du tout si l'élève a réduit les animations ou si le logo n'est pas encore connu de l'appareil (listeAssos le garde). */
-    var teintesDe = function (img) {
-      // Trois couleurs vives du logo, lues sur une copie de 24 pixels de côté.
-      try {
-        var c = document.createElement('canvas'); c.width = 24; c.height = 24;
-        var x = c.getContext('2d'); x.drawImage(img, 0, 0, 24, 24);
-        var d = x.getImageData(0, 0, 24, 24).data, n = {};
-        for (var i = 0; i < d.length; i += 4) {
-          var max = Math.max(d[i], d[i + 1], d[i + 2]), min = Math.min(d[i], d[i + 1], d[i + 2]);
-          if (d[i + 3] < 200 || max - min < 40) continue; // transparent, gris, blanc ou noir
-          var k = [d[i], d[i + 1], d[i + 2]].map(function (v) { return Math.min(255, Math.round(v / 48) * 48); }).join(',');
-          n[k] = (n[k] || 0) + 1;
-        }
-        return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 3).map(function (k) { return 'rgb(' + k + ')'; });
-      } catch (e) { return []; }
-    };
+       Rien du tout si l'élève a réduit les animations. */
     var arriver = (function () {
       var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var imp = idF === 'impact-estp', source = imp ? '/assets/img/icon-192.png' : (logosGardes()[idF] || '');
-      var vue = false;
+      var imp = idF === 'impact-estp', theme = null, vue = false;
+      try { theme = JSON.parse($('ae-motifs').textContent); } catch (e) { /* rien */ }
+      if (theme) theme = Object.prototype.hasOwnProperty.call(theme, idF) ? theme[idF] : theme.autre;
       try { vue = window.sessionStorage.getItem('ae-entree-' + idF) === '1'; } catch (e) { /* rien */ }
-      if (!source || calme || vue || !document.body.animate) return function () {};
+      if ((!imp && !theme) || calme || vue || !document.body.animate) return function () {};
       try { window.sessionStorage.setItem('ae-entree-' + idF, '1'); } catch (e) { /* rien */ }
       var TEINTES = ['#5c9d3d', '#14586a', '#7fbf5a', '#1b6d82', '#f4c542'];
-      var fond = el('div', 'ae-entree'), tours = el('div', 'ae-entree-tours'), lg = el('img', 'ae-entree-logo');
+      var motifs = imp ? [] : theme.slice(2), base = $('ae-motifs').getAttribute('data-base');
+      var source = imp ? '/assets/img/icon-192.png' : (logosGardes()[idF] || '');
+      var fond = el('div', 'ae-entree'), lg = el('img', 'ae-entree-logo');
       fond.setAttribute('aria-hidden', 'true');
-      [38, 64, 48, 82, 58, 96, 70, 44, 76].forEach(function (h, i) {
-        var t = el('span');
-        t.style.setProperty('--t', h + '%'); t.style.setProperty('--f', TEINTES[i % TEINTES.length]);
-        t.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.06)', offset: 0.8 }, { transform: 'scaleY(1)' }], { duration: 480, delay: i * 35, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
-        tours.appendChild(t);
-      });
-      lg.alt = '';
-      if (!imp) {
-        lg.crossOrigin = 'anonymous';
-        lg.addEventListener('load', function () {
-          var t = teintesDe(lg);
-          if (!t.length) return;
-          TEINTES = t;
-          Array.prototype.forEach.call(tours.children, function (s, i) { s.style.setProperty('--f', t[i % t.length]); });
+      var dessin = function (i, cls) {
+        var m = el('img', cls); m.alt = '';
+        m.src = base + motifs[i % motifs.length] + '.svg';
+        return m;
+      };
+      var L = window.innerWidth, H = window.innerHeight;
+      if (imp) {
+        var tours = el('div', 'ae-entree-tours');
+        [38, 64, 48, 82, 58, 96, 70, 44, 76].forEach(function (h, i) {
+          var t = el('span');
+          t.style.setProperty('--t', h + '%'); t.style.setProperty('--f', TEINTES[i % TEINTES.length]);
+          t.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.06)', offset: 0.8 }, { transform: 'scaleY(1)' }], { duration: 480, delay: i * 35, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
+          tours.appendChild(t);
         });
-        lg.addEventListener('error', function () { fond.remove(); });
+        fond.appendChild(tours);
+      } else {
+        fond.style.setProperty('background', theme[1]);
+        // Les dessins jaillissent du bas, tombent, ou traversent l'écran, selon l'asso.
+        var N = L < 700 ? 14 : 22, taille = L < 700 ? 54 : 74;
+        for (var i = 0; i < N; i++) {
+          var m = dessin(i, 'ae-motif'), rang = (i + 0.5) / N, k = 0.75 + Math.random() * 0.6, tour = (i % 2 ? 1 : -1) * (12 + Math.random() * 26);
+          var x = rang * L - taille / 2, y = Math.random() * H * 0.8 + H * 0.05, etapes;
+          if (theme[0] === 'tombe') etapes = [[x, -taille * 1.5 - Math.random() * H * 0.5, -tour * 3], [x + tour, H + taille, tour * 3]];
+          else if (theme[0] === 'passe') { y = rang * (H - taille); x = -taille * 1.5 - Math.random() * L * 0.7; etapes = [[x, y, 0], [(x + L) / 2, y - 26, tour / 3], [L + taille, y, 0]]; }
+          else etapes = [[x, H + taille, -tour], [x + tour, y, tour], [x + tour * 1.4, y + H * 0.1, tour * 1.5]];
+          m.width = m.height = taille;
+          m.animate(etapes.map(function (e) { return { transform: 'translate(' + e[0] + 'px,' + e[1] + 'px) rotate(' + e[2] + 'deg) scale(' + k + ')' }; }),
+            { duration: theme[0] === 'monte' ? 1300 : 1500, delay: theme[0] === 'monte' ? (i * 7 % N) * 28 : 0, easing: theme[0] === 'monte' ? 'cubic-bezier(.12,.75,.3,1)' : 'linear', fill: 'both' });
+          fond.appendChild(m);
+        }
       }
-      lg.src = source;
+      lg.alt = '';
+      // Pas de logo, ou logo introuvable : le dessin principal de l'asso prend sa place.
+      var sansLogo = function () { lg.classList.add('ae-entree-dessin'); lg.src = base + motifs[0] + '.svg'; };
+      if (source) {
+        if (!imp) lg.addEventListener('error', sansLogo, { once: true });
+        lg.src = source;
+      } else sansLogo();
       lg.animate([{ transform: 'scale(0) rotate(-25deg)' }, { transform: 'scale(1.14) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], { duration: 520, delay: 160, easing: 'ease-out', fill: 'backwards' });
-      fond.appendChild(tours); fond.appendChild(lg);
+      fond.appendChild(lg);
       document.body.appendChild(fond);
       var debut = Date.now(), parti = false;
-      var briques = function (x, y) {
-        for (var i = 0; i < 18; i++) {
-          var b = el('span', 'ae-brique'), a = i / 18 * Math.PI * 2, f = 60 + Math.random() * 70;
+      var eclat = function (x, y) {
+        for (var i = 0; i < (imp ? 18 : 12); i++) {
+          var b = imp ? el('span', 'ae-brique') : dessin(i, 'ae-brique ae-brique-motif'), a = i / (imp ? 18 : 12) * Math.PI * 2, f = 60 + Math.random() * 70;
           b.setAttribute('aria-hidden', 'true');
-          b.style.setProperty('left', x + 'px'); b.style.setProperty('top', y + 'px'); b.style.setProperty('background-color', TEINTES[i % TEINTES.length]);
+          b.style.setProperty('left', x + 'px'); b.style.setProperty('top', y + 'px');
+          if (imp) b.style.setProperty('background-color', TEINTES[i % TEINTES.length]);
           document.body.appendChild(b);
-          b.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * f + 'px,' + (Math.sin(a) * f + 40) + 'px) rotate(' + (180 + i * 20) + 'deg)', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards' })
+          b.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * f + 'px,' + (Math.sin(a) * f + 40) + 'px) rotate(' + (imp ? 180 + i * 20 : (i % 2 ? 40 : -40)) + 'deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards' })
             .onfinish = function () { this.remove(); }.bind(b);
         }
       };
@@ -847,7 +857,6 @@
         if (parti) return;
         parti = true;
         window.setTimeout(function () {
-          if (!fond.isConnected) return; // logo introuvable : pas d'animation
           var cible = $('ae-logo'), r = cible.getBoundingClientRect(), d = lg.getBoundingClientRect();
           if (!r.width || !lg.naturalWidth) { fond.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).onfinish = function () { fond.remove(); }; return; }
           var x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -856,9 +865,9 @@
             .onfinish = function () {
               fond.remove();
               cible.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
-              briques(x, y);
+              eclat(x, y);
             };
-        }, Math.max(0, 760 - (Date.now() - debut)));
+        }, Math.max(0, (imp ? 760 : 1050) - (Date.now() - debut)));
       };
       window.setTimeout(finir, 1500); // réseau lent : la page n'attend pas
       return finir;
@@ -1182,12 +1191,20 @@
   var TRESORIER = /(tr[eé]sor|treasur|tesor|schatz|sayman|arkëtar|skarbnik|कोषाध्यक्ष)/i;
   var choix = $('ae-g-choix');
 
-  var onglet = function (nom) {
-    $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-onglet') === nom ? 'true' : 'false'); });
-    racine.querySelectorAll('.ae-panneau').forEach(function (p) { p.hidden = p.getAttribute('data-panneau') !== nom; });
+  // 4 onglets (Timo, 25 déc.) : Page montre aussi le départ en 3 étapes et les chiffres ; les autres outils s'ouvrent depuis « Plus ».
+  var HAUT = ['page', 'evts', 'equipe', 'plus'];
+  var onglet = function (nom, partie) {
+    var outil = HAUT.indexOf(nom) === -1, carte = outil ? racine.querySelector('.ae-plus [data-vers="' + nom + '"] .ae-plus-n') : null;
+    $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-onglet') === (outil ? 'plus' : nom) ? 'true' : 'false'); });
+    racine.querySelectorAll('.ae-panneau').forEach(function (p) {
+      var k = p.getAttribute('data-panneau');
+      p.hidden = k === 'depart' ? nom !== 'page' || !departOuvert : k === 'tableau' ? nom !== 'page' : k !== nom;
+    });
+    $('ae-sous').hidden = !outil;
+    $('ae-sous-t').textContent = carte ? carte.textContent : '';
     if (nom === 'evts') chargerEvts();
     // Tableau de bord : assets/js/tableau.js (vues, abonnés, billets, à faire, prochains évènements).
-    if (nom === 'tableau') document.dispatchEvent(new CustomEvent('ae-tableau', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
+    if (nom === 'page') document.dispatchEvent(new CustomEvent('ae-tableau', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
     if (nom === 'ann') chargerAnn();
     if (nom === 'sport') chargerSports();
     if (nom === 'sond') chargerSond();
@@ -1195,8 +1212,12 @@
     // Trésorerie : assets/js/tresorerie.js remplit l'onglet pour l'asso choisie.
     if (nom === 'tresor') document.dispatchEvent(new CustomEvent('ae-tresor', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
     // Outils du bureau : assets/js/bureau.js (tâches, sponsors, venue, passation).
-    if (nom === 'bureau') document.dispatchEvent(new CustomEvent('ae-bureau', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '' } }));
+    if (nom === 'bureau') document.dispatchEvent(new CustomEvent('ae-bureau', { detail: { asso: courante, admin: admin, tresorier: tresorier, nom: asso ? asso.nom : '', section: partie || '' } }));
   };
+  $('ae-sous-r').addEventListener('click', function () { onglet('plus'); });
+  racine.querySelectorAll('.ae-plus [data-vers]').forEach(function (b) {
+    b.addEventListener('click', function () { onglet(b.getAttribute('data-vers')); });
+  });
   $('ae-onglets').querySelectorAll('[role="tab"]').forEach(function (b) {
     b.addEventListener('click', function () { onglet(b.getAttribute('data-onglet')); });
   });
@@ -1204,7 +1225,7 @@
   document.addEventListener('ae-aller', function (ev) {
     var d = ev.detail || {};
     if (!courante || !/^(page|evts|tresor|bureau|ann|sond|sport|equipe)$/.test(d.onglet || '')) return;
-    onglet(d.onglet);
+    onglet(d.onglet, /^(taches|sponsors|venue)$/.test(d.section || '') ? d.section : '');
     if (d.onglet === 'evts' && d.nouvel) ouvrirAs();
     var o = $('ae-onglets'); if (o && o.scrollIntoView) o.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
@@ -1230,19 +1251,51 @@
     apercuSite($('ae-p-site-apercu'), asso);
     var v = $('ae-g-voir'); v.href = urlFiche(asso.id); v.hidden = false;
     $('ae-g-titre').textContent = asso.nom;
-    $('ae-g-abonnes').textContent = '';
-    rpc('abonnes_asso', { p_asso: asso.id }).then(function (n) { if (n != null) $('ae-g-abonnes').textContent = abonnesTxt(n); }).catch(function () { /* rien */ });
+    majDepart();
   };
+  /* Départ en 3 étapes (Timo, 25 déc.) : logo, une phrase, premier évènement. La carte disparaît une fois les trois faites. */
+  var departOuvert = false, aEvt = null;
+  var majDepart = function () {
+    var fait = { logo: !!asso.logo, desc: !!(asso.description || '').trim(), evt: aEvt !== false };
+    racine.querySelectorAll('.ae-dep').forEach(function (li) {
+      var ok = fait[li.getAttribute('data-dep')];
+      li.classList.toggle('ae-dep-ok', ok);
+      li.querySelector('.ae-dep-act').hidden = ok;
+      li.querySelector('.ae-dep-n').textContent = ok ? '✓' : String(['logo', 'desc', 'evt'].indexOf(li.getAttribute('data-dep')) + 1);
+    });
+    departOuvert = aEvt !== null && !(fait.logo && fait.desc && fait.evt);
+    $('ae-depart').hidden = !departOuvert || $('ae-onglets').querySelector('[data-onglet="page"]').getAttribute('aria-selected') !== 'true';
+  };
+  var chargerDepart = function () {
+    var id = courante;
+    api('/rest/v1/assos_evenements?select=id&asso_id=eq.' + encodeURIComponent(id) + '&limit=1').then(function (l) {
+      if (id !== courante) return;
+      aEvt = !!(l || []).length;
+      majDepart();
+    }).catch(function () { /* la carte reste cachée */ });
+  };
+  $('ae-f-dep').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = $('ae-dep-phrase').value.trim(), b = ev.target.querySelector('button');
+    if (v.length < 3) { $('ae-dep-phrase').focus(); return; }
+    b.disabled = true;
+    api('/rest/v1/assos?id=eq.' + encodeURIComponent(courante), { method: 'PATCH', body: { description: v }, prefer: 'return=minimal' }).then(function () {
+      asso.description = v; $('ae-p-desc').value = v; $('ae-dep-phrase').value = '';
+      majDepart(); message(txt('enregistre'), 'ok');
+    }).catch(erreur).then(function () { b.disabled = false; });
+  });
+  $('ae-dep-evt').addEventListener('click', function () { onglet('evts'); ouvrirAs(); });
   var nouvelDemande = new URLSearchParams(window.location.search).get('nouvel') === '1';
   var retourStripe = !!new URLSearchParams(window.location.search).get('stripe');
   var ouvrir = function (id) {
-    courante = id;
+    courante = id; aEvt = null;
     admin = !!(mes.filter(function (m) { return m.asso_id === id; })[0] || {}).admin;
     try { window.localStorage.setItem('impact-asso-geree', id); } catch (e) { /* rien */ }
     uneAsso(id).then(function (l) {
       asso = (l || [])[0];
       if (!asso) return;
       remplirPage();
+      chargerDepart();
       $('ae-onglet-sport').hidden = ['sport', 'bde'].indexOf(asso.categorie) === -1;
       $('ae-g').hidden = false;
       chargerInvites();
@@ -1250,7 +1303,7 @@
       // Tout le bureau arrive sur le tableau de bord (Timo, 22 déc. : « tout voir, super rapidement »).
       tresorier = false;
       var direct = !nouvelDemande && !retourStripe;
-      if (direct) onglet('tableau');
+      if (direct) onglet('page');
       rpc('asso_equipe', { p_asso: id }).then(function (l) {
         var m = (l || []).filter(function (x) { return x.moi; })[0];
         tresorier = !!(m && TRESORIER.test(m.titre || ''));
@@ -1278,7 +1331,7 @@
     };
     if ('linkedin' in asso) {
       var li = verifLien('ae-p-linkedin');
-      if (li && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//.test(li)) { $('ae-p-linkedin').focus(); return; }
+      if (li && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//.test(li)) { $('ae-p-infos').open = true; $('ae-p-linkedin').focus(); return; }
       corps.linkedin = li;
     }
     if ('recrute' in asso && $('ae-p-recrute')) {
@@ -1287,7 +1340,7 @@
     }
     if ('whatsapp' in asso) {
       var wa = verifLien('ae-p-wa');
-      if (wa && !WA.test(wa)) { $('ae-p-wa').focus(); return; }
+      if (wa && !WA.test(wa)) { $('ae-p-infos').open = true; $('ae-p-wa').focus(); return; }
       corps.whatsapp = wa;
     }
     var b = ev.target.querySelector('[type="submit"]'); b.disabled = true;
@@ -1299,7 +1352,7 @@
   });
 
   // Logo : recadré en carré 320 px, envoyé en WebP dans le stockage de l'asso
-  $('ae-g-fichier').addEventListener('change', function () {
+  var changerLogo = function () {
     var f = this.files && this.files[0];
     this.value = '';
     if (!f || !window.createImageBitmap) return;
@@ -1318,7 +1371,9 @@
         return api('/rest/v1/assos?id=eq.' + encodeURIComponent(courante), { method: 'PATCH', body: { logo: url }, prefer: 'return=minimal' }).then(function () { asso.logo = url; remplirPage(); message(txt('enregistre'), 'ok'); });
       });
     }).catch(erreur);
-  });
+  };
+  $('ae-g-fichier').addEventListener('change', changerLogo);
+  $('ae-dep-fichier').addEventListener('change', changerLogo);
 
   // Affiche d'un évènement : réduite à 1080 px de large en WebP (moins de 500 Ko), dans le dossier de l'asso.
   var envoyerAffiche = function (f) {
@@ -1587,6 +1642,7 @@
     }).catch(function () { z.hidden = true; stripePret = false; majPaie(); });
   };
   var chargerEvts = function () {
+    if (aEvt === false) chargerDepart();
     chargerStripe();
     simFrais();
     var demandee = courante;

@@ -1,4 +1,4 @@
-/* Tableau de bord du bureau d'une asso (Timo, 22 déc. 2026) : premier onglet de /assos/gerer/.
+/* Tableau de bord du bureau d'une asso (Timo, 22 déc. 2026) : en haut de l'onglet Page de /assos/gerer/.
    Tout voir d'un coup d'œil : vues de la page, abonnés, billets, taux de venue, solde (trésorier), ce qu'il reste à faire,
    prochains évènements avec leurs places et les demandes d'inscription à valider. Base : supabase/44-inscriptions-tableau.sql.
    Aucun HTML écrit depuis ce script (Trusted Types) : uniquement createElement et textContent.
@@ -100,13 +100,21 @@
 
   /* ---------- Affichage ---------- */
   var asso = null, assoNom = '';
-  var aller = function (onglet, nouvel) {
-    document.dispatchEvent(new CustomEvent('ae-aller', { detail: { onglet: onglet, nouvel: !!nouvel } }));
+  var donnees = null, ouvert = DEMO ? 'billets' : '';
+  var aller = function (onglet, nouvel, section) {
+    document.dispatchEvent(new CustomEvent('ae-aller', { detail: { onglet: onglet, nouvel: !!nouvel, section: section || '' } }));
   };
   // Une carte chiffre : bande de couleur à gauche (Timo aime ces bandes), libellé avec picto, grand nombre, sous-ligne.
-  var chiffre = function (genre, picto, titre, n, sous, onglet) {
-    var c = el(onglet && !DEMO ? 'button' : 'div', 'tb-chiffre tb-c-' + genre);
-    if (c.tagName === 'BUTTON') { c.type = 'button'; c.addEventListener('click', function () { aller(onglet); }); }
+  // Au clic : le détail s'ouvre dessous (flèche vers le bas) ou l'outil correspondant s'ouvre (flèche vers la droite).
+  var chiffre = function (genre, picto, titre, n, sous, onglet, section) {
+    var bas = !!DETAILS[genre];
+    var c = el(bas || !DEMO ? 'button' : 'div', 'tb-chiffre tb-c-' + genre);
+    if (c.tagName === 'BUTTON') {
+      c.type = 'button';
+      if (bas) { c.setAttribute('data-genre', genre); c.setAttribute('aria-controls', 'tb-detail'); c.setAttribute('aria-expanded', 'false'); }
+      c.addEventListener('click', function () { if (bas) deplier(genre); else aller(onglet, false, section); });
+      c.appendChild(el('span', 'tb-c-fl' + (bas ? ' tb-c-fl-bas' : '')));
+    }
     c.appendChild(el('span', 'tb-c-t pi pi-' + picto, titre));
     c.appendChild(el('span', 'tb-c-n', n));
     if (sous) c.appendChild(el('span', 'tb-c-s', sous));
@@ -208,44 +216,8 @@
     return f;
   };
 
-  var afficher = function (d) {
-    vider(racine);
-    // 1. Les chiffres
-    var ch = el('div', 'tb-chiffres');
-    var vues = chiffre('vues', 'oeil', txt('vues'), nombre(d.vues_30), txt('vues_7').replace('%n', nombre(d.vues_7)), 'page');
-    if (d.vues_30_avant > 0) {
-      var pc = Math.round(100 * (d.vues_30 - d.vues_30_avant) / d.vues_30_avant);
-      vues.appendChild(el('span', 'tb-tendance ' + (pc >= 0 ? 'tb-hausse' : 'tb-baisse'), (pc >= 0 ? '+' : '−') + Math.abs(pc) + ' %'));
-    }
-    vues.appendChild(courbe(d.serie || []));
-    ch.appendChild(vues);
-    ch.appendChild(chiffre('abonnes', 'ajout-personne', txt('abonnes'), nombre(d.abonnes), d.abonnes_30 ? txt('abonnes_30').replace('%n', nombre(d.abonnes_30)) : '', 'page'));
-    ch.appendChild(chiffre('billets', 'billet', txt('billets'), nombre(d.billets_30), txt('jours_30'), 'evts'));
-    var taux = d.inscrits_passes ? Math.round(100 * d.venus / d.inscrits_passes) + ' %' : '–';
-    ch.appendChild(chiffre('venue', 'valider', txt('venue'), taux, d.inscrits_passes ? txt('venue_s').replace('%v', nombre(d.venus)).replace('%i', nombre(d.inscrits_passes)) : txt('venue_vide'), 'bureau'));
-    if (d.tresorier && d.solde != null) ch.appendChild(chiffre('solde', 'calcul', txt('solde'), eur(d.solde), '', 'tresor'));
-    if (d.sponsors_signes > 0) ch.appendChild(chiffre('sponsors', 'cle', txt('sponsors'), eur(d.sponsors_signes), d.sponsors_en_cours ? txt('sponsors_s').replace('%n', d.sponsors_en_cours) : '', 'bureau'));
-    var formRes = RES && (RES.instagram || RES.linkedin || (RES.comptes || {}).instagram || (RES.comptes || {}).linkedin) ? carteReseaux(RES, ch) : null;
-    racine.appendChild(ch);
-    if (formRes) racine.appendChild(formRes);
-
-    // 2. À faire
-    var bloc = el('section', 'tb-bloc');
-    bloc.appendChild(el('h3', 'tb-h', txt('a_faire')));
-    var ul = el('ul', 'tb-faire');
-    var avecDemandes = (d.evts || []).filter(function (e) { return e.demandes > 0; });
-    if (d.demandes > 0) ul.appendChild(ligneFaire('demandes', 'valider', txt('f_demandes').replace('%n', d.demandes), function () {
-      if (avecDemandes.length === 1) ouvrirDemandes(avecDemandes[0]); else aller('evts');
-    }));
-    if (d.taches_retard > 0) ul.appendChild(ligneFaire('retard', 'drapeau', txt('f_retard').replace('%n', d.taches_retard), function () { aller('bureau'); }));
-    if (d.mes_taches > 0) ul.appendChild(ligneFaire('miennes', 'stylo', txt('f_miennes').replace('%n', d.mes_taches), function () { aller('bureau'); }));
-    if (d.roles > 0) ul.appendChild(ligneFaire('roles', 'ajout-personne', txt('f_roles').replace('%n', d.roles), function () { aller('equipe'); }));
-    if (d.notes > 0) ul.appendChild(ligneFaire('notes', 'calcul', txt('f_notes').replace('%n', d.notes), function () { aller('tresor'); }));
-    if (!ul.firstChild) ul.appendChild(el('li', 'tb-rien pi pi-valider', txt('rien')));
-    bloc.appendChild(ul);
-    racine.appendChild(bloc);
-
-    // 3. Prochains évènements
+  // Prochains évènements, places prises et demandes : s'ouvre sous « Billets pris ».
+  var detailBillets = function (d) {
     var be = el('section', 'tb-bloc');
     var tete = el('div', 'tb-tete');
     tete.appendChild(el('h3', 'tb-h', txt('prochains')));
@@ -304,8 +276,101 @@
     });
     if (!ue.firstChild) ue.appendChild(el('li', 'tb-rien', txt('aucun_evt')));
     be.appendChild(ue);
-    racine.appendChild(be);
-    racine.appendChild(el('p', 'tb-note', txt('note')));
+    return be;
+  };
+  // Les 30 jours en grand : toucher une barre donne le nombre de vues de ce jour.
+  var detailVues = function (d) {
+    var serie = d.serie || [], boite = el('section', 'tb-bloc'), max = Math.max.apply(null, serie.concat([1]));
+    var dateDe = function (k) { var j = new Date(); j.setDate(j.getDate() - (serie.length - 1 - k)); return jourCourt(j); };
+    var fort = serie.indexOf(Math.max.apply(null, serie.concat([0])));
+    var dire = el('p', 'tb-v-dire', serie[fort] > 0 ? txt('meilleur').replace('%d', dateDe(fort)).replace('%n', nombre(serie[fort])) : txt('note'));
+    dire.setAttribute('aria-live', 'polite');
+    boite.appendChild(dire);
+    var gr = el('div', 'tb-v-graphe');
+    serie.forEach(function (v, k) {
+      var c = el('button', 'tb-v-jour'), b = el('span', 'tb-barre' + (k >= serie.length - 7 ? ' tb-barre-7' : ''));
+      var t = dateDe(k) + ' : ' + nombre(v);
+      c.type = 'button'; c.title = t; c.setAttribute('aria-label', t);
+      b.style.height = Math.max(2, Math.round(100 * v / max)) + '%';
+      c.appendChild(b);
+      c.addEventListener('click', function () { dire.textContent = t; });
+      gr.appendChild(c);
+    });
+    boite.appendChild(gr);
+    var ax = el('p', 'tb-v-axe');
+    ax.appendChild(el('span', '', dateDe(0))); ax.appendChild(el('span', '', dateDe(serie.length - 1)));
+    boite.appendChild(ax);
+    if (serie[fort] > 0) boite.appendChild(el('p', 'tb-note', txt('note')));
+    return boite;
+  };
+  // Gagner des abonnés : partager la page, écrire une annonce.
+  var detailAbonnes = function () {
+    var boite = el('section', 'tb-bloc'), act = el('p', 'tb-d-act');
+    var pa = el('button', 'btn small primary pi pi-partager', txt('partager')), an = el('button', 'btn small pi pi-publier', txt('annonce'));
+    pa.type = an.type = 'button';
+    pa.addEventListener('click', function () {
+      var url = document.getElementById('ae-g-voir').href;
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { navigator.share({ title: assoNom, url: url }).catch(function () { /* annulé */ }); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { pa.textContent = txt('copie'); setTimeout(function () { pa.textContent = txt('partager'); }, 2500); }).catch(function () { /* rien */ });
+    });
+    an.addEventListener('click', function () { aller('ann'); });
+    act.appendChild(pa); act.appendChild(an);
+    boite.appendChild(act);
+    return boite;
+  };
+  /* Toucher un chiffre (Timo, 25 déc.) : le détail s'ouvre juste en dessous ; retoucher le referme. */
+  var DETAILS = { vues: detailVues, abonnes: detailAbonnes, billets: detailBillets };
+  var deplier = function (genre, garder) {
+    var zone = document.getElementById('tb-detail');
+    if (!zone || !donnees) return;
+    ouvert = !garder && ouvert === genre ? '' : genre;
+    vider(zone);
+    racine.querySelectorAll('[aria-controls="tb-detail"]').forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-genre') === ouvert ? 'true' : 'false'); });
+    zone.hidden = !ouvert;
+    if (ouvert) zone.appendChild(DETAILS[ouvert](donnees));
+  };
+
+  var afficher = function (d) {
+    donnees = d;
+    vider(racine);
+    // 1. Les chiffres
+    var ch = el('div', 'tb-chiffres');
+    var vues = chiffre('vues', 'oeil', txt('vues'), nombre(d.vues_30), txt('vues_7').replace('%n', nombre(d.vues_7)));
+    if (d.vues_30_avant > 0) {
+      var pc = Math.round(100 * (d.vues_30 - d.vues_30_avant) / d.vues_30_avant);
+      vues.appendChild(el('span', 'tb-tendance ' + (pc >= 0 ? 'tb-hausse' : 'tb-baisse'), (pc >= 0 ? '+' : '−') + Math.abs(pc) + ' %'));
+    }
+    vues.appendChild(courbe(d.serie || []));
+    ch.appendChild(vues);
+    ch.appendChild(chiffre('abonnes', 'ajout-personne', txt('abonnes'), nombre(d.abonnes), d.abonnes_30 ? txt('abonnes_30').replace('%n', nombre(d.abonnes_30)) : ''));
+    ch.appendChild(chiffre('billets', 'billet', txt('billets'), nombre(d.billets_30), txt('jours_30')));
+    var taux = d.inscrits_passes ? Math.round(100 * d.venus / d.inscrits_passes) + ' %' : '–';
+    ch.appendChild(chiffre('venue', 'valider', txt('venue'), taux, d.inscrits_passes ? txt('venue_s').replace('%v', nombre(d.venus)).replace('%i', nombre(d.inscrits_passes)) : txt('venue_vide'), 'bureau', 'venue'));
+    if (d.tresorier && d.solde != null) ch.appendChild(chiffre('solde', 'calcul', txt('solde'), eur(d.solde), '', 'tresor'));
+    if (d.sponsors_signes > 0) ch.appendChild(chiffre('sponsors', 'cle', txt('sponsors'), eur(d.sponsors_signes), d.sponsors_en_cours ? txt('sponsors_s').replace('%n', d.sponsors_en_cours) : '', 'bureau', 'sponsors'));
+    var formRes = RES && (RES.instagram || RES.linkedin || (RES.comptes || {}).instagram || (RES.comptes || {}).linkedin) ? carteReseaux(RES, ch) : null;
+    racine.appendChild(ch);
+    var zone = el('div', 'tb-detail');
+    zone.id = 'tb-detail'; zone.hidden = true;
+    racine.appendChild(zone);
+    if (formRes) racine.appendChild(formRes);
+
+    // 2. À faire
+    var bloc = el('section', 'tb-bloc');
+    bloc.appendChild(el('h3', 'tb-h', txt('a_faire')));
+    var ul = el('ul', 'tb-faire');
+    var avecDemandes = (d.evts || []).filter(function (e) { return e.demandes > 0; });
+    if (d.demandes > 0) ul.appendChild(ligneFaire('demandes', 'valider', txt('f_demandes').replace('%n', d.demandes), function () {
+      if (avecDemandes.length === 1) ouvrirDemandes(avecDemandes[0]); else aller('evts');
+    }));
+    if (d.taches_retard > 0) ul.appendChild(ligneFaire('retard', 'drapeau', txt('f_retard').replace('%n', d.taches_retard), function () { aller('bureau', false, 'taches'); }));
+    if (d.mes_taches > 0) ul.appendChild(ligneFaire('miennes', 'stylo', txt('f_miennes').replace('%n', d.mes_taches), function () { aller('bureau', false, 'taches'); }));
+    if (d.roles > 0) ul.appendChild(ligneFaire('roles', 'ajout-personne', txt('f_roles').replace('%n', d.roles), function () { aller('equipe'); }));
+    if (d.notes > 0) ul.appendChild(ligneFaire('notes', 'calcul', txt('f_notes').replace('%n', d.notes), function () { aller('tresor'); }));
+    bloc.appendChild(ul);
+    if (ul.firstChild) racine.appendChild(bloc);
+
+    if (ouvert) deplier(ouvert, true);
   };
 
   var charger = function () {
@@ -329,7 +394,7 @@
   document.addEventListener('ae-tableau', function (e) {
     var d = e.detail || {};
     if (!d.asso || (!session() && !DEMO)) return;
-    if (d.asso !== asso) vider(racine);
+    if (d.asso !== asso) { vider(racine); donnees = null; if (!DEMO) ouvert = ''; }
     asso = d.asso;
     assoNom = d.nom || '';
     charger();
