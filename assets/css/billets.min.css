@@ -1,0 +1,4 @@
+---
+---
+{%- capture _c %}{% include_relative billets.css %}{% endcapture -%}
+{%- include css-leger.liquid css=_c -%}

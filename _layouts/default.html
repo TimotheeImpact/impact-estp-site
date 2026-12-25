@@ -16,12 +16,9 @@
   {%- if site.paiements_stripe %}{% if page.agenda or page.assos_espace or page.compte %}{% assign _stripe = true %}{% endif %}{% endif %}
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com{% if _stripe %} https://js.stripe.com https://*.js.stripe.com{% endif %}{% if site.turnstile_cle != '' %} https://challenges.cloudflare.com{% endif %}; style-src 'self'; img-src 'self' https://i.ytimg.com{% if _stripe %} https://*.stripe.com{% endif %}{% if site.supabase_url != '' %} {{ site.supabase_url }}{% endif %}; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://open.spotify.com https://www.helloasso.com{% if _stripe %} https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://*.stripe.network{% endif %}{% if site.turnstile_cle != '' %} https://challenges.cloudflare.com{% endif %}; connect-src 'self' https://cloudflareinsights.com{% if _stripe %} https://api.stripe.com https://*.stripe.com{% endif %}{% if site.turnstile_cle != '' %} https://challenges.cloudflare.com{% endif %} https://recherche-entreprises.api.gouv.fr https://script.google.com https://script.googleusercontent.com https://*.sibforms.com{% if site.supabase_url != '' %} {{ site.supabase_url }} https://formsubmit.co{% endif %}; form-action 'self' https://formsubmit.co https://*.sibforms.com; manifest-src 'self'; base-uri 'none'; object-src 'none'; worker-src 'self'; require-trusted-types-for 'script'; trusted-types impact-sw{% if _stripe %} impact-stripe default{% endif %}; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <script src="{{ '/assets/js/debut.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-  <link rel="preload" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="stylesheet" href="{{ '/assets/css/etudiants.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {%- comment -%} Styles d'abord : ce sont eux que la page attend. Les fichiers .min.css sont les mêmes sans leurs commentaires (_includes/css-leger.liquid). {%- endcomment %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/etudiants.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- comment -%} Styles propres à certaines pages de l'appli : chargés seulement là où ils servent (vitesse). {%- endcomment %}
   {%- assign _css = "" %}
   {%- if page.compte %}{% assign _css = _css | append: " compte agenda billets" %}{% endif %}
@@ -40,8 +37,12 @@
   {%- if page.presentation_test or site.presentation_video and site.presentation_langues contains page.lang %}{% assign _css = _css | append: " presentation" %}{% endif %}
   {%- assign _css = _css | split: " " | uniq %}
   {%- for _f in _css %}{% if _f != "" %}
-  <link rel="stylesheet" href="{{ '/assets/css/' | append: _f | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/' | append: _f | append: '.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- endif %}{% endfor %}
+  <script src="{{ '/assets/js/debut.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {%- comment -%} Les polices passent après les styles (vitesse, 25 déc. 2026) : le texte s'affiche tout de suite, la police le rejoint. {%- endcomment %}
+  <link rel="preload" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin fetchpriority="low">
   <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
