@@ -360,6 +360,7 @@
         z.hidden = true;
       }, function () { etat().then(enPlace); }, z.getAttribute('data-demarrage') === 'assos', !!document.getElementById('compte')));
       z.hidden = false;
+      if (demande) z.scrollIntoView({ block: 'start' });
     });
   };
 

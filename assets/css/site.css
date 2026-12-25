@@ -2155,7 +2155,7 @@ html:not(.a-compte) .assos-connexion { display: block; }
 .e-stat-bas { color: #d9534f; }
 
 /* Bien démarrer en 3 touches (assets/js/demarrage.js) : en haut de l'accueil et de Mon profil, et au premier lancement de l'appli */
-.demarrage { margin: 0 0 22px; }
+.demarrage { margin: 0 0 22px; scroll-margin-top: 110px; }
 .demarrage-carte:not(.guide-carte) { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px 12px; }
 .demarrage-t { font-size: 1.15rem; margin: 0 0 12px; }
 .guide-carte .demarrage-t { margin: 4px 0 6px; }
