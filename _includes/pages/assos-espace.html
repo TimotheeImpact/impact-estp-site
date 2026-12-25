@@ -60,7 +60,7 @@
   <p class="ae-vide" id="ae-vide" hidden>{{ a.aucune }}</p>
 
 {%- elsif mode == "fiche" %}
-  <script type="application/json" id="ae-motifs" data-base="{{ '/assets/img/motifs/' | relative_url }}">{{ site.data.assos_motifs.assos | jsonify }}</script>
+  <script type="application/json" id="ae-motifs">{{ site.data.assos_motifs.assos | jsonify }}</script>
   <article class="ae-fiche" id="ae-fiche" hidden>
     <header class="ae-tete">
       <span class="ae-logo ae-logo-grand" id="ae-logo" aria-hidden="true"></span>

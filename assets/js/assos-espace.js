@@ -796,13 +796,14 @@
       if ((!imp && !theme) || calme || vue || !document.body.animate) return function () {};
       try { window.sessionStorage.setItem('ae-entree-' + idF, '1'); } catch (e) { /* rien */ }
       var TEINTES = ['#5c9d3d', '#14586a', '#7fbf5a', '#1b6d82', '#f4c542'];
-      var motifs = imp ? [] : theme.slice(2), base = $('ae-motifs').getAttribute('data-base');
+      var motifs = imp ? [] : theme.slice(2);
+      var image = function (nom) { return '/assets/img/motifs/' + encodeURIComponent(nom) + '.svg'; };
       var source = imp ? '/assets/img/icon-192.png' : (logosGardes()[idF] || '');
       var fond = el('div', 'ae-entree'), lg = el('img', 'ae-entree-logo');
       fond.setAttribute('aria-hidden', 'true');
       var dessin = function (i, cls) {
         var m = el('img', cls); m.alt = '';
-        m.src = base + motifs[i % motifs.length] + '.svg';
+        m.src = image(motifs[i % motifs.length]);
         return m;
       };
       var L = window.innerWidth, H = window.innerHeight;
@@ -833,7 +834,7 @@
       }
       lg.alt = '';
       // Pas de logo, ou logo introuvable : le dessin principal de l'asso prend sa place.
-      var sansLogo = function () { lg.classList.add('ae-entree-dessin'); lg.src = base + motifs[0] + '.svg'; };
+      var sansLogo = function () { lg.classList.add('ae-entree-dessin'); lg.src = image(motifs[0]); };
       if (source) {
         if (!imp) lg.addEventListener('error', sansLogo, { once: true });
         lg.src = source;
