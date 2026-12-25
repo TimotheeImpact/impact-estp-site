@@ -18,7 +18,7 @@ Dein Kalender: der Link zu deinem Stundenplan und zu deinem privaten Kalender, f
 
 Deine Aktivität: Vereine und Unternehmen, denen du folgst, Anmeldungen und Tickets, Lernpfade und Spiele, Einstellungen und Benachrichtigungen.
 
-Was du veröffentlichst: Nachrichten, Kommentare, Wohnungsanzeigen, Lernzettel und alte Prüfungen, Praktikumsberichte, Fragen.
+Was du veröffentlichst: Nachrichten, Kommentare, Wohnungsanzeigen, Lernzettel und alte Prüfungen, Praktikumsberichte, Fragen. Autor und Ort, die in deinen Notizen und Altklausuren versteckt sind, werden vor dem Hochladen entfernt.
 
 Deine Antworten auf die Fragen der Startseite und im Gehaltsbarometer: nur als Statistik sichtbar, ohne deinen Namen. Die der Startseite können wir Unternehmen zeigen. Auch ohne Konto: Eine Zufallsnummer auf deinem Gerät verhindert doppelte Zählung, und ein am nächsten Tag gelöschter Fingerabdruck deiner Verbindung begrenzt Missbrauch.
 
@@ -60,7 +60,7 @@ Einige sitzen in den USA. Diese Übermittlungen folgen dem Data Privacy Framewor
 
 ## Wie lange
 
-Dein Konto: solange du es behältst. Du löschst es selbst unter Mein Profil, mit allem, was darin ist. Dokumente und Kasse eines Vereins bleiben beim Verein. Ein Konto ohne Anmeldung seit zwei Jahren wird gelöscht.
+Dein Konto: solange du es behältst. Du löschst es selbst unter Mein Profil, mit allem, was darin ist. Dokumente und Kasse eines Vereins bleiben beim Verein. Ein seit zwei Jahren inaktives Konto wird gelöscht, einen Monat nach einer Warnung per E-Mail.
 
 Eine Wohnungsanzeige: 60 Tage online. Die Zahl der Fragen an den Assistenten: 30 Tage.
 
