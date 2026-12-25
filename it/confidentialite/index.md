@@ -19,7 +19,7 @@ Il tuo calendario: il link del tuo orario e quello del tuo calendario personale,
 
 La tua attività: associazioni e aziende seguite, iscrizioni e biglietti, percorsi e giochi, impostazioni e notifiche.
 
-Quello che pubblichi: messaggi, commenti, annunci di alloggio, appunti e vecchi esami, recensioni di stage, domande.
+Quello che pubblichi: messaggi, commenti, annunci di alloggio, appunti e vecchi esami, recensioni di stage, domande. L'autore e il luogo nascosti nei tuoi appunti e temi d'esame vengono rimossi prima dell'invio.
 
 Le tue risposte alle domande della home e al barometro degli stipendi: mostrate solo come statistiche, senza il tuo nome. Possiamo presentare quelle della home alle aziende. Anche senza account: un numero casuale sul tuo dispositivo evita di contarti due volte, e un'impronta della tua connessione, cancellata il giorno dopo, limita gli abusi.
 
@@ -61,7 +61,7 @@ Alcuni sono negli Stati Uniti. Questi trasferimenti seguono il Data Privacy Fram
 
 ## Per quanto tempo
 
-Il tuo account: finché lo tieni. Lo elimini tu stesso in Il mio profilo, con tutto il suo contenuto. I documenti e i conti di un'associazione restano all'associazione. Un account senza accessi per due anni viene eliminato.
+Il tuo account: finché lo tieni. Lo elimini tu stesso in Il mio profilo, con tutto il suo contenuto. I documenti e i conti di un'associazione restano all'associazione. Un account inattivo per due anni viene eliminato, un mese dopo un'e-mail di avviso.
 
 Un annuncio di alloggio: 60 giorni online. Il numero di domande all'Assistente: 30 giorni.
 

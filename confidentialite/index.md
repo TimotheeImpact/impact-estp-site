@@ -18,7 +18,7 @@ Ton agenda : le lien de ton emploi du temps et celui de ton calendrier personnel
 
 Ton activité : assos et entreprises suivies, inscriptions et billets, parcours et jeux, réglages et notifications.
 
-Ce que tu publies : messages, commentaires, annonces de logement, fiches et annales, retours de stage, questions.
+Ce que tu publies : messages, commentaires, annonces de logement, fiches et annales, retours de stage, questions. L'auteur et le lieu cachés dans tes fiches et annales sont retirés avant l'envoi.
 
 Tes réponses aux questions de l'accueil et au baromètre des salaires : montrées seulement en statistiques, sans ton nom. Nous pouvons présenter celles de l'accueil aux entreprises. Sans compte aussi : un numéro au hasard sur ton appareil évite de te compter deux fois, et une empreinte de ta connexion, effacée le lendemain, limite les abus.
 
@@ -60,7 +60,7 @@ Certains sont aux États-Unis. Ces transferts suivent le Data Privacy Framework 
 
 ## Combien de temps
 
-Ton compte : tant que tu le gardes. Tu le supprimes toi-même dans Mon profil, avec tout ce qu'il contient. Les documents et les comptes d'une asso restent à l'asso. Un compte sans connexion pendant deux ans est supprimé.
+Ton compte : tant que tu le gardes. Tu le supprimes toi-même dans Mon profil, avec tout ce qu'il contient. Les documents et les comptes d'une asso restent à l'asso. Un compte inactif pendant deux ans est supprimé, un mois après un mail d'avertissement.
 
 Une annonce de logement : 60 jours en ligne. Le nombre de questions à l'Assistant : 30 jours.
 
