@@ -1250,6 +1250,8 @@ partenaires:
   exemples_tout: "Todas as entrevistas"
   fin: "15 minutos por videochamada para falar disso."
 postuler:
+  envoyer_profil: "Enviar o meu perfil"
+  rejoindre: "Queres juntar-te à %nom%?"
   un_clic: Candidatar-me num clique
   evt_y_aller: Vou
   evt_y_vais: "✓ Vou"
@@ -1283,7 +1285,7 @@ postuler:
   autres_offres: Ver mais ofertas
   erreur: Não foi possível enviar a candidatura. Tenta daqui a pouco.
   session: A tua sessão expirou. Inicia sessão de novo em O meu perfil e volta aqui.
-  creer_compte: 'Para te candidatares, cria a tua conta de estudante: é gratuito e demora um minuto.'
+  creer_compte: "Para te candidatares, cria a tua conta de estudante: demora um minuto."
   creer_compte_lien: Criar a minha conta
   se_reconnecter: Iniciar sessão de novo
 espace_entreprise:
@@ -2059,6 +2061,13 @@ barre_appli:
     d_e1: Iniciar sessão
     d_e2: Ligar o MyESTP
     d_e3: Seguir as minhas associações
+    d_e4: "O meu perfil em 30 segundos"
+    p_ecole: "A minha escola"
+    p_autre: "Qual?"
+    p_annee: "O meu ano"
+    p_cherche: "Procuro"
+    p_ok: "Guardar"
+    p_manque: "Falta uma resposta."
     g_passer: Saltar
     g_suivant: Seguinte
     g_plus_tard: Mais tarde

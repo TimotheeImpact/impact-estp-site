@@ -1192,6 +1192,8 @@ partenaires:
   fin: "15 minuti in videochiamata per parlarne."
 
 postuler:
+  envoyer_profil: "Invia il mio profilo"
+  rejoindre: "Vuoi entrare in %nom%?"
   un_clic: "Candidati in un clic"
   evt_y_aller: "Ci vado"
   evt_y_vais: "✓ Ci vado"
@@ -1225,7 +1227,7 @@ postuler:
   autres_offres: "Vedi altre offerte"
   erreur: "Non è stato possibile inviare la candidatura. Riprova tra un attimo."
   session: "La tua sessione è scaduta. Accedi di nuovo in Il mio profilo, poi torna qui."
-  creer_compte: "Per candidarti, crea il tuo account studente: è gratuito e ci vuole un minuto."
+  creer_compte: "Per candidarti, crea il tuo account studente: ci vuole un minuto."
   creer_compte_lien: "Crea il mio account"
   se_reconnecter: "Accedi di nuovo"
 
@@ -1869,6 +1871,13 @@ barre_appli:
     d_e1: "Accedi"
     d_e2: "Collega MyESTP"
     d_e3: "Segui le mie associazioni"
+    d_e4: "Il mio profilo in 30 secondi"
+    p_ecole: "La mia scuola"
+    p_autre: "Quale?"
+    p_annee: "Il mio anno"
+    p_cherche: "Cerco"
+    p_ok: "Salva"
+    p_manque: "Manca una risposta."
     g_passer: "Salta"
     g_suivant: "Avanti"
     g_plus_tard: "Più tardi"

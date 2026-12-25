@@ -1192,6 +1192,8 @@ partenaires:
   fin: "15 minutes on a call to talk about it."
 
 postuler:
+  envoyer_profil: "Send my profile"
+  rejoindre: "Want to join %nom%?"
   un_clic: "Apply in one click"
   evt_y_aller: "I'm going"
   evt_y_vais: "✓ I'm going"
@@ -1225,7 +1227,7 @@ postuler:
   autres_offres: "See more offers"
   erreur: "The application could not be sent. Try again in a moment."
   session: "Your session has expired. Log in again in My profile, then come back here."
-  creer_compte: "To apply, create your student account: it's free and takes one minute."
+  creer_compte: "To apply, create your student account: it takes one minute."
   creer_compte_lien: "Create my account"
   se_reconnecter: "Log in again"
 
@@ -1869,6 +1871,13 @@ barre_appli:
     d_e1: "Sign in"
     d_e2: "Link MyESTP"
     d_e3: "Follow my clubs"
+    d_e4: "My profile in 30 seconds"
+    p_ecole: "My school"
+    p_autre: "Which one?"
+    p_annee: "My year"
+    p_cherche: "I'm looking for"
+    p_ok: "Save"
+    p_manque: "One answer is missing."
     g_passer: "Skip"
     g_suivant: "Next"
     g_plus_tard: "Later"

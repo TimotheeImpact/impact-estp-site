@@ -1250,6 +1250,8 @@ partenaires:
   exemples_tout: "Wszystkie wywiady"
   fin: "15 minut na wideo, żeby o tym porozmawiać."
 postuler:
+  envoyer_profil: "Wyślij mój profil"
+  rejoindre: "Chcesz dołączyć do %nom%?"
   un_clic: Aplikuj jednym kliknięciem
   evt_y_aller: Będę
   evt_y_vais: "✓ Będę"
@@ -1283,7 +1285,7 @@ postuler:
   autres_offres: Zobacz więcej ofert
   erreur: Nie udało się wysłać aplikacji. Spróbuj za chwilę.
   session: Twoja sesja wygasła. Zaloguj się ponownie w Moim profilu i wróć tutaj.
-  creer_compte: 'By aplikować, załóż konto studenta: to nic nie kosztuje i zajmuje minutę.'
+  creer_compte: "By aplikować, załóż konto studenta: zajmuje to minutę."
   creer_compte_lien: Załóż konto
   se_reconnecter: Zaloguj się ponownie
 espace_entreprise:
@@ -2059,6 +2061,13 @@ barre_appli:
     d_e1: Zaloguj się
     d_e2: Połącz MyESTP
     d_e3: Obserwuj moje koła
+    d_e4: "Mój profil w 30 sekund"
+    p_ecole: "Moja uczelnia"
+    p_autre: "Która?"
+    p_annee: "Mój rok"
+    p_cherche: "Szukam"
+    p_ok: "Zapisz"
+    p_manque: "Brakuje jednej odpowiedzi."
     g_passer: Pomiń
     g_suivant: Dalej
     g_plus_tard: Później

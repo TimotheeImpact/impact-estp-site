@@ -1193,6 +1193,8 @@ partenaires:
   fin: "15 Minuten per Video, um darüber zu sprechen."
 
 postuler:
+  envoyer_profil: "Mein Profil senden"
+  rejoindre: "Lust auf %nom%?"
   un_clic: "Mit einem Klick bewerben"
   evt_y_aller: "Ich bin dabei"
   evt_y_vais: "✓ Ich bin dabei"
@@ -1226,7 +1228,7 @@ postuler:
   autres_offres: "Weitere Angebote ansehen"
   erreur: "Die Bewerbung konnte nicht gesendet werden. Versuche es gleich noch einmal."
   session: "Deine Sitzung ist abgelaufen. Melde dich unter Mein Profil erneut an und komm dann zurück."
-  creer_compte: "Um dich zu bewerben, erstelle dein Studierendenkonto: kostenlos und in einer Minute erledigt."
+  creer_compte: "Um dich zu bewerben, erstelle dein Studierendenkonto: in einer Minute erledigt."
   creer_compte_lien: "Konto erstellen"
   se_reconnecter: "Erneut anmelden"
 
@@ -1870,6 +1872,13 @@ barre_appli:
     d_e1: "Anmelden"
     d_e2: "MyESTP verbinden"
     d_e3: "Meinen Vereinen folgen"
+    d_e4: "Mein Profil in 30 Sekunden"
+    p_ecole: "Meine Hochschule"
+    p_autre: "Welche?"
+    p_annee: "Mein Jahr"
+    p_cherche: "Ich suche"
+    p_ok: "Speichern"
+    p_manque: "Eine Antwort fehlt."
     g_passer: "Überspringen"
     g_suivant: "Weiter"
     g_plus_tard: "Später"

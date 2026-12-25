@@ -676,6 +676,8 @@ input[type="file"]::file-selector-button { font-family: var(--font-display); fon
 .postuler-t { margin: 6px 0 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.25; color: var(--ink); }
 .postuler-s { margin: 6px 0 0; color: var(--ink-soft); line-height: 1.45; }
 .postuler-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.postuler-co { margin: 0 0 26px; padding: 14px 18px; border-width: 1px; border-color: var(--line); border-left: 5px solid var(--leaf); }
+.postuler-co .postuler-t { margin: 0; flex: 1 1 220px; }
 .postuler-offres { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--brand); }
 .disclosure { margin: 0 0 20px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--brand); background: var(--brand-tint); font-size: 0.98rem; }
 .disclosure b { font-family: var(--font-display); }
@@ -2184,6 +2186,14 @@ button.demarrage-etape.suivante { background: var(--cta-bg); }
 .demarrage-asso[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
 .demarrage-note { margin: 0; font-size: 0.92rem; }
 .demarrage-fini { justify-self: start; }
+.demarrage-champ { display: grid; gap: 6px; min-width: 0; }
+.demarrage-champ[hidden] { display: none; }
+.demarrage-champ b { font-size: 0.95rem; }
+.demarrage-champ select, .demarrage-champ input { width: 100%; min-width: 0; }
+/* Dans l'appli, les trois réponses et le bouton tiennent dans l'écran. */
+.guide-carte .demarrage-profil { gap: 9px; padding-top: 10px; }
+.guide-carte .demarrage-profil .demarrage-liste { gap: 6px; max-height: none; }
+.guide-carte .demarrage-profil .demarrage-asso { min-height: 36px; padding: 5px 11px; font-size: 0.86rem; }
 /* Au premier lancement, la place va aux assos : Bâti et les étapes faites se retirent. */
 .guide-carte.choix .guide-bati, .guide-carte.choix li:has(.fait), .guide-carte.choix .demarrage-t { display: none; }
 @media (max-width: 600px) { .demarrage-carte.choix li:has(.fait) { display: none; } }

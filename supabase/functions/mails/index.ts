@@ -4,7 +4,8 @@
 //   mode "hebdo"   : lundi matin, les nouvelles offres qui correspondent à la recherche de l'élève
 //   mode "ecole"   : lien de confirmation de l'adresse d'école
 //   mode "mentorat" : nouvelle demande de mentorat (pilote), alerte à contact@
-//   mode "relance" : une seule fois, 3 jours après l'inscription, si le profil n'est pas complet
+//   mode "profil"  : une seule fois, 2 jours après l'inscription, si l'élève n'a pas dit école, année et recherche (SQL 62)
+//   mode "rappels" : chaque matin, la veille d'un évènement où l'élève a cliqué « J'y vais » (SQL 62)
 //   mode "question_reponse"    : l'entreprise a répondu à la question d'un élève (SQL 16)
 //   mode "question_entreprise" : Impact a publié une question, l'entreprise est invitée à répondre (SQL 16)
 //   mode "abonnes"             : actualité ou recrutement d'une entreprise suivie, aux abonnés (SQL 16)
@@ -43,7 +44,6 @@ const T: Record<Langue, Record<string, string>> = {
     s_retenue: 'Félicitations, %c a retenu ta candidature', c_retenue: '<b>%c</b> a retenu ta candidature. Bravo ! Tiens-nous au courant de la suite, on adore raconter ce genre d’histoires.',
     s_non_retenue: 'Ta candidature pour %c', c_non_retenue: "<b>%c</b> n'a pas retenu ta candidature cette fois. Ne lâche rien : de nouvelles offres arrivent chaque semaine, et ton profil reste visible pour les autres entreprises si tu l'as choisi.",
     s_hebdo: '%n nouvelle(s) offre(s) pour toi', c_hebdo: 'Voici les nouvelles offres publiées sur Impact ESTP cette semaine qui correspondent à ta recherche :',
-    s_relance: 'Ton profil Impact est presque prêt', c_relance: "Tu as créé ton compte Impact il y a quelques jours, mais ton profil n'est pas encore complet. Il ne manque que quelques minutes : un profil complet te permet de postuler en un clic aux offres et aux entreprises des interviews.",
   },
   en: {
     s_rappel: 'Tomorrow: %e', c_rappel: 'Quick reminder: you planned to go to <b>%e</b> tomorrow%l. Prepare a few questions and your CV, and come say hi if Impact is there!', voir_evt: 'See the event',
@@ -57,7 +57,6 @@ const T: Record<Langue, Record<string, string>> = {
     s_retenue: 'Congratulations, %c selected you', c_retenue: '<b>%c</b> selected your application. Well done! Keep us posted, we love telling these stories.',
     s_non_retenue: 'Your application to %c', c_non_retenue: '<b>%c</b> did not select your application this time. Keep going: new offers arrive every week, and your profile stays visible to other companies if you chose so.',
     s_hebdo: '%n new offer(s) for you', c_hebdo: 'Here are the new offers published on Impact ESTP this week that match your search:',
-    s_relance: 'Your Impact profile is almost ready', c_relance: 'You created your Impact account a few days ago, but your profile is not complete yet. It only takes a few minutes: a complete profile lets you apply in one click to offers and to the companies in our interviews.',
   },
   it: {
     s_rappel: 'Domani: %e', c_rappel: 'Piccolo promemoria: hai previsto di andare a <b>%e</b> domani%l. Prepara qualche domanda e il tuo CV, e passa a salutarci se Impact è presente!', voir_evt: "Vedi l'evento",
@@ -71,7 +70,6 @@ const T: Record<Langue, Record<string, string>> = {
     s_retenue: 'Complimenti, %c ha scelto la tua candidatura', c_retenue: '<b>%c</b> ha scelto la tua candidatura. Bravo! Tienici aggiornati, adoriamo raccontare queste storie.',
     s_non_retenue: 'La tua candidatura per %c', c_non_retenue: '<b>%c</b> non ha scelto la tua candidatura questa volta. Non mollare: ogni settimana arrivano nuove offerte, e il tuo profilo resta visibile alle altre aziende se l’hai scelto.',
     s_hebdo: '%n nuova/e offerta/e per te', c_hebdo: 'Ecco le nuove offerte pubblicate su Impact ESTP questa settimana in linea con la tua ricerca:',
-    s_relance: 'Il tuo profilo Impact è quasi pronto', c_relance: 'Hai creato il tuo account Impact qualche giorno fa, ma il tuo profilo non è ancora completo. Bastano pochi minuti: con un profilo completo puoi candidarti in un clic alle offerte e alle aziende delle interviste.',
   },
   de: {
     s_rappel: 'Morgen: %e', c_rappel: 'Kleine Erinnerung: Du wolltest morgen zu <b>%e</b>%l. Bereite ein paar Fragen und deinen Lebenslauf vor und sag Hallo, wenn Impact vor Ort ist!', voir_evt: 'Zur Veranstaltung',
@@ -85,7 +83,6 @@ const T: Record<Langue, Record<string, string>> = {
     s_retenue: 'Glückwunsch, %c hat dich ausgewählt', c_retenue: '<b>%c</b> hat deine Bewerbung ausgewählt. Bravo! Halte uns auf dem Laufenden, solche Geschichten erzählen wir gern.',
     s_non_retenue: 'Deine Bewerbung bei %c', c_non_retenue: '<b>%c</b> hat deine Bewerbung diesmal nicht ausgewählt. Bleib dran: Jede Woche kommen neue Angebote, und dein Profil bleibt für andere Unternehmen sichtbar, wenn du das gewählt hast.',
     s_hebdo: '%n neue(s) Angebot(e) für dich', c_hebdo: 'Hier sind die neuen Angebote dieser Woche auf Impact ESTP, die zu deiner Suche passen:',
-    s_relance: 'Dein Impact-Profil ist fast fertig', c_relance: 'Du hast dein Impact-Konto vor ein paar Tagen erstellt, aber dein Profil ist noch nicht vollständig. Es dauert nur ein paar Minuten: Mit einem vollständigen Profil bewirbst du dich mit einem Klick auf Angebote und bei den Unternehmen aus unseren Interviews.',
   },
 };
 
@@ -193,7 +190,7 @@ async function hebdo() {
   return `${n} mails`;
 }
 
-// Rappel la veille d'un évènement où l'élève a cliqué « J'y vais » (lancé avec la relance quotidienne).
+// Rappel la veille d'un évènement où l'élève a cliqué « J'y vais » (chaque matin, SQL 62).
 async function rappels() {
   const r = await fetch(`${SITE}/evenements.json`, { headers: { 'Cache-Control': 'no-cache' } });
   if (!r.ok) return 0;
@@ -220,36 +217,30 @@ async function rappels() {
   return n;
 }
 
-async function relance() {
-  const maintenant = Date.now();
-  let page = 1;
+// Rappel de profil (SQL 62) : une fois par élève, 2 jours après l'inscription. Rien avant le 2 janvier 2027 (Timo, 25 déc.).
+const PROFIL: Record<Langue, { s: string; c: string; b: string }> = {
+  fr: { s: 'Ton profil Impact en 30 secondes', c: 'Ton école, ton année, ce que tu cherches : trois réponses, et on te signale les offres qui te correspondent.', b: 'Faire mon profil' },
+  en: { s: 'Your Impact profile in 30 seconds', c: 'Your school, your year, what you are looking for: three answers, and we tell you about the offers that suit you.', b: 'Make my profile' },
+  it: { s: 'Il tuo profilo Impact in 30 secondi', c: 'La tua scuola, il tuo anno, cosa cerchi: tre risposte, e ti segnaliamo le offerte adatte a te.', b: 'Creare il mio profilo' },
+  de: { s: 'Dein Impact-Profil in 30 Sekunden', c: 'Deine Hochschule, dein Jahr, was du suchst: drei Antworten, und wir melden dir die passenden Angebote.', b: 'Mein Profil anlegen' },
+};
+async function profil() {
+  if (Date.now() < Date.parse('2027-01-02T10:00:00Z')) return 'pas avant le 2 janvier';
+  const { data, error } = await sb.rpc('profils_a_rappeler');
+  if (error) throw error;
   let n = 0;
-  for (;;) {
-    const { data } = await sb.auth.admin.listUsers({ page, perPage: 500 });
-    const users = data?.users ?? [];
-    for (const u of users) {
-      const age = (maintenant - new Date(u.created_at).getTime()) / 86400000;
-      if (age < 3 || age > 10 || !u.email || estDemo(u.email)) continue;
-      const { data: e } = await sb.from('etudiants').select('prenom, nom, presentation, cv_nom, langue').eq('id', u.id).maybeSingle();
-      // Les comptes entreprises n'ont pas de profil élève : on ne les relance pas.
-      const { data: ent } = await sb.from('entreprises_comptes').select('id').eq('id', u.id).maybeSingle();
-      if (ent) continue;
-      // Équipes de l'école (partie Administration) : pas de profil élève à compléter.
-      const acces = await Promise.all(['admin_roles', 'admin_demandes', 'admin_outils', 'admin_salles'].map((table) =>
-        sb.from(table).select('user_id').eq('user_id', u.id).limit(1)));
-      if (acces.some((r) => r.data?.length)) continue;
-      const complet = e && e.prenom && e.nom && e.presentation && e.cv_nom;
-      if (complet) continue;
-      if (!(await reserver(`relance:${u.id}`, u.id))) continue;
+  for (const { user_id } of (data ?? []) as { user_id: string }[]) {
+    try {
+      const { data: d } = await sb.auth.admin.getUserById(user_id);
+      const u = d?.user;
+      if (!u?.email || estDemo(u.email)) continue;
+      if (!(await reserver(`profil:${user_id}`, user_id))) continue;
+      const { data: e } = await sb.from('etudiants').select('prenom, langue').eq('id', user_id).maybeSingle();
       const l = langueDe(e?.langue ?? u.user_metadata?.langue);
-      const t = T[l];
-      try {
-        await envoyer(u.email, t.s_relance, gabarit(l, e?.prenom ?? '', `<p style="margin:0 0 16px">${t.c_relance}</p>`, { url: `${SITE}${prefixe(l)}/mon-profil/`, texte: t.completer }));
-        n++;
-      } catch (_) { /* suivant */ }
-    }
-    if (users.length < 500) break;
-    page++;
+      const t = PROFIL[l];
+      await envoyer(u.email, t.s, gabarit(l, e?.prenom ?? '', `<p style="margin:0 0 16px">${t.c}</p>`, { url: `${SITE}${prefixe(l)}/mon-profil/?profil`, texte: t.b }));
+      n++;
+    } catch (err) { console.error('profil', err); }
   }
   return `${n} mails`;
 }
@@ -595,7 +586,8 @@ Deno.serve(async (req) => {
     let r = 'mode inconnu';
     if (corps.mode === 'statut' && corps.id) r = await statut(Number(corps.id));
     else if (corps.mode === 'hebdo') r = await hebdo();
-    else if (corps.mode === 'relance') r = (await relance()) + ' + ' + (await rappels()) + ' rappels';
+    else if (corps.mode === 'profil') r = await profil();
+    else if (corps.mode === 'rappels') r = (await rappels()) + ' rappels';
     else if (corps.mode === 'reponse' && corps.id) r = await reponse(Number(corps.id));
     else if (corps.mode === 'moderation') r = await moderation();
     else if (corps.mode === 'mentorat' && corps.id) r = await mentorat(Number(corps.id));

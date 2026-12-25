@@ -1250,6 +1250,8 @@ partenaires:
   exemples_tout: "Tüm röportajlar"
   fin: "Konuşmak için 15 dakikalık bir görüntülü görüşme."
 postuler:
+  envoyer_profil: "Profilimi gönder"
+  rejoindre: "%nom% ekibine katılmak ister misin?"
   un_clic: Tek tıkla başvur
   evt_y_aller: Katılıyorum
   evt_y_vais: "✓ Katılıyorum"
@@ -1283,7 +1285,7 @@ postuler:
   autres_offres: Daha fazla ilan gör
   erreur: Başvuru gönderilemedi. Birazdan tekrar dene.
   session: Oturumunun süresi doldu. Profilim'den tekrar giriş yap, sonra buraya dön.
-  creer_compte: 'Başvurmak için öğrenci hesabını oluştur: ücretsiz ve bir dakika sürer.'
+  creer_compte: "Başvurmak için öğrenci hesabını oluştur: bir dakika sürer."
   creer_compte_lien: Hesabımı oluştur
   se_reconnecter: Tekrar giriş yap
 espace_entreprise:
@@ -2059,6 +2061,13 @@ barre_appli:
     d_e1: Giriş yap
     d_e2: MyESTP'yi bağla
     d_e3: Kulüplerimi takip et
+    d_e4: "30 saniyede profilim"
+    p_ecole: "Okulum"
+    p_autre: "Hangisi?"
+    p_annee: "Yılım"
+    p_cherche: "Aradığım"
+    p_ok: "Kaydet"
+    p_manque: "Bir cevap eksik."
     g_passer: Geç
     g_suivant: Sonraki
     g_plus_tard: Sonra

@@ -1250,6 +1250,8 @@ partenaires:
   exemples_tout: "Todas las entrevistas"
   fin: "15 minutos por videollamada para hablarlo."
 postuler:
+  envoyer_profil: "Enviar mi perfil"
+  rejoindre: "¿Quieres unirte a %nom%?"
   un_clic: Postular en un clic
   evt_y_aller: Voy
   evt_y_vais: "✓ Voy"
@@ -1283,7 +1285,7 @@ postuler:
   autres_offres: Ver más ofertas
   erreur: No se ha podido enviar la candidatura. Vuelve a intentarlo en un momento.
   session: Tu sesión ha caducado. Vuelve a iniciar sesión en Mi perfil y regresa aquí.
-  creer_compte: 'Para postular, crea tu cuenta de estudiante: es gratis y se tarda un minuto.'
+  creer_compte: "Para postular, crea tu cuenta de estudiante: se tarda un minuto."
   creer_compte_lien: Crear mi cuenta
   se_reconnecter: Volver a iniciar sesión
 espace_entreprise:
@@ -2059,6 +2061,13 @@ barre_appli:
     d_e1: Iniciar sesión
     d_e2: Conectar MyESTP
     d_e3: Seguir a mis asociaciones
+    d_e4: "Mi perfil en 30 segundos"
+    p_ecole: "Mi escuela"
+    p_autre: "¿Cuál?"
+    p_annee: "Mi año"
+    p_cherche: "Busco"
+    p_ok: "Guardar"
+    p_manque: "Falta una respuesta."
     g_passer: Saltar
     g_suivant: Siguiente
     g_plus_tard: Más tarde

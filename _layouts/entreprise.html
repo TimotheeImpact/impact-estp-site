@@ -66,6 +66,14 @@ layout: default
   </div>
 </div>
 
+{%- if site.comptes_ouverts and site.supabase_url != "" %}
+{%- comment -%} Candidature spontanée sur chaque fiche (Timo, 25 déc. 2026) : même envoi que sous les interviews (assets/js/postuler.js). {%- endcomment %}
+<div class="postuler postuler-co" id="postuler" data-postuler data-cible-type="entreprise" data-cible-id="{{ src.slug }}" data-entreprise-id="{{ src.slug }}" data-cible-nom="{{ src.nom | escape }}" data-libelle="envoyer_profil">
+  <p class="postuler-t">{{ t.postuler.rejoindre | replace: "%nom%", src.nom }}</p>
+  <a class="btn primary pi pi-envoyer" href="{{ p | append: '/mon-profil/' | relative_url }}" data-retour>{{ t.postuler.envoyer_profil }}</a>
+</div>
+{%- endif %}
+
 <div class="split">
   <div>
     {% include entreprise-page-perso.html slug=src.slug nom=src.nom partie="encarts" %}

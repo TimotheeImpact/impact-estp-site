@@ -1250,6 +1250,8 @@ partenaires:
   exemples_tout: "Të gjitha intervistat"
   fin: "15 minuta në videotelefonatë për të folur."
 postuler:
+  envoyer_profil: "Dërgo profilin tim"
+  rejoindre: "Do të bëhesh pjesë e %nom%?"
   un_clic: Apliko me një klik
   evt_y_aller: Do të marr pjesë
   evt_y_vais: "✓ Do të marr pjesë"
@@ -1283,7 +1285,7 @@ postuler:
   autres_offres: Shiko më shumë oferta
   erreur: Aplikimi nuk u dërgua. Provo sërish pas pak.
   session: Sesioni yt ka skaduar. Hyr sërish te Profili im, pastaj kthehu këtu.
-  creer_compte: 'Për të aplikuar, krijo llogarinë studentore: është falas dhe zgjat një minutë.'
+  creer_compte: "Për të aplikuar, krijo llogarinë studentore: zgjat një minutë."
   creer_compte_lien: Krijo llogarinë
   se_reconnecter: Hyr sërish
 espace_entreprise:
@@ -2059,6 +2061,13 @@ barre_appli:
     d_e1: Hyr
     d_e2: Lidh MyESTP
     d_e3: Ndiq klubet e mia
+    d_e4: "Profili im në 30 sekonda"
+    p_ecole: "Shkolla ime"
+    p_autre: "Cila?"
+    p_annee: "Viti im"
+    p_cherche: "Kërkoj"
+    p_ok: "Ruaj"
+    p_manque: "Mungon një përgjigje."
     g_passer: Kapërce
     g_suivant: Tjetra
     g_plus_tard: Më vonë

@@ -436,6 +436,9 @@
     });
   };
 
+  // Profil en 30 secondes enregistré dans la carte (demarrage.js) : le formulaire se remplit avec.
+  document.addEventListener('impact:profil', function () { if (utilisateur) chargerProfil(); });
+
   /* ---------- Mes candidatures (lot 2, « Postuler en un clic ») ---------- */
   var chargerCandidatures = function () {
     var liste = $('c-cand-liste');
