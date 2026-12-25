@@ -44,6 +44,8 @@
         // Postuler demande un compte (Timo, 2026-12-04) : le bouton mène à la création du compte.
         var btn = z.querySelector('a.btn.primary');
         if (btn) btn.href = cfg.profil;
+        // Fiche entreprise : le bouton suffit, il mène à la connexion puis ramène ici (data-retour).
+        if (z.hasAttribute('data-libelle')) return;
         var p = el('p', 'un-clic-invite', txt('creer_compte') + ' ');
         var a = el('a', '', txt('creer_compte_lien'));
         a.href = cfg.profil;
@@ -100,7 +102,8 @@
     var b = z.querySelector('a.btn.primary, button.btn.primary');
     if (!b) return;
     z.__bouton = b;
-    b.textContent = txt('un_clic');
+    b.textContent = txt(z.getAttribute('data-libelle') || 'un_clic');
+    b.removeAttribute('data-retour');
     b.addEventListener('click', function (e) {
       e.preventDefault();
       if (b.__fait) { window.location.href = cfg.profil + '#c-candidatures'; return; }

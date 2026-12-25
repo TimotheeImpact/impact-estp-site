@@ -1,0 +1,16 @@
+{%- comment -%}
+  Profil en 30 secondes (assets/js/demarrage.js) : listes de choix, une par langue (/profil-express.json, /en/profil-express.json…).
+  Mêmes listes que Mon profil : _data/ecoles.yml et « formulaire » dans _data/textes. Chaque choix : [valeur enregistrée, texte affiché].
+{%- endcomment -%}
+{%- assign f = site.data.textes[page.lang].formulaire | default: site.data.textes.fr.formulaire -%}
+{"ecoles": [
+{%- for g in site.data.ecoles -%}
+[{{ f.ecoles_groupes[g.groupe] | default: g.groupe | jsonify }}, [
+{%- for e in g.ecoles -%}[{{ e | jsonify }}, {{ f.ecoles_libelles[e] | default: e | jsonify }}]{% unless forloop.last %},{% endunless %}{%- endfor -%}
+]]{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+], "annees": [
+{%- for o in f.annees -%}[{{ o.v | jsonify }}, {{ o.l | jsonify }}]{% unless forloop.last %},{% endunless %}{%- endfor -%}
+], "recherches": [
+{%- for o in f.recherches -%}[{{ o.v | jsonify }}, {{ o.l | jsonify }}]{% unless forloop.last %},{% endunless %}{%- endfor -%}
+], "choisir": {{ f.choisis_ecole | jsonify }}}

@@ -7,6 +7,7 @@
 //   POST {mode:"asso_recrute", id}   : une asso coche « On recrute », à ses abonnés (SQL 47, une fois par mois au plus)
 //   POST {mode:"attente", id}        : place libérée, billet donné au premier de la liste d'attente (SQL 43)
 //   POST {mode:"accepte"|"refus", id} : inscription validée ou refusée par le bureau (SQL 44)
+//   POST {mode:"profil"}             : profil vide 2 jours après l'inscription, une fois (SQL 62)
 //   POST {mode:"quotidien"}          : rappels du lendemain (abonnés et inscrits) + avis après l'évènement (SQL 45)
 //                                      + nouvelles offres + cours + tâches du bureau (pg_cron, 18 h à Paris)
 //                                      cours (SQL 30) : une seule notification la veille (premier cours, salle, évènements du lendemain),
@@ -670,6 +671,27 @@ async function salleReponse(id: string) {
   return `${n} notif(s)`;
 }
 
+// Rappel de profil (SQL 62) : une fois par élève, 2 jours après l'inscription. Rien avant le 2 janvier 2027 (Timo, 25 déc.).
+const PROFIL: Record<Langue, [string, string]> = {
+  fr: ['Ton profil en 30 secondes', 'École, année, ce que tu cherches : on te signale les offres qui te correspondent.'],
+  en: ['Your profile in 30 seconds', 'School, year, what you are looking for: we tell you about the offers that suit you.'],
+  it: ['Il tuo profilo in 30 secondi', 'Scuola, anno, cosa cerchi: ti segnaliamo le offerte adatte a te.'],
+  de: ['Dein Profil in 30 Sekunden', 'Hochschule, Jahr, was du suchst: Wir melden dir die passenden Angebote.'],
+};
+async function profil() {
+  if (Date.now() < Date.parse('2027-01-02T10:00:00Z')) return 'pas avant le 2 janvier';
+  const { data, error } = await sb.rpc('profils_a_rappeler');
+  if (error) throw error;
+  const abos = await abosDe(((data ?? []) as { user_id: string }[]).map((x) => x.user_id), 'offres');
+  let n = 0;
+  for (const a of abos) {
+    if (!(await reserver(`profil:${a.id}`))) continue;
+    const [titre, texte] = PROFIL[(a.langue in PROFIL ? a.langue : 'fr') as Langue];
+    if (await pousser(a, titre, texte, `${SITE}${prefixe(a.langue)}/mon-profil/?profil`, 'profil')) n++;
+  }
+  return `${n} notif(s)`;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('', { headers: ENTETES });
   const url = new URL(req.url);
@@ -702,6 +724,7 @@ Deno.serve(async (req) => {
       const c = await cours();
       r = { cours: c, rappels: await rappels(), avis: await avis(), offres: await offres(), taches: await taches() };
     }
+    else if (corps.mode === 'profil') r = await profil();
     else if (corps.mode === 'cours') r = { cours: await cours() };
     return repondre({ ok: true, r });
   } catch (err) {
